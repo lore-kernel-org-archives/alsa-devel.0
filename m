@@ -2,66 +2,66 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9D6606A682
-	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:46:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108FB606A333
+	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=aDGIY36I;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fvRqttqR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jsiVHLQi
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=txEO8TLG;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=I1lFfs91;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D/Wj3hPs
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 99EF1603CA;
-	Wed,  2 Dec 2026 11:45:52 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 99EF1603CA
+	by alsa0.perex.cz (Postfix) with ESMTPS id 8C33E6043F;
+	Wed,  2 Dec 2026 11:46:06 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 8C33E6043F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796208362;
-	bh=WQzhc75YDwmmjFX73sx2HnUOkVf4oQOZT+rPANG4vOw=;
+	s=default; t=1796208376;
+	bh=cZUX2oG5/mTiuwgA+N/2VjuhvmEk1icCtxWE8bMA0BE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=aDGIY36ImSbwPaAUQHQ+uj+LdBY5lI1Hw3pxgy1fhS2lBf0ZD+uZux240QxdTwcFH
-	 NSX8CmEXMrVhfyVOw13X1TzfrmAaOIcxU5VByHcQHkubRB2kDVZ+gglIR0VAwB4tnF
-	 vhyTEll5arUoLDxzmG+OUpDocRLjatd63Wh/egic=
+	b=txEO8TLGuhhL/FToqEbu0KDQ7hneO0/fEnJ4Tx92AQNMdgTocmlPKDGFGUgOkK2YN
+	 /CGQ2Y9mTpE+TS1xcYpgciaWjI386yGZisZUlK+gptR4O0vzHFazmzCAuACW9CGCNd
+	 bARtfcMmg1vgIQDYmwlVEdc1OjrFhTPPWEcrSSQw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D4BB8F89975; Wed,  2 Dec 2026 11:36:17 +0100 (CET)
+	id 7626DF80CC4; Wed,  2 Dec 2026 11:36:21 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 3702AF89972;
-	Wed,  2 Dec 2026 11:36:17 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 37BB5F89997;
+	Wed,  2 Dec 2026 11:36:21 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5E0ACF8025F; Mon, 30 Nov 2026 22:23:31 +0100 (CET)
+	id 7335BF805EE; Mon, 30 Nov 2026 22:23:33 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz;
  arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796073807;
-	b=PMyXyu4K/w2tVJqQSmMKUOJSUBvH1xEncCqpThWx1aqU9MZ4tn5rWPYuHM/RRYX1a0Y8
-	 TXxhiRCnAxsU6/5r7DhTQXTgcac4iebOoZL0i1ESx5RiSEerJofG70PbqGn7Vlkt8KBNy
-	 IZ7l3cMqWBe8ckbzEQs8YuS/gPvFeTXOlAnZ0mtC6P7KEunr1SPhi4PjkI+TsWPh5a77h
-	 r2iiO9zM6d27aKkowiWouhL4wZ6Dn0aqphBng1xwVJt07cn8YhfY/jPQjNwEbQVLzNKSJ
-	 T9A0ab4sLneyicg9CAI7f6WL3dYKW5fv5bDQ1CMYrDQ3RsjIkhNRkgqs1tCd7icCZVg==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796073810;
+	b=rFObefZwVMwZ1jx4p5PkLkjwkBnl1fWe3c1BisazT3k3sL2GEFnQv3ND4ZtaSA/Xlrzl
+	 eLCaSq6qMJ1ZoLjUCn86LcUykHRHQY/2btKmnZXBaPVv9jCxnyGWmKLjoVaIHR3cfMTVE
+	 wO0RKaeozKBd2LeMAS0OPcsTpRlSMu0+TTHP62guSOzNlo9x7dLSnwne1Jk9eXUYG2BTh
+	 icfW3YR+MCxvpDYnew7/3cH8M4Jn14FPQppWtq2YhPkYZDq1vYtIslrU4LpinHVh483fC
+	 mwylKwWp9kOZMZ6vnjVngQM4URXCEb379aDkUWSkHECrjNlDzFpHAkM+6vb+ncWFLgw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796073807;
+	c=relaxed/simple; t=1796073810;
 	h=DKIM-Signature:DKIM-Signature:From:To:Subject:Date:Message-ID:
 	 MIME-Version;
-	bh=WQzhc75YDwmmjFX73sx2HnUOkVf4oQOZT+rPANG4vOw=;
-	b=dF/MAQktAi1AgtyO4Ag15cC5QYVPc/5Jwk+CSboCgA4+6g3kW9DVjXpP6nZTE9/+HSVv
-	 QA5GkJoxz1lIp4hc0DHoirYd65YL12l5PmdnCWCk6v7K3IPPE7cGHLr08HPCOS6NWlDnP
-	 io3+kGyQZ53BIh2N95rC1mpg+jeCDZpr28s5hxuEKcnXZxgtn2Wms2/LOmA1mQb4Mm2wg
-	 JKKt7wLaNaO8MVhuLQru2Dt4SAUzdXkvEAIczGq9odjdMG6ptdK7RHvw7vF/JSsy+db+o
-	 9sxLRBLRfGcywk/ngmbUG+TttPHlDN420KfsA4Em3X5Zzw4Aay8jvpXdUrdcc8OMR5g==
+	bh=cZUX2oG5/mTiuwgA+N/2VjuhvmEk1icCtxWE8bMA0BE=;
+	b=iUC7RmQzczAaoJI7GyzGLMqzd6YS1b5UGu61+hyIQZAUwnW+a/8aHdn4TMZonJwDGOAD
+	 M8Ylgumekox7n2RdRWTdnsfg4wiguUtD2aNlmjupPY1f3oZCDFZSu21I05Ea7ZGFg1aCY
+	 MKgb/OR3kWR+oD7+u8rkpYWxn0P9nOUZ+WEYxCPLyukRp9Zcz//MtHojrav1yoa0ZISUK
+	 UHk9qawrw/+ytDU/mvGxOcdD2njHt+Am1iw/KOvKyN+kZOzNYhp2/J4tZc6jZcghf/yPP
+	 xuTKnaMhe7gthIddPaJp2z0SENjuvS82JJv6wRtyflFZgjAGsKlcxbleRZjX49Dpo+A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256
- header.s=qcppdkim1 header.b=fvRqttqR;
+ header.s=qcppdkim1 header.b=I1lFfs91;
 	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=jsiVHLQi;
+ header.a=rsa-sha256 header.s=google header.b="D/Wj3hPs";
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
@@ -69,85 +69,85 @@ Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 76678F804D6
-	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 22:23:25 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 76678F804D6
+	by alsa1.perex.cz (Postfix) with ESMTPS id 42F90F8026A
+	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 22:23:29 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 42F90F8026A
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256
- header.s=qcppdkim1 header.b=fvRqttqR;
+ header.s=qcppdkim1 header.b=I1lFfs91;
 	dkim=pass (2048-bit key,
  unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=jsiVHLQi
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ header.a=rsa-sha256 header.s=google header.b=D/Wj3hPs
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
 	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUKQHPn2033150
-	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 21:23:23 GMT
+ 6AUKQBui4082920
+	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 21:23:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=VGMpmYFw4Uf
-	nxcucMFcKMjnTRYxX2/t+/qg0TbI8UdM=; b=fvRqttqR9SEpYN1Zx331pwP2LN/
-	7JC/fCYVRMRrOQ56G+cCjZFyq+qq5Eqf6RdLq9gRoEv+tRvUXHYO1yYyWgc6CTuZ
-	bO9qfz09fSSPRDSoKuMhOlrSRLv6KsPYNX5oW77g96ynY9ujmjleZsCYvR9fuIBc
-	A8Rzop+VFzwXvQ+w1mxafOucw3qakRyqmHQz8F0dnaLweJPeVX6IfmPjG34RtJ1u
-	5y14jXkTkCdvcnA2PE2Ji1M1ACH0uixDqENxqNxUQlZuHst9VbTOICUFyTfakFmf
-	6qRyjdj6DsNDE4YAbVBTInKImilj9FbBPJpR3E5iIM6/i5uzORQIJzKO4ZA==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9enx0hhq-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=J6CpBXJ96T3
+	klSRodMhel+LQ/6Itb/IOSX2DC35FfnY=; b=I1lFfs91T/8PyXpIeg0Dm9+3f8C
+	VYZ4pf6s966HTgvJJbFprT5F7cveEA2vRnkPZPsbJhrafvwLYBEHmRlewQl8gly3
+	16F1ys8U53ssiPDSFn+dMHHlIlAnRoXi7NL0cKpgrAblx5WZSeWvW3YMnz+lcUjW
+	4fqANpg9uy52HtXiTIJu0dYGeXgAjf+I5N2wba3Sterf6K7eNJsJbqxGgCDWLVMl
+	5OLEgTqsaCVkL3d2CHaerKSgQCPJs3PvlP1bDgb0rHg+OAXPIkrL7YRSXx4y7Cig
+	JZc+s9karK3iSzM54aWggIWmMj+r3mGzjQKg31lGSfnA1M6aReSePjc+hBw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j98uda8j5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 21:23:23 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-92179251e32so100083796d6.1
+	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 21:23:26 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-948d83322f6so1081684985a.1
         for <alsa-devel@alsa-project.org>;
- Mon, 30 Nov 2026 13:23:23 -0800 (PST)
+ Mon, 30 Nov 2026 13:23:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796073802; x=1796678602;
+        d=oss.qualcomm.com; s=google; t=1796073806; x=1796678606;
  darn=alsa-project.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VGMpmYFw4UfnxcucMFcKMjnTRYxX2/t+/qg0TbI8UdM=;
-        b=jsiVHLQi6DoIs1Py3rqW9h5iNyeTvrm0MM/QlwTkziq6T3A5TTetOtJkRuRnHb9/1+
-         FinWzDSViXlq9eNbO7uuZwriof9egqw8plDvov39Xbw0wikbISoJRVkytdhTRHfhzNAz
-         0UoFcya1ePuNMMm1gc3Yk7PtrLyMnZ7yrnW0ALAfaDWwq8+bHR5zrZCn6+1WUWe9+suV
-         ucgQ9cglPB8CFY81ugpx/Ne3mNwtXPjINUq2QVMQub9Kdb+13N3zBRpL8NfeTwnfn2uD
-         ySqzDKBBhds0ViQUTEuosk7f3Odh9oMQ2LAzNVJlAx7BMHENhYFqiaIYWLP0dj39Dq58
-         yMsw==
+        bh=J6CpBXJ96T3klSRodMhel+LQ/6Itb/IOSX2DC35FfnY=;
+        b=D/Wj3hPsycc0W/uq1reuaa/MGsBWVlmYOrkP2C4s4hmw1z88B0uIWQHUrdfj06Lznq
+         GrelEk+PczxKqiEBhFtVbXv433ImY+equrUCiw+nUsmFYrmfxYtQqHABzBOovwAt9Os+
+         c/CKxLhGuWE9JBzcNR3WHLESinZg9x3TLStUocRfcHez1tEsc4o/E8uqakH4cY8j8E9R
+         cNlB6J8VwWjCtDvHmNQXaVhxRwOW+GnT0mUS1HSn1e/2JLf5IyQc5USAzta8OUXgUOKf
+         L26GPeRT3/Wbm5brOiUmvRiL2GDILhN7Kb4DDugXXgKg1lwjSiuMk7PG+4HWfTra0QeX
+         QREw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796073802; x=1796678602;
+        d=1e100.net; s=20260707; t=1796073806; x=1796678606;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VGMpmYFw4UfnxcucMFcKMjnTRYxX2/t+/qg0TbI8UdM=;
-        b=c+hbyICS90K+Ol6zOdzecP69ewwqshvZit9+wigCVEKX+mUkRzugcP8QaKS49iBRZS
-         PUJWFDJz7jHNzfwj44mtk6oIOegq6Az0Xtj9P0Zk4O5Bn3ChneNLgH/TgSG2y9YYbNOf
-         xjmxFKuqYvxxfS+zJZv8oJRanUiQZIKibgefT+s7wZUQ1iQgAe/5P9m4rn1rSsL9cBBz
-         MyK4ftLgwreVXShXuH0f2FlCMwlJt+iDTzX6PE0l/FfYgx6H+dpl+XLm3k+EL04awM8W
-         0bk2ioTYM4oW2ko3cJNQNkADogHiWPTvTmMordRJeEanS81bfYa0T/0hWxsttWzcnYyD
-         7ozw==
+        bh=J6CpBXJ96T3klSRodMhel+LQ/6Itb/IOSX2DC35FfnY=;
+        b=OWhXpc74QfoMb4aym1rvm03bVR18VyNZueC2BQ82/ZnRilOJ7Cj3NbI1kB+hum4inf
+         srh99jueA9y3JWa6JXBQ1jhabxAAWtMaoDj4Ylt/zeFpbHr7DSxbMoFaYAXSgmAdvntm
+         O8tRhPkXVxRz3/K3emxC/VR6rgpKt36HiqEARusXyjKcPuU3VObqsNt5qUUfQygmaU/E
+         N4NxFng3gC9xeWIEVDnYWOlJ30zbYcQKFicgwjOcjbxezb5Ii96Gi2ZSB9JK5fsBQ4Y2
+         En7LRnuOvl2IF6SgVp//tmCCE6Mg8XLdpATniTeWxngaTBvZOtP0XR/UI3tUvk2V35yS
+         ATbg==
 X-Forwarded-Encrypted: i=1;
- AL+hErGmiJhaZw/l1zcSWP51I6QKhCzUaOqadm8/2QW15g/4OpoFDhld999Vs70HfzfNYzWHpfIf2HZ0RHuV@alsa-project.org
-X-Gm-Message-State: APuU4Z8iWdaLOgWYSWJLuNuZe1Vsttv+RadXc4tTbB7gguWsOzpWZDRg
-	D2QPztWDa0yMfZli9gXpF3Im7uz7Z7QZKyifKjvKJ5i33TbbzNjnX2h9/wOkKJtTb/6CCEh4TWC
-	kKW7HDB2SKllwXv5Fm9PT5L/emlE0Ms1CIzXcvZjVZHPJfyTJbNjJVyThGGKdkOeWnQ==
-X-Gm-Gg: AZFdTZch7F5Xoi23LbMC6lHrIgeQj8pcavHU5/yXhktG9y7o7wE+o8LyCSrSitlr3Ix
-	t1hf0QTdEPC/5SirQtlBcwE31SZDec80sz+jcWMOnVhe+mj3pjhwyS8nkh9d94xk2MRMz/c5w0L
-	/MVv46xXTgDrN/0eORab/nqB6DKpBwj59iLaB3rFUPqmxCHEZNKrcejWfZ8+vJpqOtz9bOXldai
-	bJ8wRSdBwtYhMiiol9XPqWo54z2gSqfYuQnAE+VV5N98tQLDqVwclPiqZ1zY8Kp/yDAwsT3Nude
-	EmahjzCg3Y4ClCYruUu/GDfltSPeqF+qsEfCEpeTtor1sXBd9qvpGVX9woqYuNEsWrzU5oTBjsG
-	3NGnBLt8BUOTWDB5ct0/XWslfDxkR+cCHY+Z0XvlIChBB9vbieLvGcOKVftGnFuf9
-X-Received: by 2002:a05:620a:40c2:b0:949:7069:3f9f with SMTP id
- af79cd13be357-949ba9b11c5mr6430663485a.41.1796073802022;
-        Mon, 30 Nov 2026 13:23:22 -0800 (PST)
-X-Received: by 2002:a05:620a:40c2:b0:949:7069:3f9f with SMTP id
- af79cd13be357-949ba9b11c5mr6430657885a.41.1796073801504;
-        Mon, 30 Nov 2026 13:23:21 -0800 (PST)
+ AL+hErGtLQTQHYnAMk4hTxOa3eoUChna1xdFCkCiXU9AH1LuGmlmL2Oh9++TPPiAaNQw28EdxMDdbEoiUqWK@alsa-project.org
+X-Gm-Message-State: APuU4Z/ayNgzB3yakEKa6ff7j0BDgWebf2/Sk83XBzoH+UeUEpDkxR0e
+	35ZFXGlHnGhTHqMZaiprZzLfVEtXMD3t3382S2MhS8iITLo6wlYZjQBzpoIgF+n85qwfc4c7oNf
+	/7mQwOzEwmUHT6soVhg8D++v5s86cRLYKgsHo+GzZF5gnTlEZ5FjDS10jPuAsOXP/Lg==
+X-Gm-Gg: AZFdTZcQd1vgD7/aJbl6zhCSPGizOdPh3XENq8LfAMBnQ5wSj5Uf+hhrCI1xLdWWcXt
+	IbZ6jXNxvEuxWaWwDYKwRTBN5sQ2OM0oUeXJ/hvXzgYgtbPeKsfrxKMdVGaSkvn2CuH3/y/2puI
+	UW44IQFB5MOMa8Tw9tsjkXqG0FgKtNXiOblTqNOGqT1Bv2xj41ol+qGvJDPZo0dDtFInL9H4ZAd
+	NhQKHA/14HmN2SfY0zK1Ya/fYG2Wv13MWtHEp74lWKhH2jqYKeRNLd18CPcLAhdgcbuM8V9E37M
+	bcD+QEfI9vAAmUKt2ktfKPYsfrkW/WgAO0YhQWgX44rPHLpgp8bNfRn5kc03AfLcKrMDvurZbvw
+	NP9q77lI1VdXX+EASVNa6aKWd7xsIxR7auvZNNE8htLbNAJnBsa1DaFf4btycfUIC
+X-Received: by 2002:a05:620a:2995:b0:93f:43a4:a48c with SMTP id
+ af79cd13be357-949baa0640dmr6547017185a.45.1796073805799;
+        Mon, 30 Nov 2026 13:23:25 -0800 (PST)
+X-Received: by 2002:a05:620a:2995:b0:93f:43a4:a48c with SMTP id
+ af79cd13be357-949baa0640dmr6547010985a.45.1796073805244;
+        Mon, 30 Nov 2026 13:23:25 -0800 (PST)
 Received: from debian ([5.133.47.210])
         by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb88402ce9sm792580515e9.0.2026.11.30.13.23.20
+ 5b1f17b1804b1-4bb88402ce9sm792580515e9.0.2026.11.30.13.23.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:23:20 -0800 (PST)
+        Mon, 30 Nov 2026 13:23:24 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
@@ -162,60 +162,57 @@ Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org,
-        Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
-        Srinivas Kandagatla <srinivas.kandagatla@linaro.org>
-Subject: [PATCH v3 07/24] ASoC: codecs: wsa883x: add VI sense capture DAI
-Date: Mon, 30 Nov 2026 21:22:41 +0000
-Message-ID: <20261130212258.7376-8-srinivas.kandagatla@oss.qualcomm.com>
+        alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 09/24] ASoC: qcom: audioreach: add control link support to
+ graphs
+Date: Mon, 30 Nov 2026 21:22:43 +0000
+Message-ID: <20261130212258.7376-10-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Lv0HWXdc c=1 sm=1 tr=0 ts=6b0de94b cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX8juSHqZkdhlw
+ WluOzU4PzxheLZw7BR3x+p4A12+AdUwfOM0Ko+NCvhUtCuqQvylkTvMyoeiVWHz1Y5950Xm1zGX
+ 00U23SngiRlhYP9iEgmZgx3dmeVrrgs=
+X-Authority-Analysis: v=2.4 cv=edqo7LEH c=1 sm=1 tr=0 ts=6b0de94f cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=KKAkSRfTAAAA:8 a=oWCxSNl6vTUgLWVSTv0A:9 a=pJ04lnu7RYOZP9TFuWaZ:22
- a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-ORIG-GUID: lN3FJncGWeTwljJ91lpAZ9lrJxNO7TVx
-X-Proofpoint-GUID: lN3FJncGWeTwljJ91lpAZ9lrJxNO7TVx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX8kRPPpRx5NXI
- aGrF1Vr7G/4NO/4UtE8rg5LK+Br56ErstyjaR/EoeWKWtru0A7pLJG0+CrGMTkOSvo5SAG6Cik9
- 16MPrVM2LtcwnOpeHkeULB3YFmYAshQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX1pAYCxgqRGrq
- aLPX2a4GRc0IlK7erFdAF9bRg/aE5w2EUSV5zDvIGYbeR3Vb2vm65wRAy7I+TGucAMWwbcl923T
- QHbI6wCjXOb6qgcVWBFZvKCcFZbrE7b6Il4AdQe8qefOiwcM1pLkush8RYjO8bpd1rf4TK4bjoN
- wuaiAS0YJuZh0kCjGgXOKtgvRw5BPgrI0ih24t4vhkmsauUdDRDOGQVfi6ds49X8z+4zTQVpONl
- StYsq+h03chuykyjopM7o4Gn0Si0xlyS4SOGkRRm10sfZnRgiruTr1fvTf5Xdwz5Og90iQ1SIvC
- T+cXKSOkREgiUoQeHBO7/5Ffzm+Rbvf18mS96tB7tWnfvHygaYwnKZrre42y8KNevEmuODKHpi4
- lLIXPTB2hia+dYDldvCSx/JMFhvZ8oVUhDGzvzkEfql2ssZ0N2cLpD6uVMV9yfxl2czPQcA+QkD
- 8S01lOE2/c9bOgPTgyg==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
+ a=8-O9kgZlvKaYWh8tphcA:9 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfXwDdm1R/Kwey5
+ ME5W1Qf5B3R8vKgdfXthIoIFjlr18mp+B1n+/dLiazxb3rpEgdCJl2Apv+4f8bOKhoVpYH5HzkW
+ jZX3YorH/RaJQCLNd24tqfcUub2PJj49MVcl9Pkr1WIbDUlhc5k/RYOC9JDlwPeK+qAMXk+e2/u
+ OFsYJGQIf43jX0SBTwBl/UXcPna0myFLFvJfETGRmsIY1kg+9IrJ1n63ckObWo/bLsWwEyFZNur
+ OUsYlLx7lmffiv54sbouod5QhV6uLF582gmUk1paiOpbiGGDTKSkyiVO3fx2fL3NjWjZZnAVxx3
+ tHKIAOgWIx/e+cjdTL2i4HRS/E3YoYyPNtRiqBr54Fbll3BC2fnko+zwFg0rBoc56Po+BiGgb+d
+ x+RGeALYRyT9xYNmWQIRV/OYfEDhotHlH0pJcHMBYliYJ0DSpKXHZCyN3vCXDC1bLjbuzcB0x3O
+ gf/7kQsB/lpHrDGYSoA==
+X-Proofpoint-GUID: cLu-HCymC9DLqEK17_U-r-dc5ORjFU_H
+X-Proofpoint-ORIG-GUID: cLu-HCymC9DLqEK17_U-r-dc5ORjFU_H
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 bulkscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300086
+ clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
+ phishscore=0 spamscore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300086
 X-MailFrom: srinivas.kandagatla@oss.qualcomm.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: EGUYYX657GAUHKCVB2XHDBV4JBWTM4WU
-X-Message-ID-Hash: EGUYYX657GAUHKCVB2XHDBV4JBWTM4WU
-X-Mailman-Approved-At: Wed, 02 Dec 2026 10:34:15 +0000
+Message-ID-Hash: YLAKAI6JCFEGDXENGYECMJK2Y6AGIMER
+X-Message-ID-Hash: YLAKAI6JCFEGDXENGYECMJK2Y6AGIMER
+X-Mailman-Approved-At: Wed, 02 Dec 2026 10:34:16 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/EGUYYX657GAUHKCVB2XHDBV4JBWTM4WU/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YLAKAI6JCFEGDXENGYECMJK2Y6AGIMER/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -223,211 +220,469 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+The speaker protection modules exchange calibration state over a
+control link, which the topology describes but the driver never sends
+to the DSP.
 
-The speaker's VISENSE port carries the voltage and current sense data
-the ADSP speaker protection VI module needs, but it was described as
-a sink port alongside the playback ports and had no DAI, so nothing
-could capture from it.
+Parse the control link tokens into a per-subgraph list and add them to
+GRAPH_OPEN. Both subgraphs of a link usually declare it and the DSP
+rejects a duplicate, so send each pair once.
 
-Move VISENSE into the source port mask with its own dpn property,
-give it a capture DAI with its own ops and stream runtime, and skip
-it when wsa883x_hw_params() builds the playback port list so the two
-streams are configured independently.
-
-Each VISENSE frame word carries the voltage sense in its low half
-and the current sense in its high half, so this is a two channel
-port; a single channel mask would deliver only half the pair to the
-DSP. Matches what Qualcomm's own driver uses for both wsa883x and
-wsa884x.
-
-Also install a bus_config handler that programs SCP_HOST_CLK_DIV2 on
-the next-bank slot: wsa883x needs this to agree with the controller
-on the bus clock divider once a VI stream is enabled.
-
-Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@linaro.org>
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 ---
- sound/soc/codecs/wsa883x.c | 77 +++++++++++++++++++++++++++++++++++---
- 1 file changed, 71 insertions(+), 6 deletions(-)
+ include/uapi/sound/snd_ar_tokens.h |  11 +++
+ sound/soc/qcom/qdsp6/audioreach.c  |  90 +++++++++++++++++--
+ sound/soc/qcom/qdsp6/audioreach.h  |  18 ++++
+ sound/soc/qcom/qdsp6/q6apm.c       |   1 +
+ sound/soc/qcom/qdsp6/q6apm.h       |   1 +
+ sound/soc/qcom/qdsp6/topology.c    | 134 +++++++++++++++++++++++++++++
+ 6 files changed, 250 insertions(+), 5 deletions(-)
 
-diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
-index 64391d654a08..6de669288d6a 100644
---- a/sound/soc/codecs/wsa883x.c
-+++ b/sound/soc/codecs/wsa883x.c
-@@ -437,6 +437,8 @@
- #define WSA883X_VERSION_1_0 0
- #define WSA883X_VERSION_1_1 1
+diff --git a/include/uapi/sound/snd_ar_tokens.h b/include/uapi/sound/snd_ar_tokens.h
+index cf8ab6b85e34..7ab8e11ca5c2 100644
+--- a/include/uapi/sound/snd_ar_tokens.h
++++ b/include/uapi/sound/snd_ar_tokens.h
+@@ -234,6 +234,17 @@ enum ar_event_types {
+ #define AR_TKN_U32_SUB_GRAPH_DIRECTION		4
+ #define AR_TKN_U32_SUB_GRAPH_SCENARIO_ID	5
  
-+#define SWRS_SCP_HOST_CLK_DIV2_CTL_BANK(m)	(0xE0 + 0x10 * (m))
++/* Control Link Tokens */
++#define AR_TKN_U32_CONTROL_LINK_IID		50
++#define AR_TKN_U32_CONTROL_LINK_PEER1_MOD_IID	51
++#define AR_TKN_U32_CONTROL_LINK_PEER1_MOD_PORT_ID	52
++#define AR_TKN_U32_CONTROL_LINK_PEER2_MOD_IID	53
++#define AR_TKN_U32_CONTROL_LINK_PEER2_MOD_PORT_ID	54
++#define AR_TKN_U32_CONTROL_LINK_INTENT0		55
++#define AR_TKN_U32_CONTROL_LINK_INTENT1		56
++#define AR_TKN_U32_CONTROL_LINK_INTENT2		57
++#define AR_TKN_U32_CONTROL_LINK_INTENT3		58
 +
- #define WSA883X_MAX_SWR_PORTS   4
- #define WSA883X_RATES (SNDRV_PCM_RATE_8000 | SNDRV_PCM_RATE_16000 |\
- 			SNDRV_PCM_RATE_32000 | SNDRV_PCM_RATE_48000 |\
-@@ -468,8 +470,11 @@ struct wsa883x_priv {
- 	struct regulator *vdd;
- 	struct sdw_slave *slave;
- 	struct sdw_stream_config sconfig;
-+	struct sdw_stream_config vi_sconfig;
- 	struct sdw_stream_runtime *sruntime;
-+	struct sdw_stream_runtime *vi_sruntime;
- 	struct sdw_port_config port_config[WSA883X_MAX_SWR_PORTS];
-+	struct sdw_port_config vi_port_config;
- 	struct gpio_desc *sd_n;
- 	struct reset_control *sd_reset;
- 	bool port_prepared[WSA883X_MAX_SWR_PORTS];
-@@ -522,7 +527,7 @@ enum {
- static const struct soc_enum wsa_dev_mode_enum =
- 	SOC_ENUM_SINGLE_EXT(ARRAY_SIZE(wsa_dev_mode_text), wsa_dev_mode_text);
+ /* Container Tokens */
+ #define AR_TKN_U32_CONTAINER_INSTANCE_ID	100
+ #define AR_TKN_U32_CONTAINER_CAPABILITY_ID	101
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index aa1f4e296764..afa8e0159570 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -109,6 +109,26 @@ struct apm_mod_conn_list_params {
  
--/* 4 ports */
-+/* 3 sink ports, VISENSE is a source port */
- static struct sdw_dpn_prop wsa_sink_dpn_prop[WSA883X_MAX_SWR_PORTS] = {
- 	[WSA883X_PORT_DAC] = {
- 		.num = WSA883X_PORT_DAC + 1,
-@@ -548,14 +553,17 @@ static struct sdw_dpn_prop wsa_sink_dpn_prop[WSA883X_MAX_SWR_PORTS] = {
- 		.simple_ch_prep_sm = true,
- 		.read_only_wordlength = true,
- 	},
--	[WSA883X_PORT_VISENSE] = {
+ #define APM_MOD_CONN_PSIZE(p, n) ALIGN(struct_size(p, conn_obj, n), 8)
+ 
++/* Control Links */
++struct apm_control_link_obj {
++	u32 peer1_mod_inst_id;
++	u32 peer1_mod_port_id;
++	u32 peer2_mod_inst_id;
++	u32 peer2_mod_port_id;
++	u32 num_props;
++	struct apm_prop_data intent_data;
++	u32 num_intents;
++	u32 intent_id_list[MAX_INTENTS];
++} __packed;
++
++struct apm_mod_control_links_params {
++	struct apm_module_param_data param_data;
++	u32 num_ctrl_link_cfg;
++	struct apm_control_link_obj link_obj[];
++} __packed;
++
++#define APM_MOD_CTRL_LINK_PSIZE(p, n) ALIGN(struct_size(p, link_obj, n), 8)
++
+ struct apm_graph_open_params {
+ 	struct apm_cmd_header *cmd_header;
+ 	struct apm_sub_graph_params *sg_data;
+@@ -116,6 +136,7 @@ struct apm_graph_open_params {
+ 	struct apm_module_list_params *mod_list_data;
+ 	struct apm_prop_list_params *mod_prop_data;
+ 	struct apm_mod_conn_list_params *mod_conn_list_data;
++	struct apm_mod_control_links_params *mod_control_links_data;
+ } __packed;
+ 
+ struct apm_pcm_module_media_fmt_cmd {
+@@ -410,24 +431,26 @@ static void audioreach_populate_graph(struct q6apm *apm,
+ 				      const struct list_head *sg_list,
+ 				      int num_sub_graphs)
+ {
++	struct apm_mod_control_links_params *cl_data = open->mod_control_links_data;
+ 	struct apm_mod_conn_list_params *mc_data = open->mod_conn_list_data;
+ 	struct apm_module_list_params *ml_data = open->mod_list_data;
+ 	struct apm_prop_list_params *mp_data = open->mod_prop_data;
+ 	struct apm_container_params *c_data = open->cont_data;
+ 	struct apm_sub_graph_params *sg_data = open->sg_data;
+-	int ncontainer = 0, nmodule = 0, nconn = 0;
++	int ncontainer = 0, nmodule = 0, nconn = 0, nlink = 0;
+ 	struct apm_mod_prop_obj *module_prop_obj;
+ 	struct audioreach_container *container;
++	struct audioreach_control_link *clink;
++	struct apm_control_link_obj *clink_obj;
+ 	struct apm_module_conn_obj *conn_obj;
+ 	struct audioreach_module *module;
+ 	struct audioreach_sub_graph *sg;
+ 	struct apm_container_obj *cobj;
+ 	struct apm_mod_list_obj *mlobj;
+-	int i = 0;
++	int i = 0, j;
+ 
+ 	mlobj = &ml_data->mod_list_obj[0];
+ 
+-
+ 	if (info->dst_mod_inst_id && info->src_mod_inst_id) {
+ 		conn_obj = &mc_data->conn_obj[nconn];
+ 		conn_obj->src_mod_inst_id = info->src_mod_inst_id;
+@@ -442,6 +465,47 @@ static void audioreach_populate_graph(struct q6apm *apm,
+ 
+ 		apm_populate_sub_graph_config(sg_cfg, sg);
+ 
++		list_for_each_entry(clink, &sg->control_link_list, node) {
++			bool dup = false;
++			int k;
++
++			/* Both subgraphs usually declare the link, send it once */
++			for (k = 0; k < nlink; k++) {
++				struct apm_control_link_obj *o = &cl_data->link_obj[k];
++
++				if ((o->peer1_mod_inst_id == clink->peer1_mod_inst_id &&
++				     o->peer2_mod_inst_id == clink->peer2_mod_inst_id) ||
++				    (o->peer1_mod_inst_id == clink->peer2_mod_inst_id &&
++				     o->peer2_mod_inst_id == clink->peer1_mod_inst_id)) {
++					dup = true;
++					break;
++				}
++			}
++			if (dup)
++				continue;
++
++			clink_obj = &cl_data->link_obj[nlink++];
++			clink_obj->peer1_mod_inst_id = clink->peer1_mod_inst_id;
++			clink_obj->peer1_mod_port_id = clink->peer1_mod_port_id;
++			clink_obj->peer2_mod_inst_id = clink->peer2_mod_inst_id;
++			clink_obj->peer2_mod_port_id = clink->peer2_mod_port_id;
++			clink_obj->intent_data.prop_id = APM_MODULE_PROP_ID_CTRL_LINK_INTENT_LIST;
++			clink_obj->num_props = 1;
++			clink_obj->num_intents = 0;
++
++			/* Pack the intents that are set into a dense list */
++			for (j = 0; j < MAX_INTENTS; j++) {
++				if (clink->intent[j])
++					clink_obj->intent_id_list[clink_obj->num_intents++] =
++						clink->intent[j];
++			}
++
++			/* The list length itself is part of the property payload */
++			clink_obj->intent_data.prop_size =
++				sizeof(clink_obj->num_intents) +
++				clink_obj->num_intents * sizeof(clink_obj->intent_id_list[0]);
++		}
++
+ 		list_for_each_entry(container, &sg->container_list, node) {
+ 			cobj = &c_data->cont_obj[ncontainer];
+ 
+@@ -477,12 +541,16 @@ static void audioreach_populate_graph(struct q6apm *apm,
+ 			ncontainer++;
+ 		}
+ 	}
++
++	/* The dedupe above may have packed fewer links */
++	cl_data->num_ctrl_link_cfg = nlink;
+ }
+ 
+ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ 				 const struct audioreach_graph_info *info)
+ {
+-	int payload_size, sg_sz, cont_sz, ml_sz, mp_sz, mc_sz;
++	int payload_size, sg_sz, cl_sz, cont_sz, ml_sz, mp_sz, mc_sz;
++	struct apm_mod_control_links_params *clink_params;
+ 	struct apm_module_param_data  *param_data;
+ 	struct apm_container_params *cont_params;
+ 	struct audioreach_container *container;
+@@ -494,6 +562,7 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ 	struct audioreach_sub_graph *sgs;
+ 	struct apm_mod_list_obj *mlobj;
+ 	const struct list_head *sg_list;
++	int num_control_links = 0;
+ 	int num_connections = 0;
+ 	int num_containers = 0;
+ 	int num_sub_graphs = 0;
+@@ -511,6 +580,7 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ 
+ 	list_for_each_entry(sgs, sg_list, node) {
+ 		num_sub_graphs++;
++		num_control_links += sgs->num_control_links;
+ 		list_for_each_entry(container, &sgs->container_list, node) {
+ 			num_containers++;
+ 			num_modules += container->num_modules;
+@@ -526,13 +596,14 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ 	num_modules_list = num_containers;
+ 	sg_sz = APM_SUB_GRAPH_PSIZE(sg_params, num_sub_graphs);
+ 	cont_sz = APM_CONTAINER_PSIZE(cont_params, num_containers);
++	cl_sz = APM_MOD_CTRL_LINK_PSIZE(clink_params, num_control_links);
+ 
+ 	ml_sz = ALIGN(ml_sz, 8);
+ 
+ 	mp_sz = APM_MOD_PROP_PSIZE(mprop, num_modules);
+ 	mc_sz =	APM_MOD_CONN_PSIZE(mcon, num_connections);
+ 
+-	payload_size = sg_sz + cont_sz + ml_sz + mp_sz + mc_sz;
++	payload_size = sg_sz + cl_sz + cont_sz + ml_sz + mp_sz + mc_sz;
+ 	pkt = audioreach_alloc_apm_cmd_pkt(payload_size, APM_CMD_GRAPH_OPEN, 0);
+ 	if (IS_ERR(pkt))
+ 		return pkt;
+@@ -584,6 +655,15 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+ 	params.mod_conn_list_data->num_connections = num_connections;
+ 	p += mc_sz;
+ 
++	/* Control Links */
++	params.mod_control_links_data = p;
++	param_data = &params.mod_control_links_data->param_data;
++	param_data->module_instance_id = APM_MODULE_INSTANCE_ID;
++	param_data->param_id = APM_PARAM_ID_MODULE_CTRL_LINK_CFG;
++	param_data->param_size = cl_sz - APM_MODULE_PARAM_DATA_SIZE;
++	params.mod_control_links_data->num_ctrl_link_cfg = num_control_links;
++	p += cl_sz;
++
+ 	audioreach_populate_graph(apm, info, &params, sg_list, num_sub_graphs);
+ 
+ 	return pkt;
+diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
+index 0a50b9337738..0ea035fa630c 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.h
++++ b/sound/soc/qcom/qdsp6/audioreach.h
+@@ -171,6 +171,9 @@ struct apm_module_conn_obj {
+ 	uint32_t dst_mod_ip_port_id;
+ } __packed;
+ 
++#define APM_PARAM_ID_MODULE_CTRL_LINK_CFG	0x08001061
++#define APM_MODULE_PROP_ID_CTRL_LINK_INTENT_LIST	0x08001062
++
+ #define APM_PARAM_ID_GAIN			0x08001006
+ 
+ struct param_id_gain_cfg {
+@@ -893,6 +896,19 @@ struct audioreach_graph_info {
+ 	uint32_t dst_mod_ip_port_id;
+ };
+ 
++#define MAX_INTENTS 4
++
++struct audioreach_control_link {
++	uint32_t id;
++	uint32_t peer1_mod_inst_id;
++	uint32_t peer1_mod_port_id;
++	uint32_t peer2_mod_inst_id;
++	uint32_t peer2_mod_port_id;
++	uint32_t intent[MAX_INTENTS];
++	struct list_head node;
++	struct audioreach_sub_graph *sub_graph;
 +};
 +
-+static struct sdw_dpn_prop wsa_src_dpn_prop[] = {
-+	{
- 		.num = WSA883X_PORT_VISENSE + 1,
- 		.type = SDW_DPN_SIMPLE,
- 		.min_ch = 1,
- 		.max_ch = 2,
- 		.simple_ch_prep_sm = true,
- 		.read_only_wordlength = true,
--	}
-+	},
+ struct audioreach_sub_graph {
+ 	uint32_t sub_graph_id;
+ 	uint32_t perf_mode;
+@@ -903,6 +919,8 @@ struct audioreach_sub_graph {
+ 	struct audioreach_graph_info *info;
+ 	uint32_t num_containers;
+ 	struct list_head container_list;
++	uint32_t num_control_links;
++	struct list_head control_link_list;
  };
  
- static const struct sdw_port_config wsa883x_pconfig[WSA883X_MAX_SWR_PORTS] = {
-@@ -1125,8 +1133,16 @@ static int wsa883x_port_prep(struct sdw_slave *slave,
- 	return 0;
+ struct audioreach_container {
+diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
+index 4cb597d737b1..968fb7898aa4 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.c
++++ b/sound/soc/qcom/qdsp6/q6apm.c
+@@ -900,6 +900,7 @@ static int apm_probe(gpr_device_t *gdev)
+ 	idr_init(&apm->graph_info_idr);
+ 	idr_init(&apm->sub_graphs_idr);
+ 	idr_init(&apm->containers_idr);
++	idr_init(&apm->control_links_idr);
+ 
+ 	idr_init(&apm->modules_idr);
+ 
+diff --git a/sound/soc/qcom/qdsp6/q6apm.h b/sound/soc/qcom/qdsp6/q6apm.h
+index 9092359ccf90..96409075b294 100644
+--- a/sound/soc/qcom/qdsp6/q6apm.h
++++ b/sound/soc/qcom/qdsp6/q6apm.h
+@@ -67,6 +67,7 @@ struct q6apm {
+ 	struct idr graph_info_idr;
+ 	struct idr sub_graphs_idr;
+ 	struct idr containers_idr;
++	struct idr control_links_idr;
+ 	struct idr modules_idr;
+ };
+ 
+diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
+index aa2ab2b058d0..5dd7f2c51d5c 100644
+--- a/sound/soc/qcom/qdsp6/topology.c
++++ b/sound/soc/qcom/qdsp6/topology.c
+@@ -97,6 +97,7 @@ static struct audioreach_sub_graph *audioreach_tplg_alloc_sub_graph(struct q6apm
+ 		return ERR_PTR(-ENOMEM);
+ 
+ 	INIT_LIST_HEAD(&sg->container_list);
++	INIT_LIST_HEAD(&sg->control_link_list);
+ 
+ 	mutex_lock(&apm->lock);
+ 	ret = idr_alloc_u32(&apm->sub_graphs_idr, sg, &sub_graph_id, sub_graph_id, GFP_KERNEL);
+@@ -113,6 +114,51 @@ static struct audioreach_sub_graph *audioreach_tplg_alloc_sub_graph(struct q6apm
+ 	return sg;
  }
  
-+static int wsa883x_bus_config(struct sdw_slave *slave,
-+			      struct sdw_bus_params *params)
++static struct audioreach_control_link *audioreach_tplg_alloc_control_link(struct q6apm *apm,
++							    struct audioreach_sub_graph *sg,
++							    uint32_t control_link_id,
++							    bool *found)
 +{
-+	sdw_write(slave, SWRS_SCP_HOST_CLK_DIV2_CTL_BANK(params->next_bank), 0x01);
-+	return 0;
++	struct audioreach_control_link *link;
++	int ret;
++
++	if (!control_link_id)
++		return ERR_PTR(-EINVAL);
++
++	mutex_lock(&apm->lock);
++	link = idr_find(&apm->control_links_idr, control_link_id);
++	mutex_unlock(&apm->lock);
++
++	if (link) {
++		*found = true;
++		return link;
++	}
++	*found = false;
++
++	link = kzalloc_obj(*link);
++	if (!link)
++		return ERR_PTR(-ENOMEM);
++
++	mutex_lock(&apm->lock);
++	ret = idr_alloc_u32(&apm->control_links_idr, link, &control_link_id, control_link_id,
++			    GFP_KERNEL);
++	mutex_unlock(&apm->lock);
++
++	if (ret < 0) {
++		dev_err(apm->dev, "Failed to allocate Control Link ID (%x)\n", control_link_id);
++		kfree(link);
++		return ERR_PTR(ret);
++	}
++
++	link->id = control_link_id;
++	link->sub_graph = sg;
++	/* add to control link list */
++	list_add_tail(&link->node, &sg->control_link_list);
++	sg->num_control_links++;
++
++	return link;
 +}
 +
- static const struct sdw_slave_ops wsa883x_slave_ops = {
- 	.update_status = wsa883x_update_status,
-+	.bus_config = wsa883x_bus_config,
- 	.port_prep = wsa883x_port_prep,
- };
+ static struct audioreach_container *audioreach_tplg_alloc_container(struct q6apm *apm,
+ 							    struct audioreach_sub_graph *sg,
+ 							    uint32_t container_id,
+@@ -348,6 +394,85 @@ audioreach_get_module_priv_data(const struct snd_soc_tplg_private *private)
+ 	return NULL;
+ }
  
-@@ -1335,6 +1351,25 @@ static const struct snd_soc_component_driver wsa883x_component_drv = {
- 	.num_dapm_routes = ARRAY_SIZE(wsa883x_audio_map),
- };
- 
-+static int wsa883x_vi_hw_params(struct snd_pcm_substream *substream,
-+				struct snd_pcm_hw_params *params,
-+				struct snd_soc_dai *dai)
++static void audioreach_parse_control_link_tokens(struct q6apm *apm,
++						 struct audioreach_control_link *link,
++						 const struct snd_soc_tplg_vendor_array *cl_array)
 +{
-+	struct wsa883x_priv *wsa883x = dev_get_drvdata(dai->dev);
++	const struct snd_soc_tplg_vendor_value_elem *cl_elem = cl_array->value;
++	int tkn_count = 0;
 +
-+	wsa883x->vi_port_config = wsa883x_pconfig[WSA883X_PORT_VISENSE];
-+	wsa883x->vi_sconfig.frame_rate = params_rate(params);
-+	/* VISENSE carries the V and I sense pair */
-+	wsa883x->vi_sconfig.ch_count = 2;
-+	wsa883x->vi_sconfig.bps = 1;
-+	wsa883x->vi_sconfig.type = SDW_STREAM_PDM;
-+	wsa883x->vi_sconfig.direction = SDW_DATA_DIR_TX;
-+
-+	return sdw_stream_add_slave(wsa883x->slave, &wsa883x->vi_sconfig,
-+				    &wsa883x->vi_port_config, 1,
-+				    wsa883x->vi_sruntime);
++	while (tkn_count <= (le32_to_cpu(cl_array->num_elems) - 1)) {
++		switch (le32_to_cpu(cl_elem->token)) {
++		case AR_TKN_U32_CONTROL_LINK_IID:
++			link->id = le32_to_cpu(cl_elem->value);
++			break;
++		case AR_TKN_U32_CONTROL_LINK_PEER1_MOD_IID:
++			link->peer1_mod_inst_id = le32_to_cpu(cl_elem->value);
++			break;
++		case AR_TKN_U32_CONTROL_LINK_PEER1_MOD_PORT_ID:
++			link->peer1_mod_port_id = le32_to_cpu(cl_elem->value);
++			break;
++		case AR_TKN_U32_CONTROL_LINK_PEER2_MOD_IID:
++			link->peer2_mod_inst_id = le32_to_cpu(cl_elem->value);
++			break;
++		case AR_TKN_U32_CONTROL_LINK_PEER2_MOD_PORT_ID:
++			link->peer2_mod_port_id = le32_to_cpu(cl_elem->value);
++			break;
++		case AR_TKN_U32_CONTROL_LINK_INTENT0:
++			link->intent[0] = le32_to_cpu(cl_elem->value);
++			break;
++		case AR_TKN_U32_CONTROL_LINK_INTENT1:
++			link->intent[1] = le32_to_cpu(cl_elem->value);
++			break;
++		case AR_TKN_U32_CONTROL_LINK_INTENT2:
++			link->intent[2] = le32_to_cpu(cl_elem->value);
++			break;
++		case AR_TKN_U32_CONTROL_LINK_INTENT3:
++			link->intent[3] = le32_to_cpu(cl_elem->value);
++			break;
++		default:
++			dev_err(apm->dev, "Not a valid token %d for control link graph\n",
++				le32_to_cpu(cl_elem->token));
++			break;
++		}
++		tkn_count++;
++		cl_elem++;
++	}
 +}
 +
- static int wsa883x_hw_params(struct snd_pcm_substream *substream,
- 			     struct snd_pcm_hw_params *params,
- 			     struct snd_soc_dai *dai)
-@@ -1344,6 +1379,9 @@ static int wsa883x_hw_params(struct snd_pcm_substream *substream,
- 
- 	wsa883x->active_ports = 0;
- 	for (i = 0; i < WSA883X_MAX_SWR_PORTS; i++) {
-+		/* VISENSE is driven by the separate VI capture DAI */
-+		if (i == WSA883X_PORT_VISENSE)
-+			continue;
- 		if (!wsa883x->port_enable[i])
- 			continue;
- 
-@@ -1363,7 +1401,10 @@ static int wsa883x_hw_free(struct snd_pcm_substream *substream,
- {
- 	struct wsa883x_priv *wsa883x = dev_get_drvdata(dai->dev);
- 
--	sdw_stream_remove_slave(wsa883x->slave, wsa883x->sruntime);
-+	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
-+		sdw_stream_remove_slave(wsa883x->slave, wsa883x->vi_sruntime);
-+	else
-+		sdw_stream_remove_slave(wsa883x->slave, wsa883x->sruntime);
- 
- 	return 0;
- }
-@@ -1373,7 +1414,10 @@ static int wsa883x_set_sdw_stream(struct snd_soc_dai *dai,
- {
- 	struct wsa883x_priv *wsa883x = dev_get_drvdata(dai->dev);
- 
--	wsa883x->sruntime = stream;
-+	if (direction == SNDRV_PCM_STREAM_CAPTURE)
-+		wsa883x->vi_sruntime = stream;
-+	else
-+		wsa883x->sruntime = stream;
- 
- 	return 0;
- }
-@@ -1401,6 +1445,12 @@ static int wsa883x_digital_mute(struct snd_soc_dai *dai, int mute, int stream)
- 	return 0;
- }
- 
-+static const struct snd_soc_dai_ops wsa883x_vi_dai_ops = {
-+	.hw_params = wsa883x_vi_hw_params,
-+	.hw_free = wsa883x_hw_free,
-+	.set_stream = wsa883x_set_sdw_stream,
-+};
++static void audioreach_parse_cl_tokens(struct q6apm *apm, struct audioreach_sub_graph *sg,
++				       const struct snd_soc_tplg_private *private)
++{
++	const struct snd_soc_tplg_vendor_value_elem *cl_elem;
++	const struct snd_soc_tplg_vendor_array *cl_array;
++	struct audioreach_control_link *link;
++	int link_id, tkn_count, sz;
++	bool found = false;
 +
- static const struct snd_soc_dai_ops wsa883x_dai_ops = {
- 	.hw_params = wsa883x_hw_params,
- 	.hw_free = wsa883x_hw_free,
-@@ -1423,6 +1473,19 @@ static struct snd_soc_dai_driver wsa883x_dais[] = {
- 		},
- 		.ops = &wsa883x_dai_ops,
- 	},
-+	{
-+		.name = "VI",
-+		.capture = {
-+			.stream_name = "VI Capture",
-+			.rates = WSA883X_RATES | WSA883X_FRAC_RATES,
-+			.formats = WSA883X_FORMATS,
-+			.rate_min = 8000,
-+			.rate_max = 352800,
-+			.channels_min = 1,
-+			.channels_max = 2,
-+		},
-+		.ops = &wsa883x_vi_dai_ops,
-+	},
- };
++	for (sz = 0; sz < le32_to_cpu(private->size);) {
++		cl_array = (struct snd_soc_tplg_vendor_array *)((u8 *)private->array + sz);
++		cl_elem = cl_array->value;
++		sz = sz + le32_to_cpu(cl_array->size);
++		tkn_count = 0;
++
++		/* Module config blobs are not token tuples, stop here */
++		if (le32_to_cpu(cl_array->type) == SND_SOC_AR_TPLG_MODULE_CFG_TYPE)
++			break;
++
++		while (tkn_count <= (le32_to_cpu(cl_array->num_elems) - 1)) {
++			if (le32_to_cpu(cl_elem->token) == AR_TKN_U32_CONTROL_LINK_IID) {
++				link_id = le32_to_cpu(cl_elem->value);
++				link = audioreach_tplg_alloc_control_link(apm, sg, link_id, &found);
++				/* Skip on error or already parsed control link data */
++				if (!IS_ERR(link) && !found)
++					audioreach_parse_control_link_tokens(apm, link, cl_array);
++			}
++			tkn_count++;
++			cl_elem++;
++		}
++	}
++}
++
+ static struct audioreach_sub_graph *audioreach_parse_sg_tokens(struct q6apm *apm,
+ 							       const struct snd_soc_tplg_private *private)
+ {
+@@ -617,6 +742,8 @@ static int audioreach_widget_load_module_common(struct snd_soc_component *compon
+ 	if (IS_ERR(sg))
+ 		return PTR_ERR(sg);
  
- static int wsa883x_get_temp(struct wsa883x_priv *wsa883x, long *temp)
-@@ -1636,9 +1699,11 @@ static int wsa883x_probe(struct sdw_slave *pdev,
- 					WSA883X_MAX_SWR_PORTS))
- 		dev_dbg(dev, "Static Port mapping not specified\n");
++	audioreach_parse_cl_tokens(apm, sg, &tplg_w->priv);
++
+ 	cont = audioreach_parse_cont_tokens(apm, sg, &tplg_w->priv);
+ 	if (IS_ERR(cont))
+ 		return PTR_ERR(cont);
+@@ -1108,6 +1235,13 @@ static int audioreach_widget_unload(struct snd_soc_component *scomp,
+ 		/* check if there are no more containers in the sub graph and remove it */
+ 		if (list_empty(&sg->container_list)) {
+ 			struct audioreach_graph_info *info = sg->info;
++			struct audioreach_control_link *link, *tmp;
++
++			list_for_each_entry_safe(link, tmp, &sg->control_link_list, node) {
++				idr_remove(&apm->control_links_idr, link->id);
++				list_del(&link->node);
++				kfree(link);
++			}
  
--	pdev->prop.sink_ports = GENMASK(WSA883X_MAX_SWR_PORTS - 1, 0);
-+	pdev->prop.sink_ports = GENMASK(WSA883X_PORT_BOOST, 0);
-+	pdev->prop.source_ports = BIT(WSA883X_PORT_VISENSE);
- 	pdev->prop.simple_clk_stop_capable = true;
- 	pdev->prop.sink_dpn_prop = wsa_sink_dpn_prop;
-+	pdev->prop.src_dpn_prop = wsa_src_dpn_prop;
- 	pdev->prop.scp_int1_mask = SDW_SCP_INT1_BUS_CLASH | SDW_SCP_INT1_PARITY;
- 
- 	wsa883x_reset_deassert(wsa883x);
+ 			idr_remove(&apm->sub_graphs_idr, sg->sub_graph_id);
+ 			list_del(&sg->node);
 -- 
 2.53.0
 
