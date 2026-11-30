@@ -2,35 +2,35 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B3C606A333
-	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F572606A33C
+	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=IYfx0r3Q;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XHW4+nKk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eFqH1+jU
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=g6Hyl6M1;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y9jeGLfg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K0LPbzTj
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 076A360386;
-	Wed,  2 Dec 2026 11:45:00 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 076A360386
+	by alsa0.perex.cz (Postfix) with ESMTPS id 15E0260304;
+	Wed,  2 Dec 2026 11:45:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 15E0260304
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796208310;
-	bh=VufeQ8ZPoAff0aW0RxEji1A/CmEdT4bgTRxco95zjeM=;
+	s=default; t=1796208325;
+	bh=UV7miRm0cQ7Ca5lmuvZwM+B6Qm3HUwsuVmQZfzCwWlo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=IYfx0r3QcrRLB/TJKW19AM3B2lWoTBAyb0vDJj6m/MyaLIALK2vAV2HaN1zKneRHd
-	 PMvo0qnDgu9GbypC/DEEfR/h8ZL+ibBw82KSL8xUURaReDwO830L+EifFWXNudjZrp
-	 oTiHZs67h10Jajgv9XZVrFQ2tSCkrUHcI2uXANRc=
+	b=g6Hyl6M1XzD5sAjZ5qaw9jDMA+21OV5CPYNa5hCw5wzkyyRQdido5ufzsxBoCtmgR
+	 J1sRFo2e1Ri7myXLyF5OvX1ZdzB+LtzM+bW/x3MRlemeycaj/NRNiy5Af+/+Zfyvvm
+	 xaBUiFDgTYwQtSHonLSSIkS/WPjLkPg5E+ra6a5A=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5F745F89927; Wed,  2 Dec 2026 11:36:03 +0100 (CET)
+	id 118C1F8993E; Wed,  2 Dec 2026 11:36:09 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 5A51FF89923;
-	Wed,  2 Dec 2026 11:36:03 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 9683AF80C90;
+	Wed,  2 Dec 2026 11:36:08 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DAA8EF80557; Mon, 30 Nov 2026 22:23:24 +0100 (CET)
+	id 5FD0FF80525; Mon, 30 Nov 2026 22:23:26 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -41,27 +41,27 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	version=4.0.1
 Authentication-Results: alsa1.perex.cz;
  arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796073802;
-	b=T+VjPuhTE442NzCrCvXXiUJuXtW4rkV9PZ3ubS5QWvCMj80CEvbDGb5ZsxzGKBq7rSFp
-	 YTwr/+HB44bRAPvurOdVDZalSpufpBJJLOcJ/+N91AqWnz43g4SoCXJUHSPZZoqqQNaId
-	 gBb9/Lr4ZKTu4jW49pJpjK9fgNJzpk9zXs2AkCJ6TMVhHKew20LeKIosH1P/IzDokkFXg
-	 PD86h4YnwO7zwtl+hUshPQQB31PXpnmUPnCQXFgCQE8T7OHNA3PrqR5Wctn9D7JZEyoDh
-	 nU9xpNigEDUAYlOGz/MssCXVxj5FSKbtFXW3gC3opbIYI217tElccRS6VBNwK2pZwnw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796073804;
+	b=OGTlFFmJIdNXBuqYJp1wHkNdsa9F2I25e+mrL9Rg5o5KhuP7JRl4+aPmRNp/yhWd8tvc
+	 Atdi6OEjkqOIuwOVcj6bCju+2udUTVfpge8F6m0Mi/1YWQyvYL0FOJUJSLLlN35xti99Q
+	 o0h6KNDaOTXibM0AhMLiOE0lh0BrFasXTn6Lnh7hPzp0bvTDOnlFmLbJTnLXzY9KFfBQW
+	 6KwxyNuJepDcYNIH9pKvPyDgAFL/ksjhNwdKU5cKRJnwnGK2bdFBw29eEtBW6yEeBYkck
+	 774+ganrqXDQ7iaoIeRrcDov1oXLolb2Blyh5C8HxY9DKqCo02BpSB4rKkcv8cpLRBw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796073802;
+	c=relaxed/simple; t=1796073804;
 	h=DKIM-Signature:DKIM-Signature:From:To:Subject:Date:Message-ID:
 	 MIME-Version;
-	bh=VufeQ8ZPoAff0aW0RxEji1A/CmEdT4bgTRxco95zjeM=;
-	b=jkvMc0AU/GxdcPogO3Jyc6od4+WYq20M9jBEFJZTnGSri+HSec5wACe4yZFNWGuVkgPG
-	 LKMJxNwOgmSgZXzfuuzLYvSBjz4mqTfuGJlwr5K9uDvIDmXmtzGDw087qjv+vzKjaFoO8
-	 u37k4LpzVU2ey081tD942ZiChr7U7EF1AYUUdiaVXPAgz/dEjPZYy5xSGMXxG6tm3DyRm
-	 ueyFM18Me9GxG4z9rCcqPdOiXOr1er6C5nosK3kvbE9cuvd98pqsJIXd3CkrdREiXSgvD
-	 +S5823b5oww4+MTCfl9PWWQqYns4UwRbuzHpPaquoXbOlxebFjLRzZGf9rjqN3onpWw==
+	bh=UV7miRm0cQ7Ca5lmuvZwM+B6Qm3HUwsuVmQZfzCwWlo=;
+	b=eyGiGRydrblUlGAv5oLyrpceC5aBLJ9m7QPzlYq0j7+S5EmHLHRE9KVsDcKyKcOlBgye
+	 Nl6gcTpNHYBscP84LIBkrfgw3IATCkRgTCU9uaLHCDVLu4WwKDeqPnY7iADpPXJ/NO3Jj
+	 76Z6Mfp06eyn0x41zqZdTWogxszDEuWWizjzFiwaW9khdt0OSzmkxKQfF57SrTGLbf5E0
+	 4nvcPVvq5nSmDj3W5td0FZAKM/SGIyDBl3L+zyYVGlIQzv9kUGuie953XuK8yQC2XqQaT
+	 1xiyJHHTSpZmum7fkSmzIg1OD9M1eq8iyw3puBNYQC38+8HVrHinf+w3khH03hkP5fA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256
- header.s=qcppdkim1 header.b=XHW4+nKk;
+ header.s=qcppdkim1 header.b=Y9jeGLfg;
 	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=eFqH1+jU;
+ header.a=rsa-sha256 header.s=google header.b=K0LPbzTj;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
@@ -69,85 +69,85 @@ Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id A7B14F800D2
-	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 22:23:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A7B14F800D2
+	by alsa1.perex.cz (Postfix) with ESMTPS id 8A56AF8021D
+	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 22:23:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8A56AF8021D
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256
- header.s=qcppdkim1 header.b=XHW4+nKk;
+ header.s=qcppdkim1 header.b=Y9jeGLfg;
 	dkim=pass (2048-bit key,
  unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=eFqH1+jU
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+ header.a=rsa-sha256 header.s=google header.b=K0LPbzTj
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
 	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AUKQEJp2820238
-	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 21:23:18 GMT
+ 6AUKwV5b3812116
+	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 21:23:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=6BUjM7PFD4z
-	SOFXwpxgmxutlJh+zRMdOmosnlcufcqA=; b=XHW4+nKkGQh8GZTQYI7PGxUs/Jo
-	m938RhbiP1Q//W1PtdpzDe081ebgcj0R/wyYEr1/Y7fBDm4JnGuYawIlpmXbwDeu
-	znoa1UIxYUqVR7DWvsiNFoO7bGHJfBPxQ4hN0VUouy1GpiHic8itmIbXr3Rk3kU5
-	zZWWwbwO45YfaDsycqZMSRVivM2+cnHOGScoTNAlNTv7emxuyR1Gm2bWmDfkLX+d
-	8NIHZHN3XLJTs4vPK5f0iY+VIUGVrXjgS5nq4/VZhlW/hcfXZSR/e0/VsMGNebtk
-	tVhGHgaYuLkCGD51e7sgbRSSimG+nSH/5qVHbwN1ZriOwYBpKHH5uZDEDLA==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Vj6W0qz0lVq
+	cEFgFOyaDJXDvnQ++m4swtMz3IhnTtyc=; b=Y9jeGLfgVPrVwLkuZoDPYGSYOj5
+	/6n1ct6B5PQWb3R3pWaxEWxF4MHf/y1DlIWt8iFRk0s/uG+3knguhIpGPzd78gLD
+	hc3MmhgrWuRXDqEeh7qMYGQ5dpKmPp6VY0vEuIWXKP/93iQLQjPUpFkA7hkFceWT
+	i5TghmvF1bHBm8DMRV2qxHVv5rw08cG1ym5yo3cmZeAjYaa9XyM9KYrtqE4BIIkV
+	lP7k7oRqTr2zuTW/dGhC/Y5yKlCSDJiwal1QqYKbLgiJrlU8plH4zSday9MwzB9H
+	7ZwNJUsQn4vDF3kqchatNAHQAb/0m4W0O0pLg+HDFOCCN+NtD+lAP8leb5g==
 Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
  [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j972dtpmb-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbg2hx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 21:23:18 +0000 (GMT)
+	for <alsa-devel@alsa-project.org>; Mon, 30 Nov 2026 21:23:21 +0000 (GMT)
 Received: by mail-qk1-f200.google.com with SMTP id
- af79cd13be357-949b0d322fcso171354285a.2
+ af79cd13be357-9495c71055bso1088903985a.2
         for <alsa-devel@alsa-project.org>;
- Mon, 30 Nov 2026 13:23:18 -0800 (PST)
+ Mon, 30 Nov 2026 13:23:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796073798; x=1796678598;
+        d=oss.qualcomm.com; s=google; t=1796073801; x=1796678601;
  darn=alsa-project.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6BUjM7PFD4zSOFXwpxgmxutlJh+zRMdOmosnlcufcqA=;
-        b=eFqH1+jU3ts937wWrrMq0Y2zOp2wedfRCeTNoWx0iWd2X2R5GmCNf1HrEEBBxGanDp
-         AjXohm7N67DYpbQcnSpyya4iv+RlE7pU/688YlzebiIP7jivuuuaz+WD4ZJnT6DJJsGt
-         X397KPXFoFBV7Qve66TWsJmaINvtpwEYwAu7byGtekCsGy+e+C+VtQjNKEmjV/NOJibm
-         xDiihF+JMzX/2TOQHQtHkFqZm0uGLuBVPK4K4vdKFXzIgr2NM7/LqbT/0aqIzQ2a3nE5
-         3PtWA1R7fXKFxXk4poJVxqP3h/vzjLH6AHHaHF0gR1rdduiz8kTTzgAK8KHAiKvnO10D
-         UsHw==
+        bh=Vj6W0qz0lVqcEFgFOyaDJXDvnQ++m4swtMz3IhnTtyc=;
+        b=K0LPbzTjgalY51KKsDX6C54c39IwfWfUXJXPH7Viv6VuBDYH/A8ElTI5qo/N2EcsBM
+         EBWwb7lPRBZWa5Y65vEHXc67BmFsJ4A/dlkrBN4IFYNW3W/0w8LT3sdG2i2bWE1cj7Qs
+         sn3x2kVue24G7C+sKyEdZOkCu2mxollE6evZvx/XetpwJhouizIrJvjO27ZINk/H0ja0
+         9Y7D9x46aFdTErbq/xcZLCTOQHaCHKB2KMcDqSQkCDIEaLds8Z+hZqGCntZ+AqjztMKt
+         ev4BolNaVs9ABWc0+fSFH6N5kR6DRxn53qnbnAMlwXm2G5R7+gWtHkKipNu9cnMj0l6G
+         Gnkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796073798; x=1796678598;
+        d=1e100.net; s=20260707; t=1796073801; x=1796678601;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6BUjM7PFD4zSOFXwpxgmxutlJh+zRMdOmosnlcufcqA=;
-        b=F2TAtVmu8uqtMYnv3Vm1Gj31zrmxX5QCD8+z53sOWTLjIB1uyge9HskH9hjBoOAR7K
-         2DubYr1TgQJDR/C8pUXDXLMJgY4aefCl2cIWvO7y6S33gboO3VDxRXnID80PuYQBn/9a
-         8uASoh7+4lReI9s0dUlVtr3PB2FFLos9r8b/nV+y+tu8uCnspmlvCmC3keq43OA/s/vS
-         VsH+Nid2+e2IT3OCu4KlOvzGdBRQbvkSo/N1ucMOLFLgSwBlngB2egx0kK9ASaAXQ4Ge
-         XFlgg4voXZLNZLBYIckpknSlc+ZYYoVBt5Anlq7rWAmhGhfpghQrPaCZztN7myQDT0rm
-         7RJQ==
+        bh=Vj6W0qz0lVqcEFgFOyaDJXDvnQ++m4swtMz3IhnTtyc=;
+        b=q85qyNAAmagYlFFQV4x7UwcNWEXxjy8KoHhCG+aF5q2KPLayWKPPP8Fw8G/2SpHYJS
+         zJxq98XjI2PN+P+DfpIsHzMhplX57cd/FDvDAyqNERfJqQ89XQNJoR0Egtk6jY5JvHB8
+         IhqTQ4L/uIkmpO9Lvei99SXPo1kii8XQDz8946k3aEMiOls5S7nBTZq/c0wmIbP9s5hJ
+         OYR6dEXdkAQizHfw8X3GeuiU4I89MqmRaVx+szBg54J1Jrf38SRWgYugG/clWJV/xtmH
+         kiMoj3NVr8bPuXP4qsWzl0SuMs97Vvf0SLdiEC6uFwR2XJ9CH650bjNTc8g14Dnv438h
+         n5yQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFykLBcOf3xLOZJ9cIj+kqcTRJ3D9xRDBmHsOZPmEFMwvRPmph6MZgpElyU31YDlsqgcugrmnoQYfyo@alsa-project.org
-X-Gm-Message-State: APuU4Z/HKy4cUj7I1CjoSKupw4AF7znLaBdHz1HjoXk9Koh/Y8GJye79
-	DsBIRsnfASb/vuQnlbnV2TrPij5JHMYwwXf1O5mhCr8AhEfga3yKiJXoi6aWjTot7Trgz9dXL/c
-	eMNvq8AI6z4sJNXcAQs6pCVZ+9dMYOaQNfZi7lVBhCr18EHqKqGNImHmnqkuA77qdJQ==
-X-Gm-Gg: AZFdTZdPk4buLrwBy3qRIJxqbRUVquXjgNNEjoogf7wszPHGig/xOt61JaE0RqocZKu
-	up3fsvuJIcbnVZcz5bhxzmJKgl63lKjhqTVWpWxroB5mdjUKtMxXvJYITIsKlJ/yJbTReogNBHI
-	znDX0Rr6wr5H1X34gEdxvlC0TMhqffHheidNVO3Q2xGYEu/dz3DJ30y20n8PL1V3Rze7o3F5Do6
-	XrrS9/3lyxqDLCGXQFJt6Q1WQt/g5+14WtL4TNuRmxv56iTAjCvRuWZtu+CzriRG948zN7U36+e
-	cDYXFv9PGzTT4KXnt9pxsH1AXFc4HmcOmh1MjXYA4laQULauveAxM2LbvXpW34J566WvaDO1Rjd
-	uP13cl15UZDo4dLVj79ZLB3NPyctZT1ylxOX/NKlv8+zD0Exn41baR6wQikHfaOHl
-X-Received: by 2002:a05:620a:2b8a:b0:947:b201:faba with SMTP id
- af79cd13be357-949bab0eea6mr6215050385a.66.1796073797559;
-        Mon, 30 Nov 2026 13:23:17 -0800 (PST)
-X-Received: by 2002:a05:620a:2b8a:b0:947:b201:faba with SMTP id
- af79cd13be357-949bab0eea6mr6215044885a.66.1796073796864;
-        Mon, 30 Nov 2026 13:23:16 -0800 (PST)
+ AL+hErEblv3+TdeZJn+MFwNsChFSETIGNXY8J7rMCj0b1Ugug/5YVt8HojvEY1au2UMvYveUbkBEKScFR11o@alsa-project.org
+X-Gm-Message-State: APuU4Z9JDeRd7pNELNd6SkVAVHq/XGx7z873U6IPZV0iojXnRX1eGxfU
+	oGOnxCkA/FLt5WTjLsM79v9aZNNX8mBmPESP5D4wxWvD2pTi9S8DOs4Gp0B2xsEeU6o/7zuH7dB
+	COinSp/yuZ88DDAOy+TUXvTlwpJAIlKrX73zLKX3ZT+trTuu4WV/KdAhAGijLI/FMoQ==
+X-Gm-Gg: AZFdTZdm1lTfc7koN0cTqq6Czsg9DK/jVSTZ1e0coJdTCPJcfrsGSApDknPzOb9i1kM
+	gZFCmxisflZWhc0y/gE2rbvQBZxwYT7Pu1bXkDn7yuwpZKbsDq7aecN2Vx0YUu8Ygfi1aZ7GmIR
+	HGjM5toz8UXqN3DnI/p3ThnmgHPDIAoQPKy42mYNK3hcIzwht8i0bDEA81evasf0Ny30lxYH5JF
+	kqgLW5pmFHJMia2XRevimGjbcWq0sJzKBPAJKTJU+RnkMWzmSlBda5hlzULBfkJV4GeAgHsFRIb
+	NW/dEP2PKgPD4Jz8pbq8Kz4yrghZChhyMBoKxMqOKtAPh2wxKAvzj/noWbz1wyIOTwnVj6Vq5YV
+	4BO5ql5PJO9bKRIFMkOdcN6ezW1dLijd6Fi3iCf5Y1EFdIdLTkcGYEeMmPHCb27pP
+X-Received: by 2002:a05:620a:3726:b0:949:66eb:77eb with SMTP id
+ af79cd13be357-949ba827b33mr6464580185a.10.1796073800499;
+        Mon, 30 Nov 2026 13:23:20 -0800 (PST)
+X-Received: by 2002:a05:620a:3726:b0:949:66eb:77eb with SMTP id
+ af79cd13be357-949ba827b33mr6464573885a.10.1796073800039;
+        Mon, 30 Nov 2026 13:23:20 -0800 (PST)
 Received: from debian ([5.133.47.210])
         by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb88402ce9sm792580515e9.0.2026.11.30.13.23.14
+ 5b1f17b1804b1-4bb88402ce9sm792580515e9.0.2026.11.30.13.23.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:23:16 -0800 (PST)
+        Mon, 30 Nov 2026 13:23:19 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
@@ -162,57 +162,58 @@ Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 04/24] ASoC: qcom: sdw: add per-direction stream runtimes
- for multi_direction links
-Date: Mon, 30 Nov 2026 21:22:38 +0000
-Message-ID: <20261130212258.7376-5-srinivas.kandagatla@oss.qualcomm.com>
+        alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org,
+        Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Subject: [PATCH v3 06/24] ASoC: codecs: wsa884x: add VI sense capture DAI
+Date: Mon, 30 Nov 2026 21:22:40 +0000
+Message-ID: <20261130212258.7376-7-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261130212258.7376-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: jXMPqgkQwgHFq6dJA41iUxbUVkB1Kdr3
-X-Proofpoint-GUID: jXMPqgkQwgHFq6dJA41iUxbUVkB1Kdr3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX57t7bv0mVF3O
- HXpBPM0O7f+jPS6Xmpnd8DXiCg09FS33L2dPFuQCwLbcIQxij5iDHupjPVf3CG4fWD8DL2R8Ir4
- n1FYu97bKeuFm/Ni7QdBmV8KzoxS9bzNyfQB9tTC/vEmNSwhI2+BmUPp/n6a0HBwYRXfTg0tjgb
- Drio/VCCnTkqr8hN3SHfq0NT/WuAqTdmPj34SvsBEydHv273ELpAVJm3mvTdHIWjOk/nqhfgBxa
- y73SVcufG8cFqaF3w3kyZV+CH+cQ57j4fzn/C8QpRrISYOcL3IG0aY/Ny7USxuGOTN8wpTCGUpB
- RHhkqWB0jpqHmaprocXXB64nRT/I6IbdFdOGTEwhc9jaqQ6yVWwvSSZTpczZRm7yIXEJuJTeacT
- I+jhNxGiU/+WHx+gQhfpf5kPALY3fdHMWi2Jq2AlR5PWPx2kcxxCyeMr7+qo9+uUeUhi7YpmyDh
- Bc8IqgXSVgsjLLJaRYg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfXzQzmCITcFQ8v
- A6jiZCkpe7HRvAfiY1QFE8UZHcPtXQ7hWEf1ecHv4P7IV4f9065yaZZrq2cTn6fCCMp76BxA931
- q3sIlzmX7EGI/Pq2wnT6TYvoMkVM3ZA=
-X-Authority-Analysis: v=2.4 cv=V5joQuni c=1 sm=1 tr=0 ts=6b0de946 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0de949 cx=c_pps
  a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=Npvw59_4gY62FyUIyv0A:9 a=PEH46H7Ffwr30OY-TuGO:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=mD6ITISG3cOiDhduhQgA:9 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX8BcLxyYYQ9y8
+ Q1K0oh6Y1LFe3JM2XcWZGgjc/PgcMGyH6JWxcQpjRhXBcVxVYlbM2XYHhH5iz4HsUR5X1BfWDlx
+ UOJsABkgxbqMI+Iwn0p89H3oSuefYb4=
+X-Proofpoint-GUID: bk1ZEhcIwq2oYDcUtIa-f33GvIQIPJpv
+X-Proofpoint-ORIG-GUID: bk1ZEhcIwq2oYDcUtIa-f33GvIQIPJpv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX3thE3y3BGNKo
+ kH+j5MJRQEFzYGJVz6GpjuS3tAouQGPVxyn4vXZpjbXYyr1ZiMVb/WchTykFxpM0daR52Z2kC1g
+ 07nGc1A74fnMtus8OvMfL9ySfstqB9f4nfaaCEaX0CrKtUGD214ILLDkkSpw6A6SNGmz75Pa14v
+ /PpGS4jOY3r/tL6bq2JrhABTDfhUQ+xwHS6mqbmp9az4JMq4fsytR8yU0u91CCJFMuri1xhmkIp
+ /Om4Shr7JV1rK2vwU1SnBrVG7njXl7I+ZbPSDiQu4TvZ3cjjZotzi/R+tC56Xiul+VBQLNmPnrJ
+ D1wcZneohEqMCfkYleJgJeOt2k0AMsoSf4900J3pgDIb6Kg7FM9rDXRNcxB27jg+Zfp0E3GecUx
+ GCalCzkYvrL++T1lKNJRIO1A0FRWU1G7rA+VKJb2mXULSc7qsljXgeTMlXKt7Rt9gun8B3XIXpY
+ 9LKKgiw51OV4GFeQcHQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
- malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300086
+ suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
+ clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300086
 X-MailFrom: srinivas.kandagatla@oss.qualcomm.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: HBSHZA27QM2HGOG53VSPXFVCDYLVO6LI
-X-Message-ID-Hash: HBSHZA27QM2HGOG53VSPXFVCDYLVO6LI
-X-Mailman-Approved-At: Wed, 02 Dec 2026 10:33:49 +0000
+Message-ID-Hash: ZTDHDIPJC73BAFZHSFJ5K6PW7N5JQGQF
+X-Message-ID-Hash: ZTDHDIPJC73BAFZHSFJ5K6PW7N5JQGQF
+X-Mailman-Approved-At: Wed, 02 Dec 2026 10:33:50 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/HBSHZA27QM2HGOG53VSPXFVCDYLVO6LI/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ZTDHDIPJC73BAFZHSFJ5K6PW7N5JQGQF/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -220,362 +221,229 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-A SoundWire BE link with multi_direction_codecs carries codec DAIs of
-both directions, and each direction needs its own sdw_stream_runtime.
+From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
-Split startup, prepare, hw_free and shutdown into per-direction helpers
-and run them for both directions on such links. Stream runtime names
-are suffixed with "-Playback" / "-Capture" to keep debug output
-unambiguous. A small sdw_find_dir_stream() helper centralises the
-"find the stream for this direction" lookup that was previously
-open-coded in each callback.
+The VI sense port carries the voltage and current sense data that DSP
+speaker protection needs, but it is described as a sink port next to
+the playback ports and has no DAI, so nothing can capture from it.
 
+Make it a source port with its own capture DAI, ops and stream runtime,
+and leave it out of the playback port list. sdw_get_slave_dpn_prop()
+searches the sink port properties by count, so pack that array densely
+now that VI sense is no longer in it.
+
+Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 ---
- sound/soc/qcom/sdw.c | 232 +++++++++++++++++++++++++++++++++----------
- 1 file changed, 178 insertions(+), 54 deletions(-)
+ sound/soc/codecs/wsa884x.c | 95 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 80 insertions(+), 15 deletions(-)
 
-diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
-index 6576b47a4c8c..82f1c47a788c 100644
---- a/sound/soc/qcom/sdw.c
-+++ b/sound/soc/qcom/sdw.c
-@@ -5,9 +5,55 @@
- #include <dt-bindings/sound/qcom,lpass.h>
- #include <dt-bindings/sound/qcom,q6afe.h>
- #include <linux/module.h>
-+#include <linux/slab.h>
- #include <sound/soc.h>
- #include "sdw.h"
- 
-+static struct sdw_stream_runtime *
-+qcom_snd_sdw_alloc_stream(const char *cpu_name, int dir)
-+{
-+	const char *suffix = (dir == SNDRV_PCM_STREAM_PLAYBACK) ?
-+			     "Playback" : "Capture";
-+	struct sdw_stream_runtime *sr;
-+	char *name;
-+
-+	name = kasprintf(GFP_KERNEL, "%s-%s", cpu_name, suffix);
-+	if (!name)
-+		return NULL;
-+
-+	sr = sdw_alloc_stream(name, SDW_STREAM_PCM);
-+	if (!sr) {
-+		kfree(name);
-+		return NULL;
-+	}
-+	return sr;
-+}
-+
-+static void qcom_snd_sdw_release_stream(struct sdw_stream_runtime *sr)
-+{
-+	if (!sr)
-+		return;
-+	kfree(sr->name);
-+	sdw_release_stream(sr);
-+}
-+
-+static struct sdw_stream_runtime *
-+sdw_find_dir_stream(struct snd_soc_pcm_runtime *rtd, int dir)
-+{
-+	struct snd_soc_dai *codec_dai;
-+	struct sdw_stream_runtime *sr;
-+	int i;
-+
-+	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-+		if (!snd_soc_dai_stream_valid(codec_dai, dir))
-+			continue;
-+		sr = snd_soc_dai_get_stream(codec_dai, dir);
-+		if (!IS_ERR(sr) && sr)
-+			return sr;
-+	}
-+	return NULL;
-+}
-+
- static bool qcom_snd_is_sdw_dai(int id)
- {
- 	switch (id) {
-@@ -49,43 +95,42 @@ static bool qcom_snd_is_sdw_dai(int id)
- 	return false;
- }
- 
--/**
-- * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC audio card
-- * @substream: The PCM substream from audio, as passed to snd_soc_ops->startup()
-- *
-- * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate and set
-- * Soundwire stream runtime to each codec DAI.
-- *
-- * The shutdown() callback should call sdw_release_stream() on the same
-- * sdw_stream_runtime.
-- *
-- * Return: 0 or errno
-+/*
-+ * Allocate a stream runtime for one direction and set it on the codec DAIs
-+ * of that direction.
-  */
--int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
-+static int qcom_snd_sdw_setup_dir(struct snd_soc_pcm_runtime *rtd, int dir)
- {
--	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
--	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
--	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
-+	const char *cpu_name = snd_soc_rtd_to_cpu(rtd, 0)->name;
+diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+index f58ce92c46d4..91aa004d7137 100644
+--- a/sound/soc/codecs/wsa884x.c
++++ b/sound/soc/codecs/wsa884x.c
+@@ -732,8 +732,11 @@ struct wsa884x_priv {
+ 	struct regulator_bulk_data supplies[WSA884X_SUPPLIES_NUM];
+ 	struct sdw_slave *slave;
+ 	struct sdw_stream_config sconfig;
++	struct sdw_stream_config vi_sconfig;
  	struct sdw_stream_runtime *sruntime;
- 	struct snd_soc_dai *codec_dai;
-+	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
- 	u32 rx_ch_cnt = 0, tx_ch_cnt = 0;
- 	int ret, i, j;
-+	bool used = false;
++	struct sdw_stream_runtime *vi_sruntime;
+ 	struct sdw_port_config port_config[WSA884X_MAX_SWR_PORTS];
++	struct sdw_port_config vi_port_config;
+ 	struct gpio_desc *sd_n;
+ 	struct reset_control *sd_reset;
+ 	bool port_prepared[WSA884X_MAX_SWR_PORTS];
+@@ -822,8 +825,8 @@ enum wsa884x_mode {
+ static const struct soc_enum wsa884x_dev_mode_enum =
+ 	SOC_ENUM_SINGLE_EXT(ARRAY_SIZE(wsa884x_dev_mode_text), wsa884x_dev_mode_text);
  
--	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
-+	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-+		if (snd_soc_dai_stream_valid(codec_dai, dir)) {
-+			used = true;
-+			break;
-+		}
+-static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+-	[WSA884X_PORT_DAC] = {
++static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS - 1] = {
++	{
+ 		.num = WSA884X_PORT_DAC + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+@@ -831,7 +834,7 @@ static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+ 	},
+-	[WSA884X_PORT_COMP] = {
++	{
+ 		.num = WSA884X_PORT_COMP + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+@@ -839,7 +842,7 @@ static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+ 	},
+-	[WSA884X_PORT_BOOST] = {
++	{
+ 		.num = WSA884X_PORT_BOOST + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+@@ -847,7 +850,7 @@ static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+ 	},
+-	[WSA884X_PORT_PBR] = {
++	{
+ 		.num = WSA884X_PORT_PBR + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+@@ -855,22 +858,25 @@ static struct sdw_dpn_prop wsa884x_sink_dpn_prop[WSA884X_MAX_SWR_PORTS] = {
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+ 	},
+-	[WSA884X_PORT_VISENSE] = {
+-		.num = WSA884X_PORT_VISENSE + 1,
++	{
++		.num = WSA884X_PORT_CPS + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+-		.max_ch = 2,
++		.max_ch = 1,
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+-	},
+-	[WSA884X_PORT_CPS] = {
+-		.num = WSA884X_PORT_CPS + 1,
 +	}
-+	if (!used)
- 		return 0;
++};
++
++static struct sdw_dpn_prop wsa884x_src_dpn_prop[] = {
++	{
++		.num = WSA884X_PORT_VISENSE + 1,
+ 		.type = SDW_DPN_SIMPLE,
+ 		.min_ch = 1,
+-		.max_ch = 1,
++		.max_ch = 2,
+ 		.simple_ch_prep_sm = true,
+ 		.read_only_wordlength = true,
+-	}
++	},
+ };
  
--	sruntime = sdw_alloc_stream(cpu_dai->name, SDW_STREAM_PCM);
-+	sruntime = qcom_snd_sdw_alloc_stream(cpu_name, dir);
- 	if (!sruntime)
- 		return -ENOMEM;
+ static const struct sdw_port_config wsa884x_pconfig[WSA884X_MAX_SWR_PORTS] = {
+@@ -892,6 +898,7 @@ static const struct sdw_port_config wsa884x_pconfig[WSA884X_MAX_SWR_PORTS] = {
+ 	},
+ 	[WSA884X_PORT_VISENSE] = {
+ 		.num = WSA884X_PORT_VISENSE + 1,
++		/* V and I sense pair */
+ 		.ch_mask = 0x3,
+ 	},
+ 	[WSA884X_PORT_CPS] = {
+@@ -1767,6 +1774,27 @@ static const struct snd_soc_component_driver wsa884x_component_drv = {
+ 	.num_dapm_routes = ARRAY_SIZE(wsa884x_audio_map),
+ };
  
- 	for_each_rtd_codec_dais(rtd, i, codec_dai) {
--		ret = snd_soc_dai_set_stream(codec_dai, sruntime,
--					     substream->stream);
-+		if (!snd_soc_dai_stream_valid(codec_dai, dir))
++static int wsa884x_vi_hw_params(struct snd_pcm_substream *substream,
++				struct snd_pcm_hw_params *params,
++				struct snd_soc_dai *dai)
++{
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dai->dev);
++
++	if (!wsa884x->port_enable[WSA884X_PORT_VISENSE])
++		return 0;
++
++	wsa884x->vi_port_config = wsa884x_pconfig[WSA884X_PORT_VISENSE];
++	wsa884x->vi_sconfig.frame_rate = params_rate(params);
++	wsa884x->vi_sconfig.ch_count = 2;
++	wsa884x->vi_sconfig.bps = 1;
++	wsa884x->vi_sconfig.type = SDW_STREAM_PDM;
++	wsa884x->vi_sconfig.direction = SDW_DATA_DIR_TX;
++
++	return sdw_stream_add_slave(wsa884x->slave, &wsa884x->vi_sconfig,
++				    &wsa884x->vi_port_config, 1,
++				    wsa884x->vi_sruntime);
++}
++
+ static int wsa884x_hw_params(struct snd_pcm_substream *substream,
+ 			     struct snd_pcm_hw_params *params,
+ 			     struct snd_soc_dai *dai)
+@@ -1776,6 +1804,9 @@ static int wsa884x_hw_params(struct snd_pcm_substream *substream,
+ 
+ 	wsa884x->active_ports = 0;
+ 	for (i = 0; i < WSA884X_MAX_SWR_PORTS; i++) {
++		/* VISENSE is driven by the separate VI capture DAI */
++		if (i == WSA884X_PORT_VISENSE)
 +			continue;
-+
-+		ret = snd_soc_dai_set_stream(codec_dai, sruntime, dir);
- 		if (ret < 0 && ret != -ENOTSUPP) {
- 			dev_err(rtd->dev, "Failed to set sdw stream on %s\n", codec_dai->name);
--			goto err_set_stream;
-+			goto err;
- 		} else if (ret == -ENOTSUPP) {
--			/* Ignore unsupported */
+ 		if (!wsa884x->port_enable[i])
  			continue;
- 		}
  
-@@ -93,59 +138,106 @@ int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
- 						  &rx_ch_cnt, rx_ch);
- 		if (ret != 0 && ret != -ENOTSUPP) {
- 			dev_err(rtd->dev, "Failed to get codec chan map %s\n", codec_dai->name);
--			goto err_set_stream;
--		} else if (ret == -ENOTSUPP) {
--			/* Ignore unsupported */
--			continue;
-+			goto err;
- 		}
- 	}
- 
--	switch (cpu_dai->id) {
-+	switch (snd_soc_rtd_to_cpu(rtd, 0)->id) {
- 	case RX_CODEC_DMA_RX_0:
- 	case TX_CODEC_DMA_TX_3:
- 		if (tx_ch_cnt || rx_ch_cnt) {
- 			for_each_rtd_codec_dais(rtd, j, codec_dai) {
-+				if (!snd_soc_dai_stream_valid(codec_dai, dir))
-+					continue;
- 				ret = snd_soc_dai_set_channel_map(codec_dai,
- 								  tx_ch_cnt, tx_ch,
- 								  rx_ch_cnt, rx_ch);
- 				if (ret != 0 && ret != -ENOTSUPP)
--					goto err_set_stream;
-+					goto err;
- 			}
- 		}
- 	}
- 
+@@ -1800,6 +1831,16 @@ static int wsa884x_hw_free(struct snd_pcm_substream *substream,
  	return 0;
--
--err_set_stream:
--	sdw_release_stream(sruntime);
--
-+err:
-+	qcom_snd_sdw_release_stream(sruntime);
- 	return ret;
  }
--EXPORT_SYMBOL_GPL(qcom_snd_sdw_startup);
  
--int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
--			 bool *stream_prepared)
-+/**
-+ * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC audio card
-+ * @substream: The PCM substream from audio, as passed to snd_soc_ops->startup()
-+ *
-+ * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate and set
-+ * Soundwire stream runtime to each codec DAI.
-+ *
-+ * The shutdown() callback should call sdw_release_stream() on the same
-+ * sdw_stream_runtime.
-+ *
-+ * Return: 0 or errno
-+ */
-+int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
- {
- 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
--	struct sdw_stream_runtime *sruntime;
- 	int ret;
- 
--
- 	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
- 		return 0;
- 
--	sruntime = qcom_snd_sdw_get_stream(substream);
--	if (!sruntime)
--		return 0;
-+	ret = qcom_snd_sdw_setup_dir(rtd, substream->stream);
-+	if (ret)
-+		return ret;
- 
--	if (*stream_prepared)
-+	/* Also set up the stream of the other direction on such links */
-+	if (rtd->dai_link->multi_direction_codecs) {
-+		ret = qcom_snd_sdw_setup_dir(rtd, substream->stream ^ 1);
-+		if (ret) {
-+			qcom_snd_sdw_release_stream(
-+				sdw_find_dir_stream(rtd, substream->stream));
-+			return ret;
-+		}
-+	}
++static int wsa884x_vi_hw_free(struct snd_pcm_substream *substream,
++			      struct snd_soc_dai *dai)
++{
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dai->dev);
++
++	sdw_stream_remove_slave(wsa884x->slave, wsa884x->vi_sruntime);
 +
 +	return 0;
 +}
-+EXPORT_SYMBOL_GPL(qcom_snd_sdw_startup);
 +
-+/* Prepare+enable the SDW stream for one direction. */
-+static int qcom_snd_sdw_prepare_dir(struct snd_soc_pcm_runtime *rtd, int dir)
-+{
-+	struct sdw_stream_runtime *sruntime;
-+	int ret;
-+
-+	sruntime = sdw_find_dir_stream(rtd, dir);
-+	if (!sruntime)
- 		return 0;
- 
- 	ret = sdw_prepare_stream(sruntime);
- 	if (ret)
- 		return ret;
- 
-+	ret = sdw_enable_stream(sruntime);
-+	if (ret) {
-+		sdw_deprepare_stream(sruntime);
-+		return ret;
-+	}
-+	return 0;
-+}
-+
-+int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
-+			 bool *stream_prepared)
-+{
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	int ret;
-+
-+	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
-+		return 0;
-+
-+	if (*stream_prepared)
-+		return 0;
-+
- 	/**
- 	 * NOTE: there is a strict hw requirement about the ordering of port
- 	 * enables and actual WSA881x PA enable. PA enable should only happen
-@@ -153,15 +245,32 @@ int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
- 	 * accumulated resulting in Click/Pop Noise
- 	 * PA enable/mute are handled as part of codec DAPM and digital mute.
- 	 */
--
--	ret = sdw_enable_stream(sruntime);
--	if (ret) {
--		sdw_deprepare_stream(sruntime);
-+	ret = qcom_snd_sdw_prepare_dir(rtd, substream->stream);
-+	if (ret)
- 		return ret;
-+
-+	if (rtd->dai_link->multi_direction_codecs) {
-+		struct sdw_stream_runtime *sr_opp =
-+			sdw_find_dir_stream(rtd, substream->stream ^ 1);
-+
-+		/* Skip if no slave registered at hw_params (e.g. VI off) */
-+		if (sr_opp && sr_opp->state != SDW_STREAM_ALLOCATED) {
-+			ret = qcom_snd_sdw_prepare_dir(rtd,
-+						       substream->stream ^ 1);
-+			if (ret) {
-+				struct sdw_stream_runtime *sr =
-+					sdw_find_dir_stream(rtd, substream->stream);
-+				if (sr) {
-+					sdw_disable_stream(sr);
-+					sdw_deprepare_stream(sr);
-+				}
-+				return ret;
-+			}
-+		}
- 	}
--	*stream_prepared  = true;
- 
--	return ret;
-+	*stream_prepared = true;
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(qcom_snd_sdw_prepare);
- 
-@@ -187,9 +296,13 @@ EXPORT_SYMBOL_GPL(qcom_snd_sdw_get_stream);
- 
- void qcom_snd_sdw_shutdown(struct snd_pcm_substream *substream)
+ static int wsa884x_mute_stream(struct snd_soc_dai *dai, int mute, int stream)
  {
--	struct sdw_stream_runtime *sruntime = qcom_snd_sdw_get_stream(substream);
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+
-+	qcom_snd_sdw_release_stream(sdw_find_dir_stream(rtd, substream->stream));
- 
--	sdw_release_stream(sruntime);
-+	if (rtd->dai_link->multi_direction_codecs)
-+		qcom_snd_sdw_release_stream(
-+			sdw_find_dir_stream(rtd, substream->stream ^ 1));
- }
- EXPORT_SYMBOL_GPL(qcom_snd_sdw_shutdown);
- 
-@@ -197,18 +310,29 @@ int qcom_snd_sdw_hw_free(struct snd_pcm_substream *substream, bool *stream_prepa
+ 	struct snd_soc_component *component = dai->component;
+@@ -1829,11 +1870,20 @@ static int wsa884x_set_stream(struct snd_soc_dai *dai,
  {
- 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
- 	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
--	struct sdw_stream_runtime *sruntime;
-+	struct sdw_stream_runtime *sr;
+ 	struct wsa884x_priv *wsa884x = dev_get_drvdata(dai->dev);
  
- 	if (!qcom_snd_is_sdw_dai(cpu_dai->id))
- 		return 0;
+-	wsa884x->sruntime = stream;
++	if (direction == SNDRV_PCM_STREAM_CAPTURE)
++		wsa884x->vi_sruntime = stream;
++	else
++		wsa884x->sruntime = stream;
  
--	sruntime = qcom_snd_sdw_get_stream(substream);
--	if (sruntime && *stream_prepared) {
--		sdw_disable_stream(sruntime);
--		sdw_deprepare_stream(sruntime);
--		*stream_prepared = false;
-+	if (!*stream_prepared)
-+		return 0;
-+
-+	sr = sdw_find_dir_stream(rtd, substream->stream);
-+	if (sr) {
-+		sdw_disable_stream(sr);
-+		sdw_deprepare_stream(sr);
-+	}
-+
-+	if (rtd->dai_link->multi_direction_codecs) {
-+		sr = sdw_find_dir_stream(rtd, substream->stream ^ 1);
-+		if (sr && sr->state != SDW_STREAM_ALLOCATED) {
-+			sdw_disable_stream(sr);
-+			sdw_deprepare_stream(sr);
-+		}
- 	}
- 
-+	*stream_prepared = false;
  	return 0;
  }
- EXPORT_SYMBOL_GPL(qcom_snd_sdw_hw_free);
+ 
++static const struct snd_soc_dai_ops wsa884x_vi_dai_ops = {
++	.hw_params = wsa884x_vi_hw_params,
++	.hw_free = wsa884x_vi_hw_free,
++	.set_stream = wsa884x_set_stream,
++};
++
+ static const struct snd_soc_dai_ops wsa884x_dai_ops = {
+ 	.hw_params = wsa884x_hw_params,
+ 	.hw_free = wsa884x_hw_free,
+@@ -1856,6 +1906,19 @@ static struct snd_soc_dai_driver wsa884x_dais[] = {
+ 		},
+ 		.ops = &wsa884x_dai_ops,
+ 	},
++	{
++		.name = "VI",
++		.capture = {
++			.stream_name = "VI Capture",
++			.rates = WSA884X_RATES | WSA884X_FRAC_RATES,
++			.formats = WSA884X_FORMATS,
++			.rate_min = 8000,
++			.rate_max = 384000,
++			.channels_min = 1,
++			.channels_max = 2,
++		},
++		.ops = &wsa884x_vi_dai_ops,
++	},
+ };
+ 
+ static int wsa884x_get_temp(struct wsa884x_priv *wsa884x, long *temp)
+@@ -2091,9 +2154,11 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+ 					WSA884X_MAX_SWR_PORTS))
+ 		dev_dbg(dev, "Static Port mapping not specified\n");
+ 
+-	pdev->prop.sink_ports = GENMASK(WSA884X_MAX_SWR_PORTS - 1, 0);
++	pdev->prop.sink_ports = GENMASK(WSA884X_MAX_SWR_PORTS - 1, 0) & ~BIT(WSA884X_PORT_VISENSE);
++	pdev->prop.source_ports = BIT(WSA884X_PORT_VISENSE);
+ 	pdev->prop.simple_clk_stop_capable = true;
+ 	pdev->prop.sink_dpn_prop = wsa884x_sink_dpn_prop;
++	pdev->prop.src_dpn_prop = wsa884x_src_dpn_prop;
+ 	pdev->prop.scp_int1_mask = SDW_SCP_INT1_BUS_CLASH | SDW_SCP_INT1_PARITY;
+ 
+ 	wsa884x_reset_deassert(wsa884x);
 -- 
 2.53.0
 
