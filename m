@@ -2,35 +2,35 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96930606A323
-	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1119606A31A
+	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 10:59:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=uGO1wiXw;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ni0TCTCE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OGlBgxt0
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=UBmndQM8;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MJJoEwih;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AP1dgQus
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 15133606EC;
-	Wed,  2 Dec 2026 11:58:56 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 15133606EC
+	by alsa0.perex.cz (Postfix) with ESMTPS id 223AD606E4;
+	Wed,  2 Dec 2026 11:59:11 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 223AD606E4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796209146;
-	bh=LD0gP0m6/qBc5yn0Lg3DQzi3nsL2t/g/c3EOKyoS06M=;
+	s=default; t=1796209161;
+	bh=rN4wVyKoQYg/ToSZMzsMJfmKj/SssPYSf2E+OsVm8TY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=uGO1wiXwyPqIDwhc1mNPFEHvcq+UQ2K/7Aq8v0nk/pYsh05EXYq75fzD88u/LdB1+
-	 0EWrkzE2ScszUDrfSm4bmaJoSafmUQuLBxMw5VKgZKxktHNZTAsH0JZBsozaTAxXaE
-	 BE/bhZ5dq8V8F/C7k/9pQQHz40pB8ZWf1DwDHouE=
+	b=UBmndQM8ld7GBxBh2D/L4x1T2D56w7lWt5lHFwCzT7BGutmPiNwbRQtAX5lMDMTL/
+	 dAV4lyapCVCBLmlPHz4OqnMjAPqOTWHcvleD9TyPJ6XA4NEPTEfpkuxsxOeKM/mtJS
+	 eKQ+KOy7kNzl/X0MdUEXXCtLtqL+Ns7O87l85xzk=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id EEBCFF89DAB; Wed,  2 Dec 2026 11:40:26 +0100 (CET)
+	id 97432F897AD; Wed,  2 Dec 2026 11:40:33 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2C30AF89DAD;
-	Wed,  2 Dec 2026 11:40:26 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 8A99DF89DCC;
+	Wed,  2 Dec 2026 11:40:32 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id AC042F8053D; Tue,  1 Dec 2026 13:48:44 +0100 (CET)
+	id DB0C8F805F0; Tue,  1 Dec 2026 13:48:45 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -41,27 +41,27 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	version=4.0.1
 Authentication-Results: alsa1.perex.cz;
  arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796129312;
-	b=q+ZqEAQF+bJ4yJMWcPPSPo6lG6wr4kZAr8oDlNuTpOSfFBflaipwlPQra/8HgMdYiOYM
-	 FjaMKN+1oWjaLwPAjwCsywUvj+EMzG0891dJgK6I7QI9SsLufDWVfjcBHsxienP2HgByS
-	 t116ykCZzRLF4nLOB7dFgP9D8Vx30IlC1/r4lCnzgBQf2fzbuYCkXp9G2oa9PK4pGb/GA
-	 eoOdb/95kAH7We/6mAZJzlkYnMcvjw9rXBhclfOHQvE07UY0mD5HpeDHYyIZmuEiDey2g
-	 UPUGTBnAfHOBzUAMWgZhGD29WeHwFTsNqxP+tiy9LIDXwvENMdiZU5Pj1EHpgJxaEQQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796129310;
+	b=F4/+9pgXZyVT9RRa0bGyWxvP2g+sworgF1pdSc9f5SFszeHLq+4nZrBhAxZ9d92WtMYC
+	 vYKafNPUhk7jJ/gpUOdtQkceP5PcIR7llK1jCY84t2QDxZ/QyyHJoC8a4myLK3F/pqk6r
+	 niFqyJ3DVtXS0rfkMt0NeEhhjzIC0CREaQsr00gl3m05BtXzqGW+UVDoDALRuySTgez+S
+	 TGmvjt6gHXgmYULQXawgKMRHNpwPsBFA5ICOFyRol30WzgUm6i14xBUKGzumz1YEYFM8f
+	 JsuVkR1Q9ROLE1fNkI3BrtrIyTSazlkjdCMacHCDJlWd9xmsyZmrPo/tJuytRfD48uA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796129312;
+	c=relaxed/simple; t=1796129310;
 	h=DKIM-Signature:DKIM-Signature:From:To:Subject:Date:Message-ID:
 	 MIME-Version;
-	bh=LD0gP0m6/qBc5yn0Lg3DQzi3nsL2t/g/c3EOKyoS06M=;
-	b=OHfySEigmb3ra3/07sA/qedaqjiZ1iTF0PV1ONt2wSaVOiv4dNadkqvHMzfYWGA8hgn/
-	 DTsW32ysoBV58bQ97QAn78J/wiKyWKmJMR06UH1XR26qUGAi6gEI9chVaH6gLJUEH2Pe0
-	 LzDkToUNlajb5pqhAlNRbXX7j12vsd8VjpoQhfDr90WdFe2X27ddV/2fvQ/27fJMQXqLZ
-	 Wr6SN4WF5KHg07MtCCsyAOE7ME7Ipyaoml/QgGglMOe6gKYJpHIBiT23I/vQ+JIeg8F9z
-	 ZJs74441R+dGx+n4HWhkv1WmvDUhAcEjIvAkc+lE6q6jOcOXWqqXRUopomNizmsQLEA==
+	bh=rN4wVyKoQYg/ToSZMzsMJfmKj/SssPYSf2E+OsVm8TY=;
+	b=mZaICEi69bYHmuEHL/+LYVymE/1Iig5xpNnPbeSXm3fUER3EOknCPQrfZ23E09m4Ju3l
+	 bxSryjrLC+k0+ikjW6mMQUTO91QU9L+V072Ru8ousGOT0REjY7F9u4wruCj+c9iNcOL6e
+	 mhtwkJHLtD6SRzLrjeMkF9DA6D6I5IeRx1ZNRJ+uMyhf9z8RTGuKkWAaR2YkOrjKQWspd
+	 2Ngt0IkJfec8igdBVMct9Lma/zIRR6ERr0tr/zOB3dPCPo31lpwm3xJoURQkGnz5LbHbk
+	 zqaxhw3rp1ry9+k2UAeyWRxDSd/fLC9oFpoMHKuP9cAMGiWhCLvFLdWJ7YKTJyK3AIw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256
- header.s=qcppdkim1 header.b=ni0TCTCE;
+ header.s=qcppdkim1 header.b=MJJoEwih;
 	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=OGlBgxt0;
+ header.a=rsa-sha256 header.s=google header.b=AP1dgQus;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
@@ -69,85 +69,85 @@ Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 917ABF8053D
-	for <alsa-devel@alsa-project.org>; Tue,  1 Dec 2026 13:48:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 917ABF8053D
+	by alsa1.perex.cz (Postfix) with ESMTPS id BDD09F8049C
+	for <alsa-devel@alsa-project.org>; Tue,  1 Dec 2026 13:48:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BDD09F8049C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256
- header.s=qcppdkim1 header.b=ni0TCTCE;
+ header.s=qcppdkim1 header.b=MJJoEwih;
 	dkim=pass (2048-bit key,
  unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=OGlBgxt0
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+ header.a=rsa-sha256 header.s=google header.b=AP1dgQus
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
 	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B1AQ7oI1722618
-	for <alsa-devel@alsa-project.org>; Tue, 1 Dec 2026 12:48:28 GMT
+ 6B1AQDWl455694
+	for <alsa-devel@alsa-project.org>; Tue, 1 Dec 2026 12:48:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=nXWOzspNYQo
-	o/LR20w0iIIS9MVcuy6igeaD6oR/5JDc=; b=ni0TCTCE6ngW3tdCQh3PrMTM5Ja
-	FjUOZtGNx262JLHvW/6s+VUIV4H2L0rE3y9nOwaSnHBgecXPkTI9DKtMeA0h5CPH
-	I+ZNw7L2rndpfVK3VYJL2lemGeZC09W0OzCbbEVlbsReHC1TaYore2RzjDzTKMpW
-	WiY7fe8miLjprjIuSu4C4suSEybDBKqN2U+fJ1Cy0PEnfWeNSSOLEiF26b5Uh32i
-	fg7uIEVDDcvK3Ch1TD29TyXHeDcRCpAw+DYgvVvyudoRc8k9rsML9jLM/Gg+pFwd
-	ZQca+q3LmvqYffNhkm4FJXNjLfeeUqOK/JZx9Di2vEMq5b9b5CC5KWyMcHQ==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=EYcqrSXqj7l
+	FIKQnsCl0fbob+PO3R+PToOizoKrYky8=; b=MJJoEwihcs5VXNdwbrnM82BPSV1
+	8o8whE1cHuCIjiG3ioN4LyJaEGoYnJIcyf3J0YNQQeMdtnZiuNOJIfD/cPQWhLwV
+	asltu08ZbafK5+KGhU9uCq77l67Un1Jll7wl25JaUG74NVEQe8SbtCxYDXj/YIhI
+	qQkyx3TDly7hJsskOvV7shHUWtl4Rlf8nM0VZSDc1OIzN3svTUsetw56XPJWYuzh
+	AmKv6yh7Qx/Em7CtvbSzp82IxsdW4kTZIzKyOMGMPVvbkibS+1m+b1ssbqrnJ0bn
+	WUPBi6bWAyR7ycCqrZ55Y5GQzWOP9l5piIQz3268EHMLVDjgFCstE41horA==
 Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
  [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadhfqg-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9qth1uqu-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <alsa-devel@alsa-project.org>; Tue, 01 Dec 2026 12:48:28 +0000 (GMT)
+	for <alsa-devel@alsa-project.org>; Tue, 01 Dec 2026 12:48:26 +0000 (GMT)
 Received: by mail-qk1-f199.google.com with SMTP id
- af79cd13be357-944138ed63fso1225080285a.3
+ af79cd13be357-94970ad532bso1102602385a.0
         for <alsa-devel@alsa-project.org>;
- Tue, 01 Dec 2026 04:48:28 -0800 (PST)
+ Tue, 01 Dec 2026 04:48:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796129307; x=1796734107;
+        d=oss.qualcomm.com; s=google; t=1796129306; x=1796734106;
  darn=alsa-project.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nXWOzspNYQoo/LR20w0iIIS9MVcuy6igeaD6oR/5JDc=;
-        b=OGlBgxt0MlGGa0OaGdMd5F10OQJpTC/g/mYc+ltmAjx3UbVyZnZKMwiEHhn/PcPnPR
-         Oz1AGs9gcqTJSngBQLXqTHiYaJZz4nO5as7Nm1tYdAAKnB0yFq+ujPRy3FlI+sAd9Dky
-         7L6Zv4P3kZY1aNb3PFQxc/Q/SaEYmERL+we2eTa0Fq54p3Bx3VAU8MHGxnZnt9OZIp6B
-         xIpfPbBiNpjK+nAj4zYFSKUoSUjr/suZ79HVwv66NFhpn1sahAyPW5K5AQh9K2p7fqkk
-         doqvtro7LN/oMIfTiTf2u4vmRoj16da9l2Ftvflp34LhmFe1mIOEuhSWO0i7cR8btoVE
-         V8IQ==
+        bh=EYcqrSXqj7lFIKQnsCl0fbob+PO3R+PToOizoKrYky8=;
+        b=AP1dgQusLadjiCBpNp/v0Uj0diYKRw6quCKrNwD+h8eD3CxHqsuaY4rd5uou3hV0Lh
+         N24FlpHt5LX+U9y3U80u2T9lxdX+23DZVDyvLMXbhfEwoJ3yF4WTSbazoM9f8B6htCz3
+         2aID9pWW7qwVA5kGuzzRfxKrTvSgQoz5t3M9g0dUJ563xHsS30kIz/oBR45zoJrxCvic
+         wJEuxVQrEAyLZP2w1yHMaLOW14Upbfx0HkJ3j/TyGawu0W038SBL9gtW1hV7HlwclbIg
+         VZxU48hNev3Xer2gvLdKLLbee3NkXvNG7kxBJPaG1JUat200Hk5UmsoYEvEhI8dm7aby
+         5A2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129307; x=1796734107;
+        d=1e100.net; s=20260707; t=1796129306; x=1796734106;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nXWOzspNYQoo/LR20w0iIIS9MVcuy6igeaD6oR/5JDc=;
-        b=0IF6INN6KtOgo3PihYCUth0T9iZ1p2EZGHPSLN0RtouK2vLOA+Y0yB/kXp6X5M65ze
-         kORJR4Bk7c0jO1W+onYSUY0lcktr9wKALtkOW8mTfW71qJPB4HAkmC69JFMBG+lvufqX
-         w3UEHOERwGvAPM6N77NogNV0F/qlxNCuOovgaaUkSDIvqoDChsAprRP1CFzzht+oEr09
-         +SgPtS7ig7IbrX19Qg1mMwEVkfNWB+5yjLXeD3qbiRVVFfDR7Bm0TY7LwWxrRFvwY+r6
-         US5p1ujjqVqO6Rf6Xc5IcrK+wiGRfO2BZ6J3TkidWgX7suiHgVthNgHj4SnmBbnpZ9hX
-         xQYw==
+        bh=EYcqrSXqj7lFIKQnsCl0fbob+PO3R+PToOizoKrYky8=;
+        b=kbRSDFN1pt8AULTKTFMUi5hWEAddCWF+8PExM+5Jj511tFGYzf+Ojmv/dKGCIetxtr
+         ki0jBSk8gTLie6zjYhFdn44uwfhPn+6upltgZfpdaP8TrGvB4UJTg6vI2ym+VhF46o6j
+         pyAXRkBpJKoZ49Tjh50HU9QsWMsSMzlq5ZMzaqe5WGxamBLEIfbOyDa8lbWcpmnw4t9J
+         iHBwRRFvaYHANVQkzmQrut3m1ONpVNlPITWlpsH7HebRzU4WXUHMlp6QDd4l64fBOngN
+         07ONTlFpLP+9itRDDhwaYcXe9/wSX4Vd3nbkicahFsGvoUGc053El89dQQ8btbyO2cAd
+         03SA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEMm+e8cQnwuYN6J6J2a1pmoQcuIUQeJSARXARUT8YNFk2w+Lo4hLeUCJEm3eXRhLZRD+R6vVq3Gd/j@alsa-project.org
-X-Gm-Message-State: APuU4Z/PuNqxperPFdhaFgWb7xDBvfaVL2YfSa3To0bW9Bgm8xOY+zq9
-	16nNV6kt3tyIYTARuX6eFL3PAV2X4xBD+isUbkHUJJvSs3tTbSp7CcoZ/+NBAWwd0QPkegenPZV
-	rOztJmvN4i1ZGDApibY57jCSmG5M/2S6NlQbaolW8w3JigjubQsaInzmTJ0kayjfluw==
-X-Gm-Gg: AZFdTZfphRzbPzexSq9k6Z2oFRhcbWzxEeW+tBhZGI3U3QQWHfWlQE0TonM0EquTzHR
-	OiSq4g48jXP/4FTAlomwWgUF7YiR9NlY/VXtLapDIYckpByoKENRjGTpmX+N/OJybLsBJFxtp+Y
-	GXwJKA2Ty8QBOgzYG5383Nl2i62mJKMjEAfhlvWXeceXkX3j7g0RgzMpaCo6AbEXb+H7nJJ08Eo
-	m6IO+z5mmhfNwUWQFJyg+9+0eOhut8Ofa1nWq2BVYcUaIb0hh0Jd/xykYOHwY6YC49QFN/W85d1
-	13zR4g2tNqNytsgAE6KXNYuo9Q9SrUIllDLO0P19PVZ9jcIKZHKUyGO1szv/+rycbRKCAiTrMNZ
-	7vNdcLbQuDDqqbJDjnNnKRnTcTdh2aUbehHczyXe1KlWiHONKri15Ry8A8Gb3GEEW
-X-Received: by 2002:a05:620a:170d:b0:949:67ff:56c9 with SMTP id
- af79cd13be357-949bab4e414mr6580497985a.70.1796129307453;
-        Tue, 01 Dec 2026 04:48:27 -0800 (PST)
-X-Received: by 2002:a05:620a:170d:b0:949:67ff:56c9 with SMTP id
- af79cd13be357-949bab4e414mr6580491985a.70.1796129306891;
-        Tue, 01 Dec 2026 04:48:26 -0800 (PST)
+ AL+hErG1D8lwaYf/GSA6s95Nu5pN9bNnzCBTo5P9kWXaVM6J2JtJtxhpUhOR591eWBVuEJghIoso5HGYSdj0@alsa-project.org
+X-Gm-Message-State: APuU4Z/1myC/QpZDqxEkUzYfusiyBZKPtfTInAi4ua7GRDWIBAFLuRvs
+	zEt+SrTeXG7LDCgSkLPWTR+bPFpF/ajyKWBmU60Mt/KvkhKTTNYige0OpPyO4GccnZ+ZynQCtrZ
+	12I4YLZSom5Uj+G/d5AUxcvS5R9fZdDpReq9KHWZZk6hjXyMVjyZcz4PHcuoMAVJTKg==
+X-Gm-Gg: AZFdTZfY295S4VX8bg+IDyqWG8BPghua1V5SVmo5xFcKmEwtJF2cobJCPJUlhUFdyKY
+	3m1eDkvWEsCOSSv57uGavcB+MFtDRlglG82ivfei1YIQ9b4OGPhbOHDI7nOdxNLdETIwWQ/rfcx
+	BUyXTxKp2AnGl1eC08hd4ojnnXJ3R3zED/FAg7M5L9OHi0gUjHTfIqoap0C7rHSM4tOLWwJ38LQ
+	gsaAEMuhJN4AwP/C8UpYJ0SPiQ70IfigbRb3gnlXdIc2Hq5htgqi5DZ2WPvIPI6zMj+STSkJs+5
+	0itNvxQupwNiVL+0Zjz5YESdyqomFpFtzpizVxn7k7Z0V6MAGcb/p1ijtbY1zXYtvSdGUuxiYqX
+	7mrf9hYMdIiPmIHIX3NcBNV3APvo7YqPa5IEv9dFwTHJWAaVoLsUXH+QibpIrpGXq
+X-Received: by 2002:a05:620a:2945:b0:949:6f9a:c049 with SMTP id
+ af79cd13be357-949ba9e3599mr6749297385a.32.1796129305797;
+        Tue, 01 Dec 2026 04:48:25 -0800 (PST)
+X-Received: by 2002:a05:620a:2945:b0:949:6f9a:c049 with SMTP id
+ af79cd13be357-949ba9e3599mr6749292885a.32.1796129305283;
+        Tue, 01 Dec 2026 04:48:25 -0800 (PST)
 Received: from debian ([5.133.47.210])
         by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb853a9687sm1131892375e9.10.2026.12.01.04.48.25
+ 5b1f17b1804b1-4bb853a9687sm1131892375e9.10.2026.12.01.04.48.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:48:26 -0800 (PST)
+        Tue, 01 Dec 2026 04:48:24 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
@@ -166,56 +166,57 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
         linux-kernel@vger.kernel.org,
  Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
         Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH v4 14/24] ASoC: qcom: audioreach: send cached R0/T0 to the VI
- module in normal mode
-Date: Tue,  1 Dec 2026 12:47:43 +0000
-Message-ID: <20261201124753.196748-15-srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v4 13/24] ASoC: qcom: audioreach: add speaker protection
+ calibration trigger infrastructure
+Date: Tue,  1 Dec 2026 12:47:42 +0000
+Message-ID: <20261201124753.196748-14-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: S42HErAleQO0kpFTpeBiy2AzJgUOVdN9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfXzDuu7fC3eaj9
- FyYzQhUqY0qcoBQ7/GomSdqKoG3V+GEdWICJajiYdDO3wHsNXRI8tXHw4eYbZfnWd8lOiQf+RSD
- 85smS5chxLn6p0u5bFN10qfpeuWMNqVKK7M3OuV7gJfKlbaeaLs2Ep6KG+IOTJcVC4D3jRVAQEP
- q9n0tus1NpJ9YtxttFTF+lAcqvxYvROOpzUJzbe6oLsaCZlwtxmaxiDX5n/DL2yCpbWua5XspFB
- X8+n8Wha7I+6l6l5s1EJIQDSPshwisHcbQb4vr6d69sNHhD61l5brX/93+1ss/PFRqsmw1d0N46
- ZX0ijDk6pwqdr2W+KAy8FcY0uIwP4KxeAX/kl9allXb9LMj5qaIKG/gYpiaDSecXhDD0ioNf78Z
- MWh8+19j4ksZHaM3ZgUN23G8Pn0Zbd3YKOdzCKCFA9QcHyKcc1wOsPQEVneVUJNj0BQqZdYEPPx
- +yCLyR6ubkQ0+QfJa/g==
-X-Proofpoint-ORIG-GUID: S42HErAleQO0kpFTpeBiy2AzJgUOVdN9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX0JN7du/GwDGe
- ElEreR+YiT9Ufiln0+f1oIw+oC6AHq5iNMsOtlcfFOxdrTcmTmGHJSFJduLyG5Be2FB89XHLDZg
- iNwODygEvSGP3qYKiRnw9eUadBzBUZ8=
-X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0ec21c cx=c_pps
+X-Proofpoint-ORIG-GUID: GMxxHLstvE78jIzim7iHR6zqXnbrO8Yb
+X-Proofpoint-GUID: GMxxHLstvE78jIzim7iHR6zqXnbrO8Yb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX38fFpbBUAAAr
+ vgiGweUsnDsDdUpctGFBDdDHleJkHtbFPeGg0ydK1NLF2jsPc8acsxkT9KUOPI4KtXp2ebpOYSW
+ Zpg0kwNy8RJX94jKChYzpHksnF5QM34=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX1Y5LrLmMiy2Y
+ Evw8KNjoxpb91UzGQ/btruNWM2iFNwl9hxF4YkjGJyRzJM8cTR15RAWM2SV2lLDB6byJ9WRXvcK
+ nDgmvkg8BkpMQLamN/bjgp8OybNF5kJ2PAnbmx2iGyVnjvs8bhKlTapTstIs9hFN6uTYZJNlaQ+
+ yze6yaDTkLoYa4f/Ca9+T7nmx7XWk0buneS7ltxHe+NrAhdAm1XEszLOrVhux+CHQh5DaGiwwWf
+ 0mzn+nWOgtp/lrnWSF+tHjeI+WSai2axwyFC04b0266Lmsg2SaU4BKbTSsg7mobymmTIxZNuZDq
+ muJMCuxymBz1K4cTm5Gw8ET8WMW4hqKksppwt8BIHsfOSKSxSWjJJ/I94PjxLsCnzNHvFv7IJYs
+ 3C4jG0D5EBhuUHyYYScJe22btHmNFIQyQAo3oI91psYFR1ILIcsjG+x5voE3ds3rXyKBD4EXszU
+ y3ERLGgeKmLLKICWxMQ==
+X-Authority-Analysis: v=2.4 cv=MLn1C8Zl c=1 sm=1 tr=0 ts=6b0ec21a cx=c_pps
  a=HLyN3IcIa5EE8TELMZ618Q==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=AMPNuP1iUC2PUEDpgJ8A:9 a=bTQJ7kPSJx9SKPbeHEYW:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=o0P8GHkSdPkt1DrcKHsA:9 a=bTQJ7kPSJx9SKPbeHEYW:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010050
+ adultscore=0 bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010050
 X-MailFrom: srinivas.kandagatla@oss.qualcomm.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: VPVVXGDMYY2E233MZPXFWJ5GMHRMYSV2
-X-Message-ID-Hash: VPVVXGDMYY2E233MZPXFWJ5GMHRMYSV2
-X-Mailman-Approved-At: Wed, 02 Dec 2026 10:36:23 +0000
+Message-ID-Hash: QYLDH67QG5GBBD266PEYKBVIK3DPXDJV
+X-Message-ID-Hash: QYLDH67QG5GBBD266PEYKBVIK3DPXDJV
+X-Mailman-Approved-At: Wed, 02 Dec 2026 10:36:24 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VPVVXGDMYY2E233MZPXFWJ5GMHRMYSV2/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QYLDH67QG5GBBD266PEYKBVIK3DPXDJV/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -225,266 +226,175 @@ List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 
-In normal mode the VI module needs each speaker's calibrated resistance
-and temperature, otherwise thermal protection has no reference.
+Introduce the speaker protection operation mode as an internal state
+(default Normal) and a write-only edge trigger to start a calibration
+run:
 
-Send the stored values with PARAM_ID_SP_TH_VI_R0T0_CFG in normal mode
-and store the result of each successful calibration. Values written
-from userspace are range checked, and a graph whose speaker count does
-not match the stored set is refused instead of being partly configured.
+ - sp_operation_mode holds the current mode; audioreach_get_sp_operation_mode()
+   exposes it as read-only status for userspace kcontrols.
+ - audioreach_trigger_sp_calibration() flips Normal -> Calibration via
+   cmpxchg, returning -EBUSY if a run is already in flight, and arms a
+   60 s watchdog to bound the armed state.
+ - On the DSP reporting terminal state for every speaker, the mode
+   auto-returns to Normal and the watchdog is cancelled. The VI module
+   path uses the current mode on the next configure.
+
+The calibration run is edge-triggered rather than a user-visible mode
+so a stale alsactl state file cannot flip the DSP into Calibration and
+nothing can leave the system stuck there.
 
 Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 ---
- sound/soc/qcom/qdsp6/audioreach.c | 170 ++++++++++++++++++++++++++++++
- sound/soc/qcom/qdsp6/audioreach.h |  21 ++++
- 2 files changed, 191 insertions(+)
+ sound/soc/qcom/qdsp6/audioreach.c | 69 ++++++++++++++++++++++++++-----
+ sound/soc/qcom/qdsp6/audioreach.h |  2 +
+ 2 files changed, 61 insertions(+), 10 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index dd0b70013a0e..19e00563c783 100644
+index c48ba63448db..dd0b70013a0e 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -35,6 +35,15 @@ struct sp_vi_r0_result {
- static struct sp_vi_r0_result sp_vi_r0;
- static DEFINE_MUTEX(sp_vi_r0_lock);
+@@ -5,6 +5,7 @@
+ #include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/soc/qcom/apr.h>
++#include <linux/workqueue.h>
+ #include <sound/soc.h>
+ #include <sound/soc-dai.h>
+ #include <sound/pcm.h>
+@@ -13,6 +14,8 @@
+ #include "q6apm.h"
+ #include "audioreach.h"
  
-+struct sp_vi_r0t0_cfg {
-+	u32 num_ch;
-+	s32 r0_cali_q24[MAX_SP_VI_SPEAKERS];
-+	s16 t0_cali_q6[MAX_SP_VI_SPEAKERS];
-+};
++static u32 sp_operation_mode;
 +
-+static struct sp_vi_r0t0_cfg sp_vi_r0t0_cfg;
-+static DEFINE_MUTEX(sp_vi_r0t0_cfg_lock);
-+
- /* SubGraph Config */
- struct apm_sub_graph_data {
- 	struct apm_sub_graph_cfg sub_graph_cfg;
-@@ -285,6 +294,15 @@ struct apm_module_sp_vi_channel_map_cfg {
- 				sizeof(struct apm_module_sp_vi_channel_map_cfg) + \
- 				(ch) * sizeof(uint32_t), 8)
- 
-+struct apm_module_sp_th_vi_r0t0_cfg {
-+	struct apm_module_param_data param_data;
-+	struct param_id_sp_th_vi_r0t0_cfg cfg;
-+} __packed;
-+
-+#define APM_SP_TH_VI_R0T0_CFG_PSIZE(ch) ALIGN( \
-+				sizeof(struct apm_module_sp_th_vi_r0t0_cfg) + \
-+				(ch) * sizeof(struct vi_r0t0_cfg), 8)
-+
- static void *__audioreach_alloc_pkt(int payload_size, uint32_t opcode, uint32_t token,
- 				    uint32_t src_port, uint32_t dest_port, bool has_cmd_hdr)
- {
-@@ -1542,6 +1560,86 @@ static int sp_vi_q24_to_int_frac(s32 val, int *frac)
- 	return val >> 24;
+ enum sp_vi_cali_state {
+ 	SP_VI_CALI_IDLE,	/* Not calibrating */
+ 	SP_VI_CALI_RUNNING,	/* Events arriving, none decisive yet */
+@@ -1456,6 +1459,48 @@ static int audioreach_gain_set(struct q6apm_graph *graph,
+ 	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
  }
  
-+#define SP_VI_R0_MIN_Q24	(1 << 22)		/* 0.25 ohm */
-+#define SP_VI_R0_MAX_Q24	(64 << 24)		/* 64 ohms */
-+
-+#define SP_VI_T0_MIN_Q6		(-30 * 64)
-+#define SP_VI_T0_MAX_Q6		(80 * 64)
-+
-+void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count)
++u32 audioreach_get_sp_operation_mode(void)
 +{
-+	unsigned int i;
-+
-+	memset(vals, 0, count * sizeof(*vals));
-+
-+	guard(mutex)(&sp_vi_r0t0_cfg_lock);
-+	for (i = 0; i < sp_vi_r0t0_cfg.num_ch && 2 * i + 1 < count; i++) {
-+		vals[2 * i] = sp_vi_r0t0_cfg.r0_cali_q24[i];
-+		vals[2 * i + 1] = sp_vi_r0t0_cfg.t0_cali_q6[i];
-+	}
++	return READ_ONCE(sp_operation_mode);
 +}
 +
-+int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count)
++/*
++ * Calibration is edge-triggered rather than a user-visible mode. Guard
++ * against a trigger write while a run is still in flight, and bound the
++ * armed state with a watchdog so a trigger without a matching playback
++ * does not leave the system in Calibration forever.
++ */
++#define SP_CAL_WATCHDOG_SECS	60
++
++static void audioreach_sp_cal_watchdog_fn(struct work_struct *work);
++static DECLARE_DELAYED_WORK(sp_cal_watchdog, audioreach_sp_cal_watchdog_fn);
++
++static void audioreach_sp_cal_watchdog_fn(struct work_struct *work)
 +{
-+	struct sp_vi_r0t0_cfg new = {};
-+	unsigned int i, num_ch;
-+
-+	/* One R0 and one T0 per channel, so an odd count cannot be complete. */
-+	if (!count || count % 2)
-+		return -EINVAL;
-+
-+	num_ch = min(count / 2, (unsigned int)MAX_SP_VI_SPEAKERS);
-+
-+	/* A trailing all-zero pair is padding, as zero is not a plausible R0 */
-+	while (num_ch && !vals[2 * (num_ch - 1)] && !vals[2 * (num_ch - 1) + 1])
-+		num_ch--;
-+
-+	if (!num_ch) {
-+		dev_err(dev, "SP R0T0 has no channels set\n");
-+		return -EINVAL;
-+	}
-+
-+	for (i = 0; i < num_ch; i++) {
-+		long r0 = vals[2 * i];
-+		long t0 = vals[2 * i + 1];
-+		int r0_int, r0_frac;
-+
-+		if (r0 < SP_VI_R0_MIN_Q24 || r0 > SP_VI_R0_MAX_Q24) {
-+			r0_int = sp_vi_q24_to_int_frac(r0, &r0_frac);
-+			dev_err(dev, "Channel %u R0 %d.%03d ohms (Q24 %ld) out of range\n",
-+				i, r0_int, r0_frac, r0);
-+			return -ERANGE;
-+		}
-+
-+		if (t0 < SP_VI_T0_MIN_Q6 || t0 > SP_VI_T0_MAX_Q6) {
-+			dev_err(dev, "Channel %u T0 %ld.%03ld degC (Q6 %ld) out of range\n",
-+				i, t0 / 64, abs((t0 % 64) * 1000 / 64), t0);
-+			return -ERANGE;
-+		}
-+
-+		new.r0_cali_q24[i] = r0;
-+		new.t0_cali_q6[i] = t0;
-+	}
-+	new.num_ch = num_ch;
-+
-+	guard(mutex)(&sp_vi_r0t0_cfg_lock);
-+
-+	sp_vi_r0t0_cfg = new;
-+
-+	for (i = 0; i < num_ch; i++) {
-+		int r0_int, r0_frac;
-+
-+		r0_int = sp_vi_q24_to_int_frac(new.r0_cali_q24[i], &r0_frac);
-+		dev_info(dev, "SP channel %u: R0 %d.%03d ohms (Q24 %d), T0 %d.%03d degC (Q6 %d)\n",
-+			 i, r0_int, r0_frac, new.r0_cali_q24[i],
-+			 new.t0_cali_q6[i] / 64,
-+			 abs((new.t0_cali_q6[i] % 64) * 1000 / 64),
-+			 new.t0_cali_q6[i]);
-+	}
-+
-+	return num_ch;
++	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_CALIBRATION,
++		    PARAM_ID_SP_VI_OP_MODE_NORMAL) ==
++	    PARAM_ID_SP_VI_OP_MODE_CALIBRATION)
++		pr_info("audioreach: SP calibration watchdog fired, back to Normal\n");
 +}
 +
- void audioreach_vi_calibration_event(struct device *dev,
- 				     const struct event_id_vi_per_spkr_calibration *cali,
- 				     u32 num_ch)
-@@ -1606,6 +1704,14 @@ void audioreach_vi_calibration_event(struct device *dev,
- 			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
++static void audioreach_sp_finish_calibration(void)
++{
++	WRITE_ONCE(sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL);
++	cancel_delayed_work(&sp_cal_watchdog);
++}
++
++int audioreach_trigger_sp_calibration(void)
++{
++	if (cmpxchg(&sp_operation_mode, PARAM_ID_SP_VI_OP_MODE_NORMAL,
++		    PARAM_ID_SP_VI_OP_MODE_CALIBRATION) !=
++	    PARAM_ID_SP_VI_OP_MODE_NORMAL)
++		return -EBUSY;
++
++	schedule_delayed_work(&sp_cal_watchdog,
++			      SP_CAL_WATCHDOG_SECS * HZ);
++	return 0;
++}
++
+ static bool sp_vi_cali_state_is_failure(u32 state)
+ {
+ 	return state == VI_CALIBRATION_STATE_FAILED ||
+@@ -1562,14 +1607,16 @@ void audioreach_vi_calibration_event(struct device *dev,
  	}
  
-+	/* Only a run where every speaker succeeded gives a usable R0/T0 set */
-+	if (success) {
-+		guard(mutex)(&sp_vi_r0t0_cfg_lock);
-+		sp_vi_r0t0_cfg.num_ch = num_ch;
-+		for (i = 0; i < num_ch; i++)
-+			sp_vi_r0t0_cfg.r0_cali_q24[i] = cali->cali_param[i].r0_cali_q24;
-+	}
-+
  	dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "failed");
- 
- 	/* Edge-triggered: the mode auto-returns to Normal on terminal state. */
-@@ -1750,6 +1856,70 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
- 
- 	kfree(pkt);
- 
-+	if (rc)
-+		return rc;
 +
-+	if (sp_operation_mode == PARAM_ID_SP_VI_OP_MODE_NORMAL) {
-+		struct apm_module_sp_th_vi_r0t0_cfg *r0t0_cfg;
-+		int r0t0_sz;
-+
-+		guard(mutex)(&sp_vi_r0t0_cfg_lock);
-+
-+		if (!sp_vi_r0t0_cfg.num_ch)
-+			return 0;
-+
-+		if (sp_vi_r0t0_cfg.num_ch != num_speakers) {
-+			dev_err(graph->dev,
-+				"SP R0T0 is for %u speakers, graph has %u\n",
-+				sp_vi_r0t0_cfg.num_ch, num_speakers);
-+			return -EINVAL;
-+		}
-+
-+		r0t0_sz = APM_SP_TH_VI_R0T0_CFG_PSIZE(sp_vi_r0t0_cfg.num_ch);
-+		pkt = audioreach_alloc_apm_cmd_pkt(r0t0_sz, APM_CMD_SET_CFG, 0);
-+		if (IS_ERR(pkt))
-+			return PTR_ERR(pkt);
-+
-+		p = (void *)pkt + GPR_HDR_SIZE + APM_CMD_HDR_SIZE;
-+
-+		r0t0_cfg = p;
-+		param_data = &r0t0_cfg->param_data;
-+		param_data->module_instance_id = module->instance_id;
-+		param_data->error_code = 0;
-+		param_data->param_id = PARAM_ID_SP_TH_VI_R0T0_CFG;
-+		param_data->param_size = r0t0_sz - APM_MODULE_PARAM_DATA_SIZE;
-+
-+		r0t0_cfg->cfg.num_ch = sp_vi_r0t0_cfg.num_ch;
-+		for (i = 0; i < sp_vi_r0t0_cfg.num_ch; i++) {
-+			r0t0_cfg->cfg.r0t0_cfg[i].r0_cali_q24 = sp_vi_r0t0_cfg.r0_cali_q24[i];
-+			r0t0_cfg->cfg.r0t0_cfg[i].t0_cali_q6 = sp_vi_r0t0_cfg.t0_cali_q6[i];
-+			r0t0_cfg->cfg.r0t0_cfg[i].reserved = 0;
-+		}
-+
-+		rc = q6apm_send_cmd_sync(graph->apm, pkt, 0);
-+
-+		kfree(pkt);
-+
-+		if (rc) {
-+			dev_err(graph->dev, "SP activation failed: %d\n", rc);
-+			return rc;
-+		}
-+
-+		/* Protection is now active on the DSP */
-+		dev_info(graph->dev, "SP active in Normal mode (%u channels)\n",
-+			 sp_vi_r0t0_cfg.num_ch);
-+		for (i = 0; i < sp_vi_r0t0_cfg.num_ch; i++) {
-+			int r0_int, r0_frac;
-+
-+			r0_int = sp_vi_q24_to_int_frac(sp_vi_r0t0_cfg.r0_cali_q24[i], &r0_frac);
-+			dev_info(graph->dev,
-+				 "  SP ch%u: R0 %d.%03d ohms, T0 %d.%03d degC\n",
-+				 i, r0_int, r0_frac,
-+				 sp_vi_r0t0_cfg.t0_cali_q6[i] / 64,
-+				 abs((sp_vi_r0t0_cfg.t0_cali_q6[i] % 64) * 1000 / 64));
-+		}
-+	}
-+
- 	return rc;
++	/* Edge-triggered: the mode auto-returns to Normal on terminal state. */
++	audioreach_sp_finish_calibration();
  }
  
+ static int audioreach_speaker_protection(struct q6apm_graph *graph,
+-					 const struct audioreach_module *module,
+-					 uint32_t operation_mode)
++					 const struct audioreach_module *module)
+ {
+ 	return audioreach_send_u32_param(graph, module, PARAM_ID_SP_OP_MODE,
+-					 operation_mode);
++					 READ_ONCE(sp_operation_mode));
+ }
+ 
+ static int audioreach_register_events(struct q6apm_graph *graph,
+@@ -1613,6 +1660,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+ 					    const struct audioreach_module *module,
+ 					    const struct audioreach_module_config *mcfg)
+ {
++	u32 mode = READ_ONCE(sp_operation_mode);
+ 	u32 num_channels = mcfg->num_channels;
+ 	struct apm_module_sp_vi_op_mode_cfg *op_cfg;
+ 	struct apm_module_sp_vi_channel_map_cfg *cm_cfg;
+@@ -1636,11 +1684,13 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+ 		return -EINVAL;
+ 	}
+ 
+-	audioreach_arm_vi_calibration();
++	if (mode == PARAM_ID_SP_VI_OP_MODE_CALIBRATION) {
++		audioreach_arm_vi_calibration();
+ 
+-	rc = audioreach_register_events(graph, module);
+-	if (rc)
+-		return rc;
++		rc = audioreach_register_events(graph, module);
++		if (rc)
++			return rc;
++	}
+ 
+ 	op_sz = APM_SP_VI_OP_MODE_CFG_PSIZE(num_speakers);
+ 	/* Channel mapping for Isense and Vsense, thus twice number of speakers. */
+@@ -1664,7 +1714,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+ 
+ 	/* The DSP calls this field num_speakers for the VI module */
+ 	op_cfg->cfg.num_channels = num_speakers;
+-	op_cfg->cfg.operation_mode = PARAM_ID_SP_VI_OP_MODE_CALIBRATION;
++	op_cfg->cfg.operation_mode = mode;
+ 	p += op_sz;
+ 
+ 	cm_cfg = p;
+@@ -1755,8 +1805,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+ 		rc = audioreach_gapless_set_media_format(graph, module, cfg);
+ 		break;
+ 	case MODULE_ID_SPEAKER_PROTECTION:
+-		rc = audioreach_speaker_protection(graph, module,
+-						   PARAM_ID_SP_OP_MODE_CALIBRATION);
++		rc = audioreach_speaker_protection(graph, module);
+ 		if (!rc)
+ 			rc = audioreach_module_enable(graph, module, true);
+ 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
-index bb632d3ca0a7..1a79d51e4ea0 100644
+index 062727d09612..bb632d3ca0a7 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.h
 +++ b/sound/soc/qcom/qdsp6/audioreach.h
-@@ -723,6 +723,25 @@ struct param_id_sp_vi_channel_map_cfg {
- 	uint32_t channel_mapping[];
- } __packed;
- 
-+#define PARAM_ID_SP_TH_VI_R0T0_CFG		0x080011f5
-+
-+/**
-+ * struct vi_r0t0_cfg - Per-speaker calibrated R0/T0
-+ * @r0_cali_q24: Calibrated DC resistance in ohms, Q24.
-+ * @t0_cali_q6: Calibrated temperature in degrees C, Q6.
-+ * @reserved: Padding, must be zero.
-+ */
-+struct vi_r0t0_cfg {
-+	int32_t r0_cali_q24;
-+	int16_t t0_cali_q6;
-+	int16_t reserved;
-+} __packed;
-+
-+struct param_id_sp_th_vi_r0t0_cfg {
-+	uint32_t num_ch;
-+	struct vi_r0t0_cfg r0t0_cfg[];
-+} __packed;
-+
- /* VI per-speaker calibration event, raised every frame in calibration mode */
- #define EVENT_ID_VI_PER_SPKR_CALIBRATION	0x08001511
- 
-@@ -1115,6 +1134,8 @@ int audioreach_send_u32_param(struct q6apm_graph *graph,
+@@ -1113,6 +1113,8 @@ int audioreach_gain_set_vol_ctrl(struct q6apm *apm,
+ int audioreach_send_u32_param(struct q6apm_graph *graph,
+ 			      const struct audioreach_module *module,
  			      uint32_t param_id, uint32_t param_val);
- u32 audioreach_get_sp_operation_mode(void);
- int audioreach_trigger_sp_calibration(void);
-+void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count);
-+int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count);
++u32 audioreach_get_sp_operation_mode(void);
++int audioreach_trigger_sp_calibration(void);
  void audioreach_vi_calibration_event(struct device *dev,
  				     const struct event_id_vi_per_spkr_calibration *cali,
  				     u32 num_ch);
