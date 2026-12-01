@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD8F606A31A
-	for <alsa-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:59:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA80606A31A
+	for <alsa-devel@archiver.kernel.org>; Tue,  1 Dec 2026 09:32:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=gt+/nfhA
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=rqEIWOuB
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B36AE6021B;
-	Tue,  1 Dec 2026 09:59:25 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B36AE6021B
+	by alsa0.perex.cz (Postfix) with ESMTPS id 8E23A6021C;
+	Tue,  1 Dec 2026 10:31:50 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 8E23A6021C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796115575;
-	bh=yO5bNTrkmaCnFHXb9cCU0Gh3Smb04b/O97XDnqBR9SY=;
+	s=default; t=1796117520;
+	bh=UkUzaoMnPz+rrhe5HTo3u/WyndgMhDfeb6Hh2W7eDjk=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=gt+/nfhAP+rsmv4ukIx4vKkv+Nz/vSa10gAlxlFf1XMhJmrQ7G/Ra5BNPhs0qlxYB
-	 Qg3w8noaEdg94vDwbJG6kN2cjfqCMoMMVthpsS/bmfbtw8ybUpRSEw+oc8bX6gbOOE
-	 tCsz3o/N1a6GfpqIgtaJaOHJei8Ezy3YhiObFY/o=
+	b=rqEIWOuB1/4NvwtplI3H9dpN6zazT5LSnF2a4qD9Y8WakLK+IEBHngD3J6A0JTobJ
+	 UqmKx05uiWBc4Sh6b+iKWYpbzAbcEC40XgaMaU41jtjTYLqJz7Ys3Jbw0WU4jVA77/
+	 v6T7N+7mXxj07RqSGgRnm+5DIKX2pT9O8FlUEMjs=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A5FEEF80600; Tue,  1 Dec 2026 09:59:01 +0100 (CET)
+	id 63142F805F3; Tue,  1 Dec 2026 10:31:27 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2D041F805FF;
-	Tue,  1 Dec 2026 09:59:01 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 5A89CF80600;
+	Tue,  1 Dec 2026 10:31:27 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5C82DF80537; Tue,  1 Dec 2026 09:58:54 +0100 (CET)
+	id 1E2E9F80537; Tue,  1 Dec 2026 10:31:20 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,42 +37,42 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796115532;
-	b=JOMnSy7MSCsHIB+/46Fw+7vPuguQuiCEVPeRkkBTffJ0ZsQjkdRo6CMnfcfZzV0QHjG7
-	 zp92ZPoHs6vvCJ8SonAkx+UA0D67QCpvhbC7yLEJWpuNy2X+pgpzgb/qwER6WPFBeBqA4
-	 wOLAQGsyPxk0G9v2REqsYmOPIfXZTb3/sIi6nW0k6O2TQ6Xj+vG3vs3l+dv61LmL3laRD
-	 Kp2hRh+EZZsvCFzYoVuJY4J/13OUFgR/s/Mf+SGn1byO7fCsvpjqLv3BzEtx+oTBS8sma
-	 zMwVVPEqj8RykmE+TSuAioImVfRpUae15QTEc0RoxQuyd/vOvyATmtatKT77LLtSaYA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796117478;
+	b=blHrNcurgITOXJd4e4yl9lYyrgMUVrKZelfPavNG7CkHzWJjCgTe3vbbOh9YB0YAqc4j
+	 rXFQbMe1qY2hmRcsAmip58pvTtMPiStawwVVCD+qA8J90z+XAlKWbchBE39e1LcmCxxGD
+	 3dXMAh/O1OoGR+elPvuobB9ohXsIx0CAtRsjmQJdArVP3epQ0WJasvltNt/6QX10FzcdY
+	 o9A0dqhAu/3vFwCJG9KIysnzKHeS/IaSmi4URvV2QmwyQGnDFOrD9xVCz3cXx8r38dqiU
+	 8n8mELZgy4Qp9r859hPoFA4ZLfKvWD83R0rCE+YXZmPZ/UeWbf1knB1v5urSSCXkfQg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796115532;
+	c=relaxed/simple; t=1796117478;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=yO5bNTrkmaCnFHXb9cCU0Gh3Smb04b/O97XDnqBR9SY=;
-	b=hh6/dswdEcuTWB+iec6IWvrze7Vaj8MedlvYZEs/8BU4skQITP2zCBbRNTdXLKpJAu4h
-	 8EsiFIZ4iJKKHtYeqsG47DgUYfatjWvgFlyMiGeX4+wK4veCyfqvQtjj9QYxA8am+GT0A
-	 giLjcJHbkm4UMPqbfhHpLHSAP5mjpPWzt4upf3t82XZScBxaCzLAwUX7yBqIUmBr8MaEZ
-	 cZrLDINlzP0r6c5Cfip80AruBwlt2zMigYaXeGgUjrVeszBLIH4CL+1NhtO/02Z1xCgdF
-	 lSnsYkC/bjfBHwwSkRgU2YMCpJRdi+sai5+AUPdSCz4Xwm3mBGF6h9GCMrKM5RMdD+g==
+	bh=UkUzaoMnPz+rrhe5HTo3u/WyndgMhDfeb6Hh2W7eDjk=;
+	b=AK145fES8/ZGCtM3ALu1frCTTa/zVo16GOTpJJ69O1hEcI1GBLPIWxO0jFdOs9jALWsx
+	 NKfsCaJRWqBHE5I10pa1jtXYsImXRzGOSo5puGtNszs7tCaSbSXm85DWkvXUeutN3SxWW
+	 PgZ9/Q9u0Plw84qEWalnhNNwUOa/sw0Jqtgh3Q6LUBntb+4UadvSNFgxpRykdek2wW4G3
+	 P4zSitZ8m0iNLkL8fGDTGT3H9fMIQkS1ZSFxGwNpd2lovInXeqJ0Kps6zT5k+EzSPRi8D
+	 0Gx6aqPqofwsRDM3F+3zUa3+7fsh9Mw1M1ElV4ZBL3powdygA4Cf2HvrnGvvC9VO84A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 5AB07F8012A
-	for <alsa-devel@alsa-project.org>; Tue,  1 Dec 2026 09:58:50 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5AB07F8012A
-Content-Type: text/plain; charset="utf-8"
+	by alsa1.perex.cz (Postfix) with ESMTP id DF083F8049C
+	for <alsa-devel@alsa-project.org>; Tue,  1 Dec 2026 10:31:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz DF083F8049C
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-From: GitHub issues - edited <github@alsa-project.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+From: GitHub issues - opened <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18ed158ef92f1f00-webhooks-bot@alsa-project.org>
-In-Reply-To: <18ed158ef9252b00-webhooks-bot@alsa-project.org>
-References: <18ed158ef9252b00-webhooks-bot@alsa-project.org>
-Subject: Provide localized strings for verb / device / modifier comments (UI
- descriptors)
-Date: Tue,  1 Dec 2026 09:58:54 +0100 (CET)
-Message-ID-Hash: ZGCOWBLWQPO4332X5HWR2GSVZPNGMDKO
-X-Message-ID-Hash: ZGCOWBLWQPO4332X5HWR2GSVZPNGMDKO
+Message-Id: <18ed1753e557e400-webhooks-bot@alsa-project.org>
+In-Reply-To: <18ed1753e5533700-webhooks-bot@alsa-project.org>
+References: <18ed1753e5533700-webhooks-bot@alsa-project.org>
+Subject: 
+ =?utf-8?q?Intel_HDMI_ports_registered_unconditionally_=E2=80=94_phantom_=22available=22_state_when_no_monitor_connected?=
+Date: Tue,  1 Dec 2026 10:31:20 +0100 (CET)
+Message-ID-Hash: 3UJJIDQHIXWDBFPCT3VC77YAMWZBFL4D
+X-Message-ID-Hash: 3UJJIDQHIXWDBFPCT3VC77YAMWZBFL4D
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -84,7 +84,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ZGCOWBLWQPO4332X5HWR2GSVZPNGMDKO/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3UJJIDQHIXWDBFPCT3VC77YAMWZBFL4D/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -92,40 +92,83 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-YWxzYS1wcm9qZWN0L2Fsc2EtdWNtLWNvbmYgaXNzdWUgIzkzNSB3YXMgZWRpdGVkIGZyb20geWVh
-Z2VyOgoKIyMjIFN1bW1hcnkKVGhlIGRlZmF1bHQgVUNNIHByb2ZpbGUgZXhwb3NlcyB0aGUgYnVp
-bHQtaW4gc3BlYWtlciBhbmQgZGlnaXRhbCBtaWNyb3Bob25lIHdpdGggRW5nbGlzaCBuYW1lcyBv
-biBhIFN3ZWRpc2ggVWJ1bnR1IHN5c3RlbS4gVGhpcyBpcyBhIGxvY2FsaXphdGlvbi91c2FiaWxp
-dHkgaXNzdWU6IEdOT01FJ3MgYXVkaW8gT1NEIGFuZCBzb3VuZCBzZXR0aW5ncyBzaG93IOKAnFNw
-ZWFrZXLigJ0gLyDigJxEaWdpdGFsIE1pY3JvcGhvbmXigJ0gaW5zdGVhZCBvZiBTd2VkaXNoIGxh
-YmVscy4KCiMjIyBIYXJkd2FyZQotIEhQIExhcHRvcCAxNS1mYzB4eHggKGJvYXJkIDhEQzcpCi0g
-QXVkaW8gY29udHJvbGxlcjogQU1EIEFDUCwgUENJIDEwMjI6MTVlMywgc3Vic3lzdGVtIDEwM2M6
-OGRjNwotIENvZGVjOiBSZWFsdGVrIEFMQzIzNiAoSERBOjEwZWMwMjM2LDEwM2M4ZGM3LDAwMTAw
-MDAyKQotIEFDUCBkaWdpdGFsIG1pY3JvcGhvbmUgUENNOiBgRE1JQyBjYXB0dXJlIGRtaWMtaGlm
-aS0wYAoKIyMjIFNvZnR3YXJlCi0gVWJ1bnR1IDI2LjEwCi0gYWxzYS11Y20tY29uZiAxLjIuMTYu
-MS0xdWJ1bnR1MQotIFBpcGVXaXJlIDEuNi44LTF1YnVudHU0Ci0gV2lyZVBsdW1iZXIgMC41LjE3
-LTF1YnVudHUxCi0gU3lzdGVtIGxvY2FsZTogc3ZfU0UuVVRGLTgKCiMjIyBPYnNlcnZlZCBiZWhh
-dmlvcgpUaGUgZGVmYXVsdCBzcGVha2VyIG5vZGUgaGFzIGBkZXZpY2UucHJvZmlsZS5kZXNjcmlw
-dGlvbj1TcGVha2VyYDsgdGhlIGludGVybmFsIGRpZ2l0YWwgbWljcm9waG9uZSBub2RlIGhhcyBg
-ZGV2aWNlLnByb2ZpbGUuZGVzY3JpcHRpb249RGlnaXRhbCBNaWNyb3Bob25lYC4gQmVmb3JlIGEg
-bG9jYWwgV2lyZVBsdW1iZXIgb3ZlcnJpZGUsIHRoZWlyIEdOT01FLXZpc2libGUgbm9kZSBuYW1l
-cyB3ZXJlIOKAnFJ5emVuIEhEIEF1ZGlvIENvbnRyb2xsZXIgU3BlYWtlcuKAnSBhbmQg4oCcUnl6
-ZW4gSEQgQXVkaW8gQ29udHJvbGxlciBEaWdpdGFsIE1pY3JvcGhvbmXigJ0uIFRoZSBsYXB0b3Ag
-dXNlcyB0aGUgZ2VuZXJpYyBIREEgVUNNIHByb2ZpbGUgd2l0aCBBQ1AgRE1JQyBzdXBwb3J0IChg
-SERBL0hpRmktYWNwLmNvbmZgKSwgYW5kIHRoZSBETUlDIGlzIHNlcGFyYXRlbHkgZW51bWVyYXRl
-ZCBhcyBhbiBBQ1AgY2FyZC4gVGhlIHJlbGV2YW50IFVDTSBkZXNjcmlwdGlvbnMgYXJlIEVuZ2xp
-c2ggKGZvciBleGFtcGxlIGBDb21tZW50ICJEaWdpdGFsIE1pY3JvcGhvbmUiYCBpbiBgSERBL0hp
-RmktYWNwLmNvbmZgKS4gVGhlIGdlbmVyaWMgSERBIHNwZWFrZXIgZW5kcG9pbnQgc2ltaWxhcmx5
-IHVzZXMgYW4gRW5nbGlzaCDigJxTcGVha2Vy4oCdIHByb2ZpbGUgZGVzY3JpcHRpb24uCgpDb3Vs
-ZCB0aGVzZSB1c2VyLWZhY2luZyBlbmRwb2ludCBkZXNjcmlwdGlvbnMgYmUgbG9jYWxpemVkIHRo
-cm91Z2ggZ2V0dGV4dCAoaWYgdGhlc2Ugc3RyaW5ncyBhcmUgaW50ZW5kZWQgZm9yIHVzZXJzKSwg
-b3Igc2hvdWxkIGRpc3RyaWJ1dGlvbnMvc2Vzc2lvbiBtYW5hZ2VycyB0cmFuc2xhdGUgdGhlbT8g
-UGxlYXNlIGFkdmlzZSB3aGljaCBsYXllciBzaG91bGQgb3duIGxvY2FsaXphdGlvbi4gVGhlIGF1
-ZGlvIGZ1bmN0aW9uYWxpdHkgaXRzZWxmIHdvcmtzOyB0aGlzIGlzIG9ubHkgYWJvdXQgdmlzaWJs
-ZSBuYW1lcy4KCiMjIyBXb3JrYXJvdW5kCkEgcGVyLXVzZXIgV2lyZVBsdW1iZXIgcnVsZSBjaGFu
-Z2VzIG9ubHkgYG5vZGUuZGVzY3JpcHRpb25gIGFuZCBgbm9kZS5uaWNrYCB0byDigJxIw7ZndGFs
-YXJl4oCdIGFuZCDigJxEaWdpdGFsIG1pa3JvZm9u4oCdLiBUaGlzIGlzIGEgY29zbWV0aWMgd29y
-a2Fyb3VuZDsgaXQgZG9lcyBub3QgY2hhbmdlIEFMU0EvVUNNIGZpbGVzIG9yIGRldmljZSBiZWhh
-dmlvci4KCklzc3VlIFVSTCAgICAgOiBodHRwczovL2dpdGh1Yi5jb20vYWxzYS1wcm9qZWN0L2Fs
-c2EtdWNtLWNvbmYvaXNzdWVzLzkzNQpSZXBvc2l0b3J5IFVSTDogaHR0cHM6Ly9naXRodWIuY29t
-L2Fsc2EtcHJvamVjdC9hbHNhLXVjbS1jb25mCg==
+alsa-project/alsa-ucm-conf issue #936 was opened from valiant-1144:
+
+## Summary
+
+All Intel HDMI output ports are registered in UCM with unconditional
+conditions. The `If.hdmi1 {`, `If.hdmi2 {`, etc. blocks have no EDID/HPD
+check, so the codec reports the port as "available" even when no monitor
+is connected.
+
+This causes PipeWire/WirePlumber to select the HDMI profile at boot,
+making analog audio unusable on affected hardware.
+
+## Affected Files
+
+The following files register HDMI ports unconditionally:
+
+/usr/share/alsa/ucm2/Intel/sof-hda-dsp/Hdmi.conf:Include.hdmi.File "/codecs/hda/hdmi.conf"
+/usr/share/alsa/ucm2/Intel/sof-hda-dsp/Hdmi.conf:If.hdmi1 {
+/usr/share/alsa/ucm2/Intel/sof-hda-dsp/Hdmi.conf:	True.Macro.hdmi1.HDMI {
+/usr/share/alsa/ucm2/Intel/sof-hda-dsp/Hdmi.conf:If.hdmi2 {
+/usr/share/alsa/ucm2/Intel/sof-hda-dsp/Hdmi.conf:	True.Macro.hdmi1.HDMI {
+/usr/share/alsa/ucm2/Intel/sof-hda-dsp/Hdmi.conf:If.hdmi3 {
+/usr/share/alsa/ucm2/Intel/sof-hda-dsp/Hdmi.conf:	True.Macro.hdmi1.HDMI {
+/usr/share/alsa/ucm2/Intel/sof-hda-dsp/HiFi.conf:Include.hdmi.File "/Intel/sof-hda-dsp/Hdmi.conf"
+
+The same pattern exists in:
+- /usr/share/alsa/ucm2/Intel/sof-essx8336/Hdmi.conf
+- /usr/share/alsa/ucm2/Intel/sof-glkda7219max/Hdmi.conf
+- /usr/share/alsa/ucm2/Intel/hda-dsp/HiFi.conf
+- /usr/share/alsa/ucm2/Intel/skylake-rt286/HiFi.conf
+- /usr/share/alsa/ucm2/Intel/broxton-rt298/HiFi.conf
+- /usr/share/alsa/ucm2/Intel/sof-ehl-rt5660/HiFi.conf
+
+## The Problem
+
+The `If.hdmi1 { ... }` block has no condition checking for an active
+connector or EDID signal. The port is always "available" from the codec's
+perspective, which is what PipeWire/WirePlumber uses to decide profile
+selection.
+
+## Impact
+
+Any PipeWire/WirePlumber user on affected hardware (Intel HDA + Realtek
+ALC245, Meteor Lake-P) gets audio routed to a phantom HDMI output at
+boot with no analog audio. Confirmed on System76 Darp10 / Pop!_OS 24.04.
+
+## Suggested Fix
+
+Option A: Add a condition that checks for an active HPD/EDID signal
+before marking the port as available.
+
+Option B: Lower the priority of HDMI mappings so that analog stereo
+(priority 15) wins over HDMI when no monitor is detected.
+
+## Diagnostic Data
+
+### Environment
+- Kernel 7.2.15-76070215-generic
+- PipeWire 1.6.8 / WirePlumber 0.5.12
+- Pop!_OS 24.04 LTS
+- Intel Meteor Lake-P HDA Intel PCH + Realtek ALC245
+- alsa.components = "HDA:10ec0245,1558a743,00100001 HDA:8086281d,80860101,00100000"
+
+### pactl list cards (broken state)
+Name: alsa_card.pci-0000_00_1f.3
+alsa.mixer_name = "Realtek ALC245"
+device.product.name = "Meteor Lake-P HD Audio Controller"
+Active Profile: output:hdmi-stereo+input:analog-stereo
+
+Ports:
+  hdmi-output-0: available, product.name = "LG HDR WQHD"
+  hdmi-output-1: not available
+  hdmi-output-2: not available
+  hdmi-output-3: not available
+  analog-output-speaker: available
+
+Report drafted with AI assistance. All diagnostic output is from the reporter's system.
+
+Issue URL     : https://github.com/alsa-project/alsa-ucm-conf/issues/936
+Repository URL: https://github.com/alsa-project/alsa-ucm-conf
