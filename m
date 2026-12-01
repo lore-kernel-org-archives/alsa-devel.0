@@ -2,184 +2,78 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48753606A31A
-	for <alsa-devel@archiver.kernel.org>; Tue,  1 Dec 2026 07:55:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD8F606A31A
+	for <alsa-devel@archiver.kernel.org>; Tue,  1 Dec 2026 08:59:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=RrCQNTu5;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JFwRR8TH;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=e5NY0+Rh;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JFwRR8TH;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=e5NY0+Rh
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=gt+/nfhA
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 057B56021E;
-	Tue,  1 Dec 2026 08:55:36 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 057B56021E
+	by alsa0.perex.cz (Postfix) with ESMTPS id B36AE6021B;
+	Tue,  1 Dec 2026 09:59:25 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B36AE6021B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796111746;
-	bh=os169AbuZDYnDI0PnrLhe99tIhDf5F4WNUrcJl2mFWo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=RrCQNTu5b95ANCSp21vQxTFrPQuGEmPcUf51eIdfIxXNhX3rmJXq0bGg9sOx2vUPs
-	 fd6e8bNrmPnTD7nk2lVb+06ROpWaHzY2uiPYP8jS/lRT7eEqzMfwCxtm5/Th10gBK1
-	 ohQqDMXRnDwNtqUnADbCG+CL8tm2y6ptgCAUB3VE=
+	s=default; t=1796115575;
+	bh=yO5bNTrkmaCnFHXb9cCU0Gh3Smb04b/O97XDnqBR9SY=;
+	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
+	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
+	 From;
+	b=gt+/nfhAP+rsmv4ukIx4vKkv+Nz/vSa10gAlxlFf1XMhJmrQ7G/Ra5BNPhs0qlxYB
+	 Qg3w8noaEdg94vDwbJG6kN2cjfqCMoMMVthpsS/bmfbtw8ybUpRSEw+oc8bX6gbOOE
+	 tCsz3o/N1a6GfpqIgtaJaOHJei8Ezy3YhiObFY/o=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DEC19F805FC; Tue,  1 Dec 2026 08:55:10 +0100 (CET)
+	id A5FEEF80600; Tue,  1 Dec 2026 09:59:01 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id A9651F805F3;
-	Tue,  1 Dec 2026 08:55:10 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2D041F805FF;
+	Tue,  1 Dec 2026 09:59:01 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 49A28F80537; Tue,  1 Dec 2026 08:55:03 +0100 (CET)
+	id 5C82DF80537; Tue,  1 Dec 2026 09:58:54 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz;
- arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796111699;
-	b=YuArmygFTC7ni/i6f2QsZp90vbWNvGdB35HNwxi5roUCL7T9YRTtr/ZkkVTiR2vR1DBB
-	 IY2Sx/r1qsBn3c3kpoOVdVIA2KMT/t9N5u4aNzTMzgWffmTAGHlG7bPYTEKcgRb2ohS7v
-	 irxaQ9q/3iazimmPL6xeXSwKTH/hIZQLuSb3u1SdAYSaU2rC60exrvaJczz/4x8IwLXXc
-	 pH5RW/t2sv0dphpc0hHR8x1A/Oq2o0BsbRH9vi69Rf8pz5gX3+nlNsUjJaqXSuDOBLBJd
-	 8qRbnFk2UvbQwG6+PinXI6pBZZwyrLsXFBGWb1yywoEGFU90ihb73hjk16hPBKpsrPw==
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796115532;
+	b=JOMnSy7MSCsHIB+/46Fw+7vPuguQuiCEVPeRkkBTffJ0ZsQjkdRo6CMnfcfZzV0QHjG7
+	 zp92ZPoHs6vvCJ8SonAkx+UA0D67QCpvhbC7yLEJWpuNy2X+pgpzgb/qwER6WPFBeBqA4
+	 wOLAQGsyPxk0G9v2REqsYmOPIfXZTb3/sIi6nW0k6O2TQ6Xj+vG3vs3l+dv61LmL3laRD
+	 Kp2hRh+EZZsvCFzYoVuJY4J/13OUFgR/s/Mf+SGn1byO7fCsvpjqLv3BzEtx+oTBS8sma
+	 zMwVVPEqj8RykmE+TSuAioImVfRpUae15QTEc0RoxQuyd/vOvyATmtatKT77LLtSaYA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796111699;
-	h=DKIM-Signature:DKIM-Signature:DKIM-Signature:DKIM-Signature:Date:
-	 Message-ID:From:To:Subject:MIME-Version;
-	bh=os169AbuZDYnDI0PnrLhe99tIhDf5F4WNUrcJl2mFWo=;
-	b=is5/Kc5rlVJS0gsX51vsDz2PtPjS1T6WLlsJTc0nskVN2KTlWQoaLzGrzbwC8oxB9HL3
-	 j5wVQyhqdtWSPUEMhPSnbAHuzeFS+FOW/hpFy0GQORDd/XwNex0T69O4tuudHt1B5WNzM
-	 5ivLOQmZMh5qYNDYxk2glpgQhBsPqgphON3cTWTZWauV3U60umapmJG9DtqKPCpl5gEvP
-	 nGzniFQnSe2PZNOuxxGp3Nt5zDcWKXEmc+LGdv8Q8Ecsz97yXEXoDd3kXHR1XT9mTwGRQ
-	 yqFVD7Hp6wXILMFSRktWrKlMjEMJx3Tl5sTiPbt2/lTAPd4Lj1/nC/W+T++pvi6I2lw==
+	c=relaxed/simple; t=1796115532;
+	h=MIME-Version:From:To:Message-Id:Subject;
+	bh=yO5bNTrkmaCnFHXb9cCU0Gh3Smb04b/O97XDnqBR9SY=;
+	b=hh6/dswdEcuTWB+iec6IWvrze7Vaj8MedlvYZEs/8BU4skQITP2zCBbRNTdXLKpJAu4h
+	 8EsiFIZ4iJKKHtYeqsG47DgUYfatjWvgFlyMiGeX4+wK4veCyfqvQtjj9QYxA8am+GT0A
+	 giLjcJHbkm4UMPqbfhHpLHSAP5mjpPWzt4upf3t82XZScBxaCzLAwUX7yBqIUmBr8MaEZ
+	 cZrLDINlzP0r6c5Cfip80AruBwlt2zMigYaXeGgUjrVeszBLIH4CL+1NhtO/02Z1xCgdF
+	 lSnsYkC/bjfBHwwSkRgU2YMCpJRdi+sai5+AUPdSCz4Xwm3mBGF6h9GCMrKM5RMdD+g==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256
- header.s=susede2_rsa header.b=JFwRR8TH;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256
- header.s=susede2_ed25519 header.b=e5NY0+Rh;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256
- header.s=susede2_rsa header.b=JFwRR8TH;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256
- header.s=susede2_ed25519 header.b=e5NY0+Rh;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
- SHA256)
-	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id DE20DF8049C
-	for <alsa-devel@alsa-project.org>; Tue,  1 Dec 2026 08:54:57 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz DE20DF8049C
-Authentication-Results: alsa1.perex.cz;
-	dkim=pass (1024-bit key,
- unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256
- header.s=susede2_rsa header.b=JFwRR8TH;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256
- header.s=susede2_ed25519 header.b=e5NY0+Rh;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de
- header.a=rsa-sha256 header.s=susede2_rsa header.b=JFwRR8TH;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256
- header.s=susede2_ed25519 header.b=e5NY0+Rh
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
- SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id AFFC01F78A;
-	Tue,  1 Dec 2026 07:54:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_rsa;
-	t=1796111696;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dx4sopdgfyVO1lVwa++ou1tbesWaZn43wbYAwD1Ring=;
-	b=JFwRR8THveUIstxzxWtl7dRl0e+aI8sGThuIjEg8fXSWDb0c0hKMEtgkislyKbQbe41xw2
-	oMXQsTNHcwea5oHdUOW7T7HQyeXHj870mNa6um3At5usyLj1ZrITlf2TneV6MU/RLk5hBp
-	SJoUvhE+3DaiEkn2SKvAeZ2jyuGc/mU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111696;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dx4sopdgfyVO1lVwa++ou1tbesWaZn43wbYAwD1Ring=;
-	b=e5NY0+RhRy9Q6SHuOQHBi/4tOEM2i81x9Dkk/s0+/lQQhcORB5LHx9YjWQvnCfGCm3OSR0
-	ikRwhPbFDxbGd1DQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de;
- s=susede2_rsa;
-	t=1796111696;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dx4sopdgfyVO1lVwa++ou1tbesWaZn43wbYAwD1Ring=;
-	b=JFwRR8THveUIstxzxWtl7dRl0e+aI8sGThuIjEg8fXSWDb0c0hKMEtgkislyKbQbe41xw2
-	oMXQsTNHcwea5oHdUOW7T7HQyeXHj870mNa6um3At5usyLj1ZrITlf2TneV6MU/RLk5hBp
-	SJoUvhE+3DaiEkn2SKvAeZ2jyuGc/mU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796111696;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dx4sopdgfyVO1lVwa++ou1tbesWaZn43wbYAwD1Ring=;
-	b=e5NY0+RhRy9Q6SHuOQHBi/4tOEM2i81x9Dkk/s0+/lQQhcORB5LHx9YjWQvnCfGCm3OSR0
-	ikRwhPbFDxbGd1DQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
- SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 711C2134E9;
-	Tue,  1 Dec 2026 07:54:56 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id wZE9ElB9Dmt8MAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 07:54:56 +0000
-Date: Tue, 01 Dec 2026 08:54:55 +0100
-Message-ID: <875wxd1lm8.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Alexander Selishchev <alexanderselishchev@gmail.com>
-Cc: alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH v2] ALSA: hda/realtek: Add mute LED quirk for HP Pavilion
- 14-dv0xxx
-In-Reply-To: <20261128215544.7127-1-alexanderselishchev@gmail.com>
-References: <20261128215544.7127-1-alexanderselishchev@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	arc=none smtp.remote-ip=45.14.194.44
+Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
+ [45.14.194.44])
+	by alsa1.perex.cz (Postfix) with ESMTP id 5AB07F8012A
+	for <alsa-devel@alsa-project.org>; Tue,  1 Dec 2026 09:58:50 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5AB07F8012A
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-Message-ID-Hash: YYYDHYKP45D2RIPN2YK34BCHYC5RT3LJ
-X-Message-ID-Hash: YYYDHYKP45D2RIPN2YK34BCHYC5RT3LJ
-X-MailFrom: tiwai@suse.de
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+From: GitHub issues - edited <github@alsa-project.org>
+To: alsa-devel@alsa-project.org
+Message-Id: <18ed158ef92f1f00-webhooks-bot@alsa-project.org>
+In-Reply-To: <18ed158ef9252b00-webhooks-bot@alsa-project.org>
+References: <18ed158ef9252b00-webhooks-bot@alsa-project.org>
+Subject: Provide localized strings for verb / device / modifier comments (UI
+ descriptors)
+Date: Tue,  1 Dec 2026 09:58:54 +0100 (CET)
+Message-ID-Hash: ZGCOWBLWQPO4332X5HWR2GSVZPNGMDKO
+X-Message-ID-Hash: ZGCOWBLWQPO4332X5HWR2GSVZPNGMDKO
+X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -190,7 +84,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YYYDHYKP45D2RIPN2YK34BCHYC5RT3LJ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ZGCOWBLWQPO4332X5HWR2GSVZPNGMDKO/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -198,14 +92,40 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-On Sat, 28 Nov 2026 22:55:44 +0100,
-Alexander Selishchev wrote:
-> 
-> Add a SND_PCI_QUIRK entry for HP Pavilion 14-dv0xxx (PCI SSID 103c:87c9) with ALC287_FIXUP_HP_GPIO_LED to enable the mute LED.
-> 
-> Signed-off-by: Alexander Selishchev <alexanderselishchev@gmail.com>
-
-Applied now.  Thanks.
-
-
-Takashi
+YWxzYS1wcm9qZWN0L2Fsc2EtdWNtLWNvbmYgaXNzdWUgIzkzNSB3YXMgZWRpdGVkIGZyb20geWVh
+Z2VyOgoKIyMjIFN1bW1hcnkKVGhlIGRlZmF1bHQgVUNNIHByb2ZpbGUgZXhwb3NlcyB0aGUgYnVp
+bHQtaW4gc3BlYWtlciBhbmQgZGlnaXRhbCBtaWNyb3Bob25lIHdpdGggRW5nbGlzaCBuYW1lcyBv
+biBhIFN3ZWRpc2ggVWJ1bnR1IHN5c3RlbS4gVGhpcyBpcyBhIGxvY2FsaXphdGlvbi91c2FiaWxp
+dHkgaXNzdWU6IEdOT01FJ3MgYXVkaW8gT1NEIGFuZCBzb3VuZCBzZXR0aW5ncyBzaG93IOKAnFNw
+ZWFrZXLigJ0gLyDigJxEaWdpdGFsIE1pY3JvcGhvbmXigJ0gaW5zdGVhZCBvZiBTd2VkaXNoIGxh
+YmVscy4KCiMjIyBIYXJkd2FyZQotIEhQIExhcHRvcCAxNS1mYzB4eHggKGJvYXJkIDhEQzcpCi0g
+QXVkaW8gY29udHJvbGxlcjogQU1EIEFDUCwgUENJIDEwMjI6MTVlMywgc3Vic3lzdGVtIDEwM2M6
+OGRjNwotIENvZGVjOiBSZWFsdGVrIEFMQzIzNiAoSERBOjEwZWMwMjM2LDEwM2M4ZGM3LDAwMTAw
+MDAyKQotIEFDUCBkaWdpdGFsIG1pY3JvcGhvbmUgUENNOiBgRE1JQyBjYXB0dXJlIGRtaWMtaGlm
+aS0wYAoKIyMjIFNvZnR3YXJlCi0gVWJ1bnR1IDI2LjEwCi0gYWxzYS11Y20tY29uZiAxLjIuMTYu
+MS0xdWJ1bnR1MQotIFBpcGVXaXJlIDEuNi44LTF1YnVudHU0Ci0gV2lyZVBsdW1iZXIgMC41LjE3
+LTF1YnVudHUxCi0gU3lzdGVtIGxvY2FsZTogc3ZfU0UuVVRGLTgKCiMjIyBPYnNlcnZlZCBiZWhh
+dmlvcgpUaGUgZGVmYXVsdCBzcGVha2VyIG5vZGUgaGFzIGBkZXZpY2UucHJvZmlsZS5kZXNjcmlw
+dGlvbj1TcGVha2VyYDsgdGhlIGludGVybmFsIGRpZ2l0YWwgbWljcm9waG9uZSBub2RlIGhhcyBg
+ZGV2aWNlLnByb2ZpbGUuZGVzY3JpcHRpb249RGlnaXRhbCBNaWNyb3Bob25lYC4gQmVmb3JlIGEg
+bG9jYWwgV2lyZVBsdW1iZXIgb3ZlcnJpZGUsIHRoZWlyIEdOT01FLXZpc2libGUgbm9kZSBuYW1l
+cyB3ZXJlIOKAnFJ5emVuIEhEIEF1ZGlvIENvbnRyb2xsZXIgU3BlYWtlcuKAnSBhbmQg4oCcUnl6
+ZW4gSEQgQXVkaW8gQ29udHJvbGxlciBEaWdpdGFsIE1pY3JvcGhvbmXigJ0uIFRoZSBsYXB0b3Ag
+dXNlcyB0aGUgZ2VuZXJpYyBIREEgVUNNIHByb2ZpbGUgd2l0aCBBQ1AgRE1JQyBzdXBwb3J0IChg
+SERBL0hpRmktYWNwLmNvbmZgKSwgYW5kIHRoZSBETUlDIGlzIHNlcGFyYXRlbHkgZW51bWVyYXRl
+ZCBhcyBhbiBBQ1AgY2FyZC4gVGhlIHJlbGV2YW50IFVDTSBkZXNjcmlwdGlvbnMgYXJlIEVuZ2xp
+c2ggKGZvciBleGFtcGxlIGBDb21tZW50ICJEaWdpdGFsIE1pY3JvcGhvbmUiYCBpbiBgSERBL0hp
+RmktYWNwLmNvbmZgKS4gVGhlIGdlbmVyaWMgSERBIHNwZWFrZXIgZW5kcG9pbnQgc2ltaWxhcmx5
+IHVzZXMgYW4gRW5nbGlzaCDigJxTcGVha2Vy4oCdIHByb2ZpbGUgZGVzY3JpcHRpb24uCgpDb3Vs
+ZCB0aGVzZSB1c2VyLWZhY2luZyBlbmRwb2ludCBkZXNjcmlwdGlvbnMgYmUgbG9jYWxpemVkIHRo
+cm91Z2ggZ2V0dGV4dCAoaWYgdGhlc2Ugc3RyaW5ncyBhcmUgaW50ZW5kZWQgZm9yIHVzZXJzKSwg
+b3Igc2hvdWxkIGRpc3RyaWJ1dGlvbnMvc2Vzc2lvbiBtYW5hZ2VycyB0cmFuc2xhdGUgdGhlbT8g
+UGxlYXNlIGFkdmlzZSB3aGljaCBsYXllciBzaG91bGQgb3duIGxvY2FsaXphdGlvbi4gVGhlIGF1
+ZGlvIGZ1bmN0aW9uYWxpdHkgaXRzZWxmIHdvcmtzOyB0aGlzIGlzIG9ubHkgYWJvdXQgdmlzaWJs
+ZSBuYW1lcy4KCiMjIyBXb3JrYXJvdW5kCkEgcGVyLXVzZXIgV2lyZVBsdW1iZXIgcnVsZSBjaGFu
+Z2VzIG9ubHkgYG5vZGUuZGVzY3JpcHRpb25gIGFuZCBgbm9kZS5uaWNrYCB0byDigJxIw7ZndGFs
+YXJl4oCdIGFuZCDigJxEaWdpdGFsIG1pa3JvZm9u4oCdLiBUaGlzIGlzIGEgY29zbWV0aWMgd29y
+a2Fyb3VuZDsgaXQgZG9lcyBub3QgY2hhbmdlIEFMU0EvVUNNIGZpbGVzIG9yIGRldmljZSBiZWhh
+dmlvci4KCklzc3VlIFVSTCAgICAgOiBodHRwczovL2dpdGh1Yi5jb20vYWxzYS1wcm9qZWN0L2Fs
+c2EtdWNtLWNvbmYvaXNzdWVzLzkzNQpSZXBvc2l0b3J5IFVSTDogaHR0cHM6Ly9naXRodWIuY29t
+L2Fsc2EtcHJvamVjdC9hbHNhLXVjbS1jb25mCg==
