@@ -2,119 +2,78 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E67606A327
-	for <alsa-devel@archiver.kernel.org>; Tue,  1 Dec 2026 12:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC77606A322
+	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 08:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=n/wCXnrP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/GCsIhQ
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=HLCIWk/T
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7383A60203;
-	Tue,  1 Dec 2026 13:05:47 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7383A60203
+	by alsa0.perex.cz (Postfix) with ESMTPS id ECCC8601FA;
+	Wed,  2 Dec 2026 09:29:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz ECCC8601FA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796126757;
-	bh=Mw3pYiCrTjmZjejXSc0QxTK5aAnumk/+9wf0IbOetws=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=n/wCXnrPoWuBzw34SaCMR/MMVLtNt5ex+y5B+3gzwlFc4lRgCSLPTF++G4gs7ZS3v
-	 so1tTHjUaN/OntkgkYis/0xLSafuJCnjimITE4wn3+gu28KqN4bsCctddRcEIpHHB5
-	 e7bdaU2uUyLQSLaRozWVeKPZ1Yfteq4MONl/Yf+U=
+	s=default; t=1796200172;
+	bh=5ivEkMNiauRDW/zr1XQ4gNj+4dJiD2Fq+qFlQV57PFg=;
+	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
+	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
+	 From;
+	b=HLCIWk/TE44bbpNty/lSe868c0cHuml1w4UQH6b1aAwPf5fvOpzIWnFKHzGD2ryiw
+	 /FskY4K7lBYFDIMDDn+Lz5caflOZB+kLS6KLDTUrBDC717od9PNnw0VV91UPVPyp6a
+	 5I9fSoKX+/QwV0pXmOt/uhXf41bFEjnHEjsQp7as=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 33458F8060C; Tue,  1 Dec 2026 13:05:27 +0100 (CET)
+	id A84DAF805FC; Wed,  2 Dec 2026 09:28:58 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 5B31DF8061D;
-	Tue,  1 Dec 2026 13:05:27 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id E0F78F805FF;
+	Wed,  2 Dec 2026 09:28:57 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 40278F805EE; Tue,  1 Dec 2026 13:05:22 +0100 (CET)
+	id BAF60F804B4; Wed,  2 Dec 2026 09:28:47 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796126721;
-	b=r7F+5WiXf3gO5yPtFuTRF4JauIapW9D8VWjcdcHsGX/6dm/bD3WCS3ezShqr7kVIaerE
-	 20fxFME7ztbEPBX/OWLPr5j7UcWu55awinRb+VV0Tmd/Slt2s8l1nyfbCEvCuD7OEQ/FJ
-	 AddpN+44oviAxLKSuh52Ko0JySvsaSzQbW5PVR4568LiCGQC4VBTBfNvXIZLs/e70sx36
-	 r8TKMCZA+Z/HNZAPWg7WOLtxE5+1luWRzQfKglR/heDCY78n82YrofGkiZdTAqYNHIT9a
-	 w4/1qd50XPUH64DDxB/3OdOocpDKT2u3pDVpeAAo0orFlFxVWeKF0QiJz7C7o53X8hA==
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796200125;
+	b=CQ2zERStIyjeTR6i/fA8pWmk+15eGM3lQ0yE3sUHavwrU0wheNjOWJ3sFfrVzjMUAKWA
+	 8j+Wkq3zrHLbtoKQuQnJ1gi0qqJtZSIdG6JoaRyJEhz7NDDj+AFBq74++/CSsvwsAlP/Y
+	 bafYpzqqnikodoyQeG/bMGDPtEkhCKpeb8fAIkm18RSpuRlKfMAFJwN5OVfvYaiSxEDr6
+	 g2ZPHbY4BpcXHGSBLXMDXqIJjmsegu9JPBVA7OovPBCg4LC9yAZCiIYJ2L0ImJXfI8Xb7
+	 MIA3r+xdWl/P7kNyH5m7IvxgInl+O5wGjtSdjJFEj5LNetUOzdwcRArI3jdIkISNZ5A==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796126721;
-	h=DKIM-Signature:From:To:Subject:Message-Id:Date:MIME-Version;
-	bh=Mw3pYiCrTjmZjejXSc0QxTK5aAnumk/+9wf0IbOetws=;
-	b=J2caJcdX/+d31XsccEPDENYx+RCk67GRH7bWUUpHfD/gBe5msrqWzl5DKuXDmQCB2SWv
-	 o5JEQ7WmDWXoxWhO7QzsGaf++tyQRDHC+oviQKsCPS79ZDOKZx8gE5hUAoJmVeo3zInfh
-	 UmqJFBp+soMBljBigh7uWimYM0d4/eaa7z8xl63ESFxkpIA1Ar+dJcnPU4yeaye5oGLbP
-	 DvVrE5C4OI3nNy8ZEWmjwa28NeYGfaBNYMJB/5QOsUQQhKnHYjGYBfR3gRbyyXiIEO0g8
-	 HDvY0TBa3cV22aLHdOJdaF8aGnx3AX+WwmiPAhKxX8HrBgjCuXRAW3w6IoSKvFSNo4g==
+	c=relaxed/simple; t=1796200125;
+	h=MIME-Version:From:To:Message-Id:Subject;
+	bh=5ivEkMNiauRDW/zr1XQ4gNj+4dJiD2Fq+qFlQV57PFg=;
+	b=m5IwL4yEXX94UHk9j7/d3u1vBoj+5cXs53WLUJ38iq+tzqZtx+ol7MSsN8ZkF+UDWIRS
+	 GOBsgDALTueuNFH+Gnzmstf5qxWSXkiykEPeZIy0n2d9et1HBtH9bO5gFQrr6Q7ljVxjX
+	 X8MgkBiW4Trgetsih27AIk6cQ41RcPjZQSm7uF5HsP56MFbVgbxbywXE4xig7qLSt/RNa
+	 q3i1SwwpFziD4o4DSrnqZBjNj/oC708iNstbTX9F/kbfVsqlbcmobj7wookkUd7m43xwC
+	 qOKSWAzb3M3zr79wjY32lZXzOjPQPuWeJivWqBJHd6cB/GWyUpwAbvqoPHGnur/Ke9A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="l/GCsIhQ";
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
-	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 5DF95F8012A
-	for <alsa-devel@alsa-project.org>; Tue,  1 Dec 2026 13:05:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5DF95F8012A
-Authentication-Results: alsa1.perex.cz;
-	dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=l/GCsIhQ
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3A93E624D5;
-	Tue,  1 Dec 2026 12:05:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E701F000C1;
-	Tue,  1 Dec 2026 12:05:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126718;
-	bh=oRmT3s+9/hIQG5hkCM3GwFvQNXB40lUmvqMOIksAK7o=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=l/GCsIhQjSSov1nevlFMY/wnkcp/uvpI8teCNTrBC7cXC/k9eQYwajz+O1E6DJ/Qp
-	 gu7Fm5x1+swHDDfKlUzs0Lmb0cX80Mmn4dcFBXRW+WZJI0RcV/Lbdlry5XWlHZ39lo
-	 +nSb6QuCWzWblq8Ys6B/J2lAXZ/AWxEu6YeppWgjvy/Az/ZeQB2Evs6hBlOUfF0IBR
-	 MrNtr+q+zBTc/5LpHiXC5J5Y3al9BzEyrnhEw75d0FrKVnHPz+TA5BtE3E69xj7QBq
-	 L70umrsrEOr90b4Ao05B/uJnJxjT0tXkc2Ihvm31yPntAxDL73T35/ICryIzFNMRAY
-	 AzwWAx2VdaCFg==
-From: Mark Brown <broonie@kernel.org>
-To: npoojith@amd.com
-Cc: alsa-devel@alsa-project.org, lgirdwood@gmail.com, perex@perex.cz,
- tiwai@suse.com, pierre-louis.bossart@linux.dev,
- yung-chuan.liao@linux.intel.com, Basavaraj.Hiregoudar@amd.com,
- Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
- Syed.SabaKareem@amd.com, Mario.Limonciello@amd.com, Richard.Gong@amd.com,
- Vijendar.Mukunda@amd.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org, Poojitha N <Poojitha.N@amd.com>
-In-Reply-To: <20261130152104.3803413-1-npoojith@amd.com>
-References: <20261130152104.3803413-1-npoojith@amd.com>
-Subject: Re: [PATCH] ASoC: amd: acp: add RT766 SoundWire machine entries
- for ACP7.F
-Message-Id: <179606381693.253439.12684551687168410341.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:36:56 +0000
+	arc=none smtp.remote-ip=45.14.194.44
+Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
+ [45.14.194.44])
+	by alsa1.perex.cz (Postfix) with ESMTP id 0573AF80424
+	for <alsa-devel@alsa-project.org>; Wed,  2 Dec 2026 09:28:42 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 0573AF80424
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1146; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Mw3pYiCrTjmZjejXSc0QxTK5aAnumk/+9wf0IbOetws=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5tv9MMzQtkjAqi10eGrvt/4FMr/Ck1Se/LRE+0JL23
- mEC9/umjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEyklJGR4VV84IsNe1MqLV+u
- etxsLnf0yN8fNgJFeazPbZpnRkhfE2dkWPZJfp6+RL6Gp8H/GdIuf1kLb26tyeU8eXwDU2Nmjqs
- CJwA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
-Message-ID-Hash: FZFOI7UHC5HWRI37HULWWOOTXF5W4VMJ
-X-Message-ID-Hash: FZFOI7UHC5HWRI37HULWWOOTXF5W4VMJ
-X-MailFrom: broonie@kernel.org
+From: GitHub issues - opened <github@alsa-project.org>
+To: alsa-devel@alsa-project.org
+Message-Id: <18ed627eac7f0900-webhooks-bot@alsa-project.org>
+In-Reply-To: <18ed627eac664600-webhooks-bot@alsa-project.org>
+References: <18ed627eac664600-webhooks-bot@alsa-project.org>
+Subject: HDA/HiFi-analog: no Headphones device when codec has only 'Headphone
+ Playback Volume' (CS8409/CS42L42, sof-hda-dsp)
+Date: Wed,  2 Dec 2026 09:28:47 +0100 (CET)
+Message-ID-Hash: YFSWVF6COFEWXBOBXBNCMVY6236P43TB
+X-Message-ID-Hash: YFSWVF6COFEWXBOBXBNCMVY6236P43TB
+X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -125,7 +84,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FZFOI7UHC5HWRI37HULWWOOTXF5W4VMJ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YFSWVF6COFEWXBOBXBNCMVY6236P43TB/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -133,34 +92,97 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-On Mon, 30 Nov 2026 20:49:42 +0530, npoojith@amd.com wrote:
-> ASoC: amd: acp: add RT766 SoundWire machine entries for ACP7.F
+alsa-project/alsa-ucm-conf issue #937 was opened from wervin:
 
-Applied to
+### Summary
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+On a Dell Inspiron 16 5620 (sof-hda-dsp, Cirrus Logic CS8409/CS42L42 codec) the HiFi verb has no usable `Headphones` device. PipeWire only exposes `Speaker`, and WirePlumber logs:
 
-Thanks!
+```
+spa.alsa: No sink and source at HiFi: Headphones
+```
 
-[1/1] ASoC: amd: acp: add RT766 SoundWire machine entries for ACP7.F
-      https://git.kernel.org/broonie/sound/c/c292fb07f795
+The kernel driver works: the jack is detected (`Headphone Jack` = on) and audio physically reaches the headphones, but through the `Speaker` device, so `Headphone Playback Volume` is never controlled and there is no Headphones port in the desktop.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+### Cause
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+This codec exposes a headphone **volume** but no headphone **switch**:
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+```
+numid=6,iface=CARD,name='Headphone Jack'
+numid=4,iface=CARD,name='Mic Jack'
+numid=5,iface=CARD,name='Speaker Phantom Jack'
+numid=1,iface=MIXER,name='Headphone Playback Volume'
+numid=2,iface=MIXER,name='Mic Capture Volume'
+numid=3,iface=MIXER,name='Speaker Playback Switch'
+```
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+`ucm2/HDA/HiFi-analog.conf` only keeps `hpvol` when `Headphone Playback Switch` exists:
 
-Thanks,
-Mark
+```
+If.hpvol {
+	Condition {
+		Type ControlExists
+		Control "name='Headphone Playback Switch'"
+	}
+	False.Define.hpvol ""
+}
+```
 
+So `hpvol` becomes empty and `SectionDevice."Headphones"` is not created there. `Intel/sof-hda-dsp/HiFi-sof.conf` then still declares `SectionDevice."Headphones"` (its `If.hp` block, `True` branch when `hpvol` is empty), which leaves a device without `PlaybackPCM`:
+
+```
+Device.Headphones {
+	Values {
+		CaptureCTL "_ucm0001.hw:sofhdadsp"
+		PlaybackCTL "_ucm0001.hw:sofhdadsp"
+		TQ HiFi
+	}
+}
+```
+
+Current master has the same `If.hpvol` condition.
+
+### Tested fix
+
+Accepting a codec that has only the volume control fixes it here:
+
+```diff
+--- a/ucm2/HDA/HiFi-analog.conf
++++ b/ucm2/HDA/HiFi-analog.conf
+@@
+ 		Type ControlExists
+ 		Control "name='Headphone Playback Switch'"
+ 	}
+-	False.Define.hpvol ""
++	False.If.hpvolonly {
++		# Codecs such as CS8409/CS42L42 expose only a volume control
++		Condition {
++			Type ControlExists
++			Control "name='Headphone Playback Volume'"
++		}
++		False.Define.hpvol ""
++	}
+ }
+```
+
+With this change (tested against 1.2.16.1):
+
+- `alsaucm dump text` shows `Headphones` with `PlaybackPCM`, `PlaybackMixerElem Headphone` and `JackControl "Headphone Jack"`
+- WirePlumber creates the Headphones sink, the route is reported available when the jack is plugged, and it is selected by default
+- the volume slider drives the hardware `Headphone Playback Volume`
+- playback through the headphones works
+
+### System
+
+- Dell Inspiron 16 5620, Alder Lake PCH-P, `sof-audio-pci-intel-tgl`, machine driver `skl_hda_dsp_generic`, topology `sof-hda-generic-2ch.tplg`
+- Codec: Cirrus Logic CS8409/CS42L42, vendor id `0x10138409`, subsystem id `0x10280baa`
+- Ubuntu 26.10, kernel 7.3.0-11-generic
+- alsa-ucm-conf 1.2.16.1, alsa-lib 1.2.16.1, PipeWire 1.6.8, WirePlumber 0.5.17
+
+`alsa-info` output is attached.
+
+[alsa-info.txt](https://github.com/user-attachments/files/35731395/alsa-info.txt)
+
+Issue URL     : https://github.com/alsa-project/alsa-ucm-conf/issues/937
+Repository URL: https://github.com/alsa-project/alsa-ucm-conf
