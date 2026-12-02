@@ -2,78 +2,78 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2476606A31A
-	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A81606A323
+	for <alsa-devel@archiver.kernel.org>; Wed,  2 Dec 2026 11:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=uo6ACCft;
-	dkim=pass (1024-bit key) header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=Tb/nMx7e
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=pIyFWy2O;
+	dkim=pass (1024-bit key) header.d=senarytech.com header.i=@senarytech.com header.a=rsa-sha256 header.s=default header.b=MjrxRLu1
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9996E607EB;
-	Wed,  2 Dec 2026 12:05:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9996E607EB
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2D23A60805;
+	Wed,  2 Dec 2026 12:05:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2D23A60805
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796209534;
-	bh=xr6dkY1KtioKOEaRiLdIyNPXrxtpGHMqAtofj4H3AcY=;
+	s=default; t=1796209555;
+	bh=y3TOHZgnClE0mAP/4Zyw6ccsOOmfSOYdsm8oFBzUHjQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=uo6ACCftSxf6oQlwlOqmCg/wNDpx4qOTig22EKNs8DHYVowooYh0y8o3EjLYJmy8c
-	 X58SJazEHU+ZtKUQWy7OiHrLn9ldt1oPu9tBGONoLkINAasxGwXN4MXZGg02Ux4c+8
-	 GdDw6IFrnWHNzGBURCl2JwPN4FMKnUfYKf81QdTM=
+	b=pIyFWy2Of8WJfnWhgdudyfJcwgd2wjwJngIBS9i18p6wIIM3NApEK0w1FqEXHhSxY
+	 LlVRpCPQ2QPxM7J0F6w3n7wuEtGozBVkISg+MhaUKi9j8QLPbQB0dS/AhejW5GCRyW
+	 7b3/R8yR31ZVgTY3GlDGw4g40cTI+NyDETV5jEyM=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 67F10F89FD6; Wed,  2 Dec 2026 11:42:19 +0100 (CET)
+	id 933F1F89FE5; Wed,  2 Dec 2026 11:42:24 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 165BBF89FCD;
-	Wed,  2 Dec 2026 11:42:19 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 45684F89FEA;
+	Wed,  2 Dec 2026 11:42:24 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 00964F80579; Wed,  2 Dec 2026 03:22:27 +0100 (CET)
+	id 5A02AF8051D; Wed,  2 Dec 2026 03:22:28 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=160.236.52.249
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796178144;
-	b=Air36KuaHMX67iX9aagW9tkKO4Xj4MFLpiWXbGo/4yf4RQfOy9MSDUUFSyP+QirYdxCV
-	 HFBVQ5Q5uEKYi2IXNQFrYevrWkRg8fSEgqLBFneXOOyFNXr7fEExfanvgnUY1riAkKlWC
-	 DyPqMszL9+Pk7f8cmQbnx4mizolS1SzmaaF2N+Q46NxfTdPVR5nsOh6yNwYygRefN0WGK
-	 ttH0cUhmSohmEI4XKCRIQ42iLaS1jrmZSci/KQ1sCsMTW+gA/w9N6X03eSKcc6KWtEQUM
-	 SEQ0h6MwYJeNt6er7+uIWnJLRHnmJr0/dROiBc0p3Uejz9syIU+eNC3+p9ubqTdb5eg==
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=160.236.53.5
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796178140;
+	b=ASGoJto9ayDGVCUpWF7UfBldt2nY2h1sl7cxYZ+l4zgwikxu+s/pNdfSNd2NyIVjU3nI
+	 uDA3U344VilG3rXjjYjN1//6oEIDODKkKKLkImJKOYf7VlOD0+zHuYY+uLDjy5Z1Hj6yB
+	 gyhHZiUpOXRamaE7f99Hs95qGgbzoDpaVtbvrUAidoWCgbnaf7byaBOnsfqbAw9rAyMUl
+	 vQ6DkagXWWdNejctbWdFjrrX5pc8I1g5ikKSnTbg2FysRV2VjvtespqUMy1MHJ1LWMlx6
+	 7zr4DgaW/LGJxXzv2rTNT1Y02HQvDrDIEnobROJe5inT3DnZLt9ghftuJRhNBc/9Ctw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796178144;
+	c=relaxed/simple; t=1796178140;
 	h=From:To:Subject:Date:Message-ID:MIME-Version:DKIM-Signature;
-	bh=xr6dkY1KtioKOEaRiLdIyNPXrxtpGHMqAtofj4H3AcY=;
-	b=hnnzyR9WMB8Xr/GmqdIw3Ol+bXTLzp2TJ07nz+Lnon0iM4TK51+BglsqEXVkgtg/FLAN
-	 MhcSYQrcMXN9wl7KfKbjkjBDT6yyG7QveRums05k+tPamYTiDLBW61eCkpahF5hBG2TmV
-	 D6aje6a+20tTTU6siBg/B8wMPHK/gR90JoCxCixChkl+fXpLBGT05CM7ZWwJlcUvPdTN0
-	 myyXOXWCHdLwd8INrHCZyP5YjmluVZOr5cWEYm4bRKE+LebcC5rDvLAeA299t45WcSErv
-	 p4kjIffpU+JwBS37KMXA6jToTbwfm8HG46Kpz1vZhefdzM4GJDU2r28mv8b0nziPZQw==
+	bh=y3TOHZgnClE0mAP/4Zyw6ccsOOmfSOYdsm8oFBzUHjQ=;
+	b=JenGtRwet0qRjXKfwLeFhnqOxeo0PlKb2ZSBxhq6LVSWHx0wqZws08VT/MioDr1+Z6py
+	 0U7MMkncxgID69hZG/i5H3luEKUtMqzY1hgdDP9//JAxmUF5RNoF8AsY8k32wQUNNZeRV
+	 6VqASP2GAE7Yr40q3hty+NsRGwDKgaLp162YS5dxGBN57xmVWIWS4sDmY5lMIhYSW55yM
+	 c7CjrCJsGzaDASeloi0GQ/xQU7ty8gbSNL9Ib/jsOJ92QX18HAh2WBBxBJ1qBht5v4pzO
+	 WrMpY4HqEp6QVUMnv6ElyQRtoFL2L8w3A19vJ6ZEBxgon8LmykR0eo8vcKjf4s4X1lg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=senarytech.com header.i=@senarytech.com
- header.a=rsa-sha256 header.s=default header.b="Tb/nMx7e";
-	arc=none smtp.remote-ip=160.236.52.249
-Received: from mail-m16023652249.xmail.ntesmail.com
- (mail-m16023652249.xmail.ntesmail.com [160.236.52.249])
+ header.a=rsa-sha256 header.s=default header.b=MjrxRLu1;
+	arc=none smtp.remote-ip=160.236.53.5
+Received: from mail-m160236535.xmail.ntesmail.com
+ (mail-m160236535.xmail.ntesmail.com [160.236.53.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id D4C99F804F3
-	for <alsa-devel@alsa-project.org>; Wed,  2 Dec 2026 03:22:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D4C99F804F3
+	by alsa1.perex.cz (Postfix) with ESMTPS id E78CEF8001F
+	for <alsa-devel@alsa-project.org>; Wed,  2 Dec 2026 03:22:16 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz E78CEF8001F
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (1024-bit key,
  unprotected) header.d=senarytech.com header.i=@senarytech.com
- header.a=rsa-sha256 header.s=default header.b=Tb/nMx7e
+ header.a=rsa-sha256 header.s=default header.b=MjrxRLu1
 Received: from Wangqianghua.localdomain (unknown [27.38.136.176])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56c097dc8;
-	Wed, 2 Dec 2026 10:22:15 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56c097db3;
+	Wed, 2 Dec 2026 10:22:12 +0800 (GMT+08:00)
 From: Qianghua Wang <qianghua.wang@senarytech.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: linux-sound@vger.kernel.org,
@@ -87,41 +87,41 @@ Cc: linux-sound@vger.kernel.org,
 	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
 	bo liu <bo.liu@senarytech.com>,
 	Qianghua Wang <qianghua.wang@senarytech.com>
-Subject: [PATCH v3 3/3] ASoC: Intel: soc-acpi: add SN622x PTL/NVL SoundWire
- machines
-Date: Wed,  2 Dec 2026 10:22:09 +0800
-Message-ID: <20261202022209.77448-4-qianghua.wang@senarytech.com>
+Subject: [PATCH v3 1/3] ASoC: codecs: add SN622x SDCA SoundWire codec support
+Date: Wed,  2 Dec 2026 10:22:07 +0800
+Message-ID: <20261202022209.77448-2-qianghua.wang@senarytech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202022209.77448-1-qianghua.wang@senarytech.com>
 References: <20261202022209.77448-1-qianghua.wang@senarytech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2348f492d09d8kunmf567d604db0484
+X-HM-Tid: 0aa2348f3c9b09d8kunmf567d604db0467
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHk8fVk1JTkhOGR9JQkhDQlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0geVhpNTU0eQ0JLThoeSlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJTFVIQ1VKSE1VSkxNWVdZFhoPEhUdFFlBWU9LSFVKS0
 	hKT0hMVUpLS1VKQktLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Tb/nMx7e4VBUNXZMmCK5VkxtSFEzlMrNgS4Au+aE53bWB78rZbGUZMqsBapcpz0ygXwKcHepiCNg1sE7lVlxLyYUl2OpVnYYyr/PC+vikXBfRWJ9FNT9eJS6eJdeOZmm4ZBePxKlxJGcuJBXBfsmOVIuSrnzcgC9x+ehw29NyUg=;
+	b=MjrxRLu16nASITmy/kj8s5MjJ3Zo6EH6yPYnfq2J+a3xPucpPS3ykwCJ//zn+CfpL84JFx1lH5KDH94XTUhi0qUU1xGCto0KbTtTgif5VIXIiEiaHwwf6NqKtuetgkZ4viYUMnd67GjVfuzXmVpInLFZ8/ArJZVOLOeYpOSfNsU=;
  c=relaxed/relaxed; s=default; d=senarytech.com; v=1;
-	bh=H671KVvAc5PpFw3Ic2KC3IWx29fZeiZzccbYoutV0UA=;
+	bh=REwYKDrQ4eBWghzvM/O7r7LQiHXBPGAyeXbk2UdDb6o=;
 	h=date:mime-version:subject:message-id:from;
 X-MailFrom: qianghua.wang@senarytech.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: GLSM2CX23F2WNNGT7AE6TZZHLG7642LN
-X-Message-ID-Hash: GLSM2CX23F2WNNGT7AE6TZZHLG7642LN
-X-Mailman-Approved-At: Wed, 02 Dec 2026 10:37:25 +0000
+Message-ID-Hash: U2ADHHO52UZJST67PQPRSIQK7YNKBDM2
+X-Message-ID-Hash: U2ADHHO52UZJST67PQPRSIQK7YNKBDM2
+X-Mailman-Approved-At: Wed, 02 Dec 2026 10:37:26 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/GLSM2CX23F2WNNGT7AE6TZZHLG7642LN/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/U2ADHHO52UZJST67PQPRSIQK7YNKBDM2/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,270 +129,2224 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-Add Panther Lake and Nova Lake ACPI tables for Senary SN622x (speaker + DMIC)
-using sof-*-dummy.tplg and function topologies, aligned with SN624x bring-up.
+Add the snd-soc-sn622x-sdca SoundWire codec driver for Senary SN6220 and
+SN6224 SDCA devices (speaker SmartAmp + internal DMIC; no headset jack on
+the codec; HP/SPK analog mux is board-level).
+
+Share SDCA/SDW helpers in senary-sdca-sdw-common.c linked by the SN622x
+module only (SN624x unchanged in this series). PDE and FU paths follow the
+in-tree SN624x SDCA pattern (sdca_asoc, DAPM widgets). Bring-up only
+registers stay as small OEM fallbacks when ACPI init tables are absent;
+there are no debug mixer controls. Address review feedback on attach/PM/IRQ,
+DMIC DisCo handling, and MBQ volume programming.
 
 Signed-off-by: Qianghua Wang <qianghua.wang@senarytech.com>
 ---
- sound/soc/intel/boards/Kconfig                |   1 +
- .../intel/common/soc-acpi-intel-nvl-match.c   |  79 ++++++++++++
- .../intel/common/soc-acpi-intel-ptl-match.c   | 120 ++++++++++++++++++
- 3 files changed, 200 insertions(+)
+ MAINTAINERS                               |    1 +
+ sound/soc/codecs/Kconfig                  |   13 +
+ sound/soc/codecs/Makefile                 |    2 +
+ sound/soc/codecs/senary-sdca-sdw-common.c |  388 ++++++
+ sound/soc/codecs/senary-sdca-sdw-common.h |   78 ++
+ sound/soc/codecs/sn622x-sdca-sdw.c        | 1541 +++++++++++++++++++++
+ sound/soc/codecs/sn622x-sdca.h            |   96 ++
+ 7 files changed, 2119 insertions(+)
+ create mode 100644 sound/soc/codecs/senary-sdca-sdw-common.c
+ create mode 100644 sound/soc/codecs/senary-sdca-sdw-common.h
+ create mode 100644 sound/soc/codecs/sn622x-sdca-sdw.c
+ create mode 100644 sound/soc/codecs/sn622x-sdca.h
 
-diff --git a/sound/soc/intel/boards/Kconfig b/sound/soc/intel/boards/Kconfig
-index 553ad123d..db344f7f1 100644
---- a/sound/soc/intel/boards/Kconfig
-+++ b/sound/soc/intel/boards/Kconfig
-@@ -550,6 +550,7 @@ config SND_SOC_INTEL_SOUNDWIRE_SOF_MACH
- 	imply SND_SOC_TAC5XX2_SDW
- 	select SND_SOC_DMIC
- 	select SND_SOC_INTEL_HDA_DSP_COMMON
-+	select SND_SOC_SN622X_SDCA_SDW
- 	select SND_SOC_SN624X_SDCA_SDW
- 	imply SND_SOC_SDW_MOCKUP
- 	help
-diff --git a/sound/soc/intel/common/soc-acpi-intel-nvl-match.c b/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
-index 4a67f6b72..4f0b4aa5d 100644
---- a/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-nvl-match.c
-@@ -9,6 +9,7 @@
- #include <sound/soc-acpi.h>
- #include <sound/soc-acpi-intel-match.h>
- #include <sound/soc-acpi-intel-ssp-common.h>
-+#include "sof-function-topology-lib.h"
- #include "soc-acpi-intel-sdw-mockup-match.h"
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315..4bdb99ce8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -30952,6 +30952,7 @@ M:	qianghua.wang <qianghua.wang@senarytech.com>
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tiwai/sound.git
+ F:	sound/hda/codecs/senarytech.c
++F:	sound/soc/codecs/sn622x*
+ F:	sound/soc/codecs/sn624x*
+ F:	sound/soc/sdw_utils/soc_sdw_senary*
  
- static const struct snd_soc_acpi_codecs nvl_essx_83x6 = {
-@@ -66,6 +67,56 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_machines[] = {
- };
- EXPORT_SYMBOL_GPL(snd_soc_acpi_intel_nvl_machines);
+diff --git a/sound/soc/codecs/Kconfig b/sound/soc/codecs/Kconfig
+index ba59dabee..79985e713 100644
+--- a/sound/soc/codecs/Kconfig
++++ b/sound/soc/codecs/Kconfig
+@@ -257,6 +257,7 @@ config SND_SOC_ALL_CODECS
+ 	imply SND_SOC_SIMPLE_MUX
+ 	imply SND_SOC_SMA1303
+ 	imply SND_SOC_SMA1307
++	imply SND_SOC_SN622X_SDCA_SDW
+ 	imply SND_SOC_SN624X_SDCA_SDW
+ 	imply SND_SOC_SPDIF
+ 	imply SND_SOC_SRC4XXX_I2C
+@@ -2113,6 +2114,18 @@ config SND_SOC_SMA1307
+ 	  If you are using a system with an SMA1307 amplifier connected
+ 	  via I2C, enable this option.
  
++config SND_SOC_SN622X_SDCA_SDW
++	tristate "Senary SN622X SDCA Codec - SDW"
++	depends on SND_SOC_SDCA
++	depends on SOUNDWIRE
++	select REGMAP_SOUNDWIRE
++	select REGMAP_SOUNDWIRE_MBQ
++	help
++	  SoundWire SDCA driver for Senary SN622X (e.g. SN6220, SN6224).
++	  Speaker playback and DMIC capture only. Headphone plug and the
++	  analog switch between speaker and headphone are done in hardware.
++	  SDCA bus helpers are in senary-sdca-sdw-common.c (SN624x unchanged).
++
+ config SND_SOC_SN624X_SDCA_SDW
+ 	tristate "Senary SN624x SDCA Codec - SDW"
+ 	depends on SND_SOC_SDCA
+diff --git a/sound/soc/codecs/Makefile b/sound/soc/codecs/Makefile
+index 3826f9e4f..0233a6f5e 100644
+--- a/sound/soc/codecs/Makefile
++++ b/sound/soc/codecs/Makefile
+@@ -303,6 +303,7 @@ snd-soc-sigmadsp-regmap-y := sigmadsp-regmap.o
+ snd-soc-si476x-y := si476x.o
+ snd-soc-sma1303-y := sma1303.o
+ snd-soc-sma1307-y := sma1307.o
++snd-soc-sn622x-sdca-y := sn622x-sdca-sdw.o senary-sdca-sdw-common.o
+ snd-soc-sn624x-sdca-y := sn624x-sdca-sdw.o
+ snd-soc-spdif-tx-y := spdif_transmitter.o
+ snd-soc-spdif-rx-y := spdif_receiver.o
+@@ -748,6 +749,7 @@ obj-$(CONFIG_SND_SOC_SIGMADSP_REGMAP)	+= snd-soc-sigmadsp-regmap.o
+ obj-$(CONFIG_SND_SOC_SI476X)	+= snd-soc-si476x.o
+ obj-$(CONFIG_SND_SOC_SMA1303)	+= snd-soc-sma1303.o
+ obj-$(CONFIG_SND_SOC_SMA1307)	+= snd-soc-sma1307.o
++obj-$(CONFIG_SND_SOC_SN622X_SDCA_SDW)    += snd-soc-sn622x-sdca.o
+ obj-$(CONFIG_SND_SOC_SN624X_SDCA_SDW)    += snd-soc-sn624x-sdca.o
+ obj-$(CONFIG_SND_SOC_SPDIF)	+= snd-soc-spdif-rx.o snd-soc-spdif-tx.o
+ obj-$(CONFIG_SND_SOC_SRC4XXX)	+= snd-soc-src4xxx.o
+diff --git a/sound/soc/codecs/senary-sdca-sdw-common.c b/sound/soc/codecs/senary-sdca-sdw-common.c
+new file mode 100644
+index 000000000..77d86a54c
+--- /dev/null
++++ b/sound/soc/codecs/senary-sdca-sdw-common.c
+@@ -0,0 +1,388 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Senary SN622x on NVL: speaker + DMIC (headphone mux external).
-+ * Same SDW part_id rules as PTL/codec_info (0x184c/0x6220, 0x1850/0x6224).
-+ * Codec on SoundWire link 0, _ADR version nibble 0x3 (like SN624x on MTL).
++ * Senary SDCA SoundWire bus helpers (PDE, FU DAPM, SDCA IRQ flush, DisCo MIC).
 + */
-+static const struct snd_soc_acpi_endpoint sn622x_endpoints[] = {
-+	{
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	{
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+};
 +
-+#define NVL_SN622X_SINGLE_ADR(_sym, _adr)				\
-+static const struct snd_soc_acpi_adr_device _sym[] = {			\
-+	{								\
-+		.adr = (_adr),						\
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),		\
-+		.endpoints = sn622x_endpoints,				\
-+		.name_prefix = "sn622x",				\
-+	},								\
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/errno.h>
++#include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++#include <linux/soundwire/sdw.h>
++#include <linux/soundwire/sdw_registers.h>
++#include <linux/soundwire/sdw_type.h>
++
++#include <sound/sdca_asoc.h>
++#include <sound/sdca_function.h>
++#include <sound/sdca_regmap.h>
++#include <sound/soc.h>
++#include <sound/soc-dapm.h>
++
++#include "senary-sdca-sdw-common.h"
++
++bool senary_sdca_slave_attached(const struct sdw_slave *slave)
++{
++	return slave && slave->status == SDW_SLAVE_ATTACHED;
 +}
 +
-+#define NVL_SN622X_LINK(_sym, _adr_arr)				\
-+static const struct snd_soc_acpi_link_adr _sym[] = {			\
-+	{								\
-+		.mask = BIT(0),						\
-+		.num_adr = ARRAY_SIZE(_adr_arr),			\
-+		.adr_d = _adr_arr,					\
-+	},								\
-+	{}								\
++bool senary_sdca_slave_bus_ready(const struct sdw_slave *slave)
++{
++	if (!slave)
++		return false;
++
++	return slave->status == SDW_SLAVE_ATTACHED ||
++	       slave->status == SDW_SLAVE_ALERT;
 +}
 +
-+NVL_SN622X_SINGLE_ADR(nvl_sn6220_184c_adr, 0x0000300496184c01ull);
-+NVL_SN622X_SINGLE_ADR(nvl_sn6220_6220_adr, 0x0000300496622001ull);
-+NVL_SN622X_SINGLE_ADR(nvl_sn6224_1850_adr, 0x0000300496185001ull);
-+NVL_SN622X_SINGLE_ADR(nvl_sn6224_6224_adr, 0x0000300496622401ull);
++const char *senary_sdca_status_str(enum sdw_slave_status status)
++{
++	switch (status) {
++	case SDW_SLAVE_UNATTACHED:
++		return "UNATTACHED";
++	case SDW_SLAVE_ATTACHED:
++		return "ATTACHED";
++	case SDW_SLAVE_ALERT:
++		return "ALERT";
++	case SDW_SLAVE_RESERVED:
++		return "RESERVED";
++	default:
++		return "UNKNOWN";
++	}
++}
 +
-+NVL_SN622X_LINK(nvl_link_sn6220_184c, nvl_sn6220_184c_adr);
-+NVL_SN622X_LINK(nvl_link_sn6220_6220, nvl_sn6220_6220_adr);
-+NVL_SN622X_LINK(nvl_link_sn6224_1850, nvl_sn6224_1850_adr);
-+NVL_SN622X_LINK(nvl_link_sn6224_6224, nvl_sn6224_6224_adr);
++bool senary_sdca_disco_omits_mic(const struct sdw_slave *slave,
++				  unsigned int mic_func_adr)
++{
++	int i;
 +
- /* this table is used when there is no I2S codec present */
- struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_sdw_machines[] = {
- 	/* mockup tests need to be first */
-@@ -87,6 +138,34 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_nvl_sdw_machines[] = {
- 		.drv_name = "sof_sdw",
- 		.sof_tplg_filename = "sof-nvl-rt715-rt711-rt1308-mono.tplg",
- 	},
++	if (!slave->sdca_data.interface_revision ||
++	    !slave->sdca_data.num_functions)
++		return false;
++
++	for (i = 0; i < slave->sdca_data.num_functions; i++) {
++		const struct sdca_function_desc *desc = &slave->sdca_data.function[i];
++
++		if (desc->adr == mic_func_adr)
++			return false;
++		switch (desc->type) {
++		case SDCA_FUNCTION_TYPE_SMART_MIC:
++		case SDCA_FUNCTION_TYPE_SIMPLE_MIC:
++			return false;
++		default:
++			break;
++		}
++	}
++	return true;
++}
++
++void senary_sdca_irq_mask_all(struct sdw_slave *slave)
++{
++	if (!slave || !senary_sdca_slave_attached(slave))
++		return;
++
++	sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK1, 0);
++	sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK2, 0);
++	sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK3, 0);
++	sdw_write_no_pm(slave, SDW_SCP_SDCA_INTMASK4, 0);
++}
++
++int senary_sdca_flush_pending_irqs(struct sdw_slave *slave,
++				   struct device *dev,
++				   const char *log_prefix,
++				   unsigned int *scp_stat1,
++				   unsigned int *scp_stat2)
++{
++	int ret, stat = 0;
++	int count = 0;
++	const int retry = 3;
++	unsigned int stat1 = 0;
++	unsigned int stat2 = 0;
++
++	if (!slave)
++		return 0;
++
++	ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT1);
++	if (ret < 0)
++		return ret;
++	if (scp_stat1)
++		*scp_stat1 = ret;
++
++	ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT2);
++	if (ret < 0)
++		return ret;
++	if (scp_stat2)
++		*scp_stat2 = ret;
++
++	do {
++		ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT1);
++		if (ret < 0)
++			return ret;
++		if (ret & SDW_SCP_SDCA_INTMASK_SDCA_0) {
++			ret = sdw_write_no_pm(slave, SDW_SCP_SDCA_INT1,
++					      SDW_SCP_SDCA_INTMASK_SDCA_0);
++			if (ret < 0)
++				return ret;
++		}
++
++		ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT2);
++		if (ret < 0)
++			return ret;
++		if (ret & SDW_SCP_SDCA_INTMASK_SDCA_8) {
++			ret = sdw_write_no_pm(slave, SDW_SCP_SDCA_INT2,
++					      SDW_SCP_SDCA_INTMASK_SDCA_8);
++			if (ret < 0)
++				return ret;
++		}
++
++		ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT1);
++		if (ret < 0)
++			return ret;
++		stat1 = ret & SDW_SCP_SDCA_INTMASK_SDCA_0;
++
++		ret = sdw_read_no_pm(slave, SDW_SCP_SDCA_INT2);
++		if (ret < 0)
++			return ret;
++		stat2 = ret & SDW_SCP_SDCA_INTMASK_SDCA_8;
++
++		stat = stat1 || stat2;
++		count++;
++	} while (stat != 0 && count < retry);
++
++	if (stat && dev && log_prefix)
++		dev_warn(dev, "%s: SDCA IRQ flush incomplete (stat=%u)\n",
++			 log_prefix, stat);
++
++	return stat ? -EBUSY : 0;
++}
++
++int senary_sdca_pde_request_ps(struct device *dev, struct regmap *regmap,
++			       unsigned int fun, unsigned int ent,
++			       unsigned int ps,
++			       const struct senary_sdca_pde_ps_cfg *cfg,
++			       const char *log_prefix)
++{
++	const struct sdca_pde_delay delays[] = {
++		{ .from_ps = SDCA_PDE_PS0, .to_ps = SDCA_PDE_PS3,
++		  .us = cfg->poll_budget_us },
++		{ .from_ps = SDCA_PDE_PS3, .to_ps = SDCA_PDE_PS0,
++		  .us = cfg->poll_budget_us },
++		{ .from_ps = SDCA_PDE_PS1, .to_ps = SDCA_PDE_PS0,
++		  .us = cfg->poll_budget_us },
++		{ .from_ps = SDCA_PDE_PS2, .to_ps = SDCA_PDE_PS0,
++		  .us = cfg->poll_budget_us },
++		{ .from_ps = SDCA_PDE_PS0, .to_ps = SDCA_PDE_PS0,
++		  .us = cfg->poll_budget_us },
++		{ .from_ps = SDCA_PDE_PS3, .to_ps = SDCA_PDE_PS3,
++		  .us = cfg->poll_budget_us },
++	};
++	unsigned int req = SDW_SDCA_CTL(fun, ent, SDCA_CTL_PDE_REQUESTED_PS, 0);
++	unsigned int act = SDW_SDCA_CTL(fun, ent, SDCA_CTL_PDE_ACTUAL_PS, 0);
++	unsigned int from_ps = cfg->ps_sleep;
++	int ret;
++
++	ret = regmap_read(regmap, act, &from_ps);
++	if (ret < 0) {
++		dev_warn(dev,
++			 "%s: PDE fun=%u ent=0x%x ACTUAL_PS read failed (%d)\n",
++			 log_prefix, fun, ent, ret);
++		from_ps = (ps == cfg->ps_active) ? cfg->ps_sleep : cfg->ps_active;
++	} else {
++		from_ps &= 0xffu;
++	}
++
++	if (from_ps == ps)
++		return 0;
++
++	ret = regmap_write(regmap, req, ps);
++	if (ret < 0) {
++		dev_warn(dev,
++			 "%s: PDE fun=%u ent=0x%x REQUESTED_PS=%u write failed (%d)\n",
++			 log_prefix, fun, ent, ps, ret);
++		return ret;
++	}
++
++	ret = sdca_asoc_pde_poll_actual_ps(regmap, fun, ent,
++					   from_ps, ps,
++					   delays, ARRAY_SIZE(delays));
++	if (ret < 0)
++		dev_warn(dev,
++			 "%s: PDE fun=%u ent=0x%x ACTUAL_PS poll failed (%d; want %u)\n",
++			 log_prefix, fun, ent, ret, ps);
++	return ret;
++}
++
++int senary_sdca_dapm_pde_event(struct snd_soc_dapm_widget *w,
++			       struct snd_kcontrol *kcontrol, int event,
++			       unsigned int fun, unsigned int ent,
++			       struct regmap *regmap,
++			       const struct senary_sdca_pde_ps_cfg *cfg,
++			       const char *log_prefix)
++{
++	struct snd_soc_component *component =
++		snd_soc_dapm_to_component(w->dapm);
++	struct device *dev = component->dev;
++	int ret;
++
++	if (!regmap)
++		return -ENODEV;
++
++	switch (event) {
++	case SND_SOC_DAPM_POST_PMU:
++		ret = senary_sdca_pde_request_ps(dev, regmap, fun, ent,
++						 cfg->ps_active, cfg,
++						 log_prefix);
++		if (ret < 0)
++			dev_warn(dev,
++				 "%s: DAPM %s PDE fun=%u ent=0x%x -> active failed (%d)\n",
++				 log_prefix, w->name, fun, ent, ret);
++		break;
++	case SND_SOC_DAPM_PRE_PMD:
++		ret = senary_sdca_pde_request_ps(dev, regmap, fun, ent,
++						 cfg->ps_sleep, cfg,
++						 log_prefix);
++		if (ret < 0)
++			dev_warn(dev,
++				 "%s: DAPM %s PDE fun=%u ent=0x%x -> sleep failed (%d)\n",
++				 log_prefix, w->name, fun, ent, ret);
++		break;
++	default:
++		return 0;
++	}
++	return ret;
++}
++
++int senary_sdca_fu_mute_event(struct snd_soc_dapm_widget *w,
++			      struct snd_kcontrol *kcontrol, int event,
++			      struct regmap *regmap,
++			      unsigned int mute_l, unsigned int mute_r,
++			      unsigned int vol_l, unsigned int vol_r,
++			      unsigned int vol_val, bool unmute_on_pmu,
++			      const struct senary_sdca_fu_dapm_cfg *fu,
++			      const char *log_prefix)
++{
++	struct snd_soc_component *component =
++		snd_soc_dapm_to_component(w->dapm);
++	struct device *dev = component->dev;
++	int ret;
++
++	if (!regmap)
++		return -ENODEV;
++
++	switch (event) {
++	case SND_SOC_DAPM_POST_PMU:
++		if (vol_l) {
++			ret = regmap_write(regmap, vol_l, vol_val);
++			if (ret < 0)
++				dev_warn(dev, "%s: DAPM %s vol(L) failed (%d)\n",
++					 log_prefix, w->name, ret);
++		}
++		if (vol_r) {
++			ret = regmap_write(regmap, vol_r, vol_val);
++			if (ret < 0)
++				dev_warn(dev, "%s: DAPM %s vol(R) failed (%d)\n",
++					 log_prefix, w->name, ret);
++		}
++		if (unmute_on_pmu) {
++			ret = regmap_write(regmap, mute_l, 0);
++			if (ret < 0)
++				dev_warn(dev, "%s: DAPM %s unmute(L) failed (%d)\n",
++					 log_prefix, w->name, ret);
++			if (mute_r) {
++				ret = regmap_write(regmap, mute_r, 0);
++				if (ret < 0)
++					dev_warn(dev,
++						 "%s: DAPM %s unmute(R) failed (%d)\n",
++						 log_prefix, w->name, ret);
++			}
++		}
++		break;
++	case SND_SOC_DAPM_PRE_PMD:
++		ret = regmap_write(regmap, mute_l, fu->mute_on);
++		if (ret < 0)
++			dev_warn(dev, "%s: DAPM %s mute(L) failed (%d)\n",
++				 log_prefix, w->name, ret);
++		if (mute_r) {
++			ret = regmap_write(regmap, mute_r, fu->mute_on);
++			if (ret < 0)
++				dev_warn(dev, "%s: DAPM %s mute(R) failed (%d)\n",
++					 log_prefix, w->name, ret);
++		}
++		usleep_range(fu->route_after_mute_min_us,
++			     fu->route_after_mute_max_us);
++		break;
++	default:
++		break;
++	}
++	return 0;
++}
++
++int senary_sdca_write_init_table(struct device *dev, struct regmap *regmap,
++				 struct sdca_function_data *fn,
++				 const char *label, const char *log_prefix)
++{
++	int ret;
++
++	if (!fn || !fn->num_init_table)
++		return -ENOENT;
++
++	ret = sdca_regmap_write_init(dev, regmap, fn);
++	if (ret < 0) {
++		dev_warn(dev,
++			 "%s: %s function-initialization-table write failed (%d)\n",
++			 log_prefix, label, ret);
++		return ret;
++	}
++
++	dev_dbg(dev, "%s: applied %s function-initialization-table (%d writes)\n",
++		log_prefix, label, fn->num_init_table);
++	return 0;
++}
++
++void senary_sdca_pm_recover(struct device *dev, const char *log_prefix)
++{
++	int ret;
++
++	if (!pm_runtime_enabled(dev))
++		return;
++
++	ret = pm_runtime_resume(dev);
++	if (ret >= 0)
++		return;
++
++	dev_dbg(dev, "%s: reset runtime PM after resume failed (%d)\n",
++		log_prefix, ret);
++	pm_runtime_dont_use_autosuspend(dev);
++	pm_runtime_disable(dev);
++	pm_runtime_set_suspended(dev);
++	pm_runtime_use_autosuspend(dev);
++	pm_runtime_enable(dev);
++}
++
++int senary_sdca_regmap_resume(struct device *dev, struct sdw_slave *slave,
++			      struct regmap *regmap, bool first_hw_init,
++			      unsigned int probe_timeout_ms,
++			      const char *log_prefix)
++{
++	int ret;
++
++	if (!first_hw_init)
++		return 0;
++
++	dev_dbg(dev, "%s: resume: unattach_request=%u status=%s\n",
++		log_prefix, slave->unattach_request,
++		senary_sdca_status_str(slave->status));
++
++	if (slave->unattach_request) {
++		ret = sdw_slave_wait_for_init(slave, probe_timeout_ms);
++		if (ret)
++			return ret;
++		slave->unattach_request = 0;
++	}
++
++	if (!senary_sdca_slave_bus_ready(slave))
++		return -ENODEV;
++
++	regcache_cache_only(regmap, false);
++
++	return 0;
++}
+\ No newline at end of file
+diff --git a/sound/soc/codecs/senary-sdca-sdw-common.h b/sound/soc/codecs/senary-sdca-sdw-common.h
+new file mode 100644
+index 000000000..5c2609235
+--- /dev/null
++++ b/sound/soc/codecs/senary-sdca-sdw-common.h
+@@ -0,0 +1,78 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Senary SDCA SoundWire helpers shared by Senary codec drivers.
++ * Used by SN622x today; SN624x may adopt the same helpers in a follow-up series.
++ */
++#ifndef __SENARY_SDCA_SDW_COMMON_H__
++#define __SENARY_SDCA_SDW_COMMON_H__
++
++#include <linux/device.h>
++#include <linux/soundwire/sdw.h>
++#include <sound/sdca.h>
++#include <sound/soc.h>
++#include <sound/soc-dapm.h>
++
++struct regmap;
++struct sdca_function_data;
++
++struct senary_sdca_pde_ps_cfg {
++	unsigned int ps_active;
++	unsigned int ps_sleep;
++	unsigned int poll_budget_us;
++};
++
++struct senary_sdca_fu_dapm_cfg {
++	unsigned int mute_on;
++	unsigned int route_after_mute_min_us;
++	unsigned int route_after_mute_max_us;
++};
++
++bool senary_sdca_slave_attached(const struct sdw_slave *slave);
++bool senary_sdca_slave_bus_ready(const struct sdw_slave *slave);
++const char *senary_sdca_status_str(enum sdw_slave_status status);
++
++bool senary_sdca_disco_omits_mic(const struct sdw_slave *slave,
++				  unsigned int mic_func_adr);
++
++void senary_sdca_irq_mask_all(struct sdw_slave *slave);
++
++int senary_sdca_flush_pending_irqs(struct sdw_slave *slave,
++				   struct device *dev,
++				   const char *log_prefix,
++				   unsigned int *scp_stat1,
++				   unsigned int *scp_stat2);
++
++int senary_sdca_pde_request_ps(struct device *dev, struct regmap *regmap,
++			       unsigned int fun, unsigned int ent,
++			       unsigned int ps,
++			       const struct senary_sdca_pde_ps_cfg *cfg,
++			       const char *log_prefix);
++
++int senary_sdca_dapm_pde_event(struct snd_soc_dapm_widget *w,
++			       struct snd_kcontrol *kcontrol, int event,
++			       unsigned int fun, unsigned int ent,
++			       struct regmap *regmap,
++			       const struct senary_sdca_pde_ps_cfg *cfg,
++			       const char *log_prefix);
++
++int senary_sdca_fu_mute_event(struct snd_soc_dapm_widget *w,
++			      struct snd_kcontrol *kcontrol, int event,
++			      struct regmap *regmap,
++			      unsigned int mute_l, unsigned int mute_r,
++			      unsigned int vol_l, unsigned int vol_r,
++			      unsigned int vol_val, bool unmute_on_pmu,
++			      const struct senary_sdca_fu_dapm_cfg *fu,
++			      const char *log_prefix);
++
++int senary_sdca_write_init_table(struct device *dev, struct regmap *regmap,
++				 struct sdca_function_data *fn,
++				 const char *label, const char *log_prefix);
++
++void senary_sdca_pm_recover(struct device *dev, const char *log_prefix);
++
++int senary_sdca_regmap_resume(struct device *dev, struct sdw_slave *slave,
++			      struct regmap *regmap, bool first_hw_init,
++			      unsigned int probe_timeout_ms,
++			      const char *log_prefix);
++
++#endif /* __SENARY_SDCA_SDW_COMMON_H__ */
+\ No newline at end of file
+diff --git a/sound/soc/codecs/sn622x-sdca-sdw.c b/sound/soc/codecs/sn622x-sdca-sdw.c
+new file mode 100644
+index 000000000..043eae8d4
+--- /dev/null
++++ b/sound/soc/codecs/sn622x-sdca-sdw.c
+@@ -0,0 +1,1541 @@
++// SPDX-License-Identifier: GPL-2.0-only
++//
++// sn622x-sdw-sdca.c -- Senary SN622X SDCA ALSA SoC SoundWire audio driver
++//
++// Copyright(c) 2025 Senary Semiconductor Corp.
++//
++
++#include <linux/bitops.h>
++#include <linux/delay.h>
++#include <linux/find.h>
++#include <linux/device.h>
++#include <linux/errno.h>
++#include <linux/jiffies.h>
++#include <linux/module.h>
++#include <linux/pm.h>
++#include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++#include <linux/soundwire/sdw.h>
++#include <linux/soundwire/sdw_registers.h>
++#include <linux/soundwire/sdw_type.h>
++
++#include <sound/jack.h>
++#include <sound/pcm.h>
++#include <sound/pcm_params.h>
++#include <sound/sdca.h>
++#include <sound/sdca_asoc.h>
++#include <sound/sdca_function.h>
++#include <sound/sdca_regmap.h>
++#include <sound/sdw.h>
++#include <sound/soc.h>
++#include <sound/soc-dapm.h>
++
++#include "sn622x-sdca.h"
++#include "senary-sdca-sdw-common.h"
++
++#define SN622X_LOG_PREFIX	"sn622x"
++
++/* Resume wait after bus re-enumeration (SoundWire SDCA slave pattern). */
++#define SN622X_PROBE_TIMEOUT_MS			5000U
++#define SN622X_PWR_D0				SDCA_PDE_PS0
++#define SN622X_PWR_D3				SDCA_PDE_PS3
++#define SN622X_MUTE_ON				1
++#define SN622X_PDE_PS_POLL_BUDGET_US		2000000U
++#define SN622X_FUN_NEEDS_INIT			BIT(5)
++#define SN622X_FUN_HAS_BEEN_RESET		BIT(6)
++
++static const struct senary_sdca_pde_ps_cfg sn622x_pde_cfg = {
++	.ps_active = SN622X_PWR_D0,
++	.ps_sleep = SN622X_PWR_D3,
++	.poll_budget_us = SN622X_PDE_PS_POLL_BUDGET_US,
++};
++
++static const struct senary_sdca_fu_dapm_cfg sn622x_fu_cfg = {
++	.mute_on = SN622X_MUTE_ON,
++	.route_after_mute_min_us = SN622X_ROUTE_AFTER_MUTE_US_MIN,
++	.route_after_mute_max_us = SN622X_ROUTE_AFTER_MUTE_US_MAX,
++};
++
++#define SN622X_DBG(dev, fmt, ...) dev_dbg(dev, "sn622x: " fmt, ##__VA_ARGS__)
++
++#define sn622x_slave_attached	senary_sdca_slave_attached
++#define sn622x_slave_bus_ready	senary_sdca_slave_bus_ready
++
++static bool sn622x_sdca_disco_omits_mic(const struct sdw_slave *slave);
++
++/*
++ * SDCA control addresses via SDW_SDCA_CTL(fun, ent, ctl, ch) / SDW_SDCA_MBQ_CTL.
++ * Q7.8 speaker volume: PRIM = SCP, SECOND = MBQ on the same FU control.
++ * DPN channel enable (SoundWire port SCP) is programmed by the bus/stream core.
++ */
++#define SN622X_SDCA_U32(r)			((u32)(r))
++
++/* Speaker (function 1) — PDE, CS, FU10 mute/vol */
++#define SN622X_REG_RATE_SEL \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_SPEAKER, SN622X_SDCA_ENT_CS01, \
++				     SN622X_SDCA_CTL_SAMPLE_FREQ_INDEX, 0))
++#define SN622X_REG_MUTE \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_SPEAKER, SN622X_SDCA_ENT_USER_FU10, \
++				     SN622X_SDCA_CTL_FU_MUTE, SN622X_SDCA_CH_L))
++#define SN622X_REG_RIGHT_MUTE \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_SPEAKER, SN622X_SDCA_ENT_USER_FU10, \
++				     SN622X_SDCA_CTL_FU_MUTE, SN622X_SDCA_CH_R))
++#define SN622X_REG_VOL \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_SPEAKER, SN622X_SDCA_ENT_USER_FU10, \
++				     SN622X_SDCA_CTL_FU_VOLUME, SN622X_SDCA_CH_L))
++#define SN622X_REG_CHR_VOL \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_SPEAKER, SN622X_SDCA_ENT_USER_FU10, \
++				     SN622X_SDCA_CTL_FU_VOLUME, SN622X_SDCA_CH_R))
++/* Q7.8 channel volume: integer in bits 15:8, fraction in bits 7:0 (regmap-sdw-mbq). */
++#define SN622X_VOL_Q78(int_part, frac_part) \
++	((((unsigned int)(int_part) & 0xff) << 8) | ((unsigned int)(frac_part) & 0xff))
++/*
++ * FU10 default channel volume programmed in DAPM FU POST_PMU; unmute follows
++ * TRIGGER_START.
++ */
++#define SN622X_SPK_VOL_DEFAULT	SN622X_VOL_Q78(0x00, 0xfa)
++#define SN622X_REG_SPEAKER_FUN_STATUS_CTL \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_SPEAKER, SN622X_SDCA_ENT_ENTITY0, \
++				     SN622X_SDCA_CTL_FUNCTION_STATUS, 0))
++
++/* Speaker vendor SCP (not SDCA): charge-pump enable value per SN6220 map */
++#define SN622X_VENDOR_REG_CHARGE_PUMP	0x00002086u
++#define SN622X_CHARGE_PUMP_ENABLE	0x0bu
++
++/* DMIC capture (function 2) */
++#define SN622X_REG_DMIC_CAP_MUTE \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_MIC_ARRAY, SN622X_SDCA_ENT_USER_FU20, \
++				     SN622X_SDCA_CTL_FU_MUTE, SN622X_SDCA_CH_L))
++#define SN622X_REG_DMIC_CAP_CHR_MUTE \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_MIC_ARRAY, SN622X_SDCA_ENT_USER_FU20, \
++				     SN622X_SDCA_CTL_FU_MUTE, SN622X_SDCA_CH_R))
++#define SN622X_REG_DMIC_CAP_VOL \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_MIC_ARRAY, SN622X_SDCA_ENT_USER_FU20, \
++				     SN622X_SDCA_CTL_FU_VOLUME, SN622X_SDCA_CH_L))
++#define SN622X_REG_DMIC_CAP_CHR_VOL \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_MIC_ARRAY, SN622X_SDCA_ENT_USER_FU20, \
++				     SN622X_SDCA_CTL_FU_VOLUME, SN622X_SDCA_CH_R))
++#define SN622X_REG_DMIC_CAP_RATE_SEL \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_MIC_ARRAY, SN622X_SDCA_ENT_CS02, \
++				     SN622X_SDCA_CTL_SAMPLE_FREQ_INDEX, 0))
++#define SN622X_REG_DMIC_FUN_STATUS_CTL \
++	SN622X_SDCA_U32(SDW_SDCA_CTL(SN622X_FUNC_NUM_MIC_ARRAY, SN622X_SDCA_ENT_ENTITY0, \
++				     SN622X_SDCA_CTL_FUNCTION_STATUS, 0))
++
++static int sn622x_dapm_pde_event(struct snd_soc_dapm_widget *w,
++				 struct snd_kcontrol *kcontrol, int event,
++				 unsigned int fun, unsigned int ent)
++{
++	struct snd_soc_component *component =
++		snd_soc_dapm_to_component(w->dapm);
++	struct sn622x_sdca_priv *sn622x =
++		snd_soc_component_get_drvdata(component);
++
++	if (!sn622x || !sn622x->regmap)
++		return -ENODEV;
++
++	return senary_sdca_dapm_pde_event(w, kcontrol, event, fun, ent,
++					    sn622x->regmap, &sn622x_pde_cfg,
++					    SN622X_LOG_PREFIX);
++}
++
++static int sn622x_pde_spk_event(struct snd_soc_dapm_widget *w,
++				struct snd_kcontrol *kcontrol, int event)
++{
++	return sn622x_dapm_pde_event(w, kcontrol, event,
++				     SN622X_FUNC_NUM_SPEAKER,
++				     SN622X_SDCA_ENT_PDE03);
++}
++
++static int sn622x_pde_dmic_event(struct snd_soc_dapm_widget *w,
++				 struct snd_kcontrol *kcontrol, int event)
++{
++	return sn622x_dapm_pde_event(w, kcontrol, event,
++				     SN622X_FUNC_NUM_MIC_ARRAY,
++				     SN622X_SDCA_ENT_PDE03);
++}
++
++static int sn622x_fu_spk_event(struct snd_soc_dapm_widget *w,
++			       struct snd_kcontrol *kcontrol, int event)
++{
++	struct snd_soc_component *component =
++		snd_soc_dapm_to_component(w->dapm);
++	struct sn622x_sdca_priv *sn622x =
++		snd_soc_component_get_drvdata(component);
++
++	if (!sn622x || !sn622x->regmap)
++		return -ENODEV;
++
++	return senary_sdca_fu_mute_event(w, kcontrol, event, sn622x->regmap,
++					 SN622X_REG_MUTE, SN622X_REG_RIGHT_MUTE,
++					 SN622X_REG_VOL, SN622X_REG_CHR_VOL,
++					 SN622X_SPK_VOL_DEFAULT, false,
++					 &sn622x_fu_cfg, SN622X_LOG_PREFIX);
++}
++
++#define SN622X_DMIC_VOL_DEFAULT	SN622X_VOL_Q78(0xfb, 0x4d)
++
++static int sn622x_fu_dmic_event(struct snd_soc_dapm_widget *w,
++				struct snd_kcontrol *kcontrol, int event)
++{
++	struct snd_soc_component *component =
++		snd_soc_dapm_to_component(w->dapm);
++	struct sn622x_sdca_priv *sn622x =
++		snd_soc_component_get_drvdata(component);
++
++	if (!sn622x || !sn622x->regmap)
++		return -ENODEV;
++
++	return senary_sdca_fu_mute_event(w, kcontrol, event, sn622x->regmap,
++					 SN622X_REG_DMIC_CAP_MUTE,
++					 SN622X_REG_DMIC_CAP_CHR_MUTE,
++					 SN622X_REG_DMIC_CAP_VOL,
++					 SN622X_REG_DMIC_CAP_CHR_VOL,
++					 SN622X_DMIC_VOL_DEFAULT, false,
++					 &sn622x_fu_cfg, SN622X_LOG_PREFIX);
++}
++
++/* FU unmute after SDW transport is running (see .trigger START). */
++static void sn622x_speaker_fu_unmute(struct device *dev,
++				     struct sn622x_sdca_priv *sn622x)
++{
++	int ret;
++
++	if (!sn622x || !sn622x->regmap || !sn622x_slave_attached(sn622x->slave))
++		return;
++
++	ret = regmap_write(sn622x->regmap, SN622X_REG_MUTE, 0);
++	if (ret < 0)
++		dev_warn(dev, "sn622x: speaker unmute(L) failed (%d)\n", ret);
++	ret = regmap_write(sn622x->regmap, SN622X_REG_RIGHT_MUTE, 0);
++	if (ret < 0)
++		dev_warn(dev, "sn622x: speaker unmute(R) failed (%d)\n", ret);
++}
++
++static void sn622x_dmic_fu_unmute(struct device *dev,
++				  struct sn622x_sdca_priv *sn622x)
++{
++	int ret;
++
++	if (!sn622x || !sn622x->regmap || !sn622x_slave_attached(sn622x->slave))
++		return;
++
++	ret = regmap_write(sn622x->regmap, SN622X_REG_DMIC_CAP_MUTE, 0);
++	if (ret < 0)
++		dev_warn(dev, "sn622x: dmic unmute(L) failed (%d)\n", ret);
++	ret = regmap_write(sn622x->regmap, SN622X_REG_DMIC_CAP_CHR_MUTE, 0);
++	if (ret < 0)
++		dev_warn(dev, "sn622x: dmic unmute(R) failed (%d)\n", ret);
++}
++
++/* Clear SPEAKER Function Status needs-init / been-reset (write 0x61). Returns 1 if ACKed. */
++static int sn622x_speaker_fun_ack_if_needed(struct device *dev,
++					    struct sn622x_sdca_priv *sn622x)
++{
++	struct reg_sequence clear_status =
++		REG_SEQ0(SN622X_REG_SPEAKER_FUN_STATUS_CTL, 0x61);
++	unsigned int st = 0;
++	int ret;
++
++	if (!sn622x || !sn622x->regmap || !sn622x->slave)
++		return 0;
++	if (sn622x->slave->status != SDW_SLAVE_ATTACHED)
++		return 0;
++
++	ret = regmap_read_bypassed(sn622x->regmap,
++				   SN622X_REG_SPEAKER_FUN_STATUS_CTL, &st);
++	if (ret < 0)
++		return 0;
++	if (!(st & (SN622X_FUN_NEEDS_INIT | SN622X_FUN_HAS_BEEN_RESET)))
++		return 0;
++
++	ret = regmap_multi_reg_write_bypassed(sn622x->regmap, &clear_status, 1);
++	if (ret < 0) {
++		dev_warn(dev, "sn622x: speaker FUN ACK failed (%d)\n", ret);
++		return 0;
++	}
++	usleep_range(1000, 1500);
++	return 1;
++}
++
++/*
++ * Speaker path setup before streaming: FUN ACK + vendor analog (charge pump).
++ * PDE and FU mute/volume are DAPM widgets (MIPI SDCA / sdca_asoc).
++ */
++static void sn622x_speaker_playback_prepare(struct device *dev,
++					    struct sn622x_sdca_priv *sn622x)
++{
++	if (!sn622x || !sn622x->regmap || !sn622x->slave)
++		return;
++
++	mutex_lock(&sn622x->path_lock);
++
++	if (!sn622x_slave_attached(sn622x->slave)) {
++		dev_dbg(dev, "sn622x: speaker prepare: skip (not ATTACHED)\n");
++		goto out_unlock;
++	}
++
++	sn622x_speaker_fun_ack_if_needed(dev, sn622x);
++
++	/*
++	 * Enable the speaker charge pump (vendor 0x2086 = 0x0b). FU unmute/volume
++	 * is applied later when the DAPM speaker path powers up.
++	 */
 +	{
-+		.link_mask = BIT(0),
-+		.links = nvl_link_sn6220_184c,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-nvl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
++		unsigned int pump = 0xff;
++		struct reg_sequence pump_on =
++			REG_SEQ0(SN622X_VENDOR_REG_CHARGE_PUMP, SN622X_CHARGE_PUMP_ENABLE);
++
++		if (regmap_read_bypassed(sn622x->regmap, SN622X_VENDOR_REG_CHARGE_PUMP,
++					 &pump) == 0 &&
++		    (pump & 0xffu) != SN622X_CHARGE_PUMP_ENABLE) {
++			if (regmap_multi_reg_write_bypassed(sn622x->regmap,
++							    &pump_on, 1) == 0)
++				usleep_range(1000, 1500);
++		}
++	}
++
++out_unlock:
++	mutex_unlock(&sn622x->path_lock);
++}
++
++static int sn622x_dmic_apply_defaults(struct device *dev,
++				      struct sn622x_sdca_priv *sn622x);
++
++/* DMIC vendor init table; run when analog not yet restored for this attach. */
++static void sn622x_restore_dmic_analog(struct device *dev,
++				       struct sn622x_sdca_priv *sn622x,
++				       const char *why)
++{
++	struct reg_sequence clear_dmic =
++		REG_SEQ0(SN622X_REG_DMIC_FUN_STATUS_CTL, 0x61);
++	int ret;
++
++	if (!sn622x || !sn622x->regmap || !sn622x->slave)
++		return;
++	if (!sn622x_slave_attached(sn622x->slave)) {
++		dev_dbg(dev, "sn622x: restore dmic skip (%s): not ATTACHED\n",
++			why ? why : "?");
++		return;
++	}
++	if (sn622x->dmic_analog_restored) {
++		dev_dbg(dev, "sn622x: restore dmic skip (%s): already done\n",
++			why ? why : "?");
++		return;
++	}
++	if (sn622x_sdca_disco_omits_mic(sn622x->slave)) {
++		dev_dbg(dev, "sn622x: restore dmic skip (%s): ACPI DisCo has no MIC\n",
++			why ? why : "?");
++		return;
++	}
++
++	dev_dbg(dev, "sn622x: restore dmic analog (%s)\n", why ? why : "?");
++
++	ret = sn622x_dmic_apply_defaults(dev, sn622x);
++	if (ret < 0) {
++		dev_warn(dev, "sn622x: restore dmic: init table failed (%d)\n",
++			 ret);
++		return;
++	}
++
++	ret = regmap_multi_reg_write_bypassed(sn622x->regmap, &clear_dmic, 1);
++	if (ret < 0) {
++		dev_warn(dev, "sn622x: restore dmic: FUN STATUS clear failed (%d)\n",
++			 ret);
++		return;
++	}
++	usleep_range(1000, 1500);
++	sn622x->dmic_analog_restored = true;
++}
++
++/* DMIC vendor/analog after sdw_stream_add_slave; PDE/FU via DAPM. */
++static void sn622x_dmic_capture_prepare(struct device *dev,
++					struct sn622x_sdca_priv *sn622x,
++					bool bringup)
++{
++	unsigned int st = 0;
++	struct reg_sequence clear_dmic =
++		REG_SEQ0(SN622X_REG_DMIC_FUN_STATUS_CTL, 0x61);
++	int r;
++
++	if (!sn622x || !sn622x->regmap || !sn622x->slave)
++		return;
++	if (sn622x_sdca_disco_omits_mic(sn622x->slave))
++		return;
++
++	mutex_lock(&sn622x->path_lock);
++
++	if (!sn622x_slave_attached(sn622x->slave)) {
++		dev_dbg(dev, "sn622x: dmic prepare: skip (not ATTACHED)\n");
++		goto out_unlock;
++	}
++
++	if (regmap_read_bypassed(sn622x->regmap, SN622X_REG_DMIC_FUN_STATUS_CTL,
++				 &st) == 0 &&
++	    (st & (SN622X_FUN_NEEDS_INIT | SN622X_FUN_HAS_BEEN_RESET))) {
++		sn622x->dmic_analog_restored = false;
++		sn622x->dmic_cap_cfg_done = false;
++		regmap_multi_reg_write_bypassed(sn622x->regmap, &clear_dmic, 1);
++		usleep_range(1000, 1500);
++	}
++
++	if (bringup || !sn622x->dmic_analog_restored)
++		sn622x_restore_dmic_analog(dev, sn622x,
++					   bringup ? "dmic_pmu" : "dmic_recover");
++
++	if (!sn622x->dmic_cap_cfg_done) {
++		static const struct reg_sequence cap_cfg[] = {
++			REG_SEQ0(0x00002126u, 0x18),
++			REG_SEQ0(0x00002127u, 0x01),
++			REG_SEQ0(0x000020f3u, 0x30),
++		};
++
++		r = regmap_multi_reg_write_bypassed(sn622x->regmap, cap_cfg,
++						    ARRAY_SIZE(cap_cfg));
++		if (r < 0)
++			dev_warn(dev,
++				 "sn622x: dmic prepare: cap vendor cfg failed (%d)\n",
++				 r);
++		else
++			sn622x->dmic_cap_cfg_done = true;
++	}
++
++	sn622x->dmic_route_latched = true;
++	sn622x->dmic_recover_until = 0;
++
++out_unlock:
++	mutex_unlock(&sn622x->path_lock);
++}
++
++static int sn622x_sdca_mbq_size(struct device *dev, unsigned int reg)
++{
++	if (!SDW_SDCA_VALID_CTL(reg))
++		return 1;
++
++	switch (reg) {
++	case SN622X_REG_VOL:
++	case SN622X_REG_CHR_VOL:
++	case SN622X_REG_DMIC_CAP_VOL:
++	case SN622X_REG_DMIC_CAP_CHR_VOL:
++		return 2;
++	default:
++		return 1;
++	}
++}
++
++static bool sn622x_sdca_volatile_register(struct device *dev, unsigned int reg)
++{
++	if (!SDW_SDCA_VALID_CTL(reg))
++		return true;
++
++	if (SDW_SDCA_CTL_CSEL(reg) == SDCA_CTL_PDE_ACTUAL_PS)
++		return true;
++
++	return false;
++}
++
++static const struct regmap_sdw_mbq_cfg sn622x_sdca_mbq_cfg = {
++	.mbq_size = sn622x_sdca_mbq_size,
++};
++
++static const struct regmap_config sn622x_sdca_regmap = {
++	.reg_bits = 32,
++	.val_bits = 16,
++	.volatile_reg = sn622x_sdca_volatile_register,
++	.max_register = 0xffffffff,
++	.cache_type = REGCACHE_MAPLE,
++	.use_single_read = true,
++	.use_single_write = true,
++};
++
++static int sn622x_parse_sdca_functions(struct sn622x_sdca_priv *sn622x)
++{
++	struct sdw_slave *slave = sn622x->slave;
++	struct device *dev = &slave->dev;
++	int i, ret;
++
++	if (!slave->sdca_data.num_functions) {
++		dev_dbg(dev, "sn622x: no SDCA function descriptors from DisCo\n");
++		return 0;
++	}
++
++	for (i = 0; i < slave->sdca_data.num_functions; i++) {
++		struct sdca_function_desc *desc = &slave->sdca_data.function[i];
++		struct sdca_function_data *fn;
++		bool is_mic = false, is_speaker = false;
++
++		switch (desc->type) {
++		case SDCA_FUNCTION_TYPE_SMART_MIC:
++		case SDCA_FUNCTION_TYPE_SIMPLE_MIC:
++			is_mic = true;
++			break;
++		case SDCA_FUNCTION_TYPE_SMART_AMP:
++		case SDCA_FUNCTION_TYPE_SIMPLE_AMP:
++		case SDCA_FUNCTION_TYPE_SPEAKER_MIC:
++			is_speaker = true;
++			break;
++		default:
++			break;
++		}
++
++		if (desc->adr == SN622X_FUNC_NUM_MIC_ARRAY)
++			is_mic = true;
++		else if (desc->adr == SN622X_FUNC_NUM_SPEAKER)
++			is_speaker = true;
++
++		if (!is_mic && !is_speaker)
++			continue;
++
++		fn = devm_kzalloc(dev, sizeof(*fn), GFP_KERNEL);
++		if (!fn)
++			return -ENOMEM;
++
++		fn->desc = desc;
++		ret = sdca_parse_function(dev, fn);
++		if (ret) {
++			dev_warn(dev,
++				 "sn622x: sdca_parse_function(%s adr=%u) failed (%d)%s\n",
++				 desc->name ? desc->name : "?", desc->adr, ret,
++				 fn->num_init_table ?
++				 ", keeping ACPI init table" : "");
++			if (!fn->num_init_table)
++				continue;
++		} else {
++			dev_dbg(dev,
++				"sn622x: parsed SDCA function %s type=%u adr=%u init_writes=%d\n",
++				desc->name ? desc->name : "?", desc->type,
++				desc->adr, fn->num_init_table);
++		}
++
++		if (is_speaker && !sn622x->speaker_func)
++			sn622x->speaker_func = fn;
++		else if (is_mic && !sn622x->mic_func)
++			sn622x->mic_func = fn;
++	}
++
++	return 0;
++}
++
++static bool sn622x_sdca_disco_omits_mic(const struct sdw_slave *slave)
++{
++	return senary_sdca_disco_omits_mic(slave, SN622X_FUNC_NUM_MIC_ARRAY);
++}
++
++static int sn622x_dmic_oem_fallback_init(struct device *dev,
++					 struct sn622x_sdca_priv *sn622x)
++{
++	int ret;
++	const struct reg_sequence dmic_oem_table[] = {
++		REG_SEQ0(0x00002041, 0x00),
++		/* Omit PPU11 0x40880380 (NACK on SN6220). */
++		REG_SEQ0(0x00002105, 0x66),
++		REG_SEQ0(0x00002107, 0x26),
++		REG_SEQ0(0x00002109, 0x62),
++		REG_SEQ0(SN622X_REG_DMIC_CAP_MUTE, 0x00),
++		REG_SEQ0(SN622X_REG_DMIC_CAP_CHR_MUTE, 0x00),
++		REG_SEQ0(SN622X_REG_DMIC_CAP_VOL, 0x00),
++		REG_SEQ0(SN622X_REG_DMIC_CAP_CHR_VOL, 0x00),
++		REG_SEQ0(0x408029d8, 0x0c),
++		REG_SEQ0(0x408009d8, 0x00),
++		REG_SEQ0(0x408029d9, 0x0c),
++		REG_SEQ0(0x408009d9, 0x00),
++		REG_SEQ0(0x00002140, 0x18),
++		REG_SEQ0(0x00002045, 0x01),
++	};
++
++	if (!sn622x || !sn622x->regmap || !sn622x->slave)
++		return -ENODEV;
++
++	dev_warn_once(dev,
++		      "sn622x: using DMIC OEM init fallback (no ACPI init table)\n");
++	ret = regmap_multi_reg_write_bypassed(sn622x->regmap, dmic_oem_table,
++					      ARRAY_SIZE(dmic_oem_table));
++	if (ret < 0) {
++		dev_warn(dev, "sn622x: DMIC OEM fallback failed (%d)\n", ret);
++		return ret;
++	}
++
++	usleep_range(1000, 1500);
++	return 0;
++}
++
++static int sn622x_dmic_apply_defaults(struct device *dev,
++				      struct sn622x_sdca_priv *sn622x)
++{
++	int ret;
++
++	if (!sn622x || !sn622x->regmap || !sn622x->slave)
++		return -ENODEV;
++
++	if (sn622x_sdca_disco_omits_mic(sn622x->slave))
++		return 0;
++
++	ret = senary_sdca_write_init_table(dev, sn622x->regmap, sn622x->mic_func,
++					   "dmic", SN622X_LOG_PREFIX);
++	if (ret == 0) {
++		usleep_range(1000, 1500);
++		return 0;
++	}
++
++	return sn622x_dmic_oem_fallback_init(dev, sn622x);
++}
++
++static int sn622x_speaker_apply_defaults(struct device *dev,
++					 struct sn622x_sdca_priv *sn622x)
++{
++	int ret;
++
++	ret = senary_sdca_write_init_table(dev, sn622x->regmap,
++					   sn622x->speaker_func, "speaker",
++					   SN622X_LOG_PREFIX);
++	if (ret == 0) {
++		usleep_range(1000, 1500);
++		return 0;
++	}
++	return ret == -ENOENT ? 0 : ret;
++}
++
++static int sn622x_sdca_io_init(struct device *dev, struct sdw_slave *slave)
++{
++	struct sn622x_sdca_priv *sn622x = dev_get_drvdata(dev);
++	int ret;
++	unsigned int dmic_func_status;
++	if (sn622x->hw_init) {
++		SN622X_DBG(dev, "io_init: skip (hw_init already true)\n");
++		return 0;
++	}
++
++	mutex_lock(&sn622x->path_lock);
++	if (sn622x->hw_init) {
++		mutex_unlock(&sn622x->path_lock);
++		return 0;
++	}
++
++	senary_sdca_irq_mask_all(slave);
++	regcache_cache_only(sn622x->regmap, false);
++
++	if (!sn622x->first_hw_init) {
++		/*
++		 * Enable runtime PM on first ATTACHED (SDCA SoundWire slave pattern).
++		 * Must call pm_runtime_set_active() before pm_runtime_enable().
++		 */
++		pm_runtime_set_autosuspend_delay(dev, 3000);
++		pm_runtime_use_autosuspend(dev);
++		pm_runtime_set_active(dev);
++		pm_runtime_mark_last_busy(dev);
++		pm_runtime_enable(dev);
++	}
++
++	pm_runtime_get_noresume(dev);
++
++	/*
++	 * Re-attach while PCM is open: skip heavy speaker tables, but still
++	 * re-enable regmap I/O, IRQ masks, and FUN status handling (same bus).
++	 */
++	if (sn622x->first_hw_init &&
++	    (sn622x->playback_active || sn622x->dmic_active)) {
++		unsigned int spk_func_status;
++
++		dev_dbg(dev, "sn622x: io_init: stream open — minimal re-attach\n");
++
++		if (sn622x->playback_active) {
++			ret = regmap_read_bypassed(sn622x->regmap,
++						   SN622X_REG_SPEAKER_FUN_STATUS_CTL,
++						   &spk_func_status);
++			if (ret < 0) {
++				dev_dbg(dev,
++					"sn622x: io_init: SPEAKER FUN STATUS read failed (%d)\n",
++					ret);
++			} else if (spk_func_status & (SN622X_FUN_NEEDS_INIT |
++						      SN622X_FUN_HAS_BEEN_RESET)) {
++				ret = sn622x_speaker_apply_defaults(dev, sn622x);
++				if (ret < 0)
++					dev_warn(dev,
++						 "sn622x: io_init: speaker init table failed (%d)\n",
++						 ret);
++				usleep_range(5000, 8000);
++				if (sn622x->slave->status == SDW_SLAVE_ATTACHED)
++					sn622x_speaker_fun_ack_if_needed(dev, sn622x);
++			}
++		}
++
++		if (sn622x->dmic_active &&
++		    !sn622x_sdca_disco_omits_mic(slave)) {
++			ret = regmap_read_bypassed(sn622x->regmap,
++						   SN622X_REG_DMIC_FUN_STATUS_CTL,
++						   &dmic_func_status);
++			if (ret < 0) {
++				dev_dbg(dev,
++					"sn622x: io_init: DMIC FUN STATUS read failed (%d)\n",
++					ret);
++			} else if (dmic_func_status & (SN622X_FUN_NEEDS_INIT |
++						       SN622X_FUN_HAS_BEEN_RESET) &&
++				   sn622x->slave->status == SDW_SLAVE_ATTACHED) {
++				struct reg_sequence clear_dmic =
++					REG_SEQ0(SN622X_REG_DMIC_FUN_STATUS_CTL, 0x61);
++
++				sn622x->dmic_analog_restored = false;
++				sn622x->dmic_cap_cfg_done = false;
++				ret = regmap_multi_reg_write_bypassed(sn622x->regmap,
++								      &clear_dmic, 1);
++				if (ret < 0)
++					dev_warn(dev,
++						 "sn622x: io_init: DMIC FUN ACK failed (%d)\n",
++						 ret);
++				else
++					usleep_range(1000, 1500);
++			}
++		}
++
++		regcache_mark_dirty(sn622x->regmap);
++		goto io_init_done;
++	}
++
++	{
++		unsigned int spk_func_status;
++
++		ret = regmap_read_bypassed(sn622x->regmap,
++					   SN622X_REG_SPEAKER_FUN_STATUS_CTL,
++					   &spk_func_status);
++		if (ret < 0) {
++			dev_dbg(dev,
++				"sn622x: io_init: SPEAKER FUN STATUS read failed (%d)\n",
++				ret);
++		} else if (spk_func_status & (SN622X_FUN_NEEDS_INIT |
++					      SN622X_FUN_HAS_BEEN_RESET)) {
++			ret = sn622x_speaker_apply_defaults(dev, sn622x);
++			if (ret < 0)
++				dev_warn(dev,
++					 "sn622x: io_init: speaker init table failed (%d)\n",
++					 ret);
++			usleep_range(5000, 8000);
++			if (sn622x->slave->status == SDW_SLAVE_ATTACHED)
++				sn622x_speaker_fun_ack_if_needed(dev, sn622x);
++		}
++
++		if (!sn622x_sdca_disco_omits_mic(slave)) {
++			ret = regmap_read_bypassed(sn622x->regmap,
++						   SN622X_REG_DMIC_FUN_STATUS_CTL,
++						   &dmic_func_status);
++			if (ret < 0) {
++				dev_dbg(dev,
++					"sn622x: io_init: DMIC FUN STATUS read failed (%d)\n",
++					ret);
++			} else if (dmic_func_status & (SN622X_FUN_NEEDS_INIT |
++						       SN622X_FUN_HAS_BEEN_RESET) &&
++				   sn622x->slave->status == SDW_SLAVE_ATTACHED) {
++				struct reg_sequence clear_dmic =
++					REG_SEQ0(SN622X_REG_DMIC_FUN_STATUS_CTL, 0x61);
++
++				sn622x->dmic_analog_restored = false;
++				sn622x->dmic_cap_cfg_done = false;
++				ret = regmap_multi_reg_write_bypassed(sn622x->regmap,
++							      &clear_dmic, 1);
++				if (ret < 0)
++					dev_warn(dev,
++						 "sn622x: io_init: DMIC FUN ACK failed (%d)\n",
++						 ret);
++				else
++					usleep_range(1000, 1500);
++			}
++		}
++	}
++
++io_init_done:
++
++	sn622x->hw_init = true;
++	sn622x->first_hw_init = true;
++
++	pm_runtime_put_autosuspend(dev);
++
++	SN622X_DBG(dev, "io_init: complete (hw_init set)\n");
++	mutex_unlock(&sn622x->path_lock);
++	return 0;
++}
++
++static void sn622x_schedule_bus_recover(struct sn622x_sdca_priv *sn622x,
++					unsigned int delay_ms)
++{
++	mod_delayed_work(system_wq, &sn622x->bus_recover_work,
++			 msecs_to_jiffies(delay_ms));
++}
++
++static bool sn622x_dmic_needs_recover(const struct sn622x_sdca_priv *sn622x)
++{
++	if (!sn622x->dmic_active || sn622x->dmic_route_latched)
++		return false;
++	if (sn622x->dmic_recover_until &&
++	    time_after(jiffies, sn622x->dmic_recover_until))
++		return false;
++	return true;
++}
++
++/*
++ * Deferred bring-up after UNATTACH (external HP mux): runtime PM cleanup,
++ * io_init when re-attached, DMIC vendor prepare retries while capture is open.
++ */
++static void sn622x_bus_recover_work(struct work_struct *work)
++{
++	struct sn622x_sdca_priv *sn622x =
++		container_of(work, struct sn622x_sdca_priv, bus_recover_work.work);
++	struct device *dev;
++	bool got_pm = false;
++	int ret;
++
++	if (!sn622x->slave)
++		return;
++
++	dev = &sn622x->slave->dev;
++
++	if (!sn622x_slave_attached(sn622x->slave)) {
++		if (sn622x_dmic_needs_recover(sn622x))
++			sn622x_schedule_bus_recover(sn622x,
++						    SN622X_BUS_RECOVER_DMIC_MS);
++		return;
++	}
++
++	if (pm_runtime_enabled(dev)) {
++		ret = pm_runtime_resume_and_get(dev);
++		if (ret == -EACCES)
++			return;
++		if (ret < 0) {
++			dev_dbg(dev, "sn622x: bus_recover: rpm get skipped (%d)\n", ret);
++			return;
++		}
++		if (ret == 0)
++			got_pm = true;
++	} else if (sn622x->hw_init) {
++		return;
++	}
++
++	senary_sdca_pm_recover(dev, SN622X_LOG_PREFIX);
++
++	if (!sn622x->hw_init)
++		sn622x_sdca_io_init(dev, sn622x->slave);
++
++	if (sn622x_dmic_needs_recover(sn622x) &&
++	    (!sn622x->playback_active || !sn622x->dmic_route_latched)) {
++		dev_dbg(dev, "sn622x: bus_recover: DMIC capture prepare\n");
++		sn622x_dmic_capture_prepare(dev, sn622x, false);
++		if (sn622x_dmic_needs_recover(sn622x))
++			sn622x_schedule_bus_recover(sn622x,
++						    SN622X_BUS_RECOVER_DMIC_MS);
++	}
++
++	if (got_pm) {
++		pm_runtime_mark_last_busy(dev);
++		pm_runtime_put_autosuspend(dev);
++	}
++}
++
++static int sn622x_sdca_update_status(struct sdw_slave *slave,
++				     enum sdw_slave_status status)
++{
++	struct sn622x_sdca_priv *sn622x = dev_get_drvdata(&slave->dev);
++
++	SN622X_DBG(&slave->dev, "update_status: %s hw_init=%d dev_num=%u\n",
++		   senary_sdca_status_str(status), sn622x->hw_init, slave->dev_num);
++
++	if (status == SDW_SLAVE_UNATTACHED) {
++		unsigned long prev_unattach = sn622x->last_unattach_jiffies;
++		bool stop_dmic_recover = false;
++
++		mutex_lock(&sn622x->path_lock);
++		sn622x->hw_init = false;
++		sn622x->last_unattach_jiffies = jiffies;
++		sn622x->dmic_route_latched = false;
++		sn622x->dmic_analog_restored = false;
++		sn622x->dmic_cap_cfg_done = false;
++		if (prev_unattach &&
++		    time_before(jiffies, prev_unattach +
++				msecs_to_jiffies(SN622X_UNATTACH_STORM_WINDOW_MS)))
++			sn622x->unattach_storm++;
++		else
++			sn622x->unattach_storm = 1;
++		if (sn622x->dmic_active &&
++		    sn622x->unattach_storm >= SN622X_UNATTACH_STORM_MAX) {
++			dev_warn(&slave->dev,
++				 "sn622x: rapid UNATTACH — stop DMIC recover\n");
++			sn622x->dmic_active = false;
++			sn622x->dmic_recover_until = 0;
++			stop_dmic_recover = true;
++		} else if (sn622x->dmic_active) {
++			sn622x->dmic_recover_until = jiffies + 2 * HZ;
++		}
++		mutex_unlock(&sn622x->path_lock);
++
++		if (stop_dmic_recover) {
++			cancel_delayed_work(&sn622x->bus_recover_work);
++		} else {
++			sn622x_schedule_bus_recover(sn622x,
++						    SN622X_BUS_RECOVER_SETTLE_MS);
++		}
++	}
++
++	if (status == SDW_SLAVE_ATTACHED) {
++		if (sn622x->unattach_storm &&
++		    time_after(jiffies, sn622x->last_unattach_jiffies +
++			       msecs_to_jiffies(3000)))
++			sn622x->unattach_storm = 0;
++		senary_sdca_irq_mask_all(slave);
++	}
++
++	if (status != SDW_SLAVE_ATTACHED)
++		return 0;
++
++	if (sn622x->hw_init) {
++		dev_dbg(&slave->dev,
++			"sn622x: update_status ATTACHED: io_init already done\n");
++		return 0;
++	}
++
++	if (sn622x->first_hw_init &&
++	    time_before(jiffies, sn622x->last_unattach_jiffies +
++			msecs_to_jiffies(SN622X_ATTACH_DEBOUNCE_MS))) {
++		unsigned long deadline = sn622x->last_unattach_jiffies +
++			msecs_to_jiffies(SN622X_ATTACH_DEBOUNCE_MS);
++		unsigned int remain_ms;
++
++		remain_ms = time_before(jiffies, deadline) ?
++			jiffies_to_msecs(deadline - jiffies) : 0;
++		if (remain_ms)
++			usleep_range(remain_ms * 1000, remain_ms * 1000 + 500);
++
++		dev_dbg(&slave->dev,
++			"sn622x: io_init after %u ms post-UNATTACH debounce\n",
++			remain_ms);
++		senary_sdca_pm_recover(&slave->dev, SN622X_LOG_PREFIX);
++		return sn622x_sdca_io_init(&slave->dev, slave);
++	}
++
++	senary_sdca_pm_recover(&slave->dev, SN622X_LOG_PREFIX);
++	return sn622x_sdca_io_init(&slave->dev, slave);
++}
++
++static int sn622x_sdca_read_prop(struct sdw_slave *slave)
++{
++	struct sdw_slave_prop *prop = &slave->prop;
++	struct sdw_dpn_prop *dpn;
++	unsigned long addr;
++	unsigned int bit;
++	int nval;
++	int i, j;
++
++	sdw_slave_read_lane_mapping(slave);
++	prop->scp_int1_mask = SDW_SCP_INT1_BUS_CLASH | SDW_SCP_INT1_PARITY;
++	prop->quirks = SDW_SLAVE_QUIRKS_INVALID_INITIAL_PARITY;
++	prop->paging_support = true;
++	prop->use_domain_irq = true;
++	/* dev_num 1 on this link: wake_capable is unsupported on Intel hosts. */
++	prop->wake_capable = false;
++
++	/* SN6220: speaker playback (port1); DMIC capture (port3) if DisCo has MIC */
++	prop->source_ports = 0;
++	if (!sn622x_sdca_disco_omits_mic(slave))
++		prop->source_ports = BIT(SN622X_PORT_DMIC_CAPTURE);
++	prop->sink_ports = BIT(SN622X_PORT_SPEAKER_PLAYBACK);
++
++	nval = hweight32(prop->source_ports);
++	prop->src_dpn_prop = devm_kcalloc(&slave->dev, nval,
++					   sizeof(*prop->src_dpn_prop), GFP_KERNEL);
++	if (!prop->src_dpn_prop)
++		return -ENOMEM;
++	i = 0;
++	dpn = prop->src_dpn_prop;
++	addr = prop->source_ports;
++	for_each_set_bit(bit, &addr, 32) {
++		dpn[i].num = bit;
++		dpn[i].type = SDW_DPN_FULL;
++		dpn[i].simple_ch_prep_sm = true;
++		dpn[i].ch_prep_timeout = 10;
++		i++;
++	}
++	nval = hweight32(prop->sink_ports);
++	prop->sink_dpn_prop = devm_kcalloc(&slave->dev, nval,
++					   sizeof(*prop->sink_dpn_prop), GFP_KERNEL);
++	if (!prop->sink_dpn_prop)
++		return -ENOMEM;
++	j = 0;
++	dpn = prop->sink_dpn_prop;
++	addr = prop->sink_ports;
++	for_each_set_bit(bit, &addr, 32) {
++		dpn[j].num = bit;
++		dpn[j].type = SDW_DPN_FULL;
++		dpn[j].simple_ch_prep_sm = true;
++		dpn[j].ch_prep_timeout = 10;
++		j++;
++	}
++	prop->clk_stop_timeout = 900;
++	/*
++	 * Use MIPI simple clock-stop: avoids sdw_bus_wait_for_clk_prep_deprep()
++	 * on SDW_BROADCAST_DEV_NUM (15). Kernel logs "slave:15" for that wait,
++	 * not a second physical device — SN622X is typically dev_num 6 on LNL.
++	 */
++	prop->simple_clk_stop_capable = true;
++	/*
++	 * SN6224: DPN_LaneCtrl writes return -ENODATA
++	 * (Command Ignored) and block prepare. Skip lane programming until
++	 * DisCo/ACPI provides a valid lane map for this silicon.
++	 */
++	prop->lane_control_support = false;
++	SN622X_DBG(&slave->dev,
++		   "read_prop: src_ports=0x%x sink_ports=0x%x disco_omits_mic=%d lane irq paging\n",
++		   prop->source_ports, prop->sink_ports,
++		   sn622x_sdca_disco_omits_mic(slave));
++
++	return 0;
++}
++
++static int sn622x_sdca_flush_pending_irqs(struct sn622x_sdca_priv *sn622x,
++					  struct device *dev)
++{
++	if (!sn622x || !sn622x->slave)
++		return 0;
++
++	return senary_sdca_flush_pending_irqs(sn622x->slave, dev, SN622X_LOG_PREFIX,
++					    &sn622x->scp_sdca_stat1,
++					    &sn622x->scp_sdca_stat2);
++}
++
++static int sn622x_sdca_clk_stop(struct sdw_slave *slave,
++				enum sdw_clk_stop_mode mode,
++				enum sdw_clk_stop_type type)
++{
++	struct sn622x_sdca_priv *sn622x = dev_get_drvdata(&slave->dev);
++
++	if (!sn622x)
++		return 0;
++
++	switch (type) {
++	case SDW_CLK_PRE_PREPARE:
++		mutex_lock(&sn622x->disable_irq_lock);
++		sn622x_sdca_flush_pending_irqs(sn622x, &slave->dev);
++		mutex_unlock(&sn622x->disable_irq_lock);
++		dev_dbg(&slave->dev, "sn622x: clk_stop PRE_PREPARE\n");
++		break;
++	case SDW_CLK_POST_DEPREPARE:
++		break;
++	default:
++		break;
++	}
++
++	return 0;
++}
++
++static int sn622x_sdca_interrupt_callback(struct sdw_slave *slave,
++					  struct sdw_slave_intr_status *status)
++{
++	struct sn622x_sdca_priv *sn622x = dev_get_drvdata(&slave->dev);
++	int ret;
++
++	if (!sn622x)
++		return 0;
++
++	/*
++	 * Bus expects the codec to clear SCP SDCA INT1/2 when cascade is set.
++	 * Leaving them set can stall alert handling; do not touch DP0_INT here.
++	 */
++
++	SN622X_DBG(&slave->dev,
++		   "irq: control_port=%#x sdca_cascade=%u\n",
++		   status->control_port, status->sdca_cascade);
++
++	mutex_lock(&sn622x->disable_irq_lock);
++
++	ret = sn622x_sdca_flush_pending_irqs(sn622x, &slave->dev);
++	if (ret < 0 && ret != -EBUSY)
++		goto io_error;
++
++	SN622X_DBG(&slave->dev, "irq: INT1=0x%x INT2=0x%x\n",
++		   sn622x->scp_sdca_stat1, sn622x->scp_sdca_stat2);
++
++	mutex_unlock(&sn622x->disable_irq_lock);
++	return 0;
++
++io_error:
++	mutex_unlock(&sn622x->disable_irq_lock);
++	dev_err_ratelimited(&slave->dev, "%s: IO error (%d)\n", __func__, ret);
++	return ret;
++}
++
++static const struct sdw_slave_ops sn622x_sdca_slave_ops = {
++	.read_prop = sn622x_sdca_read_prop,
++	.interrupt_callback = sn622x_sdca_interrupt_callback,
++	.update_status = sn622x_sdca_update_status,
++	.clk_stop = sn622x_sdca_clk_stop,
++};
++
++static int sn622x_sdca_probe(struct snd_soc_component *component)
++{
++	struct sn622x_sdca_priv *sn622x = snd_soc_component_get_drvdata(component);
++	int ret;
++
++	sn622x->component = component;
++
++	if (!sn622x->first_hw_init)
++		return 0;
++
++	ret = pm_runtime_resume(component->dev);
++	if (ret < 0 && ret != -EACCES)
++		return ret;
++
++	return 0;
++}
++
++static int sn622x_sdca_pcm_hw_params(struct snd_pcm_substream *substream,
++				     struct snd_pcm_hw_params *params,
++				     struct snd_soc_dai *dai)
++{
++	struct snd_soc_component *component = dai->component;
++	struct sn622x_sdca_priv *sn622x = snd_soc_component_get_drvdata(component);
++	struct sdw_stream_config stream_config = {};
++	struct sdw_port_config port_config = {};
++	struct sdw_stream_runtime *sdw_stream;
++	int port;
++	int ret;
++	bool got_pm = false;
++
++	sdw_stream = snd_soc_dai_get_dma_data(dai, substream);
++	if (!sdw_stream) {
++		dev_warn(dai->dev,
++			 "sn622x: hw_params: no SDW stream (set_stream not run yet?)\n");
++		return -EINVAL;
++	}
++	if (!sn622x->slave) {
++		dev_warn(dai->dev, "sn622x: hw_params: slave NULL\n");
++		return -EINVAL;
++	}
++	/* No stream programming while slave is not ATTACHED (-ENODEV, no bus poll). */
++	if (!sn622x_slave_attached(sn622x->slave)) {
++		dev_err_ratelimited(dai->dev,
++				    "sn622x: hw_params: slave not ATTACHED\n");
++		return -ENODEV;
++	}
++
++	dev_dbg(dai->dev, "sn622x: hw_params: dai=%s id=%d stream=%s\n",
++		dai->name, dai->id, snd_pcm_stream_str(substream));
++
++	ret = pm_runtime_resume_and_get(component->dev);
++	if (ret < 0 && ret != -EACCES) {
++		dev_err(dai->dev,
++			"sn622x: hw_params: pm_runtime_resume_and_get failed (%d)\n",
++			ret);
++		return ret;
++	}
++	if (ret == 0)
++		got_pm = true;
++
++	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
++		if (dai->id == SN622X_DAI_SPEAKER)
++			port = SN622X_PORT_SPEAKER_PLAYBACK;
++		else {
++			ret = -EINVAL;
++			goto out;
++		}
++	} else {
++		if (dai->id == SN622X_DAI_DMIC)
++			port = SN622X_PORT_DMIC_CAPTURE;
++		else {
++			ret = -EINVAL;
++			goto out;
++		}
++	}
++
++	/* Fixed 48 kHz; SN622X_FORMATS includes S24_LE for SOF topology matching. */
++	if (params_rate(params) != 48000) {
++		dev_err(dai->dev, "%s: Rate %d is not supported\n",
++			__func__, params_rate(params));
++		ret = -EINVAL;
++		goto out;
++	}
++
++	snd_sdw_params_to_config(substream, params, &stream_config, &port_config);
++	stream_config.frame_rate = 48000;
++	port_config.num = port;
++
++	ret = sdw_stream_add_slave(sn622x->slave, &stream_config,
++				   &port_config, 1, sdw_stream);
++
++	if (ret) {
++		dev_err(dai->dev, "%s: sdw_stream_add_slave port %d failed: %d\n",
++			__func__, port, ret);
++		goto out;
++	}
++
++	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
++	    dai->id == SN622X_DAI_SPEAKER) {
++		ret = regmap_write(sn622x->regmap, SN622X_REG_RATE_SEL, 0x01);
++		if (ret < 0) {
++			dev_err(dai->dev,
++				"sn622x: hw_params: speaker rate_sel failed (%d)\n",
++				ret);
++			goto stream_err;
++		}
++		sn622x->playback_active |= SN622X_PB_ACTIVE_SPK;
++		sn622x_speaker_playback_prepare(dai->dev, sn622x);
++	} else if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
++		   dai->id == SN622X_DAI_DMIC) {
++		sn622x->dmic_route_latched = false;
++		ret = regmap_write(sn622x->regmap, SN622X_REG_DMIC_CAP_RATE_SEL,
++				   0x01);
++		if (ret < 0) {
++			dev_err(dai->dev,
++				"sn622x: hw_params: dmic rate_sel failed (%d)\n",
++				ret);
++			goto stream_err;
++		}
++		sn622x_dmic_capture_prepare(dai->dev, sn622x, true);
++	}
++	ret = 0;
++	goto out;
++
++stream_err:
++	sdw_stream_remove_slave(sn622x->slave, sdw_stream);
++out:
++	if (got_pm) {
++		pm_runtime_mark_last_busy(component->dev);
++		pm_runtime_put_autosuspend(component->dev);
++	}
++	return ret;
++}
++
++static int sn622x_sdca_pcm_hw_free(struct snd_pcm_substream *substream,
++				   struct snd_soc_dai *dai)
++{
++	struct sn622x_sdca_priv *sn622x = snd_soc_component_get_drvdata(dai->component);
++	struct sdw_stream_runtime *sdw_stream =
++		snd_soc_dai_get_dma_data(dai, substream);
++
++	if (!sn622x->slave)
++		return -EINVAL;
++
++	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
++	    dai->id == SN622X_DAI_DMIC) {
++		mutex_lock(&sn622x->path_lock);
++		sn622x->dmic_active = false;
++		sn622x->dmic_route_latched = false;
++		sn622x->dmic_recover_until = 0;
++		mutex_unlock(&sn622x->path_lock);
++		cancel_delayed_work_sync(&sn622x->bus_recover_work);
++		/*
++		 * Closing capture must not drop a deferred io_init (ATTACH
++		 * debounce) while the slave is still on the bus.
++		 */
++		if (sn622x_slave_attached(sn622x->slave) && !sn622x->hw_init)
++			sn622x_schedule_bus_recover(sn622x,
++						    SN622X_BUS_RECOVER_SETTLE_MS);
++	}
++	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
++	    dai->id == SN622X_DAI_SPEAKER)
++		sn622x->playback_active &= ~SN622X_PB_ACTIVE_SPK;
++
++	return sdw_stream_remove_slave(sn622x->slave, sdw_stream);
++}
++
++static int sn622x_sdca_set_sdw_stream(struct snd_soc_dai *dai, void *sdw_stream,
++				      int direction)
++{
++	snd_soc_dai_dma_data_set(dai, direction, sdw_stream);
++	return 0;
++}
++
++static void sn622x_sdca_shutdown(struct snd_pcm_substream *substream,
++				 struct snd_soc_dai *dai)
++{
++	snd_soc_dai_set_dma_data(dai, substream, NULL);
++}
++
++/*
++ * Speaker (SDCA function 1) and DMIC (function 2): one PDE SUPPLY per function.
++ * Duplex is two DAPM paths; each stream powers only its own PDE/FU.
++ * HP/speaker mux is outside this driver.
++ */
++static const struct snd_soc_dapm_widget sn622x_sdca_dapm_widgets[] = {
++	SND_SOC_DAPM_AIF_IN("SPK RX", "Speaker Playback", 0, SND_SOC_NOPM, 0, 0),
++	SND_SOC_DAPM_AIF_OUT("DMIC TX", "DMic Capture", 0, SND_SOC_NOPM, 0, 0),
++
++	SND_SOC_DAPM_SUPPLY("PDE SPK", SND_SOC_NOPM, 0, 0,
++			    sn622x_pde_spk_event,
++			    SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
++	SND_SOC_DAPM_SUPPLY("PDE DMIC", SND_SOC_NOPM, 0, 0,
++			    sn622x_pde_dmic_event,
++			    SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
++
++	SND_SOC_DAPM_DAC_E("FU SPK", NULL, SND_SOC_NOPM, 0, 0,
++			   sn622x_fu_spk_event,
++			   SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
++	SND_SOC_DAPM_ADC_E("FU DMIC", NULL, SND_SOC_NOPM, 0, 0,
++			   sn622x_fu_dmic_event,
++			   SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
++
++	SND_SOC_DAPM_OUTPUT("SPK"),
++	SND_SOC_DAPM_INPUT("DMIC"),
++};
++
++static const struct snd_soc_dapm_route sn622x_sdca_audio_map[] = {
++	{ "FU SPK", NULL, "SPK RX" },
++	{ "FU SPK", NULL, "PDE SPK" },
++	{ "SPK", NULL, "FU SPK" },
++
++	{ "FU DMIC", NULL, "DMIC" },
++	{ "FU DMIC", NULL, "PDE DMIC" },
++	{ "DMIC TX", NULL, "FU DMIC" },
++};
++
++static int sn622x_sdca_trigger(struct snd_pcm_substream *substream, int cmd,
++			      struct snd_soc_dai *dai)
++{
++	struct snd_soc_component *component = dai->component;
++	struct sn622x_sdca_priv *sn622x = snd_soc_component_get_drvdata(component);
++	bool got_pm = false;
++	int ret;
++
++	if (cmd != SNDRV_PCM_TRIGGER_START &&
++	    cmd != SNDRV_PCM_TRIGGER_RESUME &&
++	    cmd != SNDRV_PCM_TRIGGER_PAUSE_RELEASE)
++		return 0;
++
++	ret = pm_runtime_resume_and_get(component->dev);
++	if (ret < 0 && ret != -EACCES)
++		return ret;
++	if (ret == 0)
++		got_pm = true;
++
++	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
++	    dai->id == SN622X_DAI_SPEAKER)
++		sn622x_speaker_fu_unmute(dai->dev, sn622x);
++	else if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
++		 dai->id == SN622X_DAI_DMIC) {
++		sn622x->dmic_active = true;
++		if (!sn622x->dmic_route_latched)
++			sn622x_dmic_capture_prepare(dai->dev, sn622x, false);
++		sn622x_dmic_fu_unmute(dai->dev, sn622x);
++	}
++
++	if (got_pm) {
++		pm_runtime_mark_last_busy(component->dev);
++		pm_runtime_put_autosuspend(component->dev);
++	}
++	return 0;
++}
++
++static const struct snd_soc_dai_ops sn622x_sdca_ops = {
++	.hw_params	= sn622x_sdca_pcm_hw_params,
++	.hw_free	= sn622x_sdca_pcm_hw_free,
++	.trigger	= sn622x_sdca_trigger,
++	.set_stream	= sn622x_sdca_set_sdw_stream,
++	.shutdown	= sn622x_sdca_shutdown,
++};
++
++static struct snd_soc_dai_driver sn622x_sdca_dai[] = {
++	{
++		.name = "sn622x-sdca-aif",
++		.id = SN622X_DAI_SPEAKER,
++		.playback = {
++			.stream_name = "Speaker Playback",
++			.channels_min = 1,
++			.channels_max = 2,
++			.rates = SN622X_STEREO_RATES,
++			.formats = SN622X_FORMATS,
++		},
++		.ops = &sn622x_sdca_ops,
 +	},
 +	{
-+		.link_mask = BIT(0),
-+		.links = nvl_link_sn6220_6220,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-nvl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = nvl_link_sn6224_1850,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-nvl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = nvl_link_sn6224_6224,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-nvl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{},
- };
- EXPORT_SYMBOL_GPL(snd_soc_acpi_intel_nvl_sdw_machines);
-diff --git a/sound/soc/intel/common/soc-acpi-intel-ptl-match.c b/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
-index 467709def..5276e46ac 100644
---- a/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-ptl-match.c
-@@ -503,6 +503,98 @@ SN624X_PTL_LINK(ptl_link_sn6244, sn6244_single_adr);
- SN624X_PTL_LINK(ptl_link_sn6245, sn6245_single_adr);
- SN624X_PTL_LINK(ptl_link_sn6247, sn6247_single_adr);
- 
-+/* Senary SN622x: speaker + DMIC. Headphone mux is external. */
-+static const struct snd_soc_acpi_endpoint sn622x_endpoints[] = {
-+	{
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	{
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
++		.name = "sn622x-sdca-aif2",
++		.id = SN622X_DAI_DMIC,
++		.capture = {
++			.stream_name = "DMic Capture",
++			.channels_min = 1,
++			.channels_max = 2,
++			.rates = SN622X_STEREO_RATES,
++			.formats = SN622X_FORMATS,
++		},
++		.ops = &sn622x_sdca_ops,
 +	},
 +};
 +
-+/* SN6220, part_id 0x184c, link 3 */
-+static const struct snd_soc_acpi_adr_device sn622x_l3_184c_adr[] = {
-+	{
-+		.adr = 0x0003300496184c01ull,
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
-+		.endpoints = sn622x_endpoints,
-+		.name_prefix = "sn622x",
-+	},
++static const struct snd_soc_component_driver soc_sdca_dev_sn622x = {
++	.probe = sn622x_sdca_probe,
++	.dapm_widgets = sn622x_sdca_dapm_widgets,
++	.num_dapm_widgets = ARRAY_SIZE(sn622x_sdca_dapm_widgets),
++	.dapm_routes = sn622x_sdca_audio_map,
++	.num_dapm_routes = ARRAY_SIZE(sn622x_sdca_audio_map),
++	/* SN6220: no jack detect — HP path switched externally */
++	.set_jack = NULL,
++	.endianness = 1,
 +};
 +
-+static const struct snd_soc_acpi_link_adr link_sn622x_l3_184c[] = {
-+	{
-+		.mask = BIT(3),
-+		.num_adr = ARRAY_SIZE(sn622x_l3_184c_adr),
-+		.adr_d = sn622x_l3_184c_adr,
-+	},
-+	{}
++int sn622x_sdca_init(struct device *dev, struct regmap *regmap,
++		     struct sdw_slave *slave)
++{
++	struct sn622x_sdca_priv *sn622x;
++	int ret;
++
++	sn622x = devm_kzalloc(dev, sizeof(*sn622x), GFP_KERNEL);
++	if (!sn622x)
++		return -ENOMEM;
++
++	dev_set_drvdata(dev, sn622x);
++	sn622x->slave = slave;
++	sn622x->regmap = regmap;
++
++	ret = sn622x_parse_sdca_functions(sn622x);
++	if (ret < 0)
++		return ret;
++
++	mutex_init(&sn622x->disable_irq_lock);
++	mutex_init(&sn622x->path_lock);
++	INIT_DELAYED_WORK(&sn622x->bus_recover_work, sn622x_bus_recover_work);
++
++	regcache_cache_only(sn622x->regmap, true);
++
++	ret = devm_snd_soc_register_component(dev,
++					      &soc_sdca_dev_sn622x, sn622x_sdca_dai,
++					      ARRAY_SIZE(sn622x_sdca_dai));
++	if (ret < 0)
++		return ret;
++
++	/*
++	 * Do not enable runtime PM here. SoundWire slaves are only powered /
++	 * accessible after ATTACHED; enable RPM from io_init() then.
++	 */
++	SN622X_DBG(dev, "snd_soc_register_component OK\n");
++	return 0;
++}
++
++static int sn622x_sdca_sdw_probe(struct sdw_slave *slave,
++				 const struct sdw_device_id *id)
++{
++	struct regmap *regmap;
++	int ret;
++
++	SN622X_DBG(&slave->dev, "sdw_probe: dev_num=%u status=%s\n",
++		   slave->dev_num, senary_sdca_status_str(slave->status));
++
++	/*
++	 * read_prop runs once at slave add; force again on driver bind so a
++	 * module reload picks up lane_control_support=false without reboot.
++	 */
++	slave->prop.lane_control_support = false;
++
++	regmap = devm_regmap_init_sdw_mbq_cfg(&slave->dev, slave,
++					      &sn622x_sdca_regmap,
++					      &sn622x_sdca_mbq_cfg);
++	if (IS_ERR(regmap)) {
++		dev_err(&slave->dev,
++			"sn622x: devm_regmap_init_sdw_mbq_cfg failed (%ld)\n",
++			PTR_ERR(regmap));
++		return PTR_ERR(regmap);
++	}
++
++	ret = sn622x_sdca_init(&slave->dev, regmap, slave);
++	if (ret < 0)
++		dev_err(&slave->dev, "sn622x: sn622x_sdca_init failed (%d)\n", ret);
++	else
++		SN622X_DBG(&slave->dev, "SoundWire probe finished OK\n");
++
++	return ret;
++}
++
++static void sn622x_sdca_sdw_remove(struct sdw_slave *slave)
++{
++	struct sn622x_sdca_priv *sn622x = dev_get_drvdata(&slave->dev);
++
++	SN622X_DBG(&slave->dev, "SoundWire driver remove\n");
++	sn622x->dmic_active = false;
++	cancel_delayed_work_sync(&sn622x->bus_recover_work);
++	if (sn622x->first_hw_init) {
++		pm_runtime_dont_use_autosuspend(&slave->dev);
++		pm_runtime_disable(&slave->dev);
++	}
++	mutex_destroy(&sn622x->path_lock);
++	mutex_destroy(&sn622x->disable_irq_lock);
++}
++
++static const struct sdw_device_id sn622x_sdca_id[] = {
++	/*
++	 * SN6220: 0x184c and 0x6220. SN6224: 0x1850 and 0x6224.
++	 * 0x6220/0x6224 use Senary part_id values from the data sheet (not 0x1864).
++	 */
++	SDW_SLAVE_ENTRY_EXT(0x0496, 0x184c, 0x3, 0x1, 0),
++	SDW_SLAVE_ENTRY_EXT(0x0496, 0x184c, 0x0, 0x1, 0),
++	SDW_SLAVE_ENTRY_EXT(0x0496, 0x6220, 0x3, 0x1, 0),
++	SDW_SLAVE_ENTRY_EXT(0x0496, 0x6220, 0x0, 0x1, 0),
++	SDW_SLAVE_ENTRY_EXT(0x0496, 0x1850, 0x3, 0x1, 0),
++	SDW_SLAVE_ENTRY_EXT(0x0496, 0x1850, 0x0, 0x1, 0),
++	SDW_SLAVE_ENTRY_EXT(0x0496, 0x6224, 0x3, 0x1, 0),
++	SDW_SLAVE_ENTRY_EXT(0x0496, 0x6224, 0x0, 0x1, 0),
++	{ }
++};
++MODULE_DEVICE_TABLE(sdw, sn622x_sdca_id);
++
++static int sn622x_sdca_dev_suspend(struct device *dev)
++{
++	struct sn622x_sdca_priv *sn622x = dev_get_drvdata(dev);
++
++	if (!sn622x->first_hw_init)
++		return 0;
++
++	SN622X_DBG(dev, "runtime suspend\n");
++
++	cancel_delayed_work_sync(&sn622x->bus_recover_work);
++	regcache_cache_only(sn622x->regmap, true);
++
++	return 0;
++}
++
++static int sn622x_sdca_dev_system_suspend(struct device *dev)
++{
++	struct sn622x_sdca_priv *sn622x = dev_get_drvdata(dev);
++
++	if (!sn622x->first_hw_init)
++		return 0;
++
++	cancel_delayed_work_sync(&sn622x->bus_recover_work);
++
++	SN622X_DBG(dev, "system suspend: mask SDCA IRQs\n");
++	mutex_lock(&sn622x->disable_irq_lock);
++	if (sn622x->hw_init && sn622x_slave_attached(sn622x->slave))
++		senary_sdca_irq_mask_all(sn622x->slave);
++	mutex_unlock(&sn622x->disable_irq_lock);
++
++	sn622x->dmic_analog_restored = false;
++	sn622x->dmic_cap_cfg_done = false;
++	sn622x->dmic_route_latched = false;
++
++	return sn622x_sdca_dev_suspend(dev);
++}
++
++static int sn622x_sdca_dev_resume(struct device *dev)
++{
++	struct sdw_slave *slave = dev_to_sdw_dev(dev);
++	struct sn622x_sdca_priv *sn622x = dev_get_drvdata(dev);
++
++	return senary_sdca_regmap_resume(dev, slave, sn622x->regmap,
++					 sn622x->first_hw_init,
++					 SN622X_PROBE_TIMEOUT_MS,
++					 SN622X_LOG_PREFIX);
++}
++
++static const struct dev_pm_ops sn622x_sdca_pm = {
++	SYSTEM_SLEEP_PM_OPS(sn622x_sdca_dev_system_suspend, sn622x_sdca_dev_resume)
++	RUNTIME_PM_OPS(sn622x_sdca_dev_suspend, sn622x_sdca_dev_resume, NULL)
 +};
 +
-+/* SN6220, part_id 0x6220 (SN624x-style), link 3 */
-+static const struct snd_soc_acpi_adr_device sn622x_l3_6220_adr[] = {
-+	{
-+		.adr = 0x0003300496622001ull,
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
-+		.endpoints = sn622x_endpoints,
-+		.name_prefix = "sn622x",
++static struct sdw_driver sn622x_sdca_sdw_driver = {
++	.driver = {
++		.name = "sn622x-sdca",
++		.pm = pm_ptr(&sn622x_sdca_pm),
 +	},
++	.probe = sn622x_sdca_sdw_probe,
++	.remove = sn622x_sdca_sdw_remove,
++	.ops = &sn622x_sdca_slave_ops,
++	.id_table = sn622x_sdca_id,
++};
++module_sdw_driver(sn622x_sdca_sdw_driver);
++
++MODULE_DESCRIPTION("ASoC SN622X SDCA SoundWire driver speaker+DMIC (no jack detect; HP mux external)");
++MODULE_AUTHOR("Senary Semiconductor Corp.");
++MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("SND_SOC_SDCA");
++MODULE_SOFTDEP("pre: snd-soc-sdca");
+diff --git a/sound/soc/codecs/sn622x-sdca.h b/sound/soc/codecs/sn622x-sdca.h
+new file mode 100644
+index 000000000..60c4f2fbe
+--- /dev/null
++++ b/sound/soc/codecs/sn622x-sdca.h
+@@ -0,0 +1,96 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * sn622x-sdca.h -- SN622X (SN6220) SDCA ALSA SoC audio driver header
++ * SN6220: speaker + SoftMic/DMIC only. No jack detect; HP mux is external.
++ *
++ * Copyright(c) 2025 Senary Semiconductor Corp.
++ */
++
++#ifndef __SN622X_SDCA_H__
++#define __SN622X_SDCA_H__
++
++#include <linux/bits.h>
++#include <linux/mutex.h>
++#include <linux/soundwire/sdw.h>
++#include <linux/workqueue.h>
++#include <sound/sdca_function.h>
++#include <sound/soc.h>
++
++/*
++ * SDCA function numbers (SN6220 DisCo / ACPI topology — speaker + mic only).
++ */
++#define SN622X_FUNC_NUM_SPEAKER		0x01
++#define SN622X_FUNC_NUM_MIC_ARRAY	0x02
++
++/* Entity instance IDs */
++#define SN622X_SDCA_ENT_ENTITY0		0x00
++#define SN622X_SDCA_ENT_CS01		0x01
++#define SN622X_SDCA_ENT_CS02		0x02
++#define SN622X_SDCA_ENT_PDE03		0x03
++#define SN622X_SDCA_ENT_USER_FU10	0x10
++#define SN622X_SDCA_ENT_USER_FU20	0x20
++
++#define SN622X_SDCA_CTL_FU_MUTE			SDCA_CTL_FU_MUTE
++#define SN622X_SDCA_CTL_FU_VOLUME		SDCA_CTL_FU_CHANNEL_VOLUME
++#define SN622X_SDCA_CTL_SAMPLE_FREQ_INDEX	SDCA_CTL_CS_SAMPLERATEINDEX
++#define SN622X_SDCA_CTL_FUNCTION_STATUS		SDCA_CTL_ENTITY_0_FUNCTION_STATUS
++#define SN622X_SDCA_CH_L		0x01
++#define SN622X_SDCA_CH_R		0x02
++
++struct sn622x_sdca_priv {
++	struct regmap *regmap;
++	struct snd_soc_component *component;
++	struct sdw_slave *slave;
++	bool hw_init;
++	bool first_hw_init;
++	struct delayed_work bus_recover_work; /* io_init + DMIC retry after UNATTACH */
++	struct sdca_function_data *speaker_func;
++	struct sdca_function_data *mic_func;
++	unsigned long last_unattach_jiffies;
++	bool dmic_active;
++	bool dmic_route_latched; /* capture vendor prepare done this stream */
++	bool dmic_cap_cfg_done; /* DMIC vendor cfg done for current attach/reset */
++	bool dmic_analog_restored; /* DMIC init table done for current attach/reset */
++	unsigned long dmic_recover_until; /* jiffies: capture prepare retries */
++	unsigned int unattach_storm; /* UNATTACH count in 2s window */
++	struct mutex path_lock;	   /* PCM path flags, UNATTACH vs prepare/io_init */
++	struct mutex disable_irq_lock;
++	unsigned int playback_active;	/* SN622X_PB_ACTIVE_* while PCM open */
++	unsigned int scp_sdca_stat1;
++	unsigned int scp_sdca_stat2;
 +};
 +
-+static const struct snd_soc_acpi_link_adr link_sn622x_l3_6220[] = {
-+	{
-+		.mask = BIT(3),
-+		.num_adr = ARRAY_SIZE(sn622x_l3_6220_adr),
-+		.adr_d = sn622x_l3_6220_adr,
-+	},
-+	{}
++/*
++ * SoundWire data port numbers (SN6220: speaker port 1, DMIC port 3).
++ */
++#define SN622X_PORT_SPEAKER_PLAYBACK		1
++#define SN622X_PORT_DMIC_CAPTURE		3
++
++/* Order matches sn622x_sdca_dai[] .id — speaker + dmic only */
++enum sn622x_dai_id {
++	SN622X_DAI_SPEAKER = 0,
++	SN622X_DAI_DMIC = 1,
 +};
 +
-+/* SN6224, part_id 0x1850, link 2 */
-+static const struct snd_soc_acpi_adr_device sn622x_l2_1850_adr[] = {
-+	{
-+		.adr = 0x0002300496185001ull,
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
-+		.endpoints = sn622x_endpoints,
-+		.name_prefix = "sn622x",
-+	},
-+};
++/* playback_active bits (set in hw_params, cleared in hw_free) */
++#define SN622X_PB_ACTIVE_SPK			BIT(0)
 +
-+static const struct snd_soc_acpi_link_adr link_sn622x_l2_1850[] = {
-+	{
-+		.mask = BIT(2),
-+		.num_adr = ARRAY_SIZE(sn622x_l2_1850_adr),
-+		.adr_d = sn622x_l2_1850_adr,
-+	},
-+	{}
-+};
++/* µs settle times for path prepare */
++#define SN622X_ROUTE_AFTER_MUTE_US_MIN		5000
++#define SN622X_ROUTE_AFTER_MUTE_US_MAX		8000
 +
-+/* SN6224, part_id 0x6224, link 3 */
-+static const struct snd_soc_acpi_adr_device sn622x_l3_6224_adr[] = {
-+	{
-+		.adr = 0x0003300496622401ull,
-+		.num_endpoints = ARRAY_SIZE(sn622x_endpoints),
-+		.endpoints = sn622x_endpoints,
-+		.name_prefix = "sn622x",
-+	},
-+};
++#define SN622X_BUS_RECOVER_SETTLE_MS		400
++#define SN622X_BUS_RECOVER_DMIC_MS		150
++#define SN622X_UNATTACH_STORM_MAX		5
++#define SN622X_UNATTACH_STORM_WINDOW_MS		2000
++#define SN622X_ATTACH_DEBOUNCE_MS		400
 +
-+static const struct snd_soc_acpi_link_adr link_sn622x_l3_6224[] = {
-+	{
-+		.mask = BIT(3),
-+		.num_adr = ARRAY_SIZE(sn622x_l3_6224_adr),
-+		.adr_d = sn622x_l3_6224_adr,
-+	},
-+	{}
-+};
++/* 48 kHz only; advertise S24_LE for SOF, use 16-bit SDW frames when host uses S16. */
++#define SN622X_STEREO_RATES	SNDRV_PCM_RATE_48000
++#define SN622X_FORMATS		(SNDRV_PCM_FMTBIT_S16_LE | \
++				 SNDRV_PCM_FMTBIT_S24_LE)
 +
- struct snd_soc_acpi_mach snd_soc_acpi_intel_ptl_sdw_machines[] = {
- /* Order Priority: mockup > most links > most bit link-mask > alphabetical */
- 	{
-@@ -597,6 +689,34 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_ptl_sdw_machines[] = {
- 		.sof_tplg_filename = "sof-ptl-rt712-l3-rt1320-l3.tplg",
- 	},
- 
-+	{
-+		.link_mask = BIT(2),
-+		.links = link_sn622x_l2_1850,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-ptl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(3),
-+		.links = link_sn622x_l3_184c,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-ptl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(3),
-+		.links = link_sn622x_l3_6220,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-ptl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
-+	{
-+		.link_mask = BIT(3),
-+		.links = link_sn622x_l3_6224,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-ptl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{
- 		.link_mask = BIT(3),
- 		.links = ptl_link_sn6242,
++int sn622x_sdca_init(struct device *dev, struct regmap *regmap,
++		     struct sdw_slave *slave);
++
++#endif /* __SN622X_SDCA_H__ */
 -- 
 2.43.0
 
