@@ -2,122 +2,116 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E9B606A32C
-	for <alsa-devel@archiver.kernel.org>; Fri,  4 Dec 2026 13:09:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80622606A336
+	for <alsa-devel@archiver.kernel.org>; Fri,  4 Dec 2026 16:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=J1mNmTQx;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZIz++3g
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Rhh9R3YI;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqFYic4H
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 47CB760322;
-	Fri,  4 Dec 2026 14:09:00 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 47CB760322
+	by alsa0.perex.cz (Postfix) with ESMTPS id 201BE6032F;
+	Fri,  4 Dec 2026 17:30:17 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 201BE6032F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796389750;
-	bh=ulbCZsurHH2FzHsG5FN5mehIbZylwTm3KbRr7+3py6w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	s=default; t=1796401827;
+	bh=Hz0D/cuZEjKFSOhz7v4lrk55P69h8FLn6nLW5JlOXO8=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=J1mNmTQx2CjROHfMjPkfMAcqL0VtkKlIvhVkVKFROk4MdPVrcCYVM45/WTfhSwWv+
-	 QOvU08Y8FSpfg1NwAoBLdiyEFUBe2CgKo2XJaQA0OBA9zKAyAbysv7YPrjkt2pXcTG
-	 QLsCaEWhEHQB9A9QV0/4FtYHBS1b4AMUWBD68Ih0=
+	b=Rhh9R3YIVUpL2PyrpW5ArEyVmYT4JzsZY9jf5Aix214C0UyHsXR7Sh7SJX4NytJAN
+	 FOwLYtm9bZ62FfwLtXxVCjTZz1frMi+QJxeuaY0fZemWCZUXNUvCxAXkCG5iYmfdrM
+	 lqJBVSYhTWKcMJ/dxzEZ2kTqe8PPElp2162OyCXs=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A446FF805FA; Fri,  4 Dec 2026 14:08:35 +0100 (CET)
+	id 8CA7AF80602; Fri,  4 Dec 2026 17:29:54 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4E8C6F805F4;
-	Fri,  4 Dec 2026 14:08:35 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id EEC6BF805FD;
+	Fri,  4 Dec 2026 17:29:53 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 2C459F80580; Fri,  4 Dec 2026 14:08:29 +0100 (CET)
+	id D5D33F80580; Fri,  4 Dec 2026 17:29:45 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796389708;
-	b=Ba6iigPUVs9Yu4M8WtKc8IIDmXGK7LF+YjivbQJWLRL2SwLSKqUTkwNCNuyWn93AxjZv
-	 garzfHBQmki/ydfbq548WSjl73l//aIfR3c4yScdrpxBfKjNyLM/ac7lNtlKu4PlteR3p
-	 EkMa11dTiXiiLwDCBBFmlo3vX30sU5LFk9vjQNjjmeUdqtDjRy/OmyrNHlbxgF8T59oSb
-	 R1/jkbiTDiDB0n1kJ1B7wzT0aB7mYiBOqVgQFroUZR+SCqZrhY3Ud0J98XrRB2skfhL2l
-	 eGtIpGhUfRUzgfBqARfg+JafhcJpResOWjGrMKfnrAIUjFzvE+gsXR43arwXfRZwwbw==
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796401784;
+	b=hlaxLC9hSkrcTjpkDVktY/gWT76/fI4mToZJGbI0tYraYi9S5PLzntkpW/tMc4/M7KDI
+	 c7VelQ30N6mtHX369K3cm8VCBzoM4ErSXW36vE4vFkurVnDpRSnF6GMGUuXd0qgOjTxq0
+	 /9StZAhEtaiRa/RDcSQ2s2UBIf8wKTkg6n6pSiSl37dgF6sbu+bPpR4MyQ0y0ZMZfWXiw
+	 u02uZ7bLX8cSY2QHQ6KpEmzgOFvlGBeXSKaB9aQ4mzLw/Kc4Mn0Jhu2Mo2Zd4g6I/Gl1Z
+	 lvZaVXlkzaRsaumLhCsacuGn+YJV3/nCQQgBUxV+8py2wxD18Vpl7VfH7VrFzznz2Ig==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796389708;
-	h=DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version;
-	bh=ulbCZsurHH2FzHsG5FN5mehIbZylwTm3KbRr7+3py6w=;
-	b=hpNXRvOiiKm7azdYQu7cF4dhLwYT/MLCaCvWN/wu9LUiSUYMnQQ6sejEb0NXX9QVk2yj
-	 wyWRHGkJr1O8x/OSg3I2FkukYGCnhjbOKy7cyVAxpJY1pVZloX6LzaH5Kn5GhxZtVQiMN
-	 FswPmsLjF/hIMsW2Lvv3PDM/JE7uuFXpOke7qnwyt+DRtd1AWL8zOICAyq/yagOmvu3hw
-	 KuPj6wzQQ/Fc9WS7+kzPI2f7v0nlRBlGgLDUpLC7lFQ9ePF7Ot6ZgSnY4NlHflSewijQ2
-	 Tmp9ksPz7gYSF8/YaKJIAhtGCxM4iD4ZGwfjwb7jYA0lImYTlYy36wojO/zrUkQ3hTA==
+	c=relaxed/simple; t=1796401784;
+	h=DKIM-Signature:MIME-Version:Subject:From:To:Date:Message-Id;
+	bh=Hz0D/cuZEjKFSOhz7v4lrk55P69h8FLn6nLW5JlOXO8=;
+	b=eSnu1FPfdIYnmhB6HqJCzzQeaitbU5Qi9rmoTyk97dVCj7cX+sZ4Ymk8ibq98+kkaOn5
+	 VIEsOgHG/91F7JR1QqzSTGzMnZbq9yqiJ+CEp8QlQuV/9moyV6IDuaoHUmhs6spLc8BRn
+	 WbRVp00dK0zPHZScxCFLZ2b1BJUCMkUY/uwwL7DTBjt3VtlClx4Nz0+2Sz8EUjvFftBnn
+	 YVKrMSnt5xuGLC1M34rJzhDXZ14RYFSrEgpt/6V6hged2hYezQkmZ3zDHYcDTfioYhrB1
+	 BYzRWYuewxeBDpLhauaYBQeu7rrjUQQJeAyytNWIFyGPZPumnvkcXsgvjJnfIvp/p2A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=iZIz++3g;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=gqFYic4H;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 474E8F80020
-	for <alsa-devel@alsa-project.org>; Fri,  4 Dec 2026 14:08:25 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 474E8F80020
+	by alsa1.perex.cz (Postfix) with ESMTPS id 7F67EF80020
+	for <alsa-devel@alsa-project.org>; Fri,  4 Dec 2026 17:29:43 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7F67EF80020
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=iZIz++3g
+ header.s=k20260515 header.b=gqFYic4H
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E4F16439F3;
-	Fri,  4 Dec 2026 13:08:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA2D1F000C2;
-	Fri,  4 Dec 2026 13:08:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A7A5262CA2;
+	Fri,  4 Dec 2026 16:29:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFCE61F00931;
+	Fri,  4 Dec 2026 16:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796389702;
-	bh=wVhjxr/W6eDAKVtQPiMDPZXLyG1OoC56Rwx5RCgPbU0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iZIz++3gnMcd5U8W+JPsvkAeCebgmgUEGhih7XKHOWvisM6Y4WOPaXHL3FfzAEkca
-	 4/u3v8ej4WkwMTRfOqlcr2OpNBRUI2ggC3pr+MyRUaHqaJyOz0D50rNqnwDZWVrtek
-	 XuKBh/opuKkFAQU6ePBTvqQCgeNARbzYpU26dL932gVA3cgVPLfsCzUA44YwKCGPkf
-	 BAjMPxavFO2Da2rijQ511iddO5L96159xweDuhH/QZhSTfHQoyIg0COra4XJsRmb5y
-	 YgdLpYb2Gi9asOc91GmaVVo0uZCe5UEHEWgiBCWRurRqPAdJRRI8NCUivHIgEWn+yt
-	 xg2t2mLUmSHFQ==
-Date: Fri, 4 Dec 2026 07:08:20 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Conor Dooley <conor+dt@kernel.org>, alsa-devel@alsa-project.org,
-	linux-doc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Mark Brown <broonie@kernel.org>,
-	Ravi Hothi <ravi.hothi@oss.qualcomm.com>,
-	Takashi Iwai <tiwai@suse.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v4 05/24] ASoC: dt-bindings: qcom,wsa8840: allow one
- sound DAI cell
-Message-ID: <179638969652.2352830.16626580790190192462.robh@kernel.org>
-References: <20261201124753.196748-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261201124753.196748-6-srinivas.kandagatla@oss.qualcomm.com>
+	s=k20260515; t=1796401780;
+	bh=N/19WXGNc8OmuP/WTZGh5GLV74fKTWRJZqNzSdDDgt0=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=gqFYic4Hsa491uuB2bDBrM8zBq/qPfzEK8wxHQXWS1USszrUOOoQToSTqHzvAL05Z
+	 fuFERfhwE5IMAKC8xJjJetIirDSjeFZvH4ikoXV3psBb866QzBZaqYga5xP18zuYlC
+	 x9lrs4Sgl9t/HEqAZZsbDXwJOKVULxZaCT5lkbBDhzEo9shkGU3XAQrhdJBlog1t3a
+	 DxN56IbGvj1U4KRkJgs1XsrRlAlfwuBBeznYGPZwwUBApdonSoLCXt5CcYAG1VT++/
+	 tdxUXs3rb05ByuCGzy8xySnLmnaT7g8kjaKS4/LAyyYNTHFSEmYwnLt9OwbfiNj0f1
+	 IXNejYk0DYaFg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201124753.196748-6-srinivas.kandagatla@oss.qualcomm.com>
-Message-ID-Hash: FC75Y6RPMZLG6DOPAUDDL65A77RM6U26
-X-Message-ID-Hash: FC75Y6RPMZLG6DOPAUDDL65A77RM6U26
-X-MailFrom: robh@kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] ASoC: rt1320-sdw: use ACPI SDCA init table on MSI
+ MS-2631
+From: Mark Brown <broonie@kernel.org>
+To: jack.yu@realtek.com
+Cc: broonie@kernel.org, lgirdwood@gmail.com, alsa-devel@alsa-project.org,
+ lars@metafoo.de, flove@realtek.com, oder_chiou@realtek.com,
+ shumingf@realtek.com, derek.fang@realtek.com
+In-Reply-To: <20261203071017.3129092-1-jack.yu@realtek.com>
+References: <20261203071017.3129092-1-jack.yu@realtek.com>
+Date: Fri, 04 Dec 2026 16:29:35 +0000
+Message-Id: <179640177573.164407.14021193666479383923.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1652; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Hz0D/cuZEjKFSOhz7v4lrk55P69h8FLn6nLW5JlOXO8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKFXhUcdSjSSZr0vX2GUvzNJ8vsPim0zJ+5KOiy1WX3v
+ AdiSXJBHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZiITCgjw5XKv+95j99Q1pgX
+ aSqzpEBPfynj5H3ZgtlH9tr1tptXxTIy/LjyX1Ut+T3rfH/987c/+lU1m+uULLZWn6i400BPUb+
+ bBQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-ID-Hash: MWV32BJZ7C2G2KB5LT4INAW6DGHMTUNC
+X-Message-ID-Hash: MWV32BJZ7C2G2KB5LT4INAW6DGHMTUNC
+X-MailFrom: broonie@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -128,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FC75Y6RPMZLG6DOPAUDDL65A77RM6U26/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/MWV32BJZ7C2G2KB5LT4INAW6DGHMTUNC/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -136,21 +130,36 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
+j Insert your comments under the relevant lines of code. Lines
+# starting with "> " are quoted diff context and lines starting
+# with "| " are comments from other reviewers, or your own that were
+# already sent; these are not sent. Everything you type is sent
+# exactly as written and where you wrote it -- including any trailer
+# (Reviewed-by:, etc.) you place inline. The only change made on
+# send is to drop quoted diff left below your last comment; quoted
+# context you keep above a comment is sent as-is. Trim freely.
+# To discard a run of quoted context without deleting it by hand, put
+# ">--cut--" alone on a line -- everything quoted above it back to your last
+# note is dropped when you send.
+#
+> On the MSI Stealth 16 AI+ (MS-2631), the RT1320 amplifiers stay
+> silent after a cold boot. The generic rt1320_vc_blind_write[] preset
+> does not match this board; the BIOS provides a board-specific SDCA
+> initial settings.
+> Add a DMI quirk to apply the ACPI table instead, with the same PDE23
+> sequencing as the generic preset, falling back to it if no table exists.
 
-On Tue, 01 Dec 2026 12:47:34 +0000, Srinivas Kandagatla wrote:
-> From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-> 
-> The codec now has a VI sense capture DAI next to the playback DAI, so
-> boards which wire up speaker protection need to address them separately.
-> Allow '#sound-dai-cells' to be 1 for those, keeping 0 valid for the
-> boards which only use playback.
-> 
-> Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
+> @@ -2590,6 +2750,10 @@ static int rt1320_io_init(struct device *dev, struct sdw_slave *slave)
+>  		 */
+>  		/* update count of parent 'active' children */
+>  		pm_runtime_set_active(&slave->dev);
+> +		if (rt1320->use_acpi_init_table) {
+> +			rt1320_soft_reset(rt1320);
+> +			force_preset = true;
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+It's a bit more complex than this, see 04c3ee0f5d15 (ASoC: rt1320: avoid
+re-initialize in advanced mode) for issues around not resetting when we
+don't need to - we might have state we can't easily reuse.
 
+-- 
+Mark Brown <broonie@kernel.org>
