@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE264606A322
-	for <alsa-devel@archiver.kernel.org>; Fri,  4 Dec 2026 02:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC739606A332
+	for <alsa-devel@archiver.kernel.org>; Fri,  4 Dec 2026 02:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=l9pqzfhd
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=APjRfttT
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B30316031A;
-	Fri,  4 Dec 2026 03:11:44 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B30316031A
+	by alsa0.perex.cz (Postfix) with ESMTPS id D5DCA6032B;
+	Fri,  4 Dec 2026 03:12:50 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D5DCA6032B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796350314;
-	bh=hUSwk3QVx8cBjqWjDqQqvJcdjl2YsZ+7kcHrAu4b698=;
+	s=default; t=1796350380;
+	bh=6z2hCsk44OfBYUia0BV5VImvtgGjDirMeiN0Zbtdv4s=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=l9pqzfhdVzEagFEKnLaXTHy270GS3zruQtMdtNoyUBDL4zaeQs+qL0LyOmgaS3xAE
-	 MB38Fpqj5spUR/uzLUVdYo6eMiuvS7wxPtWsVoZ9HuBUOjDhfNrxZGn6jBU10GRcKc
-	 eMC7g0kX4f/2xET5LytYzQswWho7AZvO/vPva+is=
+	b=APjRfttTYpQdxd0pk7SoYq19S1YykymH0gB9rOOHa0kYNeadmSZldmgGDi7EE98cb
+	 cDhhHTmaCKP1lPUbTO3QlKygzqMPBPESdsL/oNB3/RsAtZCfrTpD6sle1hRmU4SPWS
+	 RV7igIBZ+2I8njJMiDRVoTVpqVFHv7wo1RcYYeIk=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 81046F80602; Fri,  4 Dec 2026 03:11:19 +0100 (CET)
+	id 5D8B5F80603; Fri,  4 Dec 2026 03:12:28 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 94548F805EF;
-	Fri,  4 Dec 2026 03:11:19 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id C7DC3F8055B;
+	Fri,  4 Dec 2026 03:12:27 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BE53FF80580; Fri,  4 Dec 2026 03:11:12 +0100 (CET)
+	id A9017F80580; Fri,  4 Dec 2026 03:12:22 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,41 +37,41 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796350271;
-	b=Uw/HDrItYIZGVJfYvOKALSggBRnMhj1+nQOg6mef0Gpy7UVfq22HOlDKFkim6Ac93/YG
-	 ZOzBvB4m81U62LjXTaKgunXnCZireZRZBA+8Ltf+oC+NO6OOxKSFRPBgk31S9T+O5EY3K
-	 J3A0VT80fmLnMvRkfaBiNb/uNJVD22+/ZZpHq0w7MO4BC1VT9XL+hQxrTZ5HtGqbRra7M
-	 nBKAJIyvKTdBDtWUgv/ZiXjIf2dsTev1rwyDEkv3/gsMGze+ce02rDuyX41SHHpJWOC3Q
-	 /wksPse9iF8t0imU/IlRGeXSOf/8Z6Szb7sbFOTw9xlvBPKFx7nRroLb/Nd9pXhA5AA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796350341;
+	b=ouxGlaGjT6zYi5Zok52JSdhD8q+FhuKeZwJxGe+YaE9ynnXEZJyiahQZmdVdAPv+QxV/
+	 Drd3A9kRq3UID2MLva8wmd4Oza5P5RNVV8f9zWfoGVygGibs6NiSmr7gcWV1Bpshz22d+
+	 txg1od90+jL9VrzBSmEtKkTev8mb6FheKRx+QscCd55604FyhxjRhk5V33S1k2CWtQ3J6
+	 ute6s0s/YOpvuUlVre932B5evc6mJScBIwpbzBan15DLa/+GOYN3aKm9/ry6dQUXHcieE
+	 Sq7L5voU/Neejq4LF7Hv7HumcJFfqNmtW0bOVKUHmg1ejaO8xVdDxFlW5ibCRdrzS0w==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796350271;
+	c=relaxed/simple; t=1796350341;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=hUSwk3QVx8cBjqWjDqQqvJcdjl2YsZ+7kcHrAu4b698=;
-	b=b75OSGB7JaROU676ISU7c1wQLi5S0n22rZX7HIne7FhHlXhK/fZlre1Y8YdQyRfCw3rp
-	 5hKF++faiCsAl9Q2sryJZrJLrN+1fBviw6wV157pLs32Femi2HctxvBgu4z/4h8pqAiFf
-	 OFFad5yCwVHZ6k9H5DkWQHtTwkySW8wGPQTzLYHmAykCl+O/q8gYX5U2i68sPuPRZoSnH
-	 tcmDJNd/XAhb10NKLTXq65S2jz6VQRjFc+fOkB364JtkU4XETfLtQq4lNkI0AvH7RqaDA
-	 Q7/t7q4Gs62f6KS/bvHJLjPU270nV2lfLCQG5i2wfqfyEHnYp/Juog6imBMhfHOY6kw==
+	bh=6z2hCsk44OfBYUia0BV5VImvtgGjDirMeiN0Zbtdv4s=;
+	b=PncnPDTbg/WHIl3ooc1mUYgzHNeMQ8d3ew3+r4Isa5k+57ZMDtM406IPzJvFevo/E4hw
+	 uEoyYmPQx505dYXYkXXLVGA+2XVTK1PFPSGbWBBgLJGT5RtPc/9X/7z86cRL98OEHoSrx
+	 hYzEqByoSjqoBQAzpZoxjNVVb3Xx+Am32yC61jV8CwuSjGw107czot1FkB1v7KvNv8hkP
+	 PPzG14B7toQbdjIiHvFFZKZ7T2+IXJK20vdxWRGDKnJhbrHA+meQ2ekUTsUfU0KJ8COsN
+	 ph+JOmXqVuavrA6Jfut92soZ0dkLkfXXxNvgYw2L351IkJ7v4Ga+Jv189ZuXatW1u0A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 62EFCF80020
-	for <alsa-devel@alsa-project.org>; Fri,  4 Dec 2026 03:11:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 62EFCF80020
+	by alsa1.perex.cz (Postfix) with ESMTP id 7BB02F80020
+	for <alsa-devel@alsa-project.org>; Fri,  4 Dec 2026 03:12:20 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7BB02F80020
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-From: GitHub pull_request - opened <github@alsa-project.org>
+From: GitHub pull_request - edited <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18edeb0d8c84b800-webhooks-bot@alsa-project.org>
+Message-Id: <18edeb1dfbc04e00-webhooks-bot@alsa-project.org>
 In-Reply-To: <alsa-project/alsa-ucm-conf/pr/941@alsa-project.org>
 References: <alsa-project/alsa-ucm-conf/pr/941@alsa-project.org>
 Subject: ucm2: sof-soundwire: fix TAS2783 and RT721 volume on ASUS ProArt PX13
-Date: Fri,  4 Dec 2026 03:11:12 +0100 (CET)
-Message-ID-Hash: T7PGXWMEXAKCT54WCXMLSNDLHQWTCAFF
-X-Message-ID-Hash: T7PGXWMEXAKCT54WCXMLSNDLHQWTCAFF
+Date: Fri,  4 Dec 2026 03:12:22 +0100 (CET)
+Message-ID-Hash: OKLXK456WAXWKUW53RWJSXLCSHOKQKKU
+X-Message-ID-Hash: OKLXK456WAXWKUW53RWJSXLCSHOKQKKU
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -83,7 +83,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/T7PGXWMEXAKCT54WCXMLSNDLHQWTCAFF/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/OKLXK456WAXWKUW53RWJSXLCSHOKQKKU/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -91,7 +91,7 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-ucm-conf pull request #941 was opened from cathay4t:
+alsa-project/alsa-ucm-conf pull request #941 was edited from cathay4t:
 
 This series fixes the internal speaker and headphone hardware volume/mute
 on the ASUS ProArt PX13 HN7306EA (AMD ACP SoundWire, RT721 + 2x TAS2783).
@@ -111,14 +111,14 @@ PipeWire's ACP fell back to software volume/mute controls.
 
 ## Changes
 
-- `35a2d19` `ucm2: sof-soundwire: expose TAS2783 speaker hardware volume`
+- `fec8ba0` `ucm2: sof-soundwire: expose TAS2783 speaker hardware volume`
   Create a stereo `Speaker Playback Volume`/`Switch` from the two mono
   TAS2783 volume controls and the two speaker switches, and bind it to the
   Speaker device. This is limited to the two-amplifier topology; one- and
   four-amplifier systems keep the existing behavior.
-- `148f822` `ucm2: codecs/tas2783: fix speaker switch names in BootSequence`
+- `269581a` `ucm2: codecs/tas2783: fix speaker switch names in BootSequence`
   Use the real DAPM control names.
-- `11845f5` `ucm2: sof-soundwire/rt721: expose headphone hardware volume`
+- `f2f2113` `ucm2: sof-soundwire/rt721: expose headphone hardware volume`
   Bind `rt721 FU05 Playback Volume` and `Headphone Switch` to the
   Headphones device.
 
