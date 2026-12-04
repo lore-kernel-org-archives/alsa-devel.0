@@ -2,88 +2,114 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CCF606A31F
-	for <alsa-devel@archiver.kernel.org>; Sun,  6 Dec 2026 13:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D51C5606A31F
+	for <alsa-devel@archiver.kernel.org>; Sun,  6 Dec 2026 15:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=iqHSlo7v
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=BMtOe53c;
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=cFNfN/44
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7541560337;
-	Sun,  6 Dec 2026 14:46:31 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7541560337
+	by alsa0.perex.cz (Postfix) with ESMTPS id D775E60334;
+	Sun,  6 Dec 2026 16:05:54 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D775E60334
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796564801;
-	bh=EPNwLiH6OZLEvLSEv9IrUFvZk+clNB8FtENENz63vyM=;
-	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
-	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
-	 From;
-	b=iqHSlo7vE97vHStgMRvyCELkXn/qwS7z63Ce2OiX/ftxzHaEdrQqzKuc32Zrkt/i5
-	 M2+mTYVI83G6VPP/mQimIMGF1rTtNxWIZYS++gL8g2bJlJylVlihEa6ulXyS2DkBgH
-	 s/0Rn7R8by7MxhSwWoKbKbiboO1uU0QUvfN1rc/0=
+	s=default; t=1796569564;
+	bh=TTQ6FbjI6FybhZTzgHwNn94rcXiHz5a41NEuv4XKarg=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
+	 List-Post:List-Subscribe:List-Unsubscribe:From;
+	b=BMtOe53cCv9fyy9HgIaxmbYeQqO1prPo2edkWBXFxHdwDP+vCzROviE9kl1fCougP
+	 YWg9UZ9km4InYWaE4I50EVN/FpxFhf6fdWQqQONF79jxUnCWmTlh7xAaBjTBLykH4s
+	 GTtgS/IAVhI2NvdUah/LtNCqJ+gvYVbHimPhiEno=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 80C3FF80601; Sun,  6 Dec 2026 14:46:08 +0100 (CET)
+	id BDD18F805EC; Sun,  6 Dec 2026 16:05:31 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id DA463F805FE;
-	Sun,  6 Dec 2026 14:46:07 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id EFD23F80600;
+	Sun,  6 Dec 2026 16:05:30 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8C609F804B2; Sun,  6 Dec 2026 14:46:01 +0100 (CET)
+	id 4F27AF80580; Fri,  4 Dec 2026 21:52:16 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796564760;
-	b=mPYxIJfE+A1NOAnKrOtXzpYN1FdmDomKon11RH8rnebJAfI7fujlA7WHd/fk618lCDFh
-	 8WS5odrnVxh1ER47myCfFeipTZORrP4HaB8xUWfxCR8/PYBShNmOwyFrLAQoOUVM3ttcI
-	 53nb4e9ljIERtwFpwB+/vTyqZwdyCcDurpDHHuT+RSvvqG0nrCd5rKJdEWpIU73wZYl8t
-	 OUn7BwtiKK9Ckosvc+AYMrkIVib7oZMdn1k/lMMNMAlrLYaiQwkB4GH/lBAu+nybAx6Bc
-	 JoTsRhINz+xzm4dg/LiWFTVS9IytST8o26q8fOdpekNtPvna4Se9dqtdr8/SEBI5oZg==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=185.67.36.66
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796417532;
+	b=f0ZfS/66gxfWPdtDTVr6eIqXw7gn5MqAOHd0XVWoiDiwe8H/A1rGkW/S9mu4yBU9oBNE
+	 denk9fagdJ+nLFiuvgKPGCsAxA2ZuriKv5rcJ2oq/rtFiBQNsZVqC3qGYt3TRmNWPhyvk
+	 2zB5URkm+Frhm35MhzvyIhOGFetE3w9mOMLEVEFAn5t5UaWlsrkvdEfOpCGlsIJ6T6+/x
+	 JD0KrBYkD4NBSAYWWIzd8G5Sld2NH4bntdEDltQ6NAF3yxmdqehJya8ogR9ODSJ1odKGd
+	 B/Qe8GOqwNTmY/QnLT3EDlnCpeyRU2RbdPirgbIvx+qUe8VbE9YWPoTLuIZL6X1POyw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796564760;
-	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=EPNwLiH6OZLEvLSEv9IrUFvZk+clNB8FtENENz63vyM=;
-	b=frTfOsifKr24qzziK0tLN0vrXpEP2MsdnxnsW1USxDfxjqmzbQ2R842i4FXwFF2ORXmT
-	 axd4Y9LRwnemcqcvKTzbvu7Fue6kWnkMDP84AyfUtRxQDkmwwWrxar9cW9tENzZJ4Lvah
-	 xGNgKzj4Sf9c2J6cQY4GWi7ltewe5eeB/536vlUSLdcNS+wF6giLlH5L3QUK2eTYXK75l
-	 0UFMo1dpI8xsJxkcb5sz532a9PpXfuehOzGcUKYX1PU8EA+8nkdsMhLLaIzRMpmCbm/De
-	 aeCLrfSGzr7NZEsWiMBBGJeApWoAJz/ychazMQcYship5bDF0E08+lkVaZpm+EANYsg==
+	c=relaxed/simple; t=1796417532;
+	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=TTQ6FbjI6FybhZTzgHwNn94rcXiHz5a41NEuv4XKarg=;
+	b=rVVnSTn0h8vpEaqfaLXEZyFqWY5cWplvMMRpxcRs47Ss0CNbxdg1i0porScES4lk9c4E
+	 jygsfh3PLbQs2R9QBkgRmSQHM8sW327HWJ8LhTcEes5OzJ5xWJOVqxPuUfV4XJHKR9oeK
+	 WgA7RncqAu0WoDCPMNZyCJK/0OXUjHRta/XW2YT/QYGvYM6a9E0i5KQqwYSC3z3MkHB6z
+	 daO8VuzU5kdBj09zL/E9thQMdbANYyeWvVPgtTzu5N5KMErRy5MZkzxfPvuG5reWr+95M
+	 Q06dYSDtyd3J0x6z706OI6CFhBYA2nOHRoYKEJcwZhUy2PRi6UOG+izevh4ctqRMUWw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	arc=none smtp.remote-ip=45.14.194.44
-Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
- [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 74801F800B5
-	for <alsa-devel@alsa-project.org>; Sun,  6 Dec 2026 14:45:59 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 74801F800B5
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256
+ header.s=1984.8680eb header.b="cFNfN/44";
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256)
+	(No client certificate requested)
+	by alsa1.perex.cz (Postfix) with ESMTPS id 1BA15F80185
+	for <alsa-devel@alsa-project.org>; Fri,  4 Dec 2026 21:52:10 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1BA15F80185
+Authentication-Results: alsa1.perex.cz;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256
+ header.s=1984.8680eb header.b=cFNfN/44
+Received: from submission (posteo.de [185.67.36.169])
+	by mout02.posteo.de (Postfix) with ESMTPS id 395E5240103
+	for <alsa-devel@alsa-project.org>; Fri,  4 Dec 2026 21:52:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
+	s=1984.8680eb; t=1796417530;
+	bh=TTQ6FbjI6FybhZTzgHwNn94rcXiHz5a41NEuv4XKarg=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=cFNfN/44cIRH9ve/za28lzMt+gjLPy+ARronzQM6hnxAbdJiQNYV+yUBKJOAijOru
+	 n0gTMpLE/JymyIlTAce+PZUO9M7WrScIiAMetaVXQkh9bXpN8J5v5r1j4n3CVZn5nu
+	 Ml620CK/P3OZ2pBtXwSe7g907zzFaDMev809y665sXUg2/aF3gq9AYU58pD+sLW2lu
+	 HlMDgB42ytYTgiD26yZK2tvayHMXU3iQuQNA8Z36+HEZdBRzpPryJMX76rn+V1gXEO
+	 1DcB/TwYPta8rxYiA5ZWVVf5RvxWCecmoRAnnYrtnK/TVc0PNukGkTjp/YA6Pzr92Q
+	 1MXDZmUJLnuaQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jh3Zx59KKz9rxG;
+	Fri,  4 Dec 2026 21:52:09 +0100 (CET)
+From: "lmxty" <lmxty@posteo.net>
+To: regressions@lists.linux.dev
+Cc: alsa-devel@alsa-project.org
+Subject: Regression: USB audio crackling on DAC SMSL DO400 (snd-usb-audio)
+ introduced in 6.18.66
+Date: Fri, 04 Dec 2026 20:52:10 +0000
+Message-ID: <e9af2fe0-1266-4afd-9736-ee4ee3204c0e@aerion>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-From: GitHub pull_request - opened <github@alsa-project.org>
-To: alsa-devel@alsa-project.org
-Message-Id: <18eeae212c9fa300-webhooks-bot@alsa-project.org>
-In-Reply-To: <alsa-project/alsa-lib/pr/545@alsa-project.org>
-References: <alsa-project/alsa-lib/pr/545@alsa-project.org>
-Subject: conf: USB-Audio: Add Shokz Loop120 to the IEC958 blacklist
-Date: Sun,  6 Dec 2026 14:46:01 +0100 (CET)
-Message-ID-Hash: JHLCHPH4QZBF4PRC6RV56ALT7BXIMSGF
-X-Message-ID-Hash: JHLCHPH4QZBF4PRC6RV56ALT7BXIMSGF
-X-MailFrom: github@alsa-project.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-MailFrom: lmxty@posteo.net
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
- header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
- nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size;
- news-moderation; no-subject; digests; suspicious-header
+ header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
+Message-ID-Hash: LPWKFAI2ZGH23DGLTNSZV6ILJNRGC434
+X-Message-ID-Hash: LPWKFAI2ZGH23DGLTNSZV6ILJNRGC434
+X-Mailman-Approved-At: Sun, 06 Dec 2026 15:05:24 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/JHLCHPH4QZBF4PRC6RV56ALT7BXIMSGF/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/LPWKFAI2ZGH23DGLTNSZV6ILJNRGC434/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -91,23 +117,33 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-YWxzYS1wcm9qZWN0L2Fsc2EtbGliIHB1bGwgcmVxdWVzdCAjNTQ1IHdhcyBvcGVuZWQgZnJvbSBm
-dWppaToKClRoZSBTaG9reiBMb29wMTIwICgzNTExOjJmMDYpIGlzIHRoZSBVU0IgQmx1ZXRvb3Ro
-IGRvbmdsZSBvZiB0aGUgU2hva3ogT3Blbk1lZXQgaGVhZHNldHMuIEl0IGhhcyBubyBTL1BESUYg
-fCBJRUM5NTggY29ubmVjdG9yOyBpdHMgb25seSBvdXRwdXQgdGVybWluYWwgaXMgb2YgdHlwZSBI
-ZWFkcGhvbmVzICgweDAzMDIpLiBBZGQgaXQgdG8gdGhlIElFQzk1OCBibGFja2xpc3Qgc28gUHVs
-c2VBdWRpbyBhbmQgUGlwZVdpcmUgc3RvcCBvZmZlcmluZyBhICJEaWdpdGFsIFN0ZXJlbyAoSUVD
-OTU4KSIgcHJvZmlsZSBmb3IgaXQuCgpXaGVuIHRoYXQgcHJvZmlsZSBpcyBzZWxlY3RlZCwgdGhl
-IHNvdW5kIGdvZXMgdG8gdGhlIHNhbWUgaGVhZHBob25lIG91dHB1dCwgYnV0IHRoZSBkb25nbGUn
-cyBQQ00gUGxheWJhY2sgVm9sdW1lIGNvbnRyb2wgaXMgbm90IHBhcnQgb2YgdGhlIHZvbHVtZSBw
-YXRoIGFuZCBzdGF5cyBhdCBpdHMgZGVmYXVsdCBvZiAtMjMgZEIsIHNvIHRoZSBoZWFkc2V0IGlz
-IG11Y2ggcXVpZXRlciB0aGFuIHdpdGggdGhlICJBbmFsb2cgU3RlcmVvIiBwcm9maWxlLgoKVGVz
-dGVkIG9uIEZlZG9yYSA0NSAoYWxzYS1saWIgMS4yLjE2LjEpIHVzaW5nIHRoZSBVU0ItQXVkaW8u
-Y29uZiBmcm9tIHRoaXMgYnJhbmNoOiB3aXRoIHRoaXMgY2hhbmdlLCBgYXBsYXkgLUQgaWVjOTU4
-OkNBUkQ9U2hva3pgIGZhaWxzIHdpdGggIk5vIHN1Y2ggZmlsZSBvciBkaXJlY3RvcnkiLCBsaWtl
-IHRoZSBvdGhlciBibGFja2xpc3RlZCBkZXZpY2VzOyB3aXRob3V0IGl0IHRoZSBmYWtlIElFQzk1
-OCBQQ00gb3BlbnMuCgrwn6SWIEdlbmVyYXRlZCB3aXRoIFtDbGF1ZGUgQ29kZV0oaHR0cHM6Ly9j
-bGF1ZGUuY29tL2NsYXVkZS1jb2RlKQoKUmVxdWVzdCBVUkwgICA6IGh0dHBzOi8vZ2l0aHViLmNv
-bS9hbHNhLXByb2plY3QvYWxzYS1saWIvcHVsbC81NDUKUGF0Y2ggVVJMICAgICA6IGh0dHBzOi8v
-Z2l0aHViLmNvbS9hbHNhLXByb2plY3QvYWxzYS1saWIvcHVsbC81NDUucGF0Y2gKUmVwb3NpdG9y
-eSBVUkw6IGh0dHBzOi8vZ2l0aHViLmNvbS9hbHNhLXByb2plY3QvYWxzYS1saWIK
+Hi,
+
+I am reporting a regression in USB audio playback with my SMSL DO400 DAC.
+Good kernel: 6.18.65 Bad kernel: 6.18.66 (and later, including current 7.x)
+
+Hardware: DAC: SMSL DO400 (USB Audio Class, XMOS-based)
+Appears in ALSA/PipeWire as: alsa_output.usb-SMSL_SMSL_USB_AUDIO-00.analog-=
+stereo
+Connected via USB
+
+Symptoms:
+Audible crackling during normal playback on the SMSL DO400.
+The problem appeared starting with kernel 6.18.66.
+No errors or warnings in dmesg, journalctl, or pw-top.
+Recording the monitor of the playback sink produces a clean file:
+pw-record -P stream.capture.sink=3Dtrue --target alsa_output.usb-SMSL_SMSL_=
+USB_AUDIO-00.analog-stereo test.wav
+Playing the recorded file back has no crackling. This indicates the digital=
+ stream leaving PipeWire/ALSA is clean and the issue occurs in the real-tim=
+e USB isochronous / feedback path.
+
+Additional notes:
+Suspected related change in 6.18.66: ALSA: usb-audio: Drop capture packets =
+with bogus actual_length (and possibly other recent implicit-feedback / pac=
+ket handling changes). Many XMOS DACs rely on a feedback endpoint even for =
+playback.
+I am happy to provide more details (lsusb -v, /proc/asound/card*/stream*, p=
+ure ALSA test results, different sample rates, etc.) or test patches.
+Thank you.
+Best regards,
