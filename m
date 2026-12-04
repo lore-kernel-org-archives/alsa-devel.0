@@ -2,78 +2,117 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E90606A31D
-	for <alsa-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4564606A31D
+	for <alsa-devel@archiver.kernel.org>; Mon,  7 Dec 2026 12:56:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=movWkBTR
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=kQeOqnon;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqeHjwgX
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 77AA360223;
-	Mon,  7 Dec 2026 13:02:04 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 77AA360223
+	by alsa0.perex.cz (Postfix) with ESMTPS id 4CFDD60232;
+	Mon,  7 Dec 2026 13:56:12 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4CFDD60232
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796644934;
-	bh=rdrrJ0QicHiaYiTtS8keqrNBUOCks8YvUys55RBgHPw=;
-	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
-	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
-	 From;
-	b=movWkBTR7DnjNqc7EUSrUmP21Ww9a9VruTRF1/duxww8mJogIJOH0XI/Y1zj4OBxj
-	 w0BuJ+qBdYY6sB5pSUSlbgCjw/s4w/ytLjRI8pP7Uj766ymuejxcg6f1rda3P+l+lV
-	 GxGjf/5hNDcWuyJbd+ckFEm7wZtppYmbzWHP3Krw=
+	s=default; t=1796648182;
+	bh=IE3uKhaq2FlMTZSTbwCWUFGvHEODuKI3ZxTzkK9YVok=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
+	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
+	 List-Unsubscribe:From;
+	b=kQeOqnonkUxiSxr4FHKoFKHtEIGKfgiq+vkXCdXUNpQmO7dKqmvtV3eNK6UByJijf
+	 os0TWYMDGHF+kFlRZqsjKdQR/egBfE1cH6UGO1c5lgiqOWJHlXWEOoPm7hnFxYvN4u
+	 2DWdR7DTTwE13YHL9siZ8VyuRmNMeAvr01AO4U2o=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id E1D04F805F1; Mon,  7 Dec 2026 13:01:41 +0100 (CET)
+	id 1DF62F80603; Mon,  7 Dec 2026 13:55:46 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2F043F805FE;
-	Mon,  7 Dec 2026 13:01:41 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 7F8CEF805F8;
+	Mon,  7 Dec 2026 13:55:46 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 96E89F805A8; Mon,  7 Dec 2026 13:01:33 +0100 (CET)
+	id 91B81F805A8; Mon,  7 Dec 2026 13:55:40 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796644892;
-	b=p8/7nLgF7y3ts8+/s/BlriJGOFYeHyBSAD5pcIhDbg/B/tSSg2BDoHQmsUC+0X1s9hEU
-	 tj3T+VYcSK10u6NIKQpFUgwE1VGccDEpwJ+j5tIfCMUFPXKE3nAw8IPk+f9XTftxdjyFQ
-	 tKytv+/KRAoV6RUXbPvBojfDcrXSOubq58ufStstd64dB6Diop557bbUqHVujj9OarhuA
-	 s01Oo4XrWVd4GbIeD0Ffq7sxs9SI15k/aHOdqGSY3192zVLtNgTdRxuPXhDfn17/Fh5Z2
-	 skMv0Tv8Rhjvz4UOkXcLwAmjHuPbZykC+Bg41lADAXsZDCd5zw8xJ7xBoiXiatfsIwQ==
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_48_96,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796648136;
+	b=H0wMy2PPRzU+79OkgIeAxw4PfHoHjYBKr5HBGQDZ5gCR90YNfamPYn40OqD51obgTWv3
+	 SWk723D4jwtjUgBxznsozimHtOWaW0Z84c9HA4t6Rt2mbJM3y7jWJIr/hjsfGOsifUXdP
+	 z0E+mAIRfXKwWVsjxJS+Cd3jXct0hn6agRim+ZtaxUR5XDOb2qfgMjNwoNJdujO4APxwN
+	 VxHURyNIhEsQ6x3nnJwdv1D+9k6jTa1f5ZuMjDFm7lkkmZw4pESDXqtGaTYBs1rEqrkv4
+	 Av5/93FJ+6bICfeox3rPu6inv8FmUSIAhJHRXdk59UEb4XYjsgq6n4IS+FcGYeCbfaw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796644892;
-	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=rdrrJ0QicHiaYiTtS8keqrNBUOCks8YvUys55RBgHPw=;
-	b=LXEtepYxMc7DoR1Ry2lda6bbj9I58S/N8V9csFMc2Nj4N9+stur4bV2zI0NRofxAVMxO
-	 2h+RR/+8NlQYk8jyVhOQ3jwa6rtMSvpm7SA9BiS+okUvj7hiS3qJRnp+GkT6qV19tQVbJ
-	 HIf1bivqsoVxykj6pmV2WVgsLmk/TvJYSofxMQ1y/YHweYtQgziy2yzkK9nwRFmFMwcEj
-	 h1NDIJGH3yYWQFXKPlUUfjHRxFyp74AiQYk/YXJayfUiTuksG5lk7LvFKc0LW99D4wo8l
-	 HqZEyD24NxdkinAqRrHtSDM+RulOEwAHEr75583nH51HWZ6lzCooAIErody9Yvpu9MQ==
+	c=relaxed/simple; t=1796648136;
+	h=DKIM-Signature:From:To:Subject:Message-Id:Date:MIME-Version;
+	bh=IE3uKhaq2FlMTZSTbwCWUFGvHEODuKI3ZxTzkK9YVok=;
+	b=bWmIAqMFH0tAh7vm53DojhR6JJq/BDlNNSWuewVjZU5TZwm9OouFGSic2FYSYnyY9xd0
+	 WoSDbSLVWbbF7+JHpUYg1ZCsFoDAN6tDshsSyWv455OqW6CYsCqpCl5D9rG5gUt/8eEbe
+	 ZTORbIrfKfsHh557wMPwhTvVLq5jMwFi81u60SsB2WSRirLymp4GptXwoKneDzjpMQf/D
+	 fEXz5lB6uHygR10SEvUX/V8aYrv/NRX/7vQH/ar014TDW9dJG0O/2VBKt7E7MCO8/IDyv
+	 Tw/NTU5S1U/VdeWv+IDS2OPqVTC/0dBXgFYiKauQCrXUFDz8FvaxLvz9ednrA9+bs/A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	arc=none smtp.remote-ip=45.14.194.44
-Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
- [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4100CF80073
-	for <alsa-devel@alsa-project.org>; Mon,  7 Dec 2026 13:01:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4100CF80073
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=CqeHjwgX;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256)
+	(No client certificate requested)
+	by alsa1.perex.cz (Postfix) with ESMTPS id 7AA30F800E4
+	for <alsa-devel@alsa-project.org>; Mon,  7 Dec 2026 13:55:34 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7AA30F800E4
+Authentication-Results: alsa1.perex.cz;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=CqeHjwgX
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 49437620DF;
+	Mon,  7 Dec 2026 12:55:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDC451F00936;
+	Mon,  7 Dec 2026 12:55:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796648132;
+	bh=0SU1QNWuWAMAHVzBH0C6DzvFmzpwgx2XBOlITJTlMdQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=CqeHjwgXHEuidTsB4ni8O+dd/BCqBe51A10YswqDB4lEWceNX9xUpFPBBTfFOSyUN
+	 6PZkW2SNFfbgBTt/aH7OJ7rTZayiFfP8zmFP+nFcbZ14TDhaWD83zQ20gVMf8mPFjN
+	 bJQLTyFWIJUQxnW35HE4pbN356FU+dLqGgx713oOGjp79ae9d/IcJeLYKDkKpULi0V
+	 cZtYjaFF/csqqNGYOQohDiaBajhHbBfmFMpuoeosQjkftdUx5PiowTDtTvR2IiU3El
+	 Is4nZf2EWLrpJ3+NjUWlsKBGudKWcbjx7ea9yjfTZIsQP+PXPPPayPQkT5RLDxcrem
+	 54wap2K9KWjgg==
+From: Mark Brown <broonie@kernel.org>
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, wangweidong.a@awinic.com, perex@perex.cz,
+ tiwai@suse.com, linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
+ alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261201060310.2982169-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v3 0/2] ASoC: aw88461: add the Awinic AW88461 speaker
+ amplifier
+Message-Id: <179640777102.164407.13557782868356909997.b4-ty@b4>
+Date: Fri, 04 Dec 2026 18:09:31 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-From: GitHub pull_request - opened <github@alsa-project.org>
-To: alsa-devel@alsa-project.org
-Message-Id: <18eef701e5297d00-webhooks-bot@alsa-project.org>
-In-Reply-To: <alsa-project/alsa-ucm-conf/pr/945@alsa-project.org>
-References: <alsa-project/alsa-ucm-conf/pr/945@alsa-project.org>
-Subject: USB-Audio: Audient iD14 MK2: initialize FU12 monitor-mix volume to
- unity
-Date: Mon,  7 Dec 2026 13:01:33 +0100 (CET)
-Message-ID-Hash: PTN3X6EZLBARLVG56CDLCIO24JZ64YNU
-X-Message-ID-Hash: PTN3X6EZLBARLVG56CDLCIO24JZ64YNU
-X-MailFrom: github@alsa-project.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1980; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=IE3uKhaq2FlMTZSTbwCWUFGvHEODuKI3ZxTzkK9YVok=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1hzo/ifnO3VZR5m919x0gc8fp76Uk5226PmB/+Yh5
+ ype/OVY2FHCwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJRL5g+KZkvpW7JPLYo5z0
+ km9Cdc+XFpVs2WTiELt9w7rs/EctyowMG17/nTUv0cTxYubtjX6Fay2/epawPHgVZ5Fi5R1f6hr
+ FCQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-ID-Hash: 72IJM6TUV2XBDEBREDYQJM2NTUIBN6H6
+X-Message-ID-Hash: 72IJM6TUV2XBDEBREDYQJM2NTUIBN6H6
+X-MailFrom: broonie@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -84,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/PTN3X6EZLBARLVG56CDLCIO24JZ64YNU/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/72IJM6TUV2XBDEBREDYQJM2NTUIBN6H6/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -92,32 +131,50 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-ucm-conf pull request #945 was opened from ZeuSJke:
+On Tue, 01 Dec 2026 14:03:08 +0800, Qianhui Xu wrote:
+> ASoC: aw88461: add the Awinic AW88461 speaker amplifier
+> 
+> This adds support for the Awinic AW88461, a speaker amplifier of the
+> AW88xxx family that is used as the speaker PA on Lenovo TB322FC (SM8750)
+> tablets, where two instances drive the left and right speaker.
+> 
+> The part reports PID 0x2308 and is tuned from an ACF firmware image, so
+> the existing AW88395 device library is reused for parsing and profile
+> selection.  It differs from the other family members in two ways: it has
+> no sample-level VCALB backup register, so the startup ramp is done by the
+> driver itself, and it is always wired to a reset GPIO and always needs a
+> firmware image, which is why the new compatible makes both properties
+> mandatory in the binding.
+> 
+> [...]
 
-Initialize all four channels of the Audient iD14 MK2 (`2708:0008`) FU12
-monitor-mix playback volume control to unity (`127`, 0 dB) in
-`FixedBootSequence` and the `HiFi` verb's `EnableSequence`, matching the
-handling already used by `Audient-iD14-0002.conf` (commit `b9e082e9`).
+Applied to
 
-On the Audient iD14 MK2, FU12 attenuates the right channel while leaving
-the left channel at 0 dB, causing severe stereo imbalance or complete
-right-channel silence when any value below `127` is present (for example,
-after an unquirked session or a stale `/var/lib/alsa/asound.state`
-persisting `0,0,0,0` across boots/hotplugs).
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-A `ControlExists` check handles both `"Monitor Mix Playback Volume"`
-(from kernel commit `9c0564fc`) and the legacy `"Speaker Playback Volume"`
-name on older kernels.
+Thanks!
 
-Tested on real Audient iD14 MK2 hardware (`2708:0008`, `bcdDevice=1.11`)
-on Arch Linux (kernel `7.3.6`, PipeWire `1.6.12`, `alsa-lib 1.2.16.1`):
-- verified both `FixedBootSequence` (`alsaucm -c hw:iD14 set _fboot ""`)
-  and `HiFi` verb (`alsaucm -c hw:iD14 set _verb HiFi`) restore
-  `Monitor Mix Playback Volume` from `107,107,107,107` back to
-  `127,127,127,127`
-- passed `alsa-tests/python/ucm-validator2` (`make configs`, levels 0 and 1)
-  against `alsa-ucm-conf` `4c6515d` and `alsa-tests` `53d34b6`
+[1/2] ASoC: dt-bindings: awinic,aw88395: add the AW88461 variant
+      https://git.kernel.org/broonie/sound/c/2f1e8c7f7cd3
+[2/2] ASoC: codecs: aw88461: add the Awinic AW88461 speaker amplifier driver
+      https://git.kernel.org/broonie/sound/c/e316e097ee60
 
-Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/945
-Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/945.patch
-Repository URL: https://github.com/alsa-project/alsa-ucm-conf
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
