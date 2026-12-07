@@ -2,119 +2,77 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E0E1606A31D
-	for <alsa-devel@archiver.kernel.org>; Mon,  7 Dec 2026 04:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D7B606A31D
+	for <alsa-devel@archiver.kernel.org>; Mon,  7 Dec 2026 09:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=B2rlDx4n;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbG7VcHv
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=lbDHSc0l
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 38DA76031A;
-	Mon,  7 Dec 2026 05:14:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 38DA76031A
+	by alsa0.perex.cz (Postfix) with ESMTPS id BF37D6034A;
+	Mon,  7 Dec 2026 10:12:30 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BF37D6034A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796616893;
-	bh=Op565gCr3oZ2igjZsEM+N8zB7fdobzdhFSrLhzOXaHw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=B2rlDx4nzzUdAr+xj60y4b7BhEXgmnNfmh+wqxv5nbuCi/ebUhk74FBv7Ljm5f7KB
-	 DAK7esskGopISi048HGfaxPvziOb/fwiAS+Zvvf3shtHSkDCeGWQzs1YbRhng3ti7U
-	 yC3ZBLH5jImzOVvfopZvfXgNSUOk99dN+fZKfsSo=
+	s=default; t=1796634760;
+	bh=DH/gzAapdm+oVzpt+truwiZKu149Wj7o3uNpkscEqOI=;
+	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
+	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
+	 From;
+	b=lbDHSc0lQ2rJ6tqGOb+Q9myJqn165cc9ELt4CE/B43Tatp64C40u4AB/Ph8BX/rIk
+	 ks51VWGki+rKNg9LrC0bf8MtNOvzEEBXEXjVveFYPwbXo+ZG7ZzZA/ZTMEioMxNTjX
+	 LnDbCJieddzoVO61DVtgoksfzeydjDlQw2Vo/yLc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A3454F8057A; Mon,  7 Dec 2026 05:14:20 +0100 (CET)
+	id 6071CF80603; Mon,  7 Dec 2026 08:54:34 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1254AF805A8;
-	Mon,  7 Dec 2026 05:14:20 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 46C49F805FF;
+	Mon,  7 Dec 2026 08:54:34 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 419F4F805A8; Mon,  7 Dec 2026 05:14:12 +0100 (CET)
+	id 057FDF805A8; Mon,  7 Dec 2026 08:54:26 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796616850;
-	b=QUXU5glI8W9lI0h5QpmOjk3GBBhe3S0yD5HxBmXDxI4rfIb8glZrzs/raLBHKx3fk5KL
-	 zJ3NL5l7rIFkWhsMX1IHFPtWLqwiH/55KzHHW5fxMKaTDIo/4+A3SNmQgWuyv2LjZqbT/
-	 zxZnFcV7Gx6gWm7GuoTTML3k9Y5FTEaONFfJwlwR5AuhGdcaSOFv5nsHPByF1KryDSDMU
-	 /d3yg35P1URArQ3kh6tARs6y777SYuKBhhDxN95RZb0W/4DwjixiB9IpHwYEIe+4vlXMd
-	 3QxrmUKukjmiIsMJy1XtdcLYLKCASIrgC1dQHJFqi6kPSrZngMhBWXoAZNwXOPYs4OQ==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796630064;
+	b=AMo2COTJFxPMf7UcfH5iLAIqjJt4jbC12xPlHnFl9Yx/f0CCH90uaJmx1lJY7EvyZXuM
+	 xB1TIdm+R+o8guIV+RBcx9Gr8Gt979oSiylY5UKzqKj/yU0u9JQljK1N8zy7vAuCgplcp
+	 BF5LYuvfq30LTekmVNrx1IDgsTQ7eQoC0dffA2lCKY8WrV2OUmI+ulJCb5ByO/vOV1hth
+	 66IAPc2f7cCBQDXs6N4FWs76aMFBoAT4HIBp9JjbRI0W4KqYrX1oGLzMrmS8LMsWymnLl
+	 FifMsWs5fMjy/piBbuZhQyP3QjtgEKU7hMNFjaZNGWCmBdigqdiEvQ4WMD9lhOuyVog==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796616850;
-	h=DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version;
-	bh=Op565gCr3oZ2igjZsEM+N8zB7fdobzdhFSrLhzOXaHw=;
-	b=OaDmfNztFuDfDQzIjNHPsT8o+lAxIOC9n7iz+PgtITUFkzUUTDy7ntIbW4nSBU+Rmpg8
-	 pyaArfj+uFKX58PNjLhgio8PyQAeY1dX35xiOLT9OBeDb+0kRozQ43+BMfxbmigzoP+sJ
-	 sdyDvDXIzc+uoK6TRtJFWv9XFng20FBLiqm/45v94x0LUl89X9+r7EDaLvdfT+/+y+MO+
-	 IJhhEke4wnhKSlxAMW+kuRrbyP/RrwkICeCqvh7aH48kZqVocU/Ci+YGkdVhJvLOmX1P0
-	 VmYc/NGutiGqUw06syLr0aBza3p58izz0CxSBtx1dmFNVX4QhpEVnOGkMQa7KNJctZg==
+	c=relaxed/simple; t=1796630064;
+	h=MIME-Version:From:To:Message-Id:Subject;
+	bh=DH/gzAapdm+oVzpt+truwiZKu149Wj7o3uNpkscEqOI=;
+	b=PplQjcDxZPQwadSlx7SQQq8S2sq/i2f2EwLOT9Xw3v8sIIsSsCkXEEsQK6LlaFExaH3h
+	 co0mjTRohfu8U2ediwA22C9cEmbPTXzZ+Ee2IDQWZxoQCJv/i4j/bDIrhZ8nNLOHwHRBf
+	 2t2KPiNTTHAO7gArsSH4XijWoVQO0ohfXEB40yzRy/umANAmDh4S9WBdF3xQPW2yfIZ9I
+	 4SOQDZVu+J+UkfPC4MxKZb/SzaBR8ZAgKVGU+ymmDb5ui2eF9x942l1S4UmAbb2Ec2A1D
+	 3jYLmZ5sOv+2oIrNxKKa15LrWrKBuMCitRjrGI4Yndyla70XMMxpegzWtCtT/T/bZoQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=CbG7VcHv;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
- SHA256)
-	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 5A141F800E4
-	for <alsa-devel@alsa-project.org>; Mon,  7 Dec 2026 05:14:08 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5A141F800E4
-Authentication-Results: alsa1.perex.cz;
-	dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=CbG7VcHv
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 645826023B;
-	Mon,  7 Dec 2026 04:14:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671301F00936;
-	Mon,  7 Dec 2026 04:14:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796616846;
-	bh=saoBIN9bP0S7onw3IaWMtIn+sOu/JrdE8EVuUQpah+M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CbG7VcHvPY55+zaUdLiT0893sQXe0zW6y67cBkG9hxhHLRZRuBUqqBLZG/LuB6RVT
-	 ELGZiEaJB3Q1/eumitP3VIqXw2h045EsIq5lZZu34oPhAUb9taSfOEEDcnfJfS1Cdp
-	 xzlJankJqKZyvpCJMA8Zht70NqJv68ZTibPsLRSfqbY49H1F8W809e0hbkrd1VjeHp
-	 EwLUaZbB091HcaFIZqApt9jWwg1XKA3acsEN7wOOfIP4E7eg50Z+0MrSc/h/6faY0r
-	 /vfDbOuoeMd1CtZvfjpuRarrawhzY1s7Gfsn05UHAd68b5a2AuhpdcvtRyCiWn8IJY
-	 QspjpgLgejhUw==
-Date: Mon, 7 Dec 2026 05:14:02 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org,
- linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
- linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Subject: Re: [PATCH v5 05/24] ASoC: dt-bindings: qcom,wsa8840: allow one
- sound DAI cell
-Message-ID: <20261207-humongous-devout-caracara-aca7bd@quoll>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-6-srinivas.kandagatla@oss.qualcomm.com>
+	arc=none smtp.remote-ip=45.14.194.44
+Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
+ [45.14.194.44])
+	by alsa1.perex.cz (Postfix) with ESMTP id 5F369F800E4
+	for <alsa-devel@alsa-project.org>; Mon,  7 Dec 2026 08:54:22 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5F369F800E4
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204113101.1141644-6-srinivas.kandagatla@oss.qualcomm.com>
-Message-ID-Hash: OFC6PM3LC5X4DLECVFFUJ3MALCM7CUPN
-X-Message-ID-Hash: OFC6PM3LC5X4DLECVFFUJ3MALCM7CUPN
-X-MailFrom: krzk@kernel.org
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+From: GitHub pull_request - edited <github@alsa-project.org>
+To: alsa-devel@alsa-project.org
+Message-Id: <18eee985e9a51d00-webhooks-bot@alsa-project.org>
+In-Reply-To: <alsa-project/alsa-ucm-conf/pr/924@alsa-project.org>
+References: <alsa-project/alsa-ucm-conf/pr/924@alsa-project.org>
+Subject: USB-Audio: Creative: Add Sound Blaster Audigy Fx Pro profile
+Date: Mon,  7 Dec 2026 08:54:26 +0100 (CET)
+Message-ID-Hash: GXXBNLWIZHMPHTEEGXFAKXUVSAM3NGNE
+X-Message-ID-Hash: GXXBNLWIZHMPHTEEGXFAKXUVSAM3NGNE
+X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -125,7 +83,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/OFC6PM3LC5X4DLECVFFUJ3MALCM7CUPN/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/GXXBNLWIZHMPHTEEGXFAKXUVSAM3NGNE/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -133,22 +91,18 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-On Fri, Dec 04, 2026 at 11:30:41AM +0000, Srinivas Kandagatla wrote:
-> From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-> 
-> The codec now has a VI sense capture DAI next to the playback DAI, so
-> boards which wire up speaker protection need to address them separately.
-> Allow '#sound-dai-cells' to be 1 for those, keeping 0 valid for the
-> boards which only use playback.
-> 
-> Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-> Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/sound/qcom,wsa8840.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+alsa-project/alsa-ucm-conf pull request #924 was edited from galpar:
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Add a UCM2 profile for the Creative Sound Blaster Audigy Fx Pro (041e:32b7):
 
-Best regards,
-Krzysztof
+Outputs: Rear Speakers (HiFi 2.0 / 5.1 / 7.1 on hw:X,0), Rear Headphones (HiFi 2.0 on hw:X,0), Front Panel Headphones (hw:X,1), and Optical S/PDIF (hw:X,2).
+Inputs: Rear Microphone & Rear Line Input (hw:X,1), Front Panel Microphone (hw:X,0).
 
+Integrates with the kernel mixer controls (Rear Output Mode, Rear Input Mode, Rear Mic Boost Volume).
+[audigy-fx-pro-alsa-info.txt](https://github.com/user-attachments/files/35282217/audigy-fx-pro-alsa-info.txt)
+
+Related kernel patch: https://lore.kernel.org/r/20261123-audigy-fx-pro-quirk-v1-1-5fbc574e25d3@proton.me/
+
+Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/924
+Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/924.patch
+Repository URL: https://github.com/alsa-project/alsa-ucm-conf
