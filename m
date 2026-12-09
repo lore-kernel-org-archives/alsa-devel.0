@@ -2,145 +2,161 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E52606A323
-	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918E9606A31A
+	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 22:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Tj4Ixkut
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=YXk76ICH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mMMoEQVZ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7D4C760288;
-	Wed,  9 Dec 2026 22:04:42 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7D4C760288
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2EA5C6022E;
+	Wed,  9 Dec 2026 23:11:27 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2EA5C6022E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796850287;
-	bh=vJfaf/ncnjZWXZnuhfE+/RI4qua/nq/Z4gHUSW7QwGU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=Tj4IxkutpGSrHvAQ1aiDKl/ubdA39+dKLeONjTURDGid3GflsZq2RFXIopttgV8c/
-	 Hsnl90KTUFizIrsmTeqbmgLb+9c5XIIY1WftXGN2lDCQmSLguhHaETGNbxFRP1I1Ct
-	 GwRf/376AwD5JnSAM591ktXUAlTf/ePqyAKz44xE=
+	s=default; t=1796854297;
+	bh=+jzzR6CT1Rk1sgeqitZazerC5FLa6DBBPMX0E/WDjQ0=;
+	h=From:Date:Subject:To:List-Id:List-Archive:List-Help:List-Owner:
+	 List-Post:List-Subscribe:List-Unsubscribe:From;
+	b=YXk76ICHJ3yGZ53YQb5687AZBNHEzyb1Ev7HQJtbfKI0+wWrHxnKjZ98bhV2UJv/J
+	 S919kWNJ53gUK6OpJKK9fa13rHGVh00NGhLFeSnKbCS/BSwfIsemF1JZgRN0x2YoNi
+	 IYrnEZXza+qKm9m3IwnThRjdWTlwiYZQXorCETCQ=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 31CFAF8963B; Wed,  9 Dec 2026 22:02:02 +0100 (CET)
+	id CA3B6F805F3; Wed,  9 Dec 2026 23:11:04 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id DB981F89616;
-	Wed,  9 Dec 2026 22:02:01 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 30D83F806C5;
+	Wed,  9 Dec 2026 23:11:04 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 4B641F805EC; Wed,  9 Dec 2026 18:29:23 +0100 (CET)
+	id ED3FEF805F3; Wed,  9 Dec 2026 23:06:13 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796837360;
-	b=eqqPR+R90bADMkhlUb5c0GNEQcHDjlgSfkYUWoaOjdBWnYoS36atkBPRa48MXQjsgLKR
-	 CIT65667Yq+hQHFqYSl+Y28f7CMhdtGEr3MxJljsr8caYreFbNy+Zi4REDWAv2EgEwPR6
-	 RarLt3Ov5EQ/ruslLn8n1aDCCEtd8hXY7bwpWkVXVBKUv9HIMGQzejyyMQ0Cj9jNSMC5U
-	 5NNVFF0AEPz6kTDWZcHtgwkXMn5+FMd1BC8BCTWcfbq++/EnZDPnIOY7JHd4eg1+IS6Yl
-	 FgWlOarc8SCb2Q3tjW2FsKQIwI6rLYyvYv2GqQ9DnTEBzBGUsU3heJ8dqJwIJrjo5cA==
-ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796837360;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=vJfaf/ncnjZWXZnuhfE+/RI4qua/nq/Z4gHUSW7QwGU=;
-	b=driWlDQR4bCySaf1mSFdUS46RX9XHEp8oji1mYHBdCSrbSQRNtQnfdHJKzd+6p/a+ggj
-	 z58uXBeIiEUFGD1P21LgYy206Sm+TTEdReuO3JhxGNJY4KnupVGFQK6+Won1/FoVLdfPW
-	 91huKJTQJiZgcS0HAdovs9hFF/PdJYsAMNhK8k+o4d+9Xu1fOwLIdEdXaSv6TSfeeJQYf
-	 CB2bbo7O11NSIff/E8/AX+lJvrNb0f/8HPwkBsMmbawN05T7eO+mTOMELbLXaHdP+Z9Pi
-	 9PMXGTVZIblmK3p8Ilb6KJx95v1VIpqqVDKin/eNjRbT0nn1sWjbTeVf+VGqU9YJlRA==
-ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com
- [209.85.221.42])
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz;
+ arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+ARC-Seal: i=2; d=alsa-project.org; s=arc; a=rsa-sha256; cv=pass; t=1796853973;
+	b=RSc9H3Vj6EnxwwmDIv2ASxUkLdo0zEo1JGlNeOLRI4JglWrg8Biylkx+aXxmUFPUmFV/
+	 CtTTEZH5LEd87j4zI/gqzs5gQ5NwY+r93pMOh9gZT/ihvgdZdkvP6IsAk0naj+Vm4M+EQ
+	 OlhEWYCEUBk3YAF9OhpxMf1n1mZlNL3VRRFuW6xAUDW8aES08FCsWOCxcuwYRhqyhUc7Y
+	 Rfj/JkqB51E+rVmmXMq1Y/ICzXPAycNsKfT+01OMXMpptsnyuSSNGl+oio5LwL+Je9cSL
+	 qxk3DEDIAtksbLHVdvJ9oGN+kBPe2mGrxEqNQMadPTtMy5kQI4vmrivhmhNjrk2xG9g==
+ARC-Message-Signature: i=2; d=alsa-project.org; s=arc; a=rsa-sha256;
+	c=relaxed/simple; t=1796853973;
+	h=DKIM-Signature:MIME-Version:From:Date:Message-ID:Subject:To;
+	bh=+jzzR6CT1Rk1sgeqitZazerC5FLa6DBBPMX0E/WDjQ0=;
+	b=hQZaef5hXwiU4ZPLULklYjGZEuffMn+ewFv9paQj83QfgYHot2fVLDDCnlO6C5xWCvAe
+	 qp7/b3gqsVCS5exhCJ76j60LI/O2jaGycdpZcr7bGwMH87yg8K0g0zjrvh/X3mHBW8GsV
+	 GE/g5+JfeGwKAbmdln9uo7cGqvJIKU7heforkYgiDqLs53kRVC8/0KiM3syBPIvxnAign
+	 TqSQm1Y8G9Ku+ZX5HK+J9q8fr7xo6Uh6bBIfrRNta1PeP1E+/VRfjOenoHCh+FTURCJ1p
+	 elPyz6Bl7N90M5KPu2W8sG9LqGtmSj/v36m9MjHxWeMaF2MUmfv1tAWWLyUcLzaVndg==
+ARC-Authentication-Results: i=2; alsa1.perex.cz;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=mMMoEQVZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 3C4A0F805C7
-	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 18:29:18 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 3C4A0F805C7
-Received: by mail-wr1-f42.google.com with SMTP id
- ffacd0b85a97d-4cf418d85bbso832420f8f.2
+	by alsa1.perex.cz (Postfix) with ESMTPS id 3A53FF8025A
+	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 23:06:11 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 3A53FF8025A
+Authentication-Results: alsa1.perex.cz;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=mMMoEQVZ
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a00so9243595e9.3
         for <alsa-devel@alsa-project.org>;
- Wed, 09 Dec 2026 09:29:18 -0800 (PST)
+ Wed, 09 Dec 2026 14:06:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796853971; cv=none;
+        d=google.com; s=arc-20260327;
+        b=is+OG0q1zJCaISa8wilQHdIGq4cTwq2ZwCqWHQ9hqksXv6dn8PRncVEqPrj2VzrfgB
+         ba966a5F5M2gqlQKw0ynHsYPmBliG3c/eO18IB6NNgogLtfbWPmYvFV+2d6OoOehtTiE
+         sbl3/6yEqXJgQnaCnZaogfZ0vM4D4bpmkuKBjBnipfPLA9QVHRm5wDeZyeN345SC7f4v
+         tSuAxMUMvJFZasJdPEof4Lf2n1VpXNVUODuHmD1VqyHCQ2R0giwmliY1kt0MyX4NO7NM
+         tdc2DVEgFB5NI3/xuVA7juDrBJcIsmE9Eby5XtEBdt4/SNDAPmhvyP2av2nShs76E7rf
+         nlvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=0x8JdGBS4/Ff+kE0vAt/Qb54viDdDFsxqVq3/LymR58=;
+        fh=JZ/S8OcThY4VVJJNHjkqjt/aK7LdpVSL9pTh5LF++Z4=;
+        b=gvQMfdpNnEIGIUinCZRhNua15g++ciRhyk6NubhAYGVBKoUi++Jvx/BgOskAO+2mbh
+         aXM1qtjGkcZByKj2mfUpyDPMiNGQOl5N95v96R4t5NnrPuA3AVT1rlvnYHRTQqabLS6b
+         tYAPwL1lKXXQSLuEeGuWpY/YL0T9tiewKMAn5c2ehNJCbGJ3UTfB7K3zBSblDm5sEwNo
+         9Kpok5CLUO40eb4fiB2d+LHIq7lVzcjZ7Lxb3pYG0Kl44ChnJQoYYlZLug/AAX0bzbzX
+         BYx0kMeSxnrDdqXm2eeCvohLbuzaCUVflmrp7OIr6A6O5Vr6jjho4YhEjMzclGReEr+Y
+         XZjQ==;
+        darn=alsa-project.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796853971; x=1797458771;
+ darn=alsa-project.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=0x8JdGBS4/Ff+kE0vAt/Qb54viDdDFsxqVq3/LymR58=;
+        b=mMMoEQVZgRSO/JwV7lXXzrSTQo3ZDmsb//afVbBCMZOUkQ9Cdl2szJ6RiUOQpbOnZw
+         8KexTSTHtE5vJDphIHy1uX8R96xKSWiFAmuZ/eaUU8+2WcpvdZ+tiJn7t026aKauJhTA
+         mhzbqgKuZhd2UHSvg+r1LKqVbv06dTkmprDCXtNY5SZwnIJ4u3zidk0qiJGjX19BoF0S
+         HVZ6U1yAJOOjb3D6eaEhN/fXBqa6LC8vdsah8NYpNDDUh+0oO7b4ewzpKIjxnsJ57QTa
+         l2MSagkYloOBrWwPYZ8cFCC93oDyeBFSv4xA6XpMkRO5O8gTyCYBQHvFJDlAiBoNGmNB
+         rcug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837358; x=1797442158;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796853971; x=1797458771;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=P8n/jt/QFhNp2h4OEuKw69a4Py8+DuPNP0dLUc5aOoY=;
-        b=OAqxSEiJmOOdCdYJ1ctrvRiQVXiEvHN5EO7Tuy/JTbTYgsM84giNuqQu0hERb9n4ps
-         4imGJWHZYBRL/FWYOfBg1fYgQT7bw77FuPWZmQqWu1yLwAeJdgPXb1/HfSVlywWwzOuv
-         B8xLLl1pCgV0+IEqZEQA3cg5z6jW/zCTRoAMn2v2CC+8zcY0h/0IkJvicXVN9QaI9Shi
-         gOJXbeT3KV9drka3oxmCqlzdYly8648rCTvNsTU0JB7krPf+a2XokyEfdOceZhDA3IGF
-         SmIfql/AnhASqQurL0gH0JLLCH4tgwTIf8ziRnHfATes67r0RZscJ+iyAYcpPAj4kykw
-         hCsw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHQaNfZHxYnJGBq+R41+BibhmeurIRoik0ul6w5Dk7yV5eHN57FkHIiVm69wfpfWnoXILegoI3Tkg/9@alsa-project.org
-X-Gm-Message-State: AB4q+uEkruvM+S6KACIk6qIpjyfTFme71LVTjiBL5Tu0xayn4nxIjPqe
-	d+qKR8jRaSzlEHF8olU/mILGUPNQmbAyFohaQSZQYolf3NKaGeGk4OVj
-X-Gm-Gg: AZFdTZfbxJiwnP2YfVofdaZ1u0gdcnr0Ipshk9LPp2VWrjw0pXQTTgAYC3H7wrkwRUL
-	uaVpW5iGegL9Se3fku3Z3kqsjyK7JOKzAw5tPKNESyckiKbGPSNsUi8TDLWdXePg9xL4WGy03Fw
-	2LcihQGB0sH5Lr5HVSLyzyGa2a1H+onbORlkSoMBLAQNcibl5Mh7o0Q36qug5ut3qd5t1X5Iz1f
-	MBYX+irVwNICFTKiVfnoM0z/nIcM7FW42/rvDbEiUnFOPrzB0F/JJGTpz8Hbv2vrmdQkjtvUtrO
-	foeVHLz4Eo9E3hyI7a45+O5vJ1t+qX4fftiie/clHRIGfjYkvmULEt3w9C++ECrK51nTTL9eqNT
-	2lD0VvZf/orNdyM/5z5zS5IfeRXO7ai2/Yto7cbYbTJLKRTo/XJmVZNdh1yoFcgi2Gz4udRiWX2
-	1yrffu06L02d8EAh1q1keQyLNlUDDdEL+zLRki3IyaZoRiKkmPWe9qHDOshvWb57DtpAWdX9gAk
-	H2KzT098Hk5lnkkgYkVKN3vtArhrTpdpSqR6A5IW75n6aUHVeUbnYTgAnSiqC6gTuuT0EG4kWDJ
-	dZIMcgMaKyfYiYsQfEO+RoOaXkOowcgpELSO6r4i9u7vkeMT+ohGHD9bvJ+IC/f84ylph9dybvq
-	56g+9wucpKYHoQeRXL3Gi5jxKje+/0A/ad9rUwGBRFA/jl9ZcM8mm
-X-Received: by 2002:a05:6000:4b1e:b0:4a6:bc53:246b with SMTP id
- ffacd0b85a97d-4e04c02125emr6655752f8f.30.1796837358308;
-        Wed, 09 Dec 2026 09:29:18 -0800 (PST)
-Received: from cachyos (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr.
- [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
-        by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:29:17 -0800 (PST)
-From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
-To: linux-sound@vger.kernel.org
-Cc: tiwai@suse.com,
-	perex@perex.cz,
-	linux-usb@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>,
-	David Fredman <davfre@gmail.com>
-Subject: [PATCH v9 5/8] ALSA: usb: babyfacepro: add S3 suspend/resume
-Date: Wed,  9 Dec 2026 18:28:58 +0100
-Message-ID: <20261209172901.61994-6-ismail@ismailbahloul.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209172901.61994-1-ismail@ismailbahloul.com>
-References: <20261209172901.61994-1-ismail@ismailbahloul.com>
+        bh=0x8JdGBS4/Ff+kE0vAt/Qb54viDdDFsxqVq3/LymR58=;
+        b=YK/OJxtcRlYTK9LwnC3yANYGvwXBDqwyqjQViW/IJfuhVdEbx2tRCOtFVvKOQuH5BH
+         ZThnFdIMxlrNJu479YxlqSdQEbQ9C1Td3FSc53azRSYWGizPhnYHxWmkItPN4Aj8OIMH
+         1HK7Eh4rJGpsfmAi4Vc1f0JWB7G9dMGG13VLvDxY0OMi6GJuE9exL7muJZlg49mVWH7Y
+         BP8g2TU8Y3MrPbrNZd2W/Uxj8rnNEOfVb005QhMI0w5/MNTr1eNvjVwJ+NzLp0q3VgFW
+         pS3/NgKxtN1Jdk+2nkbRcAco29jVn1tubN9ZY3iipqHc6+Rpx51l5cRQfmQzDOz6A4DQ
+         YuZg==
+X-Gm-Message-State: APuU4Z/knzTKsPwQCYSpWaD1htt0RJDpKqsaF1xGeKz/0QZtVY0+rUqj
+	XiEePKeJ+29XJ44RAwjmTTRpnZ39gBxxPznpFP3tqszDCh11TRSVmBqpgHsuBhRoYn8uv9cg/bc
+	g8KnS79f4r9A7VcR49GzkQ2AfMVfF4TA98INQ
+X-Gm-Gg: AZFdTZcK7rn5iZ8wyjX+Dt5yZWF8G8GLs1y3reuTCUaa/W12r5naJOMvB3f5zB87OS2
+	0EnJ0qrkX1Xp/mv1gpBRUDLJ4UIsI/6Gql12PV4Kjr/a8tHumpTAQJhpEtzwROK9qSxm4vL+iFI
+	o5h3zDEtp1SIsD8twqyBaBkgmSJ6dRGTMdKXpW2UBlAdHAv/RVNfE9npgrORIFBrgfRkFi8F+WI
+	kPYbQw3NHM3QGaXIhOsTXahycLEhlOlq/GMrexk4FNZ6O4/eLtACX+8++Spx1Dq07L+RrAH6VrN
+	VM6UM0/xtBJc1J5X7Jl4EUOBv+Sdnfsslx2GfwRr8w2pKeN/1ezYu8NynTK2qkNljXO5Je48cgE
+	tEpN7lBDrsyXSxvuWOfqCsxiH2B1QeDR4AtB40w==
+X-Received: by 2002:a05:600c:19d0:b0:4bb:a5e1:7497 with SMTP id
+ 5b1f17b1804b1-4bc0ed3ca30mr73773765e9.32.1796853971059; Wed, 09 Dec 2026
+ 14:06:11 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-MailFrom: i.bahloul01@gmail.com
+From: Core Developers Software <coredevelopers@gmail.com>
+Date: Thu, 10 Dec 2026 03:35:57 +0530
+X-Gm-Features: Aa3M54q7BhDeG6XMScfotXktQkoT9yoPwRalehxKDSyKGTNPA4aoyqtND60zbb0
+Message-ID: 
+ <CAGY5eurPhtDVqWT4DOdu2NotqFQ=AjDidmOL1ixLYokPBp435Q@mail.gmail.com>
+Subject: [PATCH] ALSA: hda/realtek: Add quirk for Infinix ZERO BOOK 13
+ (0x2782:0x1802)
+To: alsa-devel@alsa-project.org, tiwai@suse.de
+Content-Type: text/plain; charset="UTF-8"
+X-MailFrom: coredevelopers@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: DL7GXAUF5GEG6A4UFOASYPPPFLRGVSU4
-X-Message-ID-Hash: DL7GXAUF5GEG6A4UFOASYPPPFLRGVSU4
-X-Mailman-Approved-At: Wed, 09 Dec 2026 20:58:57 +0000
+Message-ID-Hash: BQF6UHMPFIRGMTTO5BU4ATDQBPHOKL7P
+X-Message-ID-Hash: BQF6UHMPFIRGMTTO5BU4ATDQBPHOKL7P
+X-Mailman-Approved-At: Wed, 09 Dec 2026 22:10:58 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DL7GXAUF5GEG6A4UFOASYPPPFLRGVSU4/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/BQF6UHMPFIRGMTTO5BU4ATDQBPHOKL7P/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -148,198 +164,77 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-The device loses its registers across a system suspend.  On suspend,
-move the card to D3hot, let the PCM core suspend the substreams
-(applications get -ESTRPIPE and restart), then kill the session's URBs
-before cancelling the stream work their handlers queue.  On resume,
-re-run the cold init, replay the cached mixer state and flags, and
-move the card back to D0, also when the resume fails, so that control
-and PCM calls return an error instead of waiting.  A resume that
-follows a device reset goes through reset_resume instead of a re-probe,
-so the cached state is replayed in place.
+The Infinix Zero Book 13 (ZL13 / ZL513) with PCI subsystem ID 0x2782:0x1802
+uses a Realtek ALC269VC codec paired with a quad-speaker setup. Without
+board-specific coefficient initialization and secondary speaker pin (0x1b)
+enablement, the internal speaker amplifier remains silent.
 
-Autosuspend stays off: the driver does not set supports_autosuspend,
-so the USB core keeps the device awake while the interface is bound.
+Add a PCI quirk for 0x2782:0x1802 that sets the required ALC269VC
+coefficients extracted from the working Windows configuration and
+configures pins 0x14 and 0x1b as internal speakers.
 
-Co-developed-by: David Fredman <davfre@gmail.com>
-Signed-off-by: David Fredman <davfre@gmail.com>
-Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
+Signed-off-by: Girish Garg <coredevelopers@gmail.com>
 ---
- sound/usb/babyfacepro/babyfacepro.c | 96 ++++++++++++++++++++++++++---
- sound/usb/babyfacepro/babyfacepro.h |  4 +-
- 2 files changed, 89 insertions(+), 11 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/babyfacepro.c
-index a7c33ebb4..ccc8b6d53 100644
---- a/sound/usb/babyfacepro/babyfacepro.c
-+++ b/sound/usb/babyfacepro/babyfacepro.c
-@@ -3,7 +3,8 @@
-  * RME Babyface Pro / Pro FS - proprietary-mode USB audio driver
-  *
-  * Core driver: USB vendor requests + cold init, interrupt-URB PCM
-- * streaming, and the card lifecycle (probe/disconnect/module entry).
-+ * streaming, the mixer-state replay after a resume, and
-+ * the card lifecycle (probe/disconnect/PM/module entry).
-  *
-  * See babyfacepro.h for the shared device state and register map,
-  * and babyfacepro-ctl.c for the ALSA control surface.
-@@ -198,9 +199,9 @@ int bf_pitch_write(struct snd_usb_babyface *chip, int pitch)
+diff --git a/sound/hda/codecs/realtek/alc269.c
+b/sound/hda/codecs/realtek/alc269.c
+index 000000000000..111111111111 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7250,6 +7250,40 @@ static void
+alc269_fixup_infinix_zero_book_13(struct hda_codec *codec,
+        }
  }
- 
- /* The cold-start init (cap_coldplug.pcap), verbatim from the user-space
-- * reference (protocol::streaming_init).  Run at probe, where the
-- * device state is unknown; a session start does not need it (see
-- * babyface_stream_start()).
-+ * reference (protocol::streaming_init).  Run at probe and after resume,
-+ * where the device state is unknown; a session start does not need it
-+ * (see babyface_stream_start()).
-  */
- int bf_cold_init(struct snd_usb_babyface *chip)
- {
-@@ -267,8 +268,17 @@ int bf_cold_init(struct snd_usb_babyface *chip)
- 	return 0;
- }
- 
--/* Re-apply the whole cached mixer state to the device, whose registers
-- * the cold init cleared.  Caller holds chip->mutex.
-+/* Units probed since the module was loaded.
-+ * The SELECT selection is not in the readback, and the values alsactl
-+ * restores right after a probe are the ones of the last alsactl store.
-+ * After a boot that is the last shutdown, the newest there is.  A later
-+ * probe of the same unit (a usbfs claim released, an unbind, a replug)
-+ * may follow SELECT presses made since, so bf_panel_select_put() needs
-+ * to tell the two apart.
-+ */
-+/* Re-apply the whole cached mixer state after a resume (the device
-+ * lost its registers across a system suspend - TotalMix does the same
-+ * re-apply).  Caller holds chip->mutex.
-  */
- int babyface_restore_state(struct snd_usb_babyface *chip)
- {
-@@ -729,8 +739,9 @@ static int babyface_stream_start(struct snd_usb_babyface *chip)
- 	/* A session start is what the RME Windows driver sends
- 	 * (cap_audio): the trigger pair, the URBs, the arm.  The device
- 	 * keeps its mixer state between sessions, so nothing is cleared
--	 * or re-applied here; the cold init runs at probe only.  The rate
--	 * is written first: hw_params only re-points the speed multiplier.
-+	 * or re-applied here; the cold init runs at probe and resume
-+	 * only.  The rate is written first: hw_params only re-points the
-+	 * speed multiplier.
- 	 */
- 	ret = bf_clock_write(chip);
- 	if (ret < 0)
-@@ -1597,7 +1608,8 @@ static int babyface_probe(struct usb_interface *intf,
- 	card->private_free = babyface_private_free;
- 
- 	chip->dev = usb_get_dev(dev);
--	/* USB autosuspend is untested: nothing in this driver holds a PM
-+	/* USB autosuspend is untested: babyface_suspend()/_resume() don't
-+	 * check PMSG_IS_AUTO, and nothing in this driver holds a PM
- 	 * reference while streaming, so an autosuspend request could race
- 	 * a live stream.  Disable it explicitly rather than ship an
- 	 * untested code path - full autosuspend support (correct
-@@ -1865,6 +1877,69 @@ static void babyface_disconnect(struct usb_interface *intf)
- 	snd_card_free_when_closed(chip->card);
- }
- 
-+static int babyface_suspend(struct usb_interface *intf, pm_message_t message)
+
++static void alc269_fixup_infinix_zero_book_13_1802(struct hda_codec *codec,
++                                                  const struct hda_fixup *fix,
++                                                  int action)
 +{
-+	struct snd_usb_babyface *chip = usb_get_intfdata(intf);
++       static const struct coef_fw coefs[] = {
++               { 0x03, 0x8000 },
++               { 0x10, 0xccbb },
++               { 0x13, 0x0053 },
++               { 0x1a, 0xc120 },
++               { 0x23, 0x0021 },
++               { }
++       };
++       static const struct hda_pintbl pincfgs[] = {
++               { 0x14, 0x90170151 },
++               { 0x1b, 0x90170152 },
++               { }
++       };
 +
-+	if (!chip)
-+		return 0;
-+	snd_power_change_state(chip->card, SNDRV_CTL_POWER_D3hot);
-+	snd_pcm_suspend_all(chip->pcm);
-+	/* The URB handlers queue the work: kill them first. */
-+	scoped_guard(mutex, &chip->mutex) {
-+		if (chip->streaming)
-+			babyface_stream_kill(chip);
-+	}
-+	cancel_work_sync(&chip->stream_work);
-+	return 0;
++       switch (action) {
++       case HDA_FIXUP_ACT_PRE_PROBE:
++               snd_hda_apply_pincfgs(codec, pincfgs);
++               break;
++       case HDA_FIXUP_ACT_INIT:
++               alc_process_coef_fw(codec, coefs);
++               snd_hda_codec_write(codec, 0x1b, 0,
+AC_VERB_SET_PIN_WIDGET_CONTROL, PIN_OUT);
++               snd_hda_codec_write(codec, 0x1b, 0,
+AC_VERB_SET_EAPD_BTLENABLE, 0x02);
++               break;
++       }
 +}
 +
-+/* The register state of a resumed device.  Caller holds chip->mutex. */
-+static int bf_resume_locked(struct snd_usb_babyface *chip)
-+{
-+	int err;
-+
-+	err = usb_set_interface(chip->dev, BF_IFACE, chip->alt);
-+	if (err < 0)
-+		return err;
-+	err = bf_cold_init(chip);
-+	if (err < 0)
-+		return err;
-+	err = babyface_restore_state(chip);
-+	if (err < 0)
-+		return err;
-+	return bf_state_apply_flags(chip);
-+}
-+
-+static int babyface_resume(struct usb_interface *intf)
-+{
-+	struct snd_usb_babyface *chip = usb_get_intfdata(intf);
-+	int err;
-+
-+	if (!chip)
-+		return 0;
-+
-+	/* The device lost its state across the suspend; re-run the cold
-+	 * init and re-apply the cached mixer state.  Suspended PCM
-+	 * substreams are woken by the core - apps get -ESTRPIPE and
-+	 * restart (prepare starts a new session).
-+	 *
-+	 * This is also the reset_resume handler.  Some hosts reset the
-+	 * device on resume; that needs nothing more than the cold init
-+	 * already does here, and without the handler the USB core unbinds
-+	 * and re-probes the driver instead: the card goes away, open PCMs
-+	 * fail, and udev's alsactl restore then loads the mixer state
-+	 * stored at the last shutdown over the current one.
-+	 */
-+	scoped_guard(mutex, &chip->mutex)
-+		err = bf_resume_locked(chip);
-+	/* Back to D0 even on an error, so a control or PCM call fails
-+	 * instead of sleeping until the next resume.
-+	 */
-+	snd_power_change_state(chip->card, SNDRV_CTL_POWER_D0);
-+	return err;
-+}
-+
- static const struct usb_device_id babyface_ids[] = {
- 	{ USB_DEVICE(USB_VENDOR_RME, USB_PRODUCT_BABYFACE_PRO_FS) },
- 	{ }
-@@ -1875,6 +1950,9 @@ static struct usb_driver babyface_driver = {
- 	.name = "snd-usb-babyface-pro",
- 	.probe = babyface_probe,
- 	.disconnect = babyface_disconnect,
-+	.suspend = babyface_suspend,
-+	.resume = babyface_resume,
-+	.reset_resume = babyface_resume,
- 	.id_table = babyface_ids,
+ enum {
+        ALC269VB_FIXUP_INFINIX_ZERO_BOOK_13,
++       ALC269VC_FIXUP_INFINIX_ZERO_BOOK_13_1802,
  };
- 
-diff --git a/sound/usb/babyfacepro/babyfacepro.h b/sound/usb/babyfacepro/babyfacepro.h
-index 18bc7f005..bd26ff8a8 100644
---- a/sound/usb/babyfacepro/babyfacepro.h
-+++ b/sound/usb/babyfacepro/babyfacepro.h
-@@ -12,7 +12,7 @@
-  * snd-usb-audio quirk.
-  *
-  * babyfacepro.c holds the card lifecycle, the PCM stream and the
-- * mixer-state persistence across re-probes;
-+ * mixer-state persistence across re-probes and resume;
-  * babyfacepro-ctl.c holds the ALSA control surface - the hardware
-  * mixer.
-  *
-@@ -401,7 +401,7 @@ void babyface_pcm_stop_both(struct snd_usb_babyface *chip, snd_pcm_state_t state
- void babyface_stream_work(struct work_struct *work);
- extern const struct snd_pcm_hw_constraint_list bf_rates_constraint;
- 
--/* Mixer-state persistence across interface re-probes. */
-+/* Mixer-state persistence across interface re-probes/resume. */
- int babyface_restore_state(struct snd_usb_babyface *chip);
- int bf_state_apply_flags(struct snd_usb_babyface *chip);
- 
--- 
-2.56.1
 
+ static const struct hda_fixup alc269_fixups[] = {
++       [ALC269VC_FIXUP_INFINIX_ZERO_BOOK_13_1802] = {
++               .type = HDA_FIXUP_FUNC,
++               .v.func = alc269_fixup_infinix_zero_book_13_1802,
++       },
+ };
+
+ static const struct hda_quirk alc269_fixup_tbl[] = {
+        SND_PCI_QUIRK(0x2782, 0x0228, "Infinix ZERO BOOK 13",
+ALC269VB_FIXUP_INFINIX_ZERO_BOOK_13),
++       SND_PCI_QUIRK(0x2782, 0x1802, "Infinix ZERO BOOK 13",
+ALC269VC_FIXUP_INFINIX_ZERO_BOOK_13_1802),
+ };
