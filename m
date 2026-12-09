@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E131A606A31A
-	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4800D606A31A
+	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=SNVwARiZ
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=BAIYG1FJ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 472C160220;
-	Wed,  9 Dec 2026 22:03:18 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 472C160220
+	by alsa0.perex.cz (Postfix) with ESMTPS id 5A64A60208;
+	Wed,  9 Dec 2026 22:03:53 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 5A64A60208
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796850203;
-	bh=HDV7MqCnNmVIHBfXJpKYjv/or/poNmnPo1G2GzIyi6g=;
+	s=default; t=1796850238;
+	bh=kADNBF50uxLAQtQr0ecBayMsRR1CUiPIIh3Nk58jfpA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=SNVwARiZIiveyOzaZ5gdz5ZuuaxFYWEJaCOPKV0FNFd1XxbE7zeGkZWUV/qrgeCy5
-	 ouYbPuB/ouezICkE0TVlVPRYLcw06yCkebIqLSjS7ZIVnDnyq+13/FNaAtHNENAbED
-	 tN4ONkYHrxbpyXFRHg1K1R8ooSgSYq6taxr95b2I=
+	b=BAIYG1FJ09CpENDlkPyoTBmOvUDiYll78BIvakE1nBXgbwCamB1dTONCYh3QFc2cy
+	 PWKQ18IPNaMIMp3wBfDa7EZaU3+i7b5PQg9I8Uo2h1+w9DWsFk+vzVZm9fLM/Fm0Hf
+	 m0FCNBcAPub8pZP0gwk/hPFw+P/illw7Kd5pNQkc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 72400F80857; Wed,  9 Dec 2026 22:01:56 +0100 (CET)
+	id 2FF7EF80C20; Wed,  9 Dec 2026 22:01:58 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id D5EB2F8086C;
-	Wed,  9 Dec 2026 22:01:56 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 45561F8087C;
+	Wed,  9 Dec 2026 22:01:58 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DCBC7F805EC; Wed,  9 Dec 2026 18:29:25 +0100 (CET)
+	id C3992F805E3; Wed,  9 Dec 2026 18:29:21 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,73 +37,73 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796837359;
-	b=a1dSzdvDEOhpfVwMqbC1w+tED4luzMGVTGX4JphFX+x1hx2DeCUNDn97XePzQZz9WiH1
-	 4Z9At/dNbcag2HLYAvtwbdUGU+sw/O/Aq+C7V6AkfmtEiPCb5W6tL2pOBPEVPcGqFOqm0
-	 stOF0YzY54FuSkJK5mp/eQ1Ev30f1WLi8P7vvEQ8IpAR8DKhTENO5R4vNtGiZU70keqIl
-	 1eyhKPA77ioaRenNasEm5Ww6Kna1Qc8NHH5uCym52v0E/yGhbcmtKqKfzygcK38ZkwGbo
-	 +w9OMmG4Kn+rS8F/gNW7F9HXzGRkk+6ls5l5QYkX1SB2pDX7m6bmXN0gNzrZe5SyYbA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796837358;
+	b=Py9yC8imOIZLYkiHboo4owNaxCOS/JzNRMpLYNel4ENNA3fIKb2opUdDoI1YUM4RXWaf
+	 dDIdXmYi63WRAoUjRDQqRmdcnz6PkVNg1zflxPBMc0de02Fk9EeSZqcZGbQ1k9ntndnY/
+	 Bsr/zd+/JzsbjjQERpwxSTvLxuSqSh845watUeBqCEpPwYj+OwbJzft4lQfwYKjBT3mJH
+	 66DkZG9coeVdFwc0ZKGG5aw0CHQjWxVH8xJrg7SOBE54lD/PcKlmczALaMr8b7TQQO3BQ
+	 8aZ8LFnkGqGlVJ8WwgD4OTaQs0ph0J3iM0hg7y8pisK+IIuvSi07yKU/D9bVKB6UDPw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796837359;
+	c=relaxed/simple; t=1796837358;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=HDV7MqCnNmVIHBfXJpKYjv/or/poNmnPo1G2GzIyi6g=;
-	b=bMdaRQtx8eiYunJVuNuMKaaVFlQ6khqdNCmthx8dQfPDUvu0QxMGdEBld1drruPorGtn
-	 EyYT/xiTuyASfj/OelPzBUtEJHpZlqhZvUQJzyO+7SaWXRTp6YP1kzxUj9FYsdIuy/4rh
-	 oYFS9FRhv7yqsvDW4VDphfC55I2PBUZDI6aw3WTnoECnpUs5G38IT/luEI2kCk7VmZIyA
-	 Q2BssZXgtgxDFbVYgkoNYfhjwhrL5VeQXVoRY0G4jUh2I2zbyejp+L2TOyDRGYwrJLy9y
-	 iolwF3cGYMeycoO5aK0YxjPcGtnQwtsO7hGjL3RWJIKjtQT14/XJsOKNKYxUj3ePahw==
+	bh=kADNBF50uxLAQtQr0ecBayMsRR1CUiPIIh3Nk58jfpA=;
+	b=qY0Kh6UImNR3dtgCrYWyu9cLd3JnaDVxEWIbxKAetBh209dOCsl7R8vUEHmKHr0D8rOS
+	 /UM94nFuuCdMGyc1AVwHtosmfwwto0kVcFn8Ur5nTKJ6ucQBwexKoI+IbwSd7idqRWVIB
+	 8RvjvV4f06x680RnXSHMYcqVKYC2giwR1gv88WiIBu8Bf3Cg9uIUNCBH9ZQTdMjMmHcc6
+	 nUAcZ8Ewl6FMz9LuJo35hQYPApB45uiOPatS4t8PhDwNYYPgtRBxQNXEYQwSwDr6cmX2E
+	 BCFjENidcGzCcr5N6tFdJQaAu+ujJLJf/kiX/DuTc53a9S1Wu9XNgXUqb0sEXF3Yy+g==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
- [209.85.221.47])
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
+ [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 231A5F80088
-	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 18:29:17 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 231A5F80088
-Received: by mail-wr1-f47.google.com with SMTP id
- ffacd0b85a97d-498f5fa4f70so973296f8f.0
+	by alsa1.perex.cz (Postfix) with ESMTPS id 3706FF8026D
+	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 18:29:16 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 3706FF8026D
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bb6adaf0f1so9270425e9.0
         for <alsa-devel@alsa-project.org>;
- Wed, 09 Dec 2026 09:29:17 -0800 (PST)
+ Wed, 09 Dec 2026 09:29:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837357; x=1797442157;
+        d=1e100.net; s=20260707; t=1796837356; x=1797442156;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tNwdt8MJlGWjHZxIG6v1kVkPYRzsY5JPcrLUeg6H9R0=;
-        b=sKdgPmeDVkTJ6DsSSxMj9MKp/mrn2CwgFwDYlS0QhRVvrRRyTEkYhL+uYCcIbwIh9S
-         HU55iP7gDqmH2H3RbyY2Hkd2V/LeI64fJlh0e45dLgkgGXQ5WK5we6ou6uBsir16yzuT
-         mHIxH0oHR5HqFDCPhKHOzXq7TdllzY5rBjyw5zue4Oj+xlGLE7g73IWsRZpVPW/iXuf4
-         /Hyb6TH+BmYWgR0YVC+UvdoZZSX/aJaU3JS5Ue+OlwLfiUQ/UGsHSA11qTIMe4GmyBET
-         j6cm6rRIiVYFqOooxr06y3gnEHq+nw7GMjFZ/XCADqV6uncc6MfV+yzdB44blQ0NruiD
-         1lKw==
+        bh=Paag7ACefOB9I4vVHZ863uiOrVszXLp3elYJijeexLQ=;
+        b=2UM68iq/Sk5I4+l1+d5tmmjuLdmaCFpSghV0GfxGE4bIfmp/kzAmsru1MRgDEcaSgc
+         DlUKYOycK0Qho61mKAoPoTo5SL1q4Ovfs0/bgRZ03ekHWCaSxrxfZXVbMHhoB30V+Ux8
+         v8ba8Bx2EicoNkEmXHYoUJLxY0bckmTjmnGx+/yQZtwG2P6BVsMaK7TYKF555iOUpyom
+         3xYE/eugwhpm+PDj6sMAG56DEGhXJA/sK1GkhCoXe4F1ppUT3vRKBeFa5mHEcrfeeUT5
+         v/A8+0CBT+XfTmSJR41WLOL7laml4UCwYsuvaoFEIzz2eGeg+Y/gVhUKWroGGiBo4Cqe
+         a8Uw==
 X-Forwarded-Encrypted: i=1;
- AL+hErF0ATzqzpkYviWfeKXoF6JtcxKUpsWiBvYeKyboIjIeJDK3a8DnJTTi/I21ONdXl+JxyrixHalNtU+K@alsa-project.org
-X-Gm-Message-State: AB4q+uFTUpHDHYSnDwXeYndam/yxn2MSLbqVbpL+m6PqPT0iAF3gOVlw
-	r0E/CuDXAWVfSGv6MKKQPds43bWVwTZUD3zJI3QRvNRfrgBTap9Ia6F1
-X-Gm-Gg: AZFdTZcSYlkouP/h6d90PaCuQYcjmASEUKaQFwG/pHGcaP8mgIXK+Oukbt3hyL7m93n
-	JC0mY8aUoeYDH5MVfPt4hMou5BPmzigHOBLOls/v5QRihPCSFQg7Z88XY7ODXMuSoX/QMaRVFI/
-	ka10XbkIipY5GW9fJq3EzSMDTOLhQQFJRl7NVwgWWasTVPB5X/94KJZthRp1hiLb/YoaY/jbwj3
-	WIW2+Wc99b1Osk8PDssvtWD2+uj794wKa1RprUgKbTM75KxXm8ToBU8NIAAYE4bquoILq0mrKwF
-	jZK9BVTaQHE4XLEAJEZY9kXhPvoZvejyy6GcxZLgHDoKfj0R1vQo3jluT6Iynjt0oQgEFyYxO5h
-	cUbJHYYS69ObvzqKuscfM5rHD7WS9EVyzDVNKUtahWJsJUcxAPkTA0ImqIGBoWXh7VQAq4ofyT4
-	CFNlHMN9TpLSw4t1MqKP2WEZf67hEbiK3oRyMh5w/BEvahuwdzgnQ5x/TRZFqCwzImfrwtHCVkX
-	UYqWArkPkgPmwlB4mOsicKxA/WcfWUGln8QhGAqXhKliPhSKRYN6tVAmOtmvjpajU7qo+xZcyZC
-	/CYA/LSD+2XI2/w6TFt1WKRk78hTLHph2+1fXtP0u00GOlKUmQjnLE57nCndDdtf1R/5Nr6cO8z
-	R6ITjXnrlcKmBL/ufB/Q/Z0hd9mh6iAP/HC7EKh/z+RGgtgdXyvjP
-X-Received: by 2002:a05:6000:40de:b0:4a2:dae8:ca5f with SMTP id
- ffacd0b85a97d-4e048a79527mr6727807f8f.36.1796837356839;
-        Wed, 09 Dec 2026 09:29:16 -0800 (PST)
+ AL+hErGXG4MzgACddL5ACfsjEIP1mDMwqCePpybGhwXiOJD53ZlHyt36xTxpRyerHyYrLJgG/VAshDSXFmhk@alsa-project.org
+X-Gm-Message-State: APuU4Z8QwpBJuVRyuCFK60Ad6JK0bby3mGtjBDNY3EUsy7mQkafOkmuJ
+	xIbQ8M7Za9mPfbMQ7H6ApaOWS2l0jJVLt36LJkWM6bhkaV9s5lr6Qgfz
+X-Gm-Gg: AZFdTZfnzi5amaR0JdGZ0W/zyMenUxV6nbBSgZ3F/h6A2tVM+6o2hqJ3VXueE75eXgU
+	hzpbwUV57ZnfrrQyojCMq3aV8fVEy0rKZqhulppUbFGxUo7EpDYgdaH+Oc29IfrwzzpxULkCn/w
+	P4DpKn/V+5MxBtlQ0494DEtAVPEW4u9q4dHK8WQocBbujKvlTmXQL+VYxSLkLxS7HhKprWUcJpm
+	rKqGt6irVuFNpt4ig3R35NVEofygM66z+/IvW3u6h4kxLNGptJVp5ZCGeAwc8Wi1iY7KbTUhNxl
+	pNmiY2sfBrmlp2Nl/otGmgBKFECHGuk4ukKn+tH3pu+abyYIStJf3AEEaXP2qqwl5W7+bcOQhns
+	xnxUgSiW89s6PU4ovdXiIvCUSJhH3IZEcmw/QGTnDvZwvgaeqCvwQQGQ+pp375jwbrGo5Ntwh4I
+	Pbm8cAWnhv3/Nvm9KI/vqLkE5fWuSWetPncYT3/UUVSbPRfd4h6PIzfGHAdj3vxqJFDaBVPpaeH
+	gAPayJJGBBJBPn4kodzXnqpnILGFlcb4qwbYkJdkryWXjsuK6pcaF1dkSdzsGTEsrWZZqkoFdvO
+	IXIVEBxMHSvaWpQQuYnu5KCrylEEdsisjAOo+Rr9/b95f7z4KUcag5T8QFZhh5UaSwhWhXGq6uY
+	o79bSp/TR1HCV0UylLjhJtTuv/HOX+uJ5e6mSM+gnZ6m6h/SEqAGo
+X-Received: by 2002:a05:600c:1e22:b0:4bb:e7b4:31e5 with SMTP id
+ 5b1f17b1804b1-4bc0ed3bbfdmr64439825e9.9.1796837355314;
+        Wed, 09 Dec 2026 09:29:15 -0800 (PST)
 Received: from cachyos (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr.
  [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
         by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.16
+ ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:29:16 -0800 (PST)
+        Wed, 09 Dec 2026 09:29:14 -0800 (PST)
 From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
 To: linux-sound@vger.kernel.org
 Cc: tiwai@suse.com,
@@ -117,10 +117,10 @@ Cc: tiwai@suse.com,
 	linux-doc@vger.kernel.org,
 	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>,
 	David Fredman <davfre@gmail.com>
-Subject: [PATCH v9 3/8] ALSA: usb: babyfacepro: add mic preamp,
- phantom/pad and input trim
-Date: Wed,  9 Dec 2026 18:28:56 +0100
-Message-ID: <20261209172901.61994-4-ismail@ismailbahloul.com>
+Subject: [PATCH v9 1/8] ALSA: usb: add RME Babyface Pro driver core (probe,
+ PCM stream)
+Date: Wed,  9 Dec 2026 18:28:54 +0100
+Message-ID: <20261209172901.61994-2-ismail@ismailbahloul.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209172901.61994-1-ismail@ismailbahloul.com>
 References: <20261209172901.61994-1-ismail@ismailbahloul.com>
@@ -133,15 +133,15 @@ X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: O2QAW3AZI3264SFSPU6WT6BTHPSA75GE
-X-Message-ID-Hash: O2QAW3AZI3264SFSPU6WT6BTHPSA75GE
+Message-ID-Hash: 3WT4MRIPAS5LYGWFMGJ3FISIETI7SHE7
+X-Message-ID-Hash: 3WT4MRIPAS5LYGWFMGJ3FISIETI7SHE7
 X-Mailman-Approved-At: Wed, 09 Dec 2026 20:58:57 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/O2QAW3AZI3264SFSPU6WT6BTHPSA75GE/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3WT4MRIPAS5LYGWFMGJ3FISIETI7SHE7/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -149,918 +149,2047 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-Add the input side of the mixer: phantom power and pad, the instrument
-ref level, the four preamp gains, and phase invert, stereo split and
-trim.  The mic gain byte is packed: bits 0-4 count 3 dB steps and bits
-5-7 hold the 0-2 dB remainder.
+The RME Babyface Pro and Babyface Pro FS have a proprietary USB mode
+(VID 0x2a39, PID 0x3fc0), the one RME's own drivers use.  Its PCM
+stream runs on the interrupt endpoints of interface 5, which
+snd-usb-audio has no path for, so this is a standalone driver in the
+style of snd-usb-caiaq.
 
-IN3 and IN4 each have their own ref level, so the control has two
-values: +4dBu is bit 2 (IN3) and bit 3 (IN4) of the preamp byte, and
-Boost is bit 0 (IN3) and bit 1 (IN4) of the 0x21 commit.  The preamp
-state (48V, PAD, ref levels) reads back at wIndex 0, not at the write
-index; probe reads it before the cold init, which clears it, and
-writes it back after, so the unit keeps what it held.  48V and PAD
-are written even when the cached state already matches, since the
-cache can be stale.
+This first patch covers the card lifecycle and the PCM stream only.
+Probe runs the device's cold-start init; the full-duplex stream runs on
+interrupt URBs submitted in IN/OUT pairs, since the device only
+advances the stream while both directions have a URB pending.
 
-Phase and trim have no registers of their own: they ride on every
-write of the input's crosspoints, so a fader move keeps them.  Phase
-inverts the L register; trim scales the fader level (fader x trim, the
-trim on the master curve), in every output's mix.  The stereo split
-writes nothing: a joined pair and the same pair split hard left and
-right feed the same cells, so, as in TotalMix FX, the switch is state
-for mixer applications.  A failed write leaves the cached state as it
-was.
+The sample rate is the family register (request 0x10, index 0x0030:
+the 32k/44.1k/48k family) with SET_INTERFACE(5, alt) selecting the
+x1/x2/x4 speed on top of it; the 0x1B DDS quad is varispeed, a ratio
+applied on top of the family rate.  Both directions share one clock,
+so while another application has the other direction set up it is
+offered that rate alone, and a period no shorter than the running
+session's, rather than retuning the device under its stream; the
+application that holds both directions may change the rate or the
+buffer size itself, as a DAW does from its settings, and the direction
+it left running stops with an xrun and is set up again.
+
+A stream session lives from the first prepare to the last hw_free:
+hw_params counts a substream, prepare starts the session if it is
+down, trigger START/STOP only decides whether the URB handlers move
+that substream's audio (the URBs keep running, carrying silence), and
+an xrun restart keeps the session.  A session start sends what the RME
+Windows driver sends - the rate write, the trigger pair, the URBs and
+the arm - and first waits until 50 ms have passed since the previous
+session stopped: a session triggered within about 15 ms of the last one
+comes up with the outputs silent.  After three consecutive bad URBs the
+handlers stop resubmitting and the substreams get an xrun.
+
+The size of the URBs follows the period the application asks for, so
+the latency follows its buffer instead of a fixed queue: hw_params
+splits the period into the fewest URBs of at most frames_per_urb frames
+(256 by default), each a whole number of the device's IN packets and
+not below urb_frames_min (32), and keeps two periods in flight, at most
+nurbs (8).  The three are load-time limits.
+
+The URB handlers copy to and from the ring the core allocates and take
+the application's position from the shared control page, so the ring
+is offered for mmap access as well, which JACK needs.  runtime->delay
+reports the audio queued in the URBs and, per speed, the fixed delay
+of the converters and of the device, so that an application that uses
+ALSA directly can line up what it records.
+
+The playback handler copies the ring as it is and moves the pointer on
+by the whole URB, as a DMA engine would; whether the application has
+written every frame is the PCM core's business, whose xrun check and
+stop threshold handle an underrun.  Clamping the copy to the frames the
+application had written kept the pointer still for an application that
+runs the stream free, which is how dmix drives the hardware PCM, so
+dmix played silence.
+
+Capture exposes the device's twelve input words in the device's own
+order, one channel per word: AN1-4, AS1/2, then ADAT3-8.  AS1/2 is the
+first optical pair, so it carries ADAT 1/2 when the input receives
+ADAT and S/PDIF when it receives S/PDIF; the other six are named
+ADAT3-8 for that reason.  At 96/192 kHz the frame has 10/8 words and
+the channels past them read zero.
+
+Probe checks that the three streaming altsettings carry the interrupt
+endpoints the URBs are submitted to, and each unit takes the first
+index[]/id[] entry no other card holds.  The URBs and their coherent
+buffers are freed at disconnect, once the session is down, not at the
+last close of the card: the host controller that allocated them may be
+gone by then.  A failed session start stops both directions with an
+xrun, and the period floor follows the rate through two hw rules, so
+a period the double and quad speeds cannot carry is not offered.
+
+The driver does not set supports_autosuspend, so the USB core keeps
+the device awake while the interface is bound.
 
 Co-developed-by: David Fredman <davfre@gmail.com>
 Signed-off-by: David Fredman <davfre@gmail.com>
 Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
 ---
- sound/usb/babyfacepro/babyfacepro-ctl.c | 644 +++++++++++++++++++++++-
- sound/usb/babyfacepro/babyfacepro.c     |  62 ++-
- sound/usb/babyfacepro/babyfacepro.h     |  81 +++
- 3 files changed, 784 insertions(+), 3 deletions(-)
+ MAINTAINERS                         |    6 +
+ sound/usb/Kconfig                   |   17 +
+ sound/usb/Makefile                  |    2 +-
+ sound/usb/babyfacepro/Makefile      |    4 +
+ sound/usb/babyfacepro/babyfacepro.c | 1685 +++++++++++++++++++++++++++
+ sound/usb/babyfacepro/babyfacepro.h |  189 +++
+ 6 files changed, 1902 insertions(+), 1 deletion(-)
+ create mode 100644 sound/usb/babyfacepro/Makefile
+ create mode 100644 sound/usb/babyfacepro/babyfacepro.c
+ create mode 100644 sound/usb/babyfacepro/babyfacepro.h
 
-diff --git a/sound/usb/babyfacepro/babyfacepro-ctl.c b/sound/usb/babyfacepro/babyfacepro-ctl.c
-index 2095db588..095d577f0 100644
---- a/sound/usb/babyfacepro/babyfacepro-ctl.c
-+++ b/sound/usb/babyfacepro/babyfacepro-ctl.c
-@@ -446,6 +446,40 @@ static u16 bf_xpoint_top(int src)
- 	return src < BF_SRC_STEREO ? BF_FADER_TOP : BF_FADER_STEREO_TOP;
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2ce1f5b71..7ebfaadba 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24321,6 +24321,12 @@ F:	include/dt-bindings/power/thead,th1520-power.h
+ F:	include/dt-bindings/reset/thead,th1520-reset.h
+ F:	include/linux/firmware/thead/thead,th1520-aon.h
  
-+/* What a mono input's (AN1-4) crosspoint carries on the wire for the
-+ * level the mixer set, on side `left` (the L register) or not:
-+ *  - the pair's Trim scales the level in every output's mix (the DSP
-+ *    applies it globally, PROTOCOL.md "Trim"), as TotalMix's
-+ *    fader x trim;
-+ *  - a phase invert NOTs the L register in every output's mix, a zero
-+ *    cell staying zero (cap_ms2 writes 0x0000, not 0xffff).
-+ * The cache (chip->xpoint) keeps the mixer's own level either way.
-+ * Every write of a mono input's cell goes through here (the crosspoint
-+ * write, the panel wheel), so faders, Trim, phase and the state
-+ * restore all agree, and nothing is written behind the cache.
++RME BABYFACE PRO DRIVER (PROPRIETARY MODE)
++M:	Ismaïl Bahloul <ismail@ismailbahloul.com>
++L:	linux-sound@vger.kernel.org
++S:	Maintained
++F:	sound/usb/babyfacepro/
++
+ RNBD BLOCK DRIVERS
+ M:	Md. Haris Iqbal <haris.iqbal@ionos.com>
+ M:	Jack Wang <jinpu.wang@ionos.com>
+diff --git a/sound/usb/Kconfig b/sound/usb/Kconfig
+index b4588915e..51772412a 100644
+--- a/sound/usb/Kconfig
++++ b/sound/usb/Kconfig
+@@ -204,6 +204,23 @@ config SND_USB_AUDIO_QMI
+ 	  To compile this driver as a module, choose M here: the module
+ 	  will be called snd-usb-audio-qmi.
+ 
++config SND_USB_BABYFACE_PRO
++	tristate "RME Babyface Pro / Pro FS (proprietary mode)"
++	select SND_PCM
++	help
++	  Say Y here to include support for the RME Babyface Pro and
++	  Babyface Pro FS in their proprietary mode (VID 0x2a39,
++	  PID 0x3fc0).  The two models share the same USB IDs and
++	  descriptors and are handled identically.
++
++	  The proprietary mode streams PCM over interrupt endpoints
++	  (interface 5, ep 0x01/0x82) instead of the class-compliant
++	  isochronous path handled by snd-usb-audio, so this driver is
++	  standalone (snd-usb-caiaq-style interrupt streaming).
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called snd-usb-babyface-pro.
++
+ source "sound/usb/line6/Kconfig"
+ 
+ endif	# SND_USB
+diff --git a/sound/usb/Makefile b/sound/usb/Makefile
+index 2e842dcc7..5a5ef7d88 100644
+--- a/sound/usb/Makefile
++++ b/sound/usb/Makefile
+@@ -36,5 +36,5 @@ obj-$(CONFIG_SND_USB_UA101) += snd-usbmidi-lib.o
+ obj-$(CONFIG_SND_USB_USX2Y) += snd-usbmidi-lib.o
+ obj-$(CONFIG_SND_USB_US122L) += snd-usbmidi-lib.o
+ 
+-obj-$(CONFIG_SND) += misc/ usx2y/ caiaq/ 6fire/ hiface/ bcd2000/ qcom/
++obj-$(CONFIG_SND) += misc/ usx2y/ caiaq/ 6fire/ hiface/ bcd2000/ qcom/ babyfacepro/
+ obj-$(CONFIG_SND_USB_LINE6)	+= line6/
+diff --git a/sound/usb/babyfacepro/Makefile b/sound/usb/babyfacepro/Makefile
+new file mode 100644
+index 000000000..5adc6d474
+--- /dev/null
++++ b/sound/usb/babyfacepro/Makefile
+@@ -0,0 +1,4 @@
++# SPDX-License-Identifier: GPL-2.0-only
++snd-usb-babyface-pro-y := babyfacepro.o
++
++obj-$(CONFIG_SND_USB_BABYFACE_PRO) += snd-usb-babyface-pro.o
+diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/babyfacepro.c
+new file mode 100644
+index 000000000..8b7ca9e9e
+--- /dev/null
++++ b/sound/usb/babyfacepro/babyfacepro.c
+@@ -0,0 +1,1685 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * RME Babyface Pro / Pro FS - proprietary-mode USB audio driver
 + *
-+ * The cells are linear (0x16a0 = 0 dB), so the trim is the master
-+ * curve's gain over its 0 dB.  A fader near its top with a positive
-+ * trim is clamped to the fader's top, so that pair's balance can shift
-+ * there.
++ * Core driver: USB vendor requests + cold init, interrupt-URB PCM
++ * streaming, and the card lifecycle (probe/disconnect/module entry).
++ *
++ * See babyfacepro.h for the shared device state and register map.
 + */
-+static u16 bf_mono_cell(struct snd_usb_babyface *chip, int out, int src,
-+			u16 level, bool left)
++#include <linux/delay.h>
++#include <linux/math64.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/rcupdate.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/unaligned.h>
++#include <linux/usb.h>
++#include <linux/workqueue.h>
++#include <sound/core.h>
++#include <sound/initval.h>
++#include <sound/pcm.h>
++
++#include "babyfacepro.h"
++
++/* rate = family_base << (alt - 1): three rate families (32k / 44.1k /
++ * 48k), three interface speeds.  Measured on hardware, all nine rates,
++ * through the family register alone (2026-09-16).
++ *
++ * 64 kHz is the 32 kHz family at x2, not a 64 kHz base at x1.  Both clock
++ * 64 kHz at pitch 0, but a 64 kHz base on alt 1 needs 64000 x 56 B =
++ * 3584 kB/s, which is exactly alt 1's 448-byte packet ceiling: any
++ * positive varispeed then runs off the end of the bus, and the device
++ * delivers the mirrored rate instead (asked +5 %, got -5 %).  At x2 the
++ * frame is 40 B, so the same 64 kHz costs 2560 kB/s against a 5120 kB/s
++ * ceiling.  Same reasoning puts 128 kHz on alt 3 rather than alt 2.
++ */
++static const struct bf_rate bf_rates[] = {
++	{  32000, BF_ALT_1, 56,  8 },
++	{  44100, BF_ALT_1, 56,  8 },
++	{  48000, BF_ALT_1, 56,  8 },
++	{  64000, BF_ALT_2, 40, 16 },
++	{  88200, BF_ALT_2, 40, 16 },
++	{  96000, BF_ALT_2, 40, 16 },
++	{ 128000, BF_ALT_3, 32, 32 },
++	{ 176400, BF_ALT_3, 32, 32 },
++	{ 192000, BF_ALT_3, 32, 32 },
++};
++
++static const unsigned int bf_rate_list[ARRAY_SIZE(bf_rates)] = {
++	32000, 44100, 48000, 64000, 88200,
++	96000, 128000, 176400, 192000,
++};
++
++const struct snd_pcm_hw_constraint_list bf_rates_constraint = {
++	.count = ARRAY_SIZE(bf_rate_list),
++	.list = bf_rate_list,
++	.mask = 0,
++};
++
++const struct bf_rate *bf_rate_lookup(unsigned int rate)
 +{
-+	u32 v = level;
-+
-+	if (src >= BF_SRC_STEREO)
-+		return level;
-+	if (chip->trim[src]) {
-+		v = (v * bf_master_16bit(chip->trim[src] * 2) +
-+		     BF_MASTER_0DB / 2) / BF_MASTER_0DB;
-+		v = min_t(u32, v, BF_FADER_TOP);
-+	}
-+	if (left && chip->phase[src] && v)
-+		v = (u16)~v;
-+	return (u16)v;
-+}
-+
- /* Write a crosspoint slot on the wire: the pair's block of the map, see
-  * BF_REG_XPOINT_BASE_L.
-  *
-@@ -470,10 +504,14 @@ int bf_xpoint_write(struct snd_usb_babyface *chip, int out, int src,
- 	u16 base_r = BF_REG_XPOINT_BASE_R + BF_REG_XPOINT_STRIDE * out;
- 	int ret;
- 
--	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT, l, base_l + s->idx_l);
-+	ret = bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+			      bf_mono_cell(chip, out, src, l, true),
-+			      base_l + s->idx_l);
- 	if (ret < 0)
- 		return ret;
--	return bf_vendor_write(chip, BF_REQ_CROSSPOINT, r, base_r + s->idx_r);
-+	return bf_vendor_write(chip, BF_REQ_CROSSPOINT,
-+			       bf_mono_cell(chip, out, src, r, false),
-+			       base_r + s->idx_r);
- }
- 
- static int bf_xpoint_info(struct snd_kcontrol *kctl,
-@@ -624,3 +662,605 @@ int babyface_create_masters(struct snd_usb_babyface *chip)
- 
- 	return 0;
- }
-+
-+int bf_preamp_state_write(struct snd_usb_babyface *chip)
-+{
-+	int ret;
-+
-+	ret = bf_vendor_write(chip, BF_REQ_PREAMP, chip->preamp, BF_REG_PREAMP);
-+	if (ret < 0)
-+		return ret;
-+	/* Boost's 0x21 commit value (0x0003) is NOT a persisted register
-+	 * bit - PROTOCOL.md's "Ref level" section found it only in the
-+	 * one-shot 0x21 value alongside the 0x17 state write, so it has
-+	 * to be re-sent alongside EVERY preamp write (phantom/PAD toggles
-+	 * included), or Boost would silently degrade to plain -10dBV the
-+	 * next time anything else touches this shared byte.
-+	 */
-+	u16 boost = 0;
 +	int i;
 +
-+	for (i = 0; i < 2; i++)
-+		if (chip->ref_level[i] == BF_REF_LEVEL_BOOST)
-+			boost |= BIT(i);
-+	return bf_vendor_write(chip, BF_REQ_PREAMP_COMMIT, boost, 0x0000);
++	for (i = 0; i < ARRAY_SIZE(bf_rates); i++)
++		if (bf_rates[i].rate == rate)
++			return &bf_rates[i];
++	return NULL;
 +}
 +
-+/* Phase (polarity) invert (AN1-4 only, PROTOCOL.md "Phase toggle",
-+ * hardware-verified 2026-08-23): NEGATE (bitwise NOT, not two's
-+ * complement) the L crosspoint register on every output pair's block.
-+ * `chip->xpoint[out][mic][0]` keeps the PLAIN value the user set - only
-+ * the value WRITTEN to hardware is negated (bf_mono_cell) - so the
-+ * crosspoint control's readback still reports the real fader position.
-+ *
-+ * The negation lives in the crosspoint write path, so a later fader or
-+ * panel-wheel write on the same slot keeps it (it used to write the
-+ * plain value and silently un-invert phase until the next toggle).
-+ * This sets the flag and rewrites the input's cells from the cache.
-+ */
-+/* The input's cells in every output's mix, from the cache. */
-+static int bf_phase_write(struct snd_usb_babyface *chip, int mic)
++unsigned int bf_rate_family(const struct bf_rate *r)
 +{
-+	int out, ret;
++	switch (r->rate >> (r->alt - 1)) {
++	case 32000:
++		return 0;
++	case 44100:
++		return 1;
++	default:
++		return 2;
++	}
++}
 +
-+	for (out = 0; out < 6; out++) {
-+		ret = bf_xpoint_write(chip, out, mic, chip->xpoint[out][mic][0],
-+				      chip->xpoint[out][mic][1]);
++/* Timeout for every vendor control transfer (ms). */
++#define BF_CTL_TIMEOUT		1000
++
++int bf_vendor_write(struct snd_usb_babyface *chip, u8 req, u16 val, u16 idx)
++{
++	return usb_control_msg_send(chip->dev, 0, req,
++				    USB_DIR_OUT | USB_TYPE_VENDOR |
++				    USB_RECIP_DEVICE,
++				    val, idx, NULL, 0, BF_CTL_TIMEOUT, GFP_KERNEL);
++}
++
++int bf_vendor_read(struct snd_usb_babyface *chip, u8 req, u16 idx, u8 *buf)
++{
++	return usb_control_msg_recv(chip->dev, 0, req,
++				    USB_DIR_IN | USB_TYPE_VENDOR |
++				    USB_RECIP_DEVICE,
++				    0, idx, buf, 4, BF_CTL_TIMEOUT, GFP_KERNEL);
++}
++
++/* Sends the BF_REG_KEEPALIVE_SETTINGS word (PROTOCOL.md: "keepalive
++ * 0x10 0x05CF wVal = host settings-state register" - a single shared
++ * word, not independent per-setting writes).  The clock source is
++ * Internal.
++ */
++int bf_settings_write(struct snd_usb_babyface *chip)
++{
++	return bf_vendor_write(chip, BF_REQ_KEEPALIVE, BF_SETTINGS_CLOCK_INTERNAL,
++			       BF_REG_KEEPALIVE_SETTINGS);
++}
++
++/* Set the sample rate: the family register.  The firmware derives its
++ * own DDS word from it; SET_INTERFACE(5, alt) (done in hw_params) is the
++ * x1/x2/x4 speed.  This is exactly what the RME Windows driver sends on
++ * a rate change (USBPcap, 2026-09-14, all fourteen changes): the family,
++ * then the settings word, nothing else.  Measured on this driver's
++ * target hardware for all nine rates with no quad in play (2026-09-16),
++ * and to -1 ppm at 44.1 kHz against an NTP-disciplined clock.
++ *
++ * An earlier version of this branch had this register and measured it as
++ * dead.  It was not: bf_cold_init()'s 0x0021 -> 0x05ff write is this
++ * same register (0x05ff = 0x05cf | 0x0030) hardcoded to the 48 kHz
++ * family, and it followed the write.  See bf_cold_init().
++ */
++int bf_clock_write(struct snd_usb_babyface *chip)
++{
++	const struct bf_rate *r = bf_rate_lookup(chip->rate);
++	int ret;
++
++	if (!r)
++		return -EINVAL;
++	ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE,
++			      bf_rate_family(r) << 4, BF_REG_RATE_FAMILY);
++	if (ret < 0)
++		return ret;
++	return bf_settings_write(chip);
++}
++
++/* Varispeed: the 0x1B DDS quad.  It is a pitch RATIO applied on top of
++ * the family rate, not a clock, so it carries no base rate and is the
++ * same four words at every sample rate (measured 2026-09-16: a 48 kHz
++ * quad over the 44.1 kHz family gives 44.1 kHz; the same quad at +5 %
++ * gives 46305).  It is sticky: the device keeps the last ratio across
++ * family writes, so pitch 0 must send the x1.0 quad rather than nothing.
++ *
++ * Only bank 2 is read on the Babyface Pro (one bank at a time swapped
++ * between two quads: only bank 2 moved the clock).  It is the ratio's
++ * period as a 24-bit word, 1.0 = 2^14 x 25 MHz / 48000 = 8533333.33, and
++ * the firmware's constant is exact: sent exact it measures -1 ppm, sent
++ * as RME's own Q16-truncated word (0x8234d3) it measures +14 ppm.  So
++ * bank 2 is computed exactly.  Banks 0, 1 and 3 are sent as the RME
++ * host software computes them - bank 0 the x1.0 period 12800000 scaled
++ * by the pitch, banks 1 and 3 that value times fixed Q16 constants
++ * (0xb9c2, 0xa3d7), truncated - so that a unit which reads a different
++ * bank (the FS is not measured) sees exactly what Windows gives it.
++ * Together this reproduces the cold-plug capture's quad at pitch 0 in
++ * banks 0, 1 and 3, and improves on it in bank 2.
++ *
++ * Every quad must be followed by the settings keepalive or it does not
++ * apply.  pitch is in 0.1 % steps, -50..50.
++ */
++int bf_pitch_write(struct snd_usb_babyface *chip, int pitch)
++{
++	const u64 num0 = 12800000ULL * 1000;		/* bank 0: 12800000 / (1 + p) */
++	const u64 num2 = 409600000000000ULL;		/* bank 2: 4.096e11 * 1000 */
++	u32 den0 = 1000 + pitch;
++	u32 den2 = 48000 * den0;
++	u64 b0 = div_u64(num0 + den0 / 2, den0);
++	u64 b[4];
++	int k, ret;
++
++	b[0] = b0;
++	b[1] = (b0 * 47554) >> 16;
++	b[2] = div_u64(num2 + den2 / 2, den2);
++	b[3] = (b0 * 41943) >> 16;
++
++	for (k = 0; k < 4; k++) {
++		ret = bf_vendor_write(chip, BF_REQ_DDS, (b[k] >> 8) & 0xffff,
++				      ((b[k] & 0xff) << 8) | k);
++		if (ret < 0)
++			return ret;
++	}
++	return bf_settings_write(chip);
++}
++
++/* The cold-start init (cap_coldplug.pcap), verbatim from the user-space
++ * reference (protocol::streaming_init).  Run at probe, where the
++ * device state is unknown; a session start does not need it (see
++ * babyface_stream_start()).
++ */
++int bf_cold_init(struct snd_usb_babyface *chip)
++{
++	const struct bf_rate *r;
++	int ret, i;
++
++	for (i = 0; i <= 0x3d; i++) {
++		if (i == 0x1e || i == 0x1f)
++			continue;
++		ret = bf_vendor_write(chip, BF_REQ_REG_CLEAR, 0x0000, i);
++		if (ret < 0)
++			return ret;
++	}
++	/* The varispeed quad, where the coldplug capture sends its x1.0
++	 * quad.  At pitch 0 banks 0, 1 and 3 match the capture; bank 2 is
++	 * the exact ratio (see bf_pitch_write).
++	 */
++	ret = bf_pitch_write(chip, chip->pitch);
++	if (ret < 0)
++		return ret;
++	/* 0x1C status - the hardware-validated reference (protocol::
++	 * streaming_init) sends it as an OUT write; Windows reads it.
++	 * Both are tolerated; match the validated path.
++	 */
++	ret = bf_vendor_write(chip, BF_REQ_STATUS_2, 0x0000, 0x0000);
++	if (ret < 0)
++		return ret;
++	/* The settings word and the family register in one write (0x05ff =
++	 * 0x05cf | 0x0030).  The coldplug capture hardcodes 0x0021 here:
++	 * family 48 kHz, clock internal.  Sent for the rate actually in use,
++	 * this IS the rate write; hardcoded, it was the thing that reset every
++	 * earlier family write to 48 kHz.
++	 */
++	r = bf_rate_lookup(chip->rate);
++	if (!r)
++		return -EINVAL;
++	ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE,
++			      (bf_rate_family(r) << 4) | BF_SETTINGS_CLOCK_INTERNAL,
++			      BF_REG_KEEPALIVE_INIT);
++	if (ret < 0)
++		return ret;
++	/* 0x17 wIdx=0x0000 does NOT touch the preamp state (0x003F). */
++	ret = bf_vendor_write(chip, BF_REQ_PREAMP, 0x000c, 0x0000);
++	if (ret < 0)
++		return ret;
++	ret = bf_vendor_write(chip, BF_REQ_PREAMP_COMMIT, 0x0000, 0x0000);
++	if (ret < 0)
++		return ret;
++	for (i = 0; i < 2; i++) {
++		ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE, 0x0000, 0x3000);
++		if (ret < 0)
++			return ret;
++	}
++	for (i = 0; i < 3; i++) {
++		ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE, 0x0800, 0x0800);
 +		if (ret < 0)
 +			return ret;
 +	}
 +	return 0;
 +}
 +
-+int bf_phase_apply(struct snd_usb_babyface *chip, int mic, bool invert)
++static bool babyface_capture_copy(struct snd_usb_babyface *chip,
++				  struct snd_pcm_substream *subs,
++				  const u8 *data, unsigned int frames)
 +{
-+	bool was = chip->phase[mic];
++	struct snd_pcm_runtime *rt = subs->runtime;
++	unsigned int buf_frames = rt->buffer_size;
++	unsigned int words = chip->frame_bytes / 4;
++	unsigned int chans = rt->channels;
++	unsigned int copy = min(chans, words) * 4;
++	unsigned int pos, f;
++	unsigned long new_period;
++	bool crossed = false;
++	u8 *dst;
++
++	guard(spinlock)(&chip->lock);
++	pos = chip->hw_ptr[SNDRV_PCM_STREAM_CAPTURE] % buf_frames;
++	for (f = 0; f < frames; f++) {
++		dst = rt->dma_area + frames_to_bytes(rt, pos);
++		/* The frame carries the device's own order: AN1-4, AS1/2,
++		 * then ADAT3-8 (AS1/2 is the first optical pair, so it is
++		 * ADAT 1/2 when the input receives ADAT and S/PDIF when it
++		 * receives S/PDIF).  The PCM follows it one-to-one, so a
++		 * channel is word i and the device order is what an
++		 * application sees.  Confirmed live on 2026-10-17 with the
++		 * device's own loopback: a tone on the AS1/2 output bus
++		 * appeared on words 4/5.  Each word is a 24-bit sample in
++		 * bits 31-8, which is S32_LE with 24 msbits, so the words go
++		 * over as they are.  At 96/192 kHz the frame has fewer words
++		 * (10/8); the channels past them read as zero.
++		 */
++		memcpy(dst, data + f * chip->frame_bytes, copy);
++		if (chans > words)
++			memset(dst + copy, 0, (chans - words) * 4);
++		pos++;
++		if (pos >= buf_frames)
++			pos = 0;
++	}
++	chip->hw_ptr[SNDRV_PCM_STREAM_CAPTURE] += frames;
++	new_period = chip->hw_ptr[SNDRV_PCM_STREAM_CAPTURE] / rt->period_size;
++	if (new_period != chip->prev_period[SNDRV_PCM_STREAM_CAPTURE]) {
++		chip->prev_period[SNDRV_PCM_STREAM_CAPTURE] = new_period;
++		crossed = true;
++	}
++
++	return crossed;
++}
++
++static bool babyface_playback_copy(struct snd_usb_babyface *chip,
++				   struct snd_pcm_substream *subs,
++				   u8 *data, unsigned int frames)
++{
++	struct snd_pcm_runtime *rt = subs->runtime;
++	unsigned int buf_frames = rt->buffer_size;
++	unsigned int words = chip->frame_bytes / 4;
++	unsigned int chans = rt->channels;
++	unsigned int copy = min(chans, words) * 4;
++	unsigned int pos, f;
++	unsigned long new_period;
++	bool crossed = false;
++	const u8 *src;
++
++	guard(spinlock)(&chip->lock);
++	/* Copy the ring as it is and move the pointer on by the whole URB,
++	 * as a DMA engine reading the buffer would: the device plays every
++	 * frame of the URB.  Whether the application has written them is
++	 * the PCM core's business.  It stops the stream on an underrun when
++	 * the pointer passes appl_ptr, and an application that lets the
++	 * stream run free (a stop threshold at the boundary, as dmix sets
++	 * on the hardware PCM it opens) relies on the pointer moving with
++	 * the device.
++	 */
++	pos = chip->hw_ptr[SNDRV_PCM_STREAM_PLAYBACK] % buf_frames;
++	for (f = 0; f < frames; f++) {
++		u8 *frame = data + f * chip->frame_bytes;
++
++		src = rt->dma_area + frames_to_bytes(rt, pos);
++		/* App ch n feeds the device word n (PB1-6 = words 0-11);
++		 * words 12/13 stay zero.  The app's 24 valid bits are already
++		 * left-justified (bits 31-8), so the words go over as they
++		 * are.  At 96/192 kHz the frame is shorter - the extra app
++		 * channels are dropped.
++		 */
++		memcpy(frame, src, copy);
++		memset(frame + copy, 0, words * 4 - copy);
++		pos++;
++		if (pos >= buf_frames)
++			pos = 0;
++	}
++	chip->hw_ptr[SNDRV_PCM_STREAM_PLAYBACK] += frames;
++	new_period = chip->hw_ptr[SNDRV_PCM_STREAM_PLAYBACK] / rt->period_size;
++	if (new_period != chip->prev_period[SNDRV_PCM_STREAM_PLAYBACK]) {
++		chip->prev_period[SNDRV_PCM_STREAM_PLAYBACK] = new_period;
++		crossed = true;
++	}
++
++	return crossed;
++}
++
++/* Count a bad URB.  Once BF_URB_ERR_STOP of them are in a row, queue
++ * stream_work to stop the session and return true: the URB must not be
++ * resubmitted.  Some host controllers fail a URB on a broken endpoint
++ * at once, without waiting for the bus, and a handler that resubmits
++ * regardless can then spin in interrupt context until the work runs.
++ */
++static bool babyface_urb_error(struct snd_usb_babyface *chip)
++{
++	if (atomic_inc_return(&chip->urb_err) < BF_URB_ERR_STOP)
++		return false;
++	schedule_work(&chip->stream_work);
++	return true;
++}
++
++/* A good URB ends a run of errors - unless the run has already reached
++ * BF_URB_ERR_STOP.  The URBs that got it there were not resubmitted, so
++ * the count has to stand until stream_work has seen it; clearing it
++ * here would leave the session running on fewer and fewer URBs.
++ */
++static void babyface_urb_ok(struct snd_usb_babyface *chip)
++{
++	int err = atomic_read(&chip->urb_err);
++
++	while (err && err < BF_URB_ERR_STOP &&
++	       !atomic_try_cmpxchg(&chip->urb_err, &err, 0))
++		;
++}
++
++/* A URB that cannot be resubmitted leaves the queue for good.  Later
++ * good completions clear chip->urb_err, so waiting for a run of errors
++ * can leave the session running on fewer and fewer URBs, or on none at
++ * all when urbs_active is 2.  Treat it as fatal at once.
++ */
++static void babyface_urb_resubmit_failed(struct snd_usb_babyface *chip)
++{
++	atomic_set(&chip->urb_err, BF_URB_ERR_STOP);
++	schedule_work(&chip->stream_work);
++}
++
++/* An OUT URB that is not resubmitted leaves the queue. */
++static void bf_out_lost(struct snd_usb_babyface *chip)
++{
++	guard(spinlock_irqsave)(&chip->lock);
++	if (chip->out_inflight)
++		chip->out_inflight--;
++}
++
++/* The frames of a completed IN URB go to the capture substream if it
++ * runs; true when that crossed a period boundary.
++ */
++static bool babyface_capture_urb(struct snd_usb_babyface *chip,
++				 struct snd_pcm_substream *subs,
++				 struct urb *urb)
++{
++	unsigned int frames;
++
++	guard(pcm_stream_lock_irqsave)(subs);
++	if (!snd_pcm_running(subs))
++		return false;
++	frames = urb->actual_length / chip->frame_bytes;
++	if (!frames)
++		return false;
++	return babyface_capture_copy(chip, subs, urb->transfer_buffer, frames);
++}
++
++/* The playback substream, if it runs, fills a completed OUT URB: *fed
++ * says whether it did, and the return value whether that crossed a
++ * period boundary.
++ */
++static bool babyface_playback_urb(struct snd_usb_babyface *chip,
++				  struct snd_pcm_substream *subs,
++				  struct urb *urb, bool *fed)
++{
++	guard(pcm_stream_lock_irqsave)(subs);
++	if (!snd_pcm_running(subs))
++		return false;
++	*fed = true;
++	return babyface_playback_copy(chip, subs, urb->transfer_buffer,
++				      urb->transfer_buffer_length /
++				      chip->frame_bytes);
++}
++
++static void babyface_complete_in(struct urb *urb)
++{
++	struct snd_usb_babyface *chip = urb->context;
++	struct snd_pcm_substream *subs;
 +	int ret;
 +
-+	chip->phase[mic] = invert;
-+	ret = bf_phase_write(chip, mic);
-+	if (ret < 0) {
-+		/* Back to the old polarity, on the wire too as far as it
-+		 * goes: a write may have landed before the one that failed.
-+		 */
-+		chip->phase[mic] = was;
-+		bf_phase_write(chip, mic);
++	if (urb->status < 0) {
++		if (urb->status == -ESHUTDOWN || urb->status == -ENOENT ||
++		    urb->status == -ECONNRESET || urb->status == -ENODEV)
++			return;		/* killed, or the device is gone */
++		dev_dbg_ratelimited(&chip->dev->dev, "IN urb status %d\n",
++				    urb->status);
++		if (babyface_urb_error(chip))
++			return;
++		goto resubmit;
 +	}
-+	return ret;
-+}
++	babyface_urb_ok(chip);
++	scoped_guard(spinlock_irqsave, &chip->lock)
++		chip->in_done = ktime_get();
 +
-+static int bf_phase_get(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int mic = kctl->private_value;
-+
-+	ucontrol->value.integer.value[0] = chip->phase[mic];
-+	return 0;
-+}
-+
-+static int bf_phase_put(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int mic = kctl->private_value;
-+	bool invert = ucontrol->value.integer.value[0];
-+	int ret = 0;
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (invert == chip->phase[mic])
-+		return 0;
-+	ret = bf_phase_apply(chip, mic, invert);
-+	if (ret < 0)
-+		return ret;
-+	return 1;
-+}
-+
-+/* Stereo split: a state for the mixer applications, nothing on the wire.
-+ *
-+ * TotalMix FX writes no AN1/2 crosspoint when a playback pair is split or
-+ * joined again (usbmon, 2026-12-01, pair at -26.6 dB in AN1/2, width
-+ * +1.00): a joined pair and the same pair split into a hard-left and a
-+ * hard-right mono strip feed AN1/2 the same cells, left channel to the
-+ * left output, right channel to the right one, at the same level.  Only
-+ * the fader moves after the split are per channel.
-+ *
-+ * This used to write 0x2000 for the left channel and 0x0000 for the
-+ * right one into AN1/2: a pair turned down or muted there jumped to 0 dB
-+ * on its left side, and its right side went silent.
-+ *
-+ * Not measured: a pair split while its width is not +1.00.  The cached
-+ * width keeps applying.
-+ */
-+static int bf_split_get(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int pb = kctl->private_value;
-+
-+	ucontrol->value.integer.value[0] = chip->split[pb];
-+	return 0;
-+}
-+
-+static int bf_split_put(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int pb = kctl->private_value;
-+	bool split = ucontrol->value.integer.value[0];
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (split == chip->split[pb])
-+		return 0;
-+	chip->split[pb] = split;
-+	return 1;
-+}
-+
-+/* Input Trim (T button, AN1-4): PROTOCOL.md "Trim (T)" (cap_trim*.pcap,
-+ * hardware-verified) - the analog input's own gain-trim, applied through
-+ * the crosspoint registers (there is no separate trim register).  The
-+ * captures pin TotalMix's value for a cell as fader x trim
-+ * (`standard_raw`), and note that the DSP applies the trim globally while
-+ * TotalMix re-emits only the selected submix.  So the driver scales the
-+ * pair's cached levels in every output's mix (`bf_mono_cell`) and
-+ * rewrites both channels' cells from the cache; `mic` may be either
-+ * channel of the pair, and the base is derived (`mic & ~1`).  The FX
-+ * send is left as it is.
-+ *
-+ * It used to write the trim alone, on the MASTER curve (0x2000 = 0 dB),
-+ * into the pair's four AN1/2-block cells: that replaced the faders
-+ * instead of scaling them, behind the crosspoint cache.  A trim of -6
-+ * wrote 0x1000, putting both inputs into AN1/2 at -3 dB on the mono
-+ * curve with their faders down, and a trim of 0 wrote 0x2000 (+3 dB).
-+ *
-+ * Trim is one value per pair, as TotalMix's linked strips write it, but
-+ * is exposed as 2 per-channel ALSA controls, one per input strip.
-+ * `bf_trim_put` keeps the pair's two entries equal and notifies the
-+ * sibling control, so the cache never claims a split the strips don't
-+ * have.
-+ */
-+int bf_trim_apply(struct snd_usb_babyface *chip, int mic)
-+{
-+	int base = mic & ~1;
-+	int out, src, ret;
-+
-+	for (out = 0; out < 6; out++) {
-+		for (src = base; src <= base + 1; src++) {
-+			ret = bf_xpoint_write(chip, out, src,
-+					      chip->xpoint[out][src][0],
-+					      chip->xpoint[out][src][1]);
-+			if (ret < 0)
-+				return ret;
-+		}
-+	}
-+	return 0;
-+}
-+
-+/* Trim's control value is dB as well, -65..+6. */
-+static const DECLARE_TLV_DB_SCALE(bf_trim_tlv, -6500, 100, 0);
-+
-+static int bf_trim_info(struct snd_kcontrol *kctl, struct snd_ctl_elem_info *uinfo)
-+{
-+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
-+	uinfo->count = 1;
-+	uinfo->value.integer.min = -65;
-+	uinfo->value.integer.max = 6;
-+	uinfo->value.integer.step = 1;
-+	return 0;
-+}
-+
-+static int bf_trim_get(struct snd_kcontrol *kctl, struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int mic = kctl->private_value;
-+
-+	ucontrol->value.integer.value[0] = chip->trim[mic];
-+	return 0;
-+}
-+
-+static int bf_trim_put(struct snd_kcontrol *kctl, struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int mic = kctl->private_value;
-+	int sib = mic ^ 1;
-+	long db = ucontrol->value.integer.value[0];
-+	int ret = 0;
-+
-+	if (db < -65 || db > 6)
-+		return -EINVAL;
-+
-+	scoped_guard(mutex, &chip->mutex) {
-+		int old = chip->trim[mic];
-+
-+		if (chip->shutdown)
-+			return -ENODEV;
-+		if (db == old)
-+			return 0;
-+		/* One value per pair, so both channels of the pair change:
-+		 * mirror the cache and tell user space about the sibling
-+		 * control.  Set first, since the write reads it.
-+		 */
-+		chip->trim[mic] = db;
-+		chip->trim[sib] = db;
-+		ret = bf_trim_apply(chip, mic);
-+		if (ret < 0) {
-+			/* Back to the old trim, on the wire too as far as
-+			 * it goes: a write may have landed before the one
-+			 * that failed.
-+			 */
-+			chip->trim[mic] = old;
-+			chip->trim[sib] = old;
-+			bf_trim_apply(chip, mic);
-+			return ret;
-+		}
-+		ret = 1;
-+	}
-+	if (ret == 1 && chip->trim_kctl[sib])
-+		snd_ctl_notify(chip->card, SNDRV_CTL_EVENT_MASK_VALUE,
-+			       &chip->trim_kctl[sib]->id);
-+	return ret;
-+}
-+
-+/* Phase, stereo split and input trim - registered together since all
-+ * three are per-input-strip controls layered on the same AN1/2 monitor
-+ * bus crosspoint registers the matrix in babyface_create_xpoints()
-+ * already created controls for.
-+ */
-+int babyface_create_trim(struct snd_usb_babyface *chip)
-+{
-+	struct snd_kcontrol *kctl;
-+	int src, err;
-+
-+	for (src = 0; src < 4; src++) {
-+		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Phase Switch",
-+			.index = src,
-+			.info = snd_ctl_boolean_mono_info,
-+			.get = bf_phase_get,
-+			.put = bf_phase_put,
-+			.private_value = src,
-+		}, chip);
-+		if (!kctl)
-+			return -ENOMEM;
-+		strscpy(kctl->id.name, bf_sources[src].name, sizeof(kctl->id.name));
-+		strlcat(kctl->id.name, " Phase Switch", sizeof(kctl->id.name));
-+		err = snd_ctl_add(chip->card, kctl);
-+		if (err < 0)
-+			return err;
-+	}
-+
-+	for (src = 0; src < 6; src++) {
-+		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Stereo Split Switch",
-+			.index = src,
-+			.info = snd_ctl_boolean_mono_info,
-+			.get = bf_split_get,
-+			.put = bf_split_put,
-+			.private_value = src,
-+		}, chip);
-+		if (!kctl)
-+			return -ENOMEM;
-+		strscpy(kctl->id.name, bf_sources[8 + src].name, sizeof(kctl->id.name));
-+		strlcat(kctl->id.name, " Stereo Split Switch", sizeof(kctl->id.name));
-+		err = snd_ctl_add(chip->card, kctl);
-+		if (err < 0)
-+			return err;
-+	}
-+
-+	for (src = 0; src < 4; src++) {
-+		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Trim Volume",
-+			.index = src,
-+			.access = SNDRV_CTL_ELEM_ACCESS_READWRITE |
-+				  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
-+			.info = bf_trim_info,
-+			.get = bf_trim_get,
-+			.put = bf_trim_put,
-+			.tlv.p = bf_trim_tlv,
-+			.private_value = src,
-+		}, chip);
-+		if (!kctl)
-+			return -ENOMEM;
-+		strscpy(kctl->id.name, bf_sources[src].name, sizeof(kctl->id.name));
-+		strlcat(kctl->id.name, " Trim Volume", sizeof(kctl->id.name));
-+		err = snd_ctl_add(chip->card, kctl);
-+		if (err < 0)
-+			return err;
-+		chip->trim_kctl[src] = kctl;
-+	}
-+	return 0;
-+}
-+
-+static int bf_phantom_get(struct snd_kcontrol *kctl,
-+			  struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+
-+	ucontrol->value.integer.value[0] =
-+		!!(chip->preamp & kctl->private_value);
-+	return 0;
-+}
-+
-+static int bf_phantom_put(struct snd_kcontrol *kctl,
-+			  struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	u16 bit = kctl->private_value;
-+	bool on = ucontrol->value.integer.value[0];
-+	bool cur;
-+	u16 old;
-+	int ret = 0;
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	cur = !!(chip->preamp & bit);
-+	old = chip->preamp;
-+	/* Send the state even when the cache already agrees: the cache can
-+	 * be stale (the unit's 48V can go off without the driver knowing,
-+	 * seen after switching a stereo-linked pair one mic at a time), and
-+	 * skipping the write then swallowed the request until the unit was
-+	 * reset. The preamp state write is idempotent.
++	/* The session outlives a substream that is closed while the other
++	 * direction still runs: close() waits out this RCU section.
 +	 */
-+	chip->preamp = on ? (chip->preamp | bit) : (chip->preamp & ~bit);
-+	ret = bf_preamp_state_write(chip);
-+	if (ret < 0) {
-+		/* Do not leave the cache claiming a state the device
-+		 * never took.
-+		 */
-+		chip->preamp = old;
-+		return ret;
++	scoped_guard(rcu) {
++		subs = rcu_dereference(chip->subs[SNDRV_PCM_STREAM_CAPTURE]);
++		if (subs && babyface_capture_urb(chip, subs, urb))
++			snd_pcm_period_elapsed(subs);
 +	}
-+	return on != cur;
++resubmit:
++	/* The session is being stopped: babyface_stream_kill() clears
++	 * ->streaming before it kills the URBs.  A resubmit now would only
++	 * fail against the kill and be counted as a stream error.
++	 */
++	if (!READ_ONCE(chip->streaming))
++		return;
++	ret = usb_submit_urb(urb, GFP_ATOMIC);
++	if (ret < 0) {
++		dev_err_ratelimited(&chip->dev->dev,
++				    "IN resubmit failed: %d\n", ret);
++		babyface_urb_resubmit_failed(chip);
++	}
 +}
 +
-+/* Ref Level (Instr 3/4) - see the constants' own comment in the
-+ * header.  One 3-state value per input: item[0] is IN3, item[1] IN4.
++static void babyface_complete_out(struct urb *urb)
++{
++	struct snd_usb_babyface *chip = urb->context;
++	struct snd_pcm_substream *subs;
++	bool fed = false;
++	int ret;
++
++	if (urb->status < 0) {
++		if (urb->status == -ESHUTDOWN || urb->status == -ENOENT ||
++		    urb->status == -ECONNRESET || urb->status == -ENODEV)
++			return;		/* killed, or the device is gone */
++		dev_dbg_ratelimited(&chip->dev->dev, "OUT urb status %d\n",
++				    urb->status);
++		if (babyface_urb_error(chip)) {
++			bf_out_lost(chip);
++			return;
++		}
++		goto resubmit;
++	}
++	babyface_urb_ok(chip);
++
++	scoped_guard(rcu) {
++		subs = rcu_dereference(chip->subs[SNDRV_PCM_STREAM_PLAYBACK]);
++		if (subs && babyface_playback_urb(chip, subs, urb, &fed))
++			snd_pcm_period_elapsed(subs);
++	}
++	/* Nothing playing (no substream, or one that is set up but stopped,
++	 * e.g. between an xrun and the restart): send silence, not the
++	 * audio this URB carried last time round.
++	 */
++	if (!fed)
++		memset(urb->transfer_buffer, 0, urb->transfer_buffer_length);
++resubmit:
++	/* The session is being stopped: babyface_stream_kill() clears
++	 * ->streaming before it kills the URBs.  A resubmit now would only
++	 * fail against the kill and be counted as a stream error.
++	 */
++	if (!READ_ONCE(chip->streaming))
++		return;
++	ret = usb_submit_urb(urb, GFP_ATOMIC);
++	if (ret < 0) {
++		dev_err_ratelimited(&chip->dev->dev,
++				    "OUT resubmit failed: %d\n", ret);
++		bf_out_lost(chip);
++		babyface_urb_resubmit_failed(chip);
++	}
++}
++
++void babyface_stream_kill(struct snd_usb_babyface *chip)
++{
++	int i;
++
++	/* Clear the flag before the kills, not after.  The completion
++	 * handlers test it before resubmitting, so a URB that completes
++	 * while this loop runs retires instead of resubmitting into its
++	 * own kill, which fails with -EPERM and counts towards
++	 * stream_work.
++	 */
++	WRITE_ONCE(chip->streaming, false);
++	for (i = 0; i < chip->nurbs; i++) {
++		usb_kill_urb(chip->urbs_in[i]);
++		usb_kill_urb(chip->urbs_out[i]);
++	}
++	chip->stream_stopped = ktime_get();
++}
++
++/* Stop both PCM substreams (if running) so apps blocked in read/write
++ * wake with a clean error: XRUN for a recoverable stream error, or
++ * DISCONNECTED when the card is going away.
++ *
++ * Call this after babyface_stream_kill(), not before: trigger START tests
++ * ->streaming under the stream lock taken here, so with the flag already
++ * clear a START either fails with -EPIPE or has finished and is stopped
++ * below.  The other way round it can slip in between and leave a substream
++ * running on a session that is gone.
 + */
-+static const char *const bf_reflevel_texts[] = {
-+	"+4dBu", "-10dBV", "Boost", NULL
-+};
-+
-+static int bf_reflevel_info(struct snd_kcontrol *kctl,
-+			    struct snd_ctl_elem_info *uinfo)
++void babyface_pcm_stop_both(struct snd_usb_babyface *chip, snd_pcm_state_t state)
 +{
-+	return snd_ctl_enum_info(uinfo, 2, 3, bf_reflevel_texts);
++	int s;
++
++	/* close() waits out this RCU section, as for the URB handlers. */
++	guard(rcu)();
++	for (s = 0; s < 2; s++) {
++		struct snd_pcm_substream *subs = rcu_dereference(chip->subs[s]);
++
++		if (!subs)
++			continue;
++		guard(pcm_stream_lock_irqsave)(subs);
++		if (snd_pcm_running(subs))
++			snd_pcm_stop(subs, state);
++	}
 +}
 +
-+static int bf_reflevel_get(struct snd_kcontrol *kctl,
-+			   struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
++/* Stream model (big picture):
++ *
++ * The device has one USB session, shared by both directions.  Its
++ * lifetime follows the substreams' setup, not their triggers - the
++ * same pattern as the FireWire audio drivers:
++ *
++ *  - hw_params counts a substream as a user of the session;
++ *  - prepare starts the session if it is not running: the rate write
++ *    and the session trigger pair, then the interrupt URBs (nurbs in
++ *    each direction) are submitted and the session is armed;
++ *  - trigger START/STOP only decides whether the URB handlers move that
++ *    substream's audio.  The URBs keep running either way, carrying
++ *    silence while nothing plays;
++ *  - hw_free drops the user, and the last one stops the session.
++ *
++ * A sound server restarts its streams with prepare + START after every
++ * xrun.  That must not restart the session: PipeWire does not ride
++ * through it, and an already connected client stays silent afterwards.
++ */
 +
-+	ucontrol->value.enumerated.item[0] = chip->ref_level[0];
-+	ucontrol->value.enumerated.item[1] = chip->ref_level[1];
-+	return 0;
-+}
-+
-+static int bf_reflevel_put(struct snd_kcontrol *kctl,
-+			   struct snd_ctl_elem_value *ucontrol)
++/* Start the session.  Caller holds chip->mutex. */
++static int babyface_stream_start(struct snd_usb_babyface *chip)
 +{
-+	static const u16 ref_bit[2] = { BF_PREAMP_REF_IN3, BF_PREAMP_REF_IN4 };
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	unsigned int item[2] = {
-+		ucontrol->value.enumerated.item[0],
-+		ucontrol->value.enumerated.item[1],
-+	};
-+	int old_ref_level[2];
-+	u16 old_preamp;
++	unsigned int urbsize = chip->frame_bytes * chip->urb_frames;
++	s64 since;
 +	int i, ret;
 +
-+	if (item[0] > BF_REF_LEVEL_BOOST || item[1] > BF_REF_LEVEL_BOOST)
-+		return -EINVAL;
-+
-+	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if ((int)item[0] == chip->ref_level[0] &&
-+	    (int)item[1] == chip->ref_level[1])
-+		return 0;
-+	old_preamp = chip->preamp;
-+	memcpy(old_ref_level, chip->ref_level, sizeof(old_ref_level));
-+	for (i = 0; i < 2; i++) {
-+		chip->preamp &= ~ref_bit[i];
-+		if (item[i] == BF_REF_LEVEL_4DBU)
-+			chip->preamp |= ref_bit[i];
-+		chip->ref_level[i] = item[i];
-+	}
-+	ret = bf_preamp_state_write(chip);
-+	if (ret < 0) {
-+		chip->preamp = old_preamp;
-+		memcpy(chip->ref_level, old_ref_level, sizeof(old_ref_level));
-+		return ret;
-+	}
-+	return 1;
-+}
-+
-+/* Gain scales.
-+ *
-+ * The mic preamps (AN1/2) span 0-65 dB in 1 dB steps, carried in a
-+ * packed byte rather than a plain count:
-+ *
-+ *	coarse = min(db / 3, 20)	bits 0-4, 3 dB per step
-+ *	fine   = db - 3 * coarse	bits 5-7, the 0-2 dB remainder
-+ *	value  = (fine << 5) | coarse
-+ *
-+ * Above 60 dB coarse saturates at 20 and fine continues 3, 4, 5, so
-+ * 65 dB is 0xb4.  Decoded from USBPcap captures of TotalMix on
-+ * Windows (bbf-gain2/3/4.pcap, 48 writes, all matching).
-+ *
-+ * Bits 5-7 were previously read as a transaction counter and written
-+ * with a rotating 0x20/0x00/0x40, which both discarded the fine part
-+ * of the setting and applied 0-2 dB of error depending on where the
-+ * rotation happened to be.
-+ *
-+ * The Hi-Z instrument inputs (AN3/4) are not packed: the value is the
-+ * gain in 0.5 dB units, 0-9 dB over 0-18.
-+ */
-+int bf_gain_max_db(int mic)
-+{
-+	return mic < 2 ? BF_GAIN_MAX_DB : 9;
-+}
-+
-+u8 bf_gain_raw(int mic, int db)
-+{
-+	int coarse, fine;
-+
-+	if (mic >= 2)
-+		return db * 2;
-+	coarse = min(db / 3, BF_GAIN_COARSE_MAX);
-+	fine = db - 3 * coarse;
-+	return (u8)((fine << BF_GAIN_FINE_SHIFT) | coarse);
-+}
-+
-+/* The preamp control's value already IS the gain in dB (0..65 for the mic
-+ * inputs, 0..9 for the instrument ones), and the hardware really does
-+ * resolve every one of those steps - bf_gain_raw() packs it into the
-+ * register's coarse and fine fields.
-+ */
-+static const DECLARE_TLV_DB_SCALE(bf_gain_tlv, 0, 100, 0);
-+
-+static int bf_gain_info(struct snd_kcontrol *kctl,
-+			struct snd_ctl_elem_info *uinfo)
-+{
-+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
-+	uinfo->count = 1;
-+	uinfo->value.integer.min = 0;
-+	uinfo->value.integer.max = bf_gain_max_db(kctl->private_value);
-+	uinfo->value.integer.step = 1;
-+	return 0;
-+}
-+
-+static int bf_gain_get(struct snd_kcontrol *kctl,
-+		       struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int mic = kctl->private_value;
-+
-+	/* chip->gain[] tracks the dB; the packed register value is derived
-+	 * at write time (bf_gain_raw).
++	/* A session triggered right after the previous one stopped starts
++	 * with the outputs silent: give the device BF_SESSION_GAP_MS.
++	 * Only a stop followed at once by a new setup waits (an application
++	 * restarting, a probe opening the device repeatedly).
 +	 */
-+	ucontrol->value.integer.value[0] = chip->gain[mic];
++	since = ktime_ms_delta(ktime_get(), chip->stream_stopped);
++	if (since < BF_SESSION_GAP_MS)
++		msleep(BF_SESSION_GAP_MS - since);
++
++	/* A session start is what the RME Windows driver sends
++	 * (cap_audio): the trigger pair, the URBs, the arm.  The device
++	 * keeps its mixer state between sessions, so nothing is cleared
++	 * or re-applied here; the cold init runs at probe only.  The rate
++	 * is written first: hw_params only re-points the speed multiplier.
++	 */
++	ret = bf_clock_write(chip);
++	if (ret < 0)
++		goto err;
++
++	/* Stream trigger pair (cap_audio): 0x10 0x8000 + 0x1D. */
++	ret = bf_vendor_write(chip, BF_REQ_KEEPALIVE, 0x0000, 0x8000);
++	if (ret < 0)
++		goto err;
++	ret = bf_vendor_write(chip, BF_REQ_SESSION_START, 0x0000, 0x0000);
++	if (ret < 0)
++		goto err;
++
++	for (i = 0; i < chip->urbs_active; i++) {
++		/* Do not replay data from the previous stream/format. */
++		memset(chip->buf_out[i], 0, urbsize);
++		usb_fill_int_urb(chip->urbs_in[i], chip->dev,
++				 usb_rcvintpipe(chip->dev, BF_EP_IN),
++				 chip->buf_in[i], urbsize,
++				 babyface_complete_in, chip, 1);
++		usb_fill_int_urb(chip->urbs_out[i], chip->dev,
++				 usb_sndintpipe(chip->dev, BF_EP_OUT),
++				 chip->buf_out[i], urbsize,
++				 babyface_complete_out, chip, 1);
++		/* The buffers come from usb_alloc_coherent(), so
++		 * they are already DMA-mapped: hand the HCD the
++		 * mapping instead of letting it map them again.
++		 * Without this, usb_hcd_map_urb_for_dma() calls
++		 * dma_map_single() on a coherent allocation, which
++		 * fails with -EAGAIN on any host where that
++		 * allocation is a vmap (IOMMU-backed dma-iommu,
++		 * e.g. amd_iommu in its default translated mode).
++		 */
++		chip->urbs_in[i]->transfer_dma = chip->dma_in[i];
++		chip->urbs_in[i]->transfer_flags |=
++			URB_NO_TRANSFER_DMA_MAP;
++		chip->urbs_out[i]->transfer_dma = chip->dma_out[i];
++		chip->urbs_out[i]->transfer_flags |=
++			URB_NO_TRANSFER_DMA_MAP;
++	}
++	/* A count left over from the previous session would stop this one
++	 * as soon as a URB errors, or through a stream_work still queued.
++	 */
++	atomic_set(&chip->urb_err, 0);
++	/* Mark the session live before the first URB goes out, not once the
++	 * state is restored: the URBs complete while the vendor writes below
++	 * are still running, and ->streaming is what says the session is
++	 * theirs to keep going.  The error path clears it again.
++	 */
++	scoped_guard(spinlock_irq, &chip->lock) {
++		chip->out_inflight = chip->urbs_active;
++		chip->in_done = ktime_get();
++	}
++	WRITE_ONCE(chip->streaming, true);
++	for (i = 0; i < chip->urbs_active; i++) {
++		ret = usb_submit_urb(chip->urbs_in[i], GFP_KERNEL);
++		if (ret < 0)
++			goto err;
++		ret = usb_submit_urb(chip->urbs_out[i], GFP_KERNEL);
++		if (ret < 0)
++			goto err;
++	}
++	/* Session arm (cap_audio frame 5829, after the URBs). */
++	ret = bf_vendor_write(chip, BF_REQ_SESSION_ARM, 0x0000, 0xc000);
++	if (ret < 0)
++		goto err;
++
++	dev_dbg(&chip->dev->dev, "stream started (%u frames/URB, %u URBs)\n",
++		chip->urb_frames, chip->urbs_active);
 +	return 0;
++
++err:
++	dev_err_ratelimited(&chip->dev->dev, "failed to start stream: %d\n",
++			    ret);
++	babyface_stream_kill(chip);
++	/* ->streaming was set before the URBs went out, so the other
++	 * direction may have started meanwhile: it has no URBs now, stop it
++	 * with an xrun rather than leave it running on nothing.
++	 */
++	babyface_pcm_stop_both(chip, SNDRV_PCM_STATE_XRUN);
++	return ret;
 +}
 +
-+static int bf_gain_put(struct snd_kcontrol *kctl,
-+		       struct snd_ctl_elem_value *ucontrol)
++/* Persistent URB errors (bad link, device wedged): stop the session and
++ * wake the apps with -EPIPE.  Their recovery (prepare + START) starts a
++ * new session from a clean slate.  Runs in process context because
++ * killing the URBs sleeps.
++ */
++void babyface_stream_work(struct work_struct *work)
 +{
-+	struct snd_usb_babyface *chip = snd_kcontrol_chip(kctl);
-+	int mic = kctl->private_value;
-+	long db = ucontrol->value.integer.value[0];
-+	u8 raw;
-+	int ret = 0;
-+
-+	if (db < 0 || db > bf_gain_max_db(mic))
-+		return -EINVAL;
++	struct snd_usb_babyface *chip =
++		container_of(work, struct snd_usb_babyface, stream_work);
 +
 +	guard(mutex)(&chip->mutex);
-+	if (chip->shutdown)
-+		return -ENODEV;
-+	if (db == chip->gain[mic])
-+		return 0;
-+	raw = bf_gain_raw(mic, db);
++	if (!chip->shutdown &&
++	    atomic_read(&chip->urb_err) >= BF_URB_ERR_STOP) {
++		dev_err(&chip->dev->dev,
++			"stream error: %d consecutive bad URBs, stopping (apps re-arm)\n",
++			BF_URB_ERR_STOP);
++		if (chip->streaming)
++			babyface_stream_kill(chip);
++		babyface_pcm_stop_both(chip, SNDRV_PCM_STATE_XRUN);
++		atomic_set(&chip->urb_err, 0);
++	}
++}
 +
-+	ret = bf_vendor_write(chip, BF_REQ_GAIN, (u16)raw,
-+			      BF_REG_GAIN + mic);
++static const struct snd_pcm_hardware babyface_pcm_hw = {
++	/* The URB handlers copy to and from the vmalloc'ed ring the core
++	 * allocates (rt->dma_area), and read appl_ptr from the control page,
++	 * so the ring can be mapped by the application as well - which JACK
++	 * and other mmap-only clients need.
++	 */
++	.info = SNDRV_PCM_INFO_MMAP |
++		SNDRV_PCM_INFO_MMAP_VALID |
++		SNDRV_PCM_INFO_INTERLEAVED |
++		SNDRV_PCM_INFO_BLOCK_TRANSFER,
++	.formats = SNDRV_PCM_FMTBIT_S32_LE,
++	.rate_min = 32000,
++	.rate_max = 192000,
++	.channels_min = 2,
++	.channels_max = 12,
++	.buffer_bytes_max = 1 << 20,
++	.period_bytes_max = 1 << 18,
++	.periods_min = 2,
++	.periods_max = 16,
++};
++
++/* The period of the direction that set the session up, in whole URBs:
++ * half the URBs in flight, rounded up.  The other direction's period may
++ * not be shorter.  Caller holds chip->mutex.
++ */
++static unsigned int bf_session_period(struct snd_usb_babyface *chip)
++{
++	return chip->urb_frames * DIV_ROUND_UP(chip->urbs_active, 2);
++}
++
++static int urb_split;
++
++/* Does this session split its period into two URBs?  Then the queue is
++ * three URBs, one and a half periods, instead of four URBs, two periods:
++ * the round trip is half a period shorter for each of playback and
++ * capture's share of it (64 frames at a 128 period, 128 at 256).  Auto
++ * does it for the periods that were soaked for 10 minutes without an
++ * xrun (128 and 256 frames at 48 kHz, 12 channels, mmap, real-time
++ * priority), and for other rates only while a URB lasts at least 1.33 ms,
++ * the length of those.  Below that the URB is already near its floor.
++ */
++static bool bf_split_period(const struct bf_rate *r, unsigned int period)
++{
++	if (urb_split == 1)
++		return false;
++	if (urb_split > 1)
++		return true;
++	return period >= 128 && period <= 256 &&
++	       (period / 2) * 750 >= r->rate;
++}
++
++/* The URB size for a session, chosen from the period the application
++ * asked for, as snd-usb-audio sizes its playback URBs: split the period
++ * into the fewest URBs of at most frames_per_urb, and make each a whole
++ * number of the device's IN packets (8/16/32 frames at alt 1/2/3; a URB
++ * that ends inside a packet gets -EOVERFLOW), but not below
++ * urb_frames_min.  A URB never exceeds the period, so a completion
++ * crosses at most one period boundary.  Returns 0 if the rate's packet
++ * does not fit.
++ */
++static unsigned int bf_urb_frames(struct snd_usb_babyface *chip,
++				  const struct bf_rate *r,
++				  unsigned int period)
++{
++	unsigned int pkt = r->min_fpu;
++	unsigned int hi = rounddown(chip->frames_per_urb, pkt);
++	unsigned int lo = roundup(max(chip->urb_frames_min, pkt), pkt);
++	unsigned int urb;
++
++	if (!hi || lo > hi || period < pkt)
++		return 0;
++	urb = rounddown(period / DIV_ROUND_UP(period, hi), pkt);
++	if (bf_split_period(r, period))
++		urb = rounddown(urb / 2, pkt);
++	urb = clamp(urb, lo, hi);
++	return urb <= period ? urb : 0;
++}
++
++/* Does ANOTHER application hold the clock through the other direction?
++ * The session lives from the first prepare to the last hw_free, so a
++ * substream that is set up but not running - between an xrun and the
++ * sound server's restart, say - still owns the rate it negotiated.  Not
++ * "is it open": a client that has the device open but has not called
++ * hw_params must still be able to pick the rate.
++ *
++ * The application that set the other direction up may change the rate
++ * itself, as snd-hdspm allows for the process that holds both
++ * directions: a DAW switches rate from its own settings without closing
++ * the device.  Processes, not threads, since an application may open
++ * playback and capture from different threads.
++ *
++ * Caller holds chip->mutex, which is what stream_setup[] and owner[] are
++ * updated under.
++ */
++static bool bf_other_holds_clock(struct snd_usb_babyface *chip,
++				 struct snd_pcm_substream *subs)
++{
++	int other = !subs->stream;
++
++	return chip->stream_setup[other] &&
++	       chip->owner[other] != chip->owner[subs->stream];
++}
++
++/* While another application holds the clock, offer its rate alone.  A
++ * rule, not a constraint set in open(): it is evaluated each time the
++ * application asks, so it follows the other direction being set up and
++ * released, and who set it up.
++ */
++static int bf_hw_rule_rate(struct snd_pcm_hw_params *params,
++			   struct snd_pcm_hw_rule *rule)
++{
++	struct snd_pcm_substream *subs = rule->private;
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++	struct snd_interval t = { .integer = 1 };
++	bool held;
++
++	scoped_guard(mutex, &chip->mutex) {
++		held = bf_other_holds_clock(chip, subs);
++		t.min = chip->rate;
++		t.max = chip->rate;
++	}
++	if (!held)
++		return 0;
++	return snd_interval_refine(hw_param_interval(params,
++				   SNDRV_PCM_HW_PARAM_RATE), &t);
++}
++
++/* The smallest period a rate allows: one URB, which is at least
++ * urb_frames_min and a whole number of that rate's packets.  0 when the
++ * module parameters leave no URB size for the rate (frames_per_urb below
++ * its packet).
++ */
++static unsigned int bf_rate_period_floor(struct snd_usb_babyface *chip,
++					 const struct bf_rate *r)
++{
++	unsigned int hi = rounddown(chip->frames_per_urb, r->min_fpu);
++	unsigned int lo = roundup(max(chip->urb_frames_min, r->min_fpu),
++				  r->min_fpu);
++
++	return hi && lo <= hi ? lo : 0;
++}
++
++/* The period floor follows the rate: at the double and quad speeds a
++ * URB is at least one 16- or 32-frame packet, more than urb_frames_min
++ * may be.  Without this rule a period below the packet passes refinement
++ * and only fails in hw_params().
++ */
++static int bf_hw_rule_period_by_rate(struct snd_pcm_hw_params *params,
++				     struct snd_pcm_hw_rule *rule)
++{
++	struct snd_usb_babyface *chip = rule->private;
++	const struct snd_interval *rate =
++		hw_param_interval_c(params, SNDRV_PCM_HW_PARAM_RATE);
++	struct snd_interval t = { .integer = 1, .min = UINT_MAX,
++				  .max = UINT_MAX };
++	unsigned int i, floor;
++
++	for (i = 0; i < ARRAY_SIZE(bf_rates); i++) {
++		if (bf_rates[i].rate < rate->min ||
++		    bf_rates[i].rate > rate->max)
++			continue;
++		floor = bf_rate_period_floor(chip, &bf_rates[i]);
++		if (floor)
++			t.min = min(t.min, floor);
++	}
++	if (t.min == UINT_MAX)
++		return -EINVAL;
++	return snd_interval_refine(hw_param_interval(params,
++				   SNDRV_PCM_HW_PARAM_PERIOD_SIZE), &t);
++}
++
++/* And the other way: offer only the rates whose floor the period range
++ * still reaches.
++ */
++static int bf_hw_rule_rate_by_period(struct snd_pcm_hw_params *params,
++				     struct snd_pcm_hw_rule *rule)
++{
++	struct snd_usb_babyface *chip = rule->private;
++	const struct snd_interval *period =
++		hw_param_interval_c(params, SNDRV_PCM_HW_PARAM_PERIOD_SIZE);
++	unsigned int list[ARRAY_SIZE(bf_rates)];
++	unsigned int i, n = 0, floor;
++
++	for (i = 0; i < ARRAY_SIZE(bf_rates); i++) {
++		floor = bf_rate_period_floor(chip, &bf_rates[i]);
++		if (floor && floor <= period->max)
++			list[n++] = bf_rates[i].rate;
++	}
++	return snd_interval_list(hw_param_interval(params,
++				 SNDRV_PCM_HW_PARAM_RATE), n, list, 0);
++}
++
++/* While another application holds the session, a period must span its
++ * URBs: at least the session's period, in whole URBs.  A rule for the
++ * same reason as the rate.
++ */
++static int bf_hw_rule_period(struct snd_pcm_hw_params *params,
++			     struct snd_pcm_hw_rule *rule)
++{
++	struct snd_pcm_substream *subs = rule->private;
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++	struct snd_interval t = { .integer = 1, .max = UINT_MAX };
++	bool held;
++
++	scoped_guard(mutex, &chip->mutex) {
++		held = bf_other_holds_clock(chip, subs);
++		t.min = bf_session_period(chip);
++	}
++	if (!held)
++		return 0;
++	return snd_interval_refine(hw_param_interval(params,
++				   SNDRV_PCM_HW_PARAM_PERIOD_SIZE), &t);
++}
++
++static int babyface_pcm_open(struct snd_pcm_substream *subs)
++{
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++	struct snd_pcm_runtime *rt = subs->runtime;
++	int ret;
++
++	rt->hw = babyface_pcm_hw;
++	ret = snd_pcm_hw_constraint_list(rt, 0, SNDRV_PCM_HW_PARAM_RATE,
++					 &bf_rates_constraint);
 +	if (ret < 0)
 +		return ret;
-+	chip->gain[mic] = db;
-+	return 1;
++	/* The stream is 24-bit audio in a 32-bit container, left-justified
++	 * (the device word carries the sample in bits 31-8).  Declare the
++	 * valid-bit width so user-space knows to ignore the low 8 bits.
++	 */
++	ret = snd_pcm_hw_constraint_msbits(rt, 0, 32, 24);
++	if (ret < 0)
++		return ret;
++	/* A period must span at least one URB, so a completion crosses at
++	 * most one period boundary.  The URB size follows the period down to
++	 * urb_frames_min; while another application holds the session, its
++	 * period (in whole URBs) is the floor.  Constrain in frames (not
++	 * bytes) so the minimum period does not balloon at low channel
++	 * counts.
++	 */
++	ret = snd_pcm_hw_constraint_minmax(rt, SNDRV_PCM_HW_PARAM_PERIOD_SIZE,
++					   chip->urb_frames_min, 1 << 18);
++	if (ret < 0)
++		return ret;
++	ret = snd_pcm_hw_rule_add(rt, 0, SNDRV_PCM_HW_PARAM_PERIOD_SIZE,
++				  bf_hw_rule_period, subs,
++				  SNDRV_PCM_HW_PARAM_PERIOD_SIZE, -1);
++	if (ret < 0)
++		return ret;
++	ret = snd_pcm_hw_rule_add(rt, 0, SNDRV_PCM_HW_PARAM_PERIOD_SIZE,
++				  bf_hw_rule_period_by_rate, chip,
++				  SNDRV_PCM_HW_PARAM_RATE, -1);
++	if (ret < 0)
++		return ret;
++	ret = snd_pcm_hw_rule_add(rt, 0, SNDRV_PCM_HW_PARAM_RATE,
++				  bf_hw_rule_rate_by_period, chip,
++				  SNDRV_PCM_HW_PARAM_PERIOD_SIZE, -1);
++	if (ret < 0)
++		return ret;
++
++	/* Both directions share one clock, so while another application's
++	 * audio is set up the rate belongs to it.  Offer that rate alone: a
++	 * client arriving later then negotiates down to it, and the sound
++	 * server resamples, rather than the device changing rate underneath
++	 * a running stream.  Advertising the rate rather than failing in
++	 * hw_params() is what keeps a PipeWire sink alive - it picks the rate
++	 * on offer instead of asking for one that has to be refused.
++	 *
++	 * This is what the vendor drivers do.  RME's settings panel greys the
++	 * sample rate out during record/playback, and their manual is explicit
++	 * that all active ASIO clients share one rate, with WDM (or CoreAudio)
++	 * doing any conversion - never the driver.
++	 */
++	scoped_guard(mutex, &chip->mutex)
++		chip->owner[subs->stream] = task_tgid_nr(current);
++	ret = snd_pcm_hw_rule_add(rt, 0, SNDRV_PCM_HW_PARAM_RATE,
++				  bf_hw_rule_rate, subs,
++				  SNDRV_PCM_HW_PARAM_RATE, -1);
++	if (ret < 0)
++		return ret;
++
++	scoped_guard(spinlock_irqsave, &chip->lock)
++		rcu_assign_pointer(chip->subs[subs->stream], subs);
++	return 0;
 +}
 +
-+/* Preamp controls: phantom power, pad, instrument ref level and the
-+ * four mic/instrument gains.  Registered separately from the output
-+ * masters (babyface_create_masters()) since they cover a different
-+ * part of the signal path (mic input, not output routing).
-+ */
-+int babyface_create_preamp(struct snd_usb_babyface *chip)
++static int babyface_pcm_close(struct snd_pcm_substream *subs)
 +{
-+	struct snd_kcontrol *kctl;
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++
++	flush_work(&chip->stream_work);
++	scoped_guard(mutex, &chip->mutex)
++		chip->owner[subs->stream] = 0;
++	scoped_guard(spinlock_irqsave, &chip->lock)
++		RCU_INIT_POINTER(chip->subs[subs->stream], NULL);
++	/* The session keeps running while the other direction is set up,
++	 * so a URB handler may still hold this substream: wait for it
++	 * before the core frees the runtime.
++	 */
++	synchronize_rcu();
++	return 0;
++}
++
++static int babyface_pcm_hw_params(struct snd_pcm_substream *subs,
++				  struct snd_pcm_hw_params *params)
++{
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++	const struct bf_rate *r;
++	unsigned int urb, n;
++	bool new_rate = false;
++	int ret = 0;
++
++	r = bf_rate_lookup(params_rate(params));
++	if (!r)
++		return -EINVAL;
++
++	/* The stream URBs must be at least one alt packet wide: the device
++	 * delivers its IN data in alt-sized packets (448/640/1024 B for
++	 * alt 1/2/3), and a smaller URB buffer makes the host controller
++	 * discard the transfer with -EOVERFLOW (babble) - seen at
++	 * 176.4/192 kHz with frames_per_urb below 32.  Return a clean
++	 * error instead of a silently dead capture stream.
++	 */
++	urb = bf_urb_frames(chip, r, params_period_size(params));
++	if (!urb) {
++		dev_err(&chip->dev->dev,
++			"rate %u Hz, period %u: no URB size fits (packet %u frames, URBs %u..%u)\n",
++			r->rate, params_period_size(params), r->min_fpu,
++			chip->urb_frames_min, chip->frames_per_urb);
++		return -EINVAL;
++	}
++
++	guard(mutex)(&chip->mutex);
++	/* disconnect() has let go of the interface: do not re-point it. */
++	if (chip->shutdown)
++		return -ENODEV;
++	if (r->rate != chip->rate) {
++		/* The rule in open() normally means no other application
++		 * asks for a rate other than the running one.  It can still
++		 * happen when the other direction was set up between this
++		 * one's refine and its hw_params.  Refuse rather than retune
++		 * - the alternative is a running stream silently changing
++		 * pitch, with no error and no xrun, because a negotiated rate
++		 * is never revised for a live substream.
++		 */
++		if (bf_other_holds_clock(chip, subs)) {
++			dev_dbg(&chip->dev->dev,
++				"rate %u Hz refused: %u Hz stream set up\n",
++				r->rate, chip->rate);
++			return -EBUSY;
++		}
++		/* Nothing else holds the clock.  Stop the session and
++		 * re-point the bandwidth class; prepare starts a new session
++		 * at the new rate.  If this application's other direction is
++		 * still running, stop it with an xrun rather than let it
++		 * change pitch; prepare() then refuses it until it is set up
++		 * again at the new rate.
++		 */
++		if (chip->streaming) {
++			babyface_stream_kill(chip);
++			babyface_pcm_stop_both(chip, SNDRV_PCM_STATE_XRUN);
++		}
++		ret = usb_set_interface(chip->dev, BF_IFACE, r->alt);
++		if (ret < 0)
++			return ret;
++		chip->rate = r->rate;
++		new_rate = true;
++		chip->alt = r->alt;
++		chip->frame_bytes = r->frame_bytes;
++		dev_dbg(&chip->dev->dev, "rate %u Hz (alt %u)\n",
++			chip->rate, chip->alt);
++	}
++	/* The first direction to be set up chooses the URB size and count
++	 * from its period; the other one then needs a period at least as
++	 * long, in whole URBs.  Another application must fit the session
++	 * (open()'s rule offers no shorter period).  The application that
++	 * holds it chooses again when it sets up the direction that chose,
++	 * as a DAW changing its buffer does, when the other direction no
++	 * longer fits, or when the rate changed (the URBs are whole packets
++	 * of the rate).  A new size needs a new session: stop this one, and
++	 * prepare starts the next.
++	 */
++	if (bf_other_holds_clock(chip, subs)) {
++		if (params_period_size(params) < bf_session_period(chip))
++			return -EBUSY;
++	} else if (new_rate || !chip->stream_setup[!subs->stream] ||
++		   chip->session_dir == subs->stream ||
++		   params_period_size(params) < bf_session_period(chip)) {
++		/* URBs in flight for two periods, in whole URBs, and no more:
++		 * the queue is latency.  Not the whole buffer - the other
++		 * direction may be set up later with a smaller one, and it
++		 * shares this queue.  Every buffer holds at least two periods,
++		 * and the other direction's period is at least this one (in
++		 * whole URBs, see bf_session_period()), so neither direction
++		 * gets more queued than its own buffer.
++		 */
++		n = 2 * (params_period_size(params) / urb);
++		if (bf_split_period(r, params_period_size(params)))
++			n--;
++		n = clamp_t(unsigned int, n, 2, chip->nurbs);
++		if (urb != chip->urb_frames || n != chip->urbs_active) {
++			/* This application's other direction may still
++			 * run: stop it with an xrun, prepare() refuses it
++			 * until it fits the new session.
++			 */
++			if (chip->streaming) {
++				babyface_stream_kill(chip);
++				babyface_pcm_stop_both(chip,
++						       SNDRV_PCM_STATE_XRUN);
++			}
++			chip->urb_frames = urb;
++			chip->urbs_active = n;
++			dev_dbg(&chip->dev->dev,
++				"URBs: %u x %u frames for period %u, buffer %u\n",
++				n, urb, params_period_size(params),
++				params_buffer_size(params));
++		}
++		chip->session_dir = subs->stream;
++	}
++	/* hw_params can repeat without an hw_free in between: count the
++	 * substream once.
++	 */
++	if (!chip->stream_setup[subs->stream]) {
++		chip->stream_setup[subs->stream] = true;
++		chip->stream_users++;
++	}
++
++	return ret;
++}
++
++/* The last substream to be released stops the session. */
++static int babyface_pcm_hw_free(struct snd_pcm_substream *subs)
++{
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++
++	guard(mutex)(&chip->mutex);
++	if (chip->stream_setup[subs->stream]) {
++		chip->stream_setup[subs->stream] = false;
++		if (--chip->stream_users == 0 && chip->streaming) {
++			babyface_stream_kill(chip);
++			dev_dbg(&chip->dev->dev, "stream stopped\n");
++		}
++	}
++	return 0;
++}
++
++/* Start the session unless it already runs - after an xrun the app
++ * prepares again and this is a no-op for the hardware.
++ */
++static int babyface_pcm_prepare(struct snd_pcm_substream *subs)
++{
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++	int ret = 0;
++
++	scoped_guard(mutex, &chip->mutex) {
++		if (chip->shutdown)
++			ret = -ENODEV;
++		else if (subs->runtime->rate != chip->rate ||
++			 subs->runtime->period_size < bf_session_period(chip))
++			/* The other direction changed the rate or the URBs since
++			 * this one was set up: it has to be set up again.
++			 */
++			ret = -EINVAL;
++		else if (!chip->streaming)
++			ret = babyface_stream_start(chip);
++	}
++	if (ret < 0)
++		return ret;
++
++	scoped_guard(spinlock_irqsave, &chip->lock) {
++		chip->hw_ptr[subs->stream] = 0;
++		chip->prev_period[subs->stream] = 0;
++	}
++	return 0;
++}
++
++static int babyface_pcm_trigger(struct snd_pcm_substream *subs, int cmd)
++{
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++
++	switch (cmd) {
++	/* The session runs from prepare to hw_free; START and STOP only
++	 * decide whether the URB handlers move this substream's audio.
++	 */
++	case SNDRV_PCM_TRIGGER_START:
++		/* A URB error may have stopped the session since prepare. */
++		if (!READ_ONCE(chip->streaming))
++			return -EPIPE;
++		/* The other direction may have changed the rate or the
++		 * URB geometry since this substream was prepared, and
++		 * START bypasses prepare()'s check.  Starting with a
++		 * runtime that no longer matches the session would make
++		 * an URB completion wrap the ring.
++		 */
++		if (subs->runtime->rate != chip->rate ||
++		    subs->runtime->period_size < bf_session_period(chip))
++			return -EPIPE;
++		scoped_guard(spinlock_irqsave, &chip->lock) {
++			chip->hw_ptr[subs->stream] = 0;
++			chip->prev_period[subs->stream] = 0;
++		}
++		return 0;
++	case SNDRV_PCM_TRIGGER_STOP:
++		return 0;
++	}
++	return -EINVAL;
++}
++
++/* The audio between hw_ptr and the converters, for runtime->delay.
++ * hw_ptr moves a URB at a time: playback when a URB is refilled, capture
++ * when one completes.  A refilled OUT URB goes to the back of the queue,
++ * so the next frame the application writes waits behind the URBs in
++ * flight, whatever they carry.
++ *
++ * Both directions take their time from the last IN completion, the
++ * point where the device has finished a URB's worth of recording.  By
++ * then it has also played one of the OUT URBs still counted in flight;
++ * that URB's completion only says its data reached the device.  Since
++ * the IN completion, the device has recorded, and played, the time
++ * elapsed, measured with ktime and never more than one URB.
++ * snd-usb-audio estimates it from the USB frame counter, which counts
++ * in 1 ms steps, longer than a 32-frame URB at 48 kHz.  With one time
++ * reference the estimate cancels in the sum of the two delays, the
++ * round trip an application compensates a recording with.
++ *
++ * On top of that queue each direction adds a fixed delay inside the
++ * device, per speed, in frames at the stream rate.  The values are what
++ * RME's Windows driver reports for its ASIO buffer on a 2015 Babyface
++ * Pro, which RTL Utility measured to within one frame.  Playback is
++ * 8 + 32 x the speed: the device's OUT buffer and the DA converter,
++ * the same on the FS.  Capture is lowered by 7 frames to the FS, whose
++ * AD converter is 5 samples against 12 on the 2015 model, since the
++ * two share VID:PID and bcdDevice.  So the 2015 model is reported a
++ * little short, and neither model too long.  Caller holds chip->lock.
++ */
++static const struct {
++	u8 playback;
++	u8 capture;
++} bf_device_delay[] = {
++	[BF_ALT_1] = { 40, 16 },
++	[BF_ALT_2] = { 72, 24 },
++	[BF_ALT_3] = { 136, 38 },
++};
++
++static snd_pcm_uframes_t bf_delay(struct snd_usb_babyface *chip,
++				  struct snd_pcm_substream *subs)
++{
++	s64 ns = ktime_to_ns(ktime_sub(ktime_get(), chip->in_done));
++	unsigned int urb = chip->urb_frames;
++	unsigned int moved;
++
++	moved = ns > 0 ? min_t(u64, div_u64((u64)ns * subs->runtime->rate,
++					    NSEC_PER_SEC), urb) : 0;
++	if (subs->stream == SNDRV_PCM_STREAM_CAPTURE)
++		return moved + bf_device_delay[chip->alt].capture;
++	if (chip->out_inflight < 2)
++		return 0;
++	return (chip->out_inflight - 1) * urb - moved +
++	       bf_device_delay[chip->alt].playback;
++}
++
++static snd_pcm_uframes_t babyface_pcm_pointer(struct snd_pcm_substream *subs)
++{
++	struct snd_usb_babyface *chip = snd_pcm_substream_chip(subs);
++	snd_pcm_uframes_t pos;
++
++	guard(spinlock_irqsave)(&chip->lock);
++	pos = chip->hw_ptr[subs->stream] % subs->runtime->buffer_size;
++	subs->runtime->delay = bf_delay(chip, subs);
++	return pos;
++}
++
++static const struct snd_pcm_ops babyface_pcm_ops = {
++	.open = babyface_pcm_open,
++	.close = babyface_pcm_close,
++	.ioctl = snd_pcm_lib_ioctl,
++	.hw_params = babyface_pcm_hw_params,
++	.hw_free = babyface_pcm_hw_free,
++	.prepare = babyface_pcm_prepare,
++	.trigger = babyface_pcm_trigger,
++	.pointer = babyface_pcm_pointer,
++};
++
++static int index[SNDRV_CARDS] = SNDRV_DEFAULT_IDX;
++static char *id[SNDRV_CARDS] = SNDRV_DEFAULT_STR;
++/* Which index[]/id[] entries a card holds: one per unit, kept until the
++ * card is freed, which can be after a re-probe of the same unit.
++ */
++static DEFINE_MUTEX(bf_slots_mutex);
++static DECLARE_BITMAP(bf_slots, SNDRV_CARDS);
++static int frames_per_urb = BF_FRAMES_PER_URB_DEFAULT;
++static int urb_frames_min = 32;
++static int nurbs = BF_NURBS_DEFAULT;
++
++module_param_array(index, int, NULL, 0444);
++MODULE_PARM_DESC(index, "Index value for the Babyface Pro sound card.");
++module_param_array(id, charp, NULL, 0444);
++MODULE_PARM_DESC(id, "ID string for the Babyface Pro sound card.");
++module_param(frames_per_urb, int, 0444);
++MODULE_PARM_DESC(frames_per_urb, "Largest URB in audio frames, 8..1024 (256 = default); the period chooses the size below it.");
++module_param(urb_frames_min, int, 0444);
++MODULE_PARM_DESC(urb_frames_min, "Smallest URB in audio frames, 8..1024 (32 = default, 16 = low-latency floor).");
++module_param(nurbs, int, 0444);
++MODULE_PARM_DESC(nurbs, "Most URBs in flight per direction, 2..16 (8 = default).");
++
++/* Kill and free the stream URBs and their coherent buffers.  The buffers
++ * come from the host controller, which can go away (an unbound or
++ * hot-removed HCD) before the last application closes the card, so
++ * disconnect() calls this once the session is down instead of leaving
++ * it to private_free().  private_free() calls it too, for a probe that
++ * failed, and then finds nothing left after a disconnect.
++ */
++static void bf_free_urbs(struct snd_usb_babyface *chip)
++{
++	unsigned int urbsize;
++	int i;
++
++	/* The URB arrays are NULL when the probe failed before allocating
++	 * them (snd_card_free runs private_free on any probe error).
++	 */
++	if (chip->urbs_in) {
++		urbsize = BF_WORDS_PER_FRAME * sizeof(u32) * chip->frames_per_urb;
++		for (i = 0; i < chip->nurbs; i++) {
++			if (chip->urbs_in[i]) {
++				usb_kill_urb(chip->urbs_in[i]);
++				usb_free_urb(chip->urbs_in[i]);
++			}
++			if (chip->urbs_out && chip->urbs_out[i]) {
++				usb_kill_urb(chip->urbs_out[i]);
++				usb_free_urb(chip->urbs_out[i]);
++			}
++			/* probe() allocates the six arrays separately and can
++			 * fail between them, so each may be NULL here - this runs
++			 * on the probe error path via snd_card_free().
++			 */
++			if (chip->buf_in && chip->dma_in)
++				usb_free_coherent(chip->dev, urbsize,
++						  chip->buf_in[i], chip->dma_in[i]);
++			if (chip->buf_out && chip->dma_out)
++				usb_free_coherent(chip->dev, urbsize,
++						  chip->buf_out[i], chip->dma_out[i]);
++		}
++	}
++	kfree(chip->urbs_in);
++	kfree(chip->urbs_out);
++	kfree(chip->buf_in);
++	kfree(chip->buf_out);
++	kfree(chip->dma_in);
++	kfree(chip->dma_out);
++	chip->urbs_in = NULL;
++	chip->urbs_out = NULL;
++	chip->buf_in = NULL;
++	chip->buf_out = NULL;
++	chip->dma_in = NULL;
++	chip->dma_out = NULL;
++}
++
++static void babyface_private_free(struct snd_card *card)
++{
++	struct snd_usb_babyface *chip = card->private_data;
++
++	if (!chip)
++		return;
++
++	bf_free_urbs(chip);
++	scoped_guard(mutex, &bf_slots_mutex)
++		__clear_bit(chip->slot, bf_slots);
++	usb_put_dev(chip->dev);
++}
++
++/* The stream URBs are interrupt transfers on fixed endpoints.  Check
++ * that every streaming altsetting of the interface has them, as
++ * interrupt endpoints in the right direction, before anything is
++ * submitted to them: a device that only claims this VID:PID must not get
++ * URBs of the wrong type.
++ */
++static int bf_check_endpoints(struct usb_interface *intf)
++{
++	static const unsigned int alts[] = { BF_ALT_1, BF_ALT_2, BF_ALT_3 };
++	unsigned int a, e;
++
++	for (a = 0; a < ARRAY_SIZE(alts); a++) {
++		struct usb_host_interface *alt =
++			usb_altnum_to_altsetting(intf, alts[a]);
++		bool in = false, out = false;
++
++		if (!alt)
++			goto bad;
++		for (e = 0; e < alt->desc.bNumEndpoints; e++) {
++			const struct usb_endpoint_descriptor *d =
++				&alt->endpoint[e].desc;
++
++			if (!usb_endpoint_xfer_int(d))
++				continue;
++			if (d->bEndpointAddress == BF_EP_IN)
++				in = true;
++			else if (d->bEndpointAddress == BF_EP_OUT)
++				out = true;
++		}
++		if (!in || !out)
++			goto bad;
++	}
++	return 0;
++bad:
++	dev_err(&intf->dev, "unexpected endpoints, not a Babyface Pro\n");
++	return -ENODEV;
++}
++
++static int babyface_probe(struct usb_interface *intf,
++			  const struct usb_device_id *usb_id)
++{
++	struct usb_device *dev = interface_to_usbdev(intf);
++	struct snd_usb_babyface *chip;
++	struct snd_card *card;
++	struct snd_pcm *pcm;
++	unsigned int urbsize;
++	unsigned int slot;
 +	int i, err;
 +
-+	/* The control name is the type and .index is the channel (0 =
-+	 * Mic 1/AN1, 1 = Mic 2/AN2), the convention the companion mixer
-+	 * and existing asound.state files use.
-+	 */
-+	for (i = 0; i < 2; i++) {
-+		u16 bit = i == 0 ? BF_PREAMP_48V_MIC1 : BF_PREAMP_48V_MIC2;
-+
-+		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Phantom Power Mic 1",
-+			.index = i,
-+			.info = snd_ctl_boolean_mono_info,
-+			.get = bf_phantom_get,
-+			.put = bf_phantom_put,
-+			.private_value = bit,
-+		}, chip);
-+		if (!kctl)
-+			return -ENOMEM;
-+		err = snd_ctl_add(chip->card, kctl);
-+		if (err < 0)
-+			return err;
++	if (intf->cur_altsetting->desc.bInterfaceNumber != BF_IFACE) {
++		/* Only the proprietary audio interface is ours.  The MIDI
++		 * interface (standard class) and the bulk ones stay
++		 * unclaimed: snd-usb-audio does not bind the MIDI one in
++		 * this mode, which has no AudioControl interface, so its
++		 * ports are not exposed yet.
++		 */
++		return -ENODEV;
 +	}
 +
-+	for (i = 0; i < 2; i++) {
-+		u16 bit = i == 0 ? BF_PREAMP_PAD_MIC1 : BF_PREAMP_PAD_MIC2;
-+
-+		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Pad Mic 1",
-+			.index = i,
-+			.info = snd_ctl_boolean_mono_info,
-+			.get = bf_phantom_get,
-+			.put = bf_phantom_put,
-+			.private_value = bit,
-+		}, chip);
-+		if (!kctl)
-+			return -ENOMEM;
-+		err = snd_ctl_add(chip->card, kctl);
-+		if (err < 0)
-+			return err;
-+	}
-+
-+	kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+		.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		.name = "Instrument Ref Level",
-+		.info = bf_reflevel_info,
-+		.get = bf_reflevel_get,
-+		.put = bf_reflevel_put,
-+	}, chip);
-+	if (!kctl)
-+		return -ENOMEM;
-+	err = snd_ctl_add(chip->card, kctl);
++	err = bf_check_endpoints(intf);
 +	if (err < 0)
 +		return err;
 +
-+	for (i = 0; i < 4; i++) {
-+		kctl = snd_ctl_new1(&(struct snd_kcontrol_new){
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+			.name = "Mic 1 Capture Volume",
-+			.index = i,
-+			.access = SNDRV_CTL_ELEM_ACCESS_READWRITE |
-+				  SNDRV_CTL_ELEM_ACCESS_TLV_READ,
-+			.info = bf_gain_info,
-+			.get = bf_gain_get,
-+			.put = bf_gain_put,
-+			.tlv.p = bf_gain_tlv,
-+			.private_value = i,
-+		}, chip);
-+		if (!kctl)
-+			return -ENOMEM;
-+		err = snd_ctl_add(chip->card, kctl);
-+		if (err < 0)
-+			return err;
-+	}
-+	return 0;
-+}
-diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/babyfacepro.c
-index 44d44ec3d..d1c11517e 100644
---- a/sound/usb/babyfacepro/babyfacepro.c
-+++ b/sound/usb/babyfacepro/babyfacepro.c
-@@ -255,7 +255,21 @@ int bf_cold_init(struct snd_usb_babyface *chip)
-  */
- int babyface_restore_state(struct snd_usb_babyface *chip)
- {
--	int out, src, ret;
-+	int out, src, mic, ret;
-+
-+	/* Preamp state + commit. */
-+	ret = bf_preamp_state_write(chip);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* The four input gains. */
-+	for (mic = 0; mic < 4; mic++) {
-+		ret = bf_vendor_write(chip, BF_REQ_GAIN,
-+				      (u16)bf_gain_raw(mic, chip->gain[mic]),
-+				      BF_REG_GAIN + mic);
-+		if (ret < 0)
-+			return ret;
-+	}
- 
- 	/* Masters (8-bit = the real volume) + mutes. */
- 	ret = bf_apply_masters(chip);
-@@ -1464,6 +1478,8 @@ static int babyface_probe(struct usb_interface *intf,
- 	struct snd_card *card;
- 	struct snd_pcm *pcm;
- 	unsigned int urbsize;
-+	bool preamp_read;
-+	u8 st[4];
- 	unsigned int slot;
- 	int i, err;
- 
-@@ -1525,6 +1541,7 @@ static int babyface_probe(struct usb_interface *intf,
- 	chip->rate = 48000;
- 	chip->alt = BF_ALT_1;
- 	chip->frame_bytes = 56;
-+	chip->preamp = BF_PREAMP_BASE;
- 	mutex_init(&chip->mutex);
- 	spin_lock_init(&chip->lock);
- 	atomic_set(&chip->urb_err, 0);
-@@ -1573,11 +1590,42 @@ static int babyface_probe(struct usb_interface *intf,
- 		goto error;
- 	}
- 
-+	/* Sync the preamp state from the 0x17 readback: byte 0 mirrors
-+	 * the 48V/PAD bits and the ref level, and the unit keeps them
-+	 * across power cycles.  Read it at wIndex 0, the index TotalMix
-+	 * polls (a read at the write index, 0x003F, returns 0), and
-+	 * before the cold init, whose 0x16 clears zero it; it is written
-+	 * back after.  Boost shares -10dBV's bits and only exists in the
-+	 * one-shot commit value, so it cannot be recovered here.
++	/* Each unit takes the first index[]/id[] entry no other card holds,
++	 * as the other USB audio drivers do.
 +	 */
-+	err = bf_vendor_read(chip, BF_REQ_PREAMP, BF_REG_PREAMP_READ, st);
-+	preamp_read = err >= 0;
-+	if (!preamp_read) {
-+		dev_dbg(&intf->dev, "preamp readback failed: %d\n", err);
-+	} else {
-+		chip->preamp = st[0] & (BF_PREAMP_REF_MASK |
-+					BF_PREAMP_48V_MIC1 |
-+					BF_PREAMP_48V_MIC2 |
-+					BF_PREAMP_PAD_MIC1 |
-+					BF_PREAMP_PAD_MIC2);
-+		chip->ref_level[0] = chip->preamp & BF_PREAMP_REF_IN3 ?
-+			BF_REF_LEVEL_4DBU : BF_REF_LEVEL_MINUS10DBV;
-+		chip->ref_level[1] = chip->preamp & BF_PREAMP_REF_IN4 ?
-+			BF_REF_LEVEL_4DBU : BF_REF_LEVEL_MINUS10DBV;
++	scoped_guard(mutex, &bf_slots_mutex) {
++		slot = find_first_zero_bit(bf_slots, SNDRV_CARDS);
++		if (slot >= SNDRV_CARDS)
++			return -ENODEV;
++		__set_bit(slot, bf_slots);
++	}
++	err = snd_card_new(&intf->dev, index[slot], id[slot], THIS_MODULE,
++			   sizeof(*chip), &card);
++	if (err < 0) {
++		dev_err(&intf->dev, "snd_card_new failed: %d\n", err);
++		scoped_guard(mutex, &bf_slots_mutex)
++			__clear_bit(slot, bf_slots);
++		return err;
++	}
++	chip = card->private_data;
++	chip->card = card;
++	chip->slot = slot;
++	/* From here on, every error path frees the card, and private_free()
++	 * gives the slot back.
++	 */
++	card->private_free = babyface_private_free;
++
++	chip->dev = usb_get_dev(dev);
++	/* USB autosuspend is untested: nothing in this driver holds a PM
++	 * reference while streaming, so an autosuspend request could race
++	 * a live stream.  Disable it explicitly rather than ship an
++	 * untested code path - full autosuspend support (correct
++	 * autopm_get/put pairing around the stream) is a deliberate
++	 * follow-up, not an oversight.
++	 */
++	chip->iface = intf;
++	chip->nurbs = clamp(nurbs, 2, 16);
++	chip->frames_per_urb = clamp(frames_per_urb, 8, 1024) & ~7;
++	chip->urb_frames_min = min_t(unsigned int,
++				     clamp(urb_frames_min, 8, 1024) & ~7,
++				     chip->frames_per_urb);
++	chip->urb_frames = chip->frames_per_urb;
++	chip->urbs_active = chip->nurbs;
++	chip->rate = 48000;
++	chip->alt = BF_ALT_1;
++	chip->frame_bytes = 56;
++	mutex_init(&chip->mutex);
++	spin_lock_init(&chip->lock);
++	atomic_set(&chip->urb_err, 0);
++	INIT_WORK(&chip->stream_work, babyface_stream_work);
++
++	/* Model-neutral on purpose.  The FS and the original (2015)
++	 * Babyface Pro share VID:PID 2a39:3fc0, report the same bcdDevice
++	 * and the same iProduct shape, and neither says "FS" anywhere, so
++	 * there is nothing to tell them apart at probe time - and the
++	 * driver is reported to work unmodified on both.  card->driver in
++	 * particular is what alsa-lib configs and UCM profiles match on,
++	 * so it has to be right before this reaches a released kernel.
++	 */
++	strscpy(chip->card->driver, "BabyfacePro",
++		sizeof(chip->card->driver));
++	strscpy(chip->card->shortname, "Babyface Pro",
++		sizeof(chip->card->shortname));
++	snprintf(chip->card->longname, sizeof(chip->card->longname),
++		 "RME Babyface Pro (proprietary mode) at %s",
++		 dev_name(&dev->dev));
++
++	/* If the id was not passed as a module option, derive it from the
++	 * shortname with the whitespace removed, the way snd-usb-caiaq
++	 * does.  Letting the core derive it instead yields the last word
++	 * of the shortname ("Pro"), which is no use as an hw: name.
++	 */
++	if (*chip->card->id == '\0') {
++		char cid[sizeof(chip->card->id)];
++		const char *c;
++		size_t len;
++
++		memset(cid, 0, sizeof(cid));
++		for (c = chip->card->shortname, len = 0;
++		     *c && len < sizeof(cid) - 1; c++)
++			if (*c != ' ')
++				cid[len++] = *c;
++		snd_card_set_id(chip->card, cid);
++	}
++	strscpy(chip->card->mixername, "Babyface Pro",
++		sizeof(chip->card->mixername));
++
++	/* alt 1 = the default 48-kHz bandwidth class. */
++	err = usb_set_interface(dev, BF_IFACE, BF_ALT_1);
++	if (err < 0) {
++		dev_err(&intf->dev, "usb_set_interface failed: %d\n", err);
++		goto error;
 +	}
 +
- 	err = bf_cold_init(chip);
- 	if (err < 0) {
- 		dev_err(&intf->dev, "cold init failed: %d\n", err);
- 		goto error;
- 	}
-+	if (preamp_read) {
-+		err = bf_preamp_state_write(chip);
-+		if (err < 0) {
-+			dev_err(&intf->dev, "preamp restore failed: %d\n", err);
++	err = bf_cold_init(chip);
++	if (err < 0) {
++		dev_err(&intf->dev, "cold init failed: %d\n", err);
++		goto error;
++	}
++
++	/* Keep the allocation size independent of the active USB mode. */
++	urbsize = BF_WORDS_PER_FRAME * sizeof(u32) * chip->frames_per_urb;
++	chip->urbs_in = kcalloc(chip->nurbs, sizeof(*chip->urbs_in), GFP_KERNEL);
++	chip->urbs_out = kcalloc(chip->nurbs, sizeof(*chip->urbs_out), GFP_KERNEL);
++	chip->buf_in = kcalloc(chip->nurbs, sizeof(*chip->buf_in), GFP_KERNEL);
++	chip->buf_out = kcalloc(chip->nurbs, sizeof(*chip->buf_out), GFP_KERNEL);
++	chip->dma_in = kcalloc(chip->nurbs, sizeof(*chip->dma_in), GFP_KERNEL);
++	chip->dma_out = kcalloc(chip->nurbs, sizeof(*chip->dma_out), GFP_KERNEL);
++	if (!chip->urbs_in || !chip->urbs_out || !chip->buf_in ||
++	    !chip->buf_out || !chip->dma_in || !chip->dma_out) {
++		err = -ENOMEM;
++		goto error;
++	}
++
++	for (i = 0; i < chip->nurbs; i++) {
++		chip->urbs_in[i] = usb_alloc_urb(0, GFP_KERNEL);
++		chip->urbs_out[i] = usb_alloc_urb(0, GFP_KERNEL);
++		chip->buf_in[i] = usb_alloc_coherent(dev, urbsize, GFP_KERNEL,
++						     &chip->dma_in[i]);
++		chip->buf_out[i] = usb_alloc_coherent(dev, urbsize, GFP_KERNEL,
++						      &chip->dma_out[i]);
++		if (!chip->urbs_in[i] || !chip->urbs_out[i] ||
++		    !chip->buf_in[i] || !chip->buf_out[i]) {
++			err = -ENOMEM;
 +			goto error;
 +		}
 +	}
- 
- 	/* The 0x16 clear zeroed the mixer registers: apply the factory
- 	 * default routing to keep the outputs live out of the box.  alsactl
-@@ -1649,6 +1697,18 @@ static int babyface_probe(struct usb_interface *intf,
- 		goto error;
- 	}
- 
-+	err = babyface_create_trim(chip);
++
++	err = snd_pcm_new(chip->card, "Babyface Pro", 0, 1, 1, &pcm);
 +	if (err < 0) {
-+		dev_err(&intf->dev, "phase/split/trim control creation failed: %d\n", err);
++		dev_err(&intf->dev, "snd_pcm_new failed: %d\n", err);
++		goto error;
++	}
++	pcm->private_data = chip;
++	chip->pcm = pcm;
++	strscpy(pcm->name, "Babyface Pro", sizeof(pcm->name));
++	snd_pcm_set_ops(pcm, SNDRV_PCM_STREAM_PLAYBACK, &babyface_pcm_ops);
++	snd_pcm_set_ops(pcm, SNDRV_PCM_STREAM_CAPTURE, &babyface_pcm_ops);
++
++	/* The PCM buffer is host-side (the URB callbacks copy in/out of
++	 * it); vmalloc is the standard choice for that.
++	 */
++	err = snd_pcm_set_managed_buffer_all(pcm, SNDRV_DMA_TYPE_VMALLOC,
++					     NULL, 0, 1 << 20);
++	if (err < 0) {
++		dev_err(&intf->dev, "buffer allocation failed: %d\n", err);
 +		goto error;
 +	}
 +
-+	err = babyface_create_preamp(chip);
++	err = snd_card_register(chip->card);
 +	if (err < 0) {
-+		dev_err(&intf->dev, "preamp control creation failed: %d\n", err);
++		dev_err(&intf->dev, "snd_card_register failed: %d\n", err);
 +		goto error;
 +	}
 +
- 	err = snd_card_register(chip->card);
- 	if (err < 0) {
- 		dev_err(&intf->dev, "snd_card_register failed: %d\n", err);
++	usb_set_intfdata(intf, chip);
++	dev_info(&intf->dev,
++		 "Babyface Pro: card %i, %u frames/URB, %u URBs/direction\n",
++		 chip->card->number, chip->frames_per_urb, chip->nurbs);
++	return 0;
++
++error:
++	usb_set_intfdata(intf, NULL);
++	snd_card_free(chip->card);
++	return err;
++}
++
++static void babyface_disconnect(struct usb_interface *intf)
++{
++	struct snd_usb_babyface *chip = usb_get_intfdata(intf);
++
++	if (!chip)
++		return;
++
++	/* Idempotence guard: a disconnect can race a re-probe (usbfs
++	 * detach/re-attach) - tear the card down exactly once.
++	 */
++	usb_set_intfdata(intf, NULL);
++	if (chip->shutdown)
++		return;
++
++	chip->shutdown = true;
++	/* Kill the session before cancelling the work: the URB handlers
++	 * queue it, and an unplug is exactly when they see errors.  Taking
++	 * the mutex also waits out a prepare that was already past its
++	 * ->shutdown check.
++	 */
++	scoped_guard(mutex, &chip->mutex) {
++		if (chip->streaming)
++			babyface_stream_kill(chip);
++	}
++	cancel_work_sync(&chip->stream_work);
++	/* Wake apps blocked in read/write: the card is going away. */
++	dev_info(&chip->dev->dev, "disconnect: stopping PCM substreams\n");
++	babyface_pcm_stop_both(chip, SNDRV_PCM_STATE_DISCONNECTED);
++
++	snd_card_disconnect(chip->card);
++	/* The session is down and stays down: prepare() and hw_params()
++	 * see ->shutdown under the mutex.  Free the URBs and their buffers
++	 * now, while the host controller that allocated them is still
++	 * there; an application may keep the card open long after.
++	 */
++	scoped_guard(mutex, &chip->mutex)
++		bf_free_urbs(chip);
++	/* NEVER snd_card_free() here: it blocks until the last user
++	 * closes the card, and an open client (e.g. PipeWire) deadlocks
++	 * the disconnect (seen live: pipewire stuck in snd_card_free,
++	 * D state).  free_when_closed frees on the last close.
++	 */
++	snd_card_free_when_closed(chip->card);
++}
++
++static const struct usb_device_id babyface_ids[] = {
++	{ USB_DEVICE(USB_VENDOR_RME, USB_PRODUCT_BABYFACE_PRO_FS) },
++	{ }
++};
++MODULE_DEVICE_TABLE(usb, babyface_ids);
++
++static struct usb_driver babyface_driver = {
++	.name = "snd-usb-babyface-pro",
++	.probe = babyface_probe,
++	.disconnect = babyface_disconnect,
++	.id_table = babyface_ids,
++};
++
++static int __init babyface_init(void)
++{
++	return usb_register(&babyface_driver);
++}
++
++static void __exit babyface_exit(void)
++{
++	usb_deregister(&babyface_driver);
++}
++
++module_init(babyface_init);
++module_exit(babyface_exit);
++
++MODULE_AUTHOR("Ismaïl Bahloul <ismail@ismailbahloul.com>");
++MODULE_DESCRIPTION("RME Babyface Pro / Pro FS (proprietary mode) USB audio driver");
++MODULE_LICENSE("GPL");
 diff --git a/sound/usb/babyfacepro/babyfacepro.h b/sound/usb/babyfacepro/babyfacepro.h
-index 2d80fbb00..be3b19a12 100644
---- a/sound/usb/babyfacepro/babyfacepro.h
+new file mode 100644
+index 000000000..55a8a4dda
+--- /dev/null
 +++ b/sound/usb/babyfacepro/babyfacepro.h
-@@ -119,6 +119,52 @@
-  */
- #define BF_SETTINGS_CLOCK_INTERNAL	0x0001
- 
-+/* Preamp state byte (0x17, wIdx 0x003F - full state, verified).  This
-+ * is the write index; the state reads back at BF_REG_PREAMP_READ (a read
-+ * at 0x003F returns 0).
-+ * NOTE 2026-08-26 (cap_reflevel3.pcap): the 0x0C "base" is NOT a
-+ * constant - it is the Instr 3/4 REF-LEVEL bits (bits 2-3, +4dBu =
-+ * 0x0C set; -10dBV/Boost = clear; Boost additionally commits 0x21
-+ * wVal 0x0003).  Keeping it always set = forcing the default +4dBu,
-+ * which is correct for the driver (no ref-level control).
+@@ -0,0 +1,189 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * RME Babyface Pro / Pro FS - proprietary-mode USB audio driver
++ *
++ * The Babyface Pro (and Pro FS) present two personalities on the USB
++ * bus: a class-compliant one (handled by snd-usb-audio) and a
++ * proprietary one (VID 0x2a39 / PID 0x3fc0) whose PCM stream runs on
++ * INTERRUPT endpoints (interface 5, ep 0x01 OUT / 0x82 IN).
++ * Isochronous transfers are rejected there with EINVAL, and
++ * snd-usb-audio has no interrupt-PCM path, so this driver is
++ * standalone (snd-usb-caiaq-style interrupt streaming) instead of an
++ * snd-usb-audio quirk.
++ *
++ * babyfacepro.c holds the card lifecycle and the PCM stream.
++ *
++ * The protocol (vendor requests + 14x32-bit frame layout) was
++ * reverse-engineered from Windows captures and validated on hardware -
++ * tools/usbdump/PROTOCOL.md in the driver's development repository is
++ * the authoritative reference.
++ *
++ * Stream notes (hardware-validated 2026-08):
++ *   - The URB size follows the application's period, and enough URBs
++ *     stay in flight to cover two periods (bf_urb_frames(), hw_params):
++ *     between urb_frames_min and frames_per_urb, at most nurbs URBs.
++ *     A URB must be a whole number of alt packets - the device delivers IN
++ *     data in alt-sized packets (448/640/1024 B, 8/16/32 frames for
++ *     alt 1/2/3), and smaller URBs get -EOVERFLOW (babble).
++ *   - Measured with fixed URBs, sweep 256->128->64->32->16
++ *     (<= 128 kHz): with nurbs=8 the period floor is 32 frames
++ *     (0.67 ms @ 48 kHz) without glitches;
++ *     nurbs=16 drops it to 16 frames (0.33 ms).  Soaks (5-15 min,
++ *     2026-08-25) refine this: period 32 is the zero-glitch floor
++ *     (0 xruns both directions); period 16 is rock-solid on playback
++ *     but the capture side drops ~1 buffer per 7 s (0.67 ms each -
++ *     any scheduler hiccup overruns a 0.33 ms ring) - fine for
++ *     monitoring, not for clean recording.
++ *   - The device only advances the stream while BOTH endpoints have a
++ *     pending URB - IN and OUT are always submitted as a pair.
++ *   - SET_INTERFACE(5, alt) selects single/double/quad speed and USB
++ *     packet capacity; the BASE rate is the family register (request
++ *     0x10, index 0x0030: 32k / 44.1k / 48k family), from which the
++ *     firmware derives its own DDS word.  Three families times three
++ *     speeds give all nine rates.  The 0x1B DDS quad is varispeed: a
++ *     pitch RATIO applied on top of the family rate, sticky until
++ *     rewritten, with the 48 kHz cold-plug quad meaning x1.0.  See
++ *     bf_clock_write / bf_pitch_write.
 + */
-+#define BF_REG_PREAMP			0x003f
-+#define BF_REG_PREAMP_READ		0x0000
-+#define BF_REG_GAIN			0x0000	/* + mic 0-3 (bReq 0x1a) */
-+#define BF_PREAMP_REF_4DBU		0x000c
-+#define BF_PREAMP_REF_MASK		0x000c
-+#define BF_PREAMP_REF_IN3		0x0004	/* IN3 at +4dBu */
-+#define BF_PREAMP_REF_IN4		0x0008	/* IN4 at +4dBu */
-+#define BF_PREAMP_BASE			BF_PREAMP_REF_4DBU
-+#define BF_PREAMP_48V_MIC1		0x0001
-+#define BF_PREAMP_48V_MIC2		0x0002
-+#define BF_PREAMP_PAD_MIC1		0x0010
-+#define BF_PREAMP_PAD_MIC2		0x0020
 +
-+/* Ref Level (Instr 3/4) - PROTOCOL.md "Ref level (Instr 3/4) - LABELED"
-+ * (cap_reflevel2.pcap, hardware-verified), one per input, as RME's
-+ * driver writes them.  +4dBu is bit 2 of the preamp byte for IN3 and bit 3
-+ * for IN4 (TotalMix FX with the pair split writes 0x0008 for IN3 alone
-+ * at -10dBV); Boost shares -10dBV's bits and is set by the 0x21 commit
-+ * value, bit 0 for IN3 and bit 1 for IN4 (measured on a Pro FS: each bit
-+ * raises only its own input's noise floor, by 9 dB).  The commit is not
-+ * a persisted register bit, so it must be tracked host-side
-+ * (chip->ref_level[]) and re-asserted on every preamp write, not just
-+ * the one that engaged it (see bf_preamp_state_write).
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/unaligned.h>
++#include <linux/usb.h>
++#include <linux/workqueue.h>
++#include <sound/core.h>
++#include <sound/initval.h>
++#include <sound/pcm.h>
++
++#define USB_VENDOR_RME			0x2a39
++#define USB_PRODUCT_BABYFACE_PRO_FS	0x3fc0
++
++/* The proprietary audio interface (interface 5, interrupt endpoints). */
++#define BF_IFACE			5
++#define BF_EP_OUT			0x01
++#define BF_EP_IN			0x82
++
++#define BF_ALT_1			1	/* x1: 32/44.1/48 kHz, 448-B packets */
++#define BF_ALT_2			2	/* x2: 64/88.2/96 kHz, 640-B packets */
++#define BF_ALT_3			3	/* x4: 128/176.4/192 kHz, 1024-B packets */
++
++/* Upper limits of the stream geometry: the largest URB and the most
++ * URBs in flight.  The application's period and buffer choose the
++ * values actually used below these; both are module params.
 + */
-+#define BF_REF_LEVEL_4DBU		0
-+#define BF_REF_LEVEL_MINUS10DBV		1
-+#define BF_REF_LEVEL_BOOST		2
++#define BF_FRAMES_PER_URB_DEFAULT	256
++#define BF_NURBS_DEFAULT		8
 +
-+/* Preamp gain: 0-65 dB in 1 dB steps, packed coarse/fine (see the
-+ * gain-scale comment above bf_gain_max_db).
++#define BF_WORDS_PER_FRAME		14	/* 14 x 32-bit words per frame */
++
++/* Consecutive URB errors (CRC/babble/protocol or a failed resubmit)
++ * before the stream is stopped and the apps get a clean -EPIPE.
 + */
-+#define BF_GAIN_MAX_DB			65
-+/* Mic gain is packed: bits 0-4 coarse (3 dB), bits 5-7 the 0-2 dB rest. */
-+#define BF_GAIN_COARSE_MASK		0x1f
-+#define BF_GAIN_COARSE_MAX		20
-+#define BF_GAIN_FINE_SHIFT		5
++#define BF_URB_ERR_STOP			3
 +
- /* Register addresses (masters + crosspoint matrix). */
- #define BF_REG_MASTER_16		0x03e0	/* + 2*out (bReq 0x12) */
- #define BF_REG_MASTER_8			0x0004	/* + 2*out (bReq 0x1a) */
-@@ -273,6 +319,34 @@ struct snd_usb_babyface {
- 	u16 master[6][2];		/* cached masters, in BF_MASTER_STEP_* */
- 	bool muted[6];
- 	u16 xpoint[6][14][2];		/* cached crosspoints (out, src, L/R) */
-+	u16 preamp;			/* 48V/PAD bits, base 0x0c */
-+	u8 gain[4];			/* preamp gain in dB 0-65/9 (raw derived
-+					 * at write: mic packed coarse/fine,
-+					 * instr 0.5 dB/step)
-+					 */
-+	bool phase[4];			/* polarity invert, AN1-4 (bf_sources 0-3);
-+					 * xpoint[][0..3][0] stays the PLAIN
-+					 * value, only the wire write is
-+					 * negated, in the crosspoint write
-+					 * path (bf_mono_cell).
-+					 */
-+	int trim[4];			/* Trim (T), dB (-65..+6), AN1-4;
-+					 * one value per pair, so both
-+					 * entries of a pair are kept equal;
-+					 * scales the cached crosspoints on
-+					 * the wire (bf_mono_cell).
-+					 */
-+	bool split[6];			/* stereo split, playback pairs PB1-PB6
-+					 * (bf_sources idx 8-13); a state for
-+					 * the mixer applications only, it
-+					 * writes nothing (TotalMix FX does
-+					 * not either, see bf_split_put).
-+					 */
-+	int ref_level[2];		/* IN3, IN4 ref level, each one of
-+					 * the BF_REF_LEVEL_* values
-+					 * (0 = +4dBu, the default)
-+					 */
-+	struct snd_kcontrol *trim_kctl[4]; /* for snd_ctl_notify */
- };
- 
- struct bf_rate {
-@@ -311,6 +385,13 @@ int bf_xpoint_write(struct snd_usb_babyface *chip, int out, int src,
- 		    u16 l, u16 r);
- int babyface_create_masters(struct snd_usb_babyface *chip);
- int babyface_create_xpoints(struct snd_usb_babyface *chip);
-+int babyface_create_trim(struct snd_usb_babyface *chip);
-+int babyface_create_preamp(struct snd_usb_babyface *chip);
-+int bf_preamp_state_write(struct snd_usb_babyface *chip);
-+int bf_phase_apply(struct snd_usb_babyface *chip, int mic, bool invert);
-+int bf_trim_apply(struct snd_usb_babyface *chip, int mic);
-+int bf_gain_max_db(int mic);
-+u8 bf_gain_raw(int mic, int db);
- 
- /* Master gain-law helpers (babyfacepro-ctl.c). */
- int bf_master_16bit(int half_db);	/* dBx2 -> 16-bit master */
++/* Minimum time from the end of one stream session to the next session
++ * trigger.  A session triggered within about 15 ms of the previous one's
++ * URBs stopping comes up with the outputs silent (measured on the
++ * hardware); this leaves a margin.
++ */
++#define BF_SESSION_GAP_MS		50
++
++/* Vendor requests (bmRequestType 0x40, value in wValue, no data phase). */
++#define BF_REQ_KEEPALIVE		0x10	/* settings word / stream trigger */
++#define BF_REQ_REG_CLEAR		0x16	/* cold-init register clear */
++#define BF_REQ_PREAMP			0x17	/* 48V/PAD state + readback */
++#define BF_REQ_DDS			0x1b	/* clock quads */
++#define BF_REQ_STATUS_2			0x1c	/* read 4 B */
++#define BF_REQ_SESSION_START		0x1d
++#define BF_REQ_SESSION_ARM		0x14
++#define BF_REQ_PREAMP_COMMIT		0x21	/* commit after 0x17 */
++
++#define BF_REG_RATE_FAMILY		0x0030	/* family << 4 (bReq 0x10) */
++/* 0x05ff = 0x05cf | 0x0030: the settings word and the family register
++ * written together (measured 2026-09-16: bits 4-5 of the value land in
++ * the family register).  The cold-plug capture writes 0x0021 here, i.e.
++ * family 48 kHz + clock internal - which is why replaying it after a
++ * family write used to reset the rate to 48 kHz.
++ */
++#define BF_REG_KEEPALIVE_INIT		0x05ff
++#define BF_REG_KEEPALIVE_SETTINGS	0x05cf
++
++/* Host settings-state word carried by the BF_REG_KEEPALIVE_SETTINGS
++ * keepalive (PROTOCOL.md "keepalive 0x10 0x05CF wVal = host settings-
++ * state register", hardware-verified 2026-08-22/23).
++ */
++#define BF_SETTINGS_CLOCK_INTERNAL	0x0001
++
++struct snd_usb_babyface {
++	struct snd_card *card;
++	struct snd_pcm *pcm;
++	struct usb_device *dev;
++	struct usb_interface *iface;
++
++	struct mutex mutex;		/* controls + stream geometry */
++	spinlock_t lock;		/* hw_ptr / subs */
++
++	/* stream */
++	struct urb **urbs_in;
++	struct urb **urbs_out;
++	void **buf_in;
++	void **buf_out;
++	dma_addr_t *dma_in;
++	dma_addr_t *dma_out;
++	unsigned int nurbs;
++	unsigned int frames_per_urb;	/* URB buffer size: the largest URB */
++	unsigned int urb_frames_min;	/* smallest URB a period may choose */
++	unsigned int urb_frames;	/* this session's URB size */
++	unsigned int urbs_active;	/* this session's URBs in flight */
++	int session_dir;		/* the direction that chose them */
++	unsigned int frame_bytes;	/* 56/40/32 for alt 1/2/3 */
++	unsigned int rate;
++	unsigned int alt;
++	int pitch;			/* varispeed in 0.1% (-500..+500) */
++	int stream_users;		/* substreams set up (hw_params..hw_free) */
++	bool stream_setup[2];		/* per direction, counted in stream_users */
++	pid_t owner[2];			/* per direction: tgid that opened it */
++	bool streaming;			/* URBs actually in flight */
++	ktime_t stream_stopped;		/* when the last session's URBs stopped */
++	bool shutdown;
++	unsigned int slot;		/* index[]/id[] entry, see probe() */
++	atomic_t urb_err;		/* consecutive bad URBs (stops the stream) */
++	struct work_struct stream_work;
++
++	/* Set in open() and cleared in close() under ->lock.  The URB
++	 * handlers and babyface_pcm_stop_both() read it under
++	 * rcu_read_lock(); close() waits them out with synchronize_rcu().
++	 */
++	struct snd_pcm_substream __rcu *subs[2];
++	unsigned long hw_ptr[2];
++	unsigned long prev_period[2];
++	/* For runtime->delay: when the last IN URB completed, and the OUT
++	 * URBs in flight.  Under ->lock.
++	 */
++	ktime_t in_done;
++	unsigned int out_inflight;
++};
++
++struct bf_rate {
++	unsigned int rate;
++	unsigned int alt;
++	unsigned int frame_bytes;
++	unsigned int min_fpu;	/* frames/URB floor = one alt packet (448/640/1024 B) */
++};
++
++/* babyfacepro.c */
++const struct bf_rate *bf_rate_lookup(unsigned int rate);
++/* The family register value for a rate: 0 / 1 / 2 for the 32k / 44.1k /
++ * 48k family (rate >> (alt - 1)).
++ */
++unsigned int bf_rate_family(const struct bf_rate *r);
++int bf_vendor_write(struct snd_usb_babyface *chip, u8 req, u16 val, u16 idx);
++int bf_vendor_read(struct snd_usb_babyface *chip, u8 req, u16 idx, u8 *buf);
++int bf_settings_write(struct snd_usb_babyface *chip);
++int bf_clock_write(struct snd_usb_babyface *chip);
++int bf_pitch_write(struct snd_usb_babyface *chip, int pitch);
++int bf_cold_init(struct snd_usb_babyface *chip);
++void babyface_stream_kill(struct snd_usb_babyface *chip);
++void babyface_pcm_stop_both(struct snd_usb_babyface *chip, snd_pcm_state_t state);
++void babyface_stream_work(struct work_struct *work);
++extern const struct snd_pcm_hw_constraint_list bf_rates_constraint;
 -- 
 2.56.1
 
