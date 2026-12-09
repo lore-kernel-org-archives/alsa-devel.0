@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842C2606A330
-	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:04:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E52606A323
+	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=MHJqq2bf
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Tj4Ixkut
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id D6C3E60279;
-	Wed,  9 Dec 2026 22:04:34 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D6C3E60279
+	by alsa0.perex.cz (Postfix) with ESMTPS id 7D4C760288;
+	Wed,  9 Dec 2026 22:04:42 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7D4C760288
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796850279;
-	bh=tA2ZVni1ahnYU4oAJOKZY4KKzTfWZf9JI54rpuSDiM0=;
+	s=default; t=1796850287;
+	bh=vJfaf/ncnjZWXZnuhfE+/RI4qua/nq/Z4gHUSW7QwGU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=MHJqq2bf6htSn1Dt2rQUYbduX1MigTbcWkmd7OLrbPw9ITesrvtKUdAiGHki528o4
-	 s3IuWGW0xycB28I5atmpXjXbCxdcYikTLNZeDaaMe7CJIFt10chh6RROzdhaSTAOab
-	 0dMpppN2yLhPzGbl9Im1iRjWBVrOGZONQqH5R2tM=
+	b=Tj4IxkutpGSrHvAQ1aiDKl/ubdA39+dKLeONjTURDGid3GflsZq2RFXIopttgV8c/
+	 Hsnl90KTUFizIrsmTeqbmgLb+9c5XIIY1WftXGN2lDCQmSLguhHaETGNbxFRP1I1Ct
+	 GwRf/376AwD5JnSAM591ktXUAlTf/ePqyAKz44xE=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D1C56F896B9; Wed,  9 Dec 2026 22:02:03 +0100 (CET)
+	id 31CFAF8963B; Wed,  9 Dec 2026 22:02:02 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 5BCC6F8962A;
-	Wed,  9 Dec 2026 22:02:03 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id DB981F89616;
+	Wed,  9 Dec 2026 22:02:01 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A8968F805D7; Wed,  9 Dec 2026 18:29:24 +0100 (CET)
+	id 4B641F805EC; Wed,  9 Dec 2026 18:29:23 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,73 +37,73 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796837362;
-	b=Fql9SpLlD/sj3hLQrcWou+Rs30+sP0d0FnCPMrucFbLaVQKiBXviHED0K9px4S5HPm4m
-	 FxpsemAY4d7qrkP2YbWX6esAh3bTaP5cv4k5RNy/bK/TLvRYZ7EZvNGj8XJpy/d7U+HMu
-	 xvoDm/O+9vFLbFNM+j02+Ptm4ELsU5OB9rsx0AMiY0octRyEmgyG0l0wCDiKGdUVrO4ax
-	 IXYOtPF8Dxmx3oRPfKYjlA3qIDct7Gvfc92k0zZ2dwfVOJVTa3zu3ga7X86tD0VKiqp0l
-	 ejych+k3wDovdukEojsrSPs1hTCG3VVWTywuZ3OUA8tzb50ee7TOcUZSFFken/kyNUQ==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=209.85.221.42
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796837360;
+	b=eqqPR+R90bADMkhlUb5c0GNEQcHDjlgSfkYUWoaOjdBWnYoS36atkBPRa48MXQjsgLKR
+	 CIT65667Yq+hQHFqYSl+Y28f7CMhdtGEr3MxJljsr8caYreFbNy+Zi4REDWAv2EgEwPR6
+	 RarLt3Ov5EQ/ruslLn8n1aDCCEtd8hXY7bwpWkVXVBKUv9HIMGQzejyyMQ0Cj9jNSMC5U
+	 5NNVFF0AEPz6kTDWZcHtgwkXMn5+FMd1BC8BCTWcfbq++/EnZDPnIOY7JHd4eg1+IS6Yl
+	 FgWlOarc8SCb2Q3tjW2FsKQIwI6rLYyvYv2GqQ9DnTEBzBGUsU3heJ8dqJwIJrjo5cA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796837362;
+	c=relaxed/simple; t=1796837360;
 	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=tA2ZVni1ahnYU4oAJOKZY4KKzTfWZf9JI54rpuSDiM0=;
-	b=BMvB3WPf7cYK5qj6GatWLba1bsspMrrjrSO77zJn6fzWtOKQFWFqEWJSBHXruuTsLqjZ
-	 qLkrDwlWLM6OU1GHHQVXM3vl9Laa2hSppAT1qAI/OUuND3fzR9r1MW93QUsNTY8kTF6Mo
-	 hVIZz5KULDIhVqBHXK9opFL8279R1KEfDU7mrMOtaRIaCUhxiv1CO5iffm2Y/BnUdnqgp
-	 fb4zni1QKswa6ZmlN194o521zw1yrRGggpUDCDxydauKVE7nkhd+e1v4Q84i9Np88TLVG
-	 4732/zLd9PpLpP6L4m/j4wmTQYSJfjDNhWgWey63mMCVV5WRLn1YLi+ZMzptohHTPkA==
+	bh=vJfaf/ncnjZWXZnuhfE+/RI4qua/nq/Z4gHUSW7QwGU=;
+	b=driWlDQR4bCySaf1mSFdUS46RX9XHEp8oji1mYHBdCSrbSQRNtQnfdHJKzd+6p/a+ggj
+	 z58uXBeIiEUFGD1P21LgYy206Sm+TTEdReuO3JhxGNJY4KnupVGFQK6+Won1/FoVLdfPW
+	 91huKJTQJiZgcS0HAdovs9hFF/PdJYsAMNhK8k+o4d+9Xu1fOwLIdEdXaSv6TSfeeJQYf
+	 CB2bbo7O11NSIff/E8/AX+lJvrNb0f/8HPwkBsMmbawN05T7eO+mTOMELbLXaHdP+Z9Pi
+	 9PMXGTVZIblmK3p8Ilb6KJx95v1VIpqqVDKin/eNjRbT0nn1sWjbTeVf+VGqU9YJlRA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
- [209.85.221.48])
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com
+ [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id A843AF805E3
-	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 18:29:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A843AF805E3
-Received: by mail-wr1-f48.google.com with SMTP id
- ffacd0b85a97d-4b52fcb410dso42538f8f.1
+	by alsa1.perex.cz (Postfix) with ESMTPS id 3C4A0F805C7
+	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 18:29:18 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 3C4A0F805C7
+Received: by mail-wr1-f42.google.com with SMTP id
+ ffacd0b85a97d-4cf418d85bbso832420f8f.2
         for <alsa-devel@alsa-project.org>;
- Wed, 09 Dec 2026 09:29:21 -0800 (PST)
+ Wed, 09 Dec 2026 09:29:18 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837361; x=1797442161;
+        d=1e100.net; s=20260707; t=1796837358; x=1797442158;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2c8+XLZt1tlQtfrGeg+HrUjzR0c6GrSwOvP2Pa9ir+U=;
-        b=zifxHPhvafHJG/VvukU7UGoLJGAnTRUEtoSrY2fwEAvD9z9bMeNw6OBGijW3rcot7x
-         9g61GhoQnTlTmzpclgflS9qxLsXGcnzu4kD6l3uevu17JPUqp4tCMKN96VW5Tg3ydvk9
-         RI8axBisgj6h5vqXfrZYYnyz7tBQqAezcyiwO7YzMmnf8CXx07ksMMI0kRO883l9Rejo
-         BWHP+dOGwRTwqC6ZPdb1+Td2kPGFjzV60mPALcY9ohF12JbfyZA8WErc49Bt9Eha0eNO
-         nPUHz+neri3ylHvQjK+Dm+zq3rI818InyD0XpwTIv1kUU3DbWV4avlDzBMXX1bjwiBjh
-         yZRQ==
+        bh=P8n/jt/QFhNp2h4OEuKw69a4Py8+DuPNP0dLUc5aOoY=;
+        b=OAqxSEiJmOOdCdYJ1ctrvRiQVXiEvHN5EO7Tuy/JTbTYgsM84giNuqQu0hERb9n4ps
+         4imGJWHZYBRL/FWYOfBg1fYgQT7bw77FuPWZmQqWu1yLwAeJdgPXb1/HfSVlywWwzOuv
+         B8xLLl1pCgV0+IEqZEQA3cg5z6jW/zCTRoAMn2v2CC+8zcY0h/0IkJvicXVN9QaI9Shi
+         gOJXbeT3KV9drka3oxmCqlzdYly8648rCTvNsTU0JB7krPf+a2XokyEfdOceZhDA3IGF
+         SmIfql/AnhASqQurL0gH0JLLCH4tgwTIf8ziRnHfATes67r0RZscJ+iyAYcpPAj4kykw
+         hCsw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHceDQoHfrpI16VE6CSPp7owDttYeY0oLbZDAGLsqCWaRyai3FDUkFoyAu6GWcyO9EevUQF6u8aq0mD@alsa-project.org
-X-Gm-Message-State: AB4q+uHFzL3bmS+cNmGXz67zH/3UduOiWEHkhflmu3Hll1qvNiygU5fX
-	f61p6Z8YxQiqiZRvcOI+aD+UohWcOCm5tOPHB+3HhZ9bg5YSrGZ23Y4V
-X-Gm-Gg: AZFdTZf6495nZZ3u2hOSg0KMIDLPrsek6/fkCwC/UeiMPYh32vNa8DurvRYwefBnswx
-	toyAQJH3B1QM+Mu+KWm4ie0AzfrUox3XtG423P4yw/5uZoYtUz2DQxcEnOQYBZAHzkyNqLZDKno
-	z3lSh+Km8caFUG4sAwAluD3XyvX4sWC7vLxSp0jtYO7VsIt8sUylc/fheXeh+dCjqC5j1Lb2Tv2
-	fiyuJkuHjXl5uMLdrlWkm065aE+RPZhEN4EeS1f4FnWjh6J+iYjq9fomezhw3FotoHB1X+J9oLL
-	T7DLnOTxzuNNiaEaD6CdYCYy6jWV0zfpBboCHylPI1xzZJsXFQ0rj0CIkShtFCrPtT4qUwibb6L
-	1lU1qYwe/SMVlHjO9L1933zH9rIs24dlGIPosI+iWOweHR8R8h9ywCjDSrIEmxeFo659mKEaGht
-	qJcMxRvP8ai0+gqBVLRCvD54S0eyJvd1HmoI0Rxa17VQBqS5lRivq7ORgbWWS092zIYv570IcOB
-	Bf07oGBeU0MrbhHT0rc4I5EmSiVgKrWsAOL13MBl7E52OBkDp9PxgY9QBtDsjTJ0rFXxIMQOPMS
-	7VyhGrPBdAagnnWLhW/lrii7o28UiEWTE4qU4j/bD7pw4j9NOrtt1PiUcESUvjIK/Hjt/w0+s6y
-	WTptxEZWdY5f4hNYBXn/SSU59TtWMXZ/7lTvZa4EZ4XSEohkPIM5g
-X-Received: by 2002:a05:6000:2984:20b0:491:eb12:e151 with SMTP id
- ffacd0b85a97d-4e1b7328076mr305476f8f.4.1796837360572;
-        Wed, 09 Dec 2026 09:29:20 -0800 (PST)
+ AL+hErHQaNfZHxYnJGBq+R41+BibhmeurIRoik0ul6w5Dk7yV5eHN57FkHIiVm69wfpfWnoXILegoI3Tkg/9@alsa-project.org
+X-Gm-Message-State: AB4q+uEkruvM+S6KACIk6qIpjyfTFme71LVTjiBL5Tu0xayn4nxIjPqe
+	d+qKR8jRaSzlEHF8olU/mILGUPNQmbAyFohaQSZQYolf3NKaGeGk4OVj
+X-Gm-Gg: AZFdTZfbxJiwnP2YfVofdaZ1u0gdcnr0Ipshk9LPp2VWrjw0pXQTTgAYC3H7wrkwRUL
+	uaVpW5iGegL9Se3fku3Z3kqsjyK7JOKzAw5tPKNESyckiKbGPSNsUi8TDLWdXePg9xL4WGy03Fw
+	2LcihQGB0sH5Lr5HVSLyzyGa2a1H+onbORlkSoMBLAQNcibl5Mh7o0Q36qug5ut3qd5t1X5Iz1f
+	MBYX+irVwNICFTKiVfnoM0z/nIcM7FW42/rvDbEiUnFOPrzB0F/JJGTpz8Hbv2vrmdQkjtvUtrO
+	foeVHLz4Eo9E3hyI7a45+O5vJ1t+qX4fftiie/clHRIGfjYkvmULEt3w9C++ECrK51nTTL9eqNT
+	2lD0VvZf/orNdyM/5z5zS5IfeRXO7ai2/Yto7cbYbTJLKRTo/XJmVZNdh1yoFcgi2Gz4udRiWX2
+	1yrffu06L02d8EAh1q1keQyLNlUDDdEL+zLRki3IyaZoRiKkmPWe9qHDOshvWb57DtpAWdX9gAk
+	H2KzT098Hk5lnkkgYkVKN3vtArhrTpdpSqR6A5IW75n6aUHVeUbnYTgAnSiqC6gTuuT0EG4kWDJ
+	dZIMcgMaKyfYiYsQfEO+RoOaXkOowcgpELSO6r4i9u7vkeMT+ohGHD9bvJ+IC/f84ylph9dybvq
+	56g+9wucpKYHoQeRXL3Gi5jxKje+/0A/ad9rUwGBRFA/jl9ZcM8mm
+X-Received: by 2002:a05:6000:4b1e:b0:4a6:bc53:246b with SMTP id
+ ffacd0b85a97d-4e04c02125emr6655752f8f.30.1796837358308;
+        Wed, 09 Dec 2026 09:29:18 -0800 (PST)
 Received: from cachyos (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr.
  [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
         by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.19
+ ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:29:20 -0800 (PST)
+        Wed, 09 Dec 2026 09:29:17 -0800 (PST)
 From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
 To: linux-sound@vger.kernel.org
 Cc: tiwai@suse.com,
@@ -115,11 +115,11 @@ Cc: tiwai@suse.com,
 	skhan@linuxfoundation.org,
 	rdunlap@infradead.org,
 	linux-doc@vger.kernel.org,
-	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
-Subject: [PATCH v9 8/8] Documentation: sound: add the Babyface Pro
- proprietary-mode design doc
-Date: Wed,  9 Dec 2026 18:29:01 +0100
-Message-ID: <20261209172901.61994-9-ismail@ismailbahloul.com>
+	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>,
+	David Fredman <davfre@gmail.com>
+Subject: [PATCH v9 5/8] ALSA: usb: babyfacepro: add S3 suspend/resume
+Date: Wed,  9 Dec 2026 18:28:58 +0100
+Message-ID: <20261209172901.61994-6-ismail@ismailbahloul.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261209172901.61994-1-ismail@ismailbahloul.com>
 References: <20261209172901.61994-1-ismail@ismailbahloul.com>
@@ -132,15 +132,15 @@ X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: J66NGYTLDK5WZONCJGRGJ7AWVD65355T
-X-Message-ID-Hash: J66NGYTLDK5WZONCJGRGJ7AWVD65355T
+Message-ID-Hash: DL7GXAUF5GEG6A4UFOASYPPPFLRGVSU4
+X-Message-ID-Hash: DL7GXAUF5GEG6A4UFOASYPPPFLRGVSU4
 X-Mailman-Approved-At: Wed, 09 Dec 2026 20:58:57 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/J66NGYTLDK5WZONCJGRGJ7AWVD65355T/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DL7GXAUF5GEG6A4UFOASYPPPFLRGVSU4/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -148,259 +148,198 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-A big-picture companion to the patch series, for human reviewers:
-why the proprietary mode needs a standalone driver instead of a
-snd-usb-audio quirk, the vendor protocol's write-only/no-readback
-shape and what that forces onto the driver, the stream session
-model, why the mixer state has to be cached and replayed, and why
-the driver has to emulate TotalMix's own role for the front panel.
+The device loses its registers across a system suspend.  On suspend,
+move the card to D3hot, let the PCM core suspend the substreams
+(applications get -ESTRPIPE and restart), then kill the session's URBs
+before cancelling the stream work their handlers queue.  On resume,
+re-run the cold init, replay the cached mixer state and flags, and
+move the card back to D0, also when the resume fails, so that control
+and PCM calls return an error instead of waiting.  A resume that
+follows a device reset goes through reset_resume instead of a re-probe,
+so the cached state is replayed in place.
 
-Requested by Takashi Iwai's v4 review: documentation for reviewers,
-not restating what the code comments already say inline.
+Autosuspend stays off: the driver does not set supports_autosuspend,
+so the USB core keeps the device awake while the interface is bound.
 
+Co-developed-by: David Fredman <davfre@gmail.com>
+Signed-off-by: David Fredman <davfre@gmail.com>
 Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
 ---
- Documentation/sound/cards/babyface-pro.rst | 218 +++++++++++++++++++++
- Documentation/sound/cards/index.rst        |   1 +
- 2 files changed, 219 insertions(+)
- create mode 100644 Documentation/sound/cards/babyface-pro.rst
+ sound/usb/babyfacepro/babyfacepro.c | 96 ++++++++++++++++++++++++++---
+ sound/usb/babyfacepro/babyfacepro.h |  4 +-
+ 2 files changed, 89 insertions(+), 11 deletions(-)
 
-diff --git a/Documentation/sound/cards/babyface-pro.rst b/Documentation/sound/cards/babyface-pro.rst
-new file mode 100644
-index 000000000..2b79a52d9
---- /dev/null
-+++ b/Documentation/sound/cards/babyface-pro.rst
-@@ -0,0 +1,218 @@
-+.. SPDX-License-Identifier: GPL-2.0
+diff --git a/sound/usb/babyfacepro/babyfacepro.c b/sound/usb/babyfacepro/babyfacepro.c
+index a7c33ebb4..ccc8b6d53 100644
+--- a/sound/usb/babyfacepro/babyfacepro.c
++++ b/sound/usb/babyfacepro/babyfacepro.c
+@@ -3,7 +3,8 @@
+  * RME Babyface Pro / Pro FS - proprietary-mode USB audio driver
+  *
+  * Core driver: USB vendor requests + cold init, interrupt-URB PCM
+- * streaming, and the card lifecycle (probe/disconnect/module entry).
++ * streaming, the mixer-state replay after a resume, and
++ * the card lifecycle (probe/disconnect/PM/module entry).
+  *
+  * See babyfacepro.h for the shared device state and register map,
+  * and babyfacepro-ctl.c for the ALSA control surface.
+@@ -198,9 +199,9 @@ int bf_pitch_write(struct snd_usb_babyface *chip, int pitch)
+ }
+ 
+ /* The cold-start init (cap_coldplug.pcap), verbatim from the user-space
+- * reference (protocol::streaming_init).  Run at probe, where the
+- * device state is unknown; a session start does not need it (see
+- * babyface_stream_start()).
++ * reference (protocol::streaming_init).  Run at probe and after resume,
++ * where the device state is unknown; a session start does not need it
++ * (see babyface_stream_start()).
+  */
+ int bf_cold_init(struct snd_usb_babyface *chip)
+ {
+@@ -267,8 +268,17 @@ int bf_cold_init(struct snd_usb_babyface *chip)
+ 	return 0;
+ }
+ 
+-/* Re-apply the whole cached mixer state to the device, whose registers
+- * the cold init cleared.  Caller holds chip->mutex.
++/* Units probed since the module was loaded.
++ * The SELECT selection is not in the readback, and the values alsactl
++ * restores right after a probe are the ones of the last alsactl store.
++ * After a boot that is the last shutdown, the newest there is.  A later
++ * probe of the same unit (a usbfs claim released, an unbind, a replug)
++ * may follow SELECT presses made since, so bf_panel_select_put() needs
++ * to tell the two apart.
++ */
++/* Re-apply the whole cached mixer state after a resume (the device
++ * lost its registers across a system suspend - TotalMix does the same
++ * re-apply).  Caller holds chip->mutex.
+  */
+ int babyface_restore_state(struct snd_usb_babyface *chip)
+ {
+@@ -729,8 +739,9 @@ static int babyface_stream_start(struct snd_usb_babyface *chip)
+ 	/* A session start is what the RME Windows driver sends
+ 	 * (cap_audio): the trigger pair, the URBs, the arm.  The device
+ 	 * keeps its mixer state between sessions, so nothing is cleared
+-	 * or re-applied here; the cold init runs at probe only.  The rate
+-	 * is written first: hw_params only re-points the speed multiplier.
++	 * or re-applied here; the cold init runs at probe and resume
++	 * only.  The rate is written first: hw_params only re-points the
++	 * speed multiplier.
+ 	 */
+ 	ret = bf_clock_write(chip);
+ 	if (ret < 0)
+@@ -1597,7 +1608,8 @@ static int babyface_probe(struct usb_interface *intf,
+ 	card->private_free = babyface_private_free;
+ 
+ 	chip->dev = usb_get_dev(dev);
+-	/* USB autosuspend is untested: nothing in this driver holds a PM
++	/* USB autosuspend is untested: babyface_suspend()/_resume() don't
++	 * check PMSG_IS_AUTO, and nothing in this driver holds a PM
+ 	 * reference while streaming, so an autosuspend request could race
+ 	 * a live stream.  Disable it explicitly rather than ship an
+ 	 * untested code path - full autosuspend support (correct
+@@ -1865,6 +1877,69 @@ static void babyface_disconnect(struct usb_interface *intf)
+ 	snd_card_free_when_closed(chip->card);
+ }
+ 
++static int babyface_suspend(struct usb_interface *intf, pm_message_t message)
++{
++	struct snd_usb_babyface *chip = usb_get_intfdata(intf);
 +
-+=================================================
-+RME Babyface Pro / Pro FS (snd-usb-babyface-pro)
-+=================================================
++	if (!chip)
++		return 0;
++	snd_power_change_state(chip->card, SNDRV_CTL_POWER_D3hot);
++	snd_pcm_suspend_all(chip->pcm);
++	/* The URB handlers queue the work: kill them first. */
++	scoped_guard(mutex, &chip->mutex) {
++		if (chip->streaming)
++			babyface_stream_kill(chip);
++	}
++	cancel_work_sync(&chip->stream_work);
++	return 0;
++}
 +
-+This document describes the design of the ``snd-usb-babyface-pro``
-+driver - what problem the driver solves, why it is a standalone
-+driver instead of a snd-usb-audio quirk, and the four design
-+decisions (protocol shape, stream model, mixer state across re-probes
-+and resume, front-panel emulation) that shape most of the code.
++/* The register state of a resumed device.  Caller holds chip->mutex. */
++static int bf_resume_locked(struct snd_usb_babyface *chip)
++{
++	int err;
 +
-+Two USB personalities, one device
-+==================================
++	err = usb_set_interface(chip->dev, BF_IFACE, chip->alt);
++	if (err < 0)
++		return err;
++	err = bf_cold_init(chip);
++	if (err < 0)
++		return err;
++	err = babyface_restore_state(chip);
++	if (err < 0)
++		return err;
++	return bf_state_apply_flags(chip);
++}
 +
-+The RME Babyface Pro and Babyface Pro FS present two different USB
-+configurations depending on a physical/firmware switch: a
-+class-compliant one, already handled by ``snd-usb-audio``, and a
-+proprietary one (USB ID ``2a39:3fc0``) that this driver covers.  The
-+two hardware models share the same USB ID, ``bcdDevice`` and
-+``iProduct`` string shape; nothing in the descriptors tells them
-+apart, and the driver runs unmodified on both.
++static int babyface_resume(struct usb_interface *intf)
++{
++	struct snd_usb_babyface *chip = usb_get_intfdata(intf);
++	int err;
 +
-+In proprietary mode, interface 5 carries the PCM stream on two
-+INTERRUPT endpoints (``0x01`` OUT, ``0x82`` IN) instead of the
-+isochronous endpoints the USB Audio Class specifies.  Isochronous
-+transfers are rejected there with ``-EINVAL``.  ``snd-usb-audio`` has
-+no interrupt-PCM transport, so this mode cannot be a quirk on top of
-+it; the driver is standalone, modelled on ``snd-usb-caiaq`` (another
-+interrupt-streaming RME/NI-style device).
++	if (!chip)
++		return 0;
 +
-+Why interrupt endpoints and not isochronous is a hardware/firmware
-+choice on RME's side, not something this driver can change - the
-+class-compliant mode already exists on the same device for users who
-+want a fully standard, quirk-free path with a subset of the
-+functionality (no mixer, no front panel).  This driver is for users
-+who want the full mixer, routing matrix, and hardware DSP EQ that
-+only the proprietary mode exposes.
++	/* The device lost its state across the suspend; re-run the cold
++	 * init and re-apply the cached mixer state.  Suspended PCM
++	 * substreams are woken by the core - apps get -ESTRPIPE and
++	 * restart (prepare starts a new session).
++	 *
++	 * This is also the reset_resume handler.  Some hosts reset the
++	 * device on resume; that needs nothing more than the cold init
++	 * already does here, and without the handler the USB core unbinds
++	 * and re-probes the driver instead: the card goes away, open PCMs
++	 * fail, and udev's alsactl restore then loads the mixer state
++	 * stored at the last shutdown over the current one.
++	 */
++	scoped_guard(mutex, &chip->mutex)
++		err = bf_resume_locked(chip);
++	/* Back to D0 even on an error, so a control or PCM call fails
++	 * instead of sleeping until the next resume.
++	 */
++	snd_power_change_state(chip->card, SNDRV_CTL_POWER_D0);
++	return err;
++}
 +
-+The vendor protocol: writes only, no readback
-+==============================================
-+
-+Every mixer and clock function is one of a handful of USB vendor
-+control requests (``bmRequestType 0x40``, i.e. host-to-device,
-+vendor, device-recipient), each identified by its request number and
-+a 16-bit value/index pair - there is no larger command structure.
-+The commonly used ones are:
-+
-+======  ========================================
-+0x10    settings word, rate family, stream trigger
-+0x12    16-bit crosspoint and output-master writes
-+0x14    stream session arm
-+0x16    cold-init register clear
-+0x17    front-panel + preamp state (read and write)
-+0x1a    8-bit gain / output-master writes
-+0x1b    varispeed (DDS quad)
-+0x1d    stream session start
-+======  ========================================
-+
-+The full register map, decoded from Windows USB captures and
-+cross-checked against hardware, lives in the driver's own development
-+repository (not shipped in-tree) - the constants and the comments
-+next to each vendor write in the source are the authoritative
-+in-tree reference.
-+
-+The one property that shapes the rest of the driver: **almost nothing
-+here can be read back**.  The 0x17 request returns the front-panel
-+and preamp state, but the crosspoint matrix, the output masters, the
-+routing flags and the clock all have to be tracked host-side - the
-+device will accept a write blindly and never confirm what it actually
-+holds.  Two consequences follow directly from this:
-+
-+* The ``struct snd_usb_babyface`` device state (see
-+  ``babyfacepro.h``) is not a cache in the usual sense of "avoid a
-+  slow read" - it is the *only* record of what the hardware should
-+  currently hold.  Every mixer control's ``.get`` callback reads this
-+  state directly; none of them ever talks to the device.
-+
-+* A full reset of the device's registers - which the cold init at
-+  probe and at resume does - has to be followed by replaying the
-+  *entire* cached state back, in the right order, or the card comes
-+  back silent or at the wrong levels.  This is what
-+  ``babyface_restore_state()`` and ``bf_state_apply_flags()`` do (see
-+  "Mixer-state persistence" below).
-+
-+The stream model
-+================
-+
-+Playback and capture share one physical stream: the device only
-+advances it while both interrupt endpoints have a pending URB, so the
-+IN and OUT URBs are always submitted as a pair, and both directions run
-+at one sample rate.  The driver runs one stream *session* for both
-+substreams:
-+
-+* ``hw_params`` counts a substream as a user of the session;
-+* ``prepare`` starts the session if it is not running - the rate write,
-+  the session trigger pair, the IN/OUT URBs, then the arm - which is
-+  what the RME Windows driver sends at a stream start;
-+* trigger START/STOP only decides whether the URB handlers move that
-+  substream's audio.  The URBs keep running either way, carrying
-+  silence while nothing plays, so an xrun restart does not restart the
-+  session;
-+* ``hw_free`` drops the user, and the last one stops the session.
-+
-+The device keeps its mixer registers between sessions, so a session
-+start writes no mixer state.  A session triggered within about 15 ms of
-+the previous one stopping comes up with the outputs silent, so a
-+session start waits until 50 ms have passed since the last stop.
-+
-+Both directions share one clock, so while another application has the
-+other direction set up, the rate belongs to it: ``open()`` offers that
-+rate alone, and the sound server resamples, rather than the device
-+changing rate under a running stream - as with RME's own drivers, which
-+grey the sample rate out while a stream runs.  The application that
-+holds both directions may change the rate or the buffer size itself, as
-+a DAW does from its settings; the direction it left running then stops
-+with an xrun and is set up again.
-+
-+The size of the URBs follows the period the application asks for, so
-+the latency follows the application's buffer instead of a fixed queue:
-+``hw_params`` splits the period into the fewest URBs of at most
-+``frames_per_urb`` frames, each a whole number of the device's IN
-+packets, and keeps two periods' worth in flight (at most ``nurbs``).
-+The URB handlers copy to and from the ring the core allocates and take
-+the application's position from the shared control page, so the ring can
-+also be mapped by the application, which JACK requires.
-+``runtime->delay`` reports the audio queued in the URBs plus the fixed
-+delay of the converters and of the device, per speed, so that an
-+application that uses ALSA directly can line up what it records.
-+
-+The playback handler copies the ring as it is and moves the pointer on
-+by the whole URB, so the pointer follows the device even for an
-+application that runs the stream free, as dmix does on the hardware PCM
-+it opens; an underrun is the PCM core's to detect and report.
-+
-+Capture exposes the device's twelve input words in the device's own
-+order, one channel per word: AN1-4, AS1/2, then ADAT3-8.  AS1/2 is the
-+first optical pair, so it carries ADAT 1/2 when the input receives ADAT
-+and S/PDIF when it receives S/PDIF.  At 96/192 kHz the frame has fewer
-+words and the channels past them read zero.
-+
-+URB completions run in interrupt context; the work that needs to sleep
-+(stopping the session after repeated URB errors) runs from
-+``stream_work``.
-+
-+Mixer state across re-probes and resume
-+=======================================
-+
-+A userspace client can claim the proprietary interface directly via
-+``usbfs`` (``USBDEVFS_DISCONNECT_CLAIM``) - both PipeWire grabbing the
-+device for a sink and the project's own TuxMix userspace daemon do
-+this via libusb.  That detaches the kernel driver and the ALSA card
-+disappears for the duration; when the client releases the interface,
-+the driver re-probes.  The cold init the probe runs clears the mixer
-+registers, and the driver does not carry its cached state across the
-+re-probe: alsactl restores the settings stored at the last shutdown
-+once the card is registered again, as for any other card.  A resume
-+that follows a device reset goes through ``reset_resume`` instead of a
-+re-probe, so a reset does not lose the state that way.
-+
-+A system suspend does lose the registers.  On resume the driver re-runs
-+the cold init and replays the in-memory state (masters, crosspoints,
-+routing flags, EQ) through the same paths the controls use.  Since
-+almost nothing can be read back (see above), that in-memory state is
-+still the only record of what the hardware should hold.
-+
-+The front-panel SELECT selection is the exception: it is not in the
-+0x17 readback, so the driver has to be told it once and cannot know
-+whether it changed meanwhile.  The driver tracks whether a unit has
-+been probed since the module was loaded.  After a boot it takes the
-+values alsactl restores; a re-probe of an already-seen unit ignores
-+them and leaves the pairs unknown, because SELECT may have been pressed
-+since the last store.  The "Front Panel Selection" controls let
-+software correct the selection (see below).
-+
-+Front-panel emulation: the driver plays TotalMix's role
-+==========================================================
-+
-+The front panel (IN/OUT/SET/MIX/SELECT/DIM buttons, the rotary
-+wheel) has no on-device intelligence of its own for turning a wheel
-+click into a mixer change - on Windows/Mac, RME's TotalMix
-+application polls the same 0x17 status register this driver polls,
-+decodes button/wheel deltas, and performs the resulting mixer writes
-+itself.  Standalone (no host software) mode exists on the hardware,
-+but the proprietary USB mode this driver targets always has a host
-+attached, so this driver has to do what TotalMix does: poll 0x17 on
-+a delayed work item (``panel_poll_ms`` module parameter, default
-+20 ms to match TotalMix's own ~50 Hz), decode the button flash and
-+signed wheel delta, and apply the resulting change (an output level
-+step, a preamp gain step, a monitoring level step, a phantom toggle)
-+exactly like the corresponding ALSA control's ``.put`` would.  A DIM
-+press is only counted, for a mixer application to act on.  The
-+front-panel ALSA
-+controls this driver exposes are the read side of this: a way for
-+userspace (WirePlumber, TuxMix) to observe what the physical panel is
-+doing, not a way to drive the hardware.
-+
-+Some panel state - which channel SELECT currently has chosen, for
-+instance - is not part of the 0x17 readback at all and exists only on
-+the device's own internal state machine, which the driver cannot
-+read.  The unit keeps one such selection for each IN pair, across IN
-+switches and even across a power cycle; its LEDs stay dark until the
-+next SELECT press, which only shows the selection again, and later
-+presses step it.  The driver follows the presses and exposes the
-+selection of each pair as a "Front Panel Selection" control (index 0
-+is Ch 1/2), so that alsactl keeps it across boots like any other
-+mixer setting.  It cannot know what the unit holds before it has been
-+told once, so a pair starts out unknown, and SET and the wheel then do
-+nothing instead of acting on a channel that may not be the lit one;
-+setting the control to what the LEDs show for the pair tells it.  The
-+values alsactl restores right after a probe are the ones of its last
-+store: after a boot that is the newest record there is, but a re-probe
-+of a unit already seen may follow SELECT presses made since, so the
-+driver ignores them then and leaves the pairs unknown.  The stored
-+values can be wrong only if the selection was changed while the driver
-+was not running (the unit used on its own, or with another host).  The relevant code
-+comments (``babyface_panel_start()``, the ``panel_select_armed``
-+handling in ``bf_panel_tick()``) explain the details.
-diff --git a/Documentation/sound/cards/index.rst b/Documentation/sound/cards/index.rst
-index e68bbb13c..31051b7a4 100644
---- a/Documentation/sound/cards/index.rst
-+++ b/Documentation/sound/cards/index.rst
-@@ -12,6 +12,7 @@ Card-Specific Information
-    emu10k1-jack
-    via82xx-mixer
-    audiophile-usb
-+   babyface-pro
-    mixart
-    bt87x
-    maya44
+ static const struct usb_device_id babyface_ids[] = {
+ 	{ USB_DEVICE(USB_VENDOR_RME, USB_PRODUCT_BABYFACE_PRO_FS) },
+ 	{ }
+@@ -1875,6 +1950,9 @@ static struct usb_driver babyface_driver = {
+ 	.name = "snd-usb-babyface-pro",
+ 	.probe = babyface_probe,
+ 	.disconnect = babyface_disconnect,
++	.suspend = babyface_suspend,
++	.resume = babyface_resume,
++	.reset_resume = babyface_resume,
+ 	.id_table = babyface_ids,
+ };
+ 
+diff --git a/sound/usb/babyfacepro/babyfacepro.h b/sound/usb/babyfacepro/babyfacepro.h
+index 18bc7f005..bd26ff8a8 100644
+--- a/sound/usb/babyfacepro/babyfacepro.h
++++ b/sound/usb/babyfacepro/babyfacepro.h
+@@ -12,7 +12,7 @@
+  * snd-usb-audio quirk.
+  *
+  * babyfacepro.c holds the card lifecycle, the PCM stream and the
+- * mixer-state persistence across re-probes;
++ * mixer-state persistence across re-probes and resume;
+  * babyfacepro-ctl.c holds the ALSA control surface - the hardware
+  * mixer.
+  *
+@@ -401,7 +401,7 @@ void babyface_pcm_stop_both(struct snd_usb_babyface *chip, snd_pcm_state_t state
+ void babyface_stream_work(struct work_struct *work);
+ extern const struct snd_pcm_hw_constraint_list bf_rates_constraint;
+ 
+-/* Mixer-state persistence across interface re-probes. */
++/* Mixer-state persistence across interface re-probes/resume. */
+ int babyface_restore_state(struct snd_usb_babyface *chip);
+ int bf_state_apply_flags(struct snd_usb_babyface *chip);
+ 
 -- 
 2.56.1
 
