@@ -2,97 +2,126 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDB5606A31A
-	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 22:29:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A56A606A33F
+	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 23:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ETAC+NrA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGkXvkbb
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=PLOS/xq6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWXCn512
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9C45260225;
-	Wed,  9 Dec 2026 23:29:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9C45260225
+	by alsa0.perex.cz (Postfix) with ESMTPS id 0541460237;
+	Thu, 10 Dec 2026 00:21:52 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 0541460237
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796855370;
-	bh=s7p+AUgZ+ZS6E1+l/5XmyAwaKciENJCYT+YthAem4ds=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
-	 List-Post:List-Subscribe:List-Unsubscribe:From;
-	b=ETAC+NrAlZkKdrvII+sMK1TCdWY3+QcOxPbpEju631vkZx8M6QePmJTn87WEdLX0Z
-	 bR8kCLfLRM6ZrAriET3BBzLmsKGqwlaiWEuUhLNn1+Qfc6o6kexfq7sFrwlSp4wykY
-	 jzkhrmuXBkM0FCIvXy70jpCsZw3uHzpIHVYhV9WM=
+	s=default; t=1796858522;
+	bh=Ec9JftZYdENkyq/JubrO/fbGoV/fXqKoBpXpEAn0S5M=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
+	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
+	 List-Unsubscribe:From;
+	b=PLOS/xq6eqtjPti9CmBW/lfTf9859uo9I80pjlVSGvTvezP6UU8bqk8qUMWZpxYc3
+	 ozDNephKorALpD0/T5i29ZztmWnAPe/VodQ/CUdIPhHg7m4LdCJzHPzUYQRb0DdJWl
+	 /vQROc5cY2u1K6SVD6iEYBjDjUCX+Rp4qVZxxsq0=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 295C8F806A1; Wed,  9 Dec 2026 23:28:58 +0100 (CET)
+	id 2A187F806BA; Thu, 10 Dec 2026 00:21:28 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 8BDBDF806B9;
-	Wed,  9 Dec 2026 23:28:58 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 73642F806C7;
+	Thu, 10 Dec 2026 00:21:28 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 774D0F805F1; Wed,  9 Dec 2026 23:28:53 +0100 (CET)
+	id 71C3EF804D6; Thu, 10 Dec 2026 00:21:22 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796855331;
-	b=hmorIN9xP3Nix6/N+qCnsc/eFvhvhG87tTYVUjqdgcXXOfoJfWGSPfqjHlzRkHsRq+65
-	 qAWQrf+CgnWeeCiMwI9UGOEA1y2sNjCUxKghacrOA+YqX34ToRXHWSlcOaZQgQauhxm6j
-	 VVvqwKOLBbmfmNWMJBeoOxCoL8krIRZDEFWIneq8e/bU9C12IAFDdG8+XlsqU3LdOq5E/
-	 leOC+HAS/yyPPQ3h7Xc8UFjwCS6Bko24RjvuCZgOlr08sJs4Osfhp5HmNs4Dbk+PnYsQb
-	 c93CCpr6Wx5D6CdowwNii0bWjK/fGI9Imii2ncrtek28EovML00buGba/qDxLHBbnPw==
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796858481;
+	b=fEzzucptrvIWr0ZMEWUdw2D4y53DDfQ9XgxdLlpNG46h/PAqWmTsFGqnyjbSsrFmuSrE
+	 +Yuz4TIU+S0hH63e8kgmSDnGjngWZVbAFUwwrujNWm4Xk+k4zErAwShdyvy12bGZzdoWg
+	 9hvIRSAyhTKFG/CuELmWBxJozZCRS8x1Xb82OMqXkVdIitPAtEZO7pF3uXnRbH3t+saXt
+	 lUHPR5IZH1i4i6634u6K9kj/koqeCjR7goQMPF7rYDe+xOh2hM/fOWFziBy2pNhfUG7R9
+	 9QLxFshO9pvJArlew7k1P8MUQRLKbvvqz3MTuWleS0OhYbiSUGPY2n9z9YWr9hMM4hg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796855331;
-	h=DKIM-Signature:Message-ID:From:To:Subject:Date;
-	bh=s7p+AUgZ+ZS6E1+l/5XmyAwaKciENJCYT+YthAem4ds=;
-	b=ZoSMCsZ4ztsW3ZYFyqGvUjL9HJN7HrfxpdbmApOoA2cTnz72uRzIKCSTN8DYd68Il7qC
-	 GmwkAfxt+XsfIvDV3zEmJF6pUGPrnetEuZQrmv6t/CGx4L7E+xpigbEC7DimFPlbYv5fY
-	 6+ZuRtoPbW8p2sF7ZQ3w66mzy8M/XrYMq9H26qfVdsd+0nh7NvUlu4idnS2FZGH5IvmtS
-	 cJWL5Xt31xgdr97pG+ueM+mn6y5EUJWkbz3p1+S0Bai5uqESf25jehaImJtoyIKmTNRUV
-	 b9otmi2At/fufa7riblQ5mCHOOYPi7RljCFwLBF8EZ345soYQH1Uev56C32PHP3vMbw==
+	c=relaxed/simple; t=1796858481;
+	h=DKIM-Signature:MIME-Version:Subject:From:To:Date:Message-Id;
+	bh=Ec9JftZYdENkyq/JubrO/fbGoV/fXqKoBpXpEAn0S5M=;
+	b=kz9iMSSOcz0f4kf6HkNkZfeRbO9jnc1KhvQ7Y4q+TBsg+JLqU/gPtL6xyndX/tuQF4vX
+	 1isIWdaNT3yHCOzMXshpcLwxx82J6Xojd72FIRyh/Z/u3dahDJ613fd08YHMWWcdqeTaz
+	 WqTBNV5RHgDyaom4AnbH3dbxq5dyMhrTopVjL8/9GhYK9BBWeMsIB7inheeVcw7VZbd8P
+	 wsqViwo9pbigMiy5v3c6oFWXqTsjfybs7SfA8GEJUVv128b9K2KXw4Lv3yKMBanrXMRjo
+	 czL1+xaKepHnN3wBp9yuKNRv8YqLEKbuXPv13uto7PSg/Yrt7s2cpz5NK/SrmmQQHZA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=EGkXvkbb;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=mWXCn512;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with UTF8SMTPS id D8FF6F800B0
-	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 23:28:49 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D8FF6F800B0
+	by alsa1.perex.cz (Postfix) with ESMTPS id 43EA3F8025F
+	for <alsa-devel@alsa-project.org>; Thu, 10 Dec 2026 00:21:19 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 43EA3F8025F
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=EGkXvkbb
+ header.s=k20260515 header.b=mWXCn512
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 1BAB260AA2;
-	Wed,  9 Dec 2026 22:28:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4AC001F00A10;
-	Wed,  9 Dec 2026 22:28:46 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 002F8438A1;
+	Wed,  9 Dec 2026 23:21:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC8471F00A10;
+	Wed,  9 Dec 2026 23:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796855326;
-	bh=3NjVidvgNaXknkaxNHVXAjfJQUas3ghxM2Ar2gXlJ88=;
-	h=From:To:Cc:Subject:Date;
-	b=EGkXvkbb6JvfhuH+KnI+M9vtPwgBfU1mgtRpI/LDPjXJQtYGwZcDA2OJLit/syfOv
-	 2gDmQcJwRSos2mXVN7nh8aEr97qxYvWKaAxWPiFMBjhadD3smhaYn8vnAaJffX1emP
-	 ca77x/Fn5lxIVAqO2EMINXhfarB4SuV/6z7VTN0YA9znyyKKQ4sFiX+d/3aH7HkCT3
-	 cDAmq/dWqFAQNP+mqiQqOj4yGfDOIBfvLt2ccuL4G0W6B3xypnS4MrjfpPRK8y3LBi
-	 Pec0+r6mA5vn7j+dRFe2veGKmqQgP/LJcpl/qH8/5PxCb8dKgYPZ7D94N5n0FR/NbQ
-	 d48IALDWTRqWA==
-Message-ID: <30b6c00b7c5f70fa8f19a8b013cca2bb@kernel.org>
+	s=k20260515; t=1796858476;
+	bh=7Ryx1NcT/g9DnvECcBMG3n/IWM0Ddji7RosAvX0wJiI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=mWXCn512y0jhUY6jvEFMw9lT38pdyt+plzc1G5+8bogH0RJT0L47A/DiRPHaQ0gie
+	 6LC1IxVLlmBxrCInx2gpK1I0db/qe2WuJdFF8PUc49e1dcXfivedQzj3dbtEJQDAgb
+	 xZ917jVYBcy7WIAgAvVJmT5wNEVDemXs/kQqygpumC/X1xdiABHOq5AoFjlRbJ5Swx
+	 fS365Nd0AB2AJAJWznwXl76k291XH/N45xtl9W1GgoHmgeR1pPhWf98p8rFs3ZIUom
+	 utw6MBJ7usVv4+y17LSHuYZr+pbj4qmF+Kl+de7EIZJLxDwF2nCAfZgi80qMQQhpA3
+	 TYTn/pw2l+DxQ==
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 14/24] ASoC: qcom: audioreach: send cached R0/T0 to
+ the VI module in normal mode
 From: Mark Brown <broonie@kernel.org>
-To: Takashi Iwai <tiwai@suse.de>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org,
- alsa-devel@alsa-project.org, Mark Brown <broonie@kernel.org>
-Subject: [GIT PULL] ASoC fixes for v7.4-rc6
-Date: Wed, 09 Dec 2026 22:27:45 +0000
-Message-ID-Hash: VMBWLNJSTKEHI23MJCGJCVI4QJJXZ22P
-X-Message-ID-Hash: VMBWLNJSTKEHI23MJCGJCVI4QJJXZ22P
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ alsa-devel@alsa-project.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+In-Reply-To: <20261204113101.1141644-15-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-15-srinivas.kandagatla@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 23:21:10 +0000
+Message-Id: <179685847050.65207.10583613060984720896.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1427; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Ec9JftZYdENkyq/JubrO/fbGoV/fXqKoBpXpEAn0S5M=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlH6XfZJtVIpvFb2irq8i2+MKz7P7TVRP4VdqOqji/U
+ tm09RpLRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACYSJMzwz9TZav6lo4Zu/0/Y
+ aef+n7jWeE7hq/O1rjynrAIt3zoHXmdkmG3X9UA99+RBo9et3RM80vcIxV7rOJ0z4Y8ep0qw9d1
+ 0BgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-ID-Hash: IETXTAIQPD7OIWN43TOK6V225UAELMO6
+X-Message-ID-Hash: IETXTAIQPD7OIWN43TOK6V225UAELMO6
 X-MailFrom: broonie@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -104,71 +133,48 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VMBWLNJSTKEHI23MJCGJCVI4QJJXZ22P/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/IETXTAIQPD7OIWN43TOK6V225UAELMO6/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
 List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
-X-Archived-By: <archiver.kernel.org>
 
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
+> In normal mode the VI module needs each speaker's calibrated resistance
+> and temperature, otherwise thermal protection has no reference.
+> 
+> Send the stored values with PARAM_ID_SP_TH_VI_R0T0_CFG in normal mode
+> and store the result of each successful calibration. Values written
+> from userspace are range checked, and a graph whose speaker count does
+> not match the stored set is refused instead of being partly configured.
 
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
+> +
+>  static void *__audioreach_alloc_pkt(int payload_size, uint32_t opcode, uint32_t token,
+>  				    uint32_t src_port, uint32_t dest_port, bool has_cmd_hdr)
+>  {
+> @@ -1475,37 +1493,20 @@ u32 audioreach_get_sp_operation_mode(void)
+>  static void audioreach_sp_cal_watchdog_fn(struct work_struct *work);
+>  static DECLARE_DELAYED_WORK(sp_cal_watchdog, audioreach_sp_cal_watchdog_fn);
+>  
+> -static void audioreach_sp_disarm_vi(void)
+> -{
+> -	guard(mutex)(&sp_vi_r0_lock);
+> -	sp_vi_r0.armed = false;
+> -}
 
-are available in the Git repository at:
+Here we delete a function...
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git tags/asoc-fix-v7.4-rc6
+>  		rc = audioreach_register_events(graph, module);
+> -		if (rc)
+> +		if (rc) {
+> +			audioreach_sp_finish_calibration();
+> +			audioreach_sp_disarm_vi();
 
-for you to fetch changes up to 3bb8ef7119298ae3e24cc787d719dd79b60546e1:
+...we add a call for which will break the build (it gets fixed later).
+There are extensive Sashiko findings for this series, many of which look
+valid but I'm a bit overwhelmed trying to triage them all, please take
+a look.
 
-  ASoC: tas2781: Fix wrong config count used in fw header parsing (2026-12-09 17:31:47 +0000)
-
-----------------------------------------------------------------
-ASoC: Fixes for v7.4
-
-This is actually mostly quirks, though we do have a couple of bug fixes
-for TAS2738 and RT712 which were causing regressions in real systems
-along with some Qualcomm and TAS2781 overflow fixes.
-
-----------------------------------------------------------------
-Andrey Starostin (1):
-      ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
-
-Binye Qi (weearc) (3):
-      ASoC: amd: Add ACP ACPI flag override for MECHREVO WUJIE
-      ASoC: amd: Add ES9356 SoundWire support for ACP70
-      ASoC: es9356: Fix jack detection on MECHREVO WUJIE
-
-Jack Yu (1):
-      ASoC: rt712-sdca: extend settling time in PLL2 clock patch
-
-Lee Mann (2):
-      ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
-      ASoC: tas2783-sdw: only split the stereo stream when the amps share a link
-
-Lorenzo Golluscio (1):
-      ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
-
-Mark Brown (1):
-      ASoC: Add audio support for MECHREVO WUJIE 14SAG
-
-Nguyen Minh Tien (2):
-      ASoC: dt-bindings: sun4i-i2s: Add Allwinner A733 compatible
-      ASoC: dt-bindings: sun50i-h6-dmic: Add Allwinner A733 compatible
-
-Shenghao Ding (1):
-      ASoC: tas2781: Fix wrong config count used in fw header parsing
-
- .../bindings/sound/allwinner,sun4i-a10-i2s.yaml    |  1 +
- .../bindings/sound/allwinner,sun50i-h6-dmic.yaml   |  1 +
- sound/soc/amd/acp-config.c                         |  6 +++++
- sound/soc/amd/acp/amd-acp70-acpi-match.c           | 30 ++++++++++++++++++++++
- sound/soc/amd/yc/acp6x-mach.c                      |  7 +++++
- sound/soc/codecs/es9356.c                          |  8 +++++-
- sound/soc/codecs/rt712-sdca.c                      |  9 ++++---
- sound/soc/codecs/tas2781-fmwlib.c                  |  4 +--
- sound/soc/codecs/tas2783-sdw.c                     | 27 +++++++++++++++++++
- sound/soc/qcom/qdsp6/audioreach.c                  |  8 +++---
- 10 files changed, 90 insertions(+), 11 deletions(-)
+-- 
+Mark Brown <broonie@kernel.org>
