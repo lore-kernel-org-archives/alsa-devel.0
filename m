@@ -2,192 +2,148 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 279BF606A31D
-	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:58:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A28606A32F
+	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 16:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=f/h1MY5o;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=ADALogics2.onmicrosoft.com header.i=@ADALogics2.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-ADALogics2-onmicrosoft-com header.b=Jh6aQPd+
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=kWdBbVDy;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kD2GFi1R
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 83D7460241;
-	Wed,  9 Dec 2026 17:58:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 83D7460241
+	by alsa0.perex.cz (Postfix) with ESMTPS id 9072760233;
+	Wed,  9 Dec 2026 17:58:11 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9072760233
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796835496;
-	bh=UuBILUe58VNPhz7aoYLrkwAQwoPzz3fFhQtFxz++7Xo=;
-	h=From:To:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
+	s=default; t=1796835501;
+	bh=FpoB6Klpv3Gef/mcT203oMwOBCfmkKOtX8DBtT5q/NA=;
+	h=Date:From:To:Cc:Subject:List-Id:List-Archive:List-Help:List-Owner:
 	 List-Post:List-Subscribe:List-Unsubscribe:From;
-	b=f/h1MY5oDRY2XYTzGQfNBYCWmiGnX16TFOByP4FNUOfY5kZLVmBWiiHViQo8ejm6t
-	 pT/A9ynM1+JfOnHkI0AKyRV8JvJkOr71XySmidj06q+BMtNG72kQWqhNSSW/hrAe+N
-	 7XAyfmYFoBaDDajIv0zeWI3LE1bGHcvx5mjc1OcI=
+	b=kWdBbVDyfWMcaXJVUfbZ/gB6v0RvSR/jCX8FmcPgzFvlm+VYzL5rNeYC6VsTmKdcT
+	 ZtCB4sUSBMbmIRlPwcDnBVUJysbNUfWxz17txVS4oq1aiCXTEG0kWvT4Y3GB0Rd5Ff
+	 zFyyb8upCR4lqAO/k9NgHfigaobqQPCPkwc/h08A=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C16E8F80716; Wed,  9 Dec 2026 17:56:12 +0100 (CET)
+	id 1D71BF806F1; Wed,  9 Dec 2026 17:56:16 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2B942F806DA;
-	Wed,  9 Dec 2026 17:56:12 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 8117BF8070E;
+	Wed,  9 Dec 2026 17:56:15 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DD7E4F80518; Wed,  9 Dec 2026 11:33:10 +0100 (CET)
+	id DAAFDF80301; Wed,  9 Dec 2026 14:51:53 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Spam-Level: 
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=0.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz;
- arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.80
-ARC-Seal: i=2; d=alsa-project.org; s=arc; a=rsa-sha256; cv=pass; t=1796812389;
-	b=ABtrqS7jV9f1Xtyd/uWAJhPTi7hkLw/Erh/mexiJgyosSX5JlpTB4zDxAPKRbLKFTf0D
-	 nAyN4Sp6AjqTsumYp0OruXhAI8nh5mtZbYeOfD6WEEnT8ZKq0jtw+HKG820yLym8Frur5
-	 GepH2ba29HLxGJWG4RBQoGSdOeV/XZuRE+yZTMceLWTtVXDX3AndOhdCHDZ81ZNWKhtVq
-	 FmE/lXRFZMXD8k3WeiSWkyykvmHS1zkpBLwyTArZTYKf6CG88UqaifKtVyC7wTuTLVIYq
-	 3MNPwwxgyyWvRemp8u93bmpQivaMwxXmGIRGWbmPY6UIbDR0Wj2Os+tQtYq2xypaEsw==
-ARC-Message-Signature: i=2; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796812389;
-	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=IZelDgwYrbEPeTz/NmTwoeUP+uPw+xHLvqawZso6BSs=;
-	b=m9v8SK+xtrggX52Y4pfYhb4y3kHNjRul+hZl6Odlx2aTcx5Lwos25ag/j8a1KP0z+27M
-	 aKvlJIF1wkcVIBhJvRkTh8AIM/ZpZ+IdVfgW+vn36P/ou1HuhHLgBTkXSOH251QyPa7Hc
-	 RDrwI94RqV5HwRI9zNewKj0mUVZjzCCieVDB8S3VskNf24nlWn4YOHpNgSHNJhcqdNz5K
-	 KCxEPUVC+acCjp++44wnC5355Y23axpj+0lqG5MDOxvP6MGEdA+dEj6lNqMxBoryMm0CW
-	 4N4drWU+ngkcNMvId2rFiCwQ10LUG8RaCh6gLS2JJW8SPAH7Fpt0XhYwwHvFF0OoBAg==
-ARC-Authentication-Results: i=2; alsa1.perex.cz;
-	dkim=pass header.d=ADALogics2.onmicrosoft.com
- header.i=@ADALogics2.onmicrosoft.com header.a=rsa-sha256
- header.s=selector2-ADALogics2-onmicrosoft-com header.b=Jh6aQPd+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.95.80
-Received: from LO2P265CU024.outbound.protection.outlook.com
- (mail-uksouthazon11021080.outbound.protection.outlook.com [52.101.95.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits)
- server-digest SHA256)
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=209.85.128.54
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796824313;
+	b=hHJ40JwE0YHyeWcXMSTYt2xX49iGPU/skoscqYkVLg7L1Y2ydjc82kf3GworwrzC0PlA
+	 R9P6poZvfDEwcL+jExz1gMqbCRKn2yv4sir6Wc7TXo/kv44vGc2gGjlPQISUw1yE0618a
+	 +a1AJ/W/mVpM8AflPAJQ77UzHD2eUJWrcY0MUrMzolGQT8XtHEq+UMcJeBloVTZvpijyR
+	 N++R0MiLR6/2uITETosxmbQcFZ5o5SCl++7ckoKe2kstIjGnZZernjFgC9B0/6Wh96B93
+	 yeD4sF+2oiY3PBVEzx3nRx/H0MHiiakQCOQ4dwG3BDhH5MLhBw5EssYzB87D/OdtF9A==
+ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
+	c=relaxed/simple; t=1796824313;
+	h=DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version;
+	bh=FpoB6Klpv3Gef/mcT203oMwOBCfmkKOtX8DBtT5q/NA=;
+	b=XbTwijmfWPLwu6UN/gtWxdtRgnyS2JwAY9Yg8U51lDOLDiJqK8fN6+hcpA9j1POLAD2U
+	 K1QGaJ7VcNsns3c2e6VTFYrmc5ATABouFgdB3SLqbrDqEHySCz8qL5myKJflXLsKwmngr
+	 fapgRafBjypJUCntSi1yIKEaynyonHg4BdpmpEY66drY463J8RkvtmanfU+D81qN2TAsA
+	 jFwYmupejb8QV5fuK+mVHBIFrt77hU8A0IwweGi5kZJKB15reA2KzUfbDMKGTI17cf8OU
+	 ebiANuc2+X+1si8aB8ARcgUhEP7wRFysNTYac+g61GRTx+wAID6U4KKlY9FxVH4RySw==
+ARC-Authentication-Results: i=1; alsa1.perex.cz;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=kD2GFi1R;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
+ [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 8F930F80088
-	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 11:33:08 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8F930F80088
+	by alsa1.perex.cz (Postfix) with ESMTPS id E10CEF80301
+	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 14:51:51 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz E10CEF80301
 Authentication-Results: alsa1.perex.cz;
-	dkim=pass (1024-bit key,
- unprotected) header.d=ADALogics2.onmicrosoft.com header.i=@ADALogics2.onmicrosoft.com
- header.a=rsa-sha256 header.s=selector2-ADALogics2-onmicrosoft-com
- header.b=Jh6aQPd+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=T7npmqgYdCcm/8p9PB8quUckejLJ8oZ2SqoN/wj5Xy3XcmXuMb4EBBPv/Wfs3dmJ0kjxM9gy3M5S4KU5wBkM7Ob/2Ny0xL+XymlciCfvl8+XtmxrmroARbp3/3czTd5/++bErOqQFkMvcdb6icyqOuixL68pXll//gVLAPUK0zTkl95djQbv2euueiGOIYn76VFiRBxPkrVCiHyF2Ok+YFjgnJqP+Ex/zo14kFlVDfaVWa4W/9dP0IUAVK3sMbMnZ4W4cRDElkrnpDIbOo8JBNd4va1svs5QHAJfvs+e366TuRZkfB8qhHdIn/BT1WIt3L8RRhQOLh66X/TVQmYy2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=IZelDgwYrbEPeTz/NmTwoeUP+uPw+xHLvqawZso6BSs=;
- b=d7eIvT9mtspegAtuSqXSHrzNxSenaZ728yFZ0D1nJ4GmWJKXWYSJf1zedVErFCmfqeZkYYS0souDCxyP7CvcrAKUvSn11guf8Gd3mA67wuP7bNm1oeB1YO7Dv0kZQh+xGQw0oR4mtC9dAFnL0e7M6eCvGj35vz+Ig+oOqHXq7y1XIaOIS+Y0mY1qRdZQSTwv2RLCyTnVCgnBpUD8TepnTEkkRB7zL8kgex8ZvjpbW0zqmXHi6PgZYRBpIc+VW3P2eV7QT/3i4a5A+f51EAEeUFiE6UcQFz7VRSrLEmAwwbcA/4rMsn0j9F5zw1fN/4VbYLBdSVkZ4F//yOmRyRqA1g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=adalogics.com; dmarc=pass action=none
- header.from=adalogics.com; dkim=pass header.d=adalogics.com; arc=none
+	dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=kD2GFi1R
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so7426705e9.2
+        for <alsa-devel@alsa-project.org>;
+ Wed, 09 Dec 2026 05:51:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ADALogics2.onmicrosoft.com; s=selector2-ADALogics2-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IZelDgwYrbEPeTz/NmTwoeUP+uPw+xHLvqawZso6BSs=;
- b=Jh6aQPd+9b76u40t7VakbhNIdVT8uhlYE+qL/S9d3uSe3llgr8w5CMKfPNNL0BC/citPJhp3ksX5irVf+TKcDaqtQUbCsAKMRhv+VANGmLbs/v5EGi9XamKY36iDprguZ2YgHe4EC7zlE/iu3zl6Pd6A05RpV90A5dLkWZkWY9I=
-Received: from LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:da::18)
- by LO0P123MB4300.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:16b::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 10:33:05 +0000
-Received: from LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
- ([fe80::4fc6:6155:6a5b:ab31]) by LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
- ([fe80::4fc6:6155:6a5b:ab31%6]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 10:33:02 +0000
-From: Stephan Lipp <Stephan@Adalogics.com>
-To: "alsa-devel@alsa-project.org" <alsa-devel@alsa-project.org>
-Subject: Private channel for reporting a security issue in ALSA?
-Thread-Topic: Private channel for reporting a security issue in ALSA?
-Thread-Index: AQHdh8iV10P0GRWnMEKSB0XtU49SxQ==
-Date: Wed, 9 Dec 2026 10:33:02 +0000
-Message-ID: 
- <LNXP123MB2075DEFB60D5B53231F24910B9552@LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM>
-Accept-Language: de-DE, en-US
-Content-Language: de-DE
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=Adalogics.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LNXP123MB2075:EE_|LO0P123MB4300:EE_
-x-ms-office365-filtering-correlation-id: 2fdb245c-1f71-41d2-fea5-08df55dfcdc5
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: 
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|10070799003|56012099006|18002099003|8096899003|38070700021|261028144727099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
-x-microsoft-antispam-message-info: 
- zhmnAE+q0oYIBtJ3RSrhm7CElh6vTxToWxFJdLMIA/KdYNSBVMbvR7Mbz4yC3OnoWqTT8iR9z/t0rDIIhdBXuoqwcP9ULl2rXWhF4+7ch/vCmXf4pR4NPbomEB/eKb7fILFdog6sP5jARV/2UdtOrBRjhs/ZVvsDEO19G7wwFPcOLJpbvqbOTaLYv4cxrMq1e344EDmaXCVnJYuJSz/S+D78LzqfhHjN0LjIUOJlHtd02GWtFVy5ae3vPZqNrOQJA0X3xfmW7Lcesq5I4vNSoh/NDG1VL3q04aVRLjUeETofa+2w7nbcAv+LMzQWpuHlZpA8gDpN3LVk+gzSkSzAdRWflnHDOW4xGrb01vP+Q7Zi6sY99KN0wpBfqrs8UJAebxHrnVJaFnTb1fq1t8dTP3Qn7AdMWAvZIef67kZbS0VmflWQ2NghKUyi+u4koPZaa+dLUdtCG92yfySb2TGG1ikSFYAhT1j/oRLWNcj9U+a+ho9GanR6E9ou1hzu/Jrmbt+zqDsQfVNCgdX+lUJV+Cxo4P4vXT6I1QZw8FCVgHwbwOYfzEh808gCalH2kt7LI07b4ITeVVwW2Es/tqCIxzi27oeaZwIF7t+ur/xBw+7uHZZA1l2OlXq9lFL4KTWsP1klhpm8accuftU5pC8XoNwh/dXBy0iCC+xPgFNtm5CZSeBKKvjruxFqEmb5YIm3/8smQb6vrO9JK0gIpyqS90PMx76prNoZ4bObEeOnhZk=
-x-forefront-antispam-report: 
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(10070799003)(56012099006)(18002099003)(8096899003)(38070700021)(261028144727099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: 
- =?iso-8859-1?Q?jlUZSMmujdONet1Q0KyY1KCA69bUap6eNIC4ibqo8DEtkT/islftLmKSDh?=
- =?iso-8859-1?Q?G4PMhmMAVQTsYfryTqH7+oRCzgZq5Se7DLrDWpfc/8ZwcrCU1zbNpnQTOC?=
- =?iso-8859-1?Q?QPbZdA3ZPf9dSRqDclE8GHCmJfd4cvdwQ5O36WPVCCRGV1KfJbUDXxIwPQ?=
- =?iso-8859-1?Q?u+TJqeq58wNiSoXxj7DxsQD/cWdZG0/Z6kyMyx5RoEyifDrQblv6JDh2D6?=
- =?iso-8859-1?Q?MiSne49ti6i89lVPT8ua2Nl1CXx2gq5377ehV5U7u9gkaKxCXCUmA6pPtK?=
- =?iso-8859-1?Q?TjULNtWH306l21JG9lEzMfnJ+wkjEiZQ0DZacb7XY0Uxsch4fECduHXNVb?=
- =?iso-8859-1?Q?4ZhZ5EDSPSkUWHCPFHSM0QuMXH60GgzKMSx3Ih3ANdG+UzWMctgvzH7R9k?=
- =?iso-8859-1?Q?lKfo81l7sT+cBM8w/MS0DGcq0OefRv8P5tAUWcgbPbUS7WbM/rMCYaFgE0?=
- =?iso-8859-1?Q?607F8YnhgZWThEZmSH+jHFOTTknCHTMgXUOurloezEpU6JMsUNK/eK3fzj?=
- =?iso-8859-1?Q?84UI0pv8WTcIderyfBjGUVjMurpFpSBzmUfWqZ6pMp7T8FmkdOSIpCclyU?=
- =?iso-8859-1?Q?5rb2DpasNOpvOsf5RVIslHP4hWuuQ7/lj8vVKD116sPquFzX1zNpyRqTgm?=
- =?iso-8859-1?Q?1bP+r3AJ0GXGS8KlI2Tz+vKQ4vjLdyZX+0O7y/ESaoUGzMsY7BwmmioBOs?=
- =?iso-8859-1?Q?JqINgpqqK94URG3It1ikRiRrKAlwSyBHGzAJR0fysuu0nHLK/FpGNDWuZN?=
- =?iso-8859-1?Q?pUa9x2voOP+MUGlsMdS4SyRPttxl7Gyh7P8YWJnJLxE2/38LfS2/quEqNY?=
- =?iso-8859-1?Q?HdjgGXVBzg/sCt4zZQj5zX/kQMCXn06T0h1xj09DHUoZUrePl6+PJxExkO?=
- =?iso-8859-1?Q?OFILuJO3KiOO+HdA7GzQKcWAuCPbHAmoXPK+8ryfYu5/f3dQ0Zq+8R/D5d?=
- =?iso-8859-1?Q?qho533tFHE0QQS2c3LAVSUUJx8M/sGTTHYIbZ0HVVvfo8t5rn5FpVaQm8j?=
- =?iso-8859-1?Q?GjRJ3uuoCGpsMSl7iAw4XAI+vkqikTvoTvtvFzb5sNvsIikjkb+mMn507w?=
- =?iso-8859-1?Q?xWleULywGr8xe4NAQ6VHyC/WRBHyYVRygzdSho6/54yfJ/BDX7X5D2gtzr?=
- =?iso-8859-1?Q?xVz4FCD3oIr8SX8bjAmXe9wjfo1mVBuopzfi/k3P8Ym+InnM5zLksXtzAT?=
- =?iso-8859-1?Q?fDm3rSWufBAo+1w/lgf9W/+QCyPbe4Hp4MlCjFUUxLwXXk7QeV9kMUgGsQ?=
- =?iso-8859-1?Q?13GWOWpROG77TXXFnFp60f4EHCrG6pZ8iVZByZS2qPANUelQ/9ufZ1aicQ?=
- =?iso-8859-1?Q?LNTaHSQB4ZpfOHCDMEbA5f5UVcua5u57yTzFM4DfTTolPU02Rp4BPDlxL+?=
- =?iso-8859-1?Q?Zqyr+Gan2ahwdO2oPyJrqqaiQDnd+ym5BU7WqRmaIr/fUTSpFm69gaEpJz?=
- =?iso-8859-1?Q?RKFmWXfWss8yrsEokFdaH1gctFmOOZxWUXR0QFARXuG32BThRVyZD9adNM?=
- =?iso-8859-1?Q?6CfFIfBaLaQXX7aSzkynALQ+n1q/CmBQGagtXqxhziQLIdVQ9p6zncyoUC?=
- =?iso-8859-1?Q?grrsPb54RlTGR6uAOK0imENaKevmBJccPNdlUzJh0nswZkcf9jomXGnS+m?=
- =?iso-8859-1?Q?kZQJMPjwLnhnrXj5dV02+e0EGT/CwT+Ld54pF50MwNLcGsRkqvCO4LvVe3?=
- =?iso-8859-1?Q?+jdBlNHPtcbGqtA4EW0DdGKESDoupHth/e7PIkh+F9dr0KVTWxxLB1XdSZ?=
- =?iso-8859-1?Q?Ejryly2Utoh4thPVH8XwaalkobchuCpKh2qKn0LinwoRozPS7uKxANaBup?=
- =?iso-8859-1?Q?ZE9/V3XgBw6fo1DU94lD9KOtrX0K/i55TmPSHHFxb3vTx575TQxEexM29H?=
- =?iso-8859-1?Q?nI?=
-x-ms-exchange-antispam-messagedata-1: pfVkclXMf5ilgA==
+        d=gmail.com; s=20260707; t=1796824311; x=1797429111;
+ darn=alsa-project.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=k775GrJudmsLqiPg+byXzNRRJJUtXkfKgaqF+xP7H1E=;
+        b=kD2GFi1RLDMxQVXT+MNEmxCIUkIp5hdSNwxJ5G0RCj4YK+9L9VLdR3mY0vsWNdE27C
+         4/QNDN3aUkf/Y8/ymi7b6NbArsHxNV49lSHXf4K9d9qeCtCocNDCL4zD1SF0IlDor7KT
+         EsJvEZDRwh2XPjibR//ubrJnFNyNnIBNlgeQPZv/HDvQY8/FdVHC8MwN5RBtEWAm3+nC
+         4g2ZEkC7QfBXViBBXOzrDWaBOIdy33bXwCZ+pAPcRssYo2E7UkiA4f8DdPiEFuGaDpBy
+         lFGIlhkQAv+0WzuEabr1O5ZAzn1gLsJhH6Ru628ouAjcETasfHRfGDunBU+d+hd9hWbu
+         /jlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796824311; x=1797429111;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k775GrJudmsLqiPg+byXzNRRJJUtXkfKgaqF+xP7H1E=;
+        b=QzwXjOh0020g2dlQE67ICqfD9zm4Cdu8Ywtf5Kpkbf4C/G7nqIrNC1LjrvBOrXU5bC
+         hdNZ9PEnJf8LpJrHKGkN/JJLr0BMEl1SOCuiKxQ1e5gwsrQvApWl0vFOqqn2W1KS/iwX
+         YmGWWX5spj3sJcia4cyY4lx3OgLDmeBkVZnpojEokJZiLAezs8yO/W5NvF2DHyiRW91z
+         CI5bEJCPkwpzdipFwi3VcX66VD97tNkbjCkvkC8MFiOcx/WkHr0ZOuKp0eBS41Ui8Y3Y
+         Pu7fhkTR6p0Z6YIB87c/rMhcWf031aVEBD7kdPcsYxalEn4lKDGo1TcDdi+9ARGdUuo7
+         FzDA==
+X-Gm-Message-State: APuU4Z/h9719L4u9mVzVkjjRDc+C2Ylgn6xFwceJon06vHtlWpJARy/Y
+	4ji+S4xa1xD9KtTfmg60zl7g3fiRU1vpTZKTz+EPJxnZFfLyhDyM6JcToTXG+bCd
+X-Gm-Gg: AZFdTZdLItv0AOAJBU5e1r+uqtwHtJfQz5d/DMnwnhVg5Cj7ZKnUrdwHYlbzfuE3o3b
+	/f4HO7Adar7Lb6Rp/7VPEBoWPKPoxfYhUZmzaf0/uvjfonNg2+ferueijvIX8JlElRXzYID60eB
+	Wh+hkb7wc8SoUrSFG/16aLRt9AUXUyAYF52OI64umqpIz61BjIsupYnkEZ9dBtFNYbwvUjEdluE
+	6kxW+M36u9AiEVhAZ6VA38TJeWT5bBMneO21KIubJsEPEh+1bgHeLBwmDU26/SBDZpJGqRAa0+w
+	i+YOwNGSIyPI2d1S/idZxhYMIxIrXsV1+fxlbjuv8p1+orJUNTJ2n1tPVlgp+gGQfi8SpyogwTp
+	CnCEQscMKeB3Ji+egcx/oTu8NaPZyDQ38PfC99QNjkuTeEA9udMr0lj9L4WsfFiGcPfLKYo1Ys6
+	veKVqAS7CGhlOYKTm9aekNdwRA31vWWRw/v/ccI2Bj+qt04Tv5U+8prNF2p4peL7t8ubo6s12mo
+	YKxJDaJ0DstI1MYRaUjDgVASeZvIMpVorW3j12GYFh4oO5AucKPsVaiHYFUSbn1vJOSN6IWM3ii
+	mM38XevrNRgIeLXlXh1C34Z/KSPm6+DL5buHWse1g98vkbQ1PEQiH1xEPHXZUsfJY488KNy54P+
+	7KbqgyNoR7GtVVCgnnA0XyqwygA==
+X-Received: by 2002:a05:600c:4e48:b0:4ac:aae6:6401 with SMTP id
+ 5b1f17b1804b1-4bc0ed3a58emr52248835e9.12.1796824310633;
+        Wed, 09 Dec 2026 05:51:50 -0800 (PST)
+Received: from gmail.com (251.red-88-8-12.dynamicip.rima-tde.net.
+ [88.8.12.251])
+        by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e029c81370sm6959768f8f.51.2026.12.09.05.51.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:51:50 -0800 (PST)
+Date: Wed, 9 Dec 2026 13:51:48 +0000
+From: David Fonfria <fonfria.david@gmail.com>
+To: alsa-devel@alsa-project.org
+Cc: sound-open-firmware@alsa-project.org
+Subject: soundwire: divide error in sdw_compute_params when a codec has not
+ downloaded firmware
+Message-ID: <axlc9PXKzyaYuRkx@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: Adalogics.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 
- 2fdb245c-1f71-41d2-fea5-08df55dfcdc5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 10:33:02.7214
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 4a262c48-49eb-487e-893b-c5902e6682ae
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 
- 8XToLUbF1OZoFXiU7Jx2COclhJ946MwTDbLjXANSfhu64kiZ1Y4wV4iuQHO9b/xp7NoNYu26lCbxfXAwkwPb1w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P123MB4300
-X-MailFrom: Stephan@Adalogics.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-MailFrom: fonfria.david@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: CPFCTPT7QY2XYNBBI4KGSI35E7MLZANL
-X-Message-ID-Hash: CPFCTPT7QY2XYNBBI4KGSI35E7MLZANL
+Message-ID-Hash: BSLO7MUTIPDLY6KFPRK33LJS54E27IKK
+X-Message-ID-Hash: BSLO7MUTIPDLY6KFPRK33LJS54E27IKK
 X-Mailman-Approved-At: Wed, 09 Dec 2026 16:55:34 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="iso-8859-1"
-X-Content-Filtered-By: Mailman/MimeDel 3.3.10
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/5NEQPU7I5ZFAOQQ4XBHNIXCYT7NLGPXR/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/BSLO7MUTIPDLY6KFPRK33LJS54E27IKK/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -195,18 +151,32 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-Hello,
+Not subscribed; please Cc me on any reply.
 
-I would like to report a security issue in ALSA, but as this list is public=
-ly
-archived I am deliberately not including any detail here. Could a maintaine=
-r tell me
-a private address, or another private channel, to which I can send the full=
- write-up
-and a self-contained reproducer?
+A PCM prepare arriving while a SoundWire codec has not run its firmware download divides by zero
+inside sdw_compute_params(). Twice on this machine, from WirePlumber, not from anything privileged:
 
-Kind regards,
-Stephan
-ADA Logics Ltd is registered in England. No: 11624074.
-Registered office: 266 Banbury Road, Post Box 292,
-OX2 7DL, Oxford, Oxfordshire , United Kingdom
+  Oops: divide error: 0000 [#1] SMP NOPTI
+  CPU: 14 UID: 1000 PID: 7623 Comm: wireplumber Tainted: G           OE       7.3.6-15-omarchy #1
+  RIP: 0010:sdw_compute_params+0x612/0x159f [soundwire_generic_allocation]
+  Code: ... 89 f0 <f7> f7 ...        <- div %edi, RDI=0
+  Call Trace: sdw_prepare_stream -> snd_soc_link_prepare -> dpcm_be_dai_prepare -> dpcm_fe_dai_prepare
+
+The codec side of the same moment:
+
+  slave-tas2783 sdw:0:1:0102:0000:01:9: error playback without fw download
+  SDW1-Playback-SmartAmp: ASoC error (-22): at __soc_pcm_hw_params()
+
+so hw_params() gets through and the bus prepare then computes frame parameters over a zero.
+
+7.2.15 guards the division it feeds (default_frame_rate / default_row -> -EINVAL), so either a
+sibling division in that path lost its guard, or the zero is a different field. I cannot reproduce
+this on mainline: it is a distro kernel (linux-omarchy) tainted by an out-of-tree and an unsigned
+module, so treat the version as a hint and not as the report. What I can say is that the state is
+reachable from userspace and that -EIO out of hw_params is what a user should get instead of an
+oops. After the second occurrence the PCI function would not rebind (bind stuck in D state) until a
+reboot.
+
+ASUS ExpertBook B5605CAA (Panther Lake, sof_sdw, two tas2783 amps plus an RT721), linux-omarchy
+7.3.6-15, PipeWire 1.6.12. Full dmesg around either oops on request, pasted inline rather than
+attached.
