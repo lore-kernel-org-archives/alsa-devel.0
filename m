@@ -2,165 +2,141 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E633606A31A
-	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26E7606A31A
+	for <alsa-devel@archiver.kernel.org>; Wed,  9 Dec 2026 21:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=UrpSw6Fr;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGc4s5sz
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=uewNu7Gg
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id D1AF66021E;
-	Wed,  9 Dec 2026 22:02:14 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D1AF66021E
+	by alsa0.perex.cz (Postfix) with ESMTPS id 152F56021C;
+	Wed,  9 Dec 2026 22:02:32 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 152F56021C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796850139;
-	bh=rtWdfXkiTPNJ3s/vrhJETs0Y186rPW2riz39Hx43SNc=;
-	h=From:Date:Subject:To:List-Id:List-Archive:List-Help:List-Owner:
+	s=default; t=1796850157;
+	bh=Iuix6D1Ipy5bW6BXChNAVhtbCxvDb1Y3k9tl9BOP/t0=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
 	 List-Post:List-Subscribe:List-Unsubscribe:From;
-	b=UrpSw6FrfDDh8mgSTc7Se/mFd52In3VEHx5K5UBG2O62McLmpkOkawq0aRaXmbUNF
-	 DwRd0OXQ5gHpEEcf3RJYNlE3BXqLD6pKRkVEeNSjeEX6Vd1yoaBu6JpCj4Sgs3ozRk
-	 U5rHhM+MLXpNrDYNaR5m3n04VqlLJKHgwWKtYIkQ=
+	b=uewNu7Ggs+qDaS72bw2hUmq3aeM/Y+kzR8KsLJOtMR6qK0oUn4SVSxNQnGvcY0pr1
+	 EAsK0enVwvJPzY3ye1toFS35g9hy6aOlmjEpduybjSCgx0a/CVjewy8jC6SK3jKxQr
+	 gdl1rOF8Nq1ZHCiEy8CmZdiMGIrc+VDrU3sa7I1M=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 93897F806D7; Wed,  9 Dec 2026 22:01:52 +0100 (CET)
+	id B28CAF80709; Wed,  9 Dec 2026 22:01:53 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 30DDDF806DC;
-	Wed,  9 Dec 2026 22:01:52 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 5465FF80707;
+	Wed,  9 Dec 2026 22:01:53 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 0F3F5F80518; Wed,  9 Dec 2026 19:19:19 +0100 (CET)
+	id 002E5F80510; Wed,  9 Dec 2026 18:29:25 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz;
- arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-ARC-Seal: i=2; d=alsa-project.org; s=arc; a=rsa-sha256; cv=pass; t=1796840357;
-	b=EduYQC9V8RmOCqP9B0ja1dX3jw4k+pdyzBvNVrQsKQEhURK+REoIP6WM2NWScaTG65+P
-	 EnzOBjCbsrWUDaxlEPONDF9gSSHiL+rM3jl9VnS280z7C9qZEnVY4aHdjGnQaHnxRri0e
-	 s7xRsAX2cWPuRK3G5RgvFT62Joe3yy7C0VrxO0c9Iyr/AJ25plBLWO6OnmwCYGwzQOPne
-	 mZjPlq0bQeuqTVNjebEM+yytNs4vagEptDGuOTDnTaiWlji6qbDriBauVC/7KfWnWTQiy
-	 fvPkPNrdw2+41TfKyi2xVhLQMP3gb7RlQxlWUTi7U1mUxG96Sel5oLRsQoijqBPmMUg==
-ARC-Message-Signature: i=2; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796840357;
-	h=DKIM-Signature:MIME-Version:From:Date:Message-ID:Subject:To;
-	bh=hAMGFQm9OfocVrIHBtjTxq46QubbO6FCwQlBuvwz/44=;
-	b=EjrikWTqLknSOKgqa6H5vj90Ir7ZzdT0Jp0lh8z7Ue/fskZHGGVMZ9rqBJMSHeA2RJHF
-	 hsNEsoHhegC0MDZ6zX0r2r07XH3Sf5TmM0YZv0rpB/UvFaFMwKglYRQHObTLajJxSoaJ+
-	 gekp7jftY56tjzk2yBPF+zaeB7LzA0XSLa3h7rsVRkdLId1UqWtas8jCT35DRE3R6f4xe
-	 du9HJ6QQFvc/5GEbpJ3AFLZdiMt+KeSJ/rcrWG7wt/qz7fi4Ax8JefpLI+TIOWaMM3LNb
-	 lHZwuiVYGYQnCIw2PYl1toZZ1kGNWFBBd95dk4H5MprLkxUylIlTAE5mmRbJ2S1Y+EA==
-ARC-Authentication-Results: i=2; alsa1.perex.cz;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=jGc4s5sz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com
- [209.85.221.43])
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796837358;
+	b=qoeSJmY6QKArVYv2/OPhEQhspqk9crHlsGnlvLUuuikhbqxPD+6fPtpuxVGyf4jDt94g
+	 PlDdRiEQUahngyzUD6gpi3GgPe7rYU/LXAmtfbZ1Qzg5j4A+DVu7jhJ9Q10VEXI5Fu9ze
+	 PS9o+MmaLncihwcaoEzlkptPH8TzBdYU0rdj0LK0YcBYSdFRGBT+fQWpJE3vGEU4OCdVj
+	 ZwMTpwM0bFZ8u/Ihn9UzkE9+dzHneOyJIlhIIYVFSKTj5WEa/uY1v5GSZuHlDbAjh+6x9
+	 Y948efCuIND1yqKK709TYo6MVi8wDE5TAbb/CD0tez7jkfr85FjNbetyED0aLzOF/Lg==
+ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
+	c=relaxed/simple; t=1796837358;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Iuix6D1Ipy5bW6BXChNAVhtbCxvDb1Y3k9tl9BOP/t0=;
+	b=m86PK6WHluQpfYgGBB6WarF9GeVdYUasegwuNP3fEhUlQeka9IEg1YsMoY7rRuWJ9YxB
+	 G8uArpnwGw1BtH6s7ToO9wHdGBom5q6UR7fFoEG5dFm+RTR8Y2PkwxAjxsQIERZIDVD9x
+	 Uelv4ZcXqwvx+idLVlRUAAvMOg7wBIsrXw01ajftpKU63+HczaJmElt3gD4z4d0XVSeRZ
+	 IxxWiVKq+b5RVj24MqX3HKxslGfV0MyafiUS80EHKbu6tnGLOz1wVscjV5rlLw0NchOSl
+	 0BHe3ft3R291ajLmbFe4o22kl4xb26OVudAKr9ysxo6AZDO9e3eWAglY/Y+PPN02pJw==
+ARC-Authentication-Results: i=1; alsa1.perex.cz;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com
+ [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 90C8FF80301
-	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 19:19:15 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 90C8FF80301
-Authentication-Results: alsa1.perex.cz;
-	dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=jGc4s5sz
-Received: by mail-wr1-f43.google.com with SMTP id
- ffacd0b85a97d-4c4b8e58c9aso739522f8f.0
+	by alsa1.perex.cz (Postfix) with ESMTPS id A4137F80518
+	for <alsa-devel@alsa-project.org>; Wed,  9 Dec 2026 18:29:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A4137F80518
+Received: by mail-wr1-f48.google.com with SMTP id
+ ffacd0b85a97d-4deb7e5518aso861872f8f.2
         for <alsa-devel@alsa-project.org>;
- Wed, 09 Dec 2026 10:19:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796840355; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WAnkBV5ssUfGcbLhH6tXZsA/NgaPD+/G+Kq/5XnpC/EVQ3QPqDw06uOQHF4yTMhkJb
-         D3++d0IwixkqdyYK4A2KbBLfDc7ZZL6/swhnoMhynWTccbgoRTJBovcLV6zJZCrA59WA
-         ygXxDbvxeRwM3EikUlyXqpuQitOhj4UHU2ykRMwUHyqF+lykmm6wu6YjYsvjcnO6XyZU
-         v9/n4Ib8FNTiyaRvzsU6NzvJQU07IokaWbH4/4ZV7Z2t9S4cuHKGqCiqY8B/toFo7507
-         DAshXww64ifPbQk36bOvVVnyixB/rbgb2USOJMNFicTjVWYX8Dh/XHSKx0T/EN6RNuZW
-         f3Cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=gp0108xQoKojVOB3X6aH9ZTqa/XVz8H2S/XZb0Enxyg=;
-        fh=KkR0Esqy71lWq/LuHmn3FrbMk5jmgDGIeFVjF9gtJxw=;
-        b=CDsQuCofJ5BplPFCI6C6VQkF31l+U66OnZOoa7FWU17CJIaTIa6evY7jlS5fPPmJxM
-         jP9vS1GlzjpiLgcFpmc9z/a6X5ccgLZJt79r/MEJ70YFphk+1wKYV8PztBDbtfcE6Joa
-         DKr7cbg4JaP3/lY5SHi4c1kGi3VwtzNO4Rcr5CEuDaaC4sd2Dv2oEVQiOT+tzqDNaoUo
-         /ORBxY5R4mWBw0piJs6zWQgu2avijal153iikRY2YkRfv1+dEEYBQ9PH5Lmzx2+jNj6y
-         M319aZGKq8JOxa5sONLTKM0uASpNWkfX8fHatJyOQ8mOX8tCwPnbrqNuZttUVngaX5Ll
-         E5Ug==;
-        darn=alsa-project.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796840355; x=1797445155;
- darn=alsa-project.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=gp0108xQoKojVOB3X6aH9ZTqa/XVz8H2S/XZb0Enxyg=;
-        b=jGc4s5szUedh6tmDkrEgqydtD/ZKV1P4ewuYzf5oVgVtPVVvpZyIEsSYIvcwXPSe5w
-         FM23Jmod3t0btYSTzn94ir1yrHY2xq9aZ7LhqC7Oyv/XbXPMm6GrFOV+NDIV7+qKkTWJ
-         DPr3NiSLHQOZ9vhf7nrEBDxYLvyspl/E1B6jaEEYhCq29fFBOMUEyIAi4K4k8uc/SUUw
-         /atZvhPrbr+LkFKbjF2DB9arl5xvCDFN396RT5m3yZjuviZmazLRWE+oLwZdjm7rJxO1
-         RlGVA5QmKsd9/bQpVyvhc9CYExeydpaBUD2HdmhxWJPu8lq3u92rNEN7xXamz7olSIIF
-         id7A==
+ Wed, 09 Dec 2026 09:29:15 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796840355; x=1797445155;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gp0108xQoKojVOB3X6aH9ZTqa/XVz8H2S/XZb0Enxyg=;
-        b=rNQWwJWCjQH7qvBfJVoTMc5mk0a4Y1TluI24gZenDvZAv7u+QBSa3MG2i0kDCxeQN1
-         uDZ2fPQjqbNDc4jfCgdFgJM8xRsMYA9tj5hcDVXo8Ylre+wfBMYUMCiWCpzSqwt9sKDv
-         rvVYl7e6MgzfsR1dKbqdcHpTgP7ERexVWMbqTEKNZSn4Yz0vfDDgwsVBmS+Eu23SWZMd
-         eLCZwCqsF5jWe8pl5G203tlSM8HPIGzSe2fp2Gg9aNxA4PlZFkTEQvyVSV8uusBt/Qov
-         VcmaFJrs50FF2J9hydHQwF8bCU4aRo4tFmVyduQgxp1qWWNrSut8Hsbf87hxFsI9WQKJ
-         vnHQ==
+        d=1e100.net; s=20260707; t=1796837355; x=1797442155;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qJPW8taf2cKBMvWUdtufhdaEdygrZZmgTsZKelX2nxI=;
+        b=QZC1F3z97LdWEEJJui3je2Jvku9e7gIx6SNPSN5+MZxIUjyFy/WG6MI93dkjhnG9Qb
+         khVSxjpnazTTXCQD/MyZ0AbAY8ZwO3rWAzV27CvYcrEZKAVxUtmNoKD0EIJFpM7e6Lrm
+         m4d8yfWd+iXU4Z9gPGlAvay7MElDDckWC+n8QiLYbPL53+MSw9YCqjttGq4tdjqkW4D7
+         P9AWVYx8pSl0Mp1hPLBI90sOyeGx1G+52jELejswkeuTO3ObvhtWVDVV9Z/yu5tGm/BF
+         +fJnq4hYlFKRMvISvBlDUwHH+JNgjCqcLwxDVxITZhqWXlfKYwoA0KaWnZuQ2cdAmf2X
+         wd5Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErFPlvE9jKKI21kBCEt2kmmzJhYAAUS+9/m8UAonBEh3osYtFhWR23zAmNiklLfr1LrQKMc1GW4RgdhK@alsa-project.org
-X-Gm-Message-State: AB4q+uGyqiVHOmRzK52LXWzCLZX6x+V/W/UoCOYdcfE6FlTeFDdQVOPM
-	XmjjWBHP4bpsEYmAfIESma3Qp7YnjPl7DJxljLsXaNDadpflYDZF13t1w/ahiKXoVX89xSBsmnP
-	VYpMzXQ96vJbab+rXh8J7ypWeVveCKBI=
-X-Gm-Gg: AZFdTZeqOYh4uJ6P4bXxiY0330CMqhmUJqhJm00qQLbOi+v5tzYbEJvT2rAkkQKg3TS
-	khoM50xvkywP1ELSSteyMpOpOIHtvOYidv0VbhzRyourXuImIEHcKJ/PdNzruJVbYFiwolFr+GC
-	7pD8JzCTy37X+DV9buFV68Nv7TZ+IApsalXvJDSPYXVuWtOJVl0be4iULfRor9lRdm6Nyz0gb08
-	OWsfvDTX6uD9/ggaG7/NXA5QMApJ6+3aXztnaogKala5qmizCHcNigUAwgOXvCck8Jc1bYZG6gh
-	Wr9vb072bds6ILz2l7IFDGkbjIX/IG+ffxisYP+e1njoqjfgpCO/z5TzvOGGmLUM9H0D9cHIyDI
-	bmd8+m6Zy4y67sHIDI4iCsNjaslA9MiopOCaAnw==
-X-Received: by 2002:a5d:5958:0:b0:48c:7386:af18 with SMTP id
- ffacd0b85a97d-4e03fc98d12mr4852695f8f.8.1796840355116; Wed, 09 Dec 2026
- 10:19:15 -0800 (PST)
+ AL+hErG+54NPUvgPFd8iujxVe7l9osisPdfyDhMHzqmPddHwT+kKFm0+LjgacLQ90aN07AsXNPEOHw5VFUYH@alsa-project.org
+X-Gm-Message-State: AB4q+uExqQZhWNgTpHUs3UavzzFrcKvuPm91fQqSyIoQKP0z8isTMY2h
+	ALKwMHf7GkrWn6fhPhbwjiexOViYhXjpXvebyJeRVbWHYThrMq9U7dz0
+X-Gm-Gg: AZFdTZfO4nX/vuXtgsx/54jMGd5jnjKqhekIN8XhcVKi3crAIzzP8sSZD2FCqHQWPuy
+	wNHt5JV55EA+snm+hVW1IhLmicsX725JNqZUeK1ChS+zDP+GyAmgtpRUKUfxIphg3lz5U/grfAS
+	4kubFXokpxsr8FBMuIzl3utHJfDwaKs1xKWtHd7SMw/US3PH94PF/MFB78Oe4wh4eYl/IfNB6rs
+	/IV2/nt2gr0DcC8uNvk4UN09TKlRBBKsfm4YydQyWW5IIpB8PugzI4FPmv6sNV6TK3Er1jhiXxZ
+	6Rp6fyfU7nUXPox0iwLPXzFlpoHPwOV6FroZHWuX90BXAaiCxUbhvRWfIQKdKARDnE/p1GeS2eF
+	sQ9ghfwSuzOthp3P4n5Kgip0z6x028pa1N0uHRYRmXcap7lOW+X4NG0T2fUIFFnWKeV+9cWIrKZ
+	e4ASEcZusspmj8yvX5fgCjCrbYcYTjCu/cFwkP4D42OBm+/K3eFzdfQtCBKROih1uWkfPlcXZD6
+	hikYlCg2fta3/Bq1afPugE5pDyVzyRl+HiBxYHKQsXzPTuN6RlYilJxiZBQLNG1yPCKCfCOz+Dz
+	L4RRhNe7nr4NR26Btl+7JbSMlYNU75VCCvpHgSJXdbF5WSV72+XigICqitVXghfw048deIlMWYj
+	e4BYDK39N1Wvx0c+HzpUHNJniKEhJUcpXGCokc3EAPjxJ016QVQIy6bQTVG9w5ymVTVitsazf8Q
+	==
+X-Received: by 2002:adf:e008:0:10b0:4a7:e4c7:2795 with SMTP id
+ ffacd0b85a97d-4e04a07fa39mr4519606f8f.36.1796837354350;
+        Wed, 09 Dec 2026 09:29:14 -0800 (PST)
+Received: from cachyos (2a01cb0c82caf900a186612f304bfea5.ipv6.abo.wanadoo.fr.
+ [2a01:cb0c:82ca:f900:a186:612f:304b:fea5])
+        by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e02a6188edsm7545440f8f.59.2026.12.09.09.29.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:29:13 -0800 (PST)
+From: =?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
+To: linux-sound@vger.kernel.org
+Cc: tiwai@suse.com,
+	perex@perex.cz,
+	linux-usb@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>
+Subject: [PATCH v9 0/8] ALSA: usb: add RME Babyface Pro driver (proprietary
+ mode)
+Date: Wed,  9 Dec 2026 18:28:53 +0100
+Message-ID: <20261209172901.61994-1-ismail@ismailbahloul.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Core Developers Software <coredevelopers@gmail.com>
-Date: Wed, 9 Dec 2026 23:49:03 +0530
-X-Gm-Features: Aa3M54oNFiLnJ4lLueBkvBrriE-tBNYePjwiOVEkfu0ReOwsCnh0-PlqR9H1RJw
-Message-ID: 
- <CAGY5euqjko9Z91BouKPjp8NzO_=ZHdKgnNhBmAW1hzqtdJ24qw@mail.gmail.com>
-Subject: [PATCH] ALSA: hda/realtek: Add quirk for Infinix Zero Book 13
- (2782:1802)
-To: tiwai@suse.de, alsa-devel@alsa-project.org
-Content-Type: multipart/mixed; boundary="00000000000015e9b40662377f76"
-X-MailFrom: coredevelopers@gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-MailFrom: i.bahloul01@gmail.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: FFH7UTVKLLNC3BNH2CJTXP7AIXVMJK65
-X-Message-ID-Hash: FFH7UTVKLLNC3BNH2CJTXP7AIXVMJK65
+Message-ID-Hash: 2OGQA3TY2HT5DRZP3IYX5DQSPFH45542
+X-Message-ID-Hash: 2OGQA3TY2HT5DRZP3IYX5DQSPFH45542
 X-Mailman-Approved-At: Wed, 09 Dec 2026 20:58:58 +0000
-X-Content-Filtered-By: Mailman/MimeDel 3.3.10
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FFH7UTVKLLNC3BNH2CJTXP7AIXVMJK65/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/2OGQA3TY2HT5DRZP3IYX5DQSPFH45542/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -168,262 +144,284 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
---00000000000015e9b40662377f76
-Content-Type: text/plain; charset="UTF-8"
+Hi Takashi,
 
-The Infinix Zero Book 13 (ZL13 / ZL513) with PCI subsystem ID 0x2782:0x1802
-uses a Realtek ALC269VC codec paired with a quad-speaker setup. Without
-board-specific coefficient initialization and secondary speaker pin (0x1b)
-enablement, the internal speaker amplifier remains silent.
+This is v9 of the RME Babyface Pro proprietary-mode driver.  The split
+is unchanged from v5 (core, masters and crosspoints, preamp, routing
+flags, suspend/resume, front panel, DSP EQ, design document).  The
+series is now based on the sound tree's for-next (base-commit below);
+the rebase only moved the context of the MAINTAINERS hunk.
 
-Add a PCI quirk for 0x2782:0x1802 that sets the required ALC269VC
-coefficients extracted from the working Windows configuration and
-configures pins 0x14 and 0x1b as internal speakers.
+Most of it comes from new USB captures of TotalMix FX, made with
+usbmon on a unit passed through to a Windows VM, and from a user's
+captures of the same software on a non-FS unit.  They showed that
+several things v8 did were wrong in ways an application can see: the
+crosspoint scale of the stereo sources, a single ref level for two
+inputs, a DIM that could make a quiet output louder, and an EQ written
+to the wrong inputs.  I would rather fix those before the driver is
+merged than change a control's meaning afterwards, so v9 carries only
+fixes.  The features added out of tree since v8 are left for a
+follow-up series once this one is in (list at the end).
 
+Two controls change shape, both in a direction a saved state survives:
+"Instrument Ref Level" has two values (IN3, IN4) instead of one, and
+the single "Width" control is replaced by one "<source> Width" control
+per stereo source.  Everything else keeps its name and range, except
+that the stereo sources' crosspoints now go up to +6 dB.
+
+I also changed my address: the series is signed off with
+ismail@ismailbahloul.com instead of i.bahloul01@gmail.com, and the
+MAINTAINERS entry and MODULE_AUTHOR follow.
+
+Changes since v8:
+
+ - Probe and stream (patch 1), the Sashiko findings on v8.  Probe
+   checks that the three streaming altsettings carry the interrupt
+   endpoints the URBs are submitted to.  The URBs and their coherent
+   buffers are freed at disconnect, once the session is down, instead
+   of at the last close of the card, when the host controller that
+   allocated them may be gone.  A failed session start stops both
+   directions with an xrun, since the other one may have started and
+   has no URBs left.  The period floor follows the rate through two hw
+   rules, so a period the double and quad speeds cannot carry is no
+   longer offered and then refused in hw_params().  Each unit takes
+   the first index[]/id[] entry no other card holds.  The calls that
+   disabled autosuspend at probe and enabled it at disconnect are gone:
+   the driver does not set supports_autosuspend, so the USB core keeps
+   the device awake anyway, and the enable at disconnect changed the
+   power policy of the whole device, its MIDI interface included.
+
+ - Crosspoints (patch 2).  A stereo source (AS1/2, ADAT, the
+   playbacks) is 0x2000 at 0 dB and 0x4000 at +6 dB, as TotalMix FX
+   writes it; only a mono input sits at 0x16a0 per side, the centre of
+   the pan law.  v8 used the mono scale for every source, so the stereo
+   sources read 3 dB off, stopped at +3 dB, and the playback default
+   was 3 dB below TotalMix's.  The playback default is now 0x2000.  A
+   saved level keeps its raw value, so it sounds the same and reads
+   3 dB lower.
+   The two high bits of wIndex in a 0x12 write are not a transaction
+   counter, as v8 assumed: they are the two lowest bits of an 18-bit
+   level, the way snd_bbfpro_vol_update() splits it for the same unit
+   in class-compliant mode.  Cycling them moved the level of every
+   output but AN1/2 by up to 2.7 dB from one write to the next.  Every
+   write now leaves them at 0.
+
+ - Preamp and inputs (patch 3).  IN3 and IN4 each have a ref level:
+   +4dBu is bit 2 (IN3) and bit 3 (IN4) of the preamp byte, and Boost
+   is bit 0 (IN3) and bit 1 (IN4) of the 0x21 commit, so the control
+   has two values.  The preamp state reads back at wIndex 0; v8 read it
+   at the write index, which always returns 0, and after the cold init,
+   which clears it, so every probe found 48V and PAD off.  Probe now
+   reads it first and writes it back after the cold init.  48V and PAD
+   are written even when the cache already matches, because the cache
+   can be stale.  Trim and phase have no registers of their own; v8
+   wrote the trim level over the faders and a fader move dropped the
+   phase invert.  Both now ride on every write of the input's
+   crosspoints, the trim scaling the fader level in every output's
+   mix.  The stereo split writes nothing, as TotalMix FX does: a joined
+   pair and the same pair split hard left and right feed the same
+   cells.  v8 wrote 0 dB on the left side and silence on the right.
+
+ - Routing flags (patch 4).  DIM takes 20 dB off the current Phones
+   level instead of setting it to -20 dB, which made any level below
+   -20 dB louder; the v8 capture was made at 0 dB, where the two agree.
+   The MS processor goes through the crosspoint write path, so a later
+   fader move on AN2 no longer unmutes it.  The Width control wrote
+   fixed values into the AN1 and AN2 crosspoints of two outputs, over
+   the levels set there, although AN1 and AN2 are mono inputs.  Width
+   belongs to a stereo source: "<source> Width" (-100..100, 100 is
+   plain stereo) rewrites the source's four crosspoints in every output
+   it feeds.  The replay helper, bf_state_apply_flags(), now arrives in
+   this patch, where the first state it replays does.
+
+ - Controls (patches 2 to 4, 6 and 7).  Every put returns -ENODEV once
+   the device is gone, as hw_params() does.  The mute and loopback
+   switches have one value and their get no longer writes a second
+   one; the boolean controls use snd_ctl_boolean_mono_info().  Every
+   snd_ctl_new1() result is checked.
+
+ - Suspend/resume (patch 5).  Suspend moves the card to D3hot and
+   suspends the PCM kept at probe, instead of walking card->devices;
+   resume moves it back to D0, also when it fails, so a client gets an
+   error instead of waiting.  The register replay is a helper called
+   under scoped_guard().  Plus the autosuspend change above and the
+   replay changes of patches 3 and 4, which drop the separate Trim and
+   MS replays.
+
+ - Front panel (patch 6).  The MIX wheel works on the stereo scale for
+   a stereo source and writes through bf_xpoint_write(), so it keeps
+   trim and phase, and does nothing while no channel is selected.  The
+   poll work changes the IN/SELECT selection and the MIX seed under
+   chip->mutex, as the Front Panel Selection put does, and each wheel
+   or SET handler reads the selection once, so a concurrent put can no
+   longer make one press toggle 48V on both inputs.  The panel state
+   controls notify after the first poll, which runs after the card is
+   registered.
+
+ - EQ (patch 7).  Each strip's block goes to its own channel (byte 2,
+   0-3 for AN1-AN4); v8 uploaded two blocks per strip, so AN1's EQ also
+   acted on AN2, and AN3's and AN4's landed on AS1/2 and ADAT.  The
+   high shelf's a1 had the wrong sign (+3 dB at 5 kHz came out about
+   17 dB low), and the shared gain is the product of the three bands'
+   b0/a0, not the last band's.  Both now match the words TotalMix FX
+   writes, to a few LSB.  The low-cut slope factor divides with
+   div_s64(), the put checks the whole long before narrowing it and
+   restores the cached value when the upload fails, and a failed
+   re-upload now fails hw_params() or the resume.
+
+ - Documentation (patch 8).  No change.
+
+Sashiko's review of v8:
+
+You asked on v7 to fix Sashiko's findings or explain them.  Its v8
+review raised again the v7 findings that were still open, so this goes
+through all 36 findings on v8.  24 are fixed as described above.  The
+others:
+
+ - Module parameters in kernel-parameters.txt (patches 1 and 6): that
+   file lists boot parameters; like the other ALSA drivers, these are
+   described by MODULE_PARM_DESC.  I can add them to
+   Documentation/sound/alsa-configuration.rst if you prefer.
+
+ - "Mic 1 Capture Volume", "Phantom Power Mic 1" and "Pad Mic 1" with
+   an index (patch 3): one name per kind of control, the index being
+   the input (0-3, 0-1 for 48V and PAD).  I kept them.
+
+ - The wheel counter stops at +-32767 (patch 6): it is a position that
+   clients follow through its change notifications, and the end takes
+   32767 clicks the same way.  The comment that said it is reset on
+   read was wrong and is fixed.
+
+ - A band at 0 Hz (patch 7): w0 = 0 gives alpha = 0 and a non-zero a0
+   for every band type, so there is no division by zero and no shift
+   overflow; the band is flat, or a shelf at DC.
+
+The seven front-panel and probe points, five fixed in patches 6 and 7:
+
+ - The selection restore window (patch 6) opens at probe, before the
+   card is registered, and a resume no longer opens it again.
+
+ - The MIX level when the unit is already in MIX at the first poll
+   (patch 6) is seeded from the crosspoint, as a MIX press does.  The
+   display value written when MIX is engaged now goes to the channels
+   the wheel moves: none for SELECT None, both for Both.
+
+ - The OUT wheel's own level (patch 6) is dropped when the master is
+   set by anything else, the control or the balance wheel, so a stale
+   offset below the floor cannot come back.  The resync at rest stays
+   for the output turned last and is skipped while a side is below
+   -64 dB, where the 8-bit codes are not known: it only corrects a
+   click whose speed was guessed wrong, and the 16-bit level the wheel
+   wrote is already right.
+
+ - The SELECT hold (patch 6) is timed, 200 ms from the first poll that
+   sees the flash, instead of counting 10 polls; the fast poll after an
+   OUT wheel click made that 50 ms.  A SELECT press in OUT mode no
+   longer steps the IN selection: checked on the unit, it keeps its
+   selection there, and back in IN the next press only shows it, which
+   the driver now follows too.
+
+ - The EQ at probe (patch 7): the four strips are sent as off, the
+   blocks EQ Enable Off sends, so a reload no longer leaves the
+   previous filters running while the controls read Off.
+
+And two explained:
+
+ - The MIX wheel on Opt with no channel selected (patch 6): Opt is the
+   AS1/2 pair, one stereo source, so SELECT has no left or right to
+   choose there and the wheel moves the pair whatever the selection.
+
+ - A selection put while the IN pair is not known (patch 6): the IN
+   pair is not in the readback in OUT or MIX mode.  The put stores the
+   value for its pair, and it is loaded when the pair is known (first
+   IN readback).  Until then the wheels and SET do nothing rather than
+   guess a channel.
+
+Every patch builds on its own in the tree with clang, W=1 and no
+warnings, sparse is clean, and the driver also builds for i386 with no
+64-bit division helper.  checkpatch --strict reports no errors; the
+known false positives are the same as v8 ('ang' for the CORDIC angle,
+BIT() for the signed Q27 constant, and the MAINTAINERS note on the
+patches that add files).
+
+Validated on the unit (Babyface Pro FS, firmware 322) with this tree:
+
+ - The SELECT and MIX handling of patch 6 with presses on the panel:
+   the driver's selection followed the unit's LEDs through OUT and
+   back, and TotalMix FX, captured with usbmon on the same unit, also
+   writes the MIX display value to both channels of the pair.
+
+ - regress.sh --mixer-restore --disconnect-test: 41/41 (every rate
+   from 32 to 192 kHz in full duplex with no xrun, period/buffer
+   renegotiation, start/stop stress, the mixer cache across an
+   unbind/rebind, and an unbind mid-stream), with nothing in dmesg.
+
+ - usbmon at probe: the four EQ strip blocks go out on ep 0x0A and
+   complete with status 0.
+
+Each fix was also measured on its own when it was made, on a Babyface
+Pro FS (firmware 322): the stereo scale, DIM, the EQ words and the
+split against TotalMix FX with usbmon; the low wIndex bits through the
+AS1/2 loopback (a level that moved between -72.5 and -75.2 dBFS now
+reads -75.24 every time); each input's ref level and EQ on the noise
+floor of its own capture channel.
+
+Known limitations:
+
+ - USB autosuspend is not supported; S3 suspend/resume works.
+
+ - The exact high-frequency warping of the EQ coefficients against the
+   vendor curve is still open.  The other open points listed in v8 are
+   settled: the preamp readback index (wIndex 0), the width ownership
+   (it belongs to a stereo source), and DIM's scope (TotalMix's Main
+   Out setting writes nothing to the unit).
+
+ - The URB size and count are load-time parameters, though the size
+   follows the period the application asks for.
+
+Left for a follow-up series: the unit's MIDI ports in this mode, the
+14-channel PCMs with the FX bus for host effects, per-source FX sends
+and per-output FX returns, Cue and Main Out, Dim Level and Main Mono,
+EQ for Record, and Meter Post FX.
+
+Disclosure: as with previous versions, the reverse-engineering and
+substantial portions of the kernel implementation were written with
+heavy assistance from AI coding assistants.  All of it was verified by
+hand on real hardware; the human authors remain responsible for the
+result via Signed-off-by.
+
+Thanks,
+Ismaïl
+
+
+Ismaïl Bahloul (8):
+  ALSA: usb: add RME Babyface Pro driver core (probe, PCM stream)
+  ALSA: usb: babyfacepro: add output masters and crosspoint routing
+  ALSA: usb: babyfacepro: add mic preamp, phantom/pad and input trim
+  ALSA: usb: babyfacepro: add routing flags and varispeed pitch
+  ALSA: usb: babyfacepro: add S3 suspend/resume
+  ALSA: usb: babyfacepro: add the front-panel poll and controls
+  ALSA: usb: babyfacepro: add the hardware DSP EQ
+  Documentation: sound: add the Babyface Pro proprietary-mode design doc
+
+ Documentation/sound/cards/babyface-pro.rst |  218 ++
+ Documentation/sound/cards/index.rst        |    1 +
+ MAINTAINERS                                |    6 +
+ sound/usb/Kconfig                          |   17 +
+ sound/usb/Makefile                         |    2 +-
+ sound/usb/babyfacepro/Makefile             |    4 +
+ sound/usb/babyfacepro/babyfacepro-ctl.c    | 4056 ++++++++++++++++++++
+ sound/usb/babyfacepro/babyfacepro.c        | 2053 ++++++++++
+ sound/usb/babyfacepro/babyfacepro.h        |  579 +++
+ 9 files changed, 6935 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/sound/cards/babyface-pro.rst
+ create mode 100644 sound/usb/babyfacepro/Makefile
+ create mode 100644 sound/usb/babyfacepro/babyfacepro-ctl.c
+ create mode 100644 sound/usb/babyfacepro/babyfacepro.c
+ create mode 100644 sound/usb/babyfacepro/babyfacepro.h
+
+
+base-commit: 07538242a33fe14b159cf484896eaca7558173a7
 -- 
-Greetings,
+2.56.1
 
-
-Regards,
-Girish Garg
-9899396903
-
---00000000000015e9b40662377f76
-Content-Type: text/plain; charset="US-ASCII";
-	name="infinix_zero_book_13_2782_1802_sound_fix.txt"
-Content-Disposition: attachment;
-	filename="infinix_zero_book_13_2782_1802_sound_fix.txt"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mxggca6h0>
-X-Attachment-Id: f_mxggca6h0
-
-VGhlIEluZmluaXggWmVybyBCb29rIDEzIChaTDEzIC8gWkw1MTMpIHdpdGggUENJIHN1YnN5c3Rl
-bSBJRCAweDI3ODI6MHgxODAyCnVzZXMgYSBSZWFsdGVrIEFMQzI2OVZDIGNvZGVjIHBhaXJlZCB3
-aXRoIGEgcXVhZC1zcGVha2VyIHNldHVwLiBXaXRob3V0CmJvYXJkLXNwZWNpZmljIGNvZWZmaWNp
-ZW50IGluaXRpYWxpemF0aW9uIGFuZCBzZWNvbmRhcnkgc3BlYWtlciBwaW4gKDB4MWIpCmVuYWJs
-ZW1lbnQsIHRoZSBpbnRlcm5hbCBzcGVha2VyIGFtcGxpZmllciByZW1haW5zIHNpbGVudC4KCkFk
-ZCBhIFBDSSBxdWlyayBmb3IgMHgyNzgyOjB4MTgwMiB0aGF0IHNldHMgdGhlIHJlcXVpcmVkIEFM
-QzI2OVZDCmNvZWZmaWNpZW50cyBleHRyYWN0ZWQgZnJvbSB0aGUgd29ya2luZyBXaW5kb3dzIGNv
-bmZpZ3VyYXRpb24gYW5kCmNvbmZpZ3VyZXMgcGlucyAweDE0IGFuZCAweDFiIGFzIGludGVybmFs
-IHNwZWFrZXJzLgoKU2lnbmVkLW9mZi1ieTogR2lyaXNoIEdhcmcgPGNvcmVkZXZlbG9wZXJzQGdt
-YWlsLmNvbT4KLS0tCiBzb3VuZC9oZGEvY29kZWNzL3JlYWx0ZWsvYWxjMjY5LmMgfCAzNSArKysr
-KysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKwogMSBmaWxlIGNoYW5nZWQsIDM1IGluc2Vy
-dGlvbnMoKykKCmRpZmYgLS1naXQgYS9zb3VuZC9oZGEvY29kZWNzL3JlYWx0ZWsvYWxjMjY5LmMg
-Yi9zb3VuZC9oZGEvY29kZWNzL3JlYWx0ZWsvYWxjMjY5LmMKaW5kZXggMDAwMDAwMDAwMDAwLi4x
-MTExMTExMTExMTEgMTAwNjQ0Ci0tLSBhL3NvdW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjku
-YworKysgYi9zb3VuZC9oZGEvY29kZWNzL3JlYWx0ZWsvYWxjMjY5LmMKQEAgLTcyNTAsNiArNzI1
-MCw0MCBAQCBzdGF0aWMgdm9pZCBhbGMyNjlfZml4dXBfaW5maW5peF96ZXJvX2Jvb2tfMTMoc3Ry
-dWN0IGhkYV9jb2RlYyAqY29kZWMsCiAJfQogfQogCitzdGF0aWMgdm9pZCBhbGMyNjlfZml4dXBf
-aW5maW5peF96ZXJvX2Jvb2tfMTNfMTgwMihzdHJ1Y3QgaGRhX2NvZGVjICpjb2RlYywKKwkJCQkJ
-CSAgIGNvbnN0IHN0cnVjdCBoZGFfZml4dXAgKmZpeCwKKwkJCQkJCSAgIGludCBhY3Rpb24pCit7
-CisJc3RhdGljIGNvbnN0IHN0cnVjdCBjb2VmX2Z3IGNvZWZzW10gPSB7CisJCXsgMHgwMywgMHg4
-MDAwIH0sCisJCXsgMHgxMCwgMHhjY2JiIH0sCisJCXsgMHgxMywgMHgwMDUzIH0sCisJCXsgMHgx
-YSwgMHhjMTIwIH0sCisJCXsgMHgyMywgMHgwMDIxIH0sCisJCXsgfQorCX07CisJc3RhdGljIGNv
-bnN0IHN0cnVjdCBoZGFfcGludGJsIHBpbmNmZ3NbXSA9IHsKKwkJeyAweDE0LCAweDkwMTcwMTUx
-IH0sCisJCXsgMHgxYiwgMHg5MDE3MDE1MiB9LAorCQl7IH0KKwl9OworCisJc3dpdGNoIChhY3Rp
-b24pIHsKKwljYXNlIEhEQV9GSVhVUF9BQ1RfUFJFX1BST0JFOgorCQlzbmRfaGRhX2FwcGx5X3Bp
-bmNmZ3MoY29kZWMsIHBpbmNmZ3MpOworCQlicmVhazsKKwljYXNlIEhEQV9GSVhVUF9BQ1RfSU5J
-VDoKKwkJYWxjX3Byb2Nlc3NfY29lZl9mdyhjb2RlYywgY29lZnMpOworCQlzbmRfaGRhX2NvZGVj
-X3dyaXRlKGNvZGVjLCAweDFiLCAwLCBBQ19WRVJCX1NFVF9QSU5fV0lER0VUX0NPTlRST0wsIFBJ
-Tl9PVVQpOworCQlzbmRfaGRhX2NvZGVjX3dyaXRlKGNvZGVjLCAweDFiLCAwLCBBQ19WRVJCX1NF
-VF9FQVBEX0JUTEVOQUJMRSwgMHgwMik7CisJCWJyZWFrOworCX0KK30KKwogZW51bSB7CiAJQUxD
-MjY5VkJfRklYVVBfSU5GSU5JWF9aRVJPX0JPT0tfMTMsCisJQUxDMjY5VkNfRklYVVBfSU5GSU5J
-WF9aRVJPX0JPT0tfMTNfMTgwMiwKIH07CiAKIHN0YXRpYyBjb25zdCBzdHJ1Y3QgaGRhX2ZpeHVw
-IGFsYzI2OV9maXh1cHNbXSA9IHsKKwlbQUxDMjY5VkNfRklYVVBfSU5GSU5JWF9aRVJPX0JPT0tf
-MTNfMTgwMl0gPSB7CisJCS50eXBlID0gSERBX0ZJWFVQX0ZVTkMsCisJCS52LmZ1bmMgPSBhbGMy
-NjlfZml4dXBfaW5maW5peF96ZXJvX2Jvb2tfMTNfMTgwMiwKKwl9LAogfTsKIAogc3RhdGljIGNv
-bnN0IHN0cnVjdCBoZGFfcXVpcmsgYWxjMjY5X2ZpeHVwX3RibFtdID0gewogCVNORF9QQ0lfUVVJ
-UksoMHgyNzgyLCAweDAyMjgsICJJbmZpbml4IFpFUk8gQk9PSyAxMyIsIEFMQzI2OVZCX0ZJWFVQ
-X0lORklOSVhfWkVST19CT09LXzEzKSwKKwlTTkRfUENJX1FVSVJLKDB4Mjc4MiwgMHgxODAyLCAi
-SW5maW5peCBaRVJPIEJPT0sgMTMiLCBBTEMyNjlWQ19GSVhVUF9JTkZJTklYX1pFUk9fQk9PS18x
-M18xODAyKSwKIH07Cgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpSRUZFUkVOQ0UgSEFSRFdBUkUg
-JiBXT1JLSU5HIENPRUYgRFVNUCAoQVRUQUNIIE9SIEtFRVAgQkVMT1cgIi0tLSIpCj09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09CkNvZGVjOiBSZWFsdGVrIEFMQzI2OVZDCkFkZHJlc3M6IDAKQUZHIEZ1
-bmN0aW9uIElkOiAweDEgKHVuc29sIDEpClZlbmRvciBJZDogMHgxMGVjMDI2OQpTdWJzeXN0ZW0g
-SWQ6IDB4Mjc4MjE4MDIKUmV2aXNpb24gSWQ6IDB4MTAwMjAzCk5vIE1vZGVtIEZ1bmN0aW9uIEdy
-b3VwIGZvdW5kCkRlZmF1bHQgUENNOgogICAgcmF0ZXMgWzB4NWYwXTogMzIwMDAgNDQxMDAgNDgw
-MDAgODgyMDAgOTYwMDAgMTkyMDAwCiAgICBiaXRzIFsweGVdOiAxNiAyMCAyNAogICAgZm9ybWF0
-cyBbMHgxXTogUENNCkRlZmF1bHQgQW1wLUluIGNhcHM6IE4vQQpEZWZhdWx0IEFtcC1PdXQgY2Fw
-czogTi9BClN0YXRlIG9mIEFGRyBub2RlIDB4MDE6CiAgUG93ZXIgc3RhdGVzOiAgRDAgRDEgRDIg
-RDMgQ0xLU1RPUCBFUFNTCiAgUG93ZXI6IHNldHRpbmc9RDAsIGFjdHVhbD1EMApHUElPOiBpbz0y
-LCBvPTAsIGk9MCwgdW5zb2xpY2l0ZWQ9MSwgd2FrZT0wCiAgSU9bMF06IGVuYWJsZT0wLCBkaXI9
-MCwgd2FrZT0wLCBzdGlja3k9MCwgZGF0YT0wLCB1bnNvbD0wCiAgSU9bMV06IGVuYWJsZT0wLCBk
-aXI9MCwgd2FrZT0wLCBzdGlja3k9MCwgZGF0YT0wLCB1bnNvbD0wCk5vZGUgMHgwMiBbQXVkaW8g
-T3V0cHV0XSB3Y2FwcyAweDQxZDogU3RlcmVvIEFtcC1PdXQKICBDb250cm9sOiBuYW1lPSJIZWFk
-cGhvbmUgUGxheWJhY2sgVm9sdW1lIiwgaW5kZXg9MCwgZGV2aWNlPTAKICAgIENvbnRyb2xBbXA6
-IGNocz0zLCBkaXI9T3V0LCBpZHg9MCwgb2ZzPTAKICBBbXAtT3V0IGNhcHM6IG9mcz0weDU3LCBu
-c3RlcHM9MHg1Nywgc3RlcHNpemU9MHgwMiwgbXV0ZT0wCiAgQW1wLU91dCB2YWxzOiAgWzB4NTcg
-MHg1N10KICBDb252ZXJ0ZXI6IHN0cmVhbT0xLCBjaGFubmVsPTAKICBQQ006CiAgICByYXRlcyBb
-MHg1NjBdOiA0NDEwMCA0ODAwMCA5NjAwMCAxOTIwMDAKICAgIGJpdHMgWzB4ZV06IDE2IDIwIDI0
-CiAgICBmb3JtYXRzIFsweDFdOiBQQ00KICBQb3dlciBzdGF0ZXM6ICBEMCBEMSBEMiBEMyBFUFNT
-CiAgUG93ZXI6IHNldHRpbmc9RDAsIGFjdHVhbD1EMApOb2RlIDB4MDMgW0F1ZGlvIE91dHB1dF0g
-d2NhcHMgMHg0MWQ6IFN0ZXJlbyBBbXAtT3V0CiAgQ29udHJvbDogbmFtZT0iU3BlYWtlciBQbGF5
-YmFjayBWb2x1bWUiLCBpbmRleD0wLCBkZXZpY2U9MAogICAgQ29udHJvbEFtcDogY2hzPTMsIGRp
-cj1PdXQsIGlkeD0wLCBvZnM9MAogIEFtcC1PdXQgY2Fwczogb2ZzPTB4NTcsIG5zdGVwcz0weDU3
-LCBzdGVwc2l6ZT0weDAyLCBtdXRlPTAKICBBbXAtT3V0IHZhbHM6ICBbMHg1NyAweDU3XQogIENv
-bnZlcnRlcjogc3RyZWFtPTEsIGNoYW5uZWw9MAogIFBDTToKICAgIHJhdGVzIFsweDU2MF06IDQ0
-MTAwIDQ4MDAwIDk2MDAwIDE5MjAwMAogICAgYml0cyBbMHhlXTogMTYgMjAgMjQKICAgIGZvcm1h
-dHMgWzB4MV06IFBDTQogIFBvd2VyIHN0YXRlczogIEQwIEQxIEQyIEQzIEVQU1MKICBQb3dlcjog
-c2V0dGluZz1EMCwgYWN0dWFsPUQwCk5vZGUgMHgwNCBbVmVuZG9yIERlZmluZWQgV2lkZ2V0XSB3
-Y2FwcyAweGYwMDAwMDogTW9ubwpOb2RlIDB4MDUgW1ZlbmRvciBEZWZpbmVkIFdpZGdldF0gd2Nh
-cHMgMHhmMDAwMDA6IE1vbm8KTm9kZSAweDA2IFtBdWRpbyBPdXRwdXRdIHdjYXBzIDB4NjExOiBT
-dGVyZW8gRGlnaXRhbAogIENvbnZlcnRlcjogc3RyZWFtPTAsIGNoYW5uZWw9MAogIERpZ2l0YWw6
-CiAgRGlnaXRhbCBjYXRlZ29yeTogMHgwCiAgSUVDIENvZGluZyBUeXBlOiAweDAKICBQQ006CiAg
-ICByYXRlcyBbMHg1ZjBdOiAzMjAwMCA0NDEwMCA0ODAwMCA4ODIwMCA5NjAwMCAxOTIwMDAKICAg
-IGJpdHMgWzB4ZV06IDE2IDIwIDI0CiAgICBmb3JtYXRzIFsweDFdOiBQQ00KICBQb3dlciBzdGF0
-ZXM6ICBEMCBEMSBEMiBEMyBFUFNTCiAgUG93ZXI6IHNldHRpbmc9RDAsIGFjdHVhbD1EMApOb2Rl
-IDB4MDcgW1ZlbmRvciBEZWZpbmVkIFdpZGdldF0gd2NhcHMgMHhmMDAwMDA6IE1vbm8KTm9kZSAw
-eDA4IFtBdWRpbyBJbnB1dF0gd2NhcHMgMHgxMDA1MWI6IFN0ZXJlbyBBbXAtSW4KICBBbXAtSW4g
-Y2Fwczogb2ZzPTB4MTcsIG5zdGVwcz0weDNmLCBzdGVwc2l6ZT0weDAyLCBtdXRlPTEKICBBbXAt
-SW4gdmFsczogIFsweDk3IDB4OTddCiAgQ29udmVydGVyOiBzdHJlYW09MCwgY2hhbm5lbD0wCiAg
-U0RJLVNlbGVjdDogMAogIFBDTToKICAgIHJhdGVzIFsweDU2MF06IDQ0MTAwIDQ4MDAwIDk2MDAw
-IDE5MjAwMAogICAgYml0cyBbMHhlXTogMTYgMjAgMjQKICAgIGZvcm1hdHMgWzB4MV06IFBDTQog
-IFBvd2VyIHN0YXRlczogIEQwIEQxIEQyIEQzIEVQU1MKICBQb3dlcjogc2V0dGluZz1EMCwgYWN0
-dWFsPUQwCiAgQ29ubmVjdGlvbjogMQogICAgIDB4MjMKTm9kZSAweDA5IFtBdWRpbyBJbnB1dF0g
-d2NhcHMgMHgxMDA1MWI6IFN0ZXJlbyBBbXAtSW4KICBDb250cm9sOiBuYW1lPSJDYXB0dXJlIFZv
-bHVtZSIsIGluZGV4PTAsIGRldmljZT0wCiAgICBDb250cm9sQW1wOiBjaHM9MywgZGlyPUluLCBp
-ZHg9MCwgb2ZzPTAKICBDb250cm9sOiBuYW1lPSJDYXB0dXJlIFN3aXRjaCIsIGluZGV4PTAsIGRl
-dmljZT0wCiAgICBDb250cm9sQW1wOiBjaHM9MywgZGlyPUluLCBpZHg9MCwgb2ZzPTAKICBBbXAt
-SW4gY2Fwczogb2ZzPTB4MTcsIG5zdGVwcz0weDNmLCBzdGVwc2l6ZT0weDAyLCBtdXRlPTEKICBB
-bXAtSW4gdmFsczogIFsweDNmIDB4M2ZdCiAgQ29udmVydGVyOiBzdHJlYW09MSwgY2hhbm5lbD0w
-CiAgU0RJLVNlbGVjdDogMAogIFBDTToKICAgIHJhdGVzIFsweDU2MF06IDQ0MTAwIDQ4MDAwIDk2
-MDAwIDE5MjAwMAogICAgYml0cyBbMHhlXTogMTYgMjAgMjQKICAgIGZvcm1hdHMgWzB4MV06IFBD
-TQogIFBvd2VyIHN0YXRlczogIEQwIEQxIEQyIEQzIEVQU1MKICBQb3dlcjogc2V0dGluZz1EMCwg
-YWN0dWFsPUQwCiAgQ29ubmVjdGlvbjogMQogICAgIDB4MjIKTm9kZSAweDBhIFtWZW5kb3IgRGVm
-aW5lZCBXaWRnZXRdIHdjYXBzIDB4ZjAwMDAwOiBNb25vCk5vZGUgMHgwYiBbQXVkaW8gTWl4ZXJd
-IHdjYXBzIDB4MjAwMTBiOiBTdGVyZW8gQW1wLUluCiAgQW1wLUluIGNhcHM6IG9mcz0weDE3LCBu
-c3RlcHM9MHgxZiwgc3RlcHNpemU9MHgwNSwgbXV0ZT0xCiAgQW1wLUluIHZhbHM6ICBbMHg4MCAw
-eDgwXSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXQogIENv
-bm5lY3Rpb246IDUKICAgICAweDE4IDB4MTkgMHgxYSAweDFiIDB4MWQKTm9kZSAweDBjIFtBdWRp
-byBNaXhlcl0gd2NhcHMgMHgyMDAxMGI6IFN0ZXJlbyBBbXAtSW4KICBBbXAtSW4gY2Fwczogb2Zz
-PTB4MDAsIG5zdGVwcz0weDAwLCBzdGVwc2l6ZT0weDAwLCBtdXRlPTEKICBBbXAtSW4gdmFsczog
-IFsweDAwIDB4MDBdIFsweDgwIDB4ODBdCiAgQ29ubmVjdGlvbjogMgogICAgIDB4MDIgMHgwYgpO
-b2RlIDB4MGQgW0F1ZGlvIE1peGVyXSB3Y2FwcyAweDIwMDEwYjogU3RlcmVvIEFtcC1JbgogIEFt
-cC1JbiBjYXBzOiBvZnM9MHgwMCwgbnN0ZXBzPTB4MDAsIHN0ZXBzaXplPTB4MDAsIG11dGU9MQog
-IEFtcC1JbiB2YWxzOiAgWzB4MDAgMHgwMF0gWzB4ODAgMHg4MF0KICBDb25uZWN0aW9uOiAyCiAg
-ICAgMHgwMyAweDBiCk5vZGUgMHgwZSBbVmVuZG9yIERlZmluZWQgV2lkZ2V0XSB3Y2FwcyAweGYw
-MDAwMDogTW9ubwpOb2RlIDB4MGYgW0F1ZGlvIE1peGVyXSB3Y2FwcyAweDIwMDEwYTogTW9ubyBB
-bXAtSW4KICBBbXAtSW4gY2Fwczogb2ZzPTB4MDAsIG5zdGVwcz0weDAwLCBzdGVwc2l6ZT0weDAw
-LCBtdXRlPTEKICBBbXAtSW4gdmFsczogIFsweDAwXSBbMHg4MF0KICBDb25uZWN0aW9uOiAyCiAg
-ICAgMHgwMiAweDBiCk5vZGUgMHgxMCBbVmVuZG9yIERlZmluZWQgV2lkZ2V0XSB3Y2FwcyAweGYw
-MDAwMDogTW9ubwpOb2RlIDB4MTEgW1ZlbmRvciBEZWZpbmVkIFdpZGdldF0gd2NhcHMgMHhmMDAw
-MDA6IE1vbm8KTm9kZSAweDEyIFtQaW4gQ29tcGxleF0gd2NhcHMgMHg0MDA0MGI6IFN0ZXJlbyBB
-bXAtSW4KICBDb250cm9sOiBuYW1lPSJNaWMgQm9vc3QgVm9sdW1lIiwgaW5kZXg9MCwgZGV2aWNl
-PTAKICAgIENvbnRyb2xBbXA6IGNocz0zLCBkaXI9SW4sIGlkeD0wLCBvZnM9MAogIEFtcC1JbiBj
-YXBzOiBvZnM9MHgwMCwgbnN0ZXBzPTB4MDMsIHN0ZXBzaXplPTB4MjcsIG11dGU9MAogIEFtcC1J
-biB2YWxzOiAgWzB4MDMgMHgwM10KICBQaW5jYXAgMHgwMDAwMDAyMDogSU4KICBQaW4gRGVmYXVs
-dCAweDkwYTYwMTMwOiBbRml4ZWRdIE1pYyBhdCBJbnQgTi9BCiAgICBDb25uID0gRGlnaXRhbCwg
-Q29sb3IgPSBVbmtub3duCiAgICBEZWZBc3NvY2lhdGlvbiA9IDB4MywgU2VxdWVuY2UgPSAweDAK
-ICAgIE1pc2MgPSBOT19QUkVTRU5DRQogIFBpbi1jdGxzOiAweDIwOiBJTgogIFBvd2VyIHN0YXRl
-czogIEQwIEQxIEQyIEQzIEVQU1MKICBQb3dlcjogc2V0dGluZz1EMCwgYWN0dWFsPUQwCk5vZGUg
-MHgxMyBbVmVuZG9yIERlZmluZWQgV2lkZ2V0XSB3Y2FwcyAweGYwMDAwMDogTW9ubwpOb2RlIDB4
-MTQgW1BpbiBDb21wbGV4XSB3Y2FwcyAweDQwMDU4ZDogU3RlcmVvIEFtcC1PdXQKICBDb250cm9s
-OiBuYW1lPSJTcGVha2VyIFBsYXliYWNrIFN3aXRjaCIsIGluZGV4PTAsIGRldmljZT0wCiAgICBD
-b250cm9sQW1wOiBjaHM9MywgZGlyPU91dCwgaWR4PTAsIG9mcz0wCiAgQW1wLU91dCBjYXBzOiBv
-ZnM9MHgwMCwgbnN0ZXBzPTB4MDAsIHN0ZXBzaXplPTB4MDAsIG11dGU9MQogIEFtcC1PdXQgdmFs
-czogIFsweDAwIDB4MDBdCiAgUGluY2FwIDB4MDAwMTAwMTQ6IE9VVCBFQVBEIERldGVjdAogIEVB
-UEQgMHgyOiBFQVBECiAgUGluIERlZmF1bHQgMHg5MDE3MDExMDogW0ZpeGVkXSBTcGVha2VyIGF0
-IEludCBOL0EKICAgIENvbm4gPSBBbmFsb2csIENvbG9yID0gVW5rbm93bgogICAgRGVmQXNzb2Np
-YXRpb24gPSAweDEsIFNlcXVlbmNlID0gMHgwCiAgICBNaXNjID0gTk9fUFJFU0VOQ0UKICBQaW4t
-Y3RsczogMHg0MDogT1VUCiAgVW5zb2xpY2l0ZWQ6IHRhZz0wMCwgZW5hYmxlZD0wCiAgUG93ZXIg
-c3RhdGVzOiAgRDAgRDEgRDIgRDMgRVBTUwogIFBvd2VyOiBzZXR0aW5nPUQwLCBhY3R1YWw9RDAK
-ICBDb25uZWN0aW9uOiAyCiAgICAgMHgwYyAweDBkKgpOb2RlIDB4MTUgW1BpbiBDb21wbGV4XSB3
-Y2FwcyAweDQwMDU4ZDogU3RlcmVvIEFtcC1PdXQKICBDb250cm9sOiBuYW1lPSJIZWFkcGhvbmUg
-UGxheWJhY2sgU3dpdGNoIiwgaW5kZXg9MCwgZGV2aWNlPTAKICAgIENvbnRyb2xBbXA6IGNocz0z
-LCBkaXI9T3V0LCBpZHg9MCwgb2ZzPTAKICBBbXAtT3V0IGNhcHM6IG9mcz0weDAwLCBuc3RlcHM9
-MHgwMCwgc3RlcHNpemU9MHgwMCwgbXV0ZT0xCiAgQW1wLU91dCB2YWxzOiAgWzB4ODAgMHg4MF0K
-ICBQaW5jYXAgMHgwMDAxMDAxYzogT1VUIEhQIEVBUEQgRGV0ZWN0CiAgRUFQRCAweDI6IEVBUEQK
-ICBQaW4gRGVmYXVsdCAweDAyMjE0MDIwOiBbSmFja10gSFAgT3V0IGF0IEV4dCBGcm9udAogICAg
-Q29ubiA9IDEvOCwgQ29sb3IgPSBHcmVlbgogICAgRGVmQXNzb2NpYXRpb24gPSAweDIsIFNlcXVl
-bmNlID0gMHgwCiAgUGluLWN0bHM6IDB4YzA6IE9VVCBIUAogIFVuc29saWNpdGVkOiB0YWc9MDEs
-IGVuYWJsZWQ9MQogIFBvd2VyIHN0YXRlczogIEQwIEQxIEQyIEQzIEVQU1MKICBQb3dlcjogc2V0
-dGluZz1EMCwgYWN0dWFsPUQwCiAgQ29ubmVjdGlvbjogMgogICAgIDB4MGMqIDB4MGQKTm9kZSAw
-eDE2IFtWZW5kb3IgRGVmaW5lZCBXaWRnZXRdIHdjYXBzIDB4ZjAwMDAwOiBNb25vCk5vZGUgMHgx
-NyBbUGluIENvbXBsZXhdIHdjYXBzIDB4NDAwNTBjOiBNb25vIEFtcC1PdXQKICBBbXAtT3V0IGNh
-cHM6IG9mcz0weDAwLCBuc3RlcHM9MHgwMCwgc3RlcHNpemU9MHgwMCwgbXV0ZT0xCiAgQW1wLU91
-dCB2YWxzOiAgWzB4ODBdCiAgUGluY2FwIDB4MDAwMDAwMTA6IE9VVAogIFBpbiBEZWZhdWx0IDB4
-NDAwMDAwMDA6IFtOL0FdIExpbmUgT3V0IGF0IEV4dCBOL0EKICAgIENvbm4gPSBVbmtub3duLCBD
-b2xvciA9IFVua25vd24KICAgIERlZkFzc29jaWF0aW9uID0gMHgwLCBTZXF1ZW5jZSA9IDB4MAog
-IFBpbi1jdGxzOiAweDAwOgogIFBvd2VyIHN0YXRlczogIEQwIEQxIEQyIEQzIEVQU1MKICBQb3dl
-cjogc2V0dGluZz1EMCwgYWN0dWFsPUQwCiAgQ29ubmVjdGlvbjogMQogICAgIDB4MGYKTm9kZSAw
-eDE4IFtQaW4gQ29tcGxleF0gd2NhcHMgMHg0MDA1OGY6IFN0ZXJlbyBBbXAtSW4gQW1wLU91dAog
-IEFtcC1JbiBjYXBzOiBvZnM9MHgwMCwgbnN0ZXBzPTB4MDMsIHN0ZXBzaXplPTB4MjcsIG11dGU9
-MAogIEFtcC1JbiB2YWxzOiAgWzB4MDAgMHgwMF0KICBBbXAtT3V0IGNhcHM6IG9mcz0weDAwLCBu
-c3RlcHM9MHgwMCwgc3RlcHNpemU9MHgwMCwgbXV0ZT0xCiAgQW1wLU91dCB2YWxzOiAgWzB4ODAg
-MHg4MF0KICBQaW5jYXAgMHgwMDAwMzczNDogSU4gT1VUIERldGVjdAogICAgVnJlZiBjYXBzOiBI
-SVogNTAgR1JEIDgwIDEwMAogIFBpbiBEZWZhdWx0IDB4NDExMTExZjA6IFtOL0FdIFNwZWFrZXIg
-YXQgRXh0IFJlYXIKICAgIENvbm4gPSAxLzgsIENvbG9yID0gQmxhY2sKICAgIERlZkFzc29jaWF0
-aW9uID0gMHhmLCBTZXF1ZW5jZSA9IDB4MAogICAgTWlzYyA9IE5PX1BSRVNFTkNFCiAgUGluLWN0
-bHM6IDB4MjA6IElOIFZSRUZfSElaCiAgVW5zb2xpY2l0ZWQ6IHRhZz0wMCwgZW5hYmxlZD0wCiAg
-UG93ZXIgc3RhdGVzOiAgRDAgRDEgRDIgRDMgRVBTUwogIFBvd2VyOiBzZXR0aW5nPUQwLCBhY3R1
-YWw9RDAKICBDb25uZWN0aW9uOiAyCiAgICAgMHgwYyogMHgwZApOb2RlIDB4MTkgW1BpbiBDb21w
-bGV4XSB3Y2FwcyAweDQwMDU4ZjogU3RlcmVvIEFtcC1JbiBBbXAtT3V0CiAgQW1wLUluIGNhcHM6
-IG9mcz0weDAwLCBuc3RlcHM9MHgwMywgc3RlcHNpemU9MHgyNywgbXV0ZT0wCiAgQW1wLUluIHZh
-bHM6ICBbMHgwMCAweDAwXQogIEFtcC1PdXQgY2Fwczogb2ZzPTB4MDAsIG5zdGVwcz0weDAwLCBz
-dGVwc2l6ZT0weDAwLCBtdXRlPTEKICBBbXAtT3V0IHZhbHM6ICBbMHg4MCAweDgwXQogIFBpbmNh
-cCAweDAwMDAzNzM0OiBJTiBPVVQgRGV0ZWN0CiAgICBWcmVmIGNhcHM6IEhJWiA1MCBHUkQgODAg
-MTAwCiAgUGluIERlZmF1bHQgMHg0MTExMTFmMDogW04vQV0gU3BlYWtlciBhdCBFeHQgUmVhcgog
-ICAgQ29ubiA9IDEvOCwgQ29sb3IgPSBCbGFjawogICAgRGVmQXNzb2NpYXRpb24gPSAweGYsIFNl
-cXVlbmNlID0gMHgwCiAgICBNaXNjID0gTk9fUFJFU0VOQ0UKICBQaW4tY3RsczogMHgyMDogSU4g
-VlJFRl9ISVoKICBVbnNvbGljaXRlZDogdGFnPTAwLCBlbmFibGVkPTAKICBQb3dlciBzdGF0ZXM6
-ICBEMCBEMSBEMiBEMyBFUFNTCiAgUG93ZXI6IHNldHRpbmc9RDAsIGFjdHVhbD1EMAogIENvbm5l
-Y3Rpb246IDIKICAgICAweDBjKiAweDBkCk5vZGUgMHgxYSBbUGluIENvbXBsZXhdIHdjYXBzIDB4
-NDAwNThmOiBTdGVyZW8gQW1wLUluIEFtcC1PdXQKICBBbXAtSW4gY2Fwczogb2ZzPTB4MDAsIG5z
-dGVwcz0weDAzLCBzdGVwc2l6ZT0weDI3LCBtdXRlPTAKICBBbXAtSW4gdmFsczogIFsweDAwIDB4
-MDBdCiAgQW1wLU91dCBjYXBzOiBvZnM9MHgwMCwgbnN0ZXBzPTB4MDAsIHN0ZXBzaXplPTB4MDAs
-IG11dGU9MQogIEFtcC1PdXQgdmFsczogIFsweDgwIDB4ODBdCiAgUGluY2FwIDB4MDAwMDM3M2M6
-IElOIE9VVCBIUCBEZXRlY3QKICAgIFZyZWYgY2FwczogSElaIDUwIEdSRCA4MCAxMDAKICBQaW4g
-RGVmYXVsdCAweDQxMTExMWYwOiBbTi9BXSBTcGVha2VyIGF0IEV4dCBSZWFyCiAgICBDb25uID0g
-MS84LCBDb2xvciA9IEJsYWNrCiAgICBEZWZBc3NvY2lhdGlvbiA9IDB4ZiwgU2VxdWVuY2UgPSAw
-eDAKICAgIE1pc2MgPSBOT19QUkVTRU5DRQogIFBpbi1jdGxzOiAweDIwOiBJTiBWUkVGX0hJWgog
-IFVuc29saWNpdGVkOiB0YWc9MDAsIGVuYWJsZWQ9MAogIFBvd2VyIHN0YXRlczogIEQwIEQxIEQy
-IEQzIEVQU1MKICBQb3dlcjogc2V0dGluZz1EMCwgYWN0dWFsPUQwCiAgQ29ubmVjdGlvbjogMgog
-ICAgIDB4MGMqIDB4MGQKTm9kZSAweDFiIFtQaW4gQ29tcGxleF0gd2NhcHMgMHg0MDA1OGY6IFN0
-ZXJlbyBBbXAtSW4gQW1wLU91dAogIEFtcC1JbiBjYXBzOiBvZnM9MHgwMCwgbnN0ZXBzPTB4MDMs
-IHN0ZXBzaXplPTB4MjcsIG11dGU9MAogIEFtcC1JbiB2YWxzOiAgWzB4MDAgMHgwMF0KICBBbXAt
-T3V0IGNhcHM6IG9mcz0weDAwLCBuc3RlcHM9MHgwMCwgc3RlcHNpemU9MHgwMCwgbXV0ZT0xCiAg
-QW1wLU91dCB2YWxzOiAgWzB4ODAgMHg4MF0KICBQaW5jYXAgMHgwMDAwMzczNDogSU4gT1VUIERl
-dGVjdAogICAgVnJlZiBjYXBzOiBISVogNTAgR1JEIDgwIDEwMAogIFBpbiBEZWZhdWx0IDB4NDEx
-MTExZjA6IFtOL0FdIFNwZWFrZXIgYXQgRXh0IFJlYXIKICAgIENvbm4gPSAxLzgsIENvbG9yID0g
-QmxhY2sKICAgIERlZkFzc29jaWF0aW9uID0gMHhmLCBTZXF1ZW5jZSA9IDB4MAogICAgTWlzYyA9
-IE5PX1BSRVNFTkNFCiAgUGluLWN0bHM6IDB4MjA6IElOIFZSRUZfSElaCiAgVW5zb2xpY2l0ZWQ6
-IHRhZz0wMCwgZW5hYmxlZD0wCiAgUG93ZXIgc3RhdGVzOiAgRDAgRDEgRDIgRDMgRVBTUwogIFBv
-d2VyOiBzZXR0aW5nPUQwLCBhY3R1YWw9RDAKICBDb25uZWN0aW9uOiAyCiAgICAgMHgwYyogMHgw
-ZApOb2RlIDB4MWMgW1ZlbmRvciBEZWZpbmVkIFdpZGdldF0gd2NhcHMgMHhmMDAwMDA6IE1vbm8K
-Tm9kZSAweDFkIFtQaW4gQ29tcGxleF0gd2NhcHMgMHg0MDA0MDA6IE1vbm8KICBQaW5jYXAgMHgw
-MDAwMDAyMDogSU4KICBQaW4gRGVmYXVsdCAweDQwZTY4MTZkOiBbTi9BXSBSZXNlcnZlZCBhdCBF
-eHQgTi9BCiAgICBDb25uID0gRGlnaXRhbCwgQ29sb3IgPSBQdXJwbGUKICAgIERlZkFzc29jaWF0
-aW9uID0gMHg2LCBTZXF1ZW5jZSA9IDB4ZAogICAgTWlzYyA9IE5PX1BSRVNFTkNFCiAgUGluLWN0
-bHM6IDB4MjA6IElOCiAgUG93ZXIgc3RhdGVzOiAgRDAgRDEgRDIgRDMgRVBTUwogIFBvd2VyOiBz
-ZXR0aW5nPUQwLCBhY3R1YWw9RDAKTm9kZSAweDFlIFtQaW4gQ29tcGxleF0gd2NhcHMgMHg0MDA3
-ODE6IFN0ZXJlbyBEaWdpdGFsCiAgUGluY2FwIDB4MDAwMDAwMTQ6IE9VVCBEZXRlY3QKICBQaW4g
-RGVmYXVsdCAweDQxMTExMWYwOiBbTi9BXSBTcGVha2VyIGF0IEV4dCBSZWFyCiAgICBDb25uID0g
-MS84LCBDb2xvciA9IEJsYWNrCiAgICBEZWZBc3NvY2lhdGlvbiA9IDB4ZiwgU2VxdWVuY2UgPSAw
-eDAKICAgIE1pc2MgPSBOT19QUkVTRU5DRQogIFBpbi1jdGxzOiAweDQwOiBPVVQKICBVbnNvbGlj
-aXRlZDogdGFnPTAwLCBlbmFibGVkPTAKICBQb3dlciBzdGF0ZXM6ICBEMCBEMSBEMiBEMyBFUFNT
-CiAgUG93ZXI6IHNldHRpbmc9RDAsIGFjdHVhbD1EMAogIENvbm5lY3Rpb246IDEKICAgICAweDA2
-Ck5vZGUgMHgxZiBbVmVuZG9yIERlZmluZWQgV2lkZ2V0XSB3Y2FwcyAweGYwMDAwMDogTW9ubwpO
-b2RlIDB4MjAgW1ZlbmRvciBEZWZpbmVkIFdpZGdldF0gd2NhcHMgMHhmMDAwNDA6IE1vbm8KICBQ
-cm9jZXNzaW5nIGNhcHM6IGJlbmlnbj0wLCBuY29lZmY9MzcKTm9kZSAweDIxIFtWZW5kb3IgRGVm
-aW5lZCBXaWRnZXRdIHdjYXBzIDB4ZjAwMDAwOiBNb25vCk5vZGUgMHgyMiBbQXVkaW8gTWl4ZXJd
-IHdjYXBzIDB4MjAwMTBiOiBTdGVyZW8gQW1wLUluCiAgQW1wLUluIGNhcHM6IG9mcz0weDAwLCBu
-c3RlcHM9MHgwMCwgc3RlcHNpemU9MHgwMCwgbXV0ZT0xCiAgQW1wLUluIHZhbHM6ICBbMHg4MCAw
-eDgwXSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXSBbMHg4
-MCAweDgwXSBbMHgwMCAweDAwXQogIENvbm5lY3Rpb246IDcKICAgICAweDE4IDB4MTkgMHgxYSAw
-eDFiIDB4MWQgMHgwYiAweDEyCk5vZGUgMHgyMyBbQXVkaW8gTWl4ZXJdIHdjYXBzIDB4MjAwMTBi
-OiBTdGVyZW8gQW1wLUluCiAgQW1wLUluIGNhcHM6IG9mcz0weDAwLCBuc3RlcHM9MHgwMCwgc3Rl
-cHNpemU9MHgwMCwgbXV0ZT0xCiAgQW1wLUluIHZhbHM6ICBbMHg4MCAweDgwXSBbMHg4MCAweDgw
-XSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXSBbMHg4MCAweDgwXQogIENvbm5l
-Y3Rpb246IDYKICAgICAweDE4IDB4MTkgMHgxYSAweDFiIDB4MWQgMHgwYgo9PT0gQ09FRiBEVU1Q
-ID09PQoweDAwID0gMHgzMDI1CjB4MDEgPSAweGE5YTgKMHgwMiA9IDB4ODJhNQoweDAzID0gMHg4
-MDAwCjB4MDQgPSAweDgwCjB4MDUgPSAweDYwMAoweDA2ID0gMHgwCjB4MDcgPSAweDIwMAoweDA4
-ID0gMHgwCjB4MDkgPSAweDAKMHgwYSA9IDB4MzEKMHgwYiA9IDB4YzAxCjB4MGMgPSAweDNmMDAK
-MHgwZCA9IDB4MAoweDBlID0gMHgwCjB4MGYgPSAweGNjYmIKMHgxMCA9IDB4Y2NiYgoweDExID0g
-MHgwCjB4MTIgPSAweDMwMAoweDEzID0gMHg1MwoweDE0ID0gMHg2MTAKMHgxNSA9IDB4ODAwMgow
-eDE2ID0gMHg2MmIKMHgxNyA9IDB4YzM0MAoweDE4ID0gMHgzOTgwCjB4MTkgPSAweGRlOTQKMHgx
-YSA9IDB4YzEyMAoweDFiID0gMHhmYzA1CjB4MWMgPSAweDI4MDAKMHgxZCA9IDB4MTEwYQoweDFl
-ID0gMHgwCjB4MWYgPSAweDYwZDgKMHgyMCA9IDB4MTQKMHgyMSA9IDB4YzJiYQoweDIyID0gMHhh
-YTI4CjB4MjMgPSAweDIxCjB4MjQgPSAweDAK
---00000000000015e9b40662377f76--
