@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0960606A324
-	for <alsa-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784A8606A31D
+	for <alsa-devel@archiver.kernel.org>; Wed, 16 Dec 2026 17:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=eg+UvNET;
-	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=e0+kO0Tn
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=FRurehod;
+	dkim=pass (2048-bit key, unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256 header.s=selector1 header.b=U4HEOkxQ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 485F36020A;
-	Wed, 16 Dec 2026 18:01:54 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 485F36020A
+	by alsa0.perex.cz (Postfix) with ESMTPS id A4E7C601A3;
+	Wed, 16 Dec 2026 18:02:17 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A4E7C601A3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797440524;
-	bh=uVqHV6/XrzwxVPj8qK++70x7Fouego58wGu7gb92ZuU=;
+	s=default; t=1797440547;
+	bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=eg+UvNETk100cGLDjasixOCM9PdwKrnRQNlP5bgv2JhABTnjpkvowYNOOMCaBBeEW
-	 WNLYartIIXoudyGjpOfJ7lLaJc0Ms6HrMeEoQdWa53/oatTSBbAHwYPpReSLxMHtjK
-	 dSCA6mUc2v7Cysfa6DvHX6OsrJ9ITnOqlZRMyO88=
+	b=FRurehodLtoaGG/mC9rUqlqlMvR2qBx65ocBM8SMQMtSbYNLFkcpUdieZunEMNCbI
+	 yCaTUimZdbptSqU92H/FQIJWkIBxci84tUj1YSroaeIwgmrFD9Mqe0SnJcPj9GT0NB
+	 4dz+r9bGZMlwAmkTkXMe/0LPwaIk66mR8vfnp3kI=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id AAA03F806DE; Wed, 16 Dec 2026 18:01:21 +0100 (CET)
+	id 9517EF80720; Wed, 16 Dec 2026 18:01:30 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id D3FA3F806DD;
-	Wed, 16 Dec 2026 18:01:20 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id C30F7F8070D;
+	Wed, 16 Dec 2026 18:01:29 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id EC983F804D6; Thu, 10 Dec 2026 10:58:18 +0100 (CET)
+	id 2D311F804D6; Thu, 10 Dec 2026 17:40:34 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,62 +39,63 @@ X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
 	version=4.0.1
 Authentication-Results: alsa1.perex.cz;
- arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.25
-ARC-Seal: i=2; d=alsa-project.org; s=arc; a=rsa-sha256; cv=pass; t=1796896694;
-	b=V26/m3fYGWIFn6ilUDQ7qytA++7Imphz0IOJFCf0ZY9+D2KetMEqxdkRdXwRjYf3qiuW
-	 tBeaJH9sxl7CPF3LKVIanf+oUL/3bVUkS00eHEv0Dg6eendkxfVhiKJrLof7IHERc9kF/
-	 uQ1XhPBfcDXl+UHKgR5eXEBP0YycvpK8H+v5S2/gdn/elxW/SLbHldLxvb4vPJdZP6Ycj
-	 vFvSJwahxnJ50rQcmIX7JHjPQ4+S7P9/AZtnsHf1kG4hCVu9EF8P+uImHppEcLRnJjI+b
-	 gZ1W4ZFtXvXfu6Ksw71d2Ir9A/EUTZYRd1nCRXFhNDTmqEbNCjZTq/M8RTtCgxL/x3Q==
+ arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.57
+ARC-Seal: i=2; d=alsa-project.org; s=arc; a=rsa-sha256; cv=pass; t=1796920833;
+	b=sMCjbmP4ZLRr4StupDNtPj4Rwa9THzFpfir12tS6eeeZN3TYjwB6DEHyDMUXg7hNtU6M
+	 aDva8xbBLdRrGL0fD8GRmlnt5FrljcLEuzkkX9LJqqNoHAjmmmkLKm7g8o/tQFptgVM/e
+	 thwNyi1BMOWmn9z21Y9mg7PdrgjKljKrsQUY1dK1UVUEJgeX+qS5rkMFzfDKrAovKkH2A
+	 uA/bp4w/BE/ZUO+feKf6qETCo/RCrYWKi1Pi495wovb6oMOiVeV/vzT6OI6/J3WFH+yX+
+	 Hu5OIkVyn+00H6tZTTcd2XXmxHPOCXjCbpKf8LHKxYhWz83yecTpUlNNukDqz+TZi9A==
 ARC-Message-Signature: i=2; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796896694;
+	c=relaxed/simple; t=1796920833;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=uVqHV6/XrzwxVPj8qK++70x7Fouego58wGu7gb92ZuU=;
-	b=Nx+btich2hBcVcnWFjyltCobi2N7lvpD/LdxocEPZYX8wZxTmao6EwO1Y5crOM/6xISz
-	 WOnwZpcXYySoNrN8ugt7/RfPNmm3Pkd+g6rQRgJeES4Z9k1usQcnQLLpLnPuFv0XnXfXr
-	 w1JF5ZP2A+aaRVVW1hng78EoXOszjTIlFB0RFUUF4AwWEycM42FcFhYMZ/APy1O77+wSj
-	 j+6SsR9ZU1uyKH6jEz1kJednSZfip0LDmM+8Yx8Ew+jNCZJiX6m08fYQq8P6dQ7Hs0O/z
-	 YDXZYKYkq3gUlZCkQKVbQgEL4wiyNnN/N2fuQ5vwSmbmOKPYtHCqlMyCcwpxhGwCNKA==
+	bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
+	b=BvICGXrRZhw17KaY6jkckq3wG3Lm7uiIJB66vcwS7qGR8E5pBOC1yAJhZzEN5vmn8HBY
+	 Aer1tiSTE/n6PlCg88kNkaja8WCvfNZ2N0apYpw93ayVGA7mskTwQ8V+DCjx3kapq4/Bh
+	 ararjVxJHz2Gd7c4IeXs7gm+bPCUu1ox6kWhfe3uQ5St9qDkacC0o/kUGpHPEbe3kUEHj
+	 CeUDY0bQ+ooOmbgQKKTAfBKu3EVtrnExolRDFZhi6h8LJdCcTWrlZmAFXChB59FAH3Aa1
+	 mVO45isRINxC29k9RJrhlZqETIgm8oubNaItOyt3yt2P+2s1SGrgMe1PIgPE+yqRm4g==
 ARC-Authentication-Results: i=2; alsa1.perex.cz;
 	dkim=pass header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256
- header.s=selector1 header.b=e0+kO0Tn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.25
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azolkn19010025.outbound.protection.outlook.com [52.103.23.25])
+ header.s=selector1 header.b=U4HEOkxQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.57
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazolkn19011057.outbound.protection.outlook.com
+ [52.103.14.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits)
  server-digest SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 88AFCF8025F
-	for <alsa-devel@alsa-project.org>; Thu, 10 Dec 2026 10:58:13 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 88AFCF8025F
+	by alsa1.perex.cz (Postfix) with ESMTPS id 1B813F8001D
+	for <alsa-devel@alsa-project.org>; Thu, 10 Dec 2026 17:40:31 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1B813F8001D
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=OUTLOOK.IT header.i=@OUTLOOK.IT header.a=rsa-sha256
- header.s=selector1 header.b=e0+kO0Tn
+ header.s=selector1 header.b=U4HEOkxQ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cL/DnEr0CN1FeurQX65uZ8v5RpO+qOTRxtNUcffvsn0BKXBOUAVnPaXWt2Q7OSnuSeV+hENw7zQVf0vtsOHBPsvo0/QSe5kiNU9N2yOIyKULB2cVBDFd3+ZqS69Fm2GHTwggSDHQOthMuLp+51a54VK6eQndED7LNoWjzfDrsMEx7BQXsC7nBuv0W96Rv/uu/Dg1P97RFgYCHdw+GfnuaHvJyaD2g2OYSSWHmkQCDesbeein1HGOZYkVxZWLhNlBPAMw2eG/J1QjFPN4bOvc9lemxNaoxsEDmwkDJHQKI6AzUP0BPdONK7TNc5XIiSvHoHTZXDpiGRbGvDV1gvXMnw==
+ b=E0wqeb2qgcs+O/2W37d5sePfF394ot3AoeLJ3N9c39AeIl38NyT5obECTYesi7nPgwN2l5PeyBYhwP0EeydAeTET8H6OKC9rLzoFWpbageNjKxSBy9YhtFGXnNC4o7+8VDma9Jgg+10QVXKSucz0oeM58MUCluLPe379hV+XqX23PVtYWwq9P0icEbti0pncRfjcW0NaO0JKQeVc1wzdH2drkbJHvqZAcEfq6nfkfCw6we+r1X1kPo666KCfmte42lkGSiEZaFPUjFPczliexEbhb90UuWxiwNIFewVbTdaDG2QiDu/Pd6UWgAtMWLlAybxjZTJjyh+QwUpzMQ4ckQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uVqHV6/XrzwxVPj8qK++70x7Fouego58wGu7gb92ZuU=;
- b=uzR2Eh0E9gXg4iYAAbfssRKlpEBcC9TzQj4mu1+K1MHLmFX5K8FvxfbYnjiSYoMFiRsYFXNowRMIDHZW4p2RVYytjkMQnUo0Mvj/50dpZrIB+8sfuIntSrKiFSKPRlY73Pnzr1ic5ljJjhWowNJJ3dIGsaHxAPLCgApmlKnNHcsRhvUpPyp0zbYyax5IXLDOfAfPEYDDjjVtXsgxIfomT8WN2ShdAVpBPyVg/sKHiGiJcmjJUYtr/Hatv4Jyhv6gjs9nlSjzYno7FG1jQfDNYyxVj3+rX8HBnfPNXqeVNfOVTkRnDWVDgNwG8phnQGOTiDTLNFtpvJc1yeYGugipzw==
+ bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
+ b=kky+pPniryvmZiCtwuBcJDUrpXY6fZvJU4GWZSoYbSm9D5oy2/fIr01up1UG0COrZ5pvIgD9lb+22iMlJ6YjbJ+PQlgVYY4awO4u5mEfhWx7KJykoeafiTG0PnNbieaFArmY9kF7VOAjqdKvZWRKwAC63FXfehYFJcQRZnHOF+Fs01YddrOZ7ugS3Cm8o7dliW3UP2Q/vvZBIFOyYPOYBk7ZTEneWboZhaXwPxIn1ZIKTOQKbmMu4dX19weCsbpJ9IjS2TZCG/fE/TU5HCT/YnKJwTaua8fbrkmwnWT0QZF+k8ShCp9fekwMiFcR/7qgra2srURQtDZ/NMdPW/409g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=OUTLOOK.IT;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uVqHV6/XrzwxVPj8qK++70x7Fouego58wGu7gb92ZuU=;
- b=e0+kO0TnF4CcqrnYW/xuoXOa9kHClYmH1NrhOccNfL+Ox2l1NJLoFNsX2jSkFz9n/EBY81u/VB7zrkV7vpax0NXcZWhjpyOBtjF/tjVsLwB+1S/mz4qd7M77ofFpCnLJWPmMvwPZn+dbScFL9PsnXGiPuXEih+cpm07Yhk26Cn64iKipePS6oVA1Y98uwW1VRJuFy6WNXTlM1VLE9dow1mACmUOPGutteHDjMXgR3HNwlFJZTT25AWrvV+w39MtaSF7TF5em1hlDTfRUcEBL1zsKcf2LKzWxmghts7DqMO1ZtgDWFBFejPbxnLMuzsJWSn4RKsovcKjfQlnt55i2ZA==
+ bh=q8VhdB+0LVYa25qKItAa0X2R0cJdtlXbUkxLMAG4ots=;
+ b=U4HEOkxQsmG7S+u/4IO5CSLKQlo90x6oxNe7XLfU60CIgSyoT5SGWhoRWgS5AXzlzy9JWH/0LmG76toUAFk2oZ0rIUkjbKZ6RxzncKuh1cozkL9QMSLMlUATwf0AQi8yxpzKWFv350QM5zeEQTHR72YWn9LXvUtRO93npF98jzn51wI48xAKwN5QSMgxm4QvRZKUOo2EbPAkGAqFTRiCL9+1wgGencYcA1RC6XOBuUhMsH4bog21okXyaNa48XDhbrzFvW4IwhAZV7OsszPY32mxO4ZapqpqwB6cpn933HrpF+k6k/M3fDkEtsgHtVPiYh7p9TJN7sK9xgl0FFwbwQ==
 Received: from SN6PR19MB2303.namprd19.prod.outlook.com (2603:10b6:805:56::19)
- by CH4PR19MB238014.namprd19.prod.outlook.com (2603:10b6:610:522::7) with
+ by CY8PR19MB6916.namprd19.prod.outlook.com (2603:10b6:930:60::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 09:58:09 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 16:40:24 +0000
 Received: from SN6PR19MB2303.namprd19.prod.outlook.com
  ([fe80::805c:7f80:c69f:876a]) by SN6PR19MB2303.namprd19.prod.outlook.com
  ([fe80::805c:7f80:c69f:876a%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 09:58:08 +0000
+ 16:40:24 +0000
 From: Marco Giunta <marco_giunta@outlook.it>
 To: xiaqinghuan@mail.ustc.edu.cn
 Cc: alsa-devel@alsa-project.org,
@@ -109,100 +110,101 @@ Cc: alsa-devel@alsa-project.org,
 	perex@perex.cz,
 	robh@kernel.org,
 	tiwai@suse.com
-Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461
+Subject: Re: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461
  speaker amplifier driver
-Date: Thu, 10 Dec 2026 10:57:56 +0100
+Date: Thu, 10 Dec 2026 17:40:10 +0100
 Message-ID: 
- <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+ <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn>
-References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn>
+In-Reply-To: 
+ <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn>
+References: <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: MI1PEPF00000D5E.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::493) To SN6PR19MB2303.namprd19.prod.outlook.com
+X-ClientProxiedBy: MI1PEPF000015C7.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::60d) To SN6PR19MB2303.namprd19.prod.outlook.com
  (2603:10b6:805:56::19)
 X-Microsoft-Original-Message-ID: 
- <20261210095756.12257-1-marco_giunta@outlook.it>
+ <20261210164010.55714-1-marco_giunta@outlook.it>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR19MB2303:EE_|CH4PR19MB238014:EE_
-X-MS-Office365-Filtering-Correlation-Id: 44bb2d88-ec67-4701-118f-08df56a41758
+X-MS-TrafficTypeDiagnostic: SN6PR19MB2303:EE_|CY8PR19MB6916:EE_
+X-MS-Office365-Filtering-Correlation-Id: aef36534-331a-419d-dc5e-08df56dc495c
 X-Microsoft-Antispam: 
-	BCL:0;ARA:14566002|5072599009|8060799015|19110799012|23021999003|260925184616899003|15080799012|24021099003|55001999006|25010399006|51005399006|3412199025|440099028|12091999003|40105399003|1710799026;
+	BCL:0;ARA:14566002|25010399006|51005399006|24021099003|55001999006|19110799012|8060799015|260925184616899003|15080799012|5072599009|23021999003|1602099012|40105399003|10035399007|56899033|4302099013|3412199025|440099028|1710799026;
 X-Microsoft-Antispam-Message-Info: 
-	=?us-ascii?Q?vQSVuSwACHhM9EHlSBEPHXHbpea/QEzSLZoK+nCkynpSx+4K3UU0VtkZ8aV1?=
- =?us-ascii?Q?717pEbBpH/V4IEZBOzyJn0bQ0Ky6C5c76ZE0Z1ByFOrBQ5fbA9MkVCiwCm28?=
- =?us-ascii?Q?OqXbQasAfLtb/D6cuoN75bopSXq0AkQsfSCNh+/+y/9gg5PmkgcU3ljgoYs6?=
- =?us-ascii?Q?pCehHxKV8R9TfbSrQre7+IWhcobd2n7bO+rowsDKuj38NNTnLLg7GAnkmiLH?=
- =?us-ascii?Q?L41CTGHFOhWvWkCtpsK/kQk8RTUHsQ/qM4rZNGi3i976QigavjT2zlti5mzq?=
- =?us-ascii?Q?T6RBDcyLXTT7ZC7TPENv5Eg/XwYU/1unUH+su8MoC0nuFeSZYm4wNiCyscxh?=
- =?us-ascii?Q?AqqizjvBaSw/OG0KOOaJE0p1uFCIvngZENFyOuh7Ak1QYwYmWZlviIk52Eyn?=
- =?us-ascii?Q?ZYTXE0SRWc+wECJTHDL3T0npSgw7y0++GpuFTcfUkNDmbWyFOg9iy6WCdpRS?=
- =?us-ascii?Q?HNv+ZwYnrZ5cp4IaqyYkzxJsprS5RE95e5BXQRkjsKksSL0w7PkFNv8/Gj7C?=
- =?us-ascii?Q?cHvHANvocUE/23gsQgbO0JEZj50Ri9zDxJNS47UP0ogTfeNX9f7VdZEhO7cq?=
- =?us-ascii?Q?tZJN++pMpf6Nq+ouGmd8umNaSLff34asGQnYP26TymV+SMwkeFgwP9+DSKgS?=
- =?us-ascii?Q?q7KSxAUfaPubEFfX/uX6K1o5D8B6e7lFxWiN4hdZ6SSflBoahDUWjxtcs3pL?=
- =?us-ascii?Q?IkIjSfCzy2ibHWG8LL4z+LEFS/A9bEJSiYC+AKBuPHQRqKS3BhtQ375FVOgt?=
- =?us-ascii?Q?EHw8euAKL2KY5f359RJ9WsEMr6+S9I4JPxndaJoqM3zjWZxAHOYF4Mkp8/Mh?=
- =?us-ascii?Q?O+pKO+jBk4fIzJAKmQ7RDi8ZmoMuRWeLFCnX74XmsDxPj8E9fjLMDUB6sWOX?=
- =?us-ascii?Q?2aIHMMxertcrPqdf4+2laCRzMS+q9qys7D317cVueWuOAbLlkT6FI9HSMoFg?=
- =?us-ascii?Q?1sKCamsU3t6wQ8+bhtMLbRQJxC9seUKuADG8PBSnfj15A0m9OP9q98Me5Skb?=
- =?us-ascii?Q?dgK9pKAKa3T5LeX8no+Q8zUDpw=3D=3D?=
+	=?us-ascii?Q?FiaSJ9KTORUiULrDmXHs3lLaWktMDVupc95T8/cAtx0+5rYoAzTRlOrOQstf?=
+ =?us-ascii?Q?jIpgHrW0zUPOJ+Dd93ZgoEz1tHLb43Dlfv0VJyJgOkXRPHNw58RyXd0uhnPA?=
+ =?us-ascii?Q?AAr9DkHq2742G0tsHBcN0RufsK9BjSOz1NxySpT8/7F6YUPXVJy20BTtk37F?=
+ =?us-ascii?Q?+Iwusw1qaFkIT6HSf1gxRSJblj3Za4MNAV/+CTpApNS/qrEVNSQboE07rESq?=
+ =?us-ascii?Q?LRuMBtnT66lBXS7fqaXHyZfFenvcmG2Nu7Ozt8lvmBesItJ6uwMwO8BF8vFQ?=
+ =?us-ascii?Q?92Ys40vU34YhR93q+FA0f1P2cE9unhU4rslxaU1BhqkxoP0lAtTw+lOMHMkM?=
+ =?us-ascii?Q?1qIxB1ktUORAHetQ7dx4J72EC7LvNICDbTprA0AIdEWcyjg/eTYxfdP3Aqcb?=
+ =?us-ascii?Q?Vzt+krfMWRIMQP+kzaG1T+7p7T5LJoNAWKaBvwkq2yy/SutwEdWecHP+IcN+?=
+ =?us-ascii?Q?qRCuN66ddyntzwSkQNwlwsiT7UaxjOqqEOWCtYx810Lf8TbwdgiDfbZA5m0o?=
+ =?us-ascii?Q?eFUv8b8ZJBcp15nKbBLEyi9G+8dRJzuk0niitxh6TWX7OHLYWsnAUQLfsXG1?=
+ =?us-ascii?Q?ESM00plmqlrPm8M4MySt+QxbJVmn46noF1b3eRS9Yk3GQyVD/eTiqm1Qugs9?=
+ =?us-ascii?Q?rDBbPPIr3OfzlGUl6TL85hsxYuToeaheXzhKmHCyrnaALbNQZv6k/GW6G1Wo?=
+ =?us-ascii?Q?q9HnJtLGXMnjBW7Udm4h9Q2LWAOJnLHplPXh5f94rqcp2LdHUSMKMFPWFDcz?=
+ =?us-ascii?Q?GFlvqAgHsma7OPRHMmAcys2KEdDBrNr9HPnOwzkrJosCEFOkkBptagCOsa+T?=
+ =?us-ascii?Q?ASswcSsfv1Vt39Rxv7OJhVDEgPKhvZ30r6xtJMbC1xmEg8gVGEBXU9/GFKYu?=
+ =?us-ascii?Q?bPXFRef2v71bp+oWhVytPhnvq3SkvH992SO05P2CMt7eSiD21mRWJaHhSpBi?=
+ =?us-ascii?Q?d4AzUQEO2jdyVlL509KLDp18FWmTZuD+tzLQVA/GFcgqSDbCkpdLF1pSENTB?=
+ =?us-ascii?Q?kkAL/CauX42T++BzK7ecwZFd9z7H37FhDDltvFPGoKun6Qg=3D?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0: 
-	=?us-ascii?Q?XMafdh2I9aFagIKBuUIe3DyNlPhWBdtPspwnel3xsOkRj2IILj6NeXbGu8/t?=
- =?us-ascii?Q?ZF2mAjqXDPWvZg1G0FZDD24BxVHpWbsh7ik2+CcP9yZQR4h5ljoMT68Y2mfr?=
- =?us-ascii?Q?E+1R9Td9iUDUNiRCDTi40JnShLvD+MLK8E7L408rMAa8e1C63qLDJlxDZsEn?=
- =?us-ascii?Q?NWShOfs0FNSt6Mivywi9Shl2NejVSYHzD4sPPN3GxbZQesieYrSrbzS+YDFh?=
- =?us-ascii?Q?DL+ATdkzD61/t5JKNzmSSAggjb57y+j9JDhBugSGgtYwXmJ55iYXJlVqQg0O?=
- =?us-ascii?Q?nXFzI7qgFe8ivTOe2OpYUezibX35uob0NQ/svVJ2g6cekJUiMOb7TIs1pViC?=
- =?us-ascii?Q?0SCYR33z1OsDpl+TYbvy0Peu7QkppblexCJxisFrQc3HneevNrfnl9tebLqB?=
- =?us-ascii?Q?+uSfVTFUBB90Bhuj//GUQTq4XVZKW7MhDVdlJYdA9w5XBYOS2SNR2WIou9fJ?=
- =?us-ascii?Q?j0yw//+a1lg3pnqU+tkGqKdfhPkYBBFX7FXyHnmzIDFX0l7IT1TP81GCkj4C?=
- =?us-ascii?Q?pCYfOa7QtaCldKXw5YhIjG0XSHM1lfIdOM0fEKpAGWVMXPm/qQG140Ed5Pbt?=
- =?us-ascii?Q?5z0WRZbQtz1Q9n3KrW1lE2X448BB10/ZOCdvSXpkSrEbVUMmMQY5NEmgl2Lt?=
- =?us-ascii?Q?ldkagTuaARaIBX5WpD0/wWQ+hnIlO2lspxo9pcmIrb9kimbb75tN2KeH/jTG?=
- =?us-ascii?Q?NtKokPiAS77POPko4htavxaBAy2hc3OYTqbfVi6OXpoMRyRLyLrJO7CVvAOn?=
- =?us-ascii?Q?wQcGBlGCu2LD+Bj+w4AJZ7cEbmY9kYZw0l9zuy/myZRwFwH7VqBkgHQG3eLe?=
- =?us-ascii?Q?FfFoFKhiGfQ+aJ7wajZ+lbp6GJm0isBUG+JYRryudVR8ULk9Cui9SU0JME71?=
- =?us-ascii?Q?GlcNIP1mFeVNooiAVF4rsiso7PzytQHIWO5zLOQz68KsEppaAQGwlkn4559u?=
- =?us-ascii?Q?k8gZg/+vXPIRGdk/xLRpn6w1hY5DAIkzKFzcSblzDnxvfA+7b2+k2/TawzMo?=
- =?us-ascii?Q?5Bx8Rn2d/20Z/3yAeyYIco3iHTAeuh3kI53QH/qzlcksdrOxj1FEzoV9D3A6?=
- =?us-ascii?Q?RQjErXguE9AqRSw+ng3ISbnSNPhI74HtpoJDSjVSM7s0WZUzwqTudDDhAG4B?=
- =?us-ascii?Q?as+16eoDxWqCFmH2PsJc/zm9vyZege5eDpWeE5E7+wNVnigmw70/X/qj0SLR?=
- =?us-ascii?Q?mikkCNi52uqmzl2qfG93KdYwpVLzwlA+8Ap9FUlwLlHvOKA+SsDkxd3Ew520?=
- =?us-ascii?Q?FTCgrTJcu8KWrxLm8+hktNVwLB4HyPAxDvw+wqlNzsVEqF4FxnrRZCs8Q3Qy?=
- =?us-ascii?Q?42jkxscooA/XC3oRZBMidVxqGHmkKfAuxHGDIKo5ipSmXfQ/WBXTkYz+RDCg?=
- =?us-ascii?Q?vERBfg2O/2wtRfQ78PCkcbId0sC/?=
+	=?us-ascii?Q?nxyQ6jntapLWIzQp6jvFkY0dJ2qLDdFCrn3bv65aU9VHm8ZL0PzUrOUhbEFh?=
+ =?us-ascii?Q?yRlUTqEuDxS04WnPtKKAKJKSag7ybAmnjmMCtKxBOmFKkS7qaAgk6mdi3JUh?=
+ =?us-ascii?Q?qmL4mfKhecReuctfBMCFC6bJXBfzIyHPIjzTW1DzHe4OOcFWuY3jcEkxHXTr?=
+ =?us-ascii?Q?wvcABsXnMnpsipbgepAzddluMOVE0fJ7X4NnqTHHkuI2fhNKKivF9xJZA6Ol?=
+ =?us-ascii?Q?2wyJInFkYVsTooeME5zFzdRcZM/GyAWAJytOVwcjyUfOTMWVX1ANffGott+9?=
+ =?us-ascii?Q?TpbfluLG/VFUptTFb7M/D6/TDmnkJd1ki5qGCwkMaX1JA4ewQkDEiAYW8Ww0?=
+ =?us-ascii?Q?eGx/BvyXNOUsJ62sSJSaj77v89n47tICrRouJoUx04gZtySDPzPlyeBJiC5u?=
+ =?us-ascii?Q?qJmGcDXE1mKHTq9IxNu5C2iydNJPgCPd1Crzw5G90EKVqwRmf8UffFb/+13W?=
+ =?us-ascii?Q?GBcDJbK7SRuJm2FtR+9K4itaPtbQI/YOBkxRrPhUz3rTeIDAMMmATdsAWrCx?=
+ =?us-ascii?Q?edUKEw/QKx1cPdLHyCA0w8Pu+zeoPbUgCmv+seW2NEUXxqyqS/cGPBLiaKzg?=
+ =?us-ascii?Q?ZzLPWZJwYuUCw2KJdb1TMpMArfQw/s7UtYCnV9JHd3rd1/5HjUvLAWepgVxZ?=
+ =?us-ascii?Q?mno/WTAE7xw8f9oEn7U3WZ59Onr0iG2bRw6LIiOIt/IO/JuctfUP0bVW8v+m?=
+ =?us-ascii?Q?SBw3j11VNjgjoFvWbKZ7wRo8JngBumQbLrJdZU82ZDs+ILz38kCTKz3GiV6W?=
+ =?us-ascii?Q?WDqrEGmasa3izAr+T06WW9KROrOqDPaTYcgaHOLU8jtNjsHJRZVQWCO2hH7S?=
+ =?us-ascii?Q?c+ONk9qzBcUJTySvwNqbtMEcIGaO08JGjJ3fF5hgq017rsyACd2PtpMD/Osj?=
+ =?us-ascii?Q?XnkXRpl1XsFCnX56fT/uTBDf0KIPcIanjKewy626d/evFiGQmqs/jXiSr77F?=
+ =?us-ascii?Q?fGikSXhbkqYFiFYC9Ei3WKZptNIkKf7ESCxcCdLiE+QrAcClU1aPhkWskSQH?=
+ =?us-ascii?Q?AirtGeZ2wuo7QAtJAjqDLa30fGtWTO4EGR6TbP4Am80jxSuYiHP50DAa0SZL?=
+ =?us-ascii?Q?BQOEyYFoeKm3UxCtgqX061I3ektdTi1coYZ0xbzLYdgQx1xxgd7VaGY+L+2+?=
+ =?us-ascii?Q?15rBVo+d7XItWmGxSqDAA1obk58qNAp2qGVT2u+tFqsNWjSDQK7PHLo5zzGy?=
+ =?us-ascii?Q?kShtRaBj3QS4KdLMah8rVRfT+3Dzh5k3ZS16slp7nOoNln1qAJWRL2bhRxR7?=
+ =?us-ascii?Q?4+HRLEDVMQ9Fc6lwg3xW4qBYv3fTDM1xt6Xhw2w67AdFqknRTYy2br3lU8oX?=
+ =?us-ascii?Q?83WCe1N7Qy2K2BSeYgxBenAPLHCQpyL8fb0xWS51RHIg2iwCuA1vatugvRif?=
+ =?us-ascii?Q?S9VvGZIeMrQZQ/xui1YaudCEKyTv?=
 X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
 X-MS-Exchange-CrossTenant-Network-Message-Id: 
- 44bb2d88-ec67-4701-118f-08df56a41758
+ aef36534-331a-419d-dc5e-08df56dc495c
 X-MS-Exchange-CrossTenant-AuthSource: SN6PR19MB2303.namprd19.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 09:58:08.8463
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:40:23.9935
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 
 	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR19MB238014
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR19MB6916
 X-MailFrom: marco_giunta@outlook.it
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: U3LVE5FTHUTJJSSAA44FOQJ2MZFD35NL
-X-Message-ID-Hash: U3LVE5FTHUTJJSSAA44FOQJ2MZFD35NL
+Message-ID-Hash: R6TCA627ZPLCK3K56PHFIS2HC3VQAXBP
+X-Message-ID-Hash: R6TCA627ZPLCK3K56PHFIS2HC3VQAXBP
 X-Mailman-Approved-At: Wed, 16 Dec 2026 17:01:09 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QUO2HC2A5FL7C3MNSW3WG63WZIYORDKQ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QWIRGG3UHWXILLJEIXJDIHLDUFQ4VEQB/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -210,45 +212,17 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-Hi Qianhui, good to know we agree. A few remarks.
+Hi Qianhui,
 
-1. You mentioned using devm_regulator_get_enable_optional() for dvdd.
-Use devm_regulator_get_enable() instead, as aw88261 does. DVDD is always
-present on this chip; the optional variant is for boards where it may be
-absent.
+Thank you for acknowledging my concerns.
 
-2. If you make reset-gpios optional in the binding, switch to
-devm_gpiod_get_optional() for amp->reset for consistency, similarly to
-aw88399. Then you can e.g. skip the reset toggle and its sleep delays when
-the reset GPIO is absent, as aw88399 does.
+Regarding the trigger-scheduled work item: you may want to look at this
+thread, which Mark just applied for aw88261. It deals with hosts that
+only start the bit clock at trigger time, so it may be related to your
+case, though to be fair I only skimmed through it:
 
-3. Finally, another comment about AI usage. I'm not an anti-AI person:
-it's a useful tool and I use it myself. But you clearly replied to me
-by copy-pasting your agent's output: I can't help but notice my *exact*
-wording parroted back, and the classic LLM "you're right" multiple times.
-Your replies read like a chatbot validating its user, not an actual human
-engaging with a review.
-Please don't treat me like Sashiko. Unlike the bot, I spent hours of my
-free time on this review: I cross-compared multiple datasheets,
-upstream and downstream drivers, and went through the commit history
-and LKML for relevant precedents.
-You already admitted there is no source for the register whitelist,
-which means it was invented, i.e. AI hallucination that went unreviewed;
-and the I2SEN/I2SSR mix-up could have been caught by reading the
-datasheet, which any recent model can parse from the PDF. So I'm
-wondering exactly how you used AI, and more importantly how you, in
-your own words, "reviewed every line and checked every claim".
-I'm also surprised by the approach itself: I would have expected you to
-use AI to port the upstream aw88261 driver (with aw882xx as a reference)
-rather than to write a new driver from scratch. This isn't wrong per se;
-it simply means that now there are several things to fix that could have
-been correct from the start.
-Of course you don't owe me (or anyone else in the kernel community)
-anything, but the converse is also true: if future replies read like
-this one, I won't spend more time reviewing your patches.
-If I'm wrong in any part of the above assessment, of course feel free to
-correct me. Please know that this isn't meant as a personal attack or as
-a way to diminish your efforts, just an attempt at an honest conversation.
+https://lore.kernel.org/linux-sound/179685900079.65207.10591789349078820177.b4-ty@b4/T/#t
+commit 8b9cb258abf6 ("ASoC: codecs: aw88261: complete the start at trigger time")
 
 Best regards,
 Marco
