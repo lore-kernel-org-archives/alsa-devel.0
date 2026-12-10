@@ -2,114 +2,112 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49349606A339
-	for <alsa-devel@archiver.kernel.org>; Thu, 10 Dec 2026 21:06:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C064606A31D
+	for <alsa-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:40:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=r5ScOPWR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9MeZp5q
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=a4vtzpeJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1DnYgX7
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 09EF0601E4;
-	Thu, 10 Dec 2026 22:06:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 09EF0601E4
+	by alsa0.perex.cz (Postfix) with ESMTPS id 1C109601EC;
+	Thu, 10 Dec 2026 23:40:09 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 1C109601EC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796936794;
-	bh=g8JqZvkKMZpvmfWGcjXcENxAyUAmaKh7+5CfCHXSvpk=;
+	s=default; t=1796942419;
+	bh=gHaGAyidSWuhw89pf5Tj8m6gp9K6fFUs/TnWqqbD820=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=r5ScOPWRbr4xEVUVXSBtcXdo5tnYidDZ+FajoZfzK1/0gCeXNdGJb20FScnL+Z4AB
-	 JJ5mrpM91jZZAN7a0xApz68SCKHrjMy9uiceM5m0zYU3m6lwK3rs0RtJa8T/mPmnyM
-	 mdRX7XRyEOxeA6SwfIqmyoMhLYLNv7WsD8QyxVbU=
+	b=a4vtzpeJa9pokrEvLcbHF8cb4vUXDmlUvKDOaqvMbrRzfrFSqn8PGeGNi0UuKpFBH
+	 rDjj8CyD5sIfulv8UCVT+ZVSqQOPS91Cqi7k2PY3CTU5ac60KTY9UgDp6fJmryPg0l
+	 YX/20zF9qahQcH4z6EDDXmIfmWtrVImWxs0Ei8ck=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8ADD6F806BE; Thu, 10 Dec 2026 22:06:00 +0100 (CET)
+	id DB188F806C8; Thu, 10 Dec 2026 23:39:42 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2F46BF806C6;
-	Thu, 10 Dec 2026 22:06:00 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 5B4C8F806C6;
+	Thu, 10 Dec 2026 23:39:42 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 51D08F804D6; Thu, 10 Dec 2026 22:05:53 +0100 (CET)
+	id 6AE6FF804D6; Thu, 10 Dec 2026 23:39:37 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
 X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
 	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796936752;
-	b=q1Ym8ddPVhi3ll0WulPktadWcrWTNExSAxFdMcGmhqcyzs9RGktGjZogHhNt3DZUQbwu
-	 h1esDiU39RfACGuuNKV/DsVE/wkr9UiCcVIj/nkPQFqTUQ07/G1OIFtBnxhKCABaT04R5
-	 xTYZhGcw1P+MWi8xRTI9+Z+b0nNu7B1QlKS94RffNLcwdFKasnwbrSdHuSzybW2MoyAd6
-	 z6YLvuiqGZjxgMZXAOowYhZYGPusbaDzJaKPio4P3QtsoBhza4tbqbKIgMmM5xzF229Qd
-	 H5d4zQaKsMXuXzIVzo1Qs5xUUMX27RTYuEcdItKISHUU+Ywv7ByeDtoL7WdiJX1kBzw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796942376;
+	b=UfZlgK9+mV7Lcx52BVxHL3Kyc/+WS6wRNRbCpBcyxthYVVQerN8ZQJBQS4amIVRs+5d/
+	 fgLKKX200lb2oiHOIF3AuDSzuw45ZRTMvwaUe4spMEKglY+/qzATYNPKQ4wfZSa8cCmfi
+	 hNN5omuXDSIBu0AS3caCyIRMNE0Q4B2lGgQjAKsmkFbYCWW2zVKw84odD1j6q3yc43w/K
+	 Wp0SKq6gatA6qj+WdSU+K3R4HhFPg0HC728HH0cXpFez0woY1Rb/mZtHUITajLxgE70Cz
+	 9DtJdpFRX7g4OdkeN8o/e7Ca/t/MHPbaSNCg+49ZtRyDeiimc7X75K2y3BRhtnxNRkw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796936752;
+	c=relaxed/simple; t=1796942376;
 	h=DKIM-Signature:From:To:Subject:Message-Id:Date:MIME-Version;
-	bh=g8JqZvkKMZpvmfWGcjXcENxAyUAmaKh7+5CfCHXSvpk=;
-	b=Fk85a1YcDgQOPCIeuf/zHsf/pUWzi6gX4kEtJrQqoBk8Xw9AoNuk5MCkD2UR8eUk8re9
-	 r433685B+x62VjR6vbPrqd2XKZ1k8C+RjTrgn2DcAwy7oUh/pNxgs9MDNaMV5qBqmF2iw
-	 8FdIeTYwstlU4rRXXmWQnci25DN7shcq5Ga2JcN7i3kUOX/gl/NTWtmm/qKVe0zE0VLM8
-	 RHNDCudwai8utQFxUAnpNvWy+D/bsS8h43kEExgmCk0YX9vdWrn2mk1cXmWMDYt7yB9TD
-	 jCWymXcszVbp2KbFjZq/CldyAvnnipd9PkgYSbVihfcBSZiwToiqg74LGcs26/Ia1pg==
+	bh=gHaGAyidSWuhw89pf5Tj8m6gp9K6fFUs/TnWqqbD820=;
+	b=SLQEdlhri1WMChqD2xVlUX2DN+ynQyxC/i/cnHr28IHp2UTyR+xxjV3BZSJN8Q0CJ5le
+	 PXLCo6XrXyTBKhpVPaUz5a7up+ckIgaU2rndI/dnsc7GpiU632pLVEvYyiemfNG3F2GyU
+	 OiNKCwKrIkLT6XSxe17wddsKiHPu+rvUQ/eVeL06KUC4NyClTU6USgm/zESNNa0faurRn
+	 +RO/7ZdIqpZAiTTyibIO/ZlKTuijuDgNaQS5AvbeGyNUT40VcjAw+I14WwuWIhQFsH+z7
+	 pmK9Uc15uwUVx9cXmgdW9/5ZyFN3HQfSZtvYE4JPaEomq1JKEpIAiIQmCmzJXr8wtNw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=O9MeZp5q;
+ header.s=k20260515 header.b=T1DnYgX7;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 8E84BF8021D
-	for <alsa-devel@alsa-project.org>; Thu, 10 Dec 2026 22:05:51 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8E84BF8021D
+	by alsa1.perex.cz (Postfix) with ESMTPS id 0FBC3F8025F
+	for <alsa-devel@alsa-project.org>; Thu, 10 Dec 2026 23:39:34 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 0FBC3F8025F
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=O9MeZp5q
+ header.s=k20260515 header.b=T1DnYgX7
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1D37F62B91;
-	Thu, 10 Dec 2026 21:05:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEBE1F00AD9;
-	Thu, 10 Dec 2026 21:05:47 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6EA9D60D30;
+	Thu, 10 Dec 2026 22:39:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900641F0092B;
+	Thu, 10 Dec 2026 22:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796936748;
-	bh=R7PAhgJynV3apMfw1wyYaStJDs7tstfz2zyCuUu+7Qo=;
+	s=k20260515; t=1796942372;
+	bh=bjXDuaQKDgrCNKciLLRYyJ0hfBqrH8fZcugE9bxXSs8=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=O9MeZp5qrMqvdlmRGRUWyH1am77r/x7g2iLorN5MLgCNqCnYO8hfQFGH3X+EH9hIF
-	 QdASvznSCH4k9vrWmE/RFC99AmHT+BIi0Xe+4oYLsoyN98udLYTiJ70fsWl0ICPWhJ
-	 xY5sv5rhjUKagB5dcn0ZQU3YAocxTKWlIwwAXk6A7cD/EkyTHbuB9IJdeAa8xjDAXL
-	 T3B6/6ppaWtlWdw420WksbKZuESRJ54bET2yimoYntWDJqAmIhioXyXMAnsMWwL5fS
-	 uerwSM+PipszqzSC/Y5SZxf4EKMxdFiRWAFK3T9ias0LrryeS6gXgf3MVk3zmWnOf8
-	 j9hnyeiQiKr0Q==
+	b=T1DnYgX7YqTHRAXL/+Pd3D/fwc+4JQ8dHi648qszT4EQhAAjtTNZ5KIr64z4dctcx
+	 /GKTaaxd9307rRqkA53RhuJyqnEsv86hpPSkWdeOiPIirpXfo3f5ZYR/TNl+6TYrcH
+	 nNXH7twNMAhywZAxxN7k8tsXJwkqoWdbi3aX4+m6qzqCLQpcDAKrkmvS+S4xynqBEw
+	 5jm318CBH6AeF3kX2LSltmwLG4/mu1eGtqUSP4qbIDJD/eRzQPLnqur8oaVGbQu4if
+	 2IuaDnPY8Sr2sWwdvXatg1kNd6HkOyVVuFGpEWqPLELuYnulotrlE+RsUSf3OSWaok
+	 TQ07jchYvE9TA==
 From: Mark Brown <broonie@kernel.org>
-To: lgirdwood@gmail.com, jack.yu@realtek.com
-Cc: alsa-devel@alsa-project.org, lars@metafoo.de, flove@realtek.com,
- oder_chiou@realtek.com, shumingf@realtek.com, derek.fang@realtek.com
-In-Reply-To: <20261203071017.3129092-1-jack.yu@realtek.com>
-References: <20261203071017.3129092-1-jack.yu@realtek.com>
-Subject: Re: [PATCH] ASoC: rt1320-sdw: use ACPI SDCA init table on MSI
- MS-2631
-Message-Id: <179690511792.176092.8721606620174143559.b4-ty@b4>
-Date: Thu, 10 Dec 2026 12:18:37 +0000
+To: Charles Keepax <ckeepax@opensource.cirrus.com>,
+ Vinod Koul <vkoul@kernel.org>,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>,
+ Maciej Strozek <mstrozek@opensource.cirrus.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Sanyog Kale <sanyog.r.kale@intel.com>, Takashi Iwai <tiwai@suse.com>,
+ patches@opensource.cirrus.com, linux-sound@vger.kernel.org,
+ alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/2] ASoC: SDCA: PDM data-port terminal support
+Message-Id: <179691961429.176092.17801189284692629588.b4-ty@b4>
+Date: Thu, 10 Dec 2026 16:20:14 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1139; i=broonie@kernel.org;
- h=from:subject:message-id; bh=g8JqZvkKMZpvmfWGcjXcENxAyUAmaKh7+5CfCHXSvpk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlRTRF5U9tmrIxn+vZm6e7Pz4x/xf3dqPLtR2+j/8x/
- M11+x+s2FHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJuDAxMhxiiP6uosG8/WaP
- pPJ8wWlTIrWvmR9tf7KiftP5O2qRcQcYGZbkNoi82yF2+suRr1H3Gm7eeVrm7zr1p6mFhF56bAG
- jKDMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
-Message-ID-Hash: YXTWBJJSSDSH6RDWLDJVKYDP7SAM3TB2
-X-Message-ID-Hash: YXTWBJJSSDSH6RDWLDJVKYDP7SAM3TB2
+Message-ID-Hash: I7ECZHTMD5VHP4DFQHMH5YNZP5OLMM54
+X-Message-ID-Hash: I7ECZHTMD5VHP4DFQHMH5YNZP5OLMM54
 X-MailFrom: broonie@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +119,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YXTWBJJSSDSH6RDWLDJVKYDP7SAM3TB2/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/I7ECZHTMD5VHP4DFQHMH5YNZP5OLMM54/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,8 +127,17 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-On Thu, 03 Dec 2026 15:10:17 +0800, jack.yu@realtek.com wrote:
-> ASoC: rt1320-sdw: use ACPI SDCA init table on MSI MS-2631
+On Tue, 08 Dec 2026 13:45:41 +0000, Srinivas Kandagatla wrote:
+> ASoC: SDCA: PDM data-port terminal support
+> 
+> Leftovers from the v1 series [1]. Patches 1-3 landed via
+> sound-fix-7.4-rc1 and patch 5 ("soundwire: stream: skip bps mismatch
+> check for PDM streams") landed via soundwire-next as afd88e7ad781.
+> What remains is patch 4 (the sdca_asoc_dai_is_pdm() helper) and
+> patch 6 (the SDCA class_function tag that uses it); reposting the
+> pair so the branch can pick them up.
+> 
+> [...]
 
 Applied to
 
@@ -138,8 +145,10 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: rt1320-sdw: use ACPI SDCA init table on MSI MS-2631
-      https://git.kernel.org/broonie/sound/c/3f7c5730351a
+[1/2] ASoC: SDCA: add sdca_asoc_dai_is_pdm() helper
+      https://git.kernel.org/broonie/sound/c/eaba8a7e396c
+[2/2] ASoC: SDCA: class_function: mark PDM data-port terminals
+      https://git.kernel.org/broonie/sound/c/d43ae3ee0a10
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
