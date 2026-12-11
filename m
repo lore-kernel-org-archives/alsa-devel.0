@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36C6606A31A
-	for <alsa-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C78606A31A
+	for <alsa-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=P8u+O7ZS;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=V9+9t+7z
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ADUA05kb;
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 43FB8601E8;
-	Fri, 11 Dec 2026 03:12:29 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 43FB8601E8
+	by alsa0.perex.cz (Postfix) with ESMTPS id C44F3601E7;
+	Fri, 11 Dec 2026 03:54:24 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C44F3601E7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796955159;
-	bh=3MfySlyVTGUAxmh2hOTf1cBalHJYzW3mXxhUfFJRPuk=;
+	s=default; t=1796957674;
+	bh=XdXrZgZhCi6zOUoWAStB9B0T2PHeQ5UYDnea/QDu1Sg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=P8u+O7ZSpZcxRMuY3uyF9oWOovtUAk+HiZsLvl5T2JjwbYTz03L1qGH3kYwdpGVEI
-	 lRgVY4x/uLB3ZQnsEekw4aGhTAvSpY80xn5IQOuZ9MRjjF7Ly40/9RnlF/v0kY4V+G
-	 0SJEy9MW9MMwCXiUh4zCcrNRXhyg1ulhaJtNIwJY=
+	b=ADUA05kbT4T0FUr87VZKkxAG/m5jg+9WyYMNu+EbPF8/K5mnPAnuCQavxdz679kX9
+	 /5uq9XZK1mhyugEFR5vUYpnirl8csrKz9qTdrtF66mkxjfYoisLwYZ91ddA2m5ae/Q
+	 t/RDCht7Q3WgHUDtEKADE1v8T+POokkLmhqMKNSA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A687EF806C1; Fri, 11 Dec 2026 03:12:05 +0100 (CET)
+	id DAD31F806C9; Fri, 11 Dec 2026 03:54:00 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 60494F806C5;
-	Fri, 11 Dec 2026 03:12:05 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id A8EBCF806B9;
+	Fri, 11 Dec 2026 03:54:00 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id CBA95F80537; Fri, 11 Dec 2026 03:11:59 +0100 (CET)
+	id 2BDB0F80537; Fri, 11 Dec 2026 03:53:55 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,44 +38,44 @@ X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796955118;
-	b=iCFygiXYL3E1701mx2NFIlDkSPJniXa+0gdRofoJLYX/sV9X1WrTDkvdMsUDviS7sCTy
-	 q2l3mV2ewwdGYrQ+smvFAhJuaQcr4iKNLDdtwwE8feJbCAycBKcrrJ7YI9d3Uup4Z+vOa
-	 VEexC51ExstT6S8BcVm3YV47X3QAzXm6XXJ5MsNlNEVA9ULBjt6kRQ9ifli7iuGhgDLsA
-	 cfWcipgDiqdX6oLlkrvwekQuCzkYxvEaLHdul1GMWUgATsOwg8CjMBnZHSQtD8i8pbebr
-	 D0FeLtQUNQ6fWwnR0PSUoQFlB0WosztDeW/KUwyjMy4DBEESP5o93rb7DcUdzuVNwUg==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796957633;
+	b=cCm7Gd+eoXJNAJXyK0/hCpW8PW3RdsafNyvzVdMB0t3WTXsyrUqd5S5epqjyNkj61etS
+	 SQdHSPVoqypQ/gRdvkMrEa2Vb/nFbRluQDe4PpLEUSZbRz/icWfN59vrlU2J3D8qmaFnZ
+	 ct9T3JPIVfhj4ZtweLOBVRcomqnL6py0KmtN83vhoXON+Z+q+QOIj7YnuZw8gX2TFSZU8
+	 lTXuULJvMvdNP5gZYVDjYbP3yJ55H2ec6HrIJvaBOtNbt0XQzwHF9XKEx0RQQ6X9MPdE/
+	 /cVeDY3o3SYtU1zDOAr91vTfDQ+vfAeFmf7pys0ufgJmZa57Z4JqxwTCJwiUHnLDV0Q==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796955118;
+	c=relaxed/simple; t=1796957633;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=3MfySlyVTGUAxmh2hOTf1cBalHJYzW3mXxhUfFJRPuk=;
-	b=MmjGBtkxBmyVqdEU27OoB8rT2yEAOn190Zv+rkTDc699dHYmb85WkNYrxvSA9SIk+USX
-	 6yvlRUn8gmeY+SqHcWUYlvgLzhECTLcEf3u1f6V/vCpH1B/FTbRWNrV38ULryjvLTTcIE
-	 KqBdDuxl8W71tyiCvIiHtj5fYVbQ65/cDtqsdjQ53Ze7i8lew5SyoTSKRbw6+8aqkbMVC
-	 5YzEh/OoaprwjNIWsB2x48oFxhkEg8I44fCXYobcMqPiPazkG5ADb35VPcFFbM+OGwveo
-	 8jm/Qsavu9sWVKpLzIZGI7GG8S5o90CXehpwRACUlxpUxpbEDALrMjXa/5TCYDwUm3A==
+	bh=XdXrZgZhCi6zOUoWAStB9B0T2PHeQ5UYDnea/QDu1Sg=;
+	b=SId1kfIPWmBREIlhp9gdmpz1BGaCqJRilj/sOnPp+WLDIL1q/bapCA5Us6cTnlO4PCKi
+	 Pj0D02KzLMnVoBmrdeO7BheI1NqBViYCd+oOBQ1nBlN9/lSdKjJtd/rG16qURSQne5mDe
+	 mk3rBiMv+pjS+C0tqQLSmOcsVJJtRkGNOzd/B7ie+nYgm5PCC0D4OC+cp0arAMSCJwgtV
+	 6q5QPZSpx9tpH1aqLh0cspjVb9OFvZvaB5X1nf6sgUEcC3Ts16aDiPvSn3xJsLd4G5HWn
+	 CuqiEdR0DUQeCSvDzOZeIkcsRLr8O/gJEo/qyLOZhWIGrJ8c4Ogu947thmtfXfQx8EA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn
- header.a=rsa-sha256 header.s=dkim header.b=V9+9t+7z;
+ header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by alsa1.perex.cz (Postfix) with ESMTP id 14BE3F800D0
-	for <alsa-devel@alsa-project.org>; Fri, 11 Dec 2026 03:11:53 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 14BE3F800D0
+	by alsa1.perex.cz (Postfix) with ESMTP id 4F1BBF8049C
+	for <alsa-devel@alsa-project.org>; Fri, 11 Dec 2026 03:53:48 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4F1BBF8049C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (1024-bit key,
  unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn
- header.a=rsa-sha256 header.s=dkim header.b=V9+9t+7z
+ header.a=rsa-sha256 header.s=dkim header.b=WhdiQtTi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=3MfySlyVTGUAxmh2hOTf1
-	cBalHJYzW3mXxhUfFJRPuk=; b=V9+9t+7zmF0CkGnjF2jjS+K30Xm1NKmWrh6Bk
-	ADjxjhTx9Ix1aY7QIZhAiLw6ZNi7sgMs6lWu8Y/iMnbA17+F7tSPHOcXUFig00LE
-	AUf4iG6d0KEGENe23sxz0qwzVMvmsI5VitWZgk5e3I/NWiPvKDxp8lNal+d0fsUA
-	HSfL+g=
+	Content-Transfer-Encoding:MIME-Version; bh=XdXrZgZhCi6zOUoWAStB9
+	B0T2PHeQ5UYDnea/QDu1Sg=; b=WhdiQtTie7nRw5nc+hew7j3uPcbvjXMVdLW04
+	y8c8pxhgHIDGrCTkw3cIkIEudK97mbecmp9fw1ayarmjVOm6elgQY+QB788kkpuH
+	BUrhm8RNir3+xPi8A27BiazZJ5BqLcoYw12OKlNzvjlBuIPriogqkxdpCAaZlAvf
+	ux2bI4=
 Received: from [127.0.1.1] (unknown [114.214.195.61])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3NTrhWxtrGhJPAQ--.1920S2;
-	Fri, 11 Dec 2026 10:11:45 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXTTK3ZRtrI0ZPAQ--.197S2;
+	Fri, 11 Dec 2026 10:53:43 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: Marco Giunta <marco_giunta@outlook.it>
 Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
@@ -84,8 +84,8 @@ Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
  robh@kernel.org, tiwai@suse.com
 Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461
  speaker amplifier driver
-Date: Fri, 11 Dec 2026 10:11:45 +0800
-Message-ID: <179695510556.1881577.3724102046040951580@mail.ustc.edu.cn>
+Date: Fri, 11 Dec 2026 10:53:43 +0800
+Message-ID: <179695762304.3297925.17879816920864771428@mail.ustc.edu.cn>
 In-Reply-To: 
  <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
 References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn>
@@ -96,26 +96,26 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: 3pYKCgC3NTrhWxtrGhJPAQ--.1920S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7WFW8CF47Kw1DurW5tF43Wrg_yoW8Jw4Dp3
-	98tF9xAws09r95Zw4Yvr18X34fAr4UJFsxWrsrJ347Aa45ZayxCF4rKF4Yya4UJrsYgw4a
-	kFs8KrW5GFsIqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4
-	vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xK
-	xwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxU2IzuDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgAysE
-Message-ID-Hash: 7USV3XWVALOLNC3FPYQFHS7E6DLOOFMC
-X-Message-ID-Hash: 7USV3XWVALOLNC3FPYQFHS7E6DLOOFMC
+X-CM-TRANSID: 3pYKCgDXTTK3ZRtrI0ZPAQ--.197S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Jr1DJw1fXw4UJF45WFy7trb_yoW3Awc_u3
+	4ktryUGws3GFZ5JrsxJr42vasrW34xGry7Wr4ku3s2gryUCryUZr9xKrsFy343Xay8JFWD
+	Jwn7uw17Xa4Y9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU7dbbDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgA8sK
+Message-ID-Hash: CLS5XFSLD7NXYDLZS5FZESAHW6HZ4B2Z
+X-Message-ID-Hash: CLS5XFSLD7NXYDLZS5FZESAHW6HZ4B2Z
 X-MailFrom: xiaqinghuan@mail.ustc.edu.cn
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -127,7 +127,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/7USV3XWVALOLNC3FPYQFHS7E6DLOOFMC/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/CLS5XFSLD7NXYDLZS5FZESAHW6HZ4B2Z/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -135,27 +135,15 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-> commit 8b9cb258abf6 ("ASoC: codecs: aw88261: complete the start at trigger time")
+Playback regression: none on this board (SM8750 AudioReach, 7.4-rc6). Suspending and
+reopening the speaker sink reproduces the window you describe - DAPM powered and the
+PCM in PREPARED while the trigger has not run - and the amplifier stays fully powered
+down through it, PWDN kept, because the work item gates the whole start on running,
+which only the trigger sets. Both a cold start and playback through the running stream
+complete with rc=0, and dmesg has no start failure, PLL lock failure or amplifier fault
+for the whole boot. So the split point is equivalent here by construction: the lock
+poll cannot run before the trigger. No incremental patch needed.
 
-The split there is at the PLL lock check: PWDN, the I2S/PLL setup and the boost
-stay in DAPM; the lock check, AMPPD, the SYSST check and the unmute move to a
-trigger-time unmute through .mute_stream.
-
-aw88461 gets that ordering from the other side. .trigger only sets running
-(aw88461.c:479) and aw88461_start() runs from the work item only when
-aw88461_active() sees DAPM powered and running set (aw88461.c:274, 583), so the
-lock poll at aw88461.c:296 cannot run before the trigger either. What is missing
-here is only the pre-clock part left in DAPM; all of it runs in the work item,
-which keeps an atomic PCM working since .trigger does no I2C.
-
-Whether this board powers DAPM up without a trigger is not answerable from the
-code, and there is no playback regression on this driver yet, only probe. I will
-test that path and send the result, or an incremental patch with the same split.
-
-Two items from your earlier mail: dvdd through devm_regulator_get_enable()
-(aw88461.c:641, as aw88261), and aw88461_hw_reset() returning early when RSTN is
-absent (aw88461.c:110).
-
-This reply was drafted with an AI assistant; I checked the aw88261 split against
-the v2 patch text, and the line numbers against sound/soc/codecs/aw88461.c.
+This reply was drafted with an AI assistant; the state sampling and the dmesg counts
+above are from that device run.
 
