@@ -2,113 +2,121 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C064606A31D
-	for <alsa-devel@archiver.kernel.org>; Thu, 10 Dec 2026 22:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36C6606A31A
+	for <alsa-devel@archiver.kernel.org>; Fri, 11 Dec 2026 02:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=a4vtzpeJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1DnYgX7
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=P8u+O7ZS;
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=V9+9t+7z
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 1C109601EC;
-	Thu, 10 Dec 2026 23:40:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 1C109601EC
+	by alsa0.perex.cz (Postfix) with ESMTPS id 43FB8601E8;
+	Fri, 11 Dec 2026 03:12:29 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 43FB8601E8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1796942419;
-	bh=gHaGAyidSWuhw89pf5Tj8m6gp9K6fFUs/TnWqqbD820=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
+	s=default; t=1796955159;
+	bh=3MfySlyVTGUAxmh2hOTf1cBalHJYzW3mXxhUfFJRPuk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=a4vtzpeJa9pokrEvLcbHF8cb4vUXDmlUvKDOaqvMbrRzfrFSqn8PGeGNi0UuKpFBH
-	 rDjj8CyD5sIfulv8UCVT+ZVSqQOPS91Cqi7k2PY3CTU5ac60KTY9UgDp6fJmryPg0l
-	 YX/20zF9qahQcH4z6EDDXmIfmWtrVImWxs0Ei8ck=
+	b=P8u+O7ZSpZcxRMuY3uyF9oWOovtUAk+HiZsLvl5T2JjwbYTz03L1qGH3kYwdpGVEI
+	 lRgVY4x/uLB3ZQnsEekw4aGhTAvSpY80xn5IQOuZ9MRjjF7Ly40/9RnlF/v0kY4V+G
+	 0SJEy9MW9MMwCXiUh4zCcrNRXhyg1ulhaJtNIwJY=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DB188F806C8; Thu, 10 Dec 2026 23:39:42 +0100 (CET)
+	id A687EF806C1; Fri, 11 Dec 2026 03:12:05 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 5B4C8F806C6;
-	Thu, 10 Dec 2026 23:39:42 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 60494F806C5;
+	Fri, 11 Dec 2026 03:12:05 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 6AE6FF804D6; Thu, 10 Dec 2026 23:39:37 +0100 (CET)
+	id CBA95F80537; Fri, 11 Dec 2026 03:11:59 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796942376;
-	b=UfZlgK9+mV7Lcx52BVxHL3Kyc/+WS6wRNRbCpBcyxthYVVQerN8ZQJBQS4amIVRs+5d/
-	 fgLKKX200lb2oiHOIF3AuDSzuw45ZRTMvwaUe4spMEKglY+/qzATYNPKQ4wfZSa8cCmfi
-	 hNN5omuXDSIBu0AS3caCyIRMNE0Q4B2lGgQjAKsmkFbYCWW2zVKw84odD1j6q3yc43w/K
-	 Wp0SKq6gatA6qj+WdSU+K3R4HhFPg0HC728HH0cXpFez0woY1Rb/mZtHUITajLxgE70Cz
-	 9DtJdpFRX7g4OdkeN8o/e7Ca/t/MHPbaSNCg+49ZtRyDeiimc7X75K2y3BRhtnxNRkw==
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=202.38.64.46
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1796955118;
+	b=iCFygiXYL3E1701mx2NFIlDkSPJniXa+0gdRofoJLYX/sV9X1WrTDkvdMsUDviS7sCTy
+	 q2l3mV2ewwdGYrQ+smvFAhJuaQcr4iKNLDdtwwE8feJbCAycBKcrrJ7YI9d3Uup4Z+vOa
+	 VEexC51ExstT6S8BcVm3YV47X3QAzXm6XXJ5MsNlNEVA9ULBjt6kRQ9ifli7iuGhgDLsA
+	 cfWcipgDiqdX6oLlkrvwekQuCzkYxvEaLHdul1GMWUgATsOwg8CjMBnZHSQtD8i8pbebr
+	 D0FeLtQUNQ6fWwnR0PSUoQFlB0WosztDeW/KUwyjMy4DBEESP5o93rb7DcUdzuVNwUg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1796942376;
-	h=DKIM-Signature:From:To:Subject:Message-Id:Date:MIME-Version;
-	bh=gHaGAyidSWuhw89pf5Tj8m6gp9K6fFUs/TnWqqbD820=;
-	b=SLQEdlhri1WMChqD2xVlUX2DN+ynQyxC/i/cnHr28IHp2UTyR+xxjV3BZSJN8Q0CJ5le
-	 PXLCo6XrXyTBKhpVPaUz5a7up+ckIgaU2rndI/dnsc7GpiU632pLVEvYyiemfNG3F2GyU
-	 OiNKCwKrIkLT6XSxe17wddsKiHPu+rvUQ/eVeL06KUC4NyClTU6USgm/zESNNa0faurRn
-	 +RO/7ZdIqpZAiTTyibIO/ZlKTuijuDgNaQS5AvbeGyNUT40VcjAw+I14WwuWIhQFsH+z7
-	 pmK9Uc15uwUVx9cXmgdW9/5ZyFN3HQfSZtvYE4JPaEomq1JKEpIAiIQmCmzJXr8wtNw==
+	c=relaxed/simple; t=1796955118;
+	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=3MfySlyVTGUAxmh2hOTf1cBalHJYzW3mXxhUfFJRPuk=;
+	b=MmjGBtkxBmyVqdEU27OoB8rT2yEAOn190Zv+rkTDc699dHYmb85WkNYrxvSA9SIk+USX
+	 6yvlRUn8gmeY+SqHcWUYlvgLzhECTLcEf3u1f6V/vCpH1B/FTbRWNrV38ULryjvLTTcIE
+	 KqBdDuxl8W71tyiCvIiHtj5fYVbQ65/cDtqsdjQ53Ze7i8lew5SyoTSKRbw6+8aqkbMVC
+	 5YzEh/OoaprwjNIWsB2x48oFxhkEg8I44fCXYobcMqPiPazkG5ADb35VPcFFbM+OGwveo
+	 8jm/Qsavu9sWVKpLzIZGI7GG8S5o90CXehpwRACUlxpUxpbEDALrMjXa/5TCYDwUm3A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=T1DnYgX7;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
- SHA256)
-	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 0FBC3F8025F
-	for <alsa-devel@alsa-project.org>; Thu, 10 Dec 2026 23:39:34 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 0FBC3F8025F
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn
+ header.a=rsa-sha256 header.s=dkim header.b=V9+9t+7z;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by alsa1.perex.cz (Postfix) with ESMTP id 14BE3F800D0
+	for <alsa-devel@alsa-project.org>; Fri, 11 Dec 2026 03:11:53 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 14BE3F800D0
 Authentication-Results: alsa1.perex.cz;
-	dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=T1DnYgX7
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6EA9D60D30;
-	Thu, 10 Dec 2026 22:39:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 900641F0092B;
-	Thu, 10 Dec 2026 22:39:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796942372;
-	bh=bjXDuaQKDgrCNKciLLRYyJ0hfBqrH8fZcugE9bxXSs8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=T1DnYgX7YqTHRAXL/+Pd3D/fwc+4JQ8dHi648qszT4EQhAAjtTNZ5KIr64z4dctcx
-	 /GKTaaxd9307rRqkA53RhuJyqnEsv86hpPSkWdeOiPIirpXfo3f5ZYR/TNl+6TYrcH
-	 nNXH7twNMAhywZAxxN7k8tsXJwkqoWdbi3aX4+m6qzqCLQpcDAKrkmvS+S4xynqBEw
-	 5jm318CBH6AeF3kX2LSltmwLG4/mu1eGtqUSP4qbIDJD/eRzQPLnqur8oaVGbQu4if
-	 2IuaDnPY8Sr2sWwdvXatg1kNd6HkOyVVuFGpEWqPLELuYnulotrlE+RsUSf3OSWaok
-	 TQ07jchYvE9TA==
-From: Mark Brown <broonie@kernel.org>
-To: Charles Keepax <ckeepax@opensource.cirrus.com>,
- Vinod Koul <vkoul@kernel.org>,
- Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
- Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>,
- Maciej Strozek <mstrozek@opensource.cirrus.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- Sanyog Kale <sanyog.r.kale@intel.com>, Takashi Iwai <tiwai@suse.com>,
- patches@opensource.cirrus.com, linux-sound@vger.kernel.org,
- alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261208134543.76920-1-srinivas.kandagatla@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/2] ASoC: SDCA: PDM data-port terminal support
-Message-Id: <179691961429.176092.17801189284692629588.b4-ty@b4>
-Date: Thu, 10 Dec 2026 16:20:14 +0000
+	dkim=pass (1024-bit key,
+ unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn
+ header.a=rsa-sha256 header.s=dkim header.b=V9+9t+7z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=3MfySlyVTGUAxmh2hOTf1
+	cBalHJYzW3mXxhUfFJRPuk=; b=V9+9t+7zmF0CkGnjF2jjS+K30Xm1NKmWrh6Bk
+	ADjxjhTx9Ix1aY7QIZhAiLw6ZNi7sgMs6lWu8Y/iMnbA17+F7tSPHOcXUFig00LE
+	AUf4iG6d0KEGENe23sxz0qwzVMvmsI5VitWZgk5e3I/NWiPvKDxp8lNal+d0fsUA
+	HSfL+g=
+Received: from [127.0.1.1] (unknown [114.214.195.61])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3NTrhWxtrGhJPAQ--.1920S2;
+	Fri, 11 Dec 2026 10:11:45 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: alsa-devel@alsa-project.org, broonie@kernel.org, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com,
+ linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, perex@perex.cz,
+ robh@kernel.org, tiwai@suse.com
+Subject: Re: [PATCH v3 2/2] ASoC: codecs: aw88461: add the Awinic AW88461
+ speaker amplifier driver
+Date: Fri, 11 Dec 2026 10:11:45 +0800
+Message-ID: <179695510556.1881577.3724102046040951580@mail.ustc.edu.cn>
+In-Reply-To: 
+ <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <179688834419.884897.12892276800127849329@mail.ustc.edu.cn>
+ <SN6PR19MB2303BE70EF56956DF8D4BC70FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+ <730ae763.93068.1a25fb7e213.Coremail.xiaqinghuan@mail.ustc.edu.cn>
+ <SN6PR19MB230366BD51EE222BE992EB45FC542@SN6PR19MB2303.namprd19.prod.outlook.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-Message-ID-Hash: I7ECZHTMD5VHP4DFQHMH5YNZP5OLMM54
-X-Message-ID-Hash: I7ECZHTMD5VHP4DFQHMH5YNZP5OLMM54
-X-MailFrom: broonie@kernel.org
+X-CM-TRANSID: 3pYKCgC3NTrhWxtrGhJPAQ--.1920S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WFW8CF47Kw1DurW5tF43Wrg_yoW8Jw4Dp3
+	98tF9xAws09r95Zw4Yvr18X34fAr4UJFsxWrsrJ347Aa45ZayxCF4rKF4Yya4UJrsYgw4a
+	kFs8KrW5GFsIqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4
+	vEx4A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xK
+	xwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxU2IzuDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sbNiQAUgAysE
+Message-ID-Hash: 7USV3XWVALOLNC3FPYQFHS7E6DLOOFMC
+X-Message-ID-Hash: 7USV3XWVALOLNC3FPYQFHS7E6DLOOFMC
+X-MailFrom: xiaqinghuan@mail.ustc.edu.cn
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -119,7 +127,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/I7ECZHTMD5VHP4DFQHMH5YNZP5OLMM54/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/7USV3XWVALOLNC3FPYQFHS7E6DLOOFMC/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -127,45 +135,27 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-On Tue, 08 Dec 2026 13:45:41 +0000, Srinivas Kandagatla wrote:
-> ASoC: SDCA: PDM data-port terminal support
-> 
-> Leftovers from the v1 series [1]. Patches 1-3 landed via
-> sound-fix-7.4-rc1 and patch 5 ("soundwire: stream: skip bps mismatch
-> check for PDM streams") landed via soundwire-next as afd88e7ad781.
-> What remains is patch 4 (the sdca_asoc_dai_is_pdm() helper) and
-> patch 6 (the SDCA class_function tag that uses it); reposting the
-> pair so the branch can pick them up.
-> 
-> [...]
+> commit 8b9cb258abf6 ("ASoC: codecs: aw88261: complete the start at trigger time")
 
-Applied to
+The split there is at the PLL lock check: PWDN, the I2S/PLL setup and the boost
+stay in DAPM; the lock check, AMPPD, the SYSST check and the unmute move to a
+trigger-time unmute through .mute_stream.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+aw88461 gets that ordering from the other side. .trigger only sets running
+(aw88461.c:479) and aw88461_start() runs from the work item only when
+aw88461_active() sees DAPM powered and running set (aw88461.c:274, 583), so the
+lock poll at aw88461.c:296 cannot run before the trigger either. What is missing
+here is only the pre-clock part left in DAPM; all of it runs in the work item,
+which keeps an atomic PCM working since .trigger does no I2C.
 
-Thanks!
+Whether this board powers DAPM up without a trigger is not answerable from the
+code, and there is no playback regression on this driver yet, only probe. I will
+test that path and send the result, or an incremental patch with the same split.
 
-[1/2] ASoC: SDCA: add sdca_asoc_dai_is_pdm() helper
-      https://git.kernel.org/broonie/sound/c/eaba8a7e396c
-[2/2] ASoC: SDCA: class_function: mark PDM data-port terminals
-      https://git.kernel.org/broonie/sound/c/d43ae3ee0a10
+Two items from your earlier mail: dvdd through devm_regulator_get_enable()
+(aw88461.c:641, as aw88261), and aw88461_hw_reset() returning early when RSTN is
+absent (aw88461.c:110).
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+This reply was drafted with an AI assistant; I checked the aw88261 split against
+the v2 patch text, and the line numbers against sound/soc/codecs/aw88461.c.
 
