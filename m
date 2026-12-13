@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29493606A689
-	for <alsa-devel@archiver.kernel.org>; Sun, 13 Dec 2026 11:52:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD0D606A31D
+	for <alsa-devel@archiver.kernel.org>; Sun, 13 Dec 2026 23:08:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=DSVY2W2x
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ibfGhD/J
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 4F14E601E2;
-	Sun, 13 Dec 2026 12:52:42 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4F14E601E2
+	by alsa0.perex.cz (Postfix) with ESMTPS id 7B778601F7;
+	Mon, 14 Dec 2026 00:08:25 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7B778601F7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797162772;
-	bh=gM1EQxU7nzF3NWwANmL9oLFeG7yIEA/+uAZZxJwk++I=;
+	s=default; t=1797203315;
+	bh=TUvF447RnzpQNk+A1mCTphZYknmgxWe5giAdqFRM/+M=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=DSVY2W2xvn7T10C9EiIlEV0BEWA80vp8VbZGjkUZun02T/Y+A8MZVNOBoYqU5oBPU
-	 8KoJFxf6x66+3LRnl1RTGysDh1ikTsktXHNnJzSde0QEr0aP7PWVaUMdKgmmHMDehT
-	 zKpjB36vkVa9YkbWCBn0oK+xM5VxH4GYGCpw5fcw=
+	b=ibfGhD/JEp6ncwvI0tBjKDZlXEIS0onFLV6mbOvzT4UYa7Un0/pwHO7dbDkT2W/zx
+	 DGMRbkfpQKRnAazZ33Umk5Of62BHyvYL3zsN+tF1qf3fyEW4v8OOGfzQXUGAuxEDlh
+	 hjbBXsISydLehdRY1ww+8pxmT+ne84Qd7Da/P3Ao=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 041A6F806C6; Sun, 13 Dec 2026 12:52:18 +0100 (CET)
+	id EC48FF806BC; Mon, 14 Dec 2026 00:08:01 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 64FE5F806C6;
-	Sun, 13 Dec 2026 12:52:18 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 48E12F806BC;
+	Mon, 14 Dec 2026 00:08:01 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B1C82F80549; Sun, 13 Dec 2026 12:52:12 +0100 (CET)
+	id 06166F80580; Mon, 14 Dec 2026 00:07:56 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,41 +37,41 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797162728;
-	b=NrRKNhvtBobyaRg4AZi58D8HLIdaCwDLdyBJG8V8oqW67ebDTLqO2o6Dyme87JhYCd33
-	 +hgGVOLt16zBGoFOa8QJen18Pb2BUHRFKhh2FiXgGfq2dBFQGk34kj0I+nvmoT2c7oLr3
-	 g3WvbqCQ0qYJI3/lKqVzvH1Vv5zhkccJE/a4Nk3ppZRmuiiEa2PMdcWbfM7w61vCcaN9B
-	 h01ZC3CR9lcBhBFpBmvRxKYWifRM+X0ihjjY2QUVfq+tsMweKJgRqCvSs2JqcCq5DTjjh
-	 BqFYsxM78vtIR1+I6dWkNq1DY2KnsZk0rdjROqzSKXJtMa8TttNm0Mv7L8Q7bTi/LGw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797203275;
+	b=cX8RgnnFUCAfZWuFnKF8eIWMiL3z+t3cawBLBra/aYQuOvDOULYW0MMwvnyrno48EcGh
+	 gtEptivZTz2t+XkLwhoi/LPwI7aTSLr9ijXdqcGNWr6cg/qKpISMboOSCLPqysj3EEQ/l
+	 IoB6l5wEnr4zjbRCMDtVUbLaHNQjBpf9wQaAkwdSiHR7yBqUOvBmASBHrj/m4+eZpFQ3Z
+	 MDm8cJXRj7kuyh4OTM1L/E45ST7D0whswqjszE2clUK2/GKUMD/wCg/L+1rEu8YREQSPf
+	 AQqsW3VOLxHZoBUXJ127d11qWHu48WVfaIbFW77hyf3GpgVDKxaz66Ug65EuVJxHtKA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797162728;
+	c=relaxed/simple; t=1797203275;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=gM1EQxU7nzF3NWwANmL9oLFeG7yIEA/+uAZZxJwk++I=;
-	b=dPJVZHhwHHMwCrJWYXMgjtAkeX96lpPNgEzelTCnbcuXrx2jXZXJrcV63hcJnIN3QdHe
-	 8FwPEZlgLYaG8deiuKCb2R5BuYPv5HFiStcksgCqdYB0tAiM+b4R+nSXDiV7mU6Bi1la6
-	 o5t5uegAP4BVXRMP4jNQbwC9ZGiedS92dN/nb2aNWS3Nh3AHS5pexfak4qSnZX48kL4kt
-	 QDzfLLj4ufmy5O7g1erIvem/pN3yhTlU9L6Ch74Wm3VhN9p8pR2vdpJSyOe30KKQF0FL3
-	 HSxqGPhKppAaFxjWrMf2N0FyweAu61EoTizftB7UV8jmgon/jWKQ0MfclBDl/MoKZyg==
+	bh=TUvF447RnzpQNk+A1mCTphZYknmgxWe5giAdqFRM/+M=;
+	b=eIXDqw3I9SNxcUsLoryrfjwJOk5+ngpPdEEubhi8vPnQTUSQvMVKtRK6UqrP5Et7JG3c
+	 WYpN1Bt1/8jiY5m8nwYfIYaLp7uwxYQh3ejSiI0wNhJ5YFidDYTWQPCs/Rzx5iu41yLFd
+	 ophCX/BYI5ieUfshna16Ae96O02B7WcwytaetMDGwJeJDtENKJvyp91K2SwYQj1HMb01w
+	 2jpZKIebJ+QXuCaMeATZjxnHs967NnfDU8OVGRFYWv6qcdkxUaY9b6A6OHkdHE7po56dX
+	 2OnqNAZNJMxK8SoxYd660kynzJBESJybnbPsbN2XZd4qWq62xQYZKu2mvt8VrY89cog==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 31372F801F5
-	for <alsa-devel@alsa-project.org>; Sun, 13 Dec 2026 12:52:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 31372F801F5
+	by alsa1.perex.cz (Postfix) with ESMTP id 6DED7F80027
+	for <alsa-devel@alsa-project.org>; Mon, 14 Dec 2026 00:07:54 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 6DED7F80027
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 From: GitHub pull_request - opened <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18f0cdfa63b5e200-webhooks-bot@alsa-project.org>
-In-Reply-To: <alsa-project/alsa-ucm-conf/pr/954@alsa-project.org>
-References: <alsa-project/alsa-ucm-conf/pr/954@alsa-project.org>
-Subject: USB-Audio: Steinberg UR22C: add Configuration 2 (6ch/8ch) support
-Date: Sun, 13 Dec 2026 12:52:12 +0100 (CET)
-Message-ID-Hash: VIQWYNYMUFFJNSLWBM3NPYHC5PJBC74Y
-X-Message-ID-Hash: VIQWYNYMUFFJNSLWBM3NPYHC5PJBC74Y
+Message-Id: <18f0f2db0f0fde00-webhooks-bot@alsa-project.org>
+In-Reply-To: <alsa-project/alsa-ucm-conf/pr/955@alsa-project.org>
+References: <alsa-project/alsa-ucm-conf/pr/955@alsa-project.org>
+Subject: ucm2: CIX: add cix_sky1 HDMI/DP profile
+Date: Mon, 14 Dec 2026 00:07:56 +0100 (CET)
+Message-ID-Hash: 3GQBNIXQAX5OPSCDBBFFLUJNE67VE6PO
+X-Message-ID-Hash: 3GQBNIXQAX5OPSCDBBFFLUJNE67VE6PO
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -83,7 +83,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VIQWYNYMUFFJNSLWBM3NPYHC5PJBC74Y/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3GQBNIXQAX5OPSCDBBFFLUJNE67VE6PO/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -91,19 +91,16 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-ucm-conf pull request #954 was opened from ray-powered:
+alsa-project/alsa-ucm-conf pull request #955 was opened from gonciarz:
 
-Adds UCM2 support for USB Configuration 2 on the Steinberg UR22C, exposing 6 playback and 8 capture channels while leaving Configuration 1 unchanged.
+The CIX Sky1 SoCs (CD8180/CD8160, also called CIX P1) have one sound card, cix_sky1, with several HDMI/DP playback PCMs, each with an "HDMI/DP,pcm=N Jack" control. Without a profile PipeWire offers a single "Stereo" output on PCM 0, which on the Radxa Orion O6N is a display output with no socket, so nothing is heard.
 
-UR22C.conf checks `bConfigurationValue == 2` to load UR22C-HiFi-Conf2.conf and set Direct to 6 playback / 8 capture channels.
+This profile makes one device per PCM whose jack control exists (PCMs 0-3), so it fits boards that wire up different outputs, and PipeWire follows the jack controls to the port with a monitor attached.
 
-UR22C-HiFi-Conf2.conf uses S32_LE only and skips capture channels 0-1, which carry vendor sync/telemetry rather than PCM audio:
-- Playback: DAW ch 4-5, Music ch 0-1, Voice ch 2-3
-- Capture: Input 1 & 2 ch 6-7, Input 1 ch 6, Input 2 ch 7, Voice ch 4-5, Streaming ch 2-3
+Tested on a Radxa Orion O6N (kernel 7.3.6): PCM 1 is the HDMI socket, PCM 2 the DisplayPort socket, PCM 0 has no socket; HDMI and DisplayPort both play, and alsaucm lists HDMI1-HDMI3 with their jack controls.
 
-Tested on firmware 0320 with alsaucm, ucm-validator2, and PipeWire on both HiFi and Direct profiles. alsa-info.sh output attached below.
-[alsa-info-ur22c-conf2.txt](https://github.com/user-attachments/files/36283029/alsa-info-ur22c-conf2.txt)
+The profile was written by Igor Pecovnik for Armbian (https://github.com/armbian/build/pull/11165, GPL-2.0), and is contributed here under BSD-3-Clause with his permission: https://github.com/armbian/build/pull/11165#issuecomment-7680720576
 
-Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/954
-Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/954.patch
+Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/955
+Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/955.patch
 Repository URL: https://github.com/alsa-project/alsa-ucm-conf
