@@ -2,129 +2,78 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D15606A321
-	for <alsa-devel@archiver.kernel.org>; Tue, 15 Dec 2026 11:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAFE606A31F
+	for <alsa-devel@archiver.kernel.org>; Tue, 15 Dec 2026 19:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=vtRQ9qQU;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=XgDroSY+
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=aj3x5+Fi
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 103D960215;
-	Tue, 15 Dec 2026 12:19:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 103D960215
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2C40B6020F;
+	Tue, 15 Dec 2026 20:37:20 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2C40B6020F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797333580;
-	bh=6gciYMmuRJ9kO/j40EqPMjIAHvE710+AuAWXkvpUvQk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=vtRQ9qQUTpu0jblSNsYJsPup6Nr/d/zITN9MjozA4tp3TTSXfdf4g8LsaizhErZ98
-	 purZJh73DPQTQEez7VfR7mo03Uel5BfjbD7fdnL0IJPh4ZDr0iLzjhsQ6TqlCrXkt8
-	 NWEDLMEHnmzyxPdcaiSfvTeWhmSXI7XehFkcvzdU=
+	s=default; t=1797363450;
+	bh=wzBRSTjh9Z2G+/O4gKRQoOdVi9Z+yBUQ4FRu3xnWuT8=;
+	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
+	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
+	 From;
+	b=aj3x5+FiRUmB8nL/71+6wfTwsBYEgYeTlm4F/70dTqKCErdWizac9R7VY34BhFbNx
+	 I1w2todubzc2H3UlArrUMaHo1/I6qRifhmc0zQzh0tTqd70G518kVsBwEG2ZcwTuJC
+	 qV38hW6qPul7s33saSXtN+KRKNxm+LMbQuTbk2Mo=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 046B6F806C2; Tue, 15 Dec 2026 12:19:06 +0100 (CET)
+	id A9DE8F806C7; Tue, 15 Dec 2026 20:36:54 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 713CEF806C7;
-	Tue, 15 Dec 2026 12:19:06 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2D617F806C7;
+	Tue, 15 Dec 2026 20:36:54 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 89EA9F80568; Tue, 15 Dec 2026 12:19:00 +0100 (CET)
+	id 728E1F80568; Tue, 15 Dec 2026 20:36:47 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz;
- arc=none smtp.remote-ip=185.244.194.184
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797333539;
-	b=mwLh2Hm+KUZAAnsyPGmcia55LFkpdHAuvSb8MooqVM03ALF6cCseMBBai0zh73rb2z/A
-	 I+ihYzYQ0zR5f701q1Yx6mndI505xhg3xwe4sFsUwkl3TjOyhCyOz1RsP+y0dJR6VNBV7
-	 mQ59EX5LmBeeU7TqRS9oAlfQ78v+l1bkoHhgBUnHQ2eJl0JF+GsJg2gKz3WaoQH76f1e+
-	 mGWomsPlDNPWxKshDDnnZCLz/T7Oqt+oYYkS1peFRMBAt72WJg8USC0G97hbIeqhnSooo
-	 9Yncv+lIBUvaB5M3XXT71NyCkDc84+gz+lWIhXKyDK7FSO62NHHBHpSfh373fXs38TQ==
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797363406;
+	b=qbFp2a/1eroRwIh4FQ4ikVL5YnoIGIk2FjSh222jutnTJPQyLE6xAxOnWP+l0B6sgrAz
+	 FrFeR8nSAUFEIdTMPGvq0IG/oTLs3ujUd7GVT2/2Jb1wSJ3tG9+E1S0t1Oo5flcIDqyRh
+	 31+qlFZFnjyyP8KqN8GQW2g66HCT6fp6FpA6zr4wq0p6djgLbLmZz0H3hTTxhhsJDRLmL
+	 CkRYHWgMXWqBS3o+4//U8QvK2sjrxUwcqSsw/BEtCb+AjW9JSLQKJfHcbDZ2GDmnjr2O2
+	 5A7WIbKsz2h79k4XXBV2HMpx6NoWefXPx0YOm51wuopXGq3GkUgE/gmOZJlPHhZno5w==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797333539;
-	h=DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:From;
-	bh=6gciYMmuRJ9kO/j40EqPMjIAHvE710+AuAWXkvpUvQk=;
-	b=lsGZtaCZuqnlkS4mMXeg8D+Oggmsve2WEe4da50GdQRYxqyeVDnsfRW7KG4SKzEd2kXG
-	 1cqZsirJF5C+aoHl5xI3y4j0acfnvkT6soyinaMXyiEniQxtC/kH+BXVQqZhzS6shXE9/
-	 HFQLLGz0UFZKN1Ch44otc1tXZ3op3pcmVIEW3k42aAcWhaSITALi06OL2HwELaUHLzbs6
-	 Ne01z/2TZ+rzhznRReb58LOD7jFsQVz8CfKY/3uR1lg+9EJtJvukSKg/5vi6RggDHIHq3
-	 y9mfHtdgjQ6IbZwcugEzEpjvt4ACuB2Tk+S/3dhTClt0EqMOZyQ/5Vh/qL4m18o6Efg==
+	c=relaxed/simple; t=1797363406;
+	h=MIME-Version:From:To:Message-Id:Subject;
+	bh=wzBRSTjh9Z2G+/O4gKRQoOdVi9Z+yBUQ4FRu3xnWuT8=;
+	b=VJSmo2SMyeXMbg2oVm+4BwMH/Be0oiFd+VYnNuwh/8zSPiS1crhMN/g3HxKIO5UrZTlF
+	 XnFTgqklGwYXSf42pPYSIAvFHxbMBWnteKrmsE+gQrrjWK0agCH9lDxFBdtgk3jpXGs0u
+	 GHHE5+s4u5L/lMRhHjm2bRl7BKJrgnMpMvwC5A47Y91R1R5q4qqXWLG+QwaZTNiCbGNZV
+	 pFLgcZWFyqImntmgDGSQMRF3VNIN8i19C+pW5iJ4d/UyCyQcBAiwAl9pICdYRvO92Q9ej
+	 zKHRm07ursNDSgWeesBdad2EL/D+q+xsnbrB5iwGdsMfftz/LSNdIJR75uqeCi4UAXQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256
- header.s=key2 header.b=XgDroSY+;
-	arc=none smtp.remote-ip=185.244.194.184
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de
- [185.244.194.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
- SHA256)
-	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id B4495F80162
-	for <alsa-devel@alsa-project.org>; Tue, 15 Dec 2026 12:18:58 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B4495F80162
-Authentication-Results: alsa1.perex.cz;
-	dkim=pass (2048-bit key,
- unprotected) header.d=leemhuis.info header.i=@leemhuis.info
- header.a=rsa-sha256 header.s=key2 header.b=XgDroSY+
-Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jpZLT6YMmz9Sxl;
-	Tue, 15 Dec 2026 12:18:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797333537;
-	bh=6gciYMmuRJ9kO/j40EqPMjIAHvE710+AuAWXkvpUvQk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=XgDroSY+riSYLV0L0PLmN/ITw0RGNAi+G6Opzde5qrmlXaFuVRkNLH7RolW3xTHxw
-	 +Vh6OXrae8Qv6Cu1usabZC537a64uGmN3rZ6W+KP7pTfA80SDIyTmQuIISdsD+8WGu
-	 iz4M6MdsE/P3hH3szCk33kyNJEef4S3A4rIcfECud+Q/KvywvJ4jseOvT1m4Hp/LmK
-	 gNquG8ILfzQsXurqUaWrisRtqJXcHPRWg2neHFTR7cDP9dx6yJAwWwcf1KB0eP06Jh
-	 SizDAC+TS8EN6GiAw33OpzwsG3B9giEdCQZhR8+ukxs5HRzHWLQgpUrOY1t6w3zOcd
-	 CohXKt9uxSKyw==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jpZLT5qW6z805T;
-	Tue, 15 Dec 2026 12:18:57 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits)
- server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jpZLS6yDXz8vLf;
-	Tue, 15 Dec 2026 12:18:56 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown
- [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 2C9F85FC7C;
-	Tue, 15 Dec 2026 12:18:48 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f)
- smtp.mailfrom=regressions@leemhuis.info
- smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <1b984b64-bb63-4c94-8f25-1975d315196a@leemhuis.info>
-Date: Tue, 15 Dec 2026 12:18:46 +0100
+	arc=none smtp.remote-ip=45.14.194.44
+Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
+ [45.14.194.44])
+	by alsa1.perex.cz (Postfix) with ESMTP id AB6C8F80020
+	for <alsa-devel@alsa-project.org>; Tue, 15 Dec 2026 20:36:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz AB6C8F80020
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Regression: USB audio crackling on DAC SMSL DO400 (snd-usb-audio)
- introduced in 6.18.66
-To: lmxty <lmxty@posteo.net>, regressions@lists.linux.dev
-Cc: alsa-devel@alsa-project.org
-References: <e9af2fe0-1266-4afd-9736-ee4ee3204c0e@aerion>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <e9af2fe0-1266-4afd-9736-ee4ee3204c0e@aerion>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: 
- <179733352849.3062747.16373562538509676375@mxe9fb.netcup.net>
-X-NC-CID: 6DIAXrZWFzc+EzKA2qV2q1xI9qLoQUp/hSPkEYURmHYevmV0KPA=
-Message-ID-Hash: QB3KAQSBFIRMJB4V2V26FDICI2YJX36N
-X-Message-ID-Hash: QB3KAQSBFIRMJB4V2V26FDICI2YJX36N
-X-MailFrom: regressions@leemhuis.info
+From: GitHub pull_request - opened <github@alsa-project.org>
+To: alsa-devel@alsa-project.org
+Message-Id: <18f1847e844c2d00-webhooks-bot@alsa-project.org>
+In-Reply-To: <alsa-project/alsa-ucm-conf/pr/958@alsa-project.org>
+References: <alsa-project/alsa-ucm-conf/pr/958@alsa-project.org>
+Subject: 
+ =?utf-8?q?ucm2=3A_Intel=3A_avs=5Fdmic_-_use_2_channels_on_Atlas_with_MrChromebox_firm=E2=80=A6?=
+Date: Tue, 15 Dec 2026 20:36:47 +0100 (CET)
+Message-ID-Hash: K2ZT3A2T33ATLLTK3UBKVADBIMPNQ6MD
+X-Message-ID-Hash: K2ZT3A2T33ATLLTK3UBKVADBIMPNQ6MD
+X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -135,7 +84,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QB3KAQSBFIRMJB4V2V26FDICI2YJX36N/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/K2ZT3A2T33ATLLTK3UBKVADBIMPNQ6MD/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -143,36 +92,33 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-On 12/4/26 21:52, lmxty wrote:
+alsa-project/alsa-ucm-conf pull request #958 was opened from timrs2998:
 
-> I am reporting a regression in USB audio playback with my SMSL DO400 DAC.
-> Good kernel: 6.18.65 Bad kernel: 6.18.66 (and later, including current 7.x)
+ucm2: Intel: avs_dmic - use 2 channels on Atlas with MrChromebox firmware
 
-Please be more specific what "including current 7.x" means. The
-important thing to know would also be: is 7.4-rc7 affected?
+Google-Atlas-1.0 (Pixelbook Go) is linked to DMIC-4ch. That matches
+the stock firmware, whose NHLT declares a 4-channel DMIC array [1].
+MrChromebox coreboot firmware declares a 2-channel array only [2]:
+the PCM then offers 2 channels, the 4-channel HiFi device cannot be
+opened, and PipeWire ends up with the card profile "Off" and no
+capture source. The same failure is reported in [3].
 
-And the lack of replies indicates that nobody has an idea what's wrong,
-so I guess you have to run a git bisection to indetify the change that
-broke things (or start by checking if a revert of the code you suspect
-helps).
+Add a Google-Atlas-1.0 configuration that selects the channel count
+from the DMI BIOS version: 2 channels when it contains
+"MrChromebox", 4 channels otherwise (unchanged).
 
-Ciao, Thorsten
+Tested on a Pixelbook Go, MrChromebox-2609.3, kernel 7.3.8 with
+snd_soc_avs.obsolete_card_names=1, PipeWire 1.6.12: before, no
+source; after, a 2-channel "Digital Microphone" source that records
+on both channels.
 
-> Hardware: DAC: SMSL DO400 (USB Audio Class, XMOS-based)
-> Appears in ALSA/PipeWire as: alsa_output.usb-SMSL_SMSL_USB_AUDIO-00.analog-stereo
-> Connected via USB
-> 
-> Symptoms:
-> Audible crackling during normal playback on the SMSL DO400.
-> The problem appeared starting with kernel 6.18.66.
-> No errors or warnings in dmesg, journalctl, or pw-top.
-> Recording the monitor of the playback sink produces a clean file:
-> pw-record -P stream.capture.sink=true --target alsa_output.usb-SMSL_SMSL_USB_AUDIO-00.analog-stereo test.wav
-> Playing the recorded file back has no crackling. This indicates the digital stream leaving PipeWire/ALSA is clean and the issue occurs in the real-time USB isochronous / feedback path.
-> 
-> Additional notes:
-> Suspected related change in 6.18.66: ALSA: usb-audio: Drop capture packets with bogus actual_length (and possibly other recent implicit-feedback / packet handling changes). Many XMOS DACs rely on a feedback endpoint even for playback.
-> I am happy to provide more details (lsusb -v, /proc/asound/card*/stream*, pure ALSA test results, different sample rates, etc.) or test patches.
-> Thank you.
-> Best regards,
+[1]: https://chromium.googlesource.com/chromiumos/third_party/coreboot/+/fe2dc61b9a585bffa67025893f5c731d143548f0/src/mainboard/google/poppy/variants/atlas/nhlt.c#23
+[2]: https://review.coreboot.org/c/coreboot/+/88082
+[3]: https://github.com/WeirdTreeThing/chromebook-linux-audio/issues/370
 
+Assisted-by: Claude Code:claude-fable-5-2
+Signed-off-by: (the human; on the fork's commit)
+
+Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/958
+Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/958.patch
+Repository URL: https://github.com/alsa-project/alsa-ucm-conf
