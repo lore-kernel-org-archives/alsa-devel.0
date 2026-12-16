@@ -2,112 +2,117 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D920606A327
-	for <alsa-devel@archiver.kernel.org>; Wed, 16 Dec 2026 07:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C494606A324
+	for <alsa-devel@archiver.kernel.org>; Wed, 16 Dec 2026 14:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=cq+VEU+n;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=mv04WYzF
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=QD+Dws+S;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc7A6X+x
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 5B0A76020F;
-	Wed, 16 Dec 2026 08:49:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 5B0A76020F
+	by alsa0.perex.cz (Postfix) with ESMTPS id 19F60601EC;
+	Wed, 16 Dec 2026 15:17:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 19F60601EC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797407352;
-	bh=ObU2rGFV/85UE+BwfkSCM8nvF3lFYw75X0d8tBwa5D0=;
-	h=From:To:CC:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
-	 List-Post:List-Subscribe:List-Unsubscribe:From;
-	b=cq+VEU+nokS/++6zUrztafw11zv9xKhVk7iWiJbiXIcYG2tLC3sPymfKwem+lLJj2
-	 jRgOmXaKzCML+55T6nOKErQLswfwU3dws+fyPWxkmUL4cF/53R19lMlXqh+6bkrOVr
-	 hMkzFYTqWV+GpHDbcB1HYVh1dUUyaQCFMJYXthgw=
+	s=default; t=1797430675;
+	bh=Cqn+IeYkYxKMnc4N+HGY+Ou3VfKCqLIprOLaZpxBlFg=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
+	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
+	 List-Unsubscribe:From;
+	b=QD+Dws+S2VGO+8Kgv1P/6EYSWPylFOsCjaVAeWuINjaIY+ErmNx3hcu/YPBYuYu+8
+	 8NifVo0NONdwGHoeRI4wzKzvWB2GfTRCYtqB2e+rvDZVtFqR5QTTACwX1nzCRyzL65
+	 bsj0aBhjYAmaj/xwwSPsOHE1V8+9/YUeh8u8+LPw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D45D2F806C2; Wed, 16 Dec 2026 08:48:39 +0100 (CET)
+	id 666B5F806BF; Wed, 16 Dec 2026 15:17:21 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id ED047F806C7;
-	Wed, 16 Dec 2026 08:48:38 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 81074F806C6;
+	Wed, 16 Dec 2026 15:17:21 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8424DF804B2; Wed, 16 Dec 2026 08:48:34 +0100 (CET)
+	id 7FB98F804B2; Wed, 16 Dec 2026 15:17:15 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797407313;
-	b=N0tpkVeTWEQRDA1kZh3mCYkPK8iuMkH1eIzP3C5rM8Kma23Zj1AFKhhpzDoPTzLcAn4J
-	 MIizZAR/7IG/IsSsp2qLnsX/xoA+oRXADyWh6gOLlz3+WuzFvyTLSPSGNpjoWY6wQI/3Q
-	 HpM6IOy9ZqJA1KqnQ09/u4u1sJ4WZVIgPx3yhLnGuzAyJMME/p9uPtreHifTfdrEYQPT3
-	 IE7CRFre44re33QuxhAqBCWDbuCKYD8UjSVb4A2O+N8CHl5vQiqlVjj3rex2qyUZoIsM+
-	 335qw2EsCIFagLsFejqW6rxpOBJkCEIfPozKPnwDHw7qf9X82kMwwjlpu6iS1kQGXQg==
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797430634;
+	b=RyGdaepEW9JkxXhV44zHkD6o4gtRJ8l7zRe/llfGNDwHILgrIn6BxpUiepugJyRk4LpZ
+	 eQHJfcx2Js5EAFw9tokONtrLRwSiQJ0tQWltivXACKjbsSjcymZoV3tj7HnBPhXkGnTyU
+	 wzXz0MbUisGOdYm3H2OqGkYe4VxxEtiglNQO2hFJdvaz7jAxFD4S4nKbnL5r9+3wxpeiH
+	 ORAZLFewebIBRRVcG0To3TSLeB6hmMQplFVrBPVeg91v9VXVMD4XNVU+Q8CIA2E9EgBbB
+	 mrnrBlN+eWjE/m5fV2V14MorJXqbt6X+IIERJno8108kaU6ryfewl1SoAUBjtVuglhg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797407313;
-	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ObU2rGFV/85UE+BwfkSCM8nvF3lFYw75X0d8tBwa5D0=;
-	b=FihktU7y3TCM4zCYHlnvRGitL7KBX3YVQNhvFmMB/zMHL9s20AK88aMG/zFz3Coceg9H
-	 Lq4EVv2EnG19k1ukhQBNmjp7rxZIeUSAUheiEtzTE1O94uG9poDIA3W7Y03amcOudljkR
-	 B3p+ry40vmbLBltCULTKkc94fDw21eu1oYBk1F8hQaw50RexVtlBuEbNRuHmZEj0LZWjU
-	 uuGeYg2GgmYJ68NvB4bH9VTpqaDPTj7VAazkIpm9InXFQjzLqximABAh1T2I98AuIgILX
-	 iUyXl73iwnPQrKcVv+RpQhjVe47cRO3Dd4Ep7k+aiA6bNeQj+KJJLukRCpvSjnaTqlw==
+	c=relaxed/simple; t=1797430634;
+	h=DKIM-Signature:From:To:Subject:Message-Id:Date:MIME-Version;
+	bh=Cqn+IeYkYxKMnc4N+HGY+Ou3VfKCqLIprOLaZpxBlFg=;
+	b=h8rjYc8g133xGnTVokKLutybgF/9FAdetL1xQe3CdiwEGuZ6DMSCi0kp5KQy961HZ7KI
+	 2zd1oThgfaDe+/FTl2pMMGYPWLu/uVl7aDWVUvjlBXT2quGQTP5FCzXnxGSEuJ1/6kU8R
+	 K4GFZq09muMZcOBCF7Z9NtmIFvNsfp0Ge1wCajnLXewfg8DBETpOR+rna+k1rBqiypQ7y
+	 sj8S30z7sBNAXXL3BLIrewze/6dNGLrdVpggB051pLKp6PFLy/BE4SmBxFVMuWnVdSAiK
+	 K+vjzQf3VrfKqN0Z3umNWWwgClBqzsPt0W1MvWuq+wHidlWCtfJ+9y1QaN6ImHG/SXw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256
- header.s=dkim header.b=mv04WYzF;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=Qc7A6X+x;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id F2DD8F8001F
-	for <alsa-devel@alsa-project.org>; Wed, 16 Dec 2026 08:48:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz F2DD8F8001F
+	by alsa1.perex.cz (Postfix) with ESMTPS id 7EA11F8012A
+	for <alsa-devel@alsa-project.org>; Wed, 16 Dec 2026 15:17:13 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7EA11F8012A
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
- unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256
- header.s=dkim header.b=mv04WYzF
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG7mL2J1580976,
- This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797407301; bh=tWPi5slYDPvxw15ZAmu/rPnepdUUlKlLM6iYBkDjey8=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=mv04WYzFL/sgKSQTy5nhFS16JNDutSS8UjIbn1psYwmUuIgAkR30Odaj/SQQFGJ7O
-	 4j92BLOI37oOmOqMOAvApJsHzQS29+miQHunktMxF3xz9qDSJHQCJxxXTv3z+gWDOu
-	 GvxeZiiA0aNpW12cM63qux9L1mQnGz1l8Mkshn5I9Umy7Qtl/XHIJXdxJnAXmCsLSP
-	 4DJUGWrGtOSvAMQGBILMSMJirPTJDognQw0Wnu6LfB7RYOLl7N7wZXMnnMjZPiuZQZ
-	 mdP1+jYoZt8l36zErULhAvgguVlQOb31mS4P0stpx7nuAkRSt6+7QVxHKtsLwYKYR9
-	 O5/xBnxH8VQQw==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG7mL2J1580976
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 15:48:21 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 15:48:22 +0800
-Received: from sw-server.localdomain (172.24.54.4) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 15:48:22 +0800
-From: <jack.yu@realtek.com>
-To: <broonie@kernel.org>, <lgirdwood@gmail.com>
-CC: <alsa-devel@alsa-project.org>, <lars@metafoo.de>, <flove@realtek.com>,
-	<oder_chiou@realtek.com>, <shumingf@realtek.com>, <derek.fang@realtek.com>,
-	Jack Yu <jack.yu@realtek.com>
-Subject: [PATCH v2] ASoC: rt721-sdca: Disable HP impedance sense on shutdown
- to  fix pop
-Date: Wed, 16 Dec 2026 15:48:20 +0800
-Message-ID: <20261216074820.784511-1-jack.yu@realtek.com>
-X-Mailer: git-send-email 2.56.1
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=Qc7A6X+x
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A2FED437C8;
+	Wed, 16 Dec 2026 14:17:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DAC01F01565;
+	Wed, 16 Dec 2026 14:17:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797430630;
+	bh=ovquiysfL911VAtGS19O9AU9bq0z349J1//Dtko2lZ0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Qc7A6X+xngOjzGNIaDWfDwQMmaZXuS/+7tRr7u9vTdkV3bRahkgFYujHEuMAiW2tG
+	 DMP+fHYvqWFnlNl4bqjx01fVMqYmo0kN99iAhM0ePVL/RvxjFl0obda9J2Oal1BrYi
+	 iAKj/p7fzBB+4rnCn83tN9mXKnkskM046z0dM2pmHxOpksJZFqId08aJm8CnaEW7S1
+	 mOpYRTLIVPiDt+kR3VkOGgWBFxT9FORe9OAKMDucYkoKY77Ij4DnS977026ci9YkTg
+	 6ofIUIQp3sQJC24JOtj1z0vBGPpBWrD2uYb9ubNuSlvVY0zqEJtcPoPVXhBvRfFBTn
+	 gRnX4DHsNEkUg==
+From: Mark Brown <broonie@kernel.org>
+To: Neo Chang <YLCHANG2@nuvoton.com>
+Cc: lgirdwood@gmail.com, perex@perex.cz, robh@kernel.org,
+ krzk+dt@kernel.org, linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
+ alsa-devel@alsa-project.org, neo.chang70@gmail.com, kchsu0@nuvoton.com,
+ sjlin0@nuvoton.com
+In-Reply-To: <20261215012157.3453280-1-YLCHANG2@nuvoton.com>
+References: <20261215012157.3453280-1-YLCHANG2@nuvoton.com>
+Subject: Re: [PATCH 0/2] ASoC: nau8310: Propagate clock config error and
+ support NAU83G10VGT
+Message-Id: <179742522775.5654.4311434451719668803.b4-ty@b4>
+Date: Wed, 16 Dec 2026 12:47:07 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-Message-ID-Hash: PUHNBIZO5VABTQRY2IT3XTSIZS7B3AAD
-X-Message-ID-Hash: PUHNBIZO5VABTQRY2IT3XTSIZS7B3AAD
-X-MailFrom: jack.yu@realtek.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1556; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Cqn+IeYkYxKMnc4N+HGY+Ou3VfKCqLIprOLaZpxBlFg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV5iY9XF7MYeP2e95ahuWOB+S0eN/zStuHsc1U27Vh5
+ 1fjm29ud5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAij34w/BXclP7iZL+vTZna
+ BKV8x9eKjYeXHF34gY3Xp7qcZ8n9PasY/gpwP8pfePG/hY3UxjeH7WONtNVvl/8qUtrIeiA59+r
+ 6PWwA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-ID-Hash: 533LEEILEAC7GVEV26UU6JST2XYDVBOW
+X-Message-ID-Hash: 533LEEILEAC7GVEV26UU6JST2XYDVBOW
+X-MailFrom: broonie@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -118,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/PUHNBIZO5VABTQRY2IT3XTSIZS7B3AAD/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/533LEEILEAC7GVEV26UU6JST2XYDVBOW/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -126,53 +131,44 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Jack Yu <jack.yu@realtek.com>
+On Tue, 15 Dec 2026 09:21:55 +0800, Neo Chang wrote:
+> ASoC: nau8310: Propagate clock config error and support NAU83G10VGT
+> 
+> This series addresses a minor error-handling issue and adds support for
+> the NAU83G10VGT silicon revision in the NAU8310 codec driver:
+> 
+> - Patch 1 returns the error code from nau8310_clock_config() directly in
+>   nau8310_hw_params() instead of overwriting it with -EINVAL.
+> 
+> [...]
 
-A random pop sound can be heard during boot. Avoid it by disabling HP
-impedance sense (BIT(10) of RT721_HP_AMP_2CH_CAL1) on shutdown for
-RT721_S. The bit is enabled again by the initial settings at the proper
-time.
+Applied to
 
-Signed-off-by: Jack Yu <jack.yu@realtek.com>
----
- sound/soc/codecs/rt721-sdca-sdw.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-diff --git a/sound/soc/codecs/rt721-sdca-sdw.c b/sound/soc/codecs/rt721-sdca-sdw.c
-index 9e2bfb408805..ee29f57272e3 100644
---- a/sound/soc/codecs/rt721-sdca-sdw.c
-+++ b/sound/soc/codecs/rt721-sdca-sdw.c
-@@ -488,6 +488,22 @@ static void rt721_sdca_sdw_remove(struct sdw_slave *slave)
- 	mutex_destroy(&rt721->disable_irq_lock);
- }
- 
-+static void rt721_sdca_sdw_shutdown(struct sdw_slave *slave)
-+{
-+	struct rt721_sdca_priv *rt721 = dev_get_drvdata(&slave->dev);
-+
-+	if (!rt721 || !rt721->hw_init || rt721->wf_id != RT721_S)
-+		return;
-+
-+	if (pm_runtime_resume_and_get(&slave->dev) < 0)
-+		return;
-+
-+	rt_sdca_index_update_bits(rt721->mbq_regmap, RT721_CAP_PORT_CTRL,
-+				  RT721_HP_AMP_2CH_CAL1, BIT(10), 0);
-+
-+	pm_runtime_put_autosuspend(&slave->dev);
-+}
-+
- static const struct sdw_device_id rt721_sdca_id[] = {
- 	SDW_SLAVE_ENTRY_EXT(0x025d, 0x721, 0x3, 0x1, 0),
- 	SDW_SLAVE_ENTRY_EXT(0x025d, 0x718, 0x3, 0x1, 0),
-@@ -601,6 +617,7 @@ static struct sdw_driver rt721_sdca_sdw_driver = {
- 	},
- 	.probe = rt721_sdca_sdw_probe,
- 	.remove = rt721_sdca_sdw_remove,
-+	.shutdown = rt721_sdca_sdw_shutdown,
- 	.ops = &rt721_sdca_slave_ops,
- 	.id_table = rt721_sdca_id,
- };
--- 
-2.56.1
+Thanks!
+
+[1/2] ASoC: nau8310: Propagate error code from nau8310_clock_config()
+      https://git.kernel.org/broonie/sound/c/bc5d89e8c20e
+[2/2] ASoC: nau8310: Add support for NAU83G10VGT
+      https://git.kernel.org/broonie/sound/c/c79f125919b5
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
