@@ -2,76 +2,76 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F49D606A31D
-	for <alsa-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:01:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D38606A31D
+	for <alsa-devel@archiver.kernel.org>; Thu, 17 Dec 2026 22:13:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=KnJpIi4Y
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Cid6RaeM
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id AC00260200;
-	Thu, 17 Dec 2026 23:01:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz AC00260200
+	by alsa0.perex.cz (Postfix) with ESMTPS id 577D9601F4;
+	Thu, 17 Dec 2026 23:13:31 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 577D9601F4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797544876;
-	bh=Z9t+W/x9A7pfOSgCtCZrpTVCNVfeaWuukl49qkXmz3E=;
+	s=default; t=1797545621;
+	bh=54KuXvvzWNPDkrzYUg/MhGz7OQnGxrrEzMwRon3qG8s=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=KnJpIi4YWFrlT3iI4nIH884NXZvOjNt4UteYO9MWssjKJccF+5BvOFhe6ueN/M4iz
-	 9ktGsSnrA+lXlqiDtUwPt5VM3LXD5ddOiJWyXRxzsLM3qRTN9jxfInjpWtyGiapBHl
-	 7g7IWcJZMaxFI0tiRyxVgNDDqwN/joaXT0szqO/8=
+	b=Cid6RaeM5A72d9Akgmth+/0FEGRPNh+LkhCrimW/HBpQc8sJpwTIdluvxfm1wn751
+	 DPeQdUlKCo9LMlSSzpxU/6EGixTCOTvYetpWRKBHg/BCwh63KDRYLWMMgj2Qqx/1xo
+	 kItyOyX3/4dyI8tvW5G4GQP6Uk9zfuyCnzKqqXFY=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 2D03BF80608; Thu, 17 Dec 2026 23:00:42 +0100 (CET)
+	id CAEDDF8061C; Thu, 17 Dec 2026 23:13:06 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id A5CB4F80600;
-	Thu, 17 Dec 2026 23:00:42 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 7DECEF8060D;
+	Thu, 17 Dec 2026 23:13:06 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 62ACCF805A8; Thu, 17 Dec 2026 23:00:36 +0100 (CET)
+	id 54B33F805A8; Thu, 17 Dec 2026 23:13:02 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797544835;
-	b=Idb4gD7uDjz3jdreDR6F2wPJyOSnkQFoOBs7FtuvSq/Kgx1LQ431H6cqH4Zr/LPmVVxL
-	 04pS0rDgmh1OcAXjQDr87/jcHwAi3vcxN3YzM5IaOtZOmA2ROkW1Y2lh18oOOSNa27Wci
-	 a26ubS0CR81o/QgOhqBtO2uEM0uWsdm+y4/SQ8w1dBV4hN101v9L9LK2gaq762EWVibFC
-	 QWNnM0jq1UftzgP6qi/P1YLK4OMijNbGIrSM/Pfgq5jkQJ8s07yPw4+2Fn7vBOvLqvykm
-	 fKo4jF4ur7DKtDB8yPwNYiRXjGoBPa8lSyaIKy/fmuKKDgaxurcOGPOneCBQqxp0Csw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797545581;
+	b=ed/bnBgmUT0kP//RzGVNA4xik9lh9NMJoNZWmZrOJuxpOsrQ9ofwe70yDg/s/xgvZHVb
+	 tdA9HoX+NpU57y2aRR8SWTLjVMbxV8ebLGfnTzSMPyK8HF2nNusnH4mUYZiuOoSM5jdus
+	 i0FL9YqtOwAT2J+6hSPENCAVeHux2wKa2YPJRbJOdCQvpuFD9VqnDMPseEkpTUrYfrcsZ
+	 uVYhxqtRtfFY5Jc0qcL3qrY8G4mv6TOqDvlYG+z4AV0Ht1VRGG3z/FvWMxVsL8UShFvbs
+	 1rtUWw+sMp7I23/HItllwveJnjPakulvKXAEjKfw2d/FQ1wRa0eoSvSsWZMks82cwYQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797544835;
+	c=relaxed/simple; t=1797545581;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=Z9t+W/x9A7pfOSgCtCZrpTVCNVfeaWuukl49qkXmz3E=;
-	b=qtbh7LmoAnJ3HDnc+UmAMvTEiM+ZshrPyLYlrxxzwBbe8dVLTUqjG88A7XMHku4KjqQa
-	 S6K3OVcd2ucLOK23PgFOmtcMvdxumzIKis76FzY2PNj/5tXFLvU2uo1yeiRzLrLidS2mF
-	 7EQXXqcvRxNjl37Ic0pTjE1K0V4jVy7EE0WOhJBaXJCpNp2EMKjv9c82RD9ayOsvt8cFu
-	 XVnrNLnj6FU9QxBoyFg/a8IjsOig32z4a7ALIsEpOhyVaCB4zMQDMiAtAoSQONJXYsZXM
-	 JKvmi9s7nfc+aUhQgjk1cZhT9Cse1HxBF0XtwgaS2akkiCAV7UGVkMKLZmhMCZJkGVw==
+	bh=54KuXvvzWNPDkrzYUg/MhGz7OQnGxrrEzMwRon3qG8s=;
+	b=NNcv8mMr/JTDHjnzwferUi0Mru6+7LFM9Q+lUyIGjRxCAvXuOiCW6AJF7HsW8ui8xKAp
+	 qCUfOpI3LzqOy0WUGdbGQV2sWYEmyQ9utmx/r180WDKa3ajqnChUPAqKBal15XO6xdHmx
+	 UELAwN3DuykectSuxGLyq4ryWzcCfNASeprfHSQJZIdYhoBO//RxmUZ8+v7O4CPfRnUjT
+	 iPLkmlIjcbzTk5xS/OlKcAYj7MDteZm6q9+fA62lzWsRIIHFCza0LiTLj2h49e5rnayVj
+	 osdgY5auFcOJjdOrmXeIPJfcTUcJpt76phppE/ZG6dz1JZpGvrkMu81fQMuIG/DMtuw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 41412F800E4
-	for <alsa-devel@alsa-project.org>; Thu, 17 Dec 2026 23:00:33 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 41412F800E4
+	by alsa1.perex.cz (Postfix) with ESMTP id 5B18DF800B5
+	for <alsa-devel@alsa-project.org>; Thu, 17 Dec 2026 23:12:59 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5B18DF800B5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-From: GitHub pull_request - edited <github@alsa-project.org>
+From: GitHub pull_request - opened <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18f22980a2380f00-webhooks-bot@alsa-project.org>
-In-Reply-To: <alsa-project/alsa-ucm-conf/pr/826@alsa-project.org>
-References: <alsa-project/alsa-ucm-conf/pr/826@alsa-project.org>
-Subject: ucm2: USB-Audio: add Topping M62 configuration
-Date: Thu, 17 Dec 2026 23:00:36 +0100 (CET)
-Message-ID-Hash: 7B6RLHAVICLOND3BC7LOJ6V7DENV3W2I
-X-Message-ID-Hash: 7B6RLHAVICLOND3BC7LOJ6V7DENV3W2I
+Message-Id: <18f22a2e4e467500-webhooks-bot@alsa-project.org>
+In-Reply-To: <alsa-project/alsa-lib/pr/548@alsa-project.org>
+References: <alsa-project/alsa-lib/pr/548@alsa-project.org>
+Subject: ucm: fix endless loop in uc_mgr_get_ctl_by_name()
+Date: Thu, 17 Dec 2026 23:13:02 +0100 (CET)
+Message-ID-Hash: SUP3YF5M5LCINB4FR625DITBOHIRIUVP
+X-Message-ID-Hash: SUP3YF5M5LCINB4FR625DITBOHIRIUVP
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -83,7 +83,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/7B6RLHAVICLOND3BC7LOJ6V7DENV3W2I/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/SUP3YF5M5LCINB4FR625DITBOHIRIUVP/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -91,38 +91,72 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-ucm-conf pull request #826 was edited from NTMan:
+alsa-project/alsa-lib pull request #548 was opened from hood:
 
-ucm2: USB-Audio: add Topping M62 configuration
+I was reading through the UCM card lookup code and noticed `uc_mgr_get_ctl_by_name()` does `continue` when `uc_mgr_get_ctl_by_card()` fails, without calling `snd_card_next()`. So it retries the same card forever and pins a core.
 
-In Live Streaming and Pro Audio modes, the Topping M62 exposes a
-10-channel playback PCM and a 16-channel capture PCM. The USB
-descriptors specify no channel positions. PipeWire exposes all five
-stereo playback pairs as a single sink and all inputs as a single
-source.
+It's hit when a card listed by `snd_card_next()` can't be opened anymore, e.g. a USB card unplugged right in between, while `${CardNumberByName:}`, `${CardIdByName:}` or `${info-card:}` is being evaluated. The fix just skips the failed card and moves on to the next one.
 
-Use the high byte of bcdDevice to distinguish the three operating
-modes. Split playback into five stereo pairs and capture into two
-mono inputs, AUX, Bluetooth, OTG IN and four stereo loopback pairs.
-In Mobile mode, expose one stereo output and the Recording mix.
-Use the hardware headphone volume and input gains when available.
+I reproduced it with a small harness that fakes card 0 (shows up in `snd_card_next()`, but its ctl open fails): master never returns (~5k `open()`s/s under strace), with this patch it returns NULL right away. Builds clean with `-Wall -W`.
 
-The five playback buses can operate simultaneously, but share a
-single headphone source selector and analogue volume control.
-WirePlumber enables all five devices at startup, so the last
-EnableSequence determines which bus reaches the headphones.
-Changing the default sink afterwards does not trigger any UCM
-sequence. Each sink also maintains its own volume while the
-hardware has only one.
+<details><summary>harness</summary>
 
-To work around this, make the five playback devices mutually
-exclusive when the kernel exposes the headphone source selector
-and route the selected pair to the headphones. This limits HiFi
-to one playback pair at a time. All channels remain available
-through the Direct use case.
+Built against a static libasound so the internal symbol is reachable, with `-Wl,--wrap=open -Wl,--wrap=ioctl`.
 
-Signed-off-by: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
+```c
+/* card 0 shows up in snd_card_next() but opening its ctl fails, like a USB
+ * card unplugged in between; ${CardNumberByName:} must not spin forever */
+#include "ucm_local.h"
+#include <signal.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <stdarg.h>
+#include <sys/ioctl.h>
+#include <sound/asound.h>
+int __real_open(const char *, int, ...);
+int __real_ioctl(int, unsigned long, ...);
+static int fake_fd = -1;
+int __wrap_open(const char *path, int flags, ...) {
+	va_list ap; va_start(ap, flags); int mode = va_arg(ap, int); va_end(ap);
+	if (strcmp(path, "/dev/snd/controlC0") == 0)
+		return fake_fd = __real_open("/dev/null", O_RDONLY);
+	return __real_open(path, flags, mode);
+}
+int __wrap_ioctl(int fd, unsigned long req, ...) {
+	va_list ap; va_start(ap, req); void *arg = va_arg(ap, void *); va_end(ap);
+	if (fd == fake_fd) {
+		if (req == SNDRV_CTL_IOCTL_CARD_INFO) {
+			struct snd_ctl_card_info *i = arg;
+			memset(i, 0, sizeof(*i)); strcpy((char *)i->name, "Gone");
+			return 0;
+		}
+		errno = ENODEV;
+		return -1;
+	}
+	return __real_ioctl(fd, req, arg);
+}
+static void on_alarm(int s) { (void)s; static const char m[] = "HANG: uc_mgr_get_ctl_by_name() did not return in 2s\n"; write(1, m, sizeof(m) - 1); _exit(2); }
+int main(void) {
+	snd_use_case_mgr_t *mgr = calloc(1, sizeof(*mgr));
+	INIT_LIST_HEAD(&mgr->ctl_list);
+	INIT_LIST_HEAD(&mgr->variable_list);
+	snd_lib_error_set_handler(NULL);
+	signal(SIGALRM, on_alarm);
+	alarm(2);
+	struct ctl_list *l = uc_mgr_get_ctl_by_name(mgr, "Gone", 0);
+	alarm(0);
+	printf("uc_mgr_get_ctl_by_name returned %p\n", (void *)l);
+	return 0;
+}
+```
 
-Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/826
-Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/826.patch
-Repository URL: https://github.com/alsa-project/alsa-ucm-conf
+```
+master:     HANG: uc_mgr_get_ctl_by_name() did not return in 2s
+this PR:    uc_mgr_get_ctl_by_name returned (nil)
+```
+
+</details>
+
+Request URL   : https://github.com/alsa-project/alsa-lib/pull/548
+Patch URL     : https://github.com/alsa-project/alsa-lib/pull/548.patch
+Repository URL: https://github.com/alsa-project/alsa-lib
