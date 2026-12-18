@@ -2,126 +2,176 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5E5606A67A
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:07:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4B3606E123
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=LK+0CKVO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+pKvC4Q
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=kG1L+H4b;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=i7dTjHv9
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id CDF8760998;
-	Mon, 21 Dec 2026 19:07:25 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz CDF8760998
+	by alsa0.perex.cz (Postfix) with ESMTPS id 40B31609B0;
+	Mon, 21 Dec 2026 19:07:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 40B31609B0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876455;
-	bh=YKCxwrj5AmT4P3i/uOk0L90+S/lr4WbvG58+MeylhKU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=LK+0CKVOPS5m8z/7YOaqNeBsKeioZNSCWjdQ+Mgf2LNzEcSee5h7h+4enFGk7Coo0
-	 JvN2W3ErPZbcG5EHu2ADFvJjpHiNiBpxZrPzHtnuP4qAjA0XfBs+zarY8DjXGifxsu
-	 0NMcaHf705w096IKh+xLTqxxqBtlgUz1m6ft7/oA=
+	s=default; t=1797876476;
+	bh=2EzIkYGnKmk1pmEouWrFEF04NV8dO40epd8EnN7afkE=;
+	h=From:To:CC:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
+	 List-Post:List-Subscribe:List-Unsubscribe:From;
+	b=kG1L+H4bNmkxUDOAPvRBDfGr+lZ01OaRsRvRLp9wMhn/cazv5mUx0XWPjx8NKKWgX
+	 t73Qu7PQzgeuJPaOI9EbDJvUFRcBLygg6x+V1BVk1l7e6GANnZeNOC86x66znObEAI
+	 nHYA+iz88kKtzJId3YVO/7iIQ/VgmbkLA3rCoIow=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id AA52EF89DCB; Mon, 21 Dec 2026 18:50:52 +0100 (CET)
+	id D8180F89741; Mon, 21 Dec 2026 18:52:38 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id A933DF89DCC;
-	Mon, 21 Dec 2026 18:50:51 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 1A697F89734;
+	Mon, 21 Dec 2026 18:52:38 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 80226F898F7; Mon, 21 Dec 2026 18:50:42 +0100 (CET)
+	id 5321DF80538; Fri, 18 Dec 2026 09:39:25 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875441;
-	b=PZWFR0ZS5U4AWJJetRw7dXtUcBgvwxBmgWVEHCXbBjggzjGxE2W9UUHyivgOZIYVmsAg
-	 q5+DcKo8MAyNNcIil7vVxJ2rgAq3IQoGameeBPVpHTh33ZghlK5qRwfc/9zrYyKWqMXWD
-	 pSF79nr/gDiFPpE4HGRW+kXDce3hY6JmnZOnIOWXg+Nr+sE4Sdq5c+lu0aVks2upMVDWu
-	 OJVc+Kh2pvDcVIsZxviktYYtBWBvfvxJywFOIUxcaLPemkl/qaEndIAOEOOMk1KYSBxUB
-	 Tc7DhpvGjOB3ON0ftkK1eI1DqXZEYDI95MWGUVu+L9YAaTySMkaKf1hcTMMVtFy66Mg==
-ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875441;
-	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=YKCxwrj5AmT4P3i/uOk0L90+S/lr4WbvG58+MeylhKU=;
-	b=e+tUAOMHLBzwx1nQlTwvdAbmA4d65QTiscCzCfBVhIItOXFgMHV4xI1KQbJZ1syC4SZg
-	 cerWQ1qwvLXD46stMgURqUceGJaU79PpcoCliLB7UVOFLANmTG7UffGL6BnW8liVQz0ET
-	 gRcgspZKReQ8lgC4x6E8JJ5/+3jgYPjeJ3Cy1gjCLIFYnhxFaurH1NB70L10MvyBXodXg
-	 BH/v2/EN+G1WGI/5jVzxRDOhZY/Y21i5oNy9iKup50zJghIcnibg0HtEtkhAilBO8agej
-	 9+jmTS51RzEbA5wayl5LZmFeKI4BM1F/zbxvG4+65GpDj5gBVdQnJuNZEE5RDmSoOhA==
-ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=W+pKvC4Q;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
-	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id F14D2F8978B
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:50:39 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz F14D2F8978B
 Authentication-Results: alsa1.perex.cz;
-	dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=W+pKvC4Q
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 01CBA62810;
-	Mon, 21 Dec 2026 17:50:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BE31F000D9;
-	Mon, 21 Dec 2026 17:50:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875438;
-	bh=1Kv9fMTNknQKScQKk1sSNAamVQuOysK8eY60KWnPSkE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W+pKvC4QFIqDW5AS5Vj0+LmV/vEYuPiw34rOeU7BjUHY9OS8OdqnuIssGuHTsN+TU
-	 CY5B9/TJ9i70zgnT9eD/jL4RjUhCW3Zp5I5PLZOl5+CUirGLTQIzrEL2mz/ENH6A/D
-	 eBefHujCKviGmGTINDM6Quot+bfqgZLayFZUj0DHbbm3AI66XgM2iHiVSDmDG0E3Yg
-	 7pEYybb7DXkD1MZazpajv67HcKf72wJVbzut4Ynk+bAzESpZIwbwCxtA2nLc2k00ZU
-	 BmdNhp+G60qqw61n5eXATmyY9Q6ROs26IRbF+6nYQ0Py18n7ufpRWMfm+78K1j4GPh
-	 +PwgXiW09fVaQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Roman Popov <ptrnt@ntdv.me>,
-	Takashi Iwai <tiwai@suse.de>,
-	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for HP ProBook
- 455 G8 mute LED
-Date: Mon, 21 Dec 2026 12:08:56 -0500
-Message-ID: <20261221171316.1184659-1221-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+ arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.50
+ARC-Seal: i=2; d=alsa-project.org; s=arc; a=rsa-sha256; cv=pass; t=1797583164;
+	b=ekcoxWF3wvfETQGRI7c1sDX1IH4T7RO6+3TaJocWZ/6NeotNor5slMFPzAGcUyDM8u4P
+	 zOkN7ATCSwXISA2u6ZM9TAOJca95SS6DNVIcb2RKuXNH0cScqUwDo4OVXcV8MNmJKV1Mn
+	 7xoXLUpnI5x92L6Mar/faGXOyzfsm0qUt7bw84YoSSYcoIvblAfEA4SSiGBwhjKg8qnOX
+	 NKQ1/rfECYpe2xQSdZysaswoVWvkzhZc1LPUh8X2SQ+98ChsDI2EvpRqU+OidBHN6e+7E
+	 HN8kACIBgjFk7hqFkKqmg19wloAuRQQ1XapYucvTb0QslptIjZnrKC5IfYwSXX8bTvA==
+ARC-Message-Signature: i=2; d=alsa-project.org; s=arc; a=rsa-sha256;
+	c=relaxed/simple; t=1797583164;
+	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=2EzIkYGnKmk1pmEouWrFEF04NV8dO40epd8EnN7afkE=;
+	b=Obx6iCa/BzTde/ffCVYCucFTMweBKogfwjC0vZreuGu2Ae2XZBzwyzeXGaL38EgRsR5K
+	 mxqHfAgRwQcX4mdLSEjcVLQHndBAmycbrM+cv4kIp8fWeGzhurDBgAYgRWqjDlSpoq2K7
+	 3RLvISrZiRZQDWzXSPqrvWbHpYvNS8QzzMkTgd+8tQj801mdVoYBP+wSf01itwHbue2Ga
+	 8L1YzhTRV+Tb2ykCcxa0S3oFkZREJkGPgqcPWXiPlimuE8NEs8SvT6DLJgj13z3uxScak
+	 p0W/A+sAXuNggvmUKBuRdb6Ai7V1sJFASPWH0AQ5ZhY8w2Jg7/Ex36whtTHdgqkSI5g==
+ARC-Authentication-Results: i=2; alsa1.perex.cz;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256
+ header.s=selector1 header.b=i7dTjHv9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.50
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012050.outbound.protection.outlook.com [52.101.48.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits)
+ server-digest SHA256)
+	(No client certificate requested)
+	by alsa1.perex.cz (Postfix) with ESMTPS id 4CC30F8016D;
+	Fri, 18 Dec 2026 09:39:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4CC30F8016D
+Authentication-Results: alsa1.perex.cz;
+	dkim=pass (1024-bit key,
+ unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256
+ header.s=selector1 header.b=i7dTjHv9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jQ+jjRhlXUIAAID29N/+2K7ywfS4JlpUIhh++lGOthcdjoVdrgYtarn7pbOAKb9s9GdutWizKU7DcGj+6gZWjsolxkM8qETZhclO14o2e2V4eTPAzpaOY7iVwZhzIJuo40MEWlqlRu2016ZuOxV7aWpfwYpEA1BpXEMTtXChCHekuY1hqUw2m4s4LBepK3a9luSZpbL1H/C81is4OmCGvEe4wKOQA50xGLEpgevttKVkyPvwDjo21AX33NS0gil2xvgS8fHyosSEU2Z2ttSQ6Gx60pMqU9N/mYIuMcb5H/x2aVh4KVgwS2mZAtuy05vGYV2+Ff6417AxqJMxbPd8MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pgUnkVtjK2WUn7RQ5KrF6pSjyi8EmNXXO/xwu6SxFM0=;
+ b=XIISiWJ4rEsUaDnnj1IzpMf9l8yTcdcHZEQT3Q9FNfNXIgnMbvl3Qj2WGyYvPvdNtABAR39yoSOlRci3O4edbtRDiiZWofQti0/Rm63cwIxBHFQL9qmykRwzhadyyY+Vl4MRUa2s2OGBo9T5KqPyccqio9omrGp2Z5/EqizYLNM7NKv/CIi/H/HTIMEK323NXdDLJu/lEVjQQi5rNx1nuDvKkXDTUuGB4M4xW54hxcz+LGo+K7PdEE9Rl7aPzfhVrCk7qMDERK7hZw+8ORIIf1N3nHREeE9rodCgaLPuI62Hjiy4xMfeRM1OGZPaS1qQocgzGy4KA0GdK2qq2D8TDA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pgUnkVtjK2WUn7RQ5KrF6pSjyi8EmNXXO/xwu6SxFM0=;
+ b=i7dTjHv9K9xHt3ez2Vt7kMjf1RxspcZ/MeElzQZP4ECMy9GT+XzqSPppccdmoOQIW9Q4XMLJHFYHOuZMgs7nHkuARApZvmrJgy5p2DwCHd7QDS15dlg7mhC/gJmyguSuUnyhbqby+Q+MUTLtqicBgx6V1I8+H2QYH4kZkxJCS1k=
+Received: from CH0PR13CA0035.namprd13.prod.outlook.com (2603:10b6:610:b2::10)
+ by DM4PR12MB6543.namprd12.prod.outlook.com (2603:10b6:8:8c::6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.9; Fri, 18 Dec 2026 08:39:14 +0000
+Received: from DSM2EPF0000000F.namprd02.prod.outlook.com
+ (2603:10b6:610:b2:cafe::62) by CH0PR13CA0035.outlook.office365.com
+ (2603:10b6:610:b2::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Fri, 18
+ Dec 2026 08:39:14 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ DSM2EPF0000000F.mail.protection.outlook.com (10.167.23.9) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 08:39:14 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 02:39:13 -0600
+Received: from sof-build.amd.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 18 Dec 2026 02:39:09 -0600
+From: <sravisar@amd.com>
+To: <broonie@kernel.org>
+CC: <alsa-devel@alsa-project.org>, <lgirdwood@gmail.com>, <perex@perex.cz>,
+	<tiwai@suse.com>, <yung-chuan.liao@linux.intel.com>,
+	<Basavaraj.Hiregoudar@amd.com>, <Sunil-kumar.Dommati@amd.com>,
+	<venkataprasad.potturu@amd.com>, <Syed.SabaKareem@amd.com>,
+	<Mario.Limonciello@amd.com>, <Richard.Gong@amd.com>,
+	<Vijendar.Mukunda@amd.com>, <linux-sound@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <sound-open-firmware@alsa-project.org>, "Siva
+ Subramanian Ravi Saravanan" <sravisar@amd.com>
+Subject: [PATCH v2 0/2] ASoC: amd: add RT721 SoundWire support
+Date: Fri, 18 Dec 2026 14:08:51 +0530
+Message-ID: <20261218083903.776845-1-sravisar@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: RAOAVQQYT5TM3ALE7OYP6PHKAXPFABYF
-X-Message-ID-Hash: RAOAVQQYT5TM3ALE7OYP6PHKAXPFABYF
-X-MailFrom: sashal@kernel.org
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DSM2EPF0000000F:EE_|DM4PR12MB6543:EE_
+X-MS-Office365-Filtering-Correlation-Id: dc4835ed-503b-48d5-754b-08df5ce26596
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: 
+	BCL:0;ARA:13230040|1800799024|376014|82310400026|23010399003|36860700016|261009223027099003|18002099003|56012099006|261102123227099003|261021121427099003|10067099003|11063799006;
+X-Microsoft-Antispam-Message-Info: 
+	6Xx7Qp+LR0FB0PF0c9gV9Nuw/LBFA687sU3XWgi1fAtXQB6ofeb1CqBN82li+E4wwVOq5Wbnqy+09vGkjZ4ZLDuSom0BvleTl/V5J8JAmNePuHe6N5w3rx1THjK+2c9/Z3mV0DuCS7kvSrceOGuKt99NPikSJHk0pryaLcnREXuvcwUexXnhK0fy4oxWOQnTETcYWdEF9irxB1DASEh5W0ta8WPLbRtsxhTq7duKmLWwaJ8xWnA3Z3/cMLZ0B6SZPxE93huZsDdeja07pjvQiqlMM2vGVZNM2bBDOo0puxiRqJVrTFvL+gL6gXUGSj9uYjhgTOWJTmvjflUQ14P1VYl7Teqt4BflfZ5TPcV8TWCiK7fM0dSgJBulv3M9k60i2N+136abjlPGSCJTHhL0wpixQCKMFNDYdw1A8BLfF8Q/Ii4+aj8y+kH1LQUlJ6TE41YEweIjTjc/n6XGKNXJa8WM/EPs+01ohkKnBrj7IAgC9lCvBr0t8o7lP1m3XbNPn3+z/lYjFf78hERqUDM3A4Kp1jb2r9Hj2Ga/0Fz/xSotSyu9PZUv2Y1x0N+Boa/bSvhB3aiHNOfkQ+Tac0ce5tgWpVci84S5APRIhxnlfOUfNKRVWggUMjkJiKdfnxwone+dl3djNPmwkiUjd0xSmHE/xsEHT14dHQaMmfgl1B8JUWJlTXvABkhrIDkfotEsbQRpXXEpZfPGW5L1G/VkPQ==
+X-Forefront-Antispam-Report: 
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(376014)(82310400026)(23010399003)(36860700016)(261009223027099003)(18002099003)(56012099006)(261102123227099003)(261021121427099003)(10067099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 
+	d1/r5G8CIgU6vVwhI8yPUZgiak6beqDNgTuP+Ei5AaFD1OjpgWpxdTawpInBTyJ61sqVW8Mq2Yeo2u+Hx5BOUElzuicyep60Dl7h4Nm4cxQO3fUMWdwQC1YVU49uPTZNQdPUxrPhVh48o1kA3uX3FjYmp9SH53KSVDuPBtpWF9hOFMr0R9KmvXOfMexXD9CZnYKgZzPtSOwMEvDDQ5qM3Ow3i3eHywZOEO8pT5oUCiilnfp6nqrS0IWSK8Mglrn687PKNCPAgi6nbIfaDrIhUctMnqz8ppu+myM/XRNYxARJ3j5hoV54u3BaluVSt+1uOa9uK3nByKKPVfnAmoNY+ex78hJ2A69V6euq+3xc8ylBcXNq0JiS9TGee5Td4E23RDWQ1SScwo1QgjnDj9FuBi1oplCNYYMw82MmKTenthFLTyNZ3I2tYP0y+sglfbEz
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:39:14.5866
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 
+ dc4835ed-503b-48d5-754b-08df5ce26596
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: 
+ TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: 
+	DSM2EPF0000000F.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6543
+X-MailFrom: SivaSubramanian.RaviSaravanan@amd.com
+X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
- header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
- nonmember-moderation; administrivia; implicit-dest; max-recipients; max-size;
- news-moderation; no-subject; digests; suspicious-header
+ header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
+Message-ID-Hash: 6DYE5FRIZ6YEYC3TYOTKLNVMLXEJY7QL
+X-Message-ID-Hash: 6DYE5FRIZ6YEYC3TYOTKLNVMLXEJY7QL
+X-Mailman-Approved-At: Mon, 21 Dec 2026 17:52:33 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/RAOAVQQYT5TM3ALE7OYP6PHKAXPFABYF/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6DYE5FRIZ6YEYC3TYOTKLNVMLXEJY7QL/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,288 +179,29 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Roman Popov <ptrnt@ntdv.me>
+From: Siva Subramanian Ravi Saravanan <sravisar@amd.com>
 
-[ Upstream commit e30e5c4df9f941079acbb8e1450c0b607cb8c507 ]
+This series adds RT721 SDCA codec support for AMD ACP SoundWire
+machine drivers.
 
-The F5/F8 mute-LED keycap indicators do not light up on this model
-(SSID 103c:8a91) because it is missing from the
-ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF quirk table, even though sibling
-ProBook/EliteBook models (G6 through G11) already use it.
+Patch 1 adds an ACP6.3 machine entry for platforms with a single RT721
+codec on SoundWire link 0.
+Patch 2 selects the RT721 codec driver for the SOF SoundWire machine.
 
-Signed-off-by: Roman Popov <ptrnt@ntdv.me>
-Link: https://patch.msgid.link/20261209141402.46797-1-ptrnt@ntdv.me
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+Changes since v1:
+- Patch 1: select the RT721 codec driver for the legacy SoundWire
+  machine driver so it is built.
+- Add patch 2 to select the RT721 codec driver for the SOF SoundWire
+  machine driver.
 
-LLM Generated explanations, may be completely bogus:
+Siva Subramanian Ravi Saravanan (2):
+  ASoC: amd: acp63: add RT721 SoundWire machine
+  ASoC: amd: acp: select RT721 SDCA codec for SOF SoundWire machine
 
-The HP ProBook 455 G8 mute and mic-mute keycap LEDs stay dark because
-PCI subsystem ID `103c:8a91` is missing from the Realtek quirk table.
-This tree is Linux 7.3.6 (`v7.3.6`, 23 Nov 2026). The existing
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF` fixup is already in that
-release, and the one-line table entry applies between the neighboring
-`0x8a78` and `0x8aa0` entries.
+ sound/soc/amd/acp/Kconfig                |  2 ++
+ sound/soc/amd/acp/amd-acp63-acpi-match.c | 44 ++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+)
 
-## Phase 1: Commit message forensics
-
-**Step 1.1.** Record: [ALSA hda/realtek] [Add] [one `SND_PCI_QUIRK` so
-HP ProBook 455 G8 (`103c:8a91`) uses
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF`].
-
-**Step 1.2.** Record: No `Fixes:`, `Reported-by:`, `Tested-by:`,
-`Reviewed-by:`, `Acked-by:`, or `Cc: stable`. Tags that are part of the
-patch itself:
-- `Signed-off-by: Roman Popov <ptrnt@ntdv.me>` (author)
-- `Link: https://patch.msgid.link/20261209141402.46797-1-ptrnt@ntdv.me`
-- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer, who
-  committed upstream `e30e5c4df9f941079acbb8e1450c0b607cb8c507` on 9 Dec
-  2026)
-
-**Step 1.3.** Record: On this laptop the F5/F8 mute-LED keycaps never
-light. The author attributes that to the missing SSID. No stack trace,
-oops, or version range is given. Upstream is not an ancestor of
-`v7.3.6`.
-
-**Step 1.4.** Record: This is not a disguised fix. The subject is an
-explicit hardware-quirk addition.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, +1 line,
-inside `alc269_fixup_tbl[]`. Single-file quirk entry. No function body
-changes.
-
-**Step 2.2.** Record: Before, SSID `103c:8a91` does not match
-`alc269_fixup_tbl[]`, so probe falls through to the HP vendor entry
-`ALC269_FIXUP_HP_MUTE_LED` (DMI `HP_Mute_LED_%d_%x` only). After,
-`snd_hda_pick_fixup()` matches this PCI SSID and selects
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF`. That runs only at codec pre-
-probe on this machine. `snd_hda_pick_fixup()` returns immediately once
-`fixup_id` is set, so the vendor fallback is not also applied.
-
-**Step 2.3.** Record: [Hardware quirk] The fixup, already implemented as
-`alc236_fixup_hp_mute_led_micmute_vref()`, drives the speaker mute LED
-from coefficient `0x34` bit 5 and the mic-mute LED by VREF on nid
-`0x1a`. The new line only points this SSID at that existing action.
-
-**Step 2.4.** Record: The change is one table row using an existing
-enum. It cannot affect any other PCI ID. Same-generation ProBook 440/450
-G8 entries in this file use `ALC236_FIXUP_HP_GPIO_LED` instead, while
-ProBook 455 G10 (`103c:8b65`), the G6/G7 ProBooks, and the G11
-ProBook/EliteBook entries use this VREF fixup. The 455 G8 author chose
-the VREF fixup used by the 455 line. A wrong LED method would affect
-only this SSID, whose LEDs already do not work. Takashi Iwai applied the
-v1 patch the same day.
-
-## Phase 3: Git history
-
-**Step 3.1.** Record: There is no buggy line to blame. The gap is a
-missing row. `ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF` was introduced by
-`75b62ab65d271` (16 Apr 2021, “fix mute/micmute LEDs for HP ProBook 445
-G7”), and that commit is an ancestor of `v7.3.6`. The surrounding
-`0x8a78` / `0x8aa0` rows are already in `v7.3.6`.
-
-**Step 3.2.** Record: No `Fixes:` tag. The missing entry was never added
-for this 2021-era laptop. Not applicable beyond that.
-
-**Step 3.3.** Record: Recent history of `alc269.c` is a long series of
-independent one-line laptop quirks. This patch is standalone. Its
-submitted context is exactly the `0x8a76`–`0x8aa8` block, which is
-unchanged in `v7.3.6`.
-
-**Step 3.4.** Record: Roman Popov has this one change in this file.
-Takashi Iwai is the HD-audio maintainer and both reviewed and committed
-it.
-
-**Step 3.5.** Record: No prerequisite commit. The enum, the function,
-and the fixup-table slot all exist in `v7.3.6`. `git grep` of `v7.3.6`
-shows no `103c:8a91` quirk in this driver.
-
-## Phase 4: Mailing list
-
-**Step 4.1.** Record: `b4 dig` found a single revision, v1, at
-https://patch.msgid.link/20261209141402.46797-1-ptrnt@ntdv.me (9 Dec
-2026). Takashi Iwai replied “Applied now. Thanks.” No NAK, no requested
-changes, no stable nomination in the thread.
-
-**Step 4.2.** Record: Recipients were `linux-sound@vger.kernel.org`,
-Jaroslav Kysela, Takashi Iwai, and `linux-kernel@vger.kernel.org`. The
-subsystem maintainer applied it.
-
-**Step 4.3.** Record: There is no separate bugzilla or syzbot report.
-The report is the author’s description of dead F5/F8 LEDs on SSID
-`103c:8a91`. The thread does not include a separate `Tested-by`.
-
-**Step 4.4.** Record: Not a series. One patch, one file, one line.
-
-**Step 4.5.** Record: A subject search on `lore.kernel.org/stable` for
-“HP ProBook 455 G8” returned no messages.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: No function was added or edited. The only modified
-object is `alc269_fixup_tbl[]`. The selected callback is
-`alc236_fixup_hp_mute_led_micmute_vref()`.
-
-**Step 5.2.** Record: `alc269_probe()` calls `snd_hda_pick_fixup()` with
-`alc269_fixup_tbl`, then `snd_hda_apply_fixup(...,
-HDA_FIXUP_ACT_PRE_PROBE)`. That runs when the Realtek HDA codec is
-probed, which is normal boot on this laptop.
-
-**Step 5.3.** Record: The callback calls
-`alc236_fixup_hp_mute_led_coefbit()` (mute LED classdev, coefficient
-`0x34` bit 5) and `alc236_fixup_hp_micmute_led_vref()`
-(`cap_mute_led_nid = 0x1a`, mic-mute LED classdev, `led_power_filter`).
-
-**Step 5.4.** Record: Reachable only for PCI subsystem ID `103c:8a91`
-during codec probe. Users of that ProBook hit it on every boot. It is
-not a general syscall path.
-
-**Step 5.5.** Record: The same fixup is already bound to many HP SSIDs
-in this file, including ProBook 430/440 G6, 435/445 G7, ProBook 455 G10,
-and several G11 models. The pattern is the standard mute-LED quirk, not
-a new mechanism.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`; `Makefile` is `VERSION 7, PATCHLEVEL 3,
-SUBLEVEL 6`. On tag `v7.3.6`, `sound/hda/codecs/realtek/alc269.c`
-exists, `ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF` is implemented, and
-`103c:8a91` is absent. The behavior this commit fixes is present in this
-tree.
-
-**Step 6.2.** Record: Clean apply. In `v7.3.6` the lines for `0x8a78`
-(HP Dev One) and `0x8aa0` (ProBook 440 G9) are adjacent at lines
-7717–7718, which is the insertion point in the submitted patch. The
-fixup function body matches upstream.
-
-**Step 6.3.** Record: No other quirk for `103c:8a91` exists under
-`sound/` on `v7.3.6`. Nothing else in this driver already covers that
-SSID.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: [sound / HD-audio Realtek codec] [IMPORTANT for
-owners of this laptop, peripheral for everyone else].
-
-**Step 7.2.** Record: `alc269.c` is actively maintained; the recent
-history is mostly per-model LED and pin quirks. The fixup itself has
-been in tree since 2021.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and machine-specific. Only HP
-ProBook 455 G8 with subsystem ID `103c:8a91`.
-
-**Step 8.2.** Record: Every boot on that laptop. The LEDs stay off for
-the life of the session. An unprivileged user cannot trigger anything
-beyond owning the machine. This is not a security boundary bug.
-
-**Step 8.3.** Record: [Mute and mic-mute keycap LEDs do not track mute
-state] [Severity LOW as a crash/corruption issue, and explicitly a
-hardware quirk in `Documentation/process/stable-kernel-rules.rst`].
-Audio playback itself is not what the commit claims to fix.
-
-**Step 8.4.** Record: Benefit is real for owners of this laptop and
-matches the usual stable quirk class. Risk is one table row, an existing
-callback, and a single SSID. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: dead mute LEDs on a shipping laptop; one line;
-existing fixup present since 2021 and present in `v7.3.6`; maintainer
-applied it; stable rules list hardware quirks; no other machine is
-affected; the patch context matches this tree. Against: no separate
-`Tested-by`, and several other G8 ProBooks use the GPIO LED fixup rather
-than VREF. That concern stays inside one SSID whose LEDs already fail,
-and the 455 G10 entry in this same table uses VREF. Unresolved: the mail
-thread does not include a post-patch “LEDs now light” sentence beyond
-the author’s report and the maintainer applying it.
-
-**Step 9.2.**
-1. Obviously correct and tested: PASS. One existing quirk ID, applied by
-   the HD-audio maintainer; the author reported the failure on this
-   SSID.
-2. Fixes a real bug that affects users: PASS. Keycap mute LEDs do not
-   work on this model.
-3. Important issue: PASS as a hardware quirk, which stable rules list
-   alongside oopses and build errors. It is not a crash or data
-   corruption.
-4. Small and contained: PASS. One line, one file.
-5. No new features or APIs: PASS. No new callback, ioctl, or module
-   parameter.
-6. Applies to this tree: PASS. Fixup and insertion point are both in
-   `v7.3.6`.
-
-**Step 9.3.** Record: Audio codec hardware quirk (`SND_PCI_QUIRK` for an
-existing driver and an existing fixup). That category is stable
-material.
-
-**Step 9.4.** Backport it to this 7.3.6 tree. The SSID is missing here,
-the callback it needs is already here, and the change cannot reach any
-other machine.
-
-Verification:
-- [Phase 1] Parsed the message: no `Fixes:`/`Reported-by:`/`Tested-by:`;
-  author Roman Popov; maintainer SOB Takashi Iwai; link to msgid
-  `20261209141402.46797-1-ptrnt@ntdv.me`.
-- [Phase 1] Body describes dead F5/F8 LEDs on SSID `103c:8a91`.
-- [Phase 2] Upstream `e30e5c4df9f9` and the submitted diff add exactly
-  one `SND_PCI_QUIRK(0x103c, 0x8a91, "HP ProBook 455 G8",
-  ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF)` in `alc269_fixup_tbl[]`.
-- [Phase 2] Read `alc236_fixup_hp_mute_led_micmute_vref()`: coef mute
-  LED plus VREF mic-mute on nid `0x1a`. Read `snd_hda_pick_fixup()`: a
-  PCI SSID hit sets `fixup_id` and later calls return without applying
-  the HP vendor fallback.
-- [Phase 3] `75b62ab65d271` is an ancestor of `v7.3.6`. `git grep` on
-  `v7.3.6` shows the fixup symbol and no `0x8a91` quirk. `git merge-base
-  --is-ancestor e30e5c4df9f9 v7.3.6` is false.
-- [Phase 3] `git log --oneline --author='Roman Popov' --
-  sound/hda/codecs/realtek/alc269.c` shows this change only.
-- [Phase 4] `b4 dig -c e30e5c4df9f9`, `-a`, and `-w`: one revision;
-  To/Cc include linux-sound, Kysela, and Iwai. mbox reply is “Applied
-  now. Thanks.”
-- [Phase 4] Stable lore query `b:"HP ProBook 455 G8"` returned no
-  entries.
-- [Phase 5] Caller is `alc269_probe()` at the `snd_hda_pick_fixup(codec,
-  alc269_fixup_models, alc269_fixup_tbl, alc269_fixups)` call, then
-  `snd_hda_apply_fixup(..., HDA_FIXUP_ACT_PRE_PROBE)`.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `7.3.6`. On `v7.3.6`, `0x8a78` and `0x8aa0` are adjacent. The fixup
-  function text matches.
-- [Phase 6] `git grep 0x89e9 v7.3.6 --
-  sound/hda/codecs/realtek/alc269.c` is empty; that later row is outside
-  the submitted 3-line context, so it does not block applying this
-  patch.
-- [Phase 7] File path is the Realtek HDA codec quirk table; recent `git
-  log` on that file is other laptop quirks.
-- [Phase 8] Failure mode verified from the commit text and from the
-  vendor fallback `ALC269_FIXUP_HP_MUTE_LED`, which only honors a DMI
-  mute-LED string and does not install the mic-mute VREF hook.
-- UNVERIFIED: No independent confirmation in the mail thread that the
-  LEDs were observed working after the patch, beyond the author
-  reporting the bug and the maintainer applying the quirk.
-
-**YES**
-
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index d88d1a20227b2..9f42aa1361071 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7929,6 +7929,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8a76, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a77, "HP ProBook 450 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a78, "HP Dev One", ALC285_FIXUP_HP_LIMIT_INT_MIC_BOOST),
-+	SND_PCI_QUIRK(0x103c, 0x8a91, "HP ProBook 455 G8", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
- 	SND_PCI_QUIRK(0x103c, 0x8aa0, "HP ProBook 440 G9 (MB 8A9E)", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8aa3, "HP ProBook 450 G9 (MB 8AA1)", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8aa8, "HP EliteBook 640 G9 (MB 8AA6)", ALC236_FIXUP_HP_GPIO_LED),
 -- 
-2.53.0
+2.43.0
 
