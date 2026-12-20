@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC11F606A32D
-	for <alsa-devel@archiver.kernel.org>; Fri, 18 Dec 2026 21:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A90E4606A31A
+	for <alsa-devel@archiver.kernel.org>; Sun, 20 Dec 2026 10:08:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=WLIQJ9zl
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=r5w0OwRM
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 870DF601FA;
-	Fri, 18 Dec 2026 22:27:35 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 870DF601FA
+	by alsa0.perex.cz (Postfix) with ESMTPS id 4553F601F1;
+	Sun, 20 Dec 2026 11:07:48 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4553F601F1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797629265;
-	bh=SiFvfz/ZToW3zwyjlrp3sLSmTaKBoLF9Q5LF02/TJeY=;
+	s=default; t=1797761278;
+	bh=Cut6P+lXw4GKRLGdyZB9CpBgPkNuB+pUtLYmR+Ez56I=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=WLIQJ9zlVH9Tk8BY4It8fxV7mZ4m/ly/mQjyLa1TlMMp1FuZGF1w5ZqvKa5TxBDm9
-	 XwZAmTGQtE1CzTNyuFalD4FJWa5HAK0hzDpK7kwi+GF62FRU23rXy9DhaBXeeBPQRV
-	 8D1TlcBCZJaeKw7gVBYWHyWkUaaSGhaTgOvw55TQ=
+	b=r5w0OwRMtaIapCGniqyoVdOqk80TP2ZTrWaH43Sby9H6Jt5AqdrBqYScZDqG+GqwU
+	 C/8B9zWJD9ykBfEW/usHwbCkPt1zcE2YDVza0s/ufzM3/l/9yYVaawwTLXRn9UNBf3
+	 SN2GH22jrnCzekHJbo6G+6Rr5JrAyU/QXO706GNg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5008FF80624; Fri, 18 Dec 2026 22:27:11 +0100 (CET)
+	id E117BF8061C; Sun, 20 Dec 2026 11:07:24 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id E05F2F80621;
-	Fri, 18 Dec 2026 22:27:10 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 8E239F80620;
+	Sun, 20 Dec 2026 11:07:24 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D9D19F80538; Fri, 18 Dec 2026 22:27:05 +0100 (CET)
+	id D6B35F80557; Sun, 20 Dec 2026 11:07:18 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,41 +37,41 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797629225;
-	b=qWSRGVyn6UhBaSfQo/GFCma46lN756E0EBNxm5PKLQ+UhcvHRQEBMLaDqWVfttCxfA2a
-	 J+wCO+W+1A/KGfnylMIEODfycXGSmiPt8TgZ510VHeMJh8c9G2/XD1DRHKuK8Tb4KaQcT
-	 zeJjCnf0LmaIMGRybSWZrFZDbBxJSOIluhAbrpnxCM3qpn6YpeMU33YrxTug+ITx+s13i
-	 GDJhj4eyimZ3pGCTx7qqZIE53gr/cwMa5eDd89nwPmzryckGeetrhQtKU/2w1vRSFMFgA
-	 xNMKGNldyI3roRs6M4xteU7PSCmcwJ/FipXt4Tbwr6Js1jrA3UF+W9+YWYDz4yL25bQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797761238;
+	b=e6lKR1YbKogWsmbtJs7v3br9RHnAD98o/jQnW6y3Sr6JKuNjyxcNLn69kfwOWCd5ESFy
+	 DqT7l12relSOR+Aobv+7mHdRK+bJs2bTVXWWL40xE+e+zHrPDet4wF2j2bkLkyrXnwKbb
+	 imnLpjSSVd5tVxFZw8bCTnGtBAeFR24HtnLKliAOuj4JALcMKvadjhbMF5a7vXQshgs1U
+	 lezxmMEIrsf5xZV9fEuUfhQT7q2SCnvCYAJQiKtEn/D5p1oB68R44xyEdQTOGXfx5oLhU
+	 Io7FfwAwuRiwGJfOWi+iL7Dhb2ZfsnYCq1O1UBZH5hnp9VeFQiZgZSJ6fXvWbEpz5Tg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797629225;
+	c=relaxed/simple; t=1797761238;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=SiFvfz/ZToW3zwyjlrp3sLSmTaKBoLF9Q5LF02/TJeY=;
-	b=SbMj7WaA3tk+wCmaCdJ5el67qOHaaLGDv0pVuLzA4zyxuWBpnWXKFERhNcpCpHzFq26C
-	 o0l7Wwxc/zVvF9uM36l45Ihd/x/aowQb2OnohCOlsMf/U3fF0PBTQmXvRUQw9WniWqP41
-	 QSbarCTVTqs5nreudrcE3KJuo8tV1BLATc9+LCvIukqh4VOyb1W6WO755pcA3VXOVZNgZ
-	 PuxreDoTfikh2b4wqwIc2XW0N49mJysGod3d7iGsqbhKR9+hPd+letznk4qv5Wm4RjSR+
-	 gi/yPq9EaAYM1IfVs3e86FzE7WXO12qIGPfGSQJ3+FisL5sKDO9nduzhInMsxOPBbGA==
+	bh=Cut6P+lXw4GKRLGdyZB9CpBgPkNuB+pUtLYmR+Ez56I=;
+	b=pv5yXD/Xrh+x/lJimA7q7HCE51uUnCQTEwn+A7JG/Wmo/4Jx94RkLbWIxFX6idHpsKHd
+	 8PE6LZUXRaKO0XpcWNDaqDXeE/Hcz9JsQKKkcox17S1XnUIF8yqhrIgZzgYQl7YM8ydj7
+	 jX1wWBSufdXNAPfZo6+xLk22chznfeqxSqDoDh4Z0TpCh4aOVwPN3Gj3NTZvX5YwI4BEf
+	 3GIrLlU+QYRWEWWpILzRoKqUxpoftiEEIkM5Khkdy2cITUJDa+RJ9tvzP1Etc1qG5edFr
+	 41TgyJpM4iU1IH71RD0meElIpYKJFadynth9gBJDlpoC0n04heEEIHiXQadcaEEs6Uw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 3B877F80240
-	for <alsa-devel@alsa-project.org>; Fri, 18 Dec 2026 22:27:03 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 3B877F80240
+	by alsa1.perex.cz (Postfix) with ESMTP id 4222EF804D6
+	for <alsa-devel@alsa-project.org>; Sun, 20 Dec 2026 11:07:16 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4222EF804D6
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 From: GitHub pull_request - opened <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18f2764133910800-webhooks-bot@alsa-project.org>
-In-Reply-To: <alsa-project/alsa-ucm-conf/pr/966@alsa-project.org>
-References: <alsa-project/alsa-ucm-conf/pr/966@alsa-project.org>
-Subject: sof-soundwire: add rt1316/rt713 conflicts
-Date: Fri, 18 Dec 2026 22:27:05 +0100 (CET)
-Message-ID-Hash: X7PKJVQMW35LNTFE6DISU6QKUCVYVTDZ
-X-Message-ID-Hash: X7PKJVQMW35LNTFE6DISU6QKUCVYVTDZ
+Message-Id: <18f2ee51e2ca5f00-webhooks-bot@alsa-project.org>
+In-Reply-To: <alsa-project/alsa-lib/pr/552@alsa-project.org>
+References: <alsa-project/alsa-lib/pr/552@alsa-project.org>
+Subject: conf: USB-Audio: use PCM device 1 for IEC958 on COOLEDIT HIFIdelity
+Date: Sun, 20 Dec 2026 11:07:18 +0100 (CET)
+Message-ID-Hash: 2HGUTRXGPHSEM7HTOCLKTYV5QTF2VU7F
+X-Message-ID-Hash: 2HGUTRXGPHSEM7HTOCLKTYV5QTF2VU7F
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -83,7 +83,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/X7PKJVQMW35LNTFE6DISU6QKUCVYVTDZ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/2HGUTRXGPHSEM7HTOCLKTYV5QTF2VU7F/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -91,10 +91,30 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-ucm-conf pull request #966 was opened from r-burns:
+alsa-project/alsa-lib pull request #552 was opened from shyeyian:
 
-On my Dell Precision 5690, this resolved an issue where audio would briefly play from the speakers before switching to the already-plugged-in headphones.
+My `COOLEDIT AXF-16PRO+` (0d8c:0089, "COOLEDIT HIFIdelity") has the analog DAC on PCM device 0 and the S/PDIF out on device 1. 
 
-Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/966
-Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/966.patch
-Repository URL: https://github.com/alsa-project/alsa-ucm-conf
+`iec958:CARD=...` defaults to device 0, so PipeWire's "Digital Stereo (IEC958)" sink actually plays through the analog outputs, and the optical out is silent.
+
+Adding the card to `iec958_device` fixes it. I've tested it with a speaker on the optical out.
+
+```
+$ lsusb -d 0d8c:0089
+Bus 007 Device 002: ID 0d8c:0089 C-Media Electronics, Inc. COOLEDIT HIFIdelity
+
+$ cat /proc/asound/card2/stream*
+# ...
+stream0: Interface 1, EP 0x05 OUT, up to 768k   <- analog DAC
+stream1: Interface 2, EP 0x0c OUT, up to 192k   <- S/PDIF
+stream2: Interface 2 altset 3, EP 0x0c OUT      <- same endpoint as stream1
+```
+
+Before: with the IEC958 profile, stream0 is the one that goes Running.
+After: same profile, stream1 runs and the optical out is audible.
+
+(It's a PCIe card, but the kernel sees it as a USB audio device.)
+
+Request URL   : https://github.com/alsa-project/alsa-lib/pull/552
+Patch URL     : https://github.com/alsa-project/alsa-lib/pull/552.patch
+Repository URL: https://github.com/alsa-project/alsa-lib
