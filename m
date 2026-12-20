@@ -2,176 +2,154 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15730606E11A
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22615607B8C6
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:10:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=o7RylsnN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x8JE+ScH
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=WHzz4zrC;
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=nOG056TI
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 8441F60AE4;
-	Mon, 21 Dec 2026 19:10:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 8441F60AE4
+	by alsa0.perex.cz (Postfix) with ESMTPS id C628960A3C;
+	Mon, 21 Dec 2026 19:10:22 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C628960A3C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876619;
-	bh=t2G9wCVM3RFNx/jjNO7+yzDOIASvJLdqHzqW+1H8KdY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=o7RylsnN5QA9ykkqUH+7z8VZm1ZWSJlu11i/Of1GIpqRpd7qJKVWaPTAL4pF1YUSV
-	 zADwwK/8xDT9IBWXjW29AuHGLTei0IOne3W33Pq9FmeP8QCxSlL6CkubLcRL5XK+gW
-	 h/Q2cTlcjieznR1d68iDFwtat2RLuDKdrNSw+TVQ=
+	s=default; t=1797876632;
+	bh=cblJ0BD2qUlVx3+xVWUaqFNMHLwCpvBZK9qmdY2vJIM=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
+	 List-Post:List-Subscribe:List-Unsubscribe:From;
+	b=WHzz4zrC0rxzGwgbP7mT2LnxzOiXgY2RFXomqXoVVpgqg7H17rS4009ukQrQFNJmY
+	 PlzbPEOqYnFY1ib8vPPmOYbYpLrfG5Hlaf4AwqSKEf/j3IxlzXmp8nTNyl8+75XZXd
+	 HA0MBpUAPl2Ln3IQtJUuLfWS4Vyds1fl5rU0QWIA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C7067F89DF6; Mon, 21 Dec 2026 18:53:12 +0100 (CET)
+	id BC8A2F89E00; Mon, 21 Dec 2026 18:53:15 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 660B1F89DF4;
-	Mon, 21 Dec 2026 18:53:12 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2844DF8997A;
+	Mon, 21 Dec 2026 18:53:15 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 4B40FF80557; Sun, 20 Dec 2026 10:23:58 +0100 (CET)
+	id 28FA6F80557; Sun, 20 Dec 2026 11:21:22 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz;
- arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=alsa-project.org; s=arc; a=rsa-sha256; cv=pass; t=1797758636;
-	b=bUlkrZ49c4xAGN0GtJxZKknhocPN6FOW1WqG6/4exVCPBWbmY2PJPzLe2vKUAZTmc7Uy
-	 r4FTG7Lt8324cAK5bxe33AckWYMo80fMyFtqY/bu2LUn/gBr5flraB/NR/8T5KLfl+Cy9
-	 XYrqDAFjOkQljsr+dNFLUCtJdPsU3mqklpFilbQk2/u0If9AQwtXU+AhZKGtbnYrqCrnO
-	 Li1B7EfkJ36K1/GMcI5j709oI4AsBE+w2uh7kIF+nyHMZGRCYYv1/U4++w80qPVxVO/RV
-	 oV3xB97VuwuxJbo1Vs3Ui6i0UwUoTYi9G8ViQLq3xJBWAJqgGOsjdTRmHZdDcoai+Bg==
-ARC-Message-Signature: i=2; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797758636;
-	h=DKIM-Signature:MIME-Version:From:Date:Message-ID:Subject:To;
-	bh=E0a/uzMZI0+Id8UEXQs6YiMyJi+aXLVDzby1TRYYR68=;
-	b=h1XEaTsJmY2aNHNTimyxW7Pa2Oij77g74dr00L479MqyijEgHm6NUjrMnVX5iHSP0ugc
-	 tFEKPDF1Qskf7zA7hjPlrMemTPvmLFlF0JZcX6OxshtagZ6B9HDG26YD6LPX+taC29elK
-	 yiXOAJjOGnxtBWoSs0bSQtOmUGtvj9AvPzgPe32f7JzBR65dorg9/mAJXrE9FPT+PNS8w
-	 7SqmY996gDYtDuhbnVJ6XjW7wj9Hsx2euQgaxGrz1QhvwWpOKhy5hTnohLKZoZwJAGXkD
-	 O/GoHGmqnPP9v5TELI+da6xDZPQHlpKYX9Al35iWVt8sVzgn1dbHtw7Ky1tfUvnwDOg==
-ARC-Authentication-Results: i=2; alsa1.perex.cz;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=x8JE+ScH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com
- [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=57.103.70.108
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797762081;
+	b=d5Lw4WT9LPsABB8uwc2MPfGjpOPJ28XkKam/DPhwGCH2wFA5GBdN3WcPIiqbF7o7wgaW
+	 6NQfnxEE25FVK5kVFTjs4gv42ZWo+2m1jCrW2yfqCOssKnx8yw8yw0IUM0hEYeiXtlH4k
+	 s1HAyM1YtRA37l2tQPLHx6HD79FNdjpT0wE/js/qYOlIoRzgWZ8Wrw2uN0TT1POj5FAqM
+	 RiFU17E8BuFkDv9pOIVL+cyYeoO+Vf7Ca5sNLQnchFd3LLK5mo3ue5dzCM1hLeG3jiWED
+	 fnzV8NPwekhHiro3H8LCPHofqnGI1xUydUn15QpToD1Ef5N7yR+3FQKnLRXgF40xUWQ==
+ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
+	c=relaxed/simple; t=1797762081;
+	h=Dkim-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=cblJ0BD2qUlVx3+xVWUaqFNMHLwCpvBZK9qmdY2vJIM=;
+	b=H4UDmtVSd3hACcMfHzdyhCbrS3noAPU7SvwiaaW+ihLWgqUCaAv0Gl3kIVCyZ9Jge1IX
+	 o6XE53oFfGSB0holIw3ToTxIZLK4VFkYk91l68DJXsTcmnDjaJGbNcLGZ9Ximch3M5fUu
+	 6l+NSN59hpgtPKIaNyCvGT2+FVAthenUDz/ngQXZgXIz7ijq8XUzZeAwlW7VlCQ9A6z7Q
+	 I1SyJUIN4jmJ6lz8WtWKEef2zBkDPiqlSlTPa9Myqa2fbhxsUsKIqqm1gWLwvhPOauMtr
+	 IBY9eL+WTmsXoylatjSA5KbsLcrFWSip1gDCmq0J38jXJtoKMfUHRnzS5jklasyUwTQ==
+ARC-Authentication-Results: i=1; alsa1.perex.cz;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256
+ header.s=1a1hai header.b=nOG056TI;
+	arc=none smtp.remote-ip=57.103.70.108
+Received: from outbound.mr.icloud.com (mr-2006k-snip4-5.eps.apple.com
+ [57.103.70.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id DF4E6F8025A
-	for <alsa-devel@alsa-project.org>; Sun, 20 Dec 2026 10:23:54 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz DF4E6F8025A
+	by alsa1.perex.cz (Postfix) with ESMTPS id 3E8B9F804D6
+	for <alsa-devel@alsa-project.org>; Sun, 20 Dec 2026 11:21:19 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 3E8B9F804D6
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=x8JE+ScH
-Received: by mail-ed1-f52.google.com with SMTP id
- 4fb4d7f45d1cf-6c8208ceb8dso4526887a12.1
-        for <alsa-devel@alsa-project.org>;
- Sun, 20 Dec 2026 01:23:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797758634; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q1/ZNKipkqCJ8w7jXuZWVGLjC2zvxCXXIouUVToOvYvX7xQJqtborNV7UGgqfVHwoM
-         V5vT/+bpi6b4USXANGe3bHwebHpCS22zKGwV0JGGqcz7LIDjHLzizDtbCCv7bEEUGZfm
-         N0niiXZUeEWtbH1+aYGXwnLC/fRaq8WV7qMmWSxD4Nqv0iPE+E0bstVjZ2FM6N9Swc3h
-         v1HXnR/AqTp/gLIXMAQhaPG5ERZfQtf3XtFvs1vt5rxYzM8/PbVd2Cqi2JahuHJcMks3
-         81MEh9sWt3Qnym6hB8TJH81iT7pIbsGj5qk8Ve73OU3m7hLEvdcey9P8tT/jX1nrp1qw
-         sgwQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Mwo1E7GzCMC3AhJ2zBZdDYgTPJZm+di7R2UTWEVBwFw=;
-        fh=uPUMiSxAeEYFPGDNAOe+RU72VEEmaZXVJmYCcypey+E=;
-        b=Dz+Mcm94zzep/vs/D0OB6j400HkjxOVIwwuZc520DQoSIBHvoGscReRK8k9fQVUKNE
-         SheXIQ274it8t03qIm4/a/bBH0C3V0HR1Wuqt1dglpYhwYucfB+BkWZpCkU78JvSLFie
-         /8N+zEPStD11yimE5zA/2/kVGR6L7Zl8PLjrm3lmkb5VOgsseLiSCQwI6jH9GPM46mDL
-         xSs2dUgMMTAhhTUl/96kIF0aPiLVLTiN6QHRbwBPGvdL9M7qoM++U14osU2d30W7tfkZ
-         yjgqXW3uq7+bIwVIHDuFpEXQdBUff7yNsivb9zxr5WIfCoASIPs1N0EFeuCeQMosfOYk
-         lWWA==;
-        darn=alsa-project.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797758634; x=1798363434;
- darn=alsa-project.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mwo1E7GzCMC3AhJ2zBZdDYgTPJZm+di7R2UTWEVBwFw=;
-        b=x8JE+ScHFW1Oba8VKiX5u+vxIWvkUgxCNVTTdoUoDIOi3Z50nkLTaeD+BrKfKT8Qio
-         Xf9dTjR1V32wMvRsb8Jv1i+sBHTCnNLWxvn7acgply8OSE8tCmiA6JeGahFYCVWIqTjE
-         CyTgIl9SrWwT2eRYAZkaAct4B86dqNvkOk7DIVjewCvMDMVDlpNirxcJt7M8GSIPLnce
-         F+ixOFdaPOLBSCYYiKO8bAaAQCc+oXA0FYwhaPXZvKm9gPTz9zuJWDMbClU12zLrya05
-         5nlS8bhZl5F1eeROaUCr/AMpMb40uJXL9YjBWwSAhBEdO+LX1Vp53rjrtH0RghhP3cJg
-         YdWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797758634; x=1798363434;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Mwo1E7GzCMC3AhJ2zBZdDYgTPJZm+di7R2UTWEVBwFw=;
-        b=QszmmjxCZjyDHgShccm2hTcY/M89pwpxMzIzmxdBav+vZFe5xl8aVNyQ4lXi6X4I8i
-         gNooxLLVFs9qCQaB/Z5OoAInTD9/kEKA/4uMGU+f+4RmHM/g5ztlwBQjyVP52gHbQfM3
-         CICSVUiPCMXVkUmVVFOpjoeSOY4H1LU8jqxp2EBCkL238NOLZAce1Cohy2ZAqCPMp+ht
-         GouWIr7psXF0WbPSqBY9cNUXGhFbu0Gj7lutCkFP/GTcmBF/nZSF6RVvgfNSPztYoK9+
-         EKe1FYFZPITNnPD8KdvEKSHpjeRL7sE2Xt7ljagSEg1iJkbWIn2NQ5XA/1qobf+CKwXx
-         eDfQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErF0QYWjkPp4/99iEkze0Gc0DjLvQv71Gwx8C2Y/Vwrw/F/VdD4TnP/ug/zTXHfWP5urX+/Rt0jHTm9U@alsa-project.org
-X-Gm-Message-State: AB4q+uF1/fSauy2st7CtKP7Ndy9RGK9GmtKv0xwsTx8jNNq5LA50Wrvw
-	vNMbSMKgqivao6CSPgxGD6AkX9mqN0aLTyYGGBQfI6i2jwWdwD8fIXmkTKQi6p1gQVQ8PsAe0Ik
-	YZKqv6Bm5ce3+gykn1ghMbKDjoL+DuD4XhEbnEPA=
-X-Gm-Gg: AZFdTZdDfFoDTQOANwAHM5DoYCAfM5Zmy6CeulMj8BrCW1d+3D3f5hrfYYZEsrmOaaP
-	B+6+N2T7v9LMoRQqpJeEXQdxqY4sN0ugRpXoPUjCJAL41cUWzYXTEQDcx7oyX+3sGAvOu4xn7kJ
-	88eBIKfIWYCv9ftxvagHHeXp2M/uFHMjql/sK6JYVvsFcjooaY2DHInhhVm+HOBTe0ErKmmTMM9
-	ZSPsRPO5z/Yn8MauL8ELHtlzm6AmT1sd3A7of0s0MZcviMlBX/4SSAGGRFxQCWXWQ8THhPuUR0Z
-	+wLw+EA5BKYiCMaKWmdEMjuzHiS9HJJFkulPUUqSlYT//hR0c3/Z9B6Dvv/ysW/Lh4krMKXy8ee
-	REiaCxhdWUWUrjubcaDhGQAmTSH9UaBorfwG4xVrRo1nVjSEoksq5MpwHlCg1BuGugHOv34XHTP
-	oMICBzZANAXEg=
-X-Received: by 2002:a05:6402:444c:b0:6d0:2de5:21e7 with SMTP id
- 4fb4d7f45d1cf-6d02de523c0mr372069a12.38.1797758633510; Sun, 20 Dec 2026
- 01:23:53 -0800 (PST)
+ unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256
+ header.s=1a1hai header.b=nOG056TI
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-0 (Postfix) with ESMTPS id
+ C7E3D1800224;
+	Sun, 20 Dec 2026 10:21:14 +0000 (UTC)
+X-ICL-RepId: 01a292f8-4848-7eac-bdf6-1a1a8bb99a7e
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai;
+ t=1797762077; x=1829298077; bh=lOjlwTIXzctaMSHmwtGKk62C9G7CgzwKemQMwfpk1Ps=;
+ h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme;
+ b=nOG056TIdO2BLySLco5MXZvs+L2E+B55/huhKleU8T/ge2FrlPQqMuxPLTjn1GpXMzaWgtp+Hv2anjWMp3Q/oVbI0GvwG5H6wXBBxZA9PlCpK9iCMBJIFkVaBXmgIa8c+kqWUk+l/LRbmcGxc+gSg0jubRcs44plmvgWXpoMFf7UUa4U59RW8izQE8t7HExKLpbguuhoLCoRN5Hb2mNByAYSOGNOYZZ24cMMO+pCy/LiDDamgGaNAUKhySk2FuP2fd3d+aOvftxPLizKlPGSTillv9oeBaz/Yhl9sqkUK+ApTt17W036IIO6f2rdsPVlZ+8AiPAecA5DZm/6Tw+Oww==
+Received: from core.lan (unknown [17.156.200.36])
+	by p00-icloudmta-asmtp-us-west-2a-100-percent-0 (Postfix) with ESMTPSA id
+ EA0EA1800190;
+	Sun, 20 Dec 2026 10:21:11 +0000 (UTC)
+From: Ye Yian <shyeyian@icloud.com>
+To: shyeyian@gmail.com,
+	alsa-devel@alsa-project.org
+Cc: Ye Yian <shyeyian@icloud.com>,
+	tiwai@suse.de,
+	perex@perex.cz
+Subject: [PATCH] conf: USB-Audio: use PCM device 1 for IEC958 on COOLEDIT
+ HIFIdelity
+Date: Sun, 20 Dec 2026 18:20:52 +0800
+Message-ID: <20261220102053.680752-1-shyeyian@icloud.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: 
- <CA+BmzhHabT-s1OO=5rew8c0oyw6LOa=MmsNpiKaUGXZy4eqBFg@mail.gmail.com>
- <ayP6US9oi52O6Mqn@opensource.cirrus.com>
- <e0f50d01-573a-4e77-a75e-f6bc281442f0@linux.intel.com>
-In-Reply-To: <e0f50d01-573a-4e77-a75e-f6bc281442f0@linux.intel.com>
-From: Marco Scardovi <mscardovi95@gmail.com>
-Date: Sun, 20 Dec 2026 10:23:40 +0100
-X-Gm-Features: Aa3M54pvBWuVQ2brc8Ix2HuM92m0UfVDMFe58ZAH9lqByC2K6AAkPJidOGhykug
-Message-ID: 
- <CA+BmzhG9RTj15-bSzzAziPQ7EWo+68HrbTrdVhDtY_vejHz2JQ@mail.gmail.com>
-Subject: Re: ASoC: Intel: soc-acpi-intel-lnl-match: Lenovo Yoga Slim 7 14ILL11
- (83R0) matches RT711 machine instead of CS42L43 - no speakers
-To: =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>
-Cc: Charles Keepax <ckeepax@opensource.cirrus.com>,
- alsa-devel@alsa-project.org
-X-MailFrom: mscardovi95@gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: 7OhDBm44q_O15ATvJ46lz1QikoLCHD2R
+X-Authority-Info-Out: v=2.4 cv=V6LoQuni c=1 sm=1 tr=0 ts=6b27ac1b
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=8oFlQC8TGr8A:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=HxOO8S7qDNDRVQTpMkN7:22 a=y_sQRuLYfanAyLy2Fkar:22 a=NEAV23lmAAAA:8
+ a=v3ZZPjhaAAAA:8 a=iWPKb6AICYUfEZxTgbUA:9 a=PRpDppDLrCsA:10 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAyOSBTYWx0ZWRfXyKOPt7IeZhAw
+ BWPAf5fJBBiO6zvZDr8Zd36S7iOboTlA1GRSSDFWjy6ul0ZrCzC/0x61FG1SZrJKndfSxpUoYs3
+ 1qejGqkAtOhDgtTmgUIfh+Ltr7wO9R0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAyOSBTYWx0ZWRfXz2pCBKr0ypaq
+ 3ddaS4mFQaXeRqvsOpQBwO6zChCTHNFueXTww28K8FFEquw0jrTHXmgu7ta/9rhMEQVZdvpjonU
+ rVnXmTiAYPvrnnfbaOpGc7o/VoOV9fwGgJljt1AouNjpIcFYMhWor/a8K6W91U1dFA+Qf6bkXjG
+ 9rWFCKeiFCAQlkwSvOPNMebIFrvVGGbj8hGo4oUJgW5Z4RIKhLH71BZF88PAQ9l8gm3Pdipb26n
+ cEK2HnOMHOXtuNRFmdC3KkrRPZhGz88qNtuDJkA3hPa7R/b5gMT4tWSfboqzbl2Z65IiXWHgWFK
+ hCQf5gstdq0v98kl06cMZ+M/8UU5QjNmnWfDDskyNSlXSI7FAq7yJQDBIwfznY=
+X-Proofpoint-GUID: 7OhDBm44q_O15ATvJ46lz1QikoLCHD2R
+X-JNJ: AAAAAAABRHul6LWKPukwMfhIu4Nv1agC+bg2lYNHknfSepTHE1ElNWgdQal+6fQzadNdgO
+ mh+f1ErEKaTghmsZuFLDGXhze5VqQ1d2lev51JyW4dzf4nLTmO6nw1XKikAQBPa+695l4J
+ oGgA3qq9sDtTYkzdKC1/V0CvkXsz6lI15xxXl0Mijm0ZtgdetxW5qPGzu46u9V01c2+QmD
+ 6/Gjj/R+gI/UCg5/2nFH+/YucIQd5wWXawST5sQ0kG3hlxMiLZY3CA89jYmLiO+8xn58oI
+ IHDHlI3uNMFTcEPsHGQ1EB8vAReJ8OGlA+PAaKRs3Px4af9kU6+MbUYcDGTmJrs0LNOLxA
+ Pl2dMNJLbHiMcLSKM0VdpTxUUQoUXcsjRHUaskgSkp8RJL5kJ77OaVCViMoffYUBTKr2xZ
+ VAUSsWMQ3f9KwMeIy/SNiYapT/FUGxQ4qSG/+peyFNOw3PIzwhTr8NV2SnIrIVisJU9HL7
+ NbfOHFG6spUnN4v4fJG4jdUv8x0vajG/lYrdFGYyUP0ubmpQbxIFPm1QXA3QQyEKkA7nSJ
+ xEZhhXNlxjaeL1DwhQ9EUs5QU4DZPHATg3rC1q0VUDc18jzAKJWikj+nd39dfnMhYPNMor
+ Ah21iyPv6YjBQhdHJ+D7qyU7jNc/SWrLqND3TUUI/aGm2QGL66c1dx7sFNiQ+c5qpkHHsE
+ lfk66IyyNjcQqdByXcPfc8WPyhDIO9en++BFA3FoAUofsigACBMFN/Pz3wTY32kzLh0WFp
+ zss9waI287SbI/EWJ7F4X+ROPT88qPaAle/X06cpAuMTTFUFQlRkp6YusJMlHBk0bfJrQ6
+ jj/igZreQrLsiKzRWdaW/tVOegyyEIMOegqBJuHhSVpSCRZQ/9UJ3VIpMIw5+N0GlSxfX7
+ DdVoNywXEZvttQWYltFK7zPhlvgc/fzcp3O6qlNUTBuYLi3vSsTAc3x4+rey3S6H7sf390
+ waqjy0+tSZ/uULdGVLNE60bopF0dxmPtBM3b9Q6iknrSIqa/ERQh2IRXflguV9JuTIe9UN
+ c3pvODSSLsuPQeI401daxZmtBsxcT2h9G29ZeK8f/HzbddAu3XbjhauWNqoArCMV8eXfg4
+ u69zyNre/TDql6usDrBB8XY9DNmqW6bZAXHG55gG5lgPqirXAe2e6q/Boc9dEu57fURs9X
+ DIfojNZLTUDHgwR5iZVVXw16UQJn9Ejr5IIKJR+CQhHdTNVk7Kfxb9tdJI7cxnv8aZUN1F
+ lzKDmA==
+X-MailFrom: shyeyian@icloud.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: BZCKIMGMBJZN3BDGVCSUVZSEQ2G5UKMH
-X-Message-ID-Hash: BZCKIMGMBJZN3BDGVCSUVZSEQ2G5UKMH
-X-Mailman-Approved-At: Mon, 21 Dec 2026 17:52:34 +0000
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="UTF-8"
-X-Content-Filtered-By: Mailman/MimeDel 3.3.10
+Message-ID-Hash: QUCVZ77YGCTSSAE5G7UITWH4GRJVF5VI
+X-Message-ID-Hash: QUCVZ77YGCTSSAE5G7UITWH4GRJVF5VI
+X-Mailman-Approved-At: Mon, 21 Dec 2026 17:53:02 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/BZCKIMGMBJZN3BDGVCSUVZSEQ2G5UKMH/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QUCVZ77YGCTSSAE5G7UITWH4GRJVF5VI/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -179,27 +157,47 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-SGksDQpUaGFua3MgZm9yIHRoZSBxdWljayByZXBseSBhbmQgdGhlIHBvaW50ZXJzOiBJIGhhdmUg
-Zml4ZWQgaXQgaW4gYW5vdGhlciB3YXkNCmJ1dCByZXF1aXJlcyB0byBleHRyYWN0IHRoZSBBQ1BJ
-IHRhYmxlcyBzbyBpdCBpcyBub3QgZmVhc2libGUgZm9yIGV2ZXJ5b25lLg0KQXMgeW91IHNhaWQg
-aXQgaXNuJ3Qgb24gNy4zLnggYnV0IHdpbGwgYmUgcmVsZWFzZWQgb24gNy40IHNvIGl0J3Mgbm90
-IGEgYmlnDQpkZWFsLiBJJ2xsIHdhaXQgZm9yIGl0IHdoZW4gaXQncyBvdXQuDQoNCkJlc3QsDQpN
-YXJjbw0KDQpJbCBnaW9ybm8gZ2lvIDE3IGRpYyAyMDI2IGFsbGUgb3JlIDE2OjA5IFDDqXRlciBV
-amZhbHVzaSA8DQpwZXRlci51amZhbHVzaUBsaW51eC5pbnRlbC5jb20+IGhhIHNjcml0dG86DQoN
-Cj4NCj4NCj4gT24gMTcvMTIvMjAyNiAxNzowNSwgQ2hhcmxlcyBLZWVwYXggd3JvdGU6DQo+ID4g
-T24gU3VuLCBEZWMgMTMsIDIwMjYgYXQgMDQ6Mzg6MTVBTSAtMDUwMCwgbXNjYXJkb3ZpOTVAZ21h
-aWwuY29tIHdyb3RlOg0KPiA+PiBIaSwNCj4gPj4NCj4gPj4gb24gYSBMZW5vdm8gWW9nYSBTbGlt
-IDcgMTRJTEwxMSAobWFjaGluZSB0eXBlIDgzUjAsIGJvYXJkIExOVk5CMTYxMjE2LA0KPiA+PiBM
-dW5hciBMYWtlLCBDb3JlIFVsdHJhIDcgMjY2VikgaW50ZXJuYWwgc3BlYWtlcnMgZG8gbm90IHdv
-cmsgb24gTGludXguDQo+ID4+IFRoZSBtYWNoaW5lIG9mZmljaWFsbHkgc2hpcHMgd2l0aCBhIENp
-cnJ1cyBMb2dpYyBDUzQyTDQzIGNvZGVjDQo+ID4+IChMZW5vdm8gUFNSRUY6ICJBdWRpbyBDaGlw
-OiBTb3VuZFdpcmUsIENpcnJ1cyBMb2dpYyBDUzQyTDQzIGNvZGVjIiwNCj4gPj4gNCBzcGVha2Vy
-cyB3aXRoIFNtYXJ0IEFtcGxpZmllciksIHBsdXMgdHdvIENTMzVMNTYgYW1wbGlmaWVycyBvbiBT
-UEkNCj4gPj4gKHNpZGVjYXIvYnJpZGdlIGNvbmZpZ3VyYXRpb24sIGF1ZGlvIGZlZCBmcm9tIHRo
-ZSBDUzQyTDQzKS4NCj4gPg0KPiA+IFRoaXMgc2hvdWxkIGFscmVhZHkgYnkgZml4ZWQgYnkgdGhp
-cyBwYXRjaDoNCj4gPg0KPiA+ICBlMGNiNzMxNjUyYTFiZWJmOTYyMDg2ZjE3ZDFiN2M5ZDA2MGNi
-N2Q2DQo+ID4gIHNvdW5kd2lyZTogZG1pLXF1aXJrczogRGlzYWJsZSBnaG9zdCBydDcxMSBvbiBM
-ZW5vdm8gWW9nYSBTbGltIDcNCj4NCj4gb3RoZXIgWW9nYSBTbGltIDcgdmFyaWFudHM6DQo+IGh0
-dHBzOi8vZ2l0aHViLmNvbS90aGVzb2Zwcm9qZWN0L2xpbnV4L3B1bGwvNjEwMw0KPg0KPiA+IEFs
-dGhvdWdoIEkgZG9uJ3QgdGhpbmsgaXQgaGFzIG1hZGUgaXQgdG8gdjcuMy44Lg0KPiA+DQo+ID4g
-VGhhbmtzLA0KPiA+IENoYXJsZXMNCj4NCj4gLS0NCj4gUMOpdGVyDQo+DQo+DQo=
+The COOLEDIT AXF-16PRO+ sound card (0d8c:0089, reported as
+"COOLEDIT HIFIdelity") exposes its analog DAC on PCM device 0
+(USB interface 1, up to 768 kHz) and its S/PDIF output on PCM
+device 1 (USB interface 2, up to 192 kHz).
+
+Without an entry here, iec958:CARD=... resolves to device 0, so the
+"Digital Stereo (IEC958)" output in PipeWire plays through the analog
+outputs and the optical output stays silent.
+
+Signed-off-by: Ye Yian <shyeyian@icloud.com>
+---
+Tested with a speaker on the optical out. Also opened as a PR:
+https://github.com/alsa-project/alsa-lib/pull/<PR号>
+
+$ lsusb -d 0d8c:0089
+Bus 007 Device 002: ID 0d8c:0089 C-Media Electronics, Inc. COOLEDIT HIFIdelity
+
+$ cat /proc/asound/card2/stream*   (trimmed)
+stream0: Interface 1, EP 0x05 OUT, up to 768k   <- analog DAC
+stream1: Interface 2, EP 0x0c OUT, up to 192k   <- S/PDIF
+stream2: Interface 2 altset 3, EP 0x0c OUT      <- same endpoint as stream1
+
+Before: with the IEC958 profile, stream0 is the one that goes Running.
+After: same profile, stream1 runs and the optical out is audible.
+(It's a PCIe card, but the kernel sees it as a USB audio device.)
+
+ src/conf/cards/USB-Audio.conf | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/conf/cards/USB-Audio.conf b/src/conf/cards/USB-Audio.conf
+index 9fb4efd3..3f829633 100644
+--- a/src/conf/cards/USB-Audio.conf
++++ b/src/conf/cards/USB-Audio.conf
+@@ -38,6 +38,7 @@ USB-Audio.pcm.surround40_type {
+ # number for the iec958 device can be changed here.
+ USB-Audio.pcm.iec958_device {
+ 	"C-Media HIFI Decode Audio" 1
++	"COOLEDIT HIFIdelity" 1
+ 
+ 	# "NoiseBlaster 3000" 42
+ 	"USB Sound Blaster HD" 1
+-- 
+2.56.1
+
