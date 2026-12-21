@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 892D2606AB35
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B82760A380D
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=c7N8L9Ou;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4/GWGOD
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=b2KRxVoO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id D769260232;
-	Mon, 21 Dec 2026 18:15:40 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D769260232
+	by alsa0.perex.cz (Postfix) with ESMTPS id BC35F601FE;
+	Mon, 21 Dec 2026 18:15:56 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BC35F601FE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873350;
-	bh=F4Rjm3nNvo8I/Ieuujd7kCC8swGyzeKJZEXXFU4+k7o=;
+	s=default; t=1797873366;
+	bh=dNL2TB05+poiP4wim3QjC1YdvorzboxZtJdQJ9fyXUI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=c7N8L9OuXzFus5rTfE4bx7w8nykP/ZZ1fXEMUsgR6G7HMedaU7oER3IDIVq+CDvHY
-	 /Osmfwh2xiNwtZmq7Og57KUIcuSqyzi0TjnilmvPivdSQtAbKk7Sh5iCE8l1yOxAVo
-	 CBdCP+d382dgvRJHwCGLtSsvSgdlEOKpcPE2MOVI=
+	b=b2KRxVoORh0SYBvQaSVmgjijMqoiqorO6TJnvWBtRxv6DwIGRvOCWwHHRb4OXY1BV
+	 rFqB4NomMicko5N8lGvh3CnyjpYl1gDKSVgz1l5j6zKg42PUD11NRHS3hgmeMSNEVN
+	 h3RIpbt/a1ZMxy0eeMjwyC+xoZirOUMiCNXfMhS0=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 1E717F806D5; Mon, 21 Dec 2026 18:14:45 +0100 (CET)
+	id 17078F806B1; Mon, 21 Dec 2026 18:14:57 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id E02D9F806D1;
-	Mon, 21 Dec 2026 18:14:44 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id C5C01F806B1;
+	Mon, 21 Dec 2026 18:14:56 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C2E8BF8068F; Mon, 21 Dec 2026 18:14:39 +0100 (CET)
+	id 5179BF80611; Mon, 21 Dec 2026 18:14:51 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,73 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873278;
-	b=ihlkpQdfiWMRnILFR/YwRmBlXXeKcDT0uuPczIPLjhPF49EbtlzTtNeiiy3ajHbMEDAq
-	 49dtpJqmVBKf8ENQeef6CkegDmOFIUpwuOcS/GURwkOexEyY8YeVo7AbKAyUaMPMfoj4V
-	 7+PeQAoekvz/Pyaa04HZ5GxqY4gfT3oa8dRICD5fy2C4ZuDIhzzxua0vaVNj+Abwf8pY6
-	 l/6IoxtMHdvKVxVeagD//vUsRg6i8vbBHF+5TrilVuu0alExqS+Q8kNPj0DQ6HRHWO6Nf
-	 nWdDjQO0O/vD9IAIQ8BkfHH53tCi8BJ2tUNd8FojZUZNnvNAC716IWDsekpJUhcP1JA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873289;
+	b=NQDsMhIYLBp9C4H64IYICuJgwdwZWm0WQ7H4e6avbHAVW/pOc0ifOli8jzSEF/+FYpLN
+	 eOdAdponMpb83S54vovTMkbRk7Lo/VAkc7At+ZW0Ha4hlts57iydREfx4cNPNFmUrpnP5
+	 1maZ6a8p13ULTdslS2hLtA89WrPjOqNW5p1R1dZ7rycH8hGL9Wpv43KfeR73A+2qOLPsD
+	 iy5gXUZatU6v4a9PBaR0mHmN5mJjunJNN1DLtkTKTzaRG5KXPRQC1wFGDF7cehjl1rqmb
+	 1ZoeGO/COoZ5Pvktnj72PqCaleBKFLeo613amDgMWzvpplxKgzXKheqGq9E/hccqgaw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873278;
+	c=relaxed/simple; t=1797873289;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=F4Rjm3nNvo8I/Ieuujd7kCC8swGyzeKJZEXXFU4+k7o=;
-	b=UfUfjrB+WpJvpKHEc4LG1PJQBiGOgmovnNB/4EFihGcvyWJffl0YTFbphy16q0kkys38
-	 9AQ4NXBRBKilM/ObAyhXGgYOQMKaOjBU+9EBDMHaMNbOz9Ky2nXRqBReUcRnm53V2sWGf
-	 TXOQrN+an2d6ywESBEGn6sIyeKr1ltexS2SC/I1fDzAX9m1MP7sQcPDaAD3Oi1QKRNE7A
-	 OsAboAU5LP1hv4WvXEwVennpKaiSySoJL/gi2HmKQWtxo9BrPotN56Nus79vhzXZsPvUf
-	 tcPhhwvJv0CbUCbAg8llS8ESyJS7I2QVx8g+f087T2rNxfaX/4ciEMP1tJ22yybaopg==
+	bh=dNL2TB05+poiP4wim3QjC1YdvorzboxZtJdQJ9fyXUI=;
+	b=YF9KlKveJ/LHPYZg4bKpH1SlByn69u5o5sGWzF65DwGIn5GkoVt48fB454K2h6IA+KAd
+	 qvra+8G99ZbHOGdLPQJvFef2/BKsasQQGoDKkwvEkufA21TtHoUueNo/O7ldZqqDoWR5H
+	 DY8zzovf55YKuapVVaiyh4N6dLWgWBuzpZm352xMrd24PG6hQo/nmWHyYzimpeI0t1MFM
+	 YgOjR4G51iEUpTKQ4U3uxRlxQ11a9Edb1P0RjWCMBf3mS4mDVssKMWtOyA/vjJ09lpFmg
+	 umMC+nNdIioeiaZnA+Ohdr1Z7SMozkk2L5ZUIjELWV0OzHxbB3rcTIV3AQVwAyBtXwA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="k4/GWGOD";
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=T2wB3sAz;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 43C92F806CD
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:14:37 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 43C92F806CD
+	by alsa1.perex.cz (Postfix) with ESMTPS id 1E5BEF80607
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:14:47 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1E5BEF80607
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=k4/GWGOD
+ header.s=k20260515 header.b=T2wB3sAz
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 41762621F3;
-	Mon, 21 Dec 2026 17:14:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5931F000DA;
-	Mon, 21 Dec 2026 17:14:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 90A0E40129;
+	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E921F000E7;
+	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873276;
-	bh=sO22s4bN5D3jEvpTtuzPd2kNXIjZxxWAc2F7I+CFJu4=;
+	s=k20260515; t=1797873286;
+	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k4/GWGOD5eI1PEs9C/BhbPkQuhXe2lP1UansWWGmBDjdzBNbDlxkyFA67fEnXx+bK
-	 CMkrU6xcXuFcdCQHtbtyq0nDVjym2g6UxoO1p3offJpkWvx8w+hGvkT1Lh+RlifbaZ
-	 gTHpHOLGKbXjAjfoYgpz3eJ4mI+IyXhJS0sqzLaftkev4zF6rt4hC5UN0noPsSlu7I
-	 y7lavlf82f0hDBbhQOQTi5qERqXY3eZ16HuqEO7HX9dk47nIH34cadQn4BhrQt5h7V
-	 80cw2qi73rltDh4OhnWk0YagWA/tEECYky/d0pUdlrAV5bgROHRt2gyqeigohlYRd8
-	 4kZOVekDvsM/Q==
+	b=T2wB3sAzFWbTYCh/dsOeZaxBETBxXjTN9uXAad/8NgM04nb70OeOh/z+ofARgIim0
+	 UwL6G0ZctrTMMlw2iYN5a7vRYWavizlpGkBL0lwmjLEpXH/zhBVKp2vSH9GkQa7v2U
+	 nJfLVZd25m0o1gTlnQf1j5D6zdPG2al0YA8PUyWjyt7GA4tyrmg+3RILqvkXamf0sr
+	 qTr6AkfDHJmRqDOFeTkAyV7tkI2jJ0S0jwMcQDZRQoTZxd44virAuln6uc0/+snREB
+	 S2Sa7LWVN7kTjkSTSNjHnsxBelPKI1gVTSnyaakB1D34rWea5VQtf9oBYbK45yW/0D
+	 RIXCiDIarLUyw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	Xiubo.Lee@gmail.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	shawnguo@kernel.org,
 	alsa-devel@alsa-project.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: opl3: Initialize the timer before
- publishing a sequencer port
-Date: Mon, 21 Dec 2026 11:49:17 -0500
-Message-ID: <20261221171316.1184659-42-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: imx-pcm-rpmsg: Flush pending work in
+ hw_free
+Date: Mon, 21 Dec 2026 11:49:23 -0500
+Message-ID: <20261221171316.1184659-48-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +115,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 5HTJEDSUALRCF4T656H2SL7PY52YBNSH
-X-Message-ID-Hash: 5HTJEDSUALRCF4T656H2SL7PY52YBNSH
+Message-ID-Hash: KTSVGNQBOEKLHEH4Z6PAJKUIXLK46GZX
+X-Message-ID-Hash: KTSVGNQBOEKLHEH4Z6PAJKUIXLK46GZX
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +128,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/5HTJEDSUALRCF4T656H2SL7PY52YBNSH/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/KTSVGNQBOEKLHEH4Z6PAJKUIXLK46GZX/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,290 +136,353 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit a71cef6f641152c7c7bbc17d86f33a3b45cd10a9 ]
+[ Upstream commit bbe41586cdfa9aeb95d24b5682ce3a0f528e9648 ]
 
-snd_opl3_seq_probe() initializes the delayed-note timer and its lock
-after snd_opl3_synth_create_port() has made the native port reachable.
-A direct NOTEON does not require a subscription, and a fixed-duration
-instrument makes it enter snd_opl3_start_timer().
+imx_rpmsg_terminate_all() queues the TERMINATE message to the workqueue
+and returns, while the DAI hw_free() synchronously gates the audio
+clock. The two can then run concurrently, and this concurrent access to
+the shared audio clock path can cause a stop failure or even hang the
+system.
 
-On sequencer-driver rebind, the card-owned instrument bank remains
-available. An event delivered as soon as the port appears can race the
-late initialization:
+Flush the workqueue in a new component hw_free(), which runs before the
+DAI hw_free(), so TERMINATE is fully handled before the clock is gated.
+CLOSE stays the last message.
 
-  Sequencer driver probe             Direct NOTEON
-  ----------------------             -------------
-  snd_opl3_synth_create_port()
-    snd_seq_event_port_attach()
-      publish port
-                                     snd_opl3_synth_event_input()
-                                       snd_opl3_note_on()
-                                         snd_opl3_start_timer()
-                                           use tlist and sys_timer_lock
-  timer_setup(tlist)
-  spin_lock_init(sys_timer_lock)
-  sys_timer_status = 0
-
-Initialize the timer, its lock and its status before creating the client
-and attaching either port. No event can then reach partially initialized
-timer state or have its newly armed timer reinitialized by the probe.
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-1@gmail.com
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
+Link: https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-concurrent-v1-1-c1fb8c33f4db@nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this commit to the local 7.3.6 tree.
+**Backport `bbe41586cdfa` to the checked-out Linux v7.3.6 tree with one
+adjustment: add the component `.hw_free` flush and retain the existing
+flush in `.close`.** The first flush orders an already-queued TERMINATE
+before the DAI releases the audio master clock. The second covers work
+queued between hardware free and close. Both the upstream patch and this
+11-line adjustment compiled for arm64. Hardware behavior was not tested.
 
-## Phase 1: Commit message
+## Phase 1 — Commit message
 
-- **1.1 Subject:** Subsystem `ALSA: opl3`. The verb is "Initialize ...
-  before publishing", which describes an init-ordering fix. The stated
-  intent is to set up the delayed-note timer before the sequencer port
-  can receive events.
-- **1.2 Tags:**
-  - `Assisted-by: LLM`.
-  - `Signed-off-by: Cen Zhang` (author) and `Signed-off-by: Takashi
-    Iwai` (the ALSA maintainer).
-  - `Link:` to the v4 1/3 posting.
-  - There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
-- **1.3 Body:** `snd_opl3_seq_probe()` runs `timer_setup(tlist)`,
-  `spin_lock_init(sys_timer_lock)` and `sys_timer_status = 0` only after
-  `snd_opl3_synth_create_port()` has made the port reachable.
-  - A direct NOTEON needs no subscription. With a fixed-duration
-    instrument it reaches `snd_opl3_start_timer()`.
-  - On a sequencer-driver rebind the card-owned instrument bank is still
-    loaded. An event that arrives during the probe window can therefore
-    arm `tlist` and take `sys_timer_lock`, which the probe then re-
-    initializes.
-  - The commit names no crash or reporter. The bug was found by code
-    analysis.
-- **1.4 Hidden fix?** This is a plain race fix: an object is made
-  visible before it is initialized.
-
-## Phase 2: Diff
-
-- **2.1 Scope:** One file, `sound/drivers/opl3/opl3_seq.c`, +5/−5, all
-  in `snd_opl3_seq_probe()`. It is a surgical code move.
-- **2.2 Flow:** The three init statements move from after port creation
-  to before `snd_seq_create_kernel_client()`. Nothing else changes.
-- **2.3 Mechanism:** This is a race between publishing the port and
-  initializing the timer. On rebind, `tlist->function` is still set from
-  the previous bind, so a NOTEON in the window really arms the timer
-  (`mod_timer`). The probe then runs `timer_setup()` on a timer that is
-  pending, or being enqueued under the base lock. That rewrites the
-  hlist linkage while the timer is in the wheel, which corrupts the
-  timer wheel. `spin_lock_init()` can also hit a lock that
-  `start_timer()` is holding at that moment.
-- **2.4 Quality:** The fix is obviously correct. The init statements
-  depend only on `opl3`, which is valid at that point. On the error
-  paths an initialized but unarmed timer is harmless. Regression risk is
-  close to zero.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** The ordering dates back to `^1da177e4c3f41`
-  (2.6.12-rc2). `timer_setup` comes from Kees Cook's `bc47ba90b01afe`
-  (2017). The bug is in every stable tree.
-- **3.2 Fixes target:** None is given. The bug predates git history.
-- **3.3 Related commits:** This is 1/3 of the series "ALSA: opl3: Fix
-  sequencer timer and channel lifetimes".
-  - In mainline it is `a71cef6f64115`.
-  - The siblings are `02b1d5127f376` ("Clear voice channels before
-    freeing their sets") and `9194d8dd4196f` ("Shut down the timer after
-    draining sequencer ports", which adds `timer_shutdown_sync()` in
-    `remove`).
-  - This patch is a standalone code move and needs neither sibling. The
-    siblings fix separate UAF windows and should be evaluated on their
-    own.
-- **3.4 Author:** An external contributor. The maintainer applied the
-  patch.
-- **3.5 Prerequisites:** None. The pre-image blob `b77d8e8f12fb9` is
-  identical in v7.3.6 and in `a71cef6f64115~1`.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig -a` shows revisions v2, v3 and v4. v1 was a different
-  single patch about stopping the timer before freeing chset. In its v1
-  reply Takashi only asked the author to address the Sashiko findings.
-- The v4 cover letter says "Keep the code in patches 1 and 3 unchanged",
-  so the patch 1 code was the same from v2 to v4.
-- On v4 Takashi replied "Applied all three patches now." The sashiko-bot
-  comments on v2 and v3 were about patch 2 only.
-- **4.2 Reviewers:** The thread was on linux-sound and the maintainer
-  applied it. There is no separate Reviewed-by.
-- **4.3** There is no bug report. The bug is analysis-found.
-- **4.4** The series context is covered above, and this patch is self-
-  contained.
-- **4.5** I found no stable-specific discussion and no stable
-  nomination.
-
-## Phase 5: Code semantics
-
-- **5.1 Functions:** `snd_opl3_seq_probe()`.
-- **5.2 Caller:** The snd_seq bus probe (`opl3_seq_driver.probe`). It
-  runs on bind and on rebind, meaning a sysfs unbind/bind or a reload of
-  the snd-opl3-synth module.
-- **5.3 Racing path:**
-  - Event path: `snd_opl3_synth_event_input()` →
-    `snd_midi_process_event()` → `snd_opl3_note_on()` →
-    `snd_opl3_start_timer()` → `mod_timer(&opl3->tlist)` under
-    `sys_timer_lock` when `fm->fix_dur` is set.
-  - Timer callback: `snd_opl3_timer_func()` walks the voices.
-- **5.4 Reachability:**
-  - Events come from any `/dev/snd/seq` client through direct delivery.
-    The port has `CAP_WRITE` and no subscription is needed.
-  - Instruments survive a rebind because `patch_table` is cleared only
-    in `snd_opl3_free()` (opl3_lib.c:303) or by an explicit hwdep reset.
-  - The rebind itself needs root.
-- **5.5 Similar patterns:** The two sibling commits fix related lifetime
-  problems in the same driver.
-
-## Phase 6: Local tree
-
-- **6.1** The tree is v7.3.6 (`git describe` = v7.3.6). The buggy
-  ordering is at `opl3_seq.c:235-238`.
-- **6.2** `git apply --check` succeeds cleanly.
-- **6.3** No other fix for this bug is in the tree.
-
-## Phase 7: Subsystem
-
-- ALSA OPL3 FM synth. It is used by 27 sound drivers, including the PCI
-  drivers cmipci, ymfpci, als4000, es1938, fm801, azt3328, cs4281,
-  riptide and sonicvibes, plus ISA. I rate it PERIPHERAL to IMPORTANT.
-- The driver is mature with little recent churn, so the bug has been
-  latent for a long time.
-
-## Phase 8: Impact and risk
-
-- **8.1 Affected users:** Systems with OPL3 hardware using the sequencer
-  synth.
-- **8.2 Trigger:**
-  - Requires a privileged rebind, a loaded fixed-duration patch, and a
-    NOTEON landing in a microsecond-scale window.
-  - That is rare, but a sender that keeps posting to the expected client
-    and port can hit it deterministically.
-  - On a first bind the struct comes from `kzalloc`, so `function ==
-    NULL` and `mod_timer` is a no-op. I checked the `!timer->function`
-    check at `timer.c:1058`. The only first-bind effect is a possible
-    lockdep warning about an uninitialized lock.
-- **8.3 Failure mode:** Re-initializing a pending timer corrupts the
-  timer wheel, which can crash later in timer softirq context. It can
-  also corrupt the state of a held spinlock. Severity is HIGH if hit;
-  probability is low.
-- **8.4 Benefit vs risk:** The benefit is low to moderate. The risk is
-  essentially zero (a 5-line move of init statements to before
-  publication). The ratio favours backporting.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It is a real publish-before-init race with a severe consequence (timer
-  wheel corruption).
-- The code is 2.6.12-era, so the bug is present here.
-- The change is a trivially correct 5-line move that the maintainer
-  applied.
-- It applies cleanly and has no dependencies.
-
-**Against:**
-- The trigger needs root to rebind, plus a narrow window.
-- It was LLM-found with no reported incident, and nobody nominated it
-  for stable.
-
-**Unresolved:** No reproducer or crash log exists.
-
-**Stable rules checklist:**
-
-| Criterion | Result |
+| Step | Record: |
 |---|---|
-| Obviously correct | PASS |
-| Real bug | PASS: a concrete race reachable via unbind/bind plus seq
-events |
-| Important | PASS (borderline): a timer-wheel corruption crash, but
-rare |
-| Small | PASS: 10 lines |
-| No new features | PASS |
-| Applies | PASS: clean |
+| 1.1 | **ASoC, imx-pcm-rpmsg.** The verb is “Flush.” The intent is to
+finish pending RPMsg stop work before releasing the stream’s clock. |
+| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
+by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Shengjiu Wang
+<shengjiu.wang@gmail.com>` · `Signed-off-by: Mark Brown
+<broonie@kernel.org>` · `Link:` [original
+submission](https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-
+concurrent-v1-1-c1fb8c33f4db@nxp.com). These are all five trailers.
+There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
+Cc. |
+| 1.3 | The author describes an asynchronous TERMINATE overlapping
+synchronous clock gating. The reported possible symptoms are a failed
+stream stop and a system hang. The message gives no affected version,
+board, trace, reproduction, or failure frequency. |
+| 1.4 | This is an explicit synchronization fix. “Flush” changes which
+operation must finish before another can start. |
 
-**Exception category:** None applies.
+## Phase 2 — Diff analysis
 
-**Decision:** The fix carries no meaningful regression risk and closes a
-real corruption window that has existed since 2.6.12. On balance it
-qualifies for stable.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/soc/fsl/imx-pcm-rpmsg.c`, **+11/−3**. The patch
+adds `imx_rpmsg_pcm_hw_free()`, changes `imx_rpmsg_pcm_close()`, and
+updates the `imx_rpmsg_soc_component` callback table. |
+| 2.2 | Hunk 1 adds a hardware-free callback that retrieves
+`rpmsg_info`, flushes `rpmsg_wq`, and returns zero. Hunk 2 removes the
+flush immediately before TX_CLOSE or RX_CLOSE. Hunk 3 registers the new
+callback. The affected path is PCM teardown. |
+| 2.3 | **Ordering race.** STOP queues TX_TERMINATE or RX_TERMINATE and
+returns. The worker sends the command and waits for a reply or an error.
+In the local tree, the DAI can call `clk_disable_unprepare()` before
+that worker finishes. ASoC invokes component hardware free before DAI
+hardware free, so the new flush closes this window for queued TERMINATE
+work. [Driver stop path](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:421) · [ASoC callback order](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:1153) · [DAI clock release](/home/sasha/linux-
+cve/sound/soc/fsl/fsl_rpmsg.c:86) |
+| 2.4 | The new callback is small and uses a sleepable teardown path.
+Removing the close-time flush weakens a separate ordering guarantee. A
+flush covers work queued by the time it starts. The low-power audio
+timer can enqueue a notification later. Retaining the close flush
+preserves the existing wait for work already queued when close begins.
+[Workqueue semantics](/home/sasha/linux-cve/kernel/workqueue.c:4135) ·
+[Timer callback](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:200) · [Existing close path](/home/sasha/linux-
+cve/sound/soc/fsl/imx-pcm-rpmsg.c:275) |
+
+## Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both the queued TERMINATE and the close-time
+flush to `3c00eceb2a539`, which introduced the PCM driver.
+`b73d9e6225e86` introduced the DAI clock release. Both first appear in
+the **v5.13** release cycle and are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes:` target to follow. Blame and release-tag
+ancestry independently establish the origin of both sides of the race. |
+| 3.3 | The recent local change `c14f7aa4b467a` fixes `.close` being
+skipped during open rollback. It leaves TERMINATE ordering untouched.
+Compared with the candidate’s parent, the local driver differs only by
+six lines of explanatory comment in `.open`. |
+| 3.4 | Chancel Liu is a recurring contributor to this subsystem. Local
+history includes i.MX RPMsg card changes `af0d8aa7fcd5c` and
+`68bb9a7f535f7`. Reviewer Shengjiu Wang is a listed Freescale SoC sound
+maintainer and authored both original driver commits. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:10605) |
+| 3.5 | The callback slot, ordered workqueue, flush API, and required
+ASoC callback ordering all exist locally. No prerequisite change was
+identified. |
+
+## Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the commit by patch ID. It found one revision,
+**v1**, submitted October 19, 2026. The five-message thread contains two
+human reviews, an automated review, and Mark Brown’s application notice.
+The automated review raised the timer issue and a separate concern about
+stop transitions that bypass `.hw_free`. No human NAK or stable
+nomination appeared in the thread. [Submission and
+thread](https://lore.kernel.org/linux-sound/20261019-b4-imx-pcm-rpmsg-
+concurrent-v1-1-c1fb8c33f4db@nxp.com/) · [Automated
+review](https://lore.kernel.org/linux-sound/sashiko-
+outbox-176736@kernel.org/) |
+| 4.2 | `b4 dig -w` confirmed that Shengjiu Wang, Xiubo Li, Frank Li,
+Liam Girdwood, and Mark Brown received the patch, along with the sound,
+PowerPC, i.MX, ARM, and kernel mailing lists. Frank Li and Shengjiu Wang
+each supplied a `Reviewed-by` reply. |
+| 4.3 | The `Link:` leads to the patch submission. The thread and
+archive searches yielded no separate incident report, hardware test
+result, or affected-user count. |
+| 4.4 | The submission is a standalone **1/1** patch. The nearby
+rollback fix is separate. No companion patch was identified in the
+series or the author search. |
+| 4.5 | The stable archive returned “No results found” for both the
+patch subject and the TERMINATE/clock query. This establishes the result
+of those searches only. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | The affected functions are the new `imx_rpmsg_pcm_hw_free()` and
+the existing `imx_rpmsg_pcm_close()`. The third hunk changes their
+component registration. |
+| 5.2 | `snd_soc_pcm_component_hw_free()` dispatches the new callback
+during hardware cleanup, including eligible rollback paths.
+`snd_soc_component_close()` dispatches the close callback. Both are
+reached through ASoC’s PCM operations. [Hardware-free
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:1155) · [Close
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:291) |
+| 5.3 | The new callback drains the device’s ordered queue, which serves
+playback and capture. The worker calls `imx_rpmsg_pcm_send_message()`.
+Command sends wait for a response with a timeout. The flush therefore
+guarantees completion of the host worker, including its error path. A
+timeout leaves successful remote termination unconfirmed.
+[Worker](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:628) ·
+[Send and reply handling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:53) |
+| 5.4 | An ordinary PCM release can reach the race.
+`snd_pcm_release_substream()` drops the stream, runs hardware free for a
+configured stream, then calls close. A running stream’s STOP reaches
+`imx_rpmsg_terminate_all()`. A prepared stream can also enter hardware
+free without receiving STOP. Low-power playback can arm its timer while
+prepared, so a later timer enqueue is a concrete reason to preserve the
+close barrier. [PCM release](/home/sasha/linux-
+cve/sound/core/pcm_native.c:2776) · [STOP condition](/home/sasha/linux-
+cve/sound/core/pcm_native.c:1568) · [Prepared-state hardware
+free](/home/sasha/linux-cve/sound/core/pcm_native.c:967) · [Driver timer
+scheduling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:552) |
+| 5.5 | The generic DMAengine PCM code provides a comparable
+`.sync_stop` mechanism for asynchronous termination. The i.MX RPMsg
+component has no such callback. Reconfiguration can invoke
+`snd_pcm_sync_stop()` without intervening `.hw_free`, which confirms the
+scope of the second review concern. That path is separate from the DAI
+hardware-free race under decision. [PCM
+reconfiguration](/home/sasha/linux-cve/sound/core/pcm_native.c:810) ·
+[DMAengine synchronization](/home/sasha/linux-
+cve/sound/core/pcm_dmaengine.c:333) |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
+This checkout has the queued TERMINATE, the close-only flush, and the
+DAI MCLK release. |
+| 6.2 | `git apply --check --verbose` accepted the exact upstream diff.
+Two hunks needed six-line offsets due to the comment difference. The
+exact patch and the version retaining the close flush both compiled for
+arm64 with the RPMsg audio drivers enabled. |
+| 6.3 | Local source and path-limited history show no equivalent
+ordering fix. The rollback correction in this tree does not drain the
+queue before clock release. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL**, by the requested classification. This is the
+NXP/Freescale i.MX RPMsg audio driver. Its failure can affect the whole
+machine despite the driver-specific exposure. |
+| 7.2 | The subsystem is actively maintained. The latest 20 local
+`sound/soc/fsl` commits include RPMsg rollback, DMA, runtime-PM, and
+clock fixes. The specific teardown ordering dates to the original
+drivers. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is platform- and configuration-specific. It concerns
+playback or capture using the i.MX RPMsg PCM component and an MCLK
+managed by the FSL RPMsg DAI. [Driver configuration](/home/sasha/linux-
+cve/sound/soc/fsl/Kconfig:355) · [Per-stream clock
+handling](/home/sasha/linux-cve/sound/soc/fsl/fsl_rpmsg.c:73) |
+| 8.2 | The trigger is normal stream teardown while TERMINATE remains
+outstanding. A process with permission to use the PCM device can reach
+it through ordinary audio operations. Failure depends on timing. Its
+frequency is unknown. |
+| 8.3 | **CRITICAL potential severity.** The author reports that the
+overlap can hang the system or cause stop failure. The host-side
+ordering defect is verified in source. No board-level hang was
+independently verified. |
+| 8.4 | **High benefit on affected hardware, low implementation risk
+with the close flush retained.** Hardware free can now wait for work
+from either stream, including a command timeout. The adjustment
+preserves the old close barrier at a cost of 11 added lines and no
+deletions. It does not establish that the timer itself is quiescent. |
+
+## Phase 9 — Stable decision
+
+**9.1 Record:** The strongest evidence for backporting is the verified
+ordering defect on ordinary stream teardown, the author’s stated hang
+consequence, two human reviews, clean application, and successful arm64
+compilation. The strongest evidence against a verbatim pick is the
+removal of a close-time wait that still has a reachable producer of new
+work. Hardware failure frequency, firmware behavior on timeout, and
+hardware validation remain unresolved.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **FAIL for the full upstream claim**
+| The TERMINATE ordering is verified and both forms compile. A timer can
+enqueue after the early flush, so the claim that CLOSE always stays last
+is too strong. No runtime test was documented or performed here. |
+| 2. Fixes a real user-facing bug | **PASS** | Ordinary teardown allows
+the host to release MCLK while the stop worker is outstanding. |
+| 3. Important issue | **PASS** | Failed audio stop and a possible
+system hang are the stated consequences of that ordering. |
+| 4. Small and contained | **PASS** | One driver file, +11/−3 upstream
+or +11/−0 with the existing close flush retained. |
+| 5. No new feature or API | **PASS** | Uses an existing component
+callback and workqueue API. |
+| 6. Applies to this tree | **PASS** | Dry application and arm64 object
+builds succeeded. |
+
+**9.3 Record:** No exception category applies. This qualifies on the
+technical merit of a runtime synchronization fix.
+
+**9.4 Record:** Take the callback addition and its registration. Keep
+the three lines in `.close` that the upstream diff deletes. This fixes
+the verified TERMINATE/MCLK race while preserving the protection v7.3.6
+already gives work queued before close.
 
 ## Verification
 
-- [Phase 1] Read the full commit message of `a71cef6f64115` with `git
-  show`. No Fixes:, Reported-by: or Cc: stable tag; maintainer SoB
-  present.
-- [Phase 2] Read `snd_opl3_seq_probe`, `snd_opl3_synth_event_input`,
-  `snd_opl3_note_on` (`fix_dur` → `start_timer`), `snd_opl3_start_timer`
-  and `snd_opl3_timer_func` in the local tree.
-- [Phase 2] Checked `kernel/time/timer.c:1058`: `mod_timer` on a timer
-  with `function == NULL` is a no-op. So the first bind is benign and
-  the rebind is the dangerous case.
-- [Phase 3] `git blame`: the ordering dates from `^1da177e4c3f41`;
-  `timer_setup` from `bc47ba90b01afe`.
-- [Phase 3] `git log origin/master -- sound/drivers/opl3/`: the siblings
-  are `02b1d5127f376` and `9194d8dd4196f`. Read the `9194d8dd4196f`
-  diff: it adds `timer_shutdown_sync` in `remove` and is independent of
-  this patch.
-- [Phase 4] `b4 dig -a`: v2, v3 and v4 exist. `b4 dig -m`: Takashi
-  "Applied all three patches now". The v1 thread (via lei) has only the
-  request to address Sashiko findings. The cover letter states the patch
-  1 code was unchanged in v4. The sashiko-bot replies concern patch 2
-  only.
-- [Phase 5] `patch_table` is cleared only in
-  `snd_opl3_free`/`snd_opl3_clear_patches` (opl3_lib.c:303,
-  opl3_synth.c:157), so patches persist across a seq-driver rebind.
-- [Phase 5] `git grep snd_opl3_hwdep_new`: 27 drivers use it.
-- [Phase 6] `git describe HEAD` = v7.3.6. The pre-image blob
-  `b77d8e8f12fb9` matches HEAD, and `git apply --check` passes.
-- UNVERIFIED: Whether an unprivileged user can trigger the first-time
-  seq driver probe after loading patches through hwdep (module autoload
-  path). This does not affect the verdict.
-- UNVERIFIED: Whether the timer-wheel corruption was ever observed in
-  practice. No report exists.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject and blob IDs to
+`bbe41586cdfa9aeb95d24b5682ce3a0f528e9648`. Read its full message and
+trailers with `git log` and `git show`. |
+| 2 | Inspected all three hunks and `--numstat`. Read the local queue
+producer, sender, worker, timer, close handler, ASoC cleanup order, DAI
+clock operations, and `__flush_workqueue()` semantics. |
+| 3 | Ran targeted blame on both driver files. Inspected both
+originating commits and checked ancestry against the release boundary
+and `HEAD`. Reviewed path-limited driver history, author history,
+function-name searches, and the diff against the candidate parent. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read all five
+messages. Initial direct web requests failed, and some uncached `b4`
+requests returned HTTP 503. Successful cached-thread retries recovered
+the revisions and recipients. Public-inbox mailbox searches verified the
+broader subject, related-patch, and stable-list results. |
+| 5 | Semcode was unavailable. Used source searches and direct reads to
+trace PCM release, STOP, hardware free, close, `.ack`, prepared-state
+writes, timer enqueue, worker execution, and RPMsg reply completion.
+Checked `timer_delete()` semantics and the generic DMAengine comparison.
+|
+| 6 | Checked `git describe HEAD`, the Makefile version, ancestry, local
+history, and clean patch application. Built the exact candidate’s PCM
+and DAI objects for arm64, then rebuilt the PCM object with the close
+flush retained. Disassembly confirmed the expected flush calls in each
+version. The tracked driver file was unchanged. |
+| 7 | Checked `MAINTAINERS`, FSL Kconfig and Makefile entries, and the
+latest 20 path-limited subsystem commits. |
+| 8 | Checked PCM device entry points, stream states, MCLK ownership,
+shared queue use, and response timeout handling. **Unverified:**
+hardware reproduction, frequency, affected-user count, and runtime
+behavior of either build. No sound or RPMsg device was exposed in this
+environment. |
+| 9 | Compared the findings with the checkout’s [stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9). Independently counted both diff variants and confirmed
+that retaining the close flush changes the backport to +11/−0. |
 
 **YES**
 
- sound/drivers/opl3/opl3_seq.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ sound/soc/fsl/imx-pcm-rpmsg.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index d981c9067c217..99d53dd1a36ea 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -214,6 +214,11 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
+diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
+index 30e75fee51757..54bc9e29fd88e 100644
+--- a/sound/soc/fsl/imx-pcm-rpmsg.c
++++ b/sound/soc/fsl/imx-pcm-rpmsg.c
+@@ -178,6 +178,16 @@ static int imx_rpmsg_pcm_hw_params(struct snd_soc_component *component,
+ 	return 0;
+ }
  
- 	spin_lock_init(&opl3->voice_lock);
- 
-+	/* Initialize the timer before an attached port can receive events. */
-+	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
-+	spin_lock_init(&opl3->sys_timer_lock);
-+	opl3->sys_timer_status = 0;
++static int imx_rpmsg_pcm_hw_free(struct snd_soc_component *component,
++				 struct snd_pcm_substream *substream)
++{
++	struct rpmsg_info *info = dev_get_drvdata(component->dev);
 +
- 	opl3->seq_client = -1;
++	flush_workqueue(info->rpmsg_wq);
++
++	return 0;
++}
++
+ static snd_pcm_uframes_t imx_rpmsg_pcm_pointer(struct snd_soc_component *component,
+ 					       struct snd_pcm_substream *substream)
+ {
+@@ -279,9 +289,6 @@ static int imx_rpmsg_pcm_close(struct snd_soc_component *component,
+ 	struct rpmsg_info *info = dev_get_drvdata(component->dev);
+ 	struct rpmsg_msg *msg;
  
- 	/* allocate new client */
-@@ -232,11 +237,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
- 		return err;
- 	}
- 
--	/* setup system timer */
--	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
--	spin_lock_init(&opl3->sys_timer_lock);
--	opl3->sys_timer_status = 0;
+-	/* Flush work in workqueue to make TX_CLOSE is the last message */
+-	flush_workqueue(info->rpmsg_wq);
 -
- #if IS_ENABLED(CONFIG_SND_SEQUENCER_OSS)
- 	snd_opl3_init_seq_oss(opl3, name);
- #endif
+ 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+ 		msg = &info->msg[TX_CLOSE];
+ 		msg->s_msg.header.cmd = TX_CLOSE;
+@@ -618,6 +625,7 @@ static const struct snd_soc_component_driver imx_rpmsg_soc_component = {
+ 	.open		= imx_rpmsg_pcm_open,
+ 	.close		= imx_rpmsg_pcm_close,
+ 	.hw_params	= imx_rpmsg_pcm_hw_params,
++	.hw_free	= imx_rpmsg_pcm_hw_free,
+ 	.trigger	= imx_rpmsg_pcm_trigger,
+ 	.pointer	= imx_rpmsg_pcm_pointer,
+ 	.ack		= imx_rpmsg_pcm_ack,
 -- 
 2.53.0
 
