@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1D26072A1B
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815DB60730C0
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=mBMWnK3W;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMVe9RZq
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=diF/Q+wp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAhSKFoa
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 543E760338;
-	Mon, 21 Dec 2026 18:23:46 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 543E760338
+	by alsa0.perex.cz (Postfix) with ESMTPS id 89E9E60347;
+	Mon, 21 Dec 2026 18:24:00 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 89E9E60347
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873836;
-	bh=uDt2MsTKL11oIPd+3hs1suBpK4MAopNzcRlBF+Lp7+A=;
+	s=default; t=1797873850;
+	bh=Cfhj4sRwLUt3x9ljnHsqGQgj8m0+kEoObLOthXYPoIk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=mBMWnK3WqH3YoA65thM6kVxTMq/kRlGc2t5qDlD0hng04xL1fgbhzLOdpnUR6UxAm
-	 lGRwCs03LqBRaDZkqda9qAcWbjEVqYjrcKcHCS/mEoja5FL0T1Bmwfvo0+Pekiis5B
-	 c1k9JAbDhn0GoHe5aQ5h8DkQ8TiUy+vC7aeW2tzQ=
+	b=diF/Q+wpXSGwswDtiKb0VwSX4z0TLWUMxXm3dBcbLx9sWu7TDILkaIa5n0FxKr0ce
+	 ApVP8+DIePT4KkI0VR6HT8XvKuawtBWyNQAvSVSV+W7XVvlURDedKEKFVAd5KAa2w2
+	 73CAqvkNfcCAUr7alU7IYIwj2YXaN3fiupYWsVgc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 78042F80C88; Mon, 21 Dec 2026 18:21:08 +0100 (CET)
+	id B0060F80C98; Mon, 21 Dec 2026 18:21:20 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 292A6F80C93;
-	Mon, 21 Dec 2026 18:21:08 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 7676FF80C98;
+	Mon, 21 Dec 2026 18:21:20 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 613DAF80854; Mon, 21 Dec 2026 18:21:02 +0100 (CET)
+	id 73BB5F80600; Mon, 21 Dec 2026 18:21:16 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873661;
-	b=QD2K0xjvzXSQ0TAsB6mVz25QnwirRSzUhiZ2K7oTM1bYRKcO7PVONBiW0MxvY98KO3sE
-	 V9CWYaByuDNUywYGvPdtdIjyEWr7WFaT6mu0b7cr1YH1TUEpXglsjCwHyHUsJQi13xp+Z
-	 jPZproiOpzhurudYIW9JboGxIfXJJ5SV23NvCbDtSXl+9nlm3dfllM3qgmL3umSxJ1Pz7
-	 unwLtxt4un90zO8pf7ls0e60zu4e+ODMxnz+d72I9EMFprXYlF+xqfQbMAvNpoDIe6FLY
-	 E9Q7asbhW07gYijS0rf92Z0+973MaNA9KhX3WavygNnvYWzOSyJzUaLJ8qPYmkOzufg==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873675;
+	b=VOwsUzXKaDDUh+RIMsOFKfrXTdy5kc7lu16EEGYH6eLmsLuzV2GvZcNHEMUhW/IZ1X8K
+	 d/MaWdtBD9TfAylbRCu+l4pxUt/iiMurbbnhhvqNrjvAi//N436FnqEDT2Z4jOadsNE1x
+	 sej4d1ExQpwqQMtGsY9nV267TiLpl8Z4nFdddljhKR53bHYdjyeIC3OdyCucGFLAk+l8i
+	 ST3AYAf/k8cmzrP+KYmprSeqXth2cRuUn7UIUHlcYMluViqoLoHa9VhkgTxA93eZobiJI
+	 Y8jQOjVKO+uQRq+zZfWrb3HeaQSAvAWWx9Ud+mPSXdG3sdmro51f1ExCCFxVPFE2ciQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873661;
+	c=relaxed/simple; t=1797873675;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=uDt2MsTKL11oIPd+3hs1suBpK4MAopNzcRlBF+Lp7+A=;
-	b=Cj+qvnFhkMVEBhBH/1DwkauTUTHMWr3NoJYZRMQBLNV89rEn95D7Q1X1kJ8GXCTcAn3c
-	 Yuka0SAO5YN4j3ZXQRIKlsIK/ArCxETL9lT2TCrbBMf5FYk5Ni7oS0vi2O6zhtainBpKl
-	 VcaSXyV9kwS1xEr0wshpBeC6fghemTd8mCIE387ejWaQklFumLYimV2GjYnvpnDdP1cKK
-	 IAof6Ik8ITEpp7MllQQFQt7hQgRfqSIsX1P7QAu3FsG8/Oi+H893H+/zV/ub9c5cj7y7A
-	 motNsHJUI6N6EtukchY6OrVddabkmS8u9a/L21MfdtgQ70QQ5oL17JDV5Fp2EQ8wUnw==
+	bh=Cfhj4sRwLUt3x9ljnHsqGQgj8m0+kEoObLOthXYPoIk=;
+	b=o0DfxCifqIReUfEBVz9fNCc9eTdu7Ddd92s9SZfclGaaLwY6D7RfzkEfs+Drud4CK3eZ
+	 4gBHJAsrxefNoPR34tdR8wkFCvCS8CKvgzYPO77Nuam2PLyGYhOG/41LeMy0aPSFRzlly
+	 Sd6Z2E7GCvJBFQ4KSuaRWyZ106FAGwY65weo2lFy/5eO67WpgdfvnSWgNgSePKXLO7dqD
+	 e17d47wiEOp2svSRoOLiN2xNBP8Ek1B+vJA2B/vl1sZNvBNcbzsChbL/2zTHCVGSPUMZ/
+	 Wf2gaBv+zX2yFRtd19ddQny9naHbAtF/dB4DUG4z8UZaruynjJqBqCnrP9fowKkmGoQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=OMVe9RZq;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=KAhSKFoa;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id AB62FF8070D
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:59 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz AB62FF8070D
+	by alsa1.perex.cz (Postfix) with ESMTPS id 30423F8053D
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:21:14 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 30423F8053D
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=OMVe9RZq
+ header.s=k20260515 header.b=KAhSKFoa
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8406643AA8;
-	Mon, 21 Dec 2026 17:20:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B891F000E4;
-	Mon, 21 Dec 2026 17:20:57 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1F40661F29;
+	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9271F000DB;
+	Mon, 21 Dec 2026 17:21:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873658;
-	bh=1LJQNyM8uzHtrDNF4ZieKqJZX5+0pHhfiDsapVn0fOY=;
+	s=k20260515; t=1797873671;
+	bh=aeXJr/7slYsvoAil+gvghcS+oIM/ZAlMzPv90Vbe+kQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OMVe9RZqnCQIaQpHUWaojTzxKcqMspgo07+lWe6xW/McBuexAWmEdUjPF6hUbv0dO
-	 OTXuvCPMoGNGk504v1tMbmS7KaRME2VuPaf2+aOvyY4eeal+4mSkjym1k9dkN2sc57
-	 MRVFuwkm9C6Q27toD6BsM9vXxwqJ0At+P8mfIDZW6OU9FkDhiEfIzTeMEktLaGe7iI
-	 eCwX7xSXkP0+jLuXNqb8rtofCT/0RASe8N1m6B54WoKcscs4Z7y8HboyGozhg9djmR
-	 rKRz6OnGuzFOovd5nFo6dEmq1T1mgNUZAmvBBtNMbj7VxVAUpGhAefZt1e2EhM//aJ
-	 R0JB2WxBZYeyg==
+	b=KAhSKFoaFwxKOpZFweVZGZ5DQC52POQRW61fwHcgCFhSGnmBC9sHzwaq3WGiL+jM+
+	 b44SgE5Pq7pTASTRjBX3MEOBG2tiRsTacK47FoczOpiNhOpVb1PQHQ0ZgjMolylCcn
+	 p5rr4+Jr/CoEBByL1Vc50UlRYrpJXIlb3ZZSUPnTGhBla6adst+ZqytuIXM2Ci48O/
+	 D0JEb+8cxj5NL+TZcrCCciEg3sTY4zirKpdNKmjRb4hIFOPdFrELjPF3OkzstS7z/r
+	 iimhelaM0X2k9gqb9jfPSIoSvaGgW/VL90M10Ih7wiwQyjJ43OyotbRLkDAIa63wyv
+	 /GW5nyqgeHScA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: bui duc phuc <phucduc.bui@gmail.com>,
+Cc: Lianqin Hu <hulianqin@vivo.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: pcm: Propagate snd_pcm_stop() errors in
- snd_pcm_drop()
-Date: Mon, 21 Dec 2026 11:52:46 -0500
-Message-ID: <20261221171316.1184659-251-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add iface reset and delay quirk
+ for rongyuan GS20
+Date: Mon, 21 Dec 2026 11:52:53 -0500
+Message-ID: <20261221171316.1184659-258-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 55T4HMQ6PEYBZVJBV4ON36OOURT36IWK
-X-Message-ID-Hash: 55T4HMQ6PEYBZVJBV4ON36OOURT36IWK
+Message-ID-Hash: UQURUCPGVUPE7P6LQTFU5CYWTRUYW57G
+X-Message-ID-Hash: UQURUCPGVUPE7P6LQTFU5CYWTRUYW57G
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/55T4HMQ6PEYBZVJBV4ON36OOURT36IWK/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/UQURUCPGVUPE7P6LQTFU5CYWTRUYW57G/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,293 +129,224 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Lianqin Hu <hulianqin@vivo.com>
 
-[ Upstream commit c1d6580f70951de5952cf9142829c0d2d291aa43 ]
+[ Upstream commit 8af4d760f61fefa60d9e397d596f09a7d2c96be4 ]
 
-snd_pcm_drop() currently ignores the return value of
-snd_pcm_stop() and returns a pre-initialized zero instead.
+Setting up the interface when suspended/resuming fails on this card.
+Adding a reset and delay quirk will eliminate this problem.
 
-Store the return value of snd_pcm_stop() in 'result' so that any
-error is propagated to the caller.
+usb 1-1: New USB device found, idVendor=1237, idProduct=17b8
+usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+usb 1-1: Product: GS20
+usb 1-1: Manufacturer: rongyuan
+usb 1-1: SerialNumber: 20250228
 
-Found by manual code inspection.
-
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Link: https://patch.msgid.link/20260916094014.33609-1-phucduc.bui@gmail.com
+Signed-off-by: Lianqin Hu <hulianqin@vivo.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/TYUPR06MB62171DFA33D7E17FD3F73D24D29F2@TYUPR06MB6217.apcprd06.prod.outlook.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c1d6580f7095` to the checked-out **v7.3.6** tree. A PCM
-application can receive success from `SNDRV_PCM_IOCTL_DROP` while its
-playback stream remains `DRAINING` and the kernel has issued no STOP.
-The patch returns `-EBADFD` for that failed operation. I verified the
-difference in a focused before-and-after test of the local PCM code.
-[DROP implementation](/home/sasha/linux-
-cve/sound/core/pcm_native.c:2264)
+This is a two-line USB audio quirk entry for an existing driver. It
+applies cleanly to v7.3.6 and should be backported.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: pcm`. Action `Propagate`. The stated
-intent is to return the result of `snd_pcm_stop()` to the DROP caller. |
-| 1.2 Tags | `Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20260916094014.33609-1-phucduc.bui@gmail.com` ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
-trailers. |
-| 1.3 Body | The author found the discarded return value by manual
-inspection. The message identifies false success but gives no failing
-workload, crash trace, affected version, or test result. |
-| 1.4 Hidden fix | The subject describes the fix directly. Its
-significance comes from what DROP promises an application: a successful
-transition of the linked streams to `SETUP`. |
+- **1.1 Subject:** the subsystem is `ALSA: usb-audio`. The verb is
+  "Add", which is the usual wording for a quirk entry. It adds an
+  interface reset and delay quirk for the rongyuan GS20 (USB 1237:17b8).
+  Record: hardware quirk.
+- **1.2 Tags:** Signed-off-by Lianqin Hu (vivo) and Signed-off-by
+  Takashi Iwai (ALSA maintainer). There is a Link: to patch.msgid.link.
+  There are no Fixes:, Reported-by:, Tested-by: or Cc: stable tags,
+  which is expected.
+- **1.3 Body:** setting up the interface fails on this card across
+  suspend/resume, and the quirk is said to fix it. The commit includes
+  the device's enumeration log (Mfr "rongyuan", Product "GS20").
+- **1.4 Hidden fix?** Not hidden. It is a plain device-specific
+  workaround for broken hardware behaviour.
 
-### Phase 2 — Diff
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/core/pcm_native.c`, **+2/−2**. Both
-edits are inside `snd_pcm_drop()`. |
-| 2.2 Before and after | The first hunk removes the zero initializer
-from `result`. The second assigns `snd_pcm_stop(...)` to `result`. Every
-path reaching `return result` executes that assignment. The earlier
-`-ENXIO` and `-EBADFD` returns remain direct. |
-| 2.3 Mechanism | `snd_pcm_pre_stop()` returns `-EBADFD` for an `OPEN`
-stream. Group validation checks every member before executing any stop
-action. DROP discards that validation failure. The low-level
-`snd_pcm_do_stop()` itself returns zero even if the driver’s STOP
-callback returns an error, so the candidate does not expose driver
-errors. |
-| 2.4 Quality | The assignment fixes the false success at the point
-where the error is lost. It changes no lock, callback, or state
-transition. The observable compatibility change is confined to callers
-that previously received success after a rejected stop. |
+- **2.1 Inventory:** `sound/usb/quirks.c`, +2/-0, one new entry in the
+  `quirk_flags_table[]` data table. No code changes.
+- **2.2 Flow change:**
+  - Before: the device 1237:17b8 matched no quirk and got default
+    handling.
+  - After: `chip->quirk_flags` gets `QUIRK_FLAG_FORCE_IFACE_RESET |
+    QUIRK_FLAG_IFACE_DELAY` for this device only.
+- **2.3 Mechanism:** this is a hardware workaround. In the local tree:
+  - `IFACE_DELAY` adds `msleep(50)` after `usb_set_interface`
+    (`sound/usb/endpoint.c:947`, `sound/usb/clock.c:659`).
+  - `FORCE_IFACE_RESET` sets `need_prepare` and `iface_ref->need_setup`
+    when an output endpoint stops (`sound/usb/endpoint.c:1711`), so the
+    interface is set up again on restart.
+- **2.4 Quality:** obviously correct. It is gated on one VID:PID, so
+  nothing changes for any other device. The same flag pair is already
+  used by about 20 other entries in this file, for example the HUAWEI
+  USB-C HEADSET entry right next to it. Regression risk is close to
+  zero.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The ignored call and zero initializer trace to
-`1da177e4c3f4`, the initial Git import tagged `v2.6.12-rc2`. That is the
-earliest verifiable version. |
-| 3.2 Introducing commit | There is no `Fixes:` target. Inspection of
-the initial import independently confirms the discarded stop result. |
-| 3.3 File history | Recent local changes include `ac38ef8274d0`, which
-unlinks streams before release, and `bac6a5a3c962`, which addresses
-drain/unlink lifetime. The ioctl still discards the stop result after
-those changes. |
-| 3.4 Author | bui duc phuc has other ALSA core error-handling commits,
-including `ae1f30f4bdaa` and `a0a47b0ae2d8`. The local `MAINTAINERS`
-lists Jaroslav Kysela and Takashi Iwai for SOUND. |
-| 3.5 Prerequisites | The patch uses the existing `int` return from
-`snd_pcm_stop()`. It references no prerequisite, and both hunks apply
-directly to local source. |
+- **3.1 Blame:** not applicable, since no existing lines change. Both
+  flags and the table already exist in this tree
+  (`sound/usb/usbaudio.h:313` and `:322`).
+- **3.2 Fixes: tag:** none. This is a quirk addition, not a regression
+  fix.
+- **3.3 File history:** the surrounding commits in mainline are
+  independent device quirk additions. The patch is standalone and was
+  not part of a series.
+- **3.4 Author:** Lianqin Hu has a steady record of identical "iface
+  reset and delay" quirk patches in mainline:
+  - 9575766a682f5 (HUAWEI)
+  - b5e24d6377f90 (Generic USB Headphone)
+  - 8c63f59dcf474 (JKY Q2A)
+  - later ones for RYDZ devices, among others
 
-### Phase 4 — Mailing list
+  All of these went through Takashi Iwai.
+- **3.5 Dependencies:** none. The flags and table format are already in
+  v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID and found
-one revision, v1. The two-message thread contains the submission and
-Iwai’s reply confirming application to `for-next`. The reply raises no
-objection and makes no stable recommendation. [Original
-discussion](https://lore.kernel.org/linux-
-sound/20260916094014.33609-1-phucduc.bui@gmail.com/T/) |
-| 4.2 Review | Both SOUND maintainers, `linux-sound`, and `linux-kernel`
-were recipients. Iwai replied and signed off. The thread contains no
-independent test report. [Maintainer
-reply](https://lore.kernel.org/linux-sound/87se39jt7f.wl-tiwai@suse.de/)
-|
-| 4.3 Bug report | The linked message is the patch submission. It
-attributes discovery to inspection. I found no separate user report or
-affected-user count. [Submission](https://lists.openwall.net/linux-
-kernel/2026/09/16/1065) |
-| 4.4 Series | A standalone `[PATCH]`. The separately posted change to
-move the DROP state check under the stream lock addresses a different
-failure and is unnecessary for this return-value fix. [Separate locking
-patch](https://lists.openwall.net/linux-kernel/2026/10/06/1077) |
-| 4.5 Stable discussion | No stable-specific technical argument surfaced
-in the searches. Direct stable-archive queries returned errors, so
-archive-wide absence is **unverified** and carries no weight in the
-verdict. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1 Discussion:** `b4 dig` found the single v1 posting from
+  2026-10-12. Takashi Iwai replied "Applied to for-next branch. Thanks."
+  There were no objections and no other revisions.
+- **4.2 Recipients:** Jaroslav Kysela, Takashi Iwai, linux-sound and
+  LKML, so the right maintainers saw it.
+- **4.3 Bug report:** the only report is the reporter's own description.
+  There are no external links.
+- **4.4 Series:** none. It is a single patch.
+- **4.5 Stable discussion:** a lore subject search for "rongyuan GS20"
+  matched only the 7.4-rc1 sound pull request and a reply to it. There
+  was no stable discussion.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | Only `snd_pcm_drop()`. |
-| 5.2 Callers | `snd_pcm_common_ioctl()` returns the result to native
-and compat callers. `snd_pcm_kernel_ioctl()` also returns it.
-`snd_pcm_release_substream()` calls DROP after unlinking and ignores its
-result. |
-| 5.3 Callees | DROP checks the addressed stream, acquires the stream
-lock, resumes a paused stream if necessary, and calls `snd_pcm_stop()`.
-The stop action selects single-stream or group handling. An `OPEN`
-member aborts group validation before `snd_pcm_do_stop()` or
-`snd_pcm_post_stop()` runs. |
-| 5.4 Reachability | Userspace can link two equally prepared streams and
-issue `HW_FREE` on one unmapped member. That member moves to `OPEN`
-while its peer stays `PREPARED`. DROP on the peer passes its own initial
-check, fails the group check, and returns zero on v7.3.6. This path
-needs no race. [Link checks](/home/sasha/linux-
-cve/sound/core/pcm_native.c:2310) · [Per-stream
-HW_FREE](/home/sasha/linux-cve/sound/core/pcm_native.c:956) · [Group
-validation](/home/sasha/linux-cve/sound/core/pcm_native.c:1282) |
-| 5.5 Analogues | The neighboring PAUSE ioctl already returns its action
-result. `snd_pcm_drain_done()` also returns its single-stream stop
-result. |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1 Functions:** none are modified. Only table data changes.
+- **5.2–5.4 Reach:** the flags are used in the endpoint set-interface
+  and stop paths, which run during PCM prepare and stream restart. That
+  includes resume, which is when this device fails. The path is
+  reachable by any user playing audio on the device.
+- **5.5 Similar patterns:** about 20 entries in the local `quirks.c`
+  already use the same `FORCE_IFACE_RESET | IFACE_DELAY` pair.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `HEAD` is `1a0388846138`, exactly tagged `v7.3.6`. The
-Makefile reports `7.3.6`. The reviewed file matches `HEAD` and contains
-the ignored call. |
-| 6.2 Application | `git apply --check --verbose` succeeded. Both hunks
-matched at a three-line offset. No edits or prerequisite backports are
-needed. |
-| 6.3 Equivalent fix | Local path-limited history and direct inspection
-show no equivalent correction. The local function still returns its
-initialized zero after calling stop. |
+## Phase 6: Local tree
 
-### Phase 7 — Subsystem
+- **6.1 Code present:** the tree is v7.3.6, and the infrastructure is
+  present. There is no existing 1237:17b8 entry (grep found none). The
+  upstream commit 8af4d760f61fe landed for 7.4-rc1 (`next-20261012`) and
+  is not an ancestor of HEAD.
+- **6.2 Apply:** `git apply --check` succeeds, at offset -246 lines with
+  no fuzz. The context lines (Audioengine D1, HUAWEI, Jieli) are
+  identical to the local tree.
+- **6.3 Related fixes:** none are present for this device.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**. This is the ALSA PCM core shared by
-playback and capture devices built with `CONFIG_SND_PCM`. |
-| 7.2 Activity | The latest 20 local `sound/core/` changes include PCM
-lifetime, DMA synchronization, and timestamp fixes. The subsystem is
-active, while blame dates this particular defect to the initial import.
-|
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1:** USB audio is a common driver; its impact here is limited to
+  people who own this device.
+- **7.2:** the quirk table is very active, with frequent quirk additions
+  that routinely go to stable.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Applications with access to the affected PCM devices,
-particularly applications managing linked streams. |
-| 8.2 Trigger | A linked peer reaches `OPEN` while the addressed stream
-remains eligible for DROP. The relevant ioctls require PCM device access
-and have no additional capability check. Field frequency is unknown. |
-| 8.3 Severity | **MEDIUM**. A playback member can finish draining
-individually, then undergo `HW_FREE` while its peer is still draining.
-In the focused test, DROP on that peer returned `0`, issued zero STOP
-callbacks, and left it `DRAINING`. With the patch it returned `-EBADFD`,
-accurately reporting that playback had not been stopped. [Per-stream
-drain completion](/home/sasha/linux-cve/sound/core/pcm_lib.c:217) |
-| 8.4 Trade-off | **Moderate benefit, very low regression risk.** A
-caller can detect that its immediate-stop request failed and decide how
-to recover. Successful DROP operations keep their existing result. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Who is affected:** only owners of the rongyuan GS20.
+- **8.2 Trigger:** suspend and resume, or restarting a stream, with the
+  device attached. This is common for that hardware.
+- **8.3 Failure mode:** interface setup fails, so audio stops working
+  after resume. Severity is MEDIUM: a functional hardware failure, not a
+  crash.
+- **8.4 Risk and benefit:**
+  - Benefit is moderate: it makes a real device work across suspend.
+  - Risk is negligible: two data lines that only match this VID:PID.
 
-**9.1 Record:** The strongest evidence for backporting is a reachable,
-tested false-success case on a state-changing ioctl, coupled with a two-
-line correction that applies cleanly. The limits are that the patch only
-reports the failed stop, and neither field frequency nor hardware-level
-testing was established.
+## Phase 9: Synthesis
 
-**9.2 Record:** Applying the requested checklist and the [local stable
-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10):
+**9.1 Evidence.**
+- For backporting:
+  - It is a hardware quirk exception.
+  - It is two lines and data-only.
+  - The flags already exist in this tree.
+  - It applies cleanly.
+  - The maintainer applied it.
+  - The author has many identical quirk patches already in mainline.
+- Against backporting: no independent Tested-by, and it went to for-next
+  rather than for-linus.
+- Unresolved: none of significance.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The local before-and-after test
-observed `0` versus `-EBADFD` on the failed group stop, and success on a
-valid group stop. Hardware and locking were mocked. |
-| Real user-visible bug | PASS | The userspace ioctl returns the
-discarded result directly. |
-| Important issue | PASS | An immediate-stop request can report
-completion while playback remains in the draining state and receives no
-STOP. |
-| Small and contained | PASS | Two lines replaced in one function. |
-| No new feature or API | PASS | The existing ioctl returns an existing
-PCM state error. |
-| Applies to this tree | PASS | Both hunks passed the dry run on v7.3.6.
-|
+**9.2 Stable rules checklist.**
+1. Obviously correct: PASS. Same pattern as about 20 existing entries;
+   the author tested on the device.
+2. Real bug: PASS. Interface setup fails on suspend/resume.
+3. Important: PASS under the quirk exception, because the device's audio
+   is broken.
+4. Small: PASS, +2 lines.
+5. No new features or APIs: PASS. Only existing flags are used.
+6. Applies to the local tree: PASS. Clean apply, offset only.
 
-**9.3 Record:** No exception category applies. This qualifies as an
-ordinary correctness fix.
+**9.3 Exception category:** hardware quirk for an existing driver (USB
+audio quirk table).
 
-**9.4 Record:** The verified playback-control failure warrants
-backporting to this checkout.
+**9.4 Decision:** backport. It is a device-specific workaround of
+exactly the kind stable takes routinely, it has essentially no
+regression risk, and it applies to v7.3.6 without changes.
 
-### Verification
+## Verification
 
-- **Phase 1.** Located the exact subject on `origin/master` and read
-  `git show` for `c1d6580f70951de5952cf9142829c0d2d291aa43`. The body
-  and three trailers match the submission.
-- **Phase 2.** Inspected the patch, numstat, and full local DROP and
-  stop-action bodies. Confirmed the two replacements, all return paths,
-  and the unconditional zero in the driver-facing stop action.
-- **Phase 3.** Ran line-limited blame, inspected the initial import and
-  its exact tag, checked ancestry, and searched path-limited file and
-  author history. The initial import is an ancestor of local `HEAD`. The
-  candidate is present on `origin/master`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both messages
-  from the retrieved mailbox. Direct web and raw-lore fetches failed,
-  but the mailbox supplied the complete original thread. Web searches
-  and three targeted b4 stable-list queries did not establish any
-  separate stable discussion.
-- **Phase 5.** Traced native, compat, kernel-ioctl, and release callers.
-  Read the link, hardware-free, group-validation, stop, pause, and per-
-  stream drain-completion code. Confirmed that group validation precedes
-  every STOP callback.
-- **Phase 6.** Checked `git describe`, Makefile version fields, local
-  history, ancestry, source status, and `git apply --check --verbose`.
-  The reviewed source matches `HEAD`. Initial sandbox commands failed
-  because `/tmp` had exhausted its inodes. The checkout checks succeeded
-  on retry.
-- **Phase 7.** Checked `MAINTAINERS`, PCM Kconfig and Makefile entries,
-  playback and capture file operations, and the latest 20 path-limited
-  `sound/core/` commits.
-- **Phase 8.** Compiled the relevant local functions before and after
-  applying the patch to a temporary copy. Tested `PREPARED/OPEN` and
-  `DRAINING/OPEN` linked pairs, a valid group DROP, an addressed `OPEN`
-  stream, and a driver STOP returning `-EIO`. Both failed-group cases
-  changed from `0` to `-EBADFD`. The controls passed on both versions.
-  The first test setup hit the full `/tmp` inode table and succeeded
-  with workspace-local temporary storage. **Unverified:** physical-
-  device behavior and field incidence.
-- **Phase 9.** Compared the verified behavior, test scope, diff size,
-  and apply result against the checkout’s stable rules. The decision
-  rests on the observable ioctl failure.
+- [Phase 1] Parsed tags: two SoBs (author, then maintainer Takashi Iwai)
+  and a Link:. No Reported-by, Tested-by or Fixes.
+- [Phase 2] Diff: one table entry, `DEVICE_FLG(0x1237, 0x17b8, ...)`,
+  with `FORCE_IFACE_RESET | IFACE_DELAY`.
+- [Phase 2] Flag consumers in the local tree: `sound/usb/endpoint.c:947`
+  (`msleep(50)` after set_interface), `sound/usb/clock.c:659`, and
+  `sound/usb/endpoint.c:1711` (forces re-setup on stop).
+- [Phase 3] Upstream commit is 8af4d760f61fe (`git describe --contains`
+  gives next-20261012~98^2~1). `git merge-base --is-ancestor` confirms
+  it is not in HEAD.
+- [Phase 3] Author history: 15 `sound/usb` commits by Lianqin Hu in
+  mainline, mostly the same quirk type.
+- [Phase 3] Sibling quirks (9575766a682f5, b5e24d6377f90, 8c63f59dcf474,
+  19eadf550ba51) are ancestors of HEAD, so they were in mainline before
+  v7.3.
+- [Phase 4] `b4 dig -c`: found the single v1 at the patch.msgid.link URL
+  above.
+- [Phase 4] `b4 dig -a`: only v1 exists.
+- [Phase 4] `b4 dig -w`: Kysela, Iwai, linux-sound and LKML were on Cc.
+- [Phase 4] Thread mbox: Takashi Iwai replied "Applied to for-next
+  branch". No objections.
+- [Phase 4] `lei` lore search: only hits are the 7.4-rc1 sound pull
+  request and a reply to it. No stable discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] grep: no 0x1237/17b8/rongyuan entry in `sound/usb/quirks.c`.
+- [Phase 6] `git apply --check`: succeeds, hunk at offset -246.
+- [Phase 6] Both flags are defined at `sound/usb/usbaudio.h:313` and
+  `:322`, and about 20 table entries already use them.
+- UNVERIFIED: how the device behaves without the quirk, beyond the
+  author's description. No independent tester or bug report was found.
 
 **YES**
 
- sound/core/pcm_native.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index 15b7d5cf2f4c5..aa3596d847ce6 100644
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -2295,7 +2295,7 @@ static int snd_pcm_drain(struct snd_pcm_substream *substream,
- static int snd_pcm_drop(struct snd_pcm_substream *substream)
- {
- 	struct snd_pcm_runtime *runtime;
--	int result = 0;
-+	int result;
- 	
- 	if (PCM_RUNTIME_CHECK(substream))
- 		return -ENXIO;
-@@ -2310,7 +2310,7 @@ static int snd_pcm_drop(struct snd_pcm_substream *substream)
- 	if (runtime->state == SNDRV_PCM_STATE_PAUSED)
- 		snd_pcm_pause(substream, false);
- 
--	snd_pcm_stop(substream, SNDRV_PCM_STATE_SETUP);
-+	result = snd_pcm_stop(substream, SNDRV_PCM_STATE_SETUP);
- 	/* runtime->control->appl_ptr = runtime->status->hw_ptr; */
- 
- 	return result;
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index c9657a4a9fd9e..b16d510463cba 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2584,6 +2584,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
++	DEVICE_FLG(0x1237, 0x17b8, /* rongyuan GS20 */
++		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x12d1, 0x3a07, /* HUAWEI USB-C HEADSET */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE | QUIRK_FLAG_MIXER_CAPTURE_MIN_MUTE |
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
 -- 
 2.53.0
 
