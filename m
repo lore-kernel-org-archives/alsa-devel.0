@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDD66081BB9
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F2D60B8300
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=FqdK2hle;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qqapW0d8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR68Kyl8
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 2E9C4602DD;
-	Mon, 21 Dec 2026 18:38:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2E9C4602DD
+	by alsa0.perex.cz (Postfix) with ESMTPS id E0CE9603FB;
+	Mon, 21 Dec 2026 18:38:43 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz E0CE9603FB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874718;
-	bh=bjzaQMGrNfW1g0lMJY/cR+hcZYTvZ9YlM2M1m4DLyOc=;
+	s=default; t=1797874733;
+	bh=yVQknMiCE8966Upaw/SSy+kJ6/Eu9sUj1FFTprTdiNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=FqdK2hledmZcro+cAjNHGdXQjlqEgZ5JttN3xMKI+vtEbFUyoOdPFUAmHBnOqUyLL
-	 DZUolQCSstKKsKFvB6JDI32kxZ/V9nTMIH5tDg+MHXREXmcTHOhensb75EtB5n3nsL
-	 uTk1KHfgDbbHeRBoQhhepOpPKEONWgV1GHra8XPE=
+	b=qqapW0d8BtBOKIaaE90APJLz3mOKWMwGmAfW5c00aA8UJU/WymoEMPkFu5YFnD0qb
+	 DyhJo7JkuhFLuUVyiBjBb9vMVYhcHkmuLdjvcVBdC6MB4jTwW10C96rjWEP9iSc0qk
+	 GNddprTg5acoBdDj35S0J8d0A3sL+3xgemjietmI=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 68F1DF8970A; Mon, 21 Dec 2026 18:31:35 +0100 (CET)
+	id 900CCF89725; Mon, 21 Dec 2026 18:31:37 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1D047F8970A;
-	Mon, 21 Dec 2026 18:31:35 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 63D46F89783;
+	Mon, 21 Dec 2026 18:31:37 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C0B42F80709; Mon, 21 Dec 2026 18:31:29 +0100 (CET)
+	id 2701BF806F0; Mon, 21 Dec 2026 18:31:32 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,71 +38,69 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874284;
-	b=Q2KW9MG9GDjOgE7RaBhPq0b0isY14duVQzm5xB/V2CEhRjAceUiFUpzGxKgHPo/7Vc1U
-	 3Yf+Mozz9kW4xp1IrcLjYeaGyixSQ4vRv70ZpbNC4XrX+lF6h4nk3YyvaYbQn8GkVE86z
-	 Dm6ClmN30MvmhgmgdZWalOCwVF/1yfYSvP9vXW8pM0G7tYPmyOhmEfcOsPPnwcLWmQutk
-	 E/A6DzJc0Lun3eT8wYXh+yNqywAMKq3ZMfXWA6u41Mz92/7lYNzgvltO6J+H7V30zuF7A
-	 n5Rw+ydcAYT4UQNIA3bGz7iMUvuDmIyhxXqeKx9lWLIph04mm/nB7GvPWyMndjUL1uQ==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874290;
+	b=f09AeylZGzNhJU3Yy1EYoTtqj+mWlOC3QhkcVCKYr+i+ddRmI2QF8pwHQEQF2wvNFMqo
+	 dbH53SdFiUAp8BSf8YvafKrBiAMO9Nu8JMsQhwHVb04Xssuku15TTBwqoCnb9DHjSRBvS
+	 ohRR2BGMXnRNeg/6zRSZ9fKQM1pzDahsDxpxmjJxUMSEm6EAPUpy1lD4aY9VI4jSicyDQ
+	 gVY/j5sieqnzA5k8qb97irKiqjholSlc/egTH5bZq08PdCWcxSLGMrhw4FaodZc4GXWQL
+	 23A/WTrGpaPWNczEQnF8qLOFUpvlFGWCyxRMCnsN6Hilk/xN1dX6gql2NqMmU/4XuFg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874284;
+	c=relaxed/simple; t=1797874290;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=bjzaQMGrNfW1g0lMJY/cR+hcZYTvZ9YlM2M1m4DLyOc=;
-	b=pEqQuQp5SKe5/yHQYU657HM/1yrzpZOEPn31Tv5XvFH58IPCUb3MHc4EPdeNtkDsTHdg
-	 mic+byO3MX8dj2GAFnI7nHSsW0FRT7XV4kHtwn6b0RnQAr5FWSumaTJxlkBHcR82VCG7j
-	 Ek4ncmOg9Fjl28y7Lk+kqkiglW8B3/ivAqEg2ftThqNzf8JvF9gpuh9mZqBvzGvXShY0m
-	 urtmkg1CmvfP2OAMWHD9vjhMCgBRgoBj9R/I9rlKfNoqyoP0BLuTY+HccPrBn/mu6CSck
-	 E0E/Nhbivf4ZDUulDRC1OBNM9cnYO4lDZWZwCiXW8+4VmrIu7aDQIvlVLVCYQKkGWSg==
+	bh=yVQknMiCE8966Upaw/SSy+kJ6/Eu9sUj1FFTprTdiNI=;
+	b=DNKr4Aqs1eijC+hgXjxDio7KlxmfPTciKK2WDbyKzuXZEs/2ndUktEj5WQ4M/OmcKpt+
+	 VvNlk+wYdkeNflVbyt6/hx2d4drexxV07wWXOEeWysCPluoUMkmb5Lv4tEiUQdNiRx+nI
+	 E2dEqqVoNK5suH9RQ0W0BptrdQRX0ByAtfhVQc4rAbgbT5Jx0WDHFAabyJMdMx9cEifzs
+	 ZzEHzO33p1KPRUoiywZdAY376fZKS2pqSFfcYBCJgvOvqdgwLWd8ApYn/eYf+b9GWr6V+
+	 H/P7kwAJFtpBSHRZEhdPIyMKZRKuwz+zhHrajK6TsR1dfVlhDzBScz1fn8SToXAXdpQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=OuoACjTU;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=UR68Kyl8;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 571CAF896DB
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 571CAF896DB
+	by alsa1.perex.cz (Postfix) with ESMTPS id 5994EF80603
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:29 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5994EF80603
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=OuoACjTU
+ header.s=k20260515 header.b=UR68Kyl8
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2D1DD61CCF;
-	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678A21F000E4;
-	Mon, 21 Dec 2026 17:31:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3178A436CB;
+	Mon, 21 Dec 2026 17:31:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4AEB1F000E4;
+	Mon, 21 Dec 2026 17:31:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874281;
-	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
+	s=k20260515; t=1797874288;
+	bh=GN1ydlA/cf1qdBn913q0navTMGgNdeEyb5ufoAKJri0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OuoACjTUZykn5Jmj9eil87U/NKF6G8EBbvJ3YyltM/RHSbZ9TJxbRDg2OUgetvMIW
-	 IHPt34Jtl7twthUmTmSlkxn6k4sgqt9cJS8vyNfMjgUj1OMtUjles00WfIHL1ddYKF
-	 sgtUKXM89v0Kjtci7oqdSGQIZWv/jlXkK3HErqeB63tUkaiRkTY62OH56LrDiZ57i0
-	 DGq7iot0zT8uLwPZpuaU4anpgRtCt8BJloh4bo+ddD6RRBXfbexHG77LAL8FkLXcpG
-	 UoGoGEWf/92ABBxHFi1VI5BPi2/Fjk2XO8RXsZdkch327ruV/ivtsbSadka2NGzlcm
-	 FSqvPKhbOTpDQ==
+	b=UR68Kyl8YM84ZsxiXCf4ejQzsQITNqDRhfid/CdJRkX1/yb/+F71WoR7Kq4691cqW
+	 2SzCrpbKJp/EaQrsYgLnahwTPATJ5Jmv6BSAubcTEp5VaBAiebkw1Zv0YEUFJPff3B
+	 H+FDLWs8X9zgSMIXYREAObuTn/B3KIRNT9GT38/i3EvTip2E2tz+1CCwvCok/r9DGo
+	 7CaGg2NVkBIqK9SjshnX/m5IUSxkylLZfk/oL6WLrzdNwkanCCUzuyXwjWd7pp5+iH
+	 0ZkFFNHL1Eyp3tiHgrQVirZ6uaSfWErTmjRV8lnR7dh6M/ToRMANhgFDr/YHvqV6uq
+	 ML+fCk/fUpp5A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	oder_chiou@realtek.com,
 	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8186: Use
- devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 11:58:13 -0500
-Message-ID: <20261221171316.1184659-578-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5640: Move mclk acquisition
+ to the i2c probe
+Date: Mon, 21 Dec 2026 11:58:16 -0500
+Message-ID: <20261221171316.1184659-581-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -113,8 +111,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: AELQOKBEVSRF3LZCSX7MI7TRXCG6BVPM
-X-Message-ID-Hash: AELQOKBEVSRF3LZCSX7MI7TRXCG6BVPM
+Message-ID-Hash: TDEXP5TSVR7QWUSWJJ7DVOVABQCJGYQS
+X-Message-ID-Hash: TDEXP5TSVR7QWUSWJJ7DVOVABQCJGYQS
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -126,7 +124,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/AELQOKBEVSRF3LZCSX7MI7TRXCG6BVPM/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/TDEXP5TSVR7QWUSWJJ7DVOVABQCJGYQS/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -134,325 +132,325 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 55be77e8a5fb677cb972c04598040590cf00edf4 ]
+[ Upstream commit e68e66353b8e3eb9e7d88c398a11af0cc4d2915d ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clock with devm_clk_get_optional(component->dev, ...) in the
+component probe therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-8-mukesh.ojha@oss.qualcomm.com
+Move the devm_clk_get_optional() to rt5640_i2c_probe() so the clk
+reference is tied to the physical device lifetime.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Link: https://patch.msgid.link/20260923061305.4041197-10-chancel.liu@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `55be77e8a5fb` to the checked-out v7.3.6 tree.** The MT8186
-audio driver leaves its reserved DMA pool attached after unbind or a
-later probe failure. On a Corsola board, a second probe of the same
-device then gets `-EBUSY` when it tries to attach the pool and switches
-to buffer preallocation. The one-line fix applies cleanly, its helper is
-present locally, and the patched arm64 driver builds. I verified the
-rebind behavior from source and the compiled board device tree. An on-
-hardware bind/unbind test remains unverified.
+**Backport `e68e66353b8e` to the checked-out Linux v7.3.6 tree.** Each
+successful RT5640 card rebind acquires another MCLK consumer reference
+while the codec’s I²C driver remains bound. Card teardown resets the
+codec but leaves those references on the I²C device. The patch moves the
+lookup to the probe that owns its lifetime. It applies cleanly, compiles
+locally, and passed a focused callback test. RT5640 hardware testing
+remains unverified.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ASoC: mediatek: mt8186`. Action verb `Use`.
-  The stated intent is to release the reserved-memory assignment when
-  the audio device is removed.
-- **1.2 Record:** The four trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
-  .2003414-8-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. Phase 4 qualifies the
-  scope of the review tag.
-- **1.3 Record:** The author identifies a missing release on device
-  removal. The message gives no affected version, user report, crash
-  trace, or reproducer. The additional failed-probe and rebind
-  consequences below come from the local code.
-- **1.4 Record:** The subject reads like a helper conversion, but the
-  old driver acquires a resource without arranging its release. This is
-  a lifetime bug.
-
-### Phase 2 — Diff and mechanism
-
-- **2.1 Record:** One file, one hunk, `+1/−1`. The only function changed
-  is `mt8186_afe_pcm_dev_probe()`. [MT8186 probe](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
-- **2.2 Record:** Before the change, probe assigns the first `memory-
-  region` with `of_reserved_mem_device_init()`. Afterward, the managed
-  helper assigns the same region and registers a release callback on
-  success. If initialization returns an error, the driver still sets
-  `preallocate_buffers`. [Helper implementation](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** Successful assignment allocates a `struct
-  rmem_assigned_device` and links it into the OF assignment list.
-  Release removes the entry, calls the pool’s device-release callback,
-  and frees the entry. For the Corsola coherent pool, that callback
-  clears `dev->dma_mem`. The leak is the per-device assignment and its
-  bookkeeping. The physical pool stays reserved by design. [OF
-  assignment and release](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:704) · [Coherent-pool
-  callbacks](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
-- **2.4 Record:** The cleanup order is correct. The driver registers the
-  ASoC component after attaching the pool, and devres releases in
-  reverse order, so component teardown precedes pool detachment. The
-  helper adds one small devres allocation. If it fails, the existing
-  fallback handles the error. I found no competing MT8186 release that
-  could cause double cleanup. [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540) · [ASoC component
-  cleanup](/home/sasha/linux-cve/sound/soc/soc-devres.c:12)
-
-### Phase 3 — Git history and prerequisites
-
-- **3.1 Record:** Blame identifies `ec4a10ca4a68`, “ASoC: mediatek: use
-  reserved memory or enable buffer pre-allocation,” as the introduction
-  of the unpaired call. Ancestry checks place it in the v6.17
-  development cycle and confirm it is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
-  `ec4a10ca4a68` directly. It added both the assignment and the
-  fallback. The audio playback failures described in that older commit
-  concerned MT8173 and MT8183 under memory pressure, so they do not
-  establish a playback failure for this MT8186 bug.
-- **3.3 Record:** Only `b5e0fc69e42b` and `6f3658d6ee73` subsequently
-  changed this file in local history. They changed control access and
-  PCM callback naming, respectively. The older remove-path fix
-  `a93d2afd3f77` addressed clock teardown. None supplies the missing
-  pool release.
-- **3.4 Record:** Mukesh Ojha authored parallel MediaTek AFE
-  conversions, including MT8173, MT8183, MT8188, and MT8195. The local
-  ASoC maintainer entry names Liam Girdwood and Mark Brown. Brown signed
-  this commit as committer. [ASoC maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** The one prerequisite is `b71ace1a003e`, which
-  introduced and exported `devm_of_reserved_mem_device_init()`. It is an
-  ancestor of local `HEAD`. The caller, declaration, implementation, and
-  disabled-configuration stub are present. No sibling conversion is
-  required. [Local header](/home/sasha/linux-
-  cve/include/linux/of_reserved_mem.h:43) · [Exported
-  implementation](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:837)
-
-### Phase 4 — Mailing-list investigation
-
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. It appeared as
-  35/42 in July and v2 7/12 in September. The one-line MT8186 change is
-  the same in both postings. The v2 cover letter describes a rebase and
-  carried review credit. V2 was the latest revision found. The retrieved
-  thread contains no objection or stable nomination specific to 7/12.
-  [July posting](https://marc.info/?l=openbmc&m=178329459904456&w=4) ·
-  [September posting](https://patch.msgid.link/20260902194712.2003414-8-
-  mukesh.ojha@oss.qualcomm.com)
-- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, the
-  MediaTek maintainers, `linux-sound`, and `linux-mediatek` were
-  included. **Dudau’s public review explicitly named the HDLCD, Komeda,
-  and Mali-DP display drivers.** The committed trailer is genuine, but I
-  could not verify a personal MT8186 review from him. Brown’s maintainer
-  response expressly lists patch 7/12. [Dudau’s
-  review](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109417.html) · [Brown’s
-  response](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-September/113608.html)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  MediaTek archive search found series discussion and no separate MT8186
-  incident report. User count, field frequency, and reporter-assessed
-  severity are unverified.
-- **4.4 Record:** The v2 series contains twelve driver conversions.
-  Patch 10/12 touches the separate MT8186 SOF driver. Brown’s request to
-  update an error message concerned that patch. Patch 7/12 can stand
-  alone. [Series thread](https://lore-kernel.gnuweeb.org/linux-
-  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
-- **4.5 Record:** Direct lore requests returned HTTP 403 or 503. The
-  stable-list mirror returned no results for the exact subject or for
-  MT8186 with the helper name. I found no stable-specific technical
-  objection or nomination and give that search result no weight in the
-  verdict.
-
-### Phase 5 — Call paths and reachability
-
-- **5.1 Record:** `mt8186_afe_pcm_dev_probe()` is the sole modified
-  function. The patch adds no function.
-- **5.2 Record:** The only local reference to the function outside its
-  definition is the platform driver’s `.probe` initializer. Platform
-  matching recognizes `mediatek,mt8186-sound`, and `platform_probe()`
-  invokes the callback during binding. [Driver
-  registration](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2982) · [Platform
-  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-- **5.3 Record:** After assigning the pool, probe can still fail during
-  register mapping, clock setup, IRQ setup, or component registration.
-  Driver core calls `device_unbind_cleanup()` after a failed probe and
-  during normal detach. Both paths therefore execute the new devres
-  callback. [Probe error paths](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2845) · [Driver-core
-  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.4 Record:** Automatic platform binding reaches the probe.
-  Userspace can also request driver bind and unbind through owner-write-
-  only sysfs attributes, mode `0200`. The affected function is a device-
-  lifecycle callback. I found no direct unprivileged PCM operation that
-  invokes it. [Bind and unbind handlers](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** Local MT8183 and MT8192 drivers already pair the same
-  assignment with an explicit devres cleanup action. Commits
-  `bee65e00c092` and `965e17ae6751` fixed those drivers and both
-  identify `ec4a10ca4a68` as the origin. They provide a direct
-  comparison for the intended MT8186 lifetime. [MT8183
-  cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8183/mt8183-afe-
-  pcm.c:798) · [MT8192 cleanup](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
-
-### Phase 6 — Applicability to the checkout
-
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, at
-  `1a0388846138`. The local driver calls the unmanaged initializer at
-  line 2839 and has no reserved-memory release action or `.remove`
-  callback. [Local call site](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
-- **6.2 Record:** The entire driver file at local `HEAD` has the same
-  Git blob as the candidate’s parent, `44a521c3a610`. `git apply
-  --check` passed without adjustments. In a disposable checkout of this
-  exact `HEAD`, the patched arm64 AFE object and OF helper object
-  compiled, and the complete AFE relocatable object linked.
-- **6.3 Record:** Path-limited history and a search of the MT8186 driver
-  found no equivalent local fix. The sibling cleanups operate on their
-  own devices.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** in the requested classification. The
-  change is confined to the MediaTek MT8186 ASoC audio front end.
-  `CONFIG_SND_SOC_MT8186` controls the driver.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:187)
-- **7.2 Record:** The last 20 local MediaTek ASoC commits show active
-  work on probe, clock, IRQ, and runtime-PM error handling. The MT8186
-  file’s own history establishes the age of this particular bug.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is MT8186 systems whose audio
-  front end successfully attaches a reserved-memory pool. I built the
-  Google Starmie SKU0 device tree and checked the compiled phandles. Its
-  enabled audio controller points to the 1 MiB `shared-dma-pool`
-  declared by Corsola. [Board pool](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:169) · [AFE
-  connection](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:324)
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind or a later probe failure. On rebind of the same device,
-  `dma_assign_coherent_memory()` sees the surviving `dev->dma_mem` and
-  returns `-EBUSY`. The driver then enables preallocation, and
-  `mtk_afe_pcm_new()` requests the maximum buffer size up front. This
-  follows directly from the code and requires no timing race. [DMA
-  assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87) ·
-  [PCM preallocation](/home/sasha/linux-
-  cve/sound/soc/mediatek/common/mtk-afe-platform-driver.c:136)
-- **8.3 Record:** **MEDIUM.** The confirmed consequences are a retained
-  assignment record, stale device attachment, and incorrect buffer
-  policy on reprobe. A crash, security impact, or loss of playback on
-  MT8186 remains unverified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  restores correct behavior for both teardown paths on a board
-  configuration present in this tree. It changes one call, uses the
-  existing release order, and preserves the driver’s fallback. The
-  additional devres allocation is the identifiable cost.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting is the demonstrated lifetime
-  mismatch, concrete reprobe consequence, matching sibling fixes,
-  existing prerequisite, clean application, and successful arm64 build.
-  The limitations are platform-specific impact, unknown field frequency,
-  and lack of a hardware runtime test. None changes the verified
-  ownership error.
-- **9.2 Record:** Applying the requested checklist to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-
-| Criterion | Result | Basis |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Acquisition and release match
-on both teardown paths. Patched arm64 code build-tested. Hardware
-runtime testing is unverified. |
-| 2. Fixes a real bug affecting users | PASS | A shipping-board device-
-tree configuration reaches the unpaired assignment and the incorrect
-reprobe fallback. |
-| 3. Important issue | PASS | Persistent driver state survives teardown
-and changes the next probe’s DMA-buffer policy. Severity is medium. |
-| 4. Small and contained | PASS | One call replacement, `+1/−1`, in one
-driver. |
-| 5. No new feature or API | PASS | Uses an existing exported helper. |
-| 6. Applies to the local tree | PASS | Identical preimage, successful
-apply check, and successful patched build. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-lifetime fix.
-- **9.4 Record:** Recommend backporting this commit by itself to the
-  checked-out tree.
-
-### Verification
-
-| Phase | Verification actions and results |
+| Step | Record: |
 |---|---|
-| 1 | Located the exact upstream subject by path-limited `git log`. `git
-show --format=fuller` confirmed the hash, author, committer, body, and
-four trailers. |
-| 2 | `git show --numstat --patch` confirmed the single replacement.
-Read the full probe, OF initializer and release routine, coherent-pool
-callbacks, ASoC component release, and reverse-order devres walk. |
-| 3 | Scoped `git blame`, `git show`, file and author logs, symbol
-history, and `git merge-base --is-ancestor` identified the introduction
-and prerequisite. The introducing commit is outside v6.16, present in
-v6.17-rc1 and v6.17, and ancestral to local `HEAD`. Checked
-`MAINTAINERS` and the intervening file changes. |
-| 4 | Ran `b4 dig` by hash, `-a`, `-w`, and `-m`. The revision lookup
-initially hit HTTP 503 and succeeded on retry. Read the saved v2 thread,
-July review, and archive searches. Direct lore access was intermittent.
-The stable mirror returned no exact match. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-verified the platform callback, probe failures, driver-core cleanup,
-sysfs permissions, PCM policy, and sibling cleanup actions. |
-| 6 | `git describe`, Makefile version fields, and `git rev-parse`
-verified v7.3.6 and the matching file blobs. `git apply --check` passed.
-Cross-compiled with `CONFIG_SND_SOC_MT8186=m` and
-`CONFIG_OF_RESERVED_MEM=y`. `nm` confirmed the driver references the
-symbol defined by the OF object. Temporary-space and sparse-checkout
-build issues were resolved before the successful builds. The reviewed
-checkout’s driver file still matches `HEAD`. |
-| 7 | Read the driver Kconfig and Makefile, ASoC maintainer entry, and
-the last 20 path-limited subsystem commits. |
-| 8 | Built and decompiled the Starmie SKU0 DTB. The enabled audio
-controller’s `memory-region` phandle matched the coherent pool. Traced
-attachment, `-EBUSY`, preallocation, and release in local source.
-**Unverified:** hardware bind/unbind execution, field frequency,
-affected-user count, and playback failure. |
-| 9 | Read the checkout’s stable rules, confirmed the commit is in
-upstream history, and assessed the six criteria using the local code and
-build results. |
+| 1.1 | Subsystem `ASoC: codecs: rt5640`. Action **Move**. Acquire the
+optional master clock once during I²C probe. |
+| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
+by: Cezary Rojewski <cezary.rojewski@intel.com>` · `Link: https://patch.
+msgid.link/20260923061305.4041197-10-chancel.liu@oss.nxp.com` · `Signed-
+off-by: Mark Brown <broonie@kernel.org>`. These are all four trailers. |
+| 1.3 | The author describes a clock reference retained across card
+unbind because `component->dev` is the underlying I²C device. The
+message identifies the triggering lifecycle and gives no affected
+version, crash trace, or measured memory loss. |
+| 1.4 | The subject describes a code move. Its standalone effect is to
+stop repeated resource acquisition on card rebind. |
+
+## Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/soc/codecs/rt5640.c`, **5 additions and 5
+deletions**. Two existing functions change. |
+| 2.2 | Hunk 1 removes the clock lookup and error return from
+`rt5640_probe()`, the component callback. Hunk 2 inserts them in
+`rt5640_i2c_probe()` after client data is set and before the LDO GPIO
+lookup and conditional 400 ms delay. |
+| 2.3 | **Resource lifetime bug.** A successful lookup registers a
+devres entry. With an MCLK provider, the common clock framework also
+allocates a consumer and takes a clock-core reference. Overwriting
+`rt5640->mclk` on the next bind leaves the previous acquisition on the
+device’s devres list. |
+| 2.4 | The consumer device, clock name, optional-clock semantics, and
+error propagation are preserved. The material behavior change is timing.
+A lookup error now fails or defers I²C probe before hardware
+initialization. Clock rate programming, enable/disable operations, and
+card-time property parsing remain in their existing callbacks. [Local
+driver](./sound/soc/codecs/rt5640.c) |
+
+## Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the original diffs identify `6049af00fc2f` as
+introducing the per-codec-probe managed MCLK lookup, first released in
+v4.6. `6413849b678b` converted it to the current optional helper, first
+released in v6.9. Both are ancestors of local `HEAD`. |
+| 3.2 | No `Fixes:` trailer to follow. The older change is relevant
+because it established the lifetime mismatch even before the helper
+became optional. |
+| 3.3 | Recent local RT5640 changes include IRQ handling, 0 Hz sysclk
+handling, and I²C ID initialization. The candidate is patch 9 of a
+21-patch codec series. Its two hunks are independent of the other
+patches. |
+| 3.4 | Chancel Liu is a recurring ASoC contributor, including
+`de27e0cadcce0` and `9f86aea992568`. The listed Realtek codec maintainer
+is Oder Chiou. Reviewer Cezary Rojewski authored the earlier optional-
+MCLK conversion and is listed as an Intel ASoC maintainer. |
+| 3.5 | The local tree already supplies the helper, private `mclk`
+field, and both callbacks. Comparing the local driver with the
+candidate’s parent showed a comment correction and DAI format
+declarations outside the affected code. Neither is a prerequisite. |
+
+## Phase 4 — Mailing list and reports
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the committed diff by patch ID to v2, patch
+9/21. It found v1 on September 21 and v2 on September 23, 2026. Cezary
+requested the `codecs:` subject prefix in v1 and renewed his review for
+v2. The author moved the lookup earlier within I²C probe so clock
+deferral would avoid repeating the hardware delay. No RT5640 technical
+objection or later revision appeared in the retrieved discussion. [v1 re
+view](https://lore.kernel.org/r/e0825225-9616-4c3e-82de-
+346da017d600@intel.com) · [v2 review](https://lore.kernel.org/r/1690dddf
+-02ba-4a30-b490-d9e317303b6f@intel.com) · [Author’s reply](https://lore.
+kernel.org/r/da815d65-335f-4a5b-b62b-3a64eef5a845@oss.nxp.com) |
+| 4.2 | `b4 dig -w` confirmed the recipients included ASoC maintainers
+Mark Brown and Liam Girdwood, Realtek maintainer Oder Chiou, reviewer
+Cezary Rojewski, `linux-sound`, and `linux-kernel`. Cezary supplied the
+review recorded on the commit. |
+| 4.3 | The commit link leads to the submission. The cover letter
+explicitly says the author identified RT5640 by code analysis. The
+hardware test was on WM8962 and concerned related resource-lifetime
+bugs. I found no RT5640-specific field report or affected-user count.
+[Series cover letter](https://lore.kernel.org/r/20260923061305.4041197-
+1-chancel.liu@oss.nxp.com) · [Earlier hardware report](https://lore.kern
+el.org/r/20260913101531.2787654-1-chancel.liu@oss.nxp.com) |
+| 4.4 | The adjacent RT5616 and RT5514 patches move clock acquisition in
+their respective drivers. Each changes a separate file. The RT5640 patch
+consumes no code from either. |
+| 4.5 | Stable-list searches for the RT5640 patch subject and for
+`rt5640`, `clk reference`, and `unbind` returned no matches. The
+retrieved RT5640 reviews contained no stable nomination or stable-
+specific objection. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | The modified functions are `rt5640_probe()` and
+`rt5640_i2c_probe()`. `rt5640_remove()` is the corresponding component
+teardown callback. |
+| 5.2 | `i2c_device_probe()` dispatches through the I²C driver’s
+`.probe` to `rt5640_i2c_probe()`. On card bind,
+`soc_probe_link_components()` calls `soc_probe_component()`, which calls
+`snd_soc_component_probe()` and then the codec’s `.probe`. These are
+device and card initialization paths. |
+| 5.3 | The I²C probe registers the component with `&i2c->dev`, and
+`snd_soc_component_alloc()` stores that device in `component->dev`. On
+card unbind, `soc_remove_component()` invokes component removal, and
+`rt5640_remove()` only resets the codec. I²C driver removal releases the
+devres group, whose clock release callback calls `clk_put()`. [Component
+allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) · [Codec
+removal](/home/sasha/linux-cve/sound/soc/codecs/rt5640.c:2798) · [I²C
+teardown](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:623) |
+| 5.4 | The RK3399 Firefly device tree supplies a concrete
+configuration. Its `simple-audio-card` references the RT5640, and its
+separate codec node declares `clock-names = "mclk"`. The platform card
+driver registers the card on its own device. Its administrative
+unbind/rebind path can therefore rerun component probe while the I²C
+codec stays bound. [Board wiring](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts:555) · [Card
+registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
+|
+| 5.5 | Local `rt5616_probe()` contains the same component-time
+`devm_clk_get_optional()` pattern. Its separate upstream fix,
+`b5c9df40ca56`, makes the analogous move. |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The old lookup is present at [rt5640.c line 2671](/home/sasha/linux-
+cve/sound/soc/codecs/rt5640.c:2671). |
+| 6.2 | `git apply --check --verbose` succeeded. The second hunk matched
+with a ten-line offset. No edit was needed. The patched driver object
+compiled with `CONFIG_SND_SOC_RT5640=m`, `CONFIG_I2C=y`, and
+`CONFIG_COMMON_CLK=y`. |
+| 6.3 | The local clock-related history and current teardown code show
+no equivalent fix. `6413849b678b` improved lookup error handling while
+retaining the acquisition in component probe. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **Peripheral, driver-specific.** The patch changes the Realtek
+RT5640-family ASoC codec driver. The shared ASoC, I²C, and clock
+implementations supply the lifetime semantics and receive no changes. |
+| 7.2 | Local codec maintenance is active. The 20-entry subsystem
+history includes recent clock-gating, runtime-PM-on-unbind, and
+powerdown-GPIO fixes. Blame establishes the age of this particular bug
+independently. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems use this I²C codec driver and rebind the sound
+card while the codec driver stays attached. With a supplied MCLK, both a
+consumer reference and a devres entry accumulate. With the real managed-
+clock implementation and an absent optional MCLK, the successful `NULL`
+result still leaves a devres entry. [Managed clock
+implementation](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22) |
+| 8.2 | The trigger is a repeated card bind, independent of audio stream
+count or a timing race. The verified manual bind/unbind sysfs attributes
+have mode `0200`. No ordinary unprivileged trigger or field frequency
+was established. [Driver bind attributes](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 | **Medium severity.** Kernel resources grow with the number of
+rebinds until I²C driver teardown. The verified consequence is retained
+memory and clock references. I found no RT5640 crash, outage, or
+exhaustion report. |
+| 8.4 | **Moderate benefit, low regression risk.** The patch eliminates
+cumulative growth with a five-line move. A successfully bound codec now
+holds one lookup even before a card binds. The main residual risk is the
+earlier lookup on real boards. The optional-clock and deferred-probe
+cases passed the local control-flow test. |
+
+## Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the verified lifetime
+mismatch, a concrete supported board configuration, independent review,
+clean application, and successful local tests. The limiting factors are
+the driver-specific trigger and the absence of RT5640 hardware
+validation. Field frequency and hardware behavior across all boards are
+unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Resource ownership follows the
+I²C binding. The patched object compiled, and a mocked test executed the
+patched callbacks for present, absent, deferred, and failed clock
+lookups. |
+| Fixes a real bug affecting users | PASS | Rebinding a supported card
+retains resources on the still-bound codec device. |
+| Important issue | PASS | The leak accumulates on each rebind. This is
+a concrete resource loss of medium severity. |
+| Small and contained | PASS | One driver, two callbacks, `+5/−5`. |
+| No new features or APIs | PASS | The existing private field and
+existing API implement the fix. |
+| Applies to this tree | PASS | Clean application and successful v7.3.6
+driver-object build. |
+
+**9.3 Record:** No exception category is needed. This is a resource-leak
+fix.
+
+**9.4 Record:** The demonstrated resource loss and low integration risk
+warrant backporting the commit as written to v7.3.6.
+
+## Verification
+
+- **Phase 1:** Matched the subject in path-limited upstream history.
+  Read `git show` for `e68e66353b8e` and checked the full message and
+  four trailers.
+- **Phase 2:** Inspected the patch, `--numstat`, both local probe
+  bodies, and all `rt5640->mclk` uses. Confirmed the lookup move, error
+  return, GPIO ordering, and existing clock consumers.
+- **Phase 3:** Blamed both hunk regions, read `6049af00fc2f` and
+  `6413849b678b`, and checked ancestry against `HEAD` and release
+  boundaries. Path-limited file, author, and clock-related logs plus
+  `MAINTAINERS` verified the history and contributor roles.
+- **Phase 4:** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
+  after `b4` rejected combining those options. Read both revisions, the
+  review replies, the cover letter, and the earlier WM8962 report.
+  Direct web reads failed, but lore’s mbox interface returned the
+  threads and explicit no-match responses for both stable-list searches.
+- **Phase 5:** Semcode was unavailable. Traced the callback tables and
+  function bodies in ASoC, I²C, driver core, devres, and the clock
+  framework. Checked the Firefly device tree and simple-card
+  registration, then compared the sibling RT5616 driver and fix.
+- **Phase 6:** Confirmed the release using both `git describe` and the
+  Makefile. Checked the old code, candidate ancestry, and local file
+  history. Applied the diff to a temporary source copy and built
+  `rt5640.o`. `objdump` found exactly one `devm_clk_get_optional` call
+  site, in `rt5640_i2c_probe()`.
+- **Phase 7:** Checked codec Kconfig, `MAINTAINERS`, and the 20 most
+  recent non-merge commits under `sound/soc/codecs`.
+- **Phase 8:** Checked the clock allocation, reference acquisition,
+  release, optional-`NULL` handling, I²C devres-group lifetime, and
+  sysfs permissions. A host test using the patched probe/remove bodies
+  with mocked kernel and hardware services passed four cases. With a
+  clock or `NULL`, two component probe/remove pairs shared one I²C
+  lookup. `-EPROBE_DEFER` and `-ENOMEM` propagated before GPIO lookup or
+  component registration.
+- **Phase 9:** Compared those findings with the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:6). **Unverified:** RT5640 hardware operation after the
+  change, field incidence, and any customer-visible outage. The verdict
+  relies on the demonstrated resource lifetime and the tested control
+  flow.
 
 **YES**
 
- sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/codecs/rt5640.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-index 44a521c3a6104..60576f885acdb 100644
---- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-@@ -2836,7 +2836,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
- 	afe_priv = afe->platform_priv;
- 	afe->dev = &pdev->dev;
+diff --git a/sound/soc/codecs/rt5640.c b/sound/soc/codecs/rt5640.c
+index 74fd05176eff7..1bf5e95a9c3be 100644
+--- a/sound/soc/codecs/rt5640.c
++++ b/sound/soc/codecs/rt5640.c
+@@ -2667,11 +2667,6 @@ static int rt5640_probe(struct snd_soc_component *component)
+ 	bool dmic_en = false;
+ 	u32 val;
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
- 		afe->preallocate_buffers = true;
+-	/* Check if MCLK provided */
+-	rt5640->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(rt5640->mclk))
+-		return PTR_ERR(rt5640->mclk);
+-
+ 	rt5640->component = component;
+ 
+ 	snd_soc_dapm_force_bias_level(dapm, SND_SOC_BIAS_OFF);
+@@ -3002,6 +2997,11 @@ static int rt5640_i2c_probe(struct i2c_client *i2c)
+ 		return -ENOMEM;
+ 	i2c_set_clientdata(i2c, rt5640);
+ 
++	/* Check if MCLK provided */
++	rt5640->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(rt5640->mclk))
++		return PTR_ERR(rt5640->mclk);
++
+ 	rt5640->ldo1_en = devm_gpiod_get_optional(&i2c->dev,
+ 						  "realtek,ldo1-en",
+ 						  GPIOD_OUT_HIGH);
 -- 
 2.53.0
 
