@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34E8608792E
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7849360C855D
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=c7TBGeeA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHbWpOP3
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=X/bq0CB1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 19A6460464;
-	Mon, 21 Dec 2026 18:43:29 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 19A6460464
+	by alsa0.perex.cz (Postfix) with ESMTPS id 7897A60511;
+	Mon, 21 Dec 2026 18:43:42 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7897A60511
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875019;
-	bh=GdDDa1N9q/zlcdXFls/DrX+QKliFXOryDvB+wtEXIH0=;
+	s=default; t=1797875032;
+	bh=OT5jtKMsDTnUEJLHtJn1HEpHTUqtm1en7f3j/OHt64g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=c7TBGeeAzS8B3ubC7Dnd2AGIP0WcIv1z2puzfKnYrnoMcNhAEPSZFAv+Y7osAdtIi
-	 HYQzweEQggrwda7J/Kixqg0r5DYqcgM+2AipbD6+jFadrO3aZ8sWRxtqDyfUtKRtqr
-	 bzGKgzgUp7feBsr1E/tv4dGzdmA5vQSImt1+yRjo=
+	b=X/bq0CB1LJ/Fu1QwZJGG7Ygi061PFDrV1loh9Ax8CTyWot8KKibjFwbubuUrdr0aG
+	 uxQW6cWGcBccuCY1/yoMYZo53R/t2RaJvNZqy8otYBE11kbmS6WEFNTiFKMMMDJleh
+	 nXLamsup+qVb+uT6ulnMkPISl7Q1AZD8igW6amg8=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 00E9AF805E3; Mon, 21 Dec 2026 18:34:49 +0100 (CET)
+	id 5F8DDF899CA; Mon, 21 Dec 2026 18:34:58 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1C639F899A5;
-	Mon, 21 Dec 2026 18:34:49 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 16B4CF899C8;
+	Mon, 21 Dec 2026 18:34:58 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F3824F80633; Mon, 21 Dec 2026 18:34:42 +0100 (CET)
+	id 88030F8063D; Mon, 21 Dec 2026 18:34:52 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,70 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874481;
-	b=mjC6Jkv73Bs/2pzLIbZGPoH2PfysQH86zLSKTxs+2UC8TjXOvYEJljfUjNT6n83Eoxu+
-	 LlrALlr3WyLQYjioDVpZG2EgCdz5dTZ51X7+oQjsrBcfP9LmBs6OJfdGq/Gfek7D7jLW9
-	 36ohacKjIpQRc5G3hbAW3+3ODt7o1TBjoNzTs925K1qpceAixgUNufBkgWeu8Q92YhEtL
-	 soCYYgC4IENZrqVl0uro8HVcURN4izTks34wQfwMF9pesvAuDLMAZxldYXH/No7jcZDRU
-	 K1Sj8I9UnXFNHvzsmwoXoVsGaTSW6NshpHIkrw5Rddw9RokYCz/b+HzFbRDbz/SV39Q==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874488;
+	b=kedsa+1lPQnuVfQVv61sqdnGhfyhu1eFsYg/fGHmiEDxw+skvlZ3QDtkDMIQzRwUPlbU
+	 pPKuTqK0F1QEdfR7rZ+gts9sEKrvsoY447QOI4jbmi252Yjt1EpSU8Fkf5SE8S6jOR8Rh
+	 WpIc6ZEMyLO5bOsk6GvMwnjMgu8z0EH5FC8xpEzfZIMAEuwGQ59xNRG7RfhPGVQt4FENL
+	 twYPrK2yFqohmrqPp0zX8/6OYMDF6/5SSpAanEHrLyWM3aY84iUCvXPTAACgp55Jyz4Lm
+	 Qj7Mto1CGCgVRBYu1iZGJUAI584Q3Cm5w124zHShRzR7XHFJEfGfch6gEN/10SIiq0w==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874481;
+	c=relaxed/simple; t=1797874488;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=GdDDa1N9q/zlcdXFls/DrX+QKliFXOryDvB+wtEXIH0=;
-	b=qWn0MTjEMyu5oIW0ab3bCv9XU5RZ/LmNnQpeqeBFbwS3gPvVjB353QREX8aAtl5yPbYh
-	 NXm5ZM2+CRo7wLNWBJBe5DqJpoSc5QYhGqNKfq+ugZ/ZTB65i6DHluyilgjpn5a85l9L/
-	 3rr0PXZzM/4jVgs44zl8N+0etXZC3yyDAKkuFM0WC4GoR5oHQAmnKeLH37lCKoc9Xcowe
-	 SjNfaIV+1tNjNPyUOxZ0Lu91/Ki2W7TMvHxf+SKNOSbjhbR/+pJgh1yemm1w2hcZm5BIu
-	 cZ5um9nkBHHbkFyLqh/RXfjV85oDzQ5bXngnYEKnmVnaPNQKyMziwAjEkmRgkpPZgpQ==
+	bh=OT5jtKMsDTnUEJLHtJn1HEpHTUqtm1en7f3j/OHt64g=;
+	b=G9SqN7ekfJcpQtbqoR2wHtWvXGpLO07Q+PpT5W26tIqHJj4VRZJbGEs29jK3mfs4qehE
+	 DFEBj+MQx1Boi4VYz+l90t3V6qNh4umvOa5DH/mKDrfqWG+wNOV18I6y7qcQU9kWI9L93
+	 vA72mApggrTj5n0V5hRyA3bp0t8b8JvHkZ3NMpXze2LvcZZze/gX3ryOjYlkCUeodgMFE
+	 YDMbgsBn0n+7x1aL5js9+89cfidFQd6d5EcuG8pkkYMrE4UeapeZ04L8YBniJ5O+PxKfT
+	 EolNQcKxiJB9bZvqLV/DOYy2GMT7A1tg4qwogQbi/4QSbgIjcRdMWVPBrauBR53uiEA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=VHbWpOP3;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=cJJendfF;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 55D90F80149
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:40 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 55D90F80149
+	by alsa1.perex.cz (Postfix) with ESMTPS id B3931F8985A
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B3931F8985A
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=VHbWpOP3
+ header.s=k20260515 header.b=cJJendfF
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 244E6436FA;
-	Mon, 21 Dec 2026 17:34:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E761F000D9;
-	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7DC68624FA;
+	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76491F000DD;
+	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874479;
-	bh=1odoVhd9ELlZ3J+IrEd1jn39gs2tUTU3r3lek17dO2U=;
+	s=k20260515; t=1797874485;
+	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VHbWpOP3Msg5oK9y1NGm2HPx9DZOXWvIs6ypa/yd0XsxffpCv3pSKKfIzaDKa4Gzq
-	 hTfxK/QVQaJH/DNu+uh1CEkQQsGH2HHuS+7QzOQeF8+/Jmxtv4TgC5ThI1BzaVUnDI
-	 fK627YRtjDvSUn40yumpBP+xyXnzUeL+Dw2T6Wyvi1U99zK6QeEulZcIYTgld3+idg
-	 NdvlxkqepljtOAy/ue+7h4wNMgftHvPLwIujH2hYxujc0s51phkyEHQfZWyK+BYkEm
-	 5LStCOuCMTYWFUmPc36EDaTyrOZMI04nj0gv1G1bLvRpf8ltU5tnGAOjGYkGuQWRFE
-	 OUIMWcxe+8TmQ==
+	b=cJJendfFMwx/kH3ZUKEZB5JMftghnqN5fslzce5cknc9UHnGyTzd8B5p7bTY5YB/b
+	 ir1s/+Z8dwJWZnpdRntlbykiOU9ngVMr8I98k0fAHW8DfRD4otEK7Lwhj0+Mi5T60E
+	 XB2ioamq3S6a+Nl3BsYtEE0TykUftSH3NFLwx1dgCudqROatgFfZaPgETkVdEsENoM
+	 JSQjTjEGk6BSGchtEe3r1YqlN/vczfKEhJFkHDNfYS3vL94SUiXzaOuwl5zvh7sX3H
+	 Z4wRTfzF4iYnhYJ6MWNkNKUHzBTDSX9kdjjr6824TtY3/WI7mRNdP/59x+c8bXa4UB
+	 4bYRkfc3CAqRQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Philip van der Matten <kernel@reeltoreel.nl>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Fabio Estevam <festevam@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	shengjiu.wang@gmail.com,
+	Xiubo.Lee@gmail.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add mute LED quirk for HP
- OmniBook 5 16-ag1xxx
-Date: Mon, 21 Dec 2026 12:00:04 -0500
-Message-ID: <20261221171316.1184659-689-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: fsl_utils: Tolerate fractional PLL
+ rate residue
+Date: Mon, 21 Dec 2026 12:00:08 -0500
+Message-ID: <20261221171316.1184659-693-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +112,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: N4UJ3E5FO2ONBCPHXV2GGEPOG3D4VHJU
-X-Message-ID-Hash: N4UJ3E5FO2ONBCPHXV2GGEPOG3D4VHJU
+Message-ID-Hash: YX37PRRR4AGNRHVKGPQYY2VCWSULIJK7
+X-Message-ID-Hash: YX37PRRR4AGNRHVKGPQYY2VCWSULIJK7
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +125,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/N4UJ3E5FO2ONBCPHXV2GGEPOG3D4VHJU/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YX37PRRR4AGNRHVKGPQYY2VCWSULIJK7/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,328 +133,266 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Philip van der Matten <kernel@reeltoreel.nl>
+From: Fabio Estevam <festevam@gmail.com>
 
-[ Upstream commit 44223fae126a4bdc39fed9d4462d3da2ed0eb2e4 ]
+[ Upstream commit cc3fc99f1bce93c3ae3771ef98cb91a566da857e ]
 
-The HP OmniBook 5 Laptop 16-ag1xxx (board 8DF4, ALC245, subsystem ID
-103c:8df4) has no quirk entry, so the speaker mute LED (F5) and the
-mic mute LED (F8) are not driven.
+fsl_asoc_constrain_rates() admits a sample rate only when an audio PLL
+divides it exactly. On i.MX8M Plus, fractional audio PLLs may read a few
+hertz off their nominal rate after clk_set_rate(). For example,
+audio_pll1 can read 393215997 Hz after restoring 393216000 Hz.
 
-ALC245_FIXUP_HP_X360_MUTE_LEDS matches the hardware: the mute LED is
-controlled by COEF 0x0b bits 3:2 and the mic mute LED by GPIO 0x04.
+This residue can make the helper exclude a valid sample-rate family,
+causing a 48 kHz stream to fail or be resampled after PLL trimming.
+Accept remainders within 100 Hz of either end of the divisor range.
+The other rate family differs by tens of kilohertz, so the tolerance
+does not make the families overlap.
 
-Tested on kernel 7.3.5 with "options snd-hda-intel model=,103c:8756",
-which selects the same fixup: both LEDs work. This patch itself has
-not been build-tested.
+Observed on a custom i.MX8MP-based board: after 44.1 kHz playback and
+PLL trimming, subsequent 48 kHz playback was silently resampled.
 
-The register layout was found and this patch was prepared with the help
-of an AI assistant (Claude); the LEDs were verified on the machine by
-the submitter.
-
-Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>
-Link: https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+Link: https://patch.msgid.link/20261019224724.236388-1-festevam@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The mute and microphone LEDs on the HP OmniBook 5 16-ag1xxx stay dark
-because this 7.3.6 tree has no quirk for subsystem ID `103c:8df4`. The
-patch adds one line that selects an existing fixup, and that fixup is
-already in this tree.
+## Analysis: ASoC: fsl_utils: Tolerate fractional PLL rate residue
+(upstream cc3fc99f1bce9)
 
-## Phase 1: Commit message forensics
+### Phase 1: Commit message forensics
+- **1.1** Subsystem `ASoC: fsl_utils`. The verb is "Tolerate", which
+  here means it corrects an over-strict check. The commit stops the
+  helper from rejecting valid sample-rate families when an audio PLL
+  reads a few Hz off its nominal rate.
+- **1.2** Tags: only the author's SoB (Fabio Estevam), `Link:
+  patch.msgid.link/20261019224724.236388-1-festevam@gmail.com`, and Mark
+  Brown's SoB. There is no Reported-by, Tested-by, Reviewed-by, Fixes:
+  or Cc: stable.
+- **1.3** The bug: `fsl_asoc_constrain_rates()` only admits a rate when
+  a PLL rate divides it exactly. i.MX8MP fractional PLLs can read
+  slightly off after `clk_set_rate()`, for example 393215997 instead of
+  393216000. When that happens the whole 48 kHz family is dropped from
+  the hw constraint. The commit reports this was observed on a custom
+  i.MX8MP board: after 44.1 kHz playback and PLL trimming, 48 kHz
+  playback was silently resampled, and the message says the stream could
+  also fail.
+- **1.4** This is an explicit functional bug fix. It is not a feature.
 
-**Step 1.1.** Record: [ALSA: hda/realtek] [Add] [mute LED quirk for HP
-OmniBook 5 16-ag1xxx]. The verb is an ID-table addition, which for this
-driver is a hardware quirk.
+### Phase 2: Diff analysis
+- **2.1** One file, `sound/soc/fsl/fsl_utils.c`, +22/-3. It adds the
+  `FSL_RATE_CONSTR_TOL_HZ` define and changes only
+  `fsl_asoc_constrain_rates()`. Surgical.
+- **2.2** Before, a rate was accepted only if `do_div(clk_rate[j], rate)
+  == 0`. After, it is accepted if the remainder is ≤100 or ≥rate−100.
+  The rest of the logic is unchanged: zero-rate clocks are skipped, and
+  an empty result still falls back to the original list.
+- **2.3** Logic/correctness fix: exact-match arithmetic was applied to
+  clocks whose readback is quantized.
+- **2.4** The fix is obviously correct. `rate` is at least 8000, so
+  `rate - 100` cannot underflow, and the u32 remainder from `do_div` is
+  handled correctly. I simulated every rate in the SAI, MICFIL and XCVR
+  lists against 393216000/393215997, 361267200/361267197,
+  24.576M/22.5792M and 49.152M/45.1584M. The tolerance accepts exactly
+  the same set as an exact match, and the two families never mix. The
+  worst cross-family remainder for the PLLs is 3200 Hz or more.
+  Regression risk is very low.
 
-**Step 1.2.** Tags present:
-- `Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>` (author)
-- `Link:
-  https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl`
-- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer, who
-  committed it upstream)
-- No `Fixes:`, no `Reported-by:`, no `Tested-by:` from a second person,
-  no `Reviewed-by:`, no `Cc: stable`. Absence of `Fixes:` and `Cc:
-  stable` is expected for this review and is not a reason to reject.
+### Phase 3: Git history
+- **3.1** git blame: every line of the loop comes from 820bcaeb1ff57
+  "ASoC: fsl_utils: Add function to constrain rates" (Nov 2024, v6.14
+  cycle). SAI and XCVR started using it through 4edc98598be43 and
+  b622b677d255b; MICFIL was switched to it by daf7a173fc7c4.
+- **3.2** There is no Fixes: tag. Logically the bug dates back to
+  820bcaeb1ff57, which is in this tree.
+- **3.3** The file has had no churn since. The blob in v7.3.6
+  (`7651c64bc8373`) is identical to the upstream parent, so there are no
+  prerequisites. It is a standalone single patch.
+- **3.4** The author, Fabio Estevam, is a long-time i.MX contributor.
+  The patch was applied by Mark Brown, the ASoC maintainer.
+- **3.5** There are no dependencies.
 
-**Step 1.3.** Record: On the OmniBook 5 Laptop 16-ag1xxx (board 8DF4,
-ALC245, PCI subsystem `103c:8df4`) the speaker mute LED (F5) and the mic
-mute LED (F8) are never driven, because `alc269_fixup_tbl[]` has no
-entry. The author says `ALC245_FIXUP_HP_X360_MUTE_LEDS` matches the
-hardware: mute LED on COEF `0x0b` bits 3:2, mic mute LED on GPIO `0x04`.
-They verified both LEDs on kernel 7.3.5 by forcing that same fixup with
-`options snd-hda-intel model=,103c:8756`. They state the patch itself
-was not build-tested. The register map was found with an AI assistant;
-the submitter checked the LEDs on the machine. No stack trace, no crash,
-no version range beyond the 7.3.5 test.
+### Phase 4: Mailing list
+- **4.1** `b4 dig`: only v1 exists, and the applied version is that v1.
+  The thread has two messages: the patch and Mark's "Applied to
+  for-7.4". It then reached Linus through `asoc-fix-v7.4-merge-window`,
+  a fixes pull. There were no objections and no review comments.
+- **4.2** Recipients were Mark Brown, Shengjiu Wang (fsl ASoC reviewer)
+  and linux-sound.
+- **4.3** There is no external bug report beyond the author's own
+  observation.
+- **4.4** Not part of a series.
+- **4.5** A lei search found no stable-list discussion. 7.3.7, 6.18.66
+  and 6.12.120 do not carry it.
 
-**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
-hardware-quirk entry for a laptop whose mute LEDs do not work.
+### Phase 5: Semantic analysis
+- **5.1–5.2** The one modified function, `fsl_asoc_constrain_rates()`,
+  has three callers. All of them call it at probe:
+  - `fsl_sai.c:1608`, with pll8k/pll11k
+  - `fsl_micfil.c:1548`, with pll8k/pll11k/clkext3
+  - `fsl_xcvr.c:1657`, spdif_only parts
+- **5.3** The result feeds `snd_pcm_hw_constraint_list()` at stream
+  startup (`fsl_sai.c:999`, `fsl_micfil.c:714`). Whatever rate list is
+  computed at probe is what userspace can open.
+- **5.4** The bug is reached whenever one of these drivers probes while
+  a PLL reads a non-exact rate. That can happen through a module load or
+  a deferred probe after audio clock activity.
+  - I checked `clk-pll14xx.c` in this tree.
+    `imx_pll14xx_calc_settings()` takes a "kdiv-only" path when the
+    target is within range of the current m/p/s. That path produces
+    quantized rates; for example, m=262, p=2, s=3 gives 393215995.
+  - The full search happens to land on exact readings: 393216000 with
+    m=655, p=5, s=3, and 361267200 with m=497, p=33, s=0.
+  - So whether the bug shows up depends on prior PLL state.
+- **5.5** No other driver repeats this exact-division pattern; the
+  helper is the single shared implementation.
 
-## Phase 2: Diff analysis
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The helper and all three callers are
+  present, so the buggy code exists here.
+- **6.2** The patch passes `git apply --check` cleanly, and the base
+  blob is identical to upstream.
+- **6.3** No other fix for this problem is present.
 
-**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, +1 line, in
-`alc269_fixup_tbl[]`. Single-file, one-line quirk. Upstream commit
-`44223fae126a` has the same stat.
+### Phase 7: Subsystem
+- **7.1** ASoC driver for NXP i.MX8M/i.MX9 SoC audio. It is a peripheral
+  subsystem, but widely deployed in embedded and industrial boards.
+- **7.2** Active subsystem with steady fixes.
 
-**Step 2.2.** Record: Before, PCI SSID `103c:8df4` misses every specific
-entry and falls through. After, that SSID selects
-`ALC245_FIXUP_HP_X360_MUTE_LEDS`. The path is codec probe, not an error
-path.
+### Phase 8: Impact and risk
+- **8.1** Affected users: i.MX8MM, 8MN, 8MP and i.MX9x boards using SAI,
+  MICFIL or XCVR.
+- **8.2** Trigger: a PLL reads non-exact at probe time because of
+  earlier rate changes or bootloader PLL settings that steer the kdiv-
+  only path. It is not triggerable by unprivileged users in a security
+  sense.
+- **8.3** Failure mode: a whole sample-rate family is silently removed.
+  `hw:` opens at 48 kHz fail, or the plug layer resamples, which
+  degrades audio. Severity is MEDIUM: a functional audio regression with
+  no crash.
+- **8.4**
+  - Benefit: moderate. Correct rate exposure restores native 48k-family
+    playback and capture.
+  - Risk: very low. The change is 22 lines in one function, the
+    tolerance only widens acceptance by ≤100 Hz, and I verified that
+    rate families cannot overlap.
 
-**Step 2.3.** Record: Hardware quirk. The existing fixup, already in
-this tree, does what the message claims:
+### Phase 9: Synthesis
+- **For:**
+  - It fixes a real, observed bug that is visible to users.
+  - It is tiny, self-contained and applies cleanly.
+  - It went upstream through a fixes pull from the ASoC maintainer.
+  - The buggy helper has been present since v6.14 and is in this tree.
+  - There is no API or behavior change beyond correct rate admission.
+- **Against:**
+  - It is not a crash, security or corruption issue.
+  - The trigger depends on PLL state at probe time.
+  - There is a single reporter on a custom board.
+- **Stable rules:**
+  1. Correct: PASS, verified by reading the code and by arithmetic
+     simulation.
+  2. Real bug: PASS, observed by the author.
+  3. Important: PASS in its borderline form; audio streams fail or are
+     silently resampled.
+  4. Small: PASS, +22/-3 in one function.
+  5. No new feature or API: PASS.
+  6. Applies: PASS, clean.
+- **Exception category:** this is close to a hardware workaround, since
+  it tolerates fractional-PLL quantization.
 
-```7172:7177:sound/hda/codecs/realtek/alc269.c
-        [ALC245_FIXUP_HP_X360_MUTE_LEDS] = {
-                .type = HDA_FIXUP_FUNC,
-                .v.func = alc245_fixup_hp_mute_led_coefbit,
-                .chained = true,
-                .chain_id = ALC245_FIXUP_HP_GPIO_LED
-        },
-```
+### Verification
+- [Phase 1] Read the commit message and the patch mail in the thread
+  mbox. No below-fold notes; tags as listed above.
+- [Phase 2] Read the diff and the in-tree function at
+  `fsl_utils.c:168-199`. A Python simulation of the rate lists against
+  nominal and off-by-3 Hz PLL rates shows the tolerance never admits the
+  other family.
+- [Phase 3] `git describe HEAD` gives v7.3.6. git blame attributes the
+  loop to 820bcaeb1ff57, and `git describe --contains` places that in
+  the v6.14 cycle. The file blob equals
+  `cc3fc99f1bce9~1:sound/soc/fsl/fsl_utils.c`. Callers were adopted via
+  4edc98598be43, b622b677d255b and daf7a173fc7c4.
+- [Phase 4] `b4 dig -a` shows only v1. `b4 dig -w` shows broonie,
+  shengjiu.wang and linux-sound as recipients. The mbox shows only
+  Mark's "Applied" reply. `git log v7.3..origin/master` shows the commit
+  landed with the asoc-fix-v7.4-merge-window merge. The lei search found
+  no stable discussion and no stable release containing the fix.
+- [Phase 5] git grep found the three callers, all in probe paths, and
+  the constraint use at stream startup. Read `clk-pll14xx.c:110-238`:
+  the kdiv-only path and floor division in `pll14xx_calc_rate()` explain
+  the non-exact readback.
+- [Phase 6] `git apply --check` of the upstream patch on this tree
+  succeeds.
+- UNVERIFIED: I did not trace the exact upstream clock path by which
+  "PLL trimming" happens at runtime on i.MX8MP. The author's scenario
+  may involve board-specific or userspace-driven PLL rate changes. In
+  mainline, as in this tree, the helper only runs at probe, so in-tree
+  exposure needs a probe after the PLL was moved, or a bootloader-
+  dependent kdiv-only setting at boot.
+- UNVERIFIED: whether specific shipping boards hit this at boot.
 
-`alc245_fixup_hp_mute_led_coefbit()` sets coefficient index `0x0b`, mask
-`3 << 2` (bits 3:2). The chained `alc245_fixup_hp_gpio_led()` calls
-`alc_fixup_hp_gpio_led(codec, action, 0, 0x04)`, and that helper treats
-the last argument as the mic-mute GPIO mask. SSID `103c:8756` ("HP ENVY
-Laptop 13-ba0xxx") already maps to this same fixup, so the module option
-the author used selects this function. A closely related product, HP
-Pavilion Laptop 16-ag0xxx (`103c:8cbc`), already uses it too.
-
-**Step 2.4.** Record: The change is obviously correct for a one-SSID
-quirk: it only names an existing enum in an existing sorted table,
-between `0x8df1` and `0x8df7`. It does not change behavior for any other
-machine. Regression risk is limited to this laptop if the fixup were
-wrong; the author checked both LEDs on that machine with this fixup. A
-one-line use of an existing symbol does not need a separate build test
-to be safe to compile.
-
-## Phase 3: Git history
-
-**Step 3.1.** Record: In tag `v7.3.6` the file and the table exist, and
-`0x8df4` is absent. Neighbors `0x8df1` and `0x8df7` are present, so the
-insertion point is already there. `ALC245_FIXUP_HP_X360_MUTE_LEDS` is
-present (definition and several users, including `0x8756` and `0x8cbc`).
-The string first appears in this file's history in the Realtek codec
-split `aeeb85f26c3bb`, then in the ENVY 13-ba0xxx quirk `793b008cd3951`.
-The 16-ag0xxx entry was added by `7d1051ad68df` (2026-05-15).
-
-**Step 3.2.** Record: No `Fixes:` tag. Nothing to follow. The missing
-entry is an omission for a new board ID, not a regression from a single
-earlier commit.
-
-**Step 3.3.** Record: Recent history of this file in `v7.3.6` is a long
-series of the same kind of one-line HP/Realtek LED and pin quirks. This
-commit is standalone, not "patch X/Y".
-
-**Step 3.4.** Record: No earlier commits by Philip van der Matten under
-`sound/hda/codecs/realtek/` in `v7.3.6`. Takashi Iwai applied the patch
-upstream on 2026-12-01 (`44223fae126a`). He is the subsystem maintainer.
-
-**Step 3.5.** Record: No prerequisite commit.
-`ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`,
-and `alc245_fixup_hp_gpio_led()` are all in `v7.3.6`. The patch can be
-applied on its own. `44223fae126a` is not an ancestor of `v7.3.6` (tag
-date 2026-11-23, commit date 2026-12-01).
-
-## Phase 4: Mailing list
-
-**Step 4.1.** Record: `b4 dig` matched patch-id
-`9de3ae35e9ee6d9df4b467cc814645c28bc524cf` to
-https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl.
-Only v1. The saved thread has two messages: the patch, and Takashi
-Iwai's reply "Applied now. Thanks." (2026-12-01). No NAK, no requested
-changes, no stable nomination in the thread.
-
-**Step 4.2.** Record: Original recipients were `tiwai@suse.com`,
-`perex@perex.cz`, `linux-sound@vger.kernel.org`, and `linux-
-kernel@vger.kernel.org`. The maintainer who applies ALSA patches was the
-To: address and applied it.
-
-**Step 4.3.** Record: No separate bug tracker, syzbot report, or
-`Reported-by`. The submitter is the user who hit the dead LEDs and
-verified the fixup on the laptop.
-
-**Step 4.4.** Record: Single patch, not a series. No dependent patches.
-
-**Step 4.5.** Record: UNVERIFIED whether `stable@` discussed it.
-`WebFetch` and `curl` to lore.kernel.org both returned 403. The patch
-thread itself does not mention stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: No function body changes. The only modified object
-is the static table `alc269_fixup_tbl[]`.
-
-**Step 5.2.** Record: `alc269_probe()` passes that table to
-`snd_hda_pick_fixup()`. `alc269_probe` is the codec `probe` callback. It
-runs when the Realtek ALC269-family driver binds, which is normal boot
-for this laptop. `snd_hda_pick_fixup()` returns immediately if a fixup
-is already chosen, then matches PCI subsystem ID. The later vendor table
-is only consulted if nothing matched. Today every HP machine with no
-specific entry gets `ALC269_FIXUP_HP_MUTE_LED`, which only attaches a
-VREF mute LED when DMI contains `HP_Mute_LED_<pol>_<pin>`. That path
-does not program COEF `0x0b` or GPIO `0x04`. Adding the specific entry
-selects the coef-plus-GPIO fixup first and stops the vendor fallback for
-this SSID only.
-
-**Step 5.3.** Record: The selected fixup calls
-`alc245_fixup_hp_mute_led_coefbit()` and then
-`alc245_fixup_hp_gpio_led()` → `alc_fixup_hp_gpio_led()` with mute mask
-0 and mic-mute mask `0x04`, which registers the LED class devices. No
-allocation, no new lock.
-
-**Step 5.4.** Record: Reachable at probe for PCI ID `103c:8df4` when
-`CONFIG_SND_HDA_CODEC_ALC269` is enabled (default `y`, depends on
-`INPUT`). Not a syscall an unprivileged user invokes directly; it runs
-automatically for owners of this laptop.
-
-**Step 5.5.** Record: The same fixup is already bound to several HP
-SSIDs in `v7.3.6`, including the previous 16-ag0xxx Pavilion (`0x8cbc`)
-and the ENVY ID the author used as the model alias (`0x8756`). No second
-`0x8df4` entry exists in `v7.3.6`.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: Checked-out tree is Linux 7.3.6 (`Makefile`
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`; `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`; tag `v7.3.6` is `1a0388846138`,
-2026-11-23). `sound/hda/codecs/realtek/alc269.c` exists at `v7.3.6`. The
-fixup exists. The SSID `0x8df4` does not. The author tested on 7.3.5,
-which is this series. The missing LEDs are present on this tree.
-
-**Step 6.2.** Record: Clean apply. Context lines in the submitted diff
-(`0x8da8`, `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8df0`, `0x8df1`, `0x8df7`,
-`0x8e0d`, `0x8e2c`) are all in `v7.3.6`. No rework.
-
-**Step 6.3.** Record: `git grep 0x8df4 v7.3.6 --
-sound/hda/codecs/realtek/alc269.c` finds nothing. No earlier fix for
-this board is in this tree. `44223fae126a` is not an ancestor of
-`v7.3.6`.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: ALSA HD-audio, Realtek codec driver. Important for
-users of that hardware, peripheral for everyone else.
-`CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
-
-**Step 7.2.** Record: The quirk table is actively maintained. The last
-15 commits on this file in `v7.3.6` are almost all laptop-specific LED
-and pin quirks.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: One laptop model, HP OmniBook 5 16-ag1xxx,
-subsystem `103c:8df4`, and only when the Realtek ALC269 codec driver is
-built.
-
-**Step 8.2.** Record: Trigger is driver probe on that SSID, so every
-boot of that laptop. Not an unprivileged-user security trigger. The
-failure is deterministic, not a race.
-
-**Step 8.3.** Record: Speaker mute LED and mic mute LED stay off.
-Severity is a real hardware-function bug, not a panic, hang, or data
-corruption. Stable rules list a hardware quirk as a class of fix that is
-accepted. It does not meet the crash/security bar, and it does meet the
-quirk bar.
-
-**Step 8.4.** Record: Benefit is those two LEDs working on that laptop,
-using a fixup already shipped and already used by sibling HP models.
-Risk is one line, one SSID, no API change, no locking change. The ratio
-favors taking it.
-
-## Phase 9: Synthesis
-
-Evidence for backporting:
-- One-line `SND_PCI_QUIRK` for an existing fixup, which stable rules and
-  this driver's history treat as a hardware quirk.
-- The fixup's coefficient and GPIO programming match the commit message,
-  and that code is already in 7.3.6.
-- The author verified both LEDs on a 7.3.5 kernel by selecting this
-  exact fixup.
-- Takashi Iwai applied it with no review objections.
-- The insertion point and every symbol exist in `v7.3.6`; the SSID does
-  not.
-
-Evidence against:
-- Not a crash, leak, or security bug. Impact is indicator LEDs on one
-  new laptop.
-- The patch file itself was not compiled by the author before
-  submission.
-- No second reporter and no `Cc: stable` in the thread.
-
-Those do not outweigh the quirk. The uncompiled patch cannot fail to
-build here: it only adds a use of `ALC245_FIXUP_HP_X360_MUTE_LEDS`,
-which `v7.3.6` already defines. Nothing else in the file has to change.
-
-Stable-rules checklist:
-1. Obviously correct and tested? PASS. Existing fixup, maintainer
-   applied it, LEDs verified on the machine via the SSID alias that
-   selects this fixup.
-2. Fixes a real bug that affects users? PASS. Mute and mic-mute LEDs are
-   not driven on this laptop.
-3. Important issue? PASS as a hardware quirk (the rules name that
-   category explicitly). Not a crash or security fix.
-4. Small and contained? PASS. One line, one file.
-5. No new features or APIs? PASS. No new fixup, no new UAPI.
-6. Can apply to this tree? PASS. Table, neighbors, and fixup are in
-   `v7.3.6`; `0x8df4` is not.
-
-Exception category: audio codec hardware quirk for an existing driver.
-
-Verification:
-- [Phase 1] Parsed the message from `git show 44223fae126a` and the
-  local candidate. Tags are the two `Signed-off-by` lines and the msgid
-  `Link`. No `Fixes:`, `Reported-by`, or `Cc: stable`.
-- [Phase 2] `git show --stat 44223fae126a`:
-  `sound/hda/codecs/realtek/alc269.c` +1. Read
-  `ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`
-  (coef `0x0b`, mask `3 << 2`), and `alc245_fixup_hp_gpio_led()` →
-  `alc_fixup_hp_gpio_led(..., 0, 0x04)`. Confirmed `0x8756` uses the
-  same fixup.
-- [Phase 3] `git grep` on `v7.3.6`: fixup and neighbors
-  `0x8df1`/`0x8df7` present; `0x8df4` absent. `git log --reverse -S
-  ALC245_FIXUP_HP_X360_MUTE_LEDS v7.3.6 --
-  sound/hda/codecs/realtek/alc269.c` starts at `aeeb85f26c3bb`. `git
-  merge-base --is-ancestor 44223fae126a v7.3.6` is false. No commits by
-  this author on that path in `v7.3.6`.
-- [Phase 4] `b4 dig -c 2c13e1c0998bf -a/-w` and the mbox at
-  `/tmp/omnibook-led.mbox`: v1 only; To/Cc includes Takashi and linux-
-  sound; reply is "Applied now. Thanks."
-- [Phase 4] UNVERIFIED: lore stable search returned HTTP 403.
-- [Phase 5] `alc269_probe()` calls `snd_hda_pick_fixup()` on
-  `alc269_fixup_tbl`. `snd_hda_pick_fixup()` bails out if a fixup is
-  already set, then matches PCI SSID. Vendor fallback
-  `ALC269_FIXUP_HP_MUTE_LED` only handles a DMI `HP_Mute_LED_*` VREF
-  LED. `CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  `Makefile` is 7.3.6. Tag date 2026-11-23. Diff context IDs `0x8da8`,
-  `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8e0d`, `0x8e2c` are in `v7.3.6`.
-- [Phase 8] Failure mode is dead mute and mic-mute LEDs on one SSID at
-  probe, not an oops.
+Conclusion: a small, clearly correct fix for a real audio bug in code
+this tree carries. It applies cleanly, and the regression risk is
+negligible.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/fsl/fsl_utils.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index fd728ff58075d..883a1afb7863f 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8088,6 +8088,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8def, "HP EliteBook 660 G12", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8df0, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8df1, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x8df4, "HP OmniBook 5 Laptop 16-ag1xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x8df7, "HP Z66 G6", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8dfb, "HP EliteBook 6 G1a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
- 	SND_PCI_QUIRK(0x103c, 0x8dfc, "HP EliteBook 645 G12", ALC236_FIXUP_HP_GPIO_LED),
+diff --git a/sound/soc/fsl/fsl_utils.c b/sound/soc/fsl/fsl_utils.c
+index 7651c64bc8373..74c6ebc0e3d9f 100644
+--- a/sound/soc/fsl/fsl_utils.c
++++ b/sound/soc/fsl/fsl_utils.c
+@@ -153,6 +153,9 @@ void fsl_asoc_reparent_pll_clocks(struct device *dev, struct clk *clk,
+ }
+ EXPORT_SYMBOL(fsl_asoc_reparent_pll_clocks);
+ 
++/* Fractional audio PLLs may sit a few Hz off nominal */
++#define FSL_RATE_CONSTR_TOL_HZ	100
++
+ /**
+  * fsl_asoc_constrain_rates - constrain rates according to clocks
+  *
+@@ -172,6 +175,7 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
+ {
+ 	int i, j, k = 0;
+ 	u64 clk_rate[3];
++	u32 rate, rem;
+ 
+ 	*target_constr = *original_constr;
+ 	if (pll8k_clk || pll11k_clk || ext_clk) {
+@@ -181,10 +185,25 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
+ 			clk_rate[0] = clk_get_rate(pll8k_clk);
+ 			clk_rate[1] = clk_get_rate(pll11k_clk);
+ 			clk_rate[2] = clk_get_rate(ext_clk);
++			rate = original_constr->list[i];
+ 			for (j = 0; j < 3; j++) {
+-				if (clk_rate[j] != 0 &&
+-				    do_div(clk_rate[j], original_constr->list[i]) == 0) {
+-					target_rates[k++] = original_constr->list[i];
++				if (clk_rate[j] == 0)
++					continue;
++				rem = do_div(clk_rate[j], rate);
++				/*
++				 * The audio PLLs are fractional and cannot
++				 * always reproduce their nominal rate: after
++				 * any clk_set_rate() they may sit a few Hz
++				 * off (observed on i.MX8M Plus: audio_pll1
++				 * reads 393215997 after restoring 393216000),
++				 * which must not disqualify the entire rate
++				 * family. Accept near-integer ratios; the
++				 * other family misses by tens of kHz, so a
++				 * small tolerance cannot mix families.
++				 */
++				if (rem <= FSL_RATE_CONSTR_TOL_HZ ||
++				    rem >= rate - FSL_RATE_CONSTR_TOL_HZ) {
++					target_rates[k++] = rate;
+ 					target_constr->count++;
+ 					break;
+ 				}
 -- 
 2.53.0
 
