@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD65606EB08
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3674607EB3D
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=t25CQ0Hh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMJ+awSZ
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=j6K5r1lU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wh0TZhab
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id A628060258;
-	Mon, 21 Dec 2026 18:16:48 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A628060258
+	by alsa0.perex.cz (Postfix) with ESMTPS id 29B5960283;
+	Mon, 21 Dec 2026 18:17:04 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 29B5960283
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873418;
-	bh=6tqJYcEycT3Zmx1r0P/2/3nst6a6SHLp7afqu1FuTI0=;
+	s=default; t=1797873434;
+	bh=/TWDEAUQYNRV73u/f5F41MCLF7Gh+i7gCum/ZHK9yKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=t25CQ0Hh1FFg4fKgBK3APxGtpp0neWlEZIuo7VdSqKZ6xjQ8teE5zMjP4DYQtowJf
-	 dF6qBV1A5Wwy24rIUMjitO17wWF4+UZUOC1nLYtQMCogDV2odMeWElK2JFNhc7fvoW
-	 WWhHBufCbwBDlh/oNU0Y/qjY8xdPwvrKYr4wVniQ=
+	b=j6K5r1lUneIxz2uNQt684xZpOsCOPUF3Ove/FDyI7MS68gXpJ23kRZWCZuqz2aexE
+	 qnd+HHVCGjykV5C2eK+ss3cufUSsFl/o0TWpn512qSb2/CWq+ua8XZ39vrVoj0G4su
+	 w2QL03MQahORAYsOfAwCQugrkQwpfzcVSf8+1FLw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 637B4F80737; Mon, 21 Dec 2026 18:15:31 +0100 (CET)
+	id ABAE6F806D2; Mon, 21 Dec 2026 18:15:50 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 28FCCF8072C;
-	Mon, 21 Dec 2026 18:15:31 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 31605F806CD;
+	Mon, 21 Dec 2026 18:15:50 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 40633F80654; Mon, 21 Dec 2026 18:15:25 +0100 (CET)
+	id 1727AF805B2; Mon, 21 Dec 2026 18:15:44 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,67 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873323;
-	b=mQQM30j26pO/DJopqZ6m8Qe0X71zad90FJvkPJcJcJi7LviYYCYlBZq4Hnqzyr2JQ4MK
-	 0Y0t+DgrisFHrMmsce2/Ic4WW+p0CBOOKfWtElXJViOFCsJHXP9fROetQgh5Oc90DtHjM
-	 bjM9lLGVa4a1VqiSm540KJ/jUuZAMpIiONsIRpcuCnStmmJlWDLR9nT8GasCRHsqoIziR
-	 yQKxW7rjEcjS4aAeeV0D9pPthvgvjQ9u/mhgUP/TmAKCiJaulGtbopM4kntcQNx2nZ+Fx
-	 EMdr+s9GZzGvgqfd7CNptPCsZ95UuWNq6H56ej8wR2hGIjQp8fUSUnV6SZvEgx5fIrw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873340;
+	b=NnAVy+drpm8IahEzL2N41NQdVfQ4x/0D0rs6L7PHkolgDpIC+CAd9d4kUfIYKuzaFv8K
+	 4Ip2Vb1ELwqkZQnE9Y/rD2J+mmvstlz3SEyzaBZxNu2uGBxWPNKRHIvEYbnu9AeMeXYqf
+	 4BL8bbhyPDd72syF9nreLO+mR7NNxCYLqv1qeZDvx9GaeraqCNOzpcuSyBExyQYohaYCf
+	 slYFwc5kCtV1nnMIk0gxyBhjC2lgBzGzqubpcEXtpYdyDm5+9PRoh4XkRCFX4Axg0xYnl
+	 oCgTjB+XSjMdWXafay63p48akpfU8dG4Go0S5lnQuAvxXQTWkjx6k8YhgYTDnb5+dMw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873323;
+	c=relaxed/simple; t=1797873340;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=6tqJYcEycT3Zmx1r0P/2/3nst6a6SHLp7afqu1FuTI0=;
-	b=C1yqHblaOuA+UFjr57uyCG/Hlo1qwSgEIu5q+JTm2fNJ485WKMLkvapo9vdcooXuayjk
-	 ain3LHe79Xr9rtfzBC88xH0NjoPeOP22KL+PgKx3ly0pq6fEhoIK4bBu8hRjNEKdCWNwz
-	 5Eg+4Wv32lRHuG3umTF/FOnBmeNyyjAfdC/hDd1G7rQLZC40478Nkrc96gMom5RqOipAn
-	 f1u7mQpM8ZorwEzMWL0+ll/bnsRMwIyyrtG8heQB82FvlMFt2mxtw9JgtLV48ifq0R+6J
-	 S2/RJXgIaJIFtF6vhuLbj30/4B6BwD3GarNYTTsCz2L9RDLpzQOnPZMv13F9Z2gWFMA==
+	bh=/TWDEAUQYNRV73u/f5F41MCLF7Gh+i7gCum/ZHK9yKo=;
+	b=DcqqnUo1ytEm7ePYuNRvm858iJYbrzgCN1hfYSCDHWKCnjfZwLrus6VdrYIb1ugTEwxi
+	 qtXEm36z1KV2RqhJo8HO0D4N4qWgr0jmqFlsNioyvAf45JJs6ErUPmsCF6ElaGnVMLxWS
+	 0ioWFRMSMtH1WocXVipE6d7aPW6RR+Xx4ZtgC7PEZDYkKnoMdAOwwLmp4voEBDgoVodxh
+	 E+PnslkDy+SiMcJECbcVLyJPvqImMgDGTQiTIMJckftAVnDTKR0AP9q3fvVtifAc8nRI1
+	 PTwB3P1a72nm12ZD7PJ2p9bDwNJOr+PfjH46LP9FeD8kYThGhSJAka4G99iMKPV8CzQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=CMJ+awSZ;
+ header.s=k20260515 header.b=Wh0TZhab;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 52FA4F80621
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:15:22 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 52FA4F80621
+	by alsa1.perex.cz (Postfix) with ESMTPS id A1A1EF80149
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:15:38 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A1A1EF80149
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=CMJ+awSZ
+ header.s=k20260515 header.b=Wh0TZhab
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2936845210;
-	Mon, 21 Dec 2026 17:15:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90201F000DC;
-	Mon, 21 Dec 2026 17:15:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 345ED42E0B;
+	Mon, 21 Dec 2026 17:15:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F54D1F000DA;
+	Mon, 21 Dec 2026 17:15:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873321;
-	bh=wnG/+pL85x3Axy6V0xcMLTkTSfG9PqwcWrhmyj23jWc=;
+	s=k20260515; t=1797873337;
+	bh=SgG1glrI0F0j8DDmtg2+rmMvoxg+xoKQjwnQGo3A32E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CMJ+awSZKnmFzquK5gzgVQdbPvkEHjvLFPNg+VAEQed3LUpWNffTrU2/bbaiet13t
-	 rqnFdUznp70Glr83iEKY7uuwHhE+0XllGJUBNAPzpwpq7W7G8IHO82n90d0TLhtWA9
-	 tYNyxmK127VTuO/SWOgeaiBRlSP1jPISdDe60/DtT0Ab3tis35M69tw3pIf/jPjhzN
-	 hLg6NMiwpHQqgvopyRFLdxJCqJOFnZCD5STsgJo+jdCA19yyWZ8WT6j4LLt1lXFLuP
-	 niLKAkIWNCZFmw6QjNh6hM4hRUI1hTIjfTlj0WlClrw1qEaZG+vcG2GOd2zad4/d1t
-	 I1nk4yXsEWkCA==
+	b=Wh0TZhab6HnsAFlCv7/sOJKX6pYEYu/N4D50P/Bfiaiiy6+ZEb4Z9T+VBfWYVvxzk
+	 8Tqnye91VngcjFuYHXNw2QErOhUghfvX+i2b1e7/UQsz1hWi3+L3vM2NFYn9rTGEe5
+	 ftY7wJXeGy99ZCYgA0mvQwniD9g10//b2RZhn4FSEpomfyNoAHVrMPDef8GRHHhLr5
+	 Cor2NLUvKDxLtGfm6HjBJpKnFsbrxR7NZzu60omPnshrtrQNXPYXg/rfvAGejRX3ey
+	 RcO9WFY+s+l5zM0GGTX9wnF/81PirOiAip57nvb/cdkrcoOw6NhBMyXSBqYWuRrbl2
+	 xuHlB42u2SyHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Darren Chang <darrenchangjr01@gmail.com>,
+Cc: Cen Zhang <zzzccc427@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
-	corbet@lwn.net,
 	alsa-devel@alsa-project.org,
-	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add quirk for inverted sample
- rates on NUX NAI-24
-Date: Mon, 21 Dec 2026 11:49:42 -0500
-Message-ID: <20261221171316.1184659-67-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: opl3: Shut down the timer after draining
+ sequencer ports
+Date: Mon, 21 Dec 2026 11:49:51 -0500
+Message-ID: <20261221171316.1184659-76-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: IGMIU4LB4PKTULP2G5CI5G5BBEP3NKHG
-X-Message-ID-Hash: IGMIU4LB4PKTULP2G5CI5G5BBEP3NKHG
+Message-ID-Hash: B2DCJSI3OHZCYKFWGC6QI6KTO3DTRTR4
+X-Message-ID-Hash: B2DCJSI3OHZCYKFWGC6QI6KTO3DTRTR4
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/IGMIU4LB4PKTULP2G5CI5G5BBEP3NKHG/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/B2DCJSI3OHZCYKFWGC6QI6KTO3DTRTR4/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,380 +129,248 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Darren Chang <darrenchangjr01@gmail.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit d842c03f89aef141874149f8dc8a28c104455f32 ]
+[ Upstream commit 9194d8dd4196fa3fb457de2909df468d501c01c2 ]
 
-The NUX NAI-24 (USB 3703:2000) has a UAC2 clock source that reports
-bmAttributes = 0x01 (internal fixed clock) and bmControls = 0x07, so the
-driver treats its sample rate as programmable.  When the driver sends
-SET_CUR(SAMPLING_FREQ_CONTROL), the firmware acknowledges the request and
-then runs the clock on the opposite base-rate family: asking for 44100 Hz
-makes the device run at 48000 Hz, and asking for 48000 Hz makes it run at
-44100 Hz.
+The delayed-note timer is independent of the sequencer ports' use-locks
+and runs code in snd-opl3-synth. Deleting the client drains the event
+callbacks but does not cancel this timer. A direct fixed-duration NOTEON
+without a subscription can arm it without any unuse callback to stop it.
 
-The result is playback that is about 8.8% fast, or 8.4% slow with heavy
-static on the 48000 Hz family.  macOS and Windows ignore bmControls, treat
-the clock as fixed and resample, so they are unaffected.
+A shutdown in only the native port's private_free callback is too early
+to finish shared voice cleanup when the OSS port is enabled:
 
-Work around it by sending the partner rate in SET_CUR for this device, so
-the device runs at the requested rate.  A new QUIRK_FLAG_SWAP_RATES flag
-controls this, applied through the quirk flags table.
+  Sequencer client deletion          In-flight OSS NOTEON
+  -------------------------          -------------------
+  drain native port
+    clear native voice aliases
+                                     snd_opl3_oss_event_input()
+                                       refill shared voice array
+  drain OSS port
+    clear voice aliases again
+    free OSS channel set
+  client deletion returns
 
-Only the 44.1/48 kHz pair has been verified on hardware; the 88.2/96 kHz
-and 176.4/192 kHz pairs are untested but follow the same pattern.
+The per-port voice cleanup prevents the timer from dereferencing a freed
+channel during that sequence, but a queued or running timer can still
+outlive client deletion and the sequencer driver itself.
 
-Testing: the equivalent change ran on the device as a locally built
-module (44100 Hz PCM, device clock 44100 Hz, no xruns, correct tempo, no
-static).  This upstream form compiles for sound/usb without warnings and
-passes checkpatch, but has not been built in a full kernel tree or
-load-tested.
+Shut the timer down synchronously after snd_seq_delete_kernel_client()
+has drained both ports. No event can then start it again, and shutdown
+waits for a callback already running and prevents callback self-rearming.
+Do this outside voice_lock and sys_timer_lock, which the callback takes.
+The probe initializes timer state before publishing ports on rebind.
 
 Assisted-by: LLM
-Signed-off-by: Darren Chang <darrenchangjr01@gmail.com>
-Link: https://patch.msgid.link/20260920122653.41993-1-darrenchangjr01@gmail.com
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-3@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It's a quirk that only affects
-one device (USB ID 3703:2000), it applies cleanly to v7.3.6, and
-mainline has carried it since v7.4-rc1 with no fixes or reverts. The
-weak spots are testing (only 44.1 kHz was checked on hardware) and one
-edge case I couldn't settle; both are covered below.
+## Analysis: ALSA: opl3: Shut down the timer after draining sequencer
+ports (upstream 9194d8dd4196f, v7.4-rc1)
 
-## Phase 1: Commit message
+The local tree is **v7.3.6** (`git describe HEAD`, Makefile 7/3/6). The
+commit is not in it (`merge-base --is-ancestor` fails).
 
-**Step 1.1 – Subject.** Subsystem `ALSA: usb-audio:`. Verb "Add quirk".
-It works around a device that runs at the wrong sample rate.
-Record: [ALSA usb-audio] [add quirk] [the NUX NAI-24 applies a requested
-rate to the other rate family, so playback runs at the wrong speed]
+### Phase 1: Commit message
+- **1.1** Subsystem `ALSA: opl3`. Verb is "Shut down", which is a
+  teardown fix in practice. The claim is that the delayed-note timer
+  must stop before the sequencer driver goes away.
+- **1.2** Tags: `Assisted-by: LLM`, SoB from Cen Zhang (author), SoB
+  from Takashi Iwai (ALSA maintainer), and a Link to the v4 3/3 msgid.
+  There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
+- **1.3** The message says the timer (`opl3->tlist`) is independent of
+  the port use-locks. A direct, unsubscribed NOTEON on a fixed-duration
+  instrument can arm it, and then no `unuse` callback runs to stop it.
+  `snd_seq_delete_kernel_client()` drains the event callbacks but does
+  not cancel the timer, so a queued or running timer can outlive client
+  deletion and the `snd-opl3-synth` module.
+- **1.4** This is a real lifetime fix: a timer can run after its owner
+  or its code is gone.
 
-**Step 1.2 – Tags.**
-- Assisted-by: LLM
-- Signed-off-by: Darren Chang (author), and Takashi Iwai (ALSA
-  maintainer)
-- Link:
-  patch.msgid.link/20260920122653.41993-1-darrenchangjr01@gmail.com
-- None of these: Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Cc:
-  stable
-Record: the maintainer applied it; there is no outside tester.
+### Phase 2: Diff
+- **2.1** One file, +2 lines, in `snd_opl3_seq_remove()`. It is a single
+  surgical change.
+- **2.2** Before the patch, remove deleted the client and returned with
+  `tlist` possibly still pending. After it,
+  `timer_shutdown_sync(&opl3->tlist)` runs once both ports are drained.
+  That call waits for a running callback and makes any later
+  `mod_timer()` (including the callback re-arming itself) a no-op.
+- **2.3** The bug class is UAF / lifetime. `snd_opl3_timer_func()`
+  (opl3_midi.c:233) takes `opl3->voice_lock`, walks `opl3->voices[]` and
+  calls `snd_opl3_note_off_unsafe(…, vp->chan)`, which dereferences
+  `chan`. It re-arms every jiffy until the note's deadline
+  (`fix_dur*HZ/100`, opl3_midi.c:538-542). `snd_opl3_free()`
+  (opl3_lib.c:297) does `kfree(opl3)` and never touches the timer. The
+  only other place that deletes it is `snd_opl3_synth_cleanup()`, which
+  runs from `unuse`, and that needs a subscription.
+- **2.4** The fix is obviously correct. It is called in process context
+  with no locks held, so there is no deadlock with
+  `voice_lock`/`sys_timer_lock`. On this tree `remove` only runs after a
+  successful probe, and probe always calls `timer_setup()` before
+  returning 0, so the timer is always initialized when it is shut down.
+  A rebind re-runs `timer_setup()`, so the shutdown is not permanent.
+  Regression risk is very low.
 
-**Step 1.3 – Body.** The device's UAC2 clock source says its sample rate
-is programmable (bmControls = 0x07). When the driver sends SET_CUR for
-44100 Hz, the firmware runs at 48000 Hz, and the other way round.
-Playback comes out about 8.8% fast, or about 8.4% slow with heavy
-static. macOS and Windows treat the clock as fixed, so they don't hit
-this.
-- The author tested only the 44.1/48 kHz pair on hardware, and says so.
-- The upstream form "has not been built in a full kernel tree or load-
-  tested".
-Record: the device plays at the wrong speed and pitch, with static on
-the 48 kHz family. One real device, firmware bug, no version information
-given.
+### Phase 3: Git history
+- **3.1** Blame on `snd_opl3_seq_remove()` shows it is essentially
+  `^1da177e4c3f41` (2.6.12) plus later cosmetic changes. The missing
+  timer cancel has been there since the start of git history. `git log
+  -S del_timer` finds only the treewide rename and the initial import.
+- **3.2** There is no Fixes: tag. The bug predates git.
+- **3.3** This is patch 3/3 of "Fix sequencer timer and channel
+  lifetimes":
+  - 1/3 `a71cef6f64115`: init the timer before publishing the port.
+  - 2/3 `02b1d5127f376`: clear voice `chan` pointers before freeing
+    channel sets.
+  - 3/3 is this commit.
 
-**Step 1.4 – Hidden fix?** It isn't hidden. This is an open hardware
-workaround.
+  Neither 1/3 nor 2/3 is in 7.3.6.
+- **3.4** The author is an external contributor with a run of ALSA
+  lifetime fixes (aloop, pcm, ump, jack), all merged by Takashi.
+- **3.5** Dependencies:
+  - The hunk context is only `snd_opl3_seq_remove()`, and `git apply
+    --check` succeeds here (offset -1).
+  - `timer_shutdown_sync()` exists in include/linux/timer.h:168.
+  - It is functionally independent of 1/3 and 2/3. Without 2/3, the
+    timer could still read a freed `chset` in the short window between
+    port free and this shutdown, but this patch still closes the "timer
+    outlives the opl3 object / module / re-init" part.
+  - Without 1/3, rebind is no worse; it is actually better, because the
+    old timer is no longer pending when `timer_setup()` re-initializes
+    it.
 
-## Phase 2: Diff analysis
+### Phase 4: Mailing list
+- **4.1** `b4 dig`: the history is v1 ("Stop delayed note-offs before
+  freeing the channel set", 2026-10-19), then v2, v3, v4 (2026-10-25).
+  The applied version is the latest. The v4 changelog says "Keep the
+  code in patches 1 and 3 unchanged."
+- **4.2** Takashi asked the author to address Sashiko findings on v1.
+  The series grew to three patches, and Takashi replied "Applied all
+  three patches now." Recipients were perex, tiwai, linux-sound and
+  LKML.
+- **4.3** The v1 message gives the concrete trigger: load a bank-127
+  instrument with nonzero `fix_dur` via the hwdep write, send a direct
+  NOTEON, then unbind the sequencer device through sysfs. There is no
+  syzbot report or reporter.
+- **4.4** Patches 1/3 and 2/3 are independent fixes that should be
+  evaluated separately.
+- **4.5** A lore search (`s:opl3`, since 2026-10-01) found no stable-
+  list discussion and no objections.
 
-**Step 2.1 – Changes.** 4 files, +42 lines, nothing removed:
-- `Documentation/sound/alsa-configuration.rst`: +6
-- `sound/usb/clock.c`: +27, a new `swap_base_rate()` and 3 lines in
-  `snd_usb_set_sample_rate_v2v3()`
-- `sound/usb/quirks.c`: +3, one table entry and one flag name
-- `sound/usb/usbaudio.h`: +6, `QUIRK_TYPE_SWAP_RATES = 33` and its flag
+### Phase 5: Code semantics
+- **5.1** The only modified function is `snd_opl3_seq_remove()`.
+- **5.2** Its caller is `snd_seq_bus_remove()`
+  (sound/core/seq_device.c:63). That runs when the seq device is deleted
+  (card free or disconnect), when snd-opl3-synth is unloaded, or on a
+  sysfs unbind.
+- **5.3** The callee is `timer_shutdown_sync()`.
+- **5.4** Userspace arms the timer through /dev/snd/seq (direct NOTEON)
+  after loading a fixed-duration patch through the hwdep. Teardown needs
+  root (rmmod or unbind) or removal of the card. An unsubscribed NOTEON
+  takes no module reference, so `rmmod snd-opl3-synth` succeeds with the
+  timer still pending, and the callback then runs from freed module
+  text.
+- **5.5** The same author fixed similar timer-outlives-owner bugs in
+  aloop (`762ef425cf0ac`, `a7d4d780f34b9`), so this is a recurring
+  pattern in ALSA.
 
-Record: small change, one driver.
+### Phase 6: Local tree
+- **6.1** The buggy code is present: `snd_opl3_seq_remove()` at
+  opl3_seq.c:246-261 has no timer cancel.
+- **6.2** It applies cleanly (verified with `git apply --check`).
+- **6.3** No related fix is in this tree.
 
-**Step 2.2 – Code flow.**
-- Before: SET_CUR always carries the requested rate.
-- After: if `QUIRK_FLAG_SWAP_RATES` is set, 44100↔48000, 88200↔96000 and
-  176400↔192000 are swapped before SET_CUR. Every other rate passes
-  through unchanged.
-- The flag is set only for 3703:2000. It can also be set by hand through
-  the `quirk_flags` module parameter.
+### Phase 7: Subsystem
+- **7.1** ALSA OPL3 FM synth. It is used by 29 card drivers in this tree
+  (ymfpci, cmipci, es1938, fm801, als4000, opl3sa2, sb, etc.).
+  Criticality is PERIPHERAL.
+- **7.2** The subsystem is mature and low-churn, so this is a long-
+  standing bug.
 
-**Step 2.3 – Category.** (h) hardware workaround: a new quirk flag plus
-a device-table entry.
+### Phase 8: Impact and risk
+- **8.1** Only users of OPL3-equipped (mostly legacy) cards with snd-
+  opl3-synth loaded are affected.
+- **8.2** Arming the timer needs seq/hwdep access, which is usually the
+  audio group. Teardown needs root or removal of the device. It is a
+  timing window of `fix_dur` duration.
+- **8.3** The failure mode is a timer callback running on a kfree'd
+  `opl3`, on freed module text, or a pending timer re-initialized by
+  `timer_setup()` on rebind (timer list corruption). These are UAF, oops
+  or corruption: HIGH severity, low likelihood.
+- **8.4** Benefit is moderate (it closes a teardown UAF). Risk is very
+  low: two lines, a standard API, a non-hot path.
 
-**Step 2.4 – Quality.**
-- For every other device the code path is unchanged; the flag test is
-  false.
-- Edge case I could not settle: `set_sample_rate_v2v3()` skips SET_CUR
-  when the rate read back with GET_CUR already equals the requested one.
-  If the firmware echoes back whatever it was last sent, then playing 48
-  kHz after a 44.1 kHz stream would skip SET_CUR and stay at the wrong
-  speed. Even then, this device is never worse off than without the
-  patch: before it, every SET_CUR left it at the wrong rate. If GET_CUR
-  reports the real running rate, the quirk is correct in every case.
-- The 88.2/96 and 176.4/192 kHz swaps are speculative.
+### Phase 9: Synthesis
+- **For:** It is a real UAF and lifetime bug with a concrete reproducer,
+  present since 2.6.12. The fix is a one-call change, merged by the
+  subsystem maintainer after four review rounds. It applies cleanly and
+  has no hard dependency.
+- **Against:** Triggering it needs privileged teardown and rare
+  hardware, there is no crash report, and it is only part of the full
+  fix (2/3 closes the remaining `chset` window).
+- **Stable rules:**
 
-## Phase 3: Git history
+  | Rule | Result |
+  |---|---|
+  | Obviously correct | PASS |
+  | Real bug | PASS |
+  | Important (UAF) | PASS |
+  | Small (+2 lines) | PASS |
+  | No new features | PASS |
+  | Applies cleanly | PASS |
 
-- **3.1 Blame:** `snd_usb_set_sample_rate_v2v3()` dates back to
-  v5.11–v5.16 (93db51d06b3222, 9ec730052fa262) plus 6aa8700150f7dc from
-  2024. The driver has always sent this device the requested rate, so
-  the bug is old.
-- **3.2 Fixes: tag:** none. It's a firmware bug, not a code regression.
-- **3.3 File history:** none of the later mainline commits touching
-  `clock.c`, `quirks.c` or `usbaudio.h` changes the SWAP_RATES code.
-  They are other device quirks. In 7.3.y, no stable commits have touched
-  `usbaudio.h` or `clock.c` since v7.3.
-- **3.4 Author:** a one-time contributor; this is their only commit
-  under `sound/`.
-- **3.5 Prerequisites:** u64 quirk flags (e6fc0af9dd9db) and bit 32
-  `ALWAYS_SET_RATE` are already in this tree, so bit 33 is the next free
-  slot. `git apply --check` succeeds; the `quirks.c` hunks apply at an
-  offset of about 205 lines.
+- **Exception category:** none.
 
-## Phase 4: Mailing list
+### Verification
+- [Phase 1] Read the full commit message from `git show 9194d8dd4196f`;
+  the tags are as listed, with no Reported-by or Tested-by.
+- [Phase 2] Read `snd_opl3_timer_func()`, `snd_opl3_note_off_unsafe()`
+  (dereferences `chan`), `snd_opl3_free()` (`kfree(opl3)`, no timer
+  cancel) and `snd_opl3_synth_cleanup()` (the only `timer_delete`,
+  reached only through unuse).
+- [Phase 3] Blame shows the remove() body comes from 1da177e4c3f41
+  (2.6.12). Found the series 1/3 and 2/3 on origin/master; neither is an
+  ancestor of HEAD.
+- [Phase 3] `git describe --contains`: v7.4-rc1~7^2~11.
+- [Phase 4] Used `b4 dig -a`, `-m` and a lei query. Takashi applied the
+  series after asking about Sashiko findings on v1. There was no NAK and
+  no stable discussion.
+- [Phase 5] `snd_seq_bus_remove()` calls `sdrv->remove`.
+  `timer_shutdown_sync` is declared in include/linux/timer.h.
+- [Phase 6] `git apply --check` succeeds on v7.3.6 with a -1 line
+  offset.
+- UNVERIFIED: I did not reproduce the crash at runtime. Severity is
+  based on code reading and the author's described reproducer.
 
-- **4.1** `b4 dig`: there was only v1. Takashi Iwai replied "Applied to
-  for-next branch now." He gave no review comments and no stable
-  request, and it went to for-next, not for-linus.
-- **4.2** Cc list: Jaroslav Kysela (perex), Takashi Iwai, linux-sound,
-  linux-doc and LKML. The right maintainers saw it.
-- **4.3** A lei search found a separate report on 2026-09-01 from Lucas
-  Fuentes: "[BUG] snd-usb-audio: distorted/"robotic" playback on NUX
-  NAI-24", on kernel 7.1.8. That reporter blamed packet sizing, but it
-  independently shows that real users have broken playback on this
-  device. Nobody replied in that thread.
-- **4.4** It's a standalone patch, not part of a series.
-- **4.5** Nothing was found on the stable list. Precedent from git:
-  other commits that added a new quirk flag did reach stable.
-  `ad2c7d2c42af9` ("Add QUIRK_FLAG_MIXER_GET_CUR_BROKEN", 77 lines, no
-  Cc: stable) is in 7.1.y as e3668bb2d152c. `38c322068a26a`
-  (SKIP_IFACE_SETUP) is in 6.18.y.
-
-## Phase 5: Code semantics
-
-- **5.1** The functions involved are `snd_usb_set_sample_rate_v2v3()`
-  and the new `swap_base_rate()`.
-- **5.2** Callers: `set_sample_rate_v2v3()`, which is reached through
-  `snd_usb_init_sample_rate()` from PCM hw_params/prepare (opening a
-  playback stream). The other caller is `format.c:590`, which validates
-  rates only for devices with `QUIRK_FLAG_VALIDATE_RATES`; the NUX does
-  not have that flag.
-- **5.3** Callees: `snd_usb_ctl_msg()` SET_CUR, then
-  `get_sample_rate_v2v3()`.
-- **5.4** Any user who plays audio through this device reaches the path.
-- **5.5** No other device has the same swap behaviour in the tree.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1** The buggy behaviour is present: the driver sends this device
-  the requested rate as-is.
-- **6.2** The patch applies cleanly (verified).
-- **6.3** No other fix for this device is in the tree.
-
-## Phase 7: Subsystem
-
-USB audio. It matters to many users, but this change reaches only owners
-of one device. The subsystem gets a steady flow of quirk additions.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** owners of the NUX NAI-24 (3703:2000).
-- **8.2 Trigger:** any playback that causes a rate SET_CUR.
-- **8.3 Severity:** MEDIUM for the system, high for the user. Nothing
-  crashes, but the device plays at the wrong pitch and speed, with
-  static at 48 kHz, so it is effectively unusable on Linux.
-- **8.4 Risk vs. benefit:** risk is very low, because only one device ID
-  is touched and it can't end up worse than it is today at the verified
-  rates. One theoretical regression: if the device supports 96 kHz or
-  above and doesn't swap there, the untested higher pairs could break.
-  Benefit: the device works at 44.1 kHz.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It's a hardware quirk for a broken device, restricted to one VID:PID.
-- It fixes clearly user-visible breakage, and a second, independent user
-  report exists.
-- It's small, applies cleanly, and the 64-bit flag infrastructure it
-  needs is present.
-- The maintainer applied it, and mainline has carried it since v7.4-rc1
-  with no follow-ups or reverts.
-- Earlier commits that added a new quirk flag reached stable.
-
-**Against:**
-- It adds a new flag name, `swap_rates`, to the `quirk_flags` module
-  parameter. That's a minor addition, in line with how these quirks are
-  always done.
-- It was LLM-assisted, and the author says the upstream form was not
-  load-tested.
-- Only the 44.1 kHz path was checked on hardware.
-
-**Open questions:**
-- What GET_CUR returns on this device. That decides whether a 48 kHz
-  stream after a 44.1 kHz one is right.
-- Whether the device supports rates above 48 kHz.
-
-**Stable rules (9.2):**
-1. Obviously correct and tested: PASS, weakly. The logic is easy to
-   check, and 44.1 kHz was tested on hardware.
-2. Real bug: PASS.
-3. Important: PASS as a hardware quirk. The device is unusable without
-   it.
-4. Small: PASS, 42 lines.
-5. No new feature: PASS. It's a quirk flag, the normal way these
-   workarounds are added.
-6. Applies: PASS, verified.
-
-**Exception category (9.3):** hardware quirk/workaround.
-
-**Decision (9.4):** a device-specific quirk with no effect on other
-hardware, a large benefit for owners of the device, and no outcome worse
-than today at the tested rates.
-
-## Verification
-- [Phase 1] `git show d842c03f89aef`: tags as listed above; no Fixes:,
-  Reported-by: or Tested-by:.
-- [Phase 2] Read `clock.c` lines 520–700 in the local tree: the swap
-  goes before SET_CUR, and the GET_CUR shortcut in
-  `set_sample_rate_v2v3()` is unchanged.
-- [Phase 3] `git blame`: the function comes from v5.11–v5.16-era
-  commits. The author has one commit under `sound/`. `git log
-  d842c03f89aef..origin/master -- sound/usb/clock.c` is empty: no
-  follow-ups.
-- [Phase 3] `git describe --contains`: first in v7.4-rc1.
-- [Phase 4] `b4 dig -a`: v1 only. The saved thread holds only Iwai's
-  "Applied to for-next".
-- [Phase 4] lei search found the separate NUX NAI-24 bug report from
-  2026-09-01 (kernel 7.1.8).
-- [Phase 4] Stable precedent: e3668bb2d152c in 7.1.y and ddbbdebeeea80
-  in 6.18.y.
-- [Phase 5] `grep snd_usb_set_sample_rate_v2v3`: only `clock.c:635` and
-  `format.c:590`, the latter gated on VALIDATE_RATES.
-- [Phase 6] `git describe HEAD`: v7.3.6. `QUIRK_TYPE_ALWAYS_SET_RATE =
-  32` is present. `git apply --check` succeeds.
-- UNVERIFIED: what GET_CUR returns on this device; whether it supports
-  rates above 48 kHz; I did not build or test the patch locally.
+This is a two-line, obviously correct fix that keeps a long-standing
+OPL3 delayed-note timer from outliving its object and module on
+teardown. It applies cleanly to 7.3.6 and stands on its own. Patches 1/3
+and 2/3 of the series are worth taking alongside it.
 
 **YES**
 
- Documentation/sound/alsa-configuration.rst |  6 +++++
- sound/usb/clock.c                          | 27 ++++++++++++++++++++++
- sound/usb/quirks.c                         |  3 +++
- sound/usb/usbaudio.h                       |  6 +++++
- 4 files changed, 42 insertions(+)
+ sound/drivers/opl3/opl3_seq.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index e500ec84e3ef7..689eccf6a5921 100644
---- a/Documentation/sound/alsa-configuration.rst
-+++ b/Documentation/sound/alsa-configuration.rst
-@@ -2407,6 +2407,12 @@ quirk_flags
-           the requested rate.  A device advertising a single rate is otherwise
-           never sent the request at all, and some require it before streaming
-           will start.
-+        * bit 33: ``swap_rates``
-+          The clock source applies a requested rate to the other base-rate
-+          family, i.e. asking for 44100 makes the device run at 48000 and vice
-+          versa (same for 88200 <-> 96000 and 176400 <-> 192000).  The driver
-+          sends the partner rate in SET_CUR so the device ends up running at the
-+          requested one.
- 
- This module supports multiple devices, autoprobe and hotplugging.
- 
-diff --git a/sound/usb/clock.c b/sound/usb/clock.c
-index 34832183a1f0b..cc77eace7b592 100644
---- a/sound/usb/clock.c
-+++ b/sound/usb/clock.c
-@@ -549,6 +549,30 @@ static int get_sample_rate_v2v3(struct snd_usb_audio *chip, int iface,
- 	return le32_to_cpu(data);
+diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
+index b77d8e8f12fb9..d981c9067c217 100644
+--- a/sound/drivers/opl3/opl3_seq.c
++++ b/sound/drivers/opl3/opl3_seq.c
+@@ -258,6 +258,8 @@ static void snd_opl3_seq_remove(struct snd_seq_device *dev)
+ 		snd_seq_delete_kernel_client(opl3->seq_client);
+ 		opl3->seq_client = -1;
+ 	}
++	/* Stop the shared timer after all event callbacks have been drained. */
++	timer_shutdown_sync(&opl3->tlist);
  }
  
-+/*
-+ * Return the partner rate in the other base-rate family.
-+ * See QUIRK_FLAG_SWAP_RATES.
-+ */
-+static unsigned int swap_base_rate(unsigned int rate)
-+{
-+	switch (rate) {
-+	case 44100:
-+		return 48000;
-+	case 48000:
-+		return 44100;
-+	case 88200:
-+		return 96000;
-+	case 96000:
-+		return 88200;
-+	case 176400:
-+		return 192000;
-+	case 192000:
-+		return 176400;
-+	default:
-+		return rate;
-+	}
-+}
-+
- /*
-  * Try to set the given sample rate:
-  *
-@@ -585,6 +609,9 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio *chip,
- 	if (!writeable)
- 		return 0;
- 
-+	if (chip->quirk_flags & QUIRK_FLAG_SWAP_RATES)
-+		rate = swap_base_rate(rate);
-+
- 	data = cpu_to_le32(rate);
- 	err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0), UAC2_CS_CUR,
- 			      USB_TYPE_CLASS | USB_RECIP_INTERFACE | USB_DIR_OUT,
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 7efb642609b99..b9e441778c1ef 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2711,6 +2711,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
- 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
-+	DEVICE_FLG(0x3703, 0x2000, /* NUX NAI-24 */
-+		   QUIRK_FLAG_SWAP_RATES),
- 	DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x413c, 0xa506, /* Dell AE515 sound bar */
-@@ -2838,6 +2840,7 @@ static const char *const snd_usb_audio_quirk_flag_names[] = {
- 	QUIRK_STRING_ENTRY(MIXER_GET_CUR_OK),
- 	QUIRK_STRING_ENTRY(PLAYBACK_URB_FIXUP),
- 	QUIRK_STRING_ENTRY(ALWAYS_SET_RATE),
-+	QUIRK_STRING_ENTRY(SWAP_RATES),
- 	NULL
- };
- 
-diff --git a/sound/usb/usbaudio.h b/sound/usb/usbaudio.h
-index 24436473931da..c6d59218d35f7 100644
---- a/sound/usb/usbaudio.h
-+++ b/sound/usb/usbaudio.h
-@@ -258,6 +258,10 @@ extern bool snd_usb_skip_validation;
-  *  Issue SET_CUR for the sample rate even when the clock already reports the
-  *  requested rate.  A device advertising a single rate is otherwise never sent
-  *  the request at all, and some require it before streaming will start.
-+ * QUIRK_FLAG_SWAP_RATES
-+ *  The device applies a requested sample rate to the other base-rate family
-+ *  (44100 <-> 48000, 88200 <-> 96000, 176400 <-> 192000).  Send the partner
-+ *  rate in SET_CUR so that the device runs at the requested rate.
-  */
- 
- enum {
-@@ -294,6 +298,7 @@ enum {
- 	QUIRK_TYPE_MIXER_GET_CUR_OK		= 30,
- 	QUIRK_TYPE_PLAYBACK_URB_FIXUP		= 31,
- 	QUIRK_TYPE_ALWAYS_SET_RATE		= 32,
-+	QUIRK_TYPE_SWAP_RATES			= 33,
- /* Please also edit snd_usb_audio_quirk_flag_names and alsa-configuration.rst */
- };
- 
-@@ -332,5 +337,6 @@ enum {
- #define QUIRK_FLAG_MIXER_GET_CUR_OK		QUIRK_FLAG(MIXER_GET_CUR_OK)
- #define QUIRK_FLAG_PLAYBACK_URB_FIXUP		QUIRK_FLAG(PLAYBACK_URB_FIXUP)
- #define QUIRK_FLAG_ALWAYS_SET_RATE		QUIRK_FLAG(ALWAYS_SET_RATE)
-+#define QUIRK_FLAG_SWAP_RATES			QUIRK_FLAG(SWAP_RATES)
- 
- #endif /* __USBAUDIO_H */
+ static struct snd_seq_driver opl3_seq_driver = {
 -- 
 2.53.0
 
