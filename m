@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E3760BD4DD
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659D360BE4DD
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=vAgzqAzA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxUZPANG
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=aSDOfvyN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBqMHwgp
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B0DA36039B;
-	Mon, 21 Dec 2026 18:40:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B0DA36039B
+	by alsa0.perex.cz (Postfix) with ESMTPS id D42C66044D;
+	Mon, 21 Dec 2026 18:40:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D42C66044D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874833;
-	bh=haotpU9JZGSkeJNo2zaw1fsKLmJYRfUIKzD7jzu1vgQ=;
+	s=default; t=1797874851;
+	bh=/m4wnaRFbJTrzVl02ihFXg+a+OllFq+Lhg7Npj3uFAE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=vAgzqAzAzBzl60qxzvot/51IeZf4CkfZOrxznVwmE1P3lywzs+MqqK5hh4b+O9g8t
-	 r8L+bqEzLqZhNDt/aWUdOSdnBrogmbtxsbwT8OC+jxqBr0afO9MwuJ62cl68YYrLBq
-	 +rvkdBAfkvENjGEH9D3p4QXgcLxEWjHC0V5+VOr0=
+	b=aSDOfvyN5eZ8+QIbC7OFq8Ek1WoOm3na+0y64dPhWCd8AvQ5mmkDlm/JmPu4cCbRk
+	 hWfp2nZk08bmG7vyN5/ONhdo43F5SmMrkpbE6Lht1J6rjhTBSI38PRqOhISc1jDF75
+	 WFgd7GgTJcDW7971Sp9/I6sZUu2HeztKXa0Q9Mp4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B20E5F8993F; Mon, 21 Dec 2026 18:32:31 +0100 (CET)
+	id 651D3F89958; Mon, 21 Dec 2026 18:32:41 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 91371F89943;
-	Mon, 21 Dec 2026 18:32:31 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 12ED7F8995E;
+	Mon, 21 Dec 2026 18:32:41 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C1831F8976A; Mon, 21 Dec 2026 18:32:26 +0100 (CET)
+	id BAE67F8994B; Mon, 21 Dec 2026 18:32:35 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874345;
-	b=lIqqrm2kcUaMNtrsL40cKuF9/P/xFujCYdx61c+oeZtkXjwjxSnXF2K0sann/zUeXZdt
-	 d5Z/jJlPh07wWDcavwP4KPrekzpFFGpP+eTEa+sceVAwJA/e/99ETWs6yNnO95ogYB+b7
-	 E9qW6/PDEMgHsHrIQb9bX8kXSgiRW81XSgovmNEw+mYs30/0G+SxJZ/Jkj0vkvblmii9t
-	 apoRD41/9ym7L3CSKMn+qix6Ml9Ok7IYwFkDX06xBKOZoDZHqaLweDrb+L/GBn/zfuTQO
-	 BEUd+qZUhhMtX0JteJZvCHG7wcHTIwGF+cLtkdoEDqrL0HuyUd8A2474q40ybOE4cZQ==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874354;
+	b=DSWcWMHVR2jq6iWeYme1P7N7aE5E/CW3fVjcRhMpl83MBLYx6/fp3hM6OMPafGO8ue4T
+	 Yd77JOG78phK7wTqjAZvFZsXbOqNpj2onTWA12CjCELLzAMij2F/YRrNO89wxyPEwRnyE
+	 N12R+UtdFXZDJND+BN2FCzuQaGhjypkpbp2kI0ooec8bQGkxmXyyUaCfHlMDlVDWmf9+E
+	 umrHG/v2FcCjY0XfuJOVw0krQ+gEl0JgIJsOYYYpkRoCeVCxjDFNgavnXkaxZpaHJtuUR
+	 qjeUwHS4f0olzD1jIichWuy4+miMSufM7tOcB9yIR+11NhCedwhoeqOdiCTwYSy1+vg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874345;
+	c=relaxed/simple; t=1797874354;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=haotpU9JZGSkeJNo2zaw1fsKLmJYRfUIKzD7jzu1vgQ=;
-	b=Jytg4LF591CCpJIlBzNNh6DrpkYAxBnFPVBGQMFWGpHTWxWn0RpovBc6id75/yEtuf7a
-	 4nbC7mu+srsrPAU537d1I/K4xEOO2aFfd/viYk6i4Rv1ne47Kh7SWrSTbj9awVv4b+05Z
-	 Du/w/M4h+iJfAyT4bWQu6rsIjK6GxcmoAZ3iOgYVnNTj+i319O0L9JcNLJ00gFkmxcW5E
-	 CNmZtG2aNnj8uA3DK0JCy0Wxrvgqjb/8efkjxPz2r/2EwxEc1DvFKYOaqd6QHgnMC/uxT
-	 z8Yt1DaN7z40S3Nu8bWdD2ZY5TMuyFFgX8qHpI0aVq50k5yDiRA/UOiOYNw8fShpZwQ==
+	bh=/m4wnaRFbJTrzVl02ihFXg+a+OllFq+Lhg7Npj3uFAE=;
+	b=MNEk+fpDepVEv8rn+C/WSFmzgQs3y0YWwdzMEHw4Wl55wtG68ZDpVVRGpI4ZAd//I7e7
+	 1g2WCSU5V84AgAsdPGKLpIZz4/Gs9Gd50QRiLkE1Pbilc0Px7P5q33NybyFkX2oYlA1tw
+	 F5nH707aZT0dYszJRhXUBTufaxOeZI5lpbd0F5Mlr0nPJCCkwfEel+qnoQ/aRKqPPefpa
+	 BD1gjHh250QUjlAvfp465iTvsLMwP6WGbs4nPlMhZoMCnhYvXIm+JLwQUqq1NGIxMP2kC
+	 mO1XJNWCdKKW8W9Oy0PQasOhWJEXneLv98Hp39utCnZI1X6mIgHsjN0g1w8IkHH8RLQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=LxUZPANG;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=FBqMHwgp;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id E6435F8979B
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:32:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz E6435F8979B
+	by alsa1.perex.cz (Postfix) with ESMTPS id 4B01BF8979A
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:32:33 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4B01BF8979A
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=LxUZPANG
+ header.s=k20260515 header.b=FBqMHwgp
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 92BDD419F6;
-	Mon, 21 Dec 2026 17:32:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8171F000E8;
-	Mon, 21 Dec 2026 17:32:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2ACBC62391;
+	Mon, 21 Dec 2026 17:32:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E451F000E7;
+	Mon, 21 Dec 2026 17:32:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874342;
-	bh=GnUW8aVdkdssUIL689C9BuZfmrDmhYA5GtINSzhkWJs=;
+	s=k20260515; t=1797874351;
+	bh=rQBtH3lHa1MFHpcrQ3Z3hx9o+CgeFLROuAWVjb4H/Os=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LxUZPANGiWiFkYJfbflQzZBVKedcA2A0xwcDt44YK+h2r9I0QIfYDzbYIC9abUSWb
-	 Ms7w6gIqe0cSoHwJgd4BvuZ35d9DHI2/MBVuDiZ1phNA/yIxFyhZNJTSVuCNtEKkxL
-	 N7BvxGjIiLI0BWci7Z8H4q0SREasEGuSBneAae84uuLJVtXSakXX62/Wu7OMDkMJX3
-	 LrJDHv2ghxwaYMnpd8LqraVTMWuA4P+1mOQJrzAzx0duXoEbL5EPU+ms4ZqtTQnX2S
-	 rCAPOSuf0kY2ejEgnyEDdPGWOi6eVpcm/eLgvThhnV7bGlKrebOvt5hoqF/5Z9zcHf
-	 7gJarfcNWMP4g==
+	b=FBqMHwgpm1HddQMV9kLdFGZANKD9bxCs8TGfv9INUfpfxNh6v3WxdbzOnvnDTb35B
+	 Gh+2iwJOvDknlJFSpqLT5iT5oGarKDHgdwNWNJ4DBLgsJQuBxJYugq8j7FTTo9pmr8
+	 7KqTBKiNRG42dKq0M9Y3egh4wwPQMsVK1s5aIruxIWDR7PtpaDveMFU7QKB+R004lh
+	 amMa8fk36r36PP6nfm9N/GnwjHRqAU4wixvRSLqYY/mgxfkp/wBmhRqFNkTNZWRuu3
+	 3QLbE5oqnETniADz6hSi4ANpafG5ulZDZGGKMFqRWleuIkIWzcSlQ1hYO6/QxM4jE2
+	 kJM6uIexOTSgQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stefan Binding <sbinding@opensource.cirrus.com>,
+Cc: Zak Brighton Knight <zakbrightonknight@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Override malformed _DSD
- properties for various laptops
-Date: Mon, 21 Dec 2026 11:58:44 -0500
-Message-ID: <20261221171316.1184659-609-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Skip probe-time interface setup
+ for MSI MAG X570S ALC4080
+Date: Mon, 21 Dec 2026 11:58:49 -0500
+Message-ID: <20261221171316.1184659-614-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,10 +106,9 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: QTV63R6MKKKXKCWEDESM2MPXSOWECVXP
-X-Message-ID-Hash: QTV63R6MKKKXKCWEDESM2MPXSOWECVXP
+Message-ID-Hash: VR7C254HMRLBI235SE2G73BQ6L3QB7LM
+X-Message-ID-Hash: VR7C254HMRLBI235SE2G73BQ6L3QB7LM
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QTV63R6MKKKXKCWEDESM2MPXSOWECVXP/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VR7C254HMRLBI235SE2G73BQ6L3QB7LM/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,336 +128,235 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Stefan Binding <sbinding@opensource.cirrus.com>
+From: Zak Brighton Knight <zakbrightonknight@gmail.com>
 
-[ Upstream commit e0f6c0c60adc73582b40803a5c172077c5a4e84f ]
+[ Upstream commit 379ba557f555245eb9cb6c2a9d7a1eef704c786f ]
 
-Several HP laptops have malformed and incorrect _DSD properties used by
-the CS35L41 HDA driver. This results in audio for those laptops being
-broken. We can fix this by overriding the _DSD for those laptops,
-ensuring the driver uses the correct settings.
+The Realtek ALC4080 USB audio on the MSI MAG X570S Tomahawk Max WiFi
+(USB ID 0db0:a073, the same ID as the MAG X570S Torpedo Max mixer map)
+has six streaming interfaces with 68 altsettings in total. For each of
+them, __snd_usb_parse_audio_interface() switches the interface to alt 0,
+initialises pitch and the sample rate and switches back, which costs
+about 64 ms per altsetting here, mostly spent inside usb_set_interface().
+Probing the card therefore takes about 6.4 seconds, on every boot.
 
-The laptops whose _DSD will be overridden are:
+That setup is redundant with snd_usb_endpoint_prepare() at stream-open
+time, so set QUIRK_FLAG_SKIP_IFACE_SETUP for this device.
 
-- 103C8E11
-- 103C8E12
-- 103C8E13
-- 103C8E3A
-- 103C8E3B
-- 103C8E60
-- 103C8E61
-- 103C8E62
-- 103C8E75
-- 103C8F57
+Tested on 7.2.11 with the equivalent quirk_flags=0db0:a073:skip_iface_setup
+module option, re-probing the device via its sysfs "authorized"
+attribute: probe time went from 6.45 s to 0.57 s, all 68 altsettings
+are still listed in /proc/asound/cardX/stream*, and playback and
+capture work.
 
-Signed-off-by: Stefan Binding <sbinding@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261105170341.219204-1-sbinding@opensource.cirrus.com
+Assisted-by: LLM
+Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
+Link: https://patch.msgid.link/20261026140934.3575940-1-zakbrightonknight@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e0f6c0c60adc` to **Linux 7.3.6** with a 20-line table
-adjustment. This tree already recognizes all ten HP laptops as two-
-amplifier CS35L41 systems, but its amplifier driver has no property
-override for any of them. The adjusted patch applies cleanly, compiles
-against 7.3.6, and selects the upstream configuration for all ten IDs.
-[Verified backport patch](/tmp/cs35l41-hp-
-review.XBrGju5G/cs35l41-hp-7.3.6.patch)
+# Should "ALSA: usb-audio: Skip probe-time interface setup for MSI MAG
+X570S ALC4080" go to v7.3.6?
 
-### Phase 1 — Commit message
+**Short answer:** yes. It is a two-line quirk-table entry that uses a
+quirk flag this tree already has, and it applies cleanly. It cuts a
+6.4-second sound-card probe on every boot to 0.57 seconds for one MSI
+motherboard audio device. The risk is limited to that one USB ID.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `ALSA: hda: cs35l41`. The verb is **Override**. The
-intent is to restore laptop audio by overriding malformed ACPI `_DSD`
-properties. |
-| 1.2 | The complete trailers are `Signed-off-by: Stefan Binding
-<sbinding@opensource.cirrus.com>`, the submission `Link`, and `Signed-
-off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`, reporter,
-tester, reviewer, acknowledgment, or stable trailers. [Submission link](
-https://patch.msgid.link/20261105170341.219204-1-
-sbinding@opensource.cirrus.com) |
-| 1.3 | The author identifies broken audio on ten HP subsystem IDs and
-attributes it to incorrect firmware properties. The message gives
-neither a kernel version nor a probe log. |
-| 1.4 | This is an explicit hardware bug fix. The tables supply
-configuration that the existing driver would otherwise try to obtain
-from firmware. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Record:** Subsystem `ALSA: usb-audio`. Verb "Skip". Intent: set
+  QUIRK_FLAG_SKIP_IFACE_SETUP for USB ID 0db0:a073 (Realtek ALC4080 on
+  MSI X570S boards).
+- **1.2 Record:** Tags present:
+  - `Assisted-by: LLM`
+  - `Signed-off-by:` Zak Brighton Knight (author) and Takashi Iwai (ALSA
+    maintainer)
+  - `Link: https://patch.msgid.link/20261026140934.3575940-1-
+    zakbrightonknight@gmail.com`
+  - No Reported-by, Tested-by, Fixes or Cc: stable. The author tested it
+    themselves (described in the body).
+- **1.3 Record:** The device has 6 streaming interfaces with 68
+  altsettings. For each altsetting, `__snd_usb_parse_audio_interface()`
+  calls `usb_set_interface()` and initialises pitch and sample rate, at
+  about 64 ms each. Card probe takes about 6.4 s on every boot. The
+  author tested on 7.2.11 using the
+  `quirk_flags=0db0:a073:skip_iface_setup` module option:
+  - probe time dropped from 6.45 s to 0.57 s
+  - all 68 altsettings still listed
+  - playback and capture work
+- **1.4 Record:** Not a disguised fix. It is an openly described
+  hardware workaround for a device-specific probe delay.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/hda/codecs/side-codecs/cs35l41_hda_property.c`,
-with 19 insertions and 3 deletions upstream. Two static tables change.
-No function changes. |
-| 2.2 | The first hunk adds eight configurations and changes the boost
-peak from 4,500 to 4,000 mA for `103C8E13` and `103C8E60`. All ten
-specify two internal-boost amplifiers, left then right, with 1,000 nH
-inductance and 24 µF capacitance. The `103C8F07` edit is whitespace
-only. The second hunk adds the eight missing `CSC3551` matches to
-`generic_dsd_config`. |
-| 2.3 | The failure occurs during normal device probe. Without a
-matching override, the driver parses firmware. On the documented
-`103C8E13`, both amplifiers failed to read `cirrus,dev-index` and probe
-returned `-EINVAL`. A successful override bypasses that parser.
-[Hardware report and
-logs](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c0) |
-| 2.4 | The change is confined to matching hardware. The residual risk
-is the electrical configuration specified for those boards. The local
-boost code accepts 4,000 mA, and three existing HP entries use the same
-complete configuration. Independent hardware testing of the final values
-remains unverified. |
+## Phase 2: Diff analysis
 
-### Phase 3 — Git history
+- **2.1 Record:** `sound/usb/quirks.c`, +2 lines, one `DEVICE_FLG()`
+  entry in `quirk_flags_table[]`. Single-file, surgical.
+- **2.2 Record:**
+  - Before: the device gets the per-altsetting probe-time setup.
+  - After: `stream.c` hits `if (chip->quirk_flags &
+    QUIRK_FLAG_SKIP_IFACE_SETUP) continue;` and skips it.
+  - Stream-open setup in `snd_usb_endpoint_prepare()` is unchanged.
+- **2.3 Record:** Category (h), hardware quirk-table entry.
+- **2.4 Record:** Obviously correct: a table entry for a flag that
+  already exists. The entry is placed in sorted order (between 0x0d8c
+  and 0x0e0b). Any regression would be limited to devices with USB ID
+  0db0:a073.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the upstream 4,500 mA entries to `fd86c06ad614`
-for `103C8E13` and `e72cc359a603` for `103C8E60`. Neither is an ancestor
-of the target, and neither row exists there. The generic table
-implementation, `8c4c216db8fb`, was present by v6.7. A first affected
-kernel release cannot be assigned from blame because the underlying
-defect is in laptop firmware. |
-| 3.2 | No `Fixes` target. I inspected both earlier model commits
-directly. Each describes a malformed `_DSD` causing `cirrus,dev-index`
-parsing to fail. |
-| 3.3 | File history also identifies `85ef6509bfc1` as the source of the
-neighboring `103C8F07` row. All three earlier model commits added table
-entries only. None supplies executable code required by this fix. |
-| 3.4 | Stefan Binding authored the generic configuration table and
-earlier HP quirks. Local `MAINTAINERS` lists Takashi Iwai, who committed
-this patch, as a sound maintainer. |
-| 3.5 | The matcher, callback, configuration fields, and all ten Realtek
-companion fixups exist in 7.3.6. The missing upstream rows cause a
-textual conflict that can be resolved entirely within the two tables. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists and hardware reports
+- **3.1 Record:** The flag and its `stream.c` check came from
+  38c322068a26a ("ALSA: usb-audio: Add QUIRK_FLAG_SKIP_IFACE_SETUP"),
+  contained in v7.0-rc2. That commit also enabled the flag for all
+  Focusrite devices. A second user, af79b081ce332 (SMSL USB DAC), is
+  also in this tree.
+- **3.2 Record:** No Fixes: tag. 38c322068a26a is the prerequisite, and
+  it is present.
+- **3.3 Record:** Upstream is 379ba557f5552 in linux-next/master, a
+  standalone v1. Recent quirks.c history in v7.3.y already includes
+  similar quirk-only entries, for example b732d57875d8f (PreSonus
+  sample-rate read-back) and 658109ba39303 (Logitech C200).
+- **3.4 Record:** The author is an occasional contributor. The
+  maintainer, Takashi Iwai, applied it.
+- **3.5 Record:** No further dependencies. linux-next has no later
+  change to the flag's semantics: the `-G SKIP_IFACE_SETUP` search shows
+  only the three commits above.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. It found one
-revision, v1. The thread contains the patch and Iwai’s acceptance, with
-no objection, requested change, or stable nomination. [Original
-thread](https://lore.kernel.org/linux-
-sound/20261105170341.219204-1-sbinding@opensource.cirrus.com/) ·
-[Maintainer reply](https://lore.kernel.org/linux-sound/87h5huqs03.wl-
-tiwai@suse.de/) |
-| 4.2 | `b4 dig -w` identified Jaroslav Kysela and Takashi Iwai as
-recipients, alongside the Linux sound, Linux kernel, and Cirrus patches
-lists and Binding. Iwai’s reply establishes maintainer acceptance. |
-| 4.3 | Two users reported probe failures on `103C8E13`. One verified
-both stereo channels and playback after suspend/resume with the earlier
-single-ID patch. I checked the actual test attachment: it used **4,500
-mA**. That validates the override mechanism on hardware. Testing of this
-candidate’s **4,000 mA** setting is unverified. [Second
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c2) ·
-[Playback test](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c5) ·
-[Tested patch](https://bugzilla.kernel.org/attachment.cgi?id=311357) |
-| 4.4 | `b4 dig -a` found a standalone patch. The earlier OmniBook
-changes were separate submissions. |
-| 4.5 | A stable-list search by subject and representative board IDs
-returned no matches. I found no stable-specific objection or nomination
-in that search. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1 Record:** `b4 dig -a` finds only v1 (2026-10-26). The thread has
+  two messages: the patch, and Takashi's "Applied now. Thanks." on
+  2026-10-27. No objections and no stable discussion.
+- **4.2 Record:** Sent to Takashi Iwai, with Cc to Jaroslav Kysela and
+  linux-sound. The right maintainers.
+- **4.3 Record:** There is no separate bug report. The author is also
+  the reporter and tester.
+- **4.4 Record:** Not part of a series.
+- **4.5 Record:** A lei search for the subject found only the original
+  patch and Takashi's reply; the other hits were unrelated. Nothing on
+  stable.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The affected data are `cs35l41_prop_model_table` and
-`cs35l41_config_table`. Their consumers are
-`cs35l41_add_dsd_properties()` and `generic_dsd_config()`, respectively.
-|
-| 5.2 | Both I²C and SPI probes call `cs35l41_hda_probe()`. The ten HP
-Realtek fixups select two **I²C** `CSC3551` companions. `103C8E60`
-reaches the same fixup through its mute-LED quirk. |
-| 5.3 | `cs35l41_hda_read_acpi()` obtains the subsystem ID and tries the
-override first. The generic callback selects the matching configuration,
-assigns the speaker channel and boost parameters, and marks the
-configuration valid. `cs35l41_hda_apply_properties()` passes those
-settings to boost initialization. |
-| 5.4 | The relevant path is I²C probe → HDA probe → ACPI read →
-property-table lookup. A successful lookup skips
-`cs35l41_hda_parse_acpi()`. Device probing triggers this path
-automatically. An ordinary user encounters the consequence during
-speaker playback. |
-| 5.5 | Existing HP entries `103C8C15`, `103C8C16`, and `103C8C17` use
-the identical configuration and callback. `103C89C6` provides another
-local example of overriding incorrect firmware properties. |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1 Record:** No functions are modified. It is table data, read when
+  the card is probed.
+- **5.2 / 5.3 Record:**
+  - The flag is checked in `__snd_usb_parse_audio_interface()`
+    (`stream.c:1258`), which runs when the card is probed.
+  - I confirmed in this tree that `snd_usb_endpoint_prepare()`
+    (`endpoint.c:1473`) does the same work at stream open:
+    `endpoint_set_interface`, `snd_usb_init_pitch` and
+    `init_sample_rate`. So the setup being skipped is redundant, as the
+    commit says.
+- **5.4 Record:** The delay hits every boot and every re-plug for anyone
+  with this board.
+- **5.5 Record:** The same flag is used for Focusrite (vendor-wide) and
+  the SMSL DAC. The same ID already has a mixer map in `mixer_maps.c`
+  ("MSI MAG X570S Torpedo Max"), so the ID is known and in use in this
+  driver.
 
-| Step | Record: |
-|---|---|
-| 6.1 | The checkout initially pointed to `1a0388846138`, tagged
-**v7.3.6**. A concurrent checkout moved `HEAD` during inspection, as
-confirmed by the reflog. I pinned the assessment and final build to the
-initial commit. Its Realtek table contains all ten IDs, and its CS35L41
-property tables contain none. |
-| 6.2 | The upstream diff fails `git apply --check` because its context
-assumes `103C8E13`, `103C8E60`, and `103C8F07` already exist. The local
-backport inserts all ten final configurations and all ten matches. It
-passes `git apply --check --whitespace=error`, adds exactly 20 lines,
-and preserves every pre-existing line byte-for-byte. [Verified backport
-patch](/tmp/cs35l41-hp-review.XBrGju5G/cs35l41-hp-7.3.6.patch) |
-| 6.3 | The existing Realtek fixups identify companion amplifiers. They
-do not supply the missing CS35L41 properties. The unmodified local
-matcher missed all ten IDs in a dispatch test. |
+## Phase 6: This tree
 
-### Phase 7 — Subsystem context
+- **6.1 Record:** `git describe` is v7.3.6. The flag, its `stream.c`
+  check and its quirk_flags name string are all present.
+- **6.2 Record:** `git apply --check` passes (Hunk #1 at offset -262
+  lines). Clean apply.
+- **6.3 Record:** There is no existing entry for 0db0:a073 in
+  `quirk_flags_table`.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** in kernel-wide scope. This affects ALSA HDA
-speaker-amplifier support on specific HP laptops. |
-| 7.2 | The recent local side-codec history includes active probe,
-firmware, calibration, and model-specific fixes. The matching mechanism
-itself predates the affected models. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1 Record:** USB audio driver, peripheral but widely used. Onboard
+  ALC4080 is common on AMD X570S boards.
+- **7.2 Record:** The quirk table is actively maintained, and quirk
+  entries regularly go to stable.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users of the ten identified HP boards
-with the CS35L41 HDA I²C driver enabled. |
-| 8.2 | The trigger is ordinary amplifier probe with affected firmware.
-The `103C8E13` reporter observed the error on every boot. No user action
-or timing window was required. [Boot
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c0) |
-| 8.3 | **HIGH for speaker functionality.** Both amplifiers can fail
-probe, leaving the built-in speakers quiet and distorted. The documented
-impact is loss of usable audio. [Hardware
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222202) |
-| 8.4 | **High benefit for affected users, low regression risk.** The
-adaptation restores a configuration path with demonstrated playback
-benefit, matches specific IDs, and changes no shared driver logic. The
-remaining uncertainty is physical validation of the final settings
-across the ten boards. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable rules and decision
+- **8.1 Record:** Only owners of MSI X570S boards that report USB ID
+  0db0:a073.
+- **8.2 Record:** Happens on every boot and every re-probe. No user
+  action needed.
+- **8.3 Record:** About 6 s of extra probe time on every boot. No crash
+  or corruption. Severity is low to medium: a real, user-visible
+  hardware misbehaviour.
+- **8.4 Record:**
+  - Benefit: moderate, about 6 s saved per boot for affected users.
+  - Risk: very low. Two lines, one device ID, a flag that is already
+    used elsewhere, and author-tested for playback and capture.
 
-**9.1 Record:** The strongest evidence for backporting is the
-combination of reproducible probe failures, an independently
-demonstrated playback recovery, existing local support for all ten
-companion devices, and a verified table-only adaptation. The
-qualifications are the raw patch conflict and limited hardware coverage
-for the final settings.
+## Phase 9: Synthesis
 
-**9.2 Record:**
+- **9.1 Evidence for:**
+  - Hardware quirk using an existing flag.
+  - Applies cleanly.
+  - Maintainer applied it.
+  - Measured, large improvement, tested by the author.
+  - The same kind of change has been taken before.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** for table placement, dispatch,
-and compilation. The earlier hardware test establishes playback recovery
-on one model. Exact-value hardware coverage is unverified. |
-| Fixes a real user-visible bug | **PASS** — two reports on `103C8E13`,
-including probe logs. |
-| Important issue | **PASS** — persistent loss of usable built-in
-speaker audio qualifies as a hardware quirk under the local stable
-rules. |
-| Small and contained | **PASS** — one file, two tables, 20 insertions
-in the backport. |
-| No new feature or API | **PASS** — the patch reuses the existing
-callback and data structures. |
-| Applies to the local tree | **PASS** — the adjusted patch applies and
-the affected object builds on the pinned target. |
+  **Evidence against:**
+  - The issue is a delay, not a crash.
+  - Only one tester, on one board.
 
-**9.3 Record:** The applicable exception is a hardware-specific firmware
-workaround in an existing driver.
+  **Unresolved:** whether other boards sharing this ID behave
+differently.
+- **9.2 Stable rules:**
 
-**9.4 Record:** Backport the ten final upstream configurations directly.
-The older 4,500 mA rows and the unrelated `103C8F07` entry are
-unnecessary.
+  | # | Criterion | Result |
+  |---|---|---|
+  | 1 | Obviously correct and tested | PASS (author-tested; trivial
+  table entry) |
+  | 2 | Fixes a real bug | PASS (measured 6.4 s probe stall) |
+  | 3 | Important issue | Not a crash, but covered by the quirk
+  exception below |
+  | 4 | Small and contained | PASS (+2 lines) |
+  | 5 | No new features or APIs | PASS (the flag already exists) |
+  | 6 | Applies to this tree | PASS |
 
-### Verification
+- **9.3 Record:** Exception category: hardware quirk/workaround in a
+  quirk table.
+- **9.4 Record:** Backport.
 
-- **Phase 1.** Located the exact candidate with a path-limited subject
-  search. `git show` verified the subject, body, author, committer, and
-  trailers.
-- **Phase 2.** `git show --numstat`, the two diff hunks, and the
-  configuration struct verified the counts, IDs, units, and field order.
-  `git diff --check` identified the upstream `103C8F07` indentation
-  change.
-- **Phase 3.** Scoped blame, file and author logs, commit inspection,
-  ancestry checks, release tags, and `MAINTAINERS` verified the origins
-  of the rows, the existing framework, and maintainer roles.
-- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mbox
-  modes and read both messages. Direct web fetches were blocked.
-  Bugzilla’s REST API supplied the report, comments, and test
-  attachment. After correcting a local-store access issue and a command-
-  line error, `lei` completed the stable-list search.
-- **Phase 5.** With semcode unavailable, used `git grep` and source
-  inspection in the pinned tree to trace bus probe, Realtek fixup
-  chaining, ACPI parsing, GPIO handling, channel assignment, boost
-  programming, and sibling configurations.
-- **Phase 6.** Verified the initial SHA, tag, Makefile, and checkout
-  movement. Tested raw and adjusted patch application on source from
-  that SHA. Compared all 20 inserted rows with upstream and all other
-  lines with the target. Compiled and ran the original and adapted table
-  matchers with hardware callbacks stubbed. All ten target IDs and six
-  control cases passed their expected results in each version.
-- **Phase 7.** Read the 20 most recent path-limited side-codec commits
-  and checked local driver Kconfig and Makefile entries.
-- **Phase 8.** Cross-checked the reported error against the local ACPI
-  validator, parser, and probe error path. Checked each of the ten
-  Realtek IDs and the accepted boost-current range.
-- **Phase 9.** Checked the local stable rules and mainline ancestry. An
-  initial object build used shared checkout headers, so I repeated it
-  from pinned 7.3.6 sources. After supplying headers omitted from the
-  temporary source snapshot, the x86-64 build succeeded with
-  `CONFIG_SND_HDA_SCODEC_CS35L41_I2C=y`. No physical test of the final
-  4,000 mA backport was verified.
+## Verification
+- [Phase 1] Read the commit message of upstream 379ba557f5552 (linux-
+  next/master).
+- [Phase 2] `git show --stat`: `sound/usb/quirks.c` only, +2 lines.
+- [Phase 3] `git log -S SKIP_IFACE_SETUP`: flag added by 38c322068a26a
+  (in v7.0-rc2); SMSL user af79b081ce332 is in HEAD.
+- [Phase 3] `git log HEAD..linux-next/master` on `stream.c`,
+  `usbaudio.h` and `endpoint.c`: no change to the flag's semantics.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: two messages, Takashi
+  applied it, no objections.
+- [Phase 4] lei subject search: no stable-list discussion.
+- [Phase 5] `stream.c:1258` skip check confirmed. `endpoint.c`
+  `snd_usb_endpoint_prepare()` does the interface, pitch and rate setup.
+- [Phase 5] `mixer_maps.c:749` already maps 0db0:a073 (MSI MAG X570S
+  Torpedo Max).
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` succeeds.
+- UNVERIFIED: that every board using 0db0:a073 behaves like the tested
+  Tomahawk Max WiFi. Same chip and ID, so this is likely but not tested.
 
 **YES**
 
- .../codecs/side-codecs/cs35l41_hda_property.c | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-index 9584320582854..46744457b8550 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-@@ -85,9 +85,17 @@ static const struct cs35l41_config cs35l41_config_table[] = {
- 	{ "103C8C51", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
- 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
- 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
--	{ "103C8E13", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
--	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
--	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
-+	{ "103C8E11", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E12", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E13", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E3A", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E3B", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E61", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E62", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E75", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+ 	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
-+	{ "103C8F57", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
- 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
- 	{ "10431463", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
-@@ -544,9 +552,17 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
- 	{ "CSC3551", "103C8C6A", hp_i2c_int_2amp_dual_spkid },
- 	{ "CSC3551", "103C8CDD", generic_dsd_config },
- 	{ "CSC3551", "103C8CDE", generic_dsd_config },
-+	{ "CSC3551", "103C8E11", generic_dsd_config },
-+	{ "CSC3551", "103C8E12", generic_dsd_config },
- 	{ "CSC3551", "103C8E13", generic_dsd_config },
-+	{ "CSC3551", "103C8E3A", generic_dsd_config },
-+	{ "CSC3551", "103C8E3B", generic_dsd_config },
- 	{ "CSC3551", "103C8E60", generic_dsd_config },
-+	{ "CSC3551", "103C8E61", generic_dsd_config },
-+	{ "CSC3551", "103C8E62", generic_dsd_config },
-+	{ "CSC3551", "103C8E75", generic_dsd_config },
- 	{ "CSC3551", "103C8F07", generic_dsd_config },
-+	{ "CSC3551", "103C8F57", generic_dsd_config },
- 	{ "CSC3551", "104312AF", generic_dsd_config },
- 	{ "CSC3551", "10431433", generic_dsd_config },
- 	{ "CSC3551", "10431463", generic_dsd_config },
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 799dc45b8c053..7ce242ba0461d 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2577,6 +2577,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x0d8c, 0x0102, /* C-Media CM6206 */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
++	DEVICE_FLG(0x0db0, 0xa073, /* MSI MAG X570S Tomahawk/Torpedo Max (ALC4080) */
++		   QUIRK_FLAG_SKIP_IFACE_SETUP),
+ 	DEVICE_FLG(0x0e0b, 0xfa01, /* Feaulle Rainbow */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x0ecb, 0x205c, /* JBL Quantum610 Wireless */
 -- 
 2.53.0
 
