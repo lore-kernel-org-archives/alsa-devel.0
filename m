@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5D560987CB
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF2760FF26B
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qoi5cRHJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfdAKVpw
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=nz7StGr/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHOuJaF
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 4B09A60404;
-	Mon, 21 Dec 2026 18:30:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4B09A60404
+	by alsa0.perex.cz (Postfix) with ESMTPS id 1FD9460261;
+	Mon, 21 Dec 2026 18:30:37 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 1FD9460261
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874231;
-	bh=35lT0PC+pLhyd7tn8xA6l9lQ4C6nQKbuyOX15uyJyBk=;
+	s=default; t=1797874247;
+	bh=UR6CQyHsnqxatfPie0OHKWS7/LYaPZ2tehxMLjxMoNA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=qoi5cRHJZddGl9IZsX7RkjdMSRGfXhTEQRy/ggp8EssyTj5oZHIsbvFpW1aG9AoYL
-	 DFDUz/3g0tFPoBiQ7Je2hSiVwGdevnlvSKzoOAEz9azMaEyomqGe/3izDyQq/l9CFJ
-	 IxkX4/tsl+JgrPiEiuPokjHDqm9u3Xli4/8/ceRs=
+	b=nz7StGr/r4s0LYTFOIlR02UMUjYPuIW7OVZ4YBaNwW3tdEa0rRC2EieyW1sRtM0MD
+	 hIOe7tOjsh5FomEkXBGwofuTuecBLNkeOuUPY0HxwyRkPRyVMFbZfWZzMe83EVV2gi
+	 rTIgJ+tkZ+MrEFpM10LnahPkrA0FZqb7xIsgRaSY=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 69D75F89631; Mon, 21 Dec 2026 18:26:18 +0100 (CET)
+	id 0229DF896DE; Mon, 21 Dec 2026 18:26:21 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1DD82F89626;
-	Mon, 21 Dec 2026 18:26:18 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id BC28AF896B9;
+	Mon, 21 Dec 2026 18:26:21 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 2844FF80CC1; Mon, 21 Dec 2026 18:26:13 +0100 (CET)
+	id 7C0E3F80CB8; Mon, 21 Dec 2026 18:26:15 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873969;
-	b=KDiHhJSgA2jaUzpO7uA8cfN6sgdKiPj0ilhYgdNkMQYI1++nnVtFhL4huTAfHkJljZKe
-	 vEQ+o7IgmDwjigE/6UPBLo/b2lyWux+pkZVGBfoYtkQhrmtTsFUQuFoyGHyLW9afkJvwx
-	 eYMMI/sy0b/XeOYJeI8uAWscqonDReFgIZKtal24Zw0rrIEfuFSVjKjAfgX5Q701irQ2R
-	 y1jDbOugmgudl6s3SscamTwsem/QqBSzRip8kHyj4zab4EaIITqoBDIABZ3GCPMtbs611
-	 UppaVAuQOOMpfvjfmZ/+a956NmdHLj1aEc1oaxI5EWvicNq40qIgddT6f19lb3OsuvQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873973;
+	b=jFxO2JD529SIT5C4H57ysVdaBfyFqJOkIpmXKR8CVIDO9ddC6Ja5T1VPd/9O7aAZTmvR
+	 CiQf1DDJ/EVJz8S7dvu22G4UoSwDJfLVLjqlPclKZIMObb8Jub1vWICXiDjbXqXU3UCa/
+	 N2ShvhHpgQZYSuDuvz1jYIXPbtAVufnCBOLgs6xEHgBWEdQEXSG4XHmbWmKQFkes8sTLU
+	 80YW/LepcxB/fNDByQutSsaMw9fW5q+VzxlF/QUvSKjaxvgzo5ymZWwqcyqPiLhyrvCpm
+	 TmkIvOBx71zWincN+Moqb3A7H+MaUhKeczKOHD5V/9uNNw6Ls8nJOF9WquNRf7JKs5g==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873969;
+	c=relaxed/simple; t=1797873973;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=35lT0PC+pLhyd7tn8xA6l9lQ4C6nQKbuyOX15uyJyBk=;
-	b=JzOV442LLJsF1c3DxUilw1wfXyDlRLBjN1KarzTwVaulMoWTHyw35eWEH3C1AAyIcuE8
-	 MQ0SBgvZuXSLktYUOWpsQ/F+RopEn3pFmu60pkPAm5vuO4LKczPRyDC0iUtNnpDWILQXz
-	 pvn3Ttr17ueqB0MSG2OwB2XQd5vSGFQ/jZVWIepkZVvCrEuFKzEhaGzzHC9p9GvKhAbpp
-	 mMEUF+FS/s/IT+RrWTDYXAPh3ETngzzIQTnEYaXkdxFg/HWlu7xdPNKO7JvpDYRl4HDRO
-	 b8gm7BcsPe+9bDaPfGtu/GwbFXOH/8Vzv88j5xQnA7U9s0muJNSGonQtddXgJu1ycIg==
+	bh=UR6CQyHsnqxatfPie0OHKWS7/LYaPZ2tehxMLjxMoNA=;
+	b=FcnVuM2dzbC3C9qrg87xUJez9Wda1M6IMkyAMcxDA2oqxWl8NVVy+zx9CX2I2Iex/01k
+	 HfG8uImhYn9yXaITn2f9tkBHR1OjgppPcZGVm0df/toF4WIbHKptscORB/9WbZI/ClkoT
+	 Bft7EJnVFRjsUaGWuFS9c+ssnlpjnw8UlRTLbBqT1UImsJkjpwAnvOCePIJQ7RHWa7+Ze
+	 zHoeF2TgI187pWU3q9DB6H/K2IMiF+fGflf2YMHqYA4AP4cHJwWs0hsqCp7ScROjAK8Mb
+	 xkpGxW0c+tDqX77Tw248H4sIxSGg4eC+a0Jkkx3l/Om5KCa6gENcwRiJIJtHTdewn3g==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=YfdAKVpw;
+ header.s=k20260515 header.b=bwHOuJaF;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id A4C47F806BA
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:07 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A4C47F806BA
+	by alsa1.perex.cz (Postfix) with ESMTPS id 98042F806BA
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:12 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 98042F806BA
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=YfdAKVpw
+ header.s=k20260515 header.b=bwHOuJaF
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 603FF41F24;
-	Mon, 21 Dec 2026 17:26:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FED91F008B5;
-	Mon, 21 Dec 2026 17:26:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5FEAC4380A;
+	Mon, 21 Dec 2026 17:26:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CBEC1F000DA;
+	Mon, 21 Dec 2026 17:26:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873966;
-	bh=5oVKGM9oJSrSpoDYYnxZwcjsIRkTM2hWDxDmVsGPot0=;
+	s=k20260515; t=1797873971;
+	bh=LuPnOyoWpluL3JAj8r5HQn1OYGKMm+CwXIj/CJJV3mY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YfdAKVpwTsA9B0mpsSy82kqW8TgL9FgDU+aallFaQ7dY6ipGIctU//31L95Imkewe
-	 35aNQ3hJIP9jopOUR11i3dmp//fs4M/1DkNPwHTAjRfTCc2E3YkP9s3A/pTS3LojTg
-	 ttKH00LMPlJwC/ATMtNdMgPkrxrUkekoyd7GBWcVxz5XwsGTgwx15vrWKq06Wq55l2
-	 V/S4WEV6knHzIr+TebxMxONUm0j5YOp5Rx7frekb+xxu9VujhXE+XmBHw+V5ueQAFM
-	 QHolemJ2hWyowykcz74jJPbUj5KGiOf/z1Tn/nxeielKgUEbdkmxF/oB8J+j9aTo9D
-	 lDu95pUSWBPKA==
+	b=bwHOuJaFOn2R/hEPL0acOD7JgeZ7LcvTX/+bPou9mZD3Ui6Z0Lf1NBSHvIdmQfdZO
+	 d0pnCrodR97nO9hmfJgCr+PGVHNcUTQhby7dx6DO/LAgqCQkpjKPwL/Hxg4GukPdsc
+	 1s1EIoZHfxsOGTUTJUHX0WZ/VDq4I339vcVLo6MTA0YyBK1bv9w9RMKMjAw9ntoNqB
+	 YoWtkv4zfVgzbR4dtTtyFlVVarx/ehj7Y1lm+5chuIicDrW320joqHi0sBKRAdY3I2
+	 ZYc9+rsZYCgN12jNWnSYP0SFAmx+r/qLglU+IeG2zRkwF1cpin4K8ei5DS/twUvmt9
+	 HsUjI9EcFIVcw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix internal mic on ASUS
- VivoBook X509JB
-Date: Mon, 21 Dec 2026 11:55:26 -0500
-Message-ID: <20261221171316.1184659-411-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: hda: Stop unsol events and
+ jack polling before codec removal
+Date: Mon, 21 Dec 2026 11:55:28 -0500
+Message-ID: <20261221171316.1184659-413-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,9 +107,10 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: VFB3KBMLBMYEJFHQIOHR4YBFCOCMNZEW
-X-Message-ID-Hash: VFB3KBMLBMYEJFHQIOHR4YBFCOCMNZEW
+Message-ID-Hash: URBJMM5LZSVHGEDNLTU2YHCF2AFGRE7E
+X-Message-ID-Hash: URBJMM5LZSVHGEDNLTU2YHCF2AFGRE7E
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VFB3KBMLBMYEJFHQIOHR4YBFCOCMNZEW/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/URBJMM5LZSVHGEDNLTU2YHCF2AFGRE7E/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,215 +130,344 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit d2a1fb09414a79de340215e03fb7f85e17cf0a2b ]
+[ Upstream commit f2c6e4f4575ff5318865c77da0153eb64809e8b8 ]
 
-On the ASUS VivoBook X509JB (SSID 1043:1ec1) with ALC256, the BIOS
-marks pin 0x13 as not connected and pin 0x1b as the internal mic, but
-the generic parser still defaults Capture Source to 0x13, which
-records only white noise. Manually selecting 0x1b works, but
-PipeWire/WirePlumber resets it on every stream open.
+The ASoC HD-audio codec driver has the same race as the legacy HDA
+codec driver unbind: hda_codec_remove() calls the codec's remove
+callback that releases the driver resources, followed by
+snd_hda_codec_cleanup_for_unbind(), while the unsolicited event work
+and the jack polling work may still run concurrently and access the
+released resources, leading to a UAF.
 
-Reuse ALC2XX_FIXUP_HEADSET_MIC for this SSID. It limits capture
-sources to 0x19 and 0x1b, removing the bogus 0x13 source so the
-internal mic records normally without manual mixer changes.
+Apply the same fix as done for the legacy driver: call
+snd_hdac_device_disable_unsol() and cancel jackpoll_work at the
+beginning of hda_codec_remove(), and clear the unsol_disabled flag
+again at hda_codec_probe() so that the events get delivered after the
+codec is re-registered.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222152
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261022025950.150390-1-zhangheng@kylinos.cn
+Assisted-by: LLM
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X509JB, evaluated
-for 7.3.6
+Backport `f2c6e4f4575f` to the checked-out **v7.3.6** tree. ASoC can
+remove a sound card while its HDA codec device remains bound. That path
+bypasses the tree’s existing device-detach protection and can free codec
+state while a jack callback is still using it. The seven-line patch
+closes that gap, applies exactly, and compiled with the affected driver
+enabled. Hardware runtime validation remains unverified.
 
-This is a one-line audio quirk for an existing driver, using a fixup
-that is already in this tree. It fixes the built-in mic on this laptop,
-which records only white noise without it, and the patch applies
-cleanly. I recommend it for 7.3.6.
+### Phase 1 — Commit message
 
-The bug report at bugzilla.kernel.org returned HTTP 403, so I could not
-confirm that the reporter tested this exact patch.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: codecs: hda`. Action **Stop**. The
+stated intent is to stop unsolicited events and jack polling before
+codec removal. |
+| 1.2 Tags | The complete commit trailers are `Assisted-by: LLM`,
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`, and `Link:
+https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de`. There
+are no reporter, tester, reviewer, acknowledgement, `Fixes`, or stable
+trailers in the commit. A review was posted separately. |
+| 1.3 Body | The author identifies a possible use-after-free. The codec
+driver releases resources before common cleanup, while two asynchronous
+workers can still access them. The message gives no affected version,
+crash trace, or observed user symptom. |
+| 1.4 Hidden fix | This is an explicit lifetime fix. The probe change
+also restores event delivery when a removed component is registered
+again. |
 
-## Phase 1: Commit message
+### Phase 2 — Diff
 
-- **1.1 Subject.** Record: subsystem `ALSA: hda/realtek`; verb "Fix";
-  intent: the internal mic on the ASUS X509JB records only noise.
-- **1.2 Tags.** Record:
-  - `Closes:` bugzilla 222152 (a user-filed report).
-  - Author SoB: Zhang Heng (Kylin).
-  - Maintainer SoB: Takashi Iwai, the ALSA maintainer.
-  - `Link:`
-    patch.msgid.link/20261022025950.150390-1-zhangheng@kylinos.cn.
-  - No Reported-by, Tested-by, Fixes or Cc: stable tags.
-- **1.3 Body.** Record:
-  - Hardware: ALC256 codec, SSID 1043:1ec1.
-  - The BIOS marks pin 0x13 as not connected and pin 0x1b as the
-    internal mic.
-  - Even so, the generic parser defaults Capture Source to 0x13, so the
-    mic records white noise.
-  - The user can select 0x1b by hand, but PipeWire/WirePlumber resets it
-    every time a stream opens. Without the quirk the mic is in practice
-    unusable.
-- **1.4 Hidden fix?** Record: no, it is an explicit hardware quirk fix.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/hda.c`, **+7/−0**. Two
+existing functions change, with three executable statements in total. |
+| 2.2 Before and after | **Probe:** immediately before the codec
+driver’s probe callback, clear `unsol_disabled`. The event worker still
+requires `registered`. **Remove:** after `pm_runtime_forbid()` and
+before DAI teardown or the codec driver’s remove callback, disable and
+drain unsolicited events, then synchronously cancel `jackpoll_work`. |
+| 2.3 Mechanism | The bus worker releases `reg_lock` before invoking the
+event callback. The helper sets the per-codec flag under that lock,
+drops the lock, then flushes the bus work. This covers a callback that
+already passed the flag check. Jack polling uses a separate delayed work
+item and needs its own synchronous cancellation. [HDA bus worker and
+helper](/home/sasha/linux-cve/sound/hda/core/bus.c:166) |
+| 2.4 Quality and risk | The ordering addresses both workers before the
+first resource teardown. Reprobe restores delivery through the existing
+registration check. The principal cost is that removal can wait for bus
+work already in progress. The patch adds no interface and changes no PCM
+operation. |
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-- **2.1 Inventory.** Record: one file, +1 line, a `SND_PCI_QUIRK` entry
-  in `alc269_fixup_tbl[]`. It is a surgical, data-only change.
-- **2.2 Code flow.** Record:
-  - Before: no quirk matches 1043:1ec1, so the generic parser's default
-    applies.
-  - After: `ALC2XX_FIXUP_HEADSET_MIC` applies, which runs
-    `alc2xx_fixup_headset_mic()`
-    (`sound/hda/codecs/realtek/alc269.c:3776`). At PRE_PROBE it:
-    - sets pin 0x19 to 0x03a1103c,
-    - updates COEF 0x45,
-    - sets `HDA_PINCFG_HEADSET_MIC`.
-- **2.3 Category.** Record: hardware workaround, an SSID quirk table
-  entry (category h).
-- **2.4 Quality.** Record: obviously correct. It can only affect devices
-  with subsystem ID 1043:1ec1. The same fixup is already used by dozens
-  of entries, including the similar ASUS Vivobook 15 X1504VAP (`0x1043,
-  0x1e1f`). Regression risk is negligible.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `b5df2a7dca1c` introduced this ASoC
+driver with `patch_ops.free()` before
+`snd_hda_codec_cleanup_for_unbind()`. Ancestry places it after v5.19 and
+in v6.0-rc1, making **v6.0** the first final release with this ordering.
+`6bf917e9aacc` and `691351de3168` account for the current remove-
+callback spelling and guard. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The introducing
+commit was identified from blame, its original diff, and release
+ancestry. |
+| 3.3 Related changes | `e7255c00b10e` added the unregistered-codec
+event check. Local `e651c7dea72b` supplied the unsolicited-event helper.
+Local `4709c30bf793` moved the protection ahead of extended-bus device
+detach. The ASoC component remove callback still has its original
+ordering. |
+| 3.4 Author | `MAINTAINERS` lists Takashi Iwai as a SOUND maintainer.
+His path-limited history includes the companion HDA unbind, shutdown,
+and extended-bus detach fixes. |
+| 3.5 Prerequisites | Upstream patch 1, `f3607b6952ca`, introduced the
+helper and flag. Their implementation is present locally through
+`e651c7dea72b`. The candidate can be applied alone to this checkout. |
 
-## Phase 3: Git history
+### Phase 4 — Mailing list
 
-- **3.1 Blame.** Record: no buggy commit as such; this is missing
-  hardware enablement. `ALC2XX_FIXUP_HEADSET_MIC` was added in
-  c8c0a03ec1be6, around v6.6-rc8. In this tree it lives in `alc269.c`
-  since the split in aeeb85f26c3bb.
-- **3.2 Fixes: tag.** Record: none; not applicable to a quirk.
-- **3.3 Related changes.** Record: the patch was posted as 1/2. Patch
-  2/2 (`<20261022031113.163632-1-zhangheng@kylinos.cn>`) is an unrelated
-  `HDA_CODEC_QUIRK` for the HP Pavilion AiO 24. So 1/2 stands alone.
-- **3.4 Author.** Record: Zhang Heng has several earlier realtek quirk
-  commits in this tree (for example e23a825dcd530 and 763183f76d6bc).
-- **3.5 Dependencies.** Record: none. The fixup enum and its function
-  both exist in this tree.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v1,
+patch 2/3**, posted October 7, 2026. The revision lookup found only v1.
+Cezary Rojewski suggested consolidating synchronization in common
+cleanup and accepted fixing the ordering first. The retrieved thread
+contains no NAK or stable nomination. [Original submission](https://lore
+.kernel.org/r/20261007215650.159871-3-tiwai@suse.de) · [Review discussio
+n](https://lore.kernel.org/r/8a57e670-2b8f-480f-b313-
+850561bc9090@intel.com) |
+| 4.2 Reviewers | The original message went to `linux-sound`, with
+`linux-kernel` copied. Rojewski, the original driver author and a listed
+Intel ASoC maintainer, explicitly said he reviewed the first two patches
+and supplied `Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>`.
+[Reviewer’s reply](https://lore.kernel.org/r/eba0472e-5bf0-471d-beb2-
+bcc0bdc13a7d@intel.com) |
+| 4.3 Bug report | The cover letter attributes the original legacy-
+driver finding to Sashiko and says the ASoC case was identified while
+developing that fix. When asked about reproduction, Iwai described the
+issue as hypothetical. I found no independent ASoC crash report,
+sanitizer trace, or affected-user count. [Cover
+letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
+· [Author’s reply](https://lore.kernel.org/r/87bj945rkv.wl-
+tiwai@suse.de) |
+| 4.4 Series | Patch 1 supplies the required HDA support. Patch 3,
+`af027278d8d9`, separately converts `registered` from a bitfield to a
+plain `bool`. The candidate precedes patch 3 and builds with the local
+bitfield. [Series cover
+letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
+|
+| 4.5 Stable discussion | Targeted stable-archive searches found the
+related extended-device-detach patch. I found no candidate-specific
+nomination or objection. [Related stable discussion](https://lore.kernel
+.org/r/20261118150345.115291142@linuxfoundation.org) |
 
-## Phase 4: Mailing list
+### Phase 5 — Code semantics
 
-- **4.1 Thread.** Record: `b4 mbox` found 2 messages. Takashi Iwai
-  replied "Applied both patches now. Thanks." There were no objections
-  and no other revisions.
-- **4.2 Reviewers.** Record: sent to tiwai@suse.com with linux-sound on
-  Cc; the maintainer applied it.
-- **4.3 Bug report.** Record: bugzilla 222152 returned 403, so it is
-  UNVERIFIED.
-- **4.4 Series.** Record: covered in 3.3; the two patches are
-  independent.
-- **4.5 Stable discussion.** Record: none found.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `hda_codec_probe()` and `hda_codec_remove()`. |
+| 5.2 Callers | `hda_hdev_attach()` installs both as ASoC component
+callbacks. The ASoC core invokes them through
+`snd_soc_component_probe()` and `snd_soc_component_remove()` during card
+or component lifecycle operations. [Callback
+registration](/home/sasha/linux-cve/sound/soc/codecs/hda.c:344) · [ASoC
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 Callees and shared state | A concrete example is the ALC262
+driver. Its event handler dispatches jack callbacks, including generic
+headphone auto-mute on applicable pins. Auto-mute reads `codec->spec`,
+and the driver’s remove callback frees that same allocation. Polling can
+dispatch the same jack callbacks. [ALC262 operations](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc262.c:182) · [Auto-mute
+callback](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4564) ·
+[Resource release](/home/sasha/linux-
+cve/sound/hda/codecs/generic.c:6047) · [Jack polling](/home/sasha/linux-
+cve/sound/hda/common/jack.c:768) |
+| 5.4 Reachability | `snd_soc_unregister_card()` →
+`snd_soc_unbind_card()` → `soc_cleanup_card_resources()` →
+`soc_remove_link_components()` → component removal →
+`hda_codec_remove()`. This path does not pass through
+`hda_codec_driver_remove()`. Card disconnection sets `card->shutdown`,
+which an incoming event handler checks, but it does not wait for a
+callback already past that check. The ASoC delayed-work flush covers PCM
+runtime work; it does not drain either HDA worker. [Card
+teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [ASoC work
+flush](/home/sasha/linux-cve/sound/soc/soc-core.c:612) · [HDA shutdown
+check](/home/sasha/linux-cve/sound/hda/common/bind.c:42) |
+| 5.5 Similar patterns | The local HDA device remove and probe-error
+paths already use the same disable-and-cancel pair. Common codec cleanup
+clears `registered` and cancels polling, but ASoC reaches it **after**
+the driver has released its resources. [HDA device
+removal](/home/sasha/linux-cve/sound/hda/common/bind.c:159) · [Common
+cleanup](/home/sasha/linux-cve/sound/hda/common/codec.c:758) |
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **5.1 Functions.** Record: only table data changes. The fixup reached
-  is `alc2xx_fixup_headset_mic()`.
-- **5.2 / 5.3 Callers and callees.** Record: the fixup is applied
-  through the standard `snd_hda_pick_fixup` / `snd_hda_apply_fixup` path
-  at codec probe. Its callees are `snd_hda_apply_pincfgs` and
-  `alc_update_coef_idx`.
-- **5.4 Reachability.** Record: it runs on every boot of the affected
-  laptop, during codec probe.
-- **5.5 Similar patterns.** Record: many identical one-line additions of
-  `ALC2XX_FIXUP_HEADSET_MIC` exist (Acer Nitro, Gigabyte, Huawei, ASUS
-  X1504VAP).
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Its component removal calls `driver->ops->remove(codec)`
+before common cleanup, with neither worker drained at that boundary.
+[Local removal sequence](/home/sasha/linux-
+cve/sound/soc/codecs/hda.c:267) |
+| 6.2 Backport difficulty | **Clean apply.** The local file and the
+upstream patch’s input have the identical Git blob `237b0b060457`. `git
+apply --check` passed. Applying the patch in an isolated checkout
+produced the exact upstream result, `5188c9d74c8b`. |
+| 6.3 Existing coverage | Local `4709c30bf793` protects physical codec-
+driver detach, `f0c4e3f2a25b` covers HDA error and shutdown paths, and
+`a74e097b78b8` checks for a missing driver pointer. None drains
+callbacks at independent ASoC card removal. |
 
-## Phase 6: This tree
+### Phase 7 — Subsystem
 
-- **6.1 Code present?** Record: the tree is v7.3.6. The file, the fixup
-  and the surrounding table entries are all present. 0x1ec1 has no
-  existing entry.
-- **6.2 Apply.** Record: the hunk context (0x1cef through 0x31f1)
-  matches `alc269.c:8047-8082` line for line, so it should apply
-  cleanly. I compared the context by eye; I did not run `git apply`.
-- **6.3 Already fixed?** Record: no 1043:1ec1 entry or X509JB mention
-  exists in this tree.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, driver- and configuration-specific.
+`CONFIG_SND_SOC_HDA` enables this driver. The Intel AVS HDA machine
+driver selects it and registers an ASoC card using it. [Codec
+Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1367) · [AVS
+machine Kconfig](/home/sasha/linux-
+cve/sound/soc/intel/avs/boards/Kconfig:43) |
+| 7.2 Activity | The last 20 local `sound/soc/codecs` commits include
+runtime-PM, teardown, and driver fixes. The target file’s own history
+retains the remove-before-cleanup ordering from its introduction. |
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- Record: HDA Realtek codec driver. Peripheral criticality, but it is a
-  very active subsystem where quirks like this are routinely backported
-  to stable.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users running the ASoC HDA codec driver on matching
+hardware, including Intel AVS HDA configurations. |
+| 8.2 Trigger | Component teardown must overlap an active unsolicited-
+event callback or jack polling. Polling requires a nonzero
+`jackpoll_interval`. Administrative driver unbind is a userspace entry
+point. An unprivileged trigger and the frequency of the overlap are
+unverified. |
+| 8.3 Severity | **HIGH.** The code permits a kernel use-after-free
+involving codec-private state. No observed crash or privilege escalation
+was established. |
+| 8.4 Trade-off | **High benefit for affected systems, low backport
+risk.** The fix protects a demonstrated resource lifetime boundary, uses
+synchronization already present in this tree, and restores events on
+reprobe. The remaining uncertainty is hardware behavior and teardown
+latency under load. |
 
-## Phase 8: Impact and risk
+### Phase 9 — Synthesis
 
-- **8.1 Who is affected.** Record: owners of the ASUS VivoBook X509JB
-  only.
-- **8.2 Trigger.** Record: always, on every recording with the internal
-  mic.
-- **8.3 Severity.** Record: a hardware feature (the built-in mic) does
-  not work. MEDIUM, but a real user-visible defect.
-- **8.4 Risk/benefit.** Record: the benefit is a working mic for
-  affected users. The risk is very low: one table line, scoped to one
-  subsystem ID, reusing a widely used fixup.
+**9.1 Record:** The strongest evidence for backporting is the
+independent card-removal path, the verified shared allocation, the
+satisfied prerequisite, the driver author’s review, and the successful
+build. The evidence limiting confidence is the timing-dependent trigger
+and lack of a hardware runtime test. Incidence and observed user impact
+remain unquantified.
 
-## Phase 9: Synthesis
+**9.2 Record:** Applying the requested checklist and the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8):
 
-**For:** it is an explicit hardware quirk, an exception category stable
-accepts. There is a user bug report, the maintainer applied it, it is
-one line, it needs nothing else, and it applies cleanly to 7.3.6.
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **FAIL** on demonstrated runtime
+testing. The synchronization order was verified and the affected objects
+compiled. Neither the thread nor this review establishes a hardware
+unbind/rebind test. |
+| 2. Fixes a real bug affecting users | **PASS.** The enabled driver has
+a reachable teardown path that can free state still accessible to a
+worker. |
+| 3. Important issue | **PASS.** Kernel memory safety, with a possible
+use-after-free. |
+| 4. Small and contained | **PASS.** Seven additions in two callbacks in
+one file. |
+| 5. No new feature or API | **PASS.** The patch uses existing fields,
+work items, and interfaces. |
+| 6. Applies to this tree | **PASS.** Exact input and output blobs,
+successful apply check, and successful targeted compilation. |
 
-**Against:** none, apart from the unverified bug report details.
+**9.3 Record:** No exception category applies. This is an ordinary
+memory-safety fix.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. The fixup is reused unchanged;
-   the bug report itself is unverified.
-2. Fixes a real bug: PASS. The internal mic is unusable without it.
-3. Important issue: PASS under the quirk exception (hardware does not
-   work).
-4. Small and contained: PASS. +1 line.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
+**9.4 Record:** The verified callback lifetime and the narrow, build-
+checked change support backporting to v7.3.6 despite the outstanding
+runtime validation.
 
-**Exception category:** a hardware quirk (an audio codec SSID quirk).
+### Verification
 
-## Verification
-
-- [Phase 6] `git describe HEAD` and the Makefile both show v7.3.6.
-- [Phase 2] `ALC2XX_FIXUP_HEADSET_MIC` exists in this tree: the enum at
-  line 4397, the fixup table at 6996, and the function at 3776, which
-  sets pin 0x19, COEF 0x45 and `HDA_PINCFG_HEADSET_MIC`.
-- [Phase 6] I grepped for `0x1043, 0x1ec1` and found no existing entry.
-  The diff's context lines match lines 8047-8082 of the local file
-  exactly.
-- [Phase 3] `git log -S` shows the fixup came from c8c0a03ec1be6 (around
-  v6.6-rc8).
-- [Phase 3] The author has prior realtek quirk commits in this tree.
-- [Phase 4] `b4 mbox` of the msgid returned 2 messages: the patch, and
-  Takashi Iwai's "Applied both patches now".
-- [Phase 4] `lei q` found patch 2/2: an unrelated HP Pavilion AiO 24
-  `HDA_CODEC_QUIRK`, so there is no dependency.
-- [Phase 6] The upstream commit is not in the local `master` ref, whose
-  newest commit is dated Aug 2026, so I could not compare against the
-  upstream SHA. I analysed the diff as given.
-- UNVERIFIED: the bugzilla 222152 contents (fetch returned 403),
-  including whether the reporter tested the patch.
-- UNVERIFIED: the author's statement that the fixup limits capture
-  sources to 0x19 and 0x1b. I confirmed what the fixup configures, but
-  not the resulting mixer layout on this hardware.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit in `origin/master` with a file-limited subject
+search. Read its full message and trailers with `git show` and compared
+them with the supplied text. |
+| 2 | Inspected the upstream diff, stat, both local callback bodies, the
+bus helper and worker, and the workqueue cancellation implementation.
+Confirmed both hunks and the synchronization order. |
+| 3 | Used bounded `git blame`, the original driver diff, path-limited
+file and author histories, `MAINTAINERS`, and `git merge-base --is-
+ancestor`. Verified introduction, release boundary, author role,
+mainline ancestry, and local prerequisite. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all nine messages in
+the matched thread. Direct web access failed and some `b4` lookups
+returned HTTP 503. The saved thread contained the submission and quoted
+review exchanges. Read-only `lei` searches checked the sound and stable
+archives for revisions, reports, and related discussion. |
+| 5 | Semantic MCP tools were unavailable. Source searches traced
+component registration and dispatch, AVS card release, both HDA workers,
+the shutdown guard, jack callbacks, and codec resource release. Searches
+using obsolete source paths were repeated against the paths in this
+checkout. |
+| 6 | Verified `HEAD` and the Makefile version, compared Git blobs, ran
+`git apply --check`, and applied the candidate in an isolated checkout.
+The first temporary checkout exhausted `/tmp` inodes, and the initial
+sparse build omitted a host-tool header. Retrying on disk with that
+header present succeeded. With `CONFIG_SND_SOC_HDA=y`, `hda.o`, `bus.o`,
+`codec.o`, and `bind.o` compiled. `nm` confirmed the helper reference
+and definition. |
+| 7 | Checked codec and AVS Kconfig entries, the machine driver,
+maintainer entries, and the last 20 local subsystem commits. |
+| 8 | Checked card shutdown and disconnect semantics, the polling
+interval condition, driver-unbind permissions, and the worker’s access
+to released state. Trigger frequency, unprivileged reachability,
+hardware runtime behavior, and an observed crash remain **unverified**.
+|
+| 9 | Checked the six criteria against the local rules, removed the
+temporary build and mail directories, and verified the reviewed files
+still match local `HEAD`. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/hda.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 03f4f0fbe54b9..847919b62d328 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8222,6 +8222,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x1e8e, "ASUS Zephyrus G15", ALC289_FIXUP_ASUS_GA401),
- 	SND_PCI_QUIRK(0x1043, 0x1e93, "ASUS ExpertBook B9403CVAR", ALC294_FIXUP_ASUS_HPE),
- 	SND_PCI_QUIRK(0x1043, 0x1eb3, "ASUS Ally RC72LA", ALC287_FIXUP_ASUS_ALLY_X),
-+	SND_PCI_QUIRK(0x1043, 0x1ec1, "ASUS X509JB", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1ed3, "ASUS HN7306W", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x1043, 0x1ee2, "ASUS UM6702RA/RC", ALC285_FIXUP_ASUS_I2C_SPEAKER2_TO_DAC1),
- 	SND_PCI_QUIRK(0x1043, 0x1c52, "ASUS Zephyrus G15 2022", ALC289_FIXUP_ASUS_GA401),
+diff --git a/sound/soc/codecs/hda.c b/sound/soc/codecs/hda.c
+index 237b0b060457e..5188c9d74c8be 100644
+--- a/sound/soc/codecs/hda.c
++++ b/sound/soc/codecs/hda.c
+@@ -218,6 +218,9 @@ static int hda_codec_probe(struct snd_soc_component *component)
+ 		goto err;
+ 	}
+ 
++	/* unsol events are still blocked until registered */
++	codec->core.unsol_disabled = false;
++
+ 	ret = driver->ops->probe(codec, codec->preset);
+ 	if (ret < 0) {
+ 		dev_err(&hdev->dev, "codec init failed: %d\n", ret);
+@@ -276,6 +279,10 @@ static void hda_codec_remove(struct snd_soc_component *component)
+ 	/* Don't allow any more runtime suspends */
+ 	pm_runtime_forbid(&hdev->dev);
+ 
++	/* stop asynchronous jack handling before freeing driver resources */
++	snd_hdac_device_disable_unsol(hdev);
++	cancel_delayed_work_sync(&codec->jackpoll_work);
++
+ 	hda_codec_unregister_dais(codec, component);
+ 
+ 	if (driver->ops->remove)
 -- 
 2.53.0
 
