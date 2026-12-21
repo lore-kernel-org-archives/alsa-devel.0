@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A6C06072562
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2E260BD289
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=oS7QGQrV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=AKfE697j;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7DmgPGn
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id CC71F6041F;
-	Mon, 21 Dec 2026 18:39:49 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz CC71F6041F
+	by alsa0.perex.cz (Postfix) with ESMTPS id BA7276047C;
+	Mon, 21 Dec 2026 18:40:09 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BA7276047C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874799;
-	bh=6l8++UCqwJHEbM8yzqMcpu+jDpgZyPyGFtZ2xDqWpfw=;
+	s=default; t=1797874819;
+	bh=CTxy2LckmHv3XcJvF5W67iJEXD/gy/k3MqUAYAQdeKw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=oS7QGQrV88l715z99jaawW66/r1hLplbz/vSdwtLuAB5Z341AsP1NAd+xixXft8Qm
-	 8SSW+F8LDCqsmkagkiicFhBjy/pL93ZvuN/drQh3J3AbIXDShht7rX45GmMzhao4ls
-	 Ly+fxRbFYdmm+aaF5Gvmq6XSRZWeg1gdJzsJthHA=
+	b=AKfE697jsxpE0/24Pn/596rtoe7DGrpH5txP4SZKpw87jmmQZvmyOV5jBOnqqUy7H
+	 MM2nkBFnyCkBi0x0k9izXNxu+PDFZaAwrDgO//mI7xlCUoNRNcso6jXtkFZFXSo2C3
+	 V2ZJFHxA5gYIcWRIOv9lOCpg+RAe7eNF5hX/L8lM=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 0466FF8992F; Mon, 21 Dec 2026 18:32:05 +0100 (CET)
+	id E300BF89772; Mon, 21 Dec 2026 18:32:22 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 79FDDF8992F;
-	Mon, 21 Dec 2026 18:32:05 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id B082BF89769;
+	Mon, 21 Dec 2026 18:32:22 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 53552F89742; Mon, 21 Dec 2026 18:31:59 +0100 (CET)
+	id 2EFE9F89744; Mon, 21 Dec 2026 18:32:18 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874317;
-	b=VP8q370FqHVsolQSyetTFEmQnB2DeWK59LxwKDy8cp/BLXem1j4e+AEdd2OvEltgw1+N
-	 wIrREXUt15y6026tUdOGtF6iYGeH0Mk6JFRq3b/F8JbmQ6VQXWfaDXJh7BvrmfeOeoWWp
-	 xoGwObdeEpbvIIZGqOUZ95PpNPXR9DzVqq/ygetED2tHgnsGJR24H72tp8E8Fwh8XLhJl
-	 QzcB7X/GKrgbTn0Il2yVzlY94PhJOFgrfZw6Otqs63K5timkLgRlVM+BPknATngceyz8O
-	 wJ8FFryoq8tnqp9AjPuCrXk4Hbb0gR+NPe9XB5ZqwBQRt+/XqC/+bzRTcEd74yC/0MQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874336;
+	b=JTZxmSE/E4Ywtu2ODFmu5qaPS5tnC3BCwzobpU2fEhErdjiaFbr/s2qkiMNQulGkeTdx
+	 guwjhGwJCKljG6hKUKGwQrhO9PJvB8Y3p6RdaebUQ5Mf9vrFb7UGFTkPD8afQAv384ch+
+	 nPyRx/rLcF6SRS8hm7xeV1lRUHPlderi6DLG2dsU5iQ3FHDxWrGFnCCrXhN5i4/V6Fjcs
+	 Q1HjdTlatBK73BsgWSU7T6BCNX8eDX08LH5LxkCCg3As3bfOjM/5reK50mISEx9LhoWED
+	 HnMXLQf8jiCmSIUTjwCAfgRguP7WL/YXePcGJsEwpg1I4W4XDcDvzwxVDYd/X0n+9DA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874317;
+	c=relaxed/simple; t=1797874336;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=6l8++UCqwJHEbM8yzqMcpu+jDpgZyPyGFtZ2xDqWpfw=;
-	b=T0XZAMfoAlaxivVPErqdqEf1EGbSql2BfO2QEzckF/eONK6H7df+iBFt5c2QrEbPRDqF
-	 Ah9RX+iK637VhdYaOSKv/Yi9iRLWMegTSMUOP1DMSRcijMYtB4FzbXApsOGpLRBRGC5dg
-	 4VOsJK9MEHR3jfbOxvtK4xn7WXDUbh52gFoCm0kaOdKDnv8Zick7rQ3VFkdh/IvpTydw5
-	 IC5dLD0AbYUyd6vuGAIrd/cIeT8ElDqnADViPmDI1t8hlINTMlT6cZ7G/ymRGWcUJo6ND
-	 xRWgCr6ni3pwkwo7L3WbJd1F3G+Jybdfk1nqCE30+MGuquGpK73qwcljKz4MG9bY70Q==
+	bh=CTxy2LckmHv3XcJvF5W67iJEXD/gy/k3MqUAYAQdeKw=;
+	b=RrtOCtcnloh+KiSFff8LASqFouEzBeK+YHQp2MiDDZfidQSQjS0cavHoSETkD+tWePSZ
+	 rkCzVSHe5Qz2eFCx+zFBr2/xSoztFrgVFcK3tD7z5xVExrkgx8vHIibT4iO/Q+Cx+E4Z3
+	 h1+04fxR2JkejQ6f4D7xpMCNfzOlU3frdVJVwK5jEPLdlwIriZgLuapN/7a3Yl2hcyMK5
+	 d02PlvU1bPeNvYT1okkHwmyYxqSO3ka5i+VCVGOBTVJ5ZuzmsgF9cNib4Y6xxKzRo7BxQ
+	 fy5oOn7U4RP019kpUoD9RPLP0WQcwKaGnZv3gX+5D/QUygzqgmL0buCpg2tiezaADkA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=cEKBc2MS;
+ header.s=k20260515 header.b=E7DmgPGn;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id C3839F89724
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:55 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz C3839F89724
+	by alsa1.perex.cz (Postfix) with ESMTPS id 9649CF806D4
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:32:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 9649CF806D4
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=cEKBc2MS
+ header.s=k20260515 header.b=E7DmgPGn
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D956A621D8;
-	Mon, 21 Dec 2026 17:31:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808AA1F000D9;
-	Mon, 21 Dec 2026 17:31:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AB37A62352;
+	Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469A91F00AC4;
+	Mon, 21 Dec 2026 17:32:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874314;
-	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
+	s=k20260515; t=1797874334;
+	bh=681pM895WQwf13WlcxDz8uLs/gOeXELMVz1TXC3QCWY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cEKBc2MS5mzUYHslVtmcsY/ULCgcJdZa4i8LgbfEC7vhO92wbM5ho0sji74pVY5yx
-	 lTJncv5xczk2E9UpDLcoTN4qqv36sI/+vhfTzJG2ZTcg6m0S4tQaj8hvFTyLrbkD1Z
-	 qylFtV95gh+XVckeY7BrEtm1RzMlJ1MyuYr51h3SSBeGmX2gYw1K2NEPZaDXKDgmvp
-	 /yiLKrs0UU6bFZnAMtH9Bi8PbwvzTFD01yiyZNdGw12mbq81GXcBlCoUzqLBJslUgb
-	 /PgqbA63dE45l7O86VZIQHysm39IIpYkgwfWrjz8GLUUoiuPTVKCBDwnYgPshrRm2Y
-	 U/lPD1A9C/QwA==
+	b=E7DmgPGnShBcTewrGi6DQW1BJLyuTuV5vKAKuKWTxFAMccBAVCtc0gEqFhKw6dYNy
+	 MVCD0KTZq4oQrBeMuNbEyIn2PPVoSDMWRLNjciLJGzQfYL1a90rOY8c0940tm4ZkIw
+	 5eVcF5xaaLXw00MWE6LbiGGN2zx7wm/icXKoFaQAA+SNxOfaA6bTt7QfzDORHq7YFn
+	 JD5YKUoeVzJ0naxJUDWDdWZk6iXB97IsT3fXpjwNzCEjSfiCbWnCqoemHXrrgSwoue
+	 Z8Z7kxVP182ZYPsCM93h7mLN9ATIq6ujgF8fodsiiCwmRMfvqk/dWsEZDYu/xsCsCQ
+	 McA0LJHSvrSsw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	linux-parisc@vger.kernel.org,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: parisc: harmony: Use devres card
- management
-Date: Mon, 21 Dec 2026 11:58:31 -0500
-Message-ID: <20261221171316.1184659-596-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: tlv320aic31xx: Register regulator
+ notifier from the I2C probe
+Date: Mon, 21 Dec 2026 11:58:40 -0500
+Message-ID: <20261221171316.1184659-605-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: YJ22QHNZIGA2ONQRVKLUSB3DWVAKYRZ4
-X-Message-ID-Hash: YJ22QHNZIGA2ONQRVKLUSB3DWVAKYRZ4
+Message-ID-Hash: ZMIRHATF5J4K3YDZKEBKGXHLRY373EVA
+X-Message-ID-Hash: ZMIRHATF5J4K3YDZKEBKGXHLRY373EVA
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YJ22QHNZIGA2ONQRVKLUSB3DWVAKYRZ4/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ZMIRHATF5J4K3YDZKEBKGXHLRY373EVA/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,337 +130,347 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 519dd2e50cd7c8626b911fad2dfca65df3058e67 ]
+[ Upstream commit 10e2ccaae4971fa1812b40d37d7d6ed3fcfb9102 ]
 
-The harmony driver's remove callback is nothing but a simple
-snd_card_free() call, so let's use the devres for managing the card,
-for simplifying the handling.
+aic31xx registers its regulator disable notifiers from the ASoC
+component probe, but the associated devres cleanup is tied to the
+underlying I2C device.
 
-Now the card is created via snd_devm_card_new() that is auto-cleaned
-up at probe for errors.
+The notifiers are only mishandled when the sound card is unregistered
+and re-registered while the I2C device stays bound. On that path the
+component probe runs again and re-registers the same notifier_block on
+the still-registered regulator notifier chain and corrupts the chain.
 
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de
+Move the notifier registration to aic31xx_i2c_probe() so it runs once
+per I2C device bind, right after the supplies are requested there.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260913101531.2787654-4-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `519dd2e50cd7` to the checked-out v7.3.6 tree.** Harmony
-already frees the card on every probe failure. The bug is on successful
-probe followed by detach. I cross-built the PA-RISC bus and verified
-that its remove callback compiles to `.remove = ((void *)0)`. The driver
-core therefore never reaches `snd_harmony_remove()`. The ALSA card and
-its IRQ handler stay registered, and module unload can leave the handler
-pointing into unloaded code. The candidate makes card cleanup run
-through the driver core’s devres release path. [PA-RISC
-bus](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:619) · [Driver-
-core detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Harmony
-resource release](/home/sasha/linux-cve/sound/parisc/harmony.c:820)
-
-## Verification
+**Backport `10e2ccaae497` to the checked-out Linux v7.3.6 tree.** When
+the sound card rebinds while its I2C codec stays bound, the driver tries
+to register the same regulator notifier twice. On this tree, the
+notifier core warns and returns `-EEXIST` before modifying the chain.
+ASoC propagates that error and the sound card fails to register. This
+loss of audio is sufficient grounds for the backport. [Notifier
+duplicate check](/home/sasha/linux-cve/kernel/notifier.c:17) · [Card
+bind error path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `git show` identified the subsystem as `ALSA: parisc:
-  harmony`, the verb as “Use,” and the stated intent as simplifying card
-  lifetime management with devres.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Takashi Iwai
-  <tiwai@suse.de>` and `Link:
-  https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de`.
-  There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
-  stable trailers. [Original submission](https://patch.msgid.link/202610
-  03105719.1070427-5-tiwai@suse.de)
-- **1.3 Record:** The author describes replacing a one-call remove
-  callback and simplifying probe-error cleanup. The message gives no
-  symptom, crash trace, affected release, or bug report.
-- **1.4 Record:** This is a hidden removal fix. The author’s description
-  assumes the old callback runs. The local bus build and driver-core
-  dispatch show why that assumption fails for Harmony.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: tlv320aic31xx`. Verb `Register`. The
+intent is to register regulator disable notifiers once per I2C bind. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
+https://patch.msgid.link/20260913101531.2787654-4-
+chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>` are the complete trailers. There are no reporter,
+tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
+| 1.3 Body | The author identifies a mismatch between component-probe
+registration and I2C-device cleanup. The message claims chain corruption
+on card rebind. It gives no affected version or codec-specific trace.
+The local code establishes the warning and failed card bind. |
+| 1.4 Hidden fix | This is a lifecycle fix. Moving the loop changes how
+often the driver registers a persistent notifier block. |
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat` reports one file,
-  `sound/parisc/harmony.c`, with **7 insertions and 17 deletions**. The
-  patch changes `snd_harmony_probe()`, deletes `snd_harmony_remove()`,
-  and drops its entry from `snd_harmony_driver`. `snd_harmony_create()`
-  appears only as diff context.
-- **2.2 Record:** Allocation changes from `snd_card_new()` to
-  `snd_devm_card_new()`. The four later failures—chip creation, PCM
-  setup, mixer setup, and card registration—formerly jumped to
-  `snd_card_free(card)`. Each now returns through the scoped
-  `__free(snd_card_free)` cleanup. Success stores the card in driver
-  data and clears the local pointer, leaving the card owned by the
-  parent device. [Original probe](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:897) · [Scoped cleanup
-  definition](/home/sasha/linux-cve/include/sound/core.h:352)
-- **2.3 Record:** The bug category is **missing teardown on detach**.
-  The old card uses ordinary allocation. Its low-level ALSA destructor
-  frees the DMA pages, releases the IRQ, unmaps the registers, and frees
-  the chip. Skipping card destruction skips that destructor. The managed
-  allocator attaches the card to the parent, and successful registration
-  adds a card-free action. [Harmony destructor](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:820) · [Managed
-  allocation](/home/sasha/linux-cve/sound/core/init.c:243) ·
-  [Registration action](/home/sasha/linux-cve/sound/core/init.c:916)
-- **2.4 Record:** The change is confined to card ownership. The existing
-  ALSA `card->releasing` check handles repeated cleanup calls on a
-  managed card. Registration can fail when adding the devres action, and
-  the new scoped error path covers that return. [ALSA free
-  guard](/home/sasha/linux-cve/sound/core/init.c:665)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/tlv320aic31xx.c`, with 14
+insertions and 16 deletions across two functions. |
+| 2.2 Hunks | `aic31xx_codec_probe()` loses the notifier loop and its
+loop index. It still sets up the regcache, controls, widgets, and output
+voltage. `aic31xx_i2c_probe()` gains the loop immediately after
+successful supply acquisition. A registration error is logged against
+the I2C device and returned before the component is published. |
+| 2.3 Mechanism | Each of the six notifier blocks lives in the I2C
+driver's private data. Managed registration attaches cleanup to the
+regulator consumer device, which is the I2C device. Card teardown clears
+the component's card association while those registrations remain live.
+|
+| 2.4 Quality and risk | The callback uses the private data, optional
+reset GPIO, regmap, and device, all initialized before the new
+registration point. It can handle a disable event before component
+probe. Reverse devres release order removes successful registrations
+before releasing the supplies, including on partial I2C probe failure.
+[Callback](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic31xx.c:1199)
+· [Managed registration](/home/sasha/linux-
+cve/drivers/regulator/devres.c:646) · [Devres release
+order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
 
-### Phase 3 — Git history and prerequisites
+### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` and the original file show the shared
-  probe-error cleanup already existed at `1da177e4c3f4` (`v2.6.12-rc2`).
-  The decisive change for **module unload** was `b86db40e1ecc`, which
-  replaced the bus’s direct remove callback with
-  `__exit_p(parisc_driver_remove)`. Ancestry checks place it after
-  `v4.16`, in `v4.17-rc1`, and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. I inspected
-  `b86db40e1ecc` and its parent directly and verified the callback
-  assignment on both sides.
-- **3.3 Record:** The last 20 Harmony file changes include
-  `33abb7491e89`, which initializes locks before requesting the IRQ, and
-  `c8dbaa226119`, which changed Harmony’s own section annotations.
-  Neither supplies a working bus remove callback. The candidate is patch
-  4 of 9.
-- **3.4 Record:** The path-limited author history shows Takashi Iwai
-  previously changed Harmony’s allocation, buffer management, and
-  locking. `MAINTAINERS` lists him as a SOUND maintainer and lists
-  `linux-parisc` for Harmony. [SOUND entry](/home/sasha/linux-
-  cve/MAINTAINERS:25610) · [Harmony entry](/home/sasha/linux-
-  cve/MAINTAINERS:11522)
-- **3.5 Record:** Both helper commits are ancestors of local `HEAD`:
-  `e8ad415b7a55` added managed card allocation and `f1d565dc92955` added
-  scoped card cleanup. Path-limited history, the local declarations, and
-  the cross-build confirm the Harmony change stands alone.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `e00447fafbf7` introduced the loop in v3.15 and
+paired it with explicit codec removal. **`0bb423f2eaaf` introduced the
+mismatch in v5.1** by switching to managed registration and deleting the
+component remove callback. Both commits are ancestors of local `HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The diff of
+`0bb423f2eaaf` independently establishes where the lifetime changed. |
+| 3.3 File history | Recent local changes include firmware cleanup
+(`e420e87ddc9a`), I2C ID initializers (`910714d4e79b`), and DAPM updates
+(`1ddafb83a431`). The registration loop remains in component probe. |
+| 3.4 Author | Chancel Liu has prior ASoC work in `fsl-asoc-card`,
+`fsl_sai`, and codec drivers. The local `MAINTAINERS` lists signatory
+Mark Brown and Liam Girdwood for ASoC. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Dependencies | The change reuses the existing notifier API,
+callback, private data, supply array, and I2C probe. The other five
+series commits touch different codec files. This patch stands alone. |
 
-### Phase 4 — Mailing list and reports
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig -c` matched the exact patch ID. `b4 dig -a`
-  found v1, and `b4 mbox -c` retrieved the same ten-message thread as
-  `b4 dig -m`. It contains the cover letter and nine patches. The cover
-  letter describes the series as cleanup. The retrieved thread contains
-  no reviewer objection, endorsement, or stable nomination. [Cover lette
-  r](https://lore.kernel.org/all/20261003105719.1070427-1-
-  tiwai@suse.de/) · [Harmony patch](https://patch.msgid.link/20261003105
-  719.1070427-5-tiwai@suse.de)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
-  `linux-sound@vger.kernel.org`. The submission has no `Cc:` header or
-  independent review reply.
-- **4.3 Record:** The linked message is the patch submission. I found no
-  Harmony unload bug report, hardware test report, or affected-user
-  count. Direct archive fetches returned HTTP 403 and some `b4` requests
-  returned 503. The original thread was recovered through `b4`.
-- **4.4 Record:** The cover letter and upstream history show that the
-  other eight patches change other drivers. None provides code required
-  by Harmony.
-- **4.5 Record:** The stable archive’s Harmony subject search found
-  discussion of the separate IRQ lock-initialization fix. I found no
-  stable-specific discussion of this card-lifetime change. The initial
-  combined `b4` options were rejected as mutually exclusive and were
-  rerun separately.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+patch 3/6. `b4 dig -a` found v1 only. Mark Brown acknowledged applying
+the series upstream. The retrieved thread contains no objection, change
+request, or stable nomination for patch 3. [Original patch](https://patc
+h.msgid.link/20260913101531.2787654-4-chancel.liu@oss.nxp.com) ·
+[Maintainer reply](https://lore.kernel.org/all/178939428864.1239410.2921
+15422550832572.b4-ty@b4/) |
+| 4.2 Review | `b4 dig -w` confirmed both ASoC maintainers, `linux-
+sound`, and `linux-kernel` were included. Charles Keepax reviewed
+patches 1, 2, 5, and 6. His replies do not cover patch 3. |
+| 4.3 Bug report and testing | The commit link leads to the submission.
+The cover letter reports a duplicate-notifier warning and identifies
+**WM8962** as the codec tested. I found no TLV320AIC31xx hardware test,
+separate user report, or affected-user count in the thread. [Author’s
+cover letter](https://lists.openwall.net/linux-kernel/2026/09/13/380) |
+| 4.4 Series context | WM8962, WM8995, and TLV320AIC3x had related
+notifier fixes. CS42L52 and CS42L56 had beep-device lifetime fixes. None
+supplies code required by this patch. |
+| 4.5 Stable discussion | An exact-subject stable archive query returned
+“No results found”. A broader codec/notifier query returned 33 messages
+and yielded no discussion specific to this fix. |
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The affected functions are `snd_harmony_probe()` and
-  the removed `snd_harmony_remove()`. The driver callback table is the
-  other changed object.
-- **5.2 Record:** `git grep` and source inspection traced probe through
-  `parisc_driver_probe()` to the Harmony callback. On detach, generic
-  `device_remove()` checks `dev->bus->remove`, then
-  `dev->driver->remove`. The built-in bus has a null callback, and
-  `register_parisc_driver()` leaves the embedded generic driver’s
-  callback unset. Harmony’s callback occupies a separate `struct
-  parisc_driver` field. [Bus dispatch and
-  registration](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:120)
-  · [Distinct callback fields](/home/sasha/linux-
-  cve/arch/parisc/include/asm/parisc-device.h:39) · [Generic
-  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:611)
-- **5.3 Record:** Harmony registers `snd_harmony_interrupt` with
-  ordinary `request_irq()` and registers `snd_harmony_dev_free()` with
-  ALSA. On the patched path, `device_unbind_cleanup()` calls
-  `devres_release_all()`, ALSA frees the card’s devices, and the Harmony
-  destructor calls `free_irq()`. [IRQ and destructor
-  registration](/home/sasha/linux-cve/sound/parisc/harmony.c:874) ·
-  [Devres release on unbind](/home/sasha/linux-
-  cve/drivers/base/dd.c:594) · [ALSA device
-  destruction](/home/sasha/linux-cve/sound/core/device.c:222)
-- **5.4 Record:** Module exit calls `unregister_parisc_driver()`. Driver
-  unregister reaches `driver_detach()` and generic device release.
-  Administrative sysfs unbind reaches the same release path. Ordinary
-  audio I/O is not the trigger. [Harmony module exit](/home/sasha/linux-
-  cve/sound/parisc/harmony.c:955) · [Driver detach](/home/sasha/linux-
-  cve/drivers/base/dd.c:1423) · [Sysfs unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** Local `snd_ice1712_probe()` already uses the same
-  managed allocator, scoped error cleanup, and success-path pointer
-  clearing. [Existing ALSA use](/home/sasha/linux-
-  cve/sound/pci/ice1712/ice1712.c:2526)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified functions are `aic31xx_codec_probe()`
+and `aic31xx_i2c_probe()`. `aic31xx_regulator_event()` is the existing
+callback whose timing changes. |
+| 5.2 Callers | The I2C core dispatches the bus probe through
+`i2c_driver.probe`. ASoC dispatches the codec probe through
+`snd_soc_component_probe()` during card binding. These are driver and
+card lifecycle paths. [I2C dispatch](/home/sasha/linux-
+cve/drivers/i2c/i2c-core-base.c:593) · [ASoC
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 Callees | `devm_regulator_register_notifier()` calls
+`regulator_register_notifier()`, which uses the blocking notifier chain.
+An identical block produces `WARN` and `-EEXIST` before either link
+assignment. The codec probe returns that error. [Regulator
+core](/home/sasha/linux-cve/drivers/regulator/core.c:5279) · [Notifier
+insertion](/home/sasha/linux-cve/kernel/notifier.c:17) |
+| 5.4 Reachability | The local FSL machine driver supports `fsl,imx-
+audio-tlv320aic31xx` and registers its card against the platform device.
+Card teardown clears `component->card`. Rebinding reaches
+`snd_soc_bind_card()` → `soc_probe_link_components()` →
+`soc_probe_component()` → codec probe. A duplicate-registration error
+takes the cleanup path before `snd_card_register()`. [Machine
+driver](/home/sasha/linux-cve/sound/soc/fsl/fsl-asoc-card.c:1374) ·
+[Component teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) ·
+[ALSA registration](/home/sasha/linux-cve/sound/soc/soc-core.c:2172) |
+| 5.5 Siblings | Local WM8962, WM8995, and TLV320AIC3x sources also
+register managed regulator notifiers in component probe. The series
+addresses those drivers separately. |
 
-### Phase 6 — Local applicability and testing
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`** at
-  `1a0388846138`. The Makefile confirms `7.3.6`. The local Harmony blob
-  exactly matches the candidate’s preimage, `a9625aedf2a47`. I also
-  preprocessed the actual PA-RISC bus with `generic-32bit_defconfig` and
-  verified the null remove callback in the compiler input.
-- **6.2 Record:** `git apply --check --index` passed without
-  adjustments. In a temporary build tree, the patched `harmony.o`, PA-
-  RISC bus `drivers.o`, and ALSA `init.o` cross-compiled successfully. A
-  host test using the patched probe body and actual cleanup macro, with
-  hardware and ALSA calls stubbed, passed the success case and all five
-  failure returns. It checked the returned error, cleanup count, and
-  ownership transfer. Hardware detach was not runtime-tested.
-- **6.3 Record:** Path-limited history searches and direct inspection
-  found no equivalent local fix. Local probe still uses
-  `snd_card_new()`, and the old detach path has neither a callable
-  remove hook nor a devres action for that card.
+| Step | Record: |
+|---|---|
+| 6.1 Target and presence | `git describe HEAD` reports **v7.3.6**,
+commit `1a0388846138`. Its codec probe still contains the affected loop.
+[Local driver](/home/sasha/linux-
+cve/sound/soc/codecs/tlv320aic31xx.c:1375) |
+| 6.2 Application and build | The local driver blob exactly matches the
+candidate’s preimage, `43bcbc5449e1`. `git apply --check` passed. The
+patched codec object compiled in an isolated v7.3.6 build with ASoC,
+I2C, this codec, and real regulator support enabled. No backport
+adjustment is needed. |
+| 6.3 Equivalent fixes | The notifier core already guards against
+duplicate insertion. The driver still propagates `-EEXIST`, and local
+file history and source show no equivalent fix for card registration. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, the ALSA Harmony/Vivace driver for
-  GSC-based PA-RISC systems. `SND_HARMONY` is tristate. The generated
-  32-bit PA-RISC configuration contains both `CONFIG_SND_HARMONY=m` and
-  `CONFIG_MODULE_UNLOAD=y`. [Kconfig](/home/sasha/linux-
-  cve/sound/parisc/Kconfig:13) · [PA-RISC defconfig](/home/sasha/linux-
-  cve/arch/parisc/configs/generic-32bit_defconfig:186)
-- **7.2 Record:** The last 20 `sound/parisc` commits show intermittent
-  maintenance, including allocation updates, locking changes, and the
-  separate IRQ fix. The bus history dates the missing module-removal
-  dispatch to 2018.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, specific to the TI codec driver. The
+failure affects the sound card using that codec. |
+| 7.2 Activity | The latest 20 local `sound/soc/codecs/` commits include
+power-management, GPIO, and control fixes. The subsystem is active,
+while blame dates this particular mismatch to 2019. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is limited to systems with a successfully
-  bound Harmony device. The shipped 32-bit PA-RISC defconfig covers the
-  loadable-driver case directly.
-- **8.2 Record:** The trigger is administrative detach or unload of an
-  eligible module. The module syscall checks `CAP_SYS_MODULE`, and the
-  sysfs unbind attribute has mode `0200`. There is no timing race
-  required to skip the destructor. Field frequency is unverified.
-  [Module unload checks](/home/sasha/linux-cve/kernel/module/main.c:804)
-  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **8.3 Record:** **HIGH.** Detach leaves a registered card and IRQ. On
-  module unload, the kernel runs the exit callback and then frees module
-  memory. An IRQ action retains its registered handler address, so a
-  later dispatch can call unloaded code. The retained registration
-  follows from the code. An actual interrupt or crash after unload was
-  not observed. [Module teardown](/home/sasha/linux-
-  cve/kernel/module/main.c:862) · [IRQ dispatch](/home/sasha/linux-
-  cve/kernel/irq/handle.c:206)
-- **8.4 Record:** **High benefit for affected systems, low backport
-  risk.** The patch restores teardown through a path the local driver
-  core executes, preserves probe-error handling, applies without
-  adaptation, and changes no PCM, mixer, or interrupt-processing logic.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using this codec with
+`CONFIG_SND_SOC_TLV320AIC31XX` and `CONFIG_REGULATOR`. With regulator
+support disabled, the registration stub returns success. The checkout’s
+existing `.config` disables ASoC and regulators, so the compile check
+used a separate enabled configuration. [Codec
+Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2335) ·
+[Regulator stub](/home/sasha/linux-
+cve/include/linux/regulator/consumer.h:608) |
+| 8.2 Trigger | A subsequent card bind while the codec’s I2C binding
+persists. This requires no timing race. The driver-core bind controls
+are owner-write-only (`0200`). I verified an administrative path. An
+unprivileged trigger and field frequency are unverified. [Driver bind
+controls](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **High for availability of the affected card.** The
+warning is followed by failed card instantiation, leaving the card
+unavailable after rebind. The local duplicate check prevents the chain
+corruption claimed in the message. |
+| 8.4 Trade-off | **High benefit on affected rebinds, low regression
+risk.** The main behavior change is earlier callback availability and
+earlier reporting of registration failures. Source inspection and a
+mocked probe test verified the callback’s prerequisites at that point. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the compiled null
-  bus callback, the unmanaged IRQ lifetime, the verified devres release
-  path, clean application, cross-build, and probe tests. Evidence
-  weighing against is the narrow hardware population and the author’s
-  cleanup-only characterization. **Unverified:** physical-hardware
-  detach, an observed crash, field incidence, and discussion outside the
-  retrieved archives.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6):
+**9.1 Record:** The evidence for backporting is a verified card-
+registration failure, an identifiable introducing commit in local
+ancestry, an exact preimage match, and a small fix that aligns
+registration with cleanup. The limits are the hardware-specific trigger
+and the absence of a direct TLV320AIC31xx hardware test. Field frequency
+remains unknown.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified dispatch and release
-  paths, PA-RISC cross-build, six probe cases. Hardware coverage remains
-  open. |
-  | Fixes a real bug | PASS | Detach skips the only driver callback that
-  frees the unmanaged card. |
-  | Important issue | PASS | The registered IRQ handler can outlive its
-  module. |
-  | Small and contained | PASS | One driver file, +7/−17. |
-  | No new feature or API | PASS | Uses existing ALSA lifetime helpers.
-  |
-  | Applies to this tree | PASS | Exact preimage, clean apply check,
-  successful compilation. |
+**9.2 Record:** Stable rules assessment follows the checkout’s [stable
+kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-lifetime fix.
-- **9.4 Record:** The decisive evidence is that normal driver detach in
-  v7.3.6 releases parent devres but cannot invoke Harmony’s old remove
-  callback. This commit puts the card on the release path that actually
-  runs.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Callback dependencies and
+teardown order checked. Patched object compiled. Mocked probe tests
+passed. Hardware testing reported for the related WM8962 case only. |
+| Real user-visible bug | PASS | The propagated `-EEXIST` prevents ALSA
+card registration. |
+| Important issue | PASS | The affected sound card loses functionality
+after rebind. |
+| Small and contained | PASS | One driver, two functions, +14/−16 lines.
+|
+| No new feature or API | PASS | Moves existing registration using the
+same callback and API. |
+| Applies to this tree | PASS | Identical preimage, clean apply check,
+successful object build. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+functional driver fix.
+
+**9.4 Record:** Backport the upstream change as written to v7.3.6.
+
+### Verification
+
+- **Phase 1.** Matched the supplied subject on `origin/master` and
+  `v7.4-rc1` with path-limited history. Read the full commit, author,
+  committer, and trailers with `git show`.
+- **Phase 2.** Checked `git show --numstat --patch`, both complete probe
+  bodies, the disable callback, regulator devres ownership, and reverse
+  cleanup order.
+- **Phase 3.** Blamed both modified regions, inspected the original
+  driver and managed-registration conversion, and checked release
+  boundaries and local ancestry with `git merge-base --is-ancestor`.
+  Inspected path-limited file, author, function, and series history.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. The web reader could not
+  open lore directly, so I retrieved and read the 12-message thread
+  mbox. Initial stable archive requests returned HTTP 403. A subsequent
+  archive query succeeded, and the exact-subject search returned an
+  explicit empty result.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection verified I2C dispatch, card bind and teardown,
+  callback dependencies, notifier duplicate detection, error
+  propagation, and sibling patterns.
+- **Phase 6.** Checked the release and `HEAD`, compared driver blobs,
+  ran the apply check, and built `tlv320aic31xx.o`. `nm` confirmed
+  references to real regulator functions. Disassembly placed notifier
+  registration in the I2C probe after supply acquisition and before
+  component publication.
+- **Phase 7.** Checked the ASoC `MAINTAINERS` entry and the latest 20
+  codec-subsystem commits.
+- **Phase 8.** Checked Kconfig, the disabled-regulator stub, machine-
+  driver support, and bind permissions. A temporary harness exercised
+  the patched probe and callback bodies with mocked services. One I2C
+  probe followed by two component probes registered each of six supplies
+  exactly once. All six early disable callbacks marked the cache dirty
+  and asserted the mock reset. A simulated third registration failure
+  propagated `-ENOMEM` before component publication.
+- **Phase 9.** Compared the results with the local stable rules. Direct
+  TLV320AIC31xx hardware behavior, field frequency, and the number of
+  affected users remain unverified. The decision rests on the local code
+  path and the verified loss of card registration.
 
 **YES**
 
- sound/parisc/harmony.c | 24 +++++++-----------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+ sound/soc/codecs/tlv320aic31xx.c | 30 ++++++++++++++----------------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/sound/parisc/harmony.c b/sound/parisc/harmony.c
-index a9625aedf2a47..6cdd09f5855b3 100644
---- a/sound/parisc/harmony.c
-+++ b/sound/parisc/harmony.c
-@@ -897,24 +897,24 @@ static int __init
- snd_harmony_probe(struct parisc_device *padev)
+diff --git a/sound/soc/codecs/tlv320aic31xx.c b/sound/soc/codecs/tlv320aic31xx.c
+index 43bcbc5449e1a..b0df6e6435e7c 100644
+--- a/sound/soc/codecs/tlv320aic31xx.c
++++ b/sound/soc/codecs/tlv320aic31xx.c
+@@ -1366,27 +1366,12 @@ static int aic31xx_set_jack(struct snd_soc_component *component,
+ static int aic31xx_codec_probe(struct snd_soc_component *component)
  {
- 	int err;
--	struct snd_card *card;
-+	struct snd_card *card __free(snd_card_free) = NULL;
- 	struct snd_harmony *h;
+ 	struct aic31xx_priv *aic31xx = snd_soc_component_get_drvdata(component);
+-	int i, ret;
++	int ret;
  
--	err = snd_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
-+	err = snd_devm_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
- 	if (err < 0)
- 		return err;
+ 	dev_dbg(aic31xx->dev, "## %s\n", __func__);
  
- 	err = snd_harmony_create(card, padev, &h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
+ 	aic31xx->component = component;
  
- 	err = snd_harmony_pcm_init(h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	err = snd_harmony_mixer_init(h);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	strscpy(card->driver, "harmony");
- 	strscpy(card->shortname, "Harmony");
-@@ -923,27 +923,17 @@ snd_harmony_probe(struct parisc_device *padev)
- 
- 	err = snd_card_register(card);
- 	if (err < 0)
--		goto free_and_ret;
-+		return err;
- 
- 	parisc_set_drvdata(padev, card);
-+	card = NULL; /* probe succeeded, don't release as error */
- 	return 0;
+-	for (i = 0; i < ARRAY_SIZE(aic31xx->supplies); i++) {
+-		aic31xx->disable_nb[i].nb.notifier_call =
+-			aic31xx_regulator_event;
+-		aic31xx->disable_nb[i].aic31xx = aic31xx;
+-		ret = devm_regulator_register_notifier(
+-						aic31xx->supplies[i].consumer,
+-						&aic31xx->disable_nb[i].nb);
+-		if (ret) {
+-			dev_err(component->dev,
+-				"Failed to request regulator notifier: %d\n",
+-				ret);
+-			return ret;
+-		}
+-	}
 -
--free_and_ret:
--	snd_card_free(card);
--	return err;
--}
--
--static void __exit
--snd_harmony_remove(struct parisc_device *padev)
--{
--	snd_card_free(parisc_get_drvdata(padev));
- }
+ 	regcache_cache_only(aic31xx->regmap, true);
+ 	regcache_mark_dirty(aic31xx->regmap);
  
- static struct parisc_driver snd_harmony_driver __refdata = {
- 	.name = "harmony",
- 	.id_table = snd_harmony_devtable,
- 	.probe = snd_harmony_probe,
--	.remove = __exit_p(snd_harmony_remove),
- };
+@@ -1791,6 +1776,19 @@ static int aic31xx_i2c_probe(struct i2c_client *i2c)
+ 	if (ret)
+ 		return dev_err_probe(aic31xx->dev, ret, "Failed to request supplies\n");
  
- static int __init 
++	for (i = 0; i < ARRAY_SIZE(aic31xx->supplies); i++) {
++		aic31xx->disable_nb[i].nb.notifier_call = aic31xx_regulator_event;
++		aic31xx->disable_nb[i].aic31xx = aic31xx;
++		ret = devm_regulator_register_notifier(aic31xx->supplies[i].consumer,
++						       &aic31xx->disable_nb[i].nb);
++		if (ret) {
++			dev_err(aic31xx->dev,
++				"Failed to request regulator notifier: %d\n",
++				ret);
++			return ret;
++		}
++	}
++
+ 	aic31xx_configure_ocmv(aic31xx);
+ 
+ 	if (aic31xx->irq > 0) {
 -- 
 2.53.0
 
