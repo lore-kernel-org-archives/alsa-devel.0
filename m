@@ -2,121 +2,115 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA1A4606A31A
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090F1606A689
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 05:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=LqDMdKMW;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=TV3iBNOX
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=C/cvyVn1;
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=tE6EppJJ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id E054A60200;
-	Mon, 21 Dec 2026 06:35:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz E054A60200
+	by alsa0.perex.cz (Postfix) with ESMTPS id 5841C601FE;
+	Mon, 21 Dec 2026 06:41:51 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 5841C601FE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797831319;
-	bh=01b9GfNjKCFmGstiEFVic15je500W5e9C1Z/i/zZ33c=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=LqDMdKMWJEEYdEi5wXMtqcZ13a7zMa31+c+3n6+qyKsvDZwcx1gqf9CouCm+ru2Q3
-	 yTek6Naj8mtJLIzhrh2geA+q+EEC3iGt76tL/pz3Scd96IMynENTSjZmdv4A3EdBLw
-	 0PPdxNaTz1G9X2SXZ3zVd6RmisHoOK1DR7+BqnRc=
+	s=default; t=1797831721;
+	bh=fQ/7fu8ZQrYctZWxqPJJanFyxRn/f/cP92LkEdhVYac=;
+	h=From:To:CC:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
+	 List-Post:List-Subscribe:List-Unsubscribe:From;
+	b=C/cvyVn1nQJHmlq54nkUfT50nk+rH/w7ozqZKEJnYOxoZgW3evIvgDRxKwKK37Pbx
+	 iHmFzrk3iUJUxCkO2QWfqTUWLgG/gbmZK+dc4N6aNpYEshvi69CKvq9Ag/T5HkKdzg
+	 yRxAjszZh6175UpIRMugppjkawi+luUR/JMyFhZM=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DE130F8061B; Mon, 21 Dec 2026 06:34:45 +0100 (CET)
+	id 63CABF80621; Mon, 21 Dec 2026 06:41:27 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id BBBADF8061D;
-	Mon, 21 Dec 2026 06:34:45 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2AD74F80610;
+	Mon, 21 Dec 2026 06:41:27 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8380EF80557; Mon, 21 Dec 2026 06:34:39 +0100 (CET)
+	id 0472CF8053D; Mon, 21 Dec 2026 06:41:21 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797831277;
-	b=HItb+24FPxViqYAMkXiTN2WGe+jzqkqdXBVPjvwQlI4DKkxeOZaWnaQJR0d1IDGcFmOG
-	 R+XQYYCsGjE0SktN1b3FneVeuxOLZbTLuMf7vFvy+/dfG9lDza7VhqvYwiiB7QTW4eYwn
-	 exeEh3ey8x+RZ8l60x6NaGPGrb3Gx/0HbZaOd48W1AqYxEyBb5epedxjVs2Sl0R9RFtqJ
-	 UisCbrw001DuUGnkVzn46HnEq0Hp3G8TsSd5NfHn3RDmUsY7hwiVSLLUDqxJajImIjiaF
-	 YKgXSXLfCAL5HKc8bKDy6qQbPVrwXNUpAkWUs20M5gbi116Cv+7Uh0okxPIrUd+2ozw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797831676;
+	b=j1/uSw/serLYNUcV8p2+/iv91k2/u7IsP+8N+FehSoZqisow3m2TcdRQGkl51Ta6Tzto
+	 /f79DkOScjLp2bfz2VkgYrqh/0pYwz2uZAwNTXfrJMS6KyberOO9uYhnlEvc3ENhLEMqj
+	 I88/alOGl3WC7DLFagTEWfT7DLFpOEqfYgLuYFv/K8yWPCl9yWT5n0BCw01L1JjQdznsd
+	 CBYzuWG067Cnte1PTt+ZRK4ZVy2FdcgQF2jVzuNnz4eCEWWOhNbveO5Imh4CLVO2LT3T7
+	 GewIxjKTzvM9HK1venlqB9/MiA3oxSrGFtXbgUxgXUd/ZdazO6KNffVA6ShhLnh2NJA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797831277;
+	c=relaxed/simple; t=1797831676;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=01b9GfNjKCFmGstiEFVic15je500W5e9C1Z/i/zZ33c=;
-	b=RlFKsKXJ/tb6GcI+E1auDyxYJIBwsuOs6f/ilinPIoJxcJ+rkFczgoBoeTd1N1Wlv3GH
-	 8JUi3NsnSlnm2zsIvOXvOCWhshDrr7MYShKGThz0/go9W6qJTL8O3v1zdKCMOi3aAu9ZT
-	 1+90YHuSlxfw3p1QHzatvdY75EKfGZtGODb03ERppN7yT1tXgoOEquYlz3tfBZgptPvnn
-	 6MiHUvvJzKnJbo1o2BjxLdY5dj/nRstbvO3Dav2wSoB6fLQ+JGREjz1Tb5q7Zw7hXo+Gg
-	 ei5M4QDRDmiqCjzj9BfVHuTO9qiobp8k5fmTwbPq8R3r+ce71TukNm4UkOj9xX1kd0w==
+	bh=fQ/7fu8ZQrYctZWxqPJJanFyxRn/f/cP92LkEdhVYac=;
+	b=KE//Lr4pFBC68xVsoC7Fa/FJdmbyMUaia9VsR5gUszpGm+rcrEQpAqdX55vSSuWHc8bi
+	 xdne4wUZHqLkK3+7qzE5ZC9hVGkaNjaXV1HCp+GaRQvEXqmTfuckCVIej/V0JZ7wJPgDS
+	 9H22kkLKM748/wMpnak+MigQXbmxM4EpFi6n0z2jMOmqpKD4kupROzPDRGuiLC2fcvYI1
+	 ZzptSqfDZlZjgfUtXUx8wyX7BNYbv44luzObtPDAHn1qZooh9SJM0j7DpnQgD1FLZ6OnW
+	 KusqMsCTgyc34e4PHYI0sYxuiK5FqG15ucmz4mhXbGTXUAlySAdsTOAxo+mOtv1q3rQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256
- header.s=dkim header.b=TV3iBNOX;
+ header.s=dkim header.b=tE6EppJJ;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 10167F804E5
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 06:34:35 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 10167F804E5
+	by alsa1.perex.cz (Postfix) with ESMTPS id 07BECF80149
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 06:41:13 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 07BECF80149
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256
- header.s=dkim header.b=TV3iBNOX
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BL5YRpoC414884,
+ header.s=dkim header.b=tE6EppJJ
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BL5fAZl9417739,
  This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797831267; bh=01b9GfNjKCFmGstiEFVic15je500W5e9C1Z/i/zZ33c=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=TV3iBNOXO7E3U2R/1J81AAhpGrjF037m73ce2lyYhfvY7rAxkRDe0ntINAQiOS6FU
-	 nzStZ99uN0WJLpaFS/8B+ME6/bwC5fWk+ncUvqxvmz8vQnSeKqSlJVEJyj85WknGM0
-	 VNruAf2B1Vk7qXZLD8Lc1TFFDzmmf0fzVhYi1/5S6IHvg1W73kJR0xloMNAnYMiTvP
-	 MNXmOnQ7gUhsTeLLfYljZJliEiKQZI7bKOUNwb+TVwB+lmavCyG15WOeYQ+iKo9FEW
-	 buqYrDk/o9avpx0Pb7EzLeTH/VEU8CrD5ItmSD9M4INE11RHxZ/UefFwPBWoCDJCkY
-	 Ln1GNpMDOVToA==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BL5YRpoC414884
+	t=1797831670; bh=Fi1TwZojYhMjeTTadRld0kWfImoJ4v7dtr3LIglBu6Y=;
+	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	b=tE6EppJJ+QVWug0jQ8ygskBDTBX/VMFvgeBGsaZLUSyh1v3Dxzl0/7mT5usCVM3hz
+	 tqQJDlxmCsjabNbNAIKDz6T9a/f2VNAMngRYo1i/YFHfTc6yxUcRJ0XGcoahmvJRr/
+	 9jvP5PqB4OKj3W4It+TvsJsDgqmtDuAn7Kpy1jrd9I8WbeiyMmZ25dPQIB2bKLkUIq
+	 9xcl6KChln20AmHipzQEyXNSZoHkxLwmCUE0fLrq699Kvmn7czBk8dY2w1Ghxs9btG
+	 sm7buxpv1U7qEMOhHvz9H6xD7KmVw1p4BG3cduX3UrAca5dEzxoWlHZtZ5sDjKUi+D
+	 jBYxLvm3sBZyQ==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BL5fAZl9417739
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 21 Dec 2026 13:34:27 +0800
-Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+	Mon, 21 Dec 2026 13:41:10 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 13:34:27 +0800
-Received: from RTKEXHMBS04.realtek.com.tw ([fe80::5aa2:b7ac:bb55:c7b6]) by
- RTKEXHMBS04.realtek.com.tw ([fe80::5aa2:b7ac:bb55:c7b6%6]) with mapi id
- 15.02.2562.058; Mon, 21 Dec 2026 13:34:27 +0800
-From: Jack Yu <jack.yu@realtek.com>
-To: Jack Yu <jack.yu@realtek.com>, "broonie@kernel.org" <broonie@kernel.org>,
-	"lgirdwood@gmail.com" <lgirdwood@gmail.com>
-CC: "alsa-devel@alsa-project.org" <alsa-devel@alsa-project.org>,
-	"lars@metafoo.de" <lars@metafoo.de>, "Flove(HsinFu)" <flove@realtek.com>,
-	Oder Chiou <oder_chiou@realtek.com>, =?big5?B?U2h1bWluZyBbrVOu0bvKXQ==?=
-	<shumingf@realtek.com>, =?big5?B?RGVyZWsgW6TovHe4cV0=?=
-	<derek.fang@realtek.com>
-Subject: RE: [PATCH] ASoC: rt721-sdca: Add a kcontrol to adjust impedance
+ 15.2.2562.58; Mon, 21 Dec 2026 13:41:10 +0800
+Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 13:41:09 +0800
+Received: from sw-server.localdomain (172.24.54.4) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server id
+ 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 13:41:09 +0800
+From: <jack.yu@realtek.com>
+To: <broonie@kernel.org>, <lgirdwood@gmail.com>
+CC: <alsa-devel@alsa-project.org>, <lars@metafoo.de>, <flove@realtek.com>,
+	<oder_chiou@realtek.com>, <shumingf@realtek.com>, <derek.fang@realtek.com>,
+	Jack Yu <jack.yu@realtek.com>
+Subject: [PATCH v2] ASoC: rt721-sdca: Add a control to disable impedance
  sensing
-Thread-Topic: [PATCH] ASoC: rt721-sdca: Add a kcontrol to adjust impedance
- sensing
-Thread-Index: AQHdjrCLCbkZT9tpBkCUOSS0ZxX6Ubdm/Cfw
-Date: Mon, 21 Dec 2026 05:34:27 +0000
-Message-ID: <f5c8e8d53e76466cbef5553c97e87761@realtek.com>
-References: <20261218052756.1072010-1-jack.yu@realtek.com>
-In-Reply-To: <20261218052756.1072010-1-jack.yu@realtek.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+Date: Mon, 21 Dec 2026 13:41:07 +0800
+Message-ID: <20261221054107.1319836-1-jack.yu@realtek.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-ID-Hash: 5RI3PYXF6YAYXCCE3HRTGJTA7LLDD33A
-X-Message-ID-Hash: 5RI3PYXF6YAYXCCE3HRTGJTA7LLDD33A
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+Message-ID-Hash: 2H2MX4ETDI4FEH7VX6ILVRQGK7Z5HVCS
+X-Message-ID-Hash: 2H2MX4ETDI4FEH7VX6ILVRQGK7Z5HVCS
 X-MailFrom: jack.yu@realtek.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -128,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/5RI3PYXF6YAYXCCE3HRTGJTA7LLDD33A/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/2H2MX4ETDI4FEH7VX6ILVRQGK7Z5HVCS/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -136,72 +130,115 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-SGkgTWFyaywNCg0KUGxlYXNlIGRyb3AgdGhpcyBwYXRjaC4gSSB3aWxsIHNlbmQgYSB2MiB3aXRo
-IGEgbmV3IHN1YmplY3Q6DQoNCiAgQVNvQzogcnQ3MjEtc2RjYTogQWRkIGEgY29udHJvbCB0byBk
-aXNhYmxlIGltcGVkYW5jZSBzZW5zaW5nDQoNClRoZSB2MiByZW5hbWVzIHRoZSBjb250cm9sIHRv
-ICJJbXBlZGFuY2UgU2Vuc2luZyBEaXNhYmxlIFN3aXRjaCIsDQprZWVwcyB0aGUgc2V0dGluZyBh
-Y3Jvc3MgcmUtaW5pdGlhbGl6YXRpb24sIGFuZCBmaXhlcyB0aGUgcmV0dXJuDQp2YWx1ZXMgb2Yg
-dGhlIHB1dCBjYWxsYmFjay4gDQpUaGFua3MuDQoNClJlZ2FyZHMsDQpKYWNrDQoNCj4gLS0tLS1P
-cmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogamFjay55dUByZWFsdGVrLmNvbSA8amFjay55
-dUByZWFsdGVrLmNvbT4NCj4gU2VudDogRnJpZGF5LCBEZWNlbWJlciAxOCwgMjAyNiAxOjI4IFBN
-DQo+IFRvOiBicm9vbmllQGtlcm5lbC5vcmc7IGxnaXJkd29vZEBnbWFpbC5jb20NCj4gQ2M6IGFs
-c2EtZGV2ZWxAYWxzYS1wcm9qZWN0Lm9yZzsgbGFyc0BtZXRhZm9vLmRlOyBGbG92ZShIc2luRnUp
-DQo+IDxmbG92ZUByZWFsdGVrLmNvbT47IE9kZXIgQ2hpb3UgPG9kZXJfY2hpb3VAcmVhbHRlay5j
-b20+OyBTaHVtaW5nIFutU67RDQo+ILvKXSA8c2h1bWluZ2ZAcmVhbHRlay5jb20+OyBEZXJlayBb
-pOi8d7hxXSA8ZGVyZWsuZmFuZ0ByZWFsdGVrLmNvbT47DQo+IEphY2sgWXUgPGphY2sueXVAcmVh
-bHRlay5jb20+DQo+IFN1YmplY3Q6IFtQQVRDSF0gQVNvQzogcnQ3MjEtc2RjYTogQWRkIGEga2Nv
-bnRyb2wgdG8gYWRqdXN0IGltcGVkYW5jZSBzZW5zaW5nDQo+IA0KPiBGcm9tOiBKYWNrIFl1IDxq
-YWNrLnl1QHJlYWx0ZWsuY29tPg0KPiANCj4gS2NvbnRyb2wgIkltcGVkYW5jZSBTZW5zaW5nIE9u
-T2ZmIiBpcyBhZGRlZCB0byBzdXBwb3J0IGltcGVkYW5jZSBzZW5zaW5nDQo+IGFkanVzdG1lbnQu
-DQo+IA0KPiBTaWduZWQtb2ZmLWJ5OiBKYWNrIFl1IDxqYWNrLnl1QHJlYWx0ZWsuY29tPg0KPiAt
-LS0NCj4gIHNvdW5kL3NvYy9jb2RlY3MvcnQ3MjEtc2RjYS5jIHwgNDUNCj4gKysrKysrKysrKysr
-KysrKysrKysrKysrKysrKysrKysrKysNCj4gIHNvdW5kL3NvYy9jb2RlY3MvcnQ3MjEtc2RjYS5o
-IHwgIDEgKw0KPiAgMiBmaWxlcyBjaGFuZ2VkLCA0NiBpbnNlcnRpb25zKCspDQo+IA0KPiBkaWZm
-IC0tZ2l0IGEvc291bmQvc29jL2NvZGVjcy9ydDcyMS1zZGNhLmMgYi9zb3VuZC9zb2MvY29kZWNz
-L3J0NzIxLXNkY2EuYw0KPiBpbmRleCA4YmNhNmI1NTM5NzcuLjY4ZTA1ZmRlMjlmYiAxMDA2NDQN
-Cj4gLS0tIGEvc291bmQvc29jL2NvZGVjcy9ydDcyMS1zZGNhLmMNCj4gKysrIGIvc291bmQvc29j
-L2NvZGVjcy9ydDcyMS1zZGNhLmMNCj4gQEAgLTEwNTQsNiArMTA1NCw0OSBAQCBzdGF0aWMgaW50
-IHJ0NzIxX3NkY2FfZnUwZl9jYXB0dXJlX3B1dChzdHJ1Y3QNCj4gc25kX2tjb250cm9sICprY29u
-dHJvbCwNCj4gIAlyZXR1cm4gY2hhbmdlZDsNCj4gIH0NCj4gDQo+ICtzdGF0aWMgaW50IHJ0NzIx
-X2ltcF9vbm9mZl9nZXQoc3RydWN0IHNuZF9rY29udHJvbCAqa2NvbnRyb2wsDQo+ICsJCQlzdHJ1
-Y3Qgc25kX2N0bF9lbGVtX3ZhbHVlICp1Y29udHJvbCkgew0KPiArCXN0cnVjdCBzbmRfc29jX2Nv
-bXBvbmVudCAqY29tcG9uZW50ID0gc25kX2tjb250cm9sX2NoaXAoa2NvbnRyb2wpOw0KPiArCXN0
-cnVjdCBydDcyMV9zZGNhX3ByaXYgKnJ0NzIxID0NCj4gK3NuZF9zb2NfY29tcG9uZW50X2dldF9k
-cnZkYXRhKGNvbXBvbmVudCk7DQo+ICsNCj4gKwl1Y29udHJvbC0+dmFsdWUuaW50ZWdlci52YWx1
-ZVswXSA9IHJ0NzIxLT5pbXBfb2ZmOw0KPiArDQo+ICsJcmV0dXJuIDA7DQo+ICt9DQo+ICsNCj4g
-K3N0YXRpYyBpbnQgcnQ3MjFfaW1wX29ub2ZmX3B1dChzdHJ1Y3Qgc25kX2tjb250cm9sICprY29u
-dHJvbCwNCj4gKwkJc3RydWN0IHNuZF9jdGxfZWxlbV92YWx1ZSAqdWNvbnRyb2wpDQo+ICt7DQo+
-ICsJc3RydWN0IHNuZF9zb2NfY29tcG9uZW50ICpjb21wb25lbnQgPSBzbmRfa2NvbnRyb2xfY2hp
-cChrY29udHJvbCk7DQo+ICsJc3RydWN0IHJ0NzIxX3NkY2FfcHJpdiAqcnQ3MjEgPQ0KPiBzbmRf
-c29jX2NvbXBvbmVudF9nZXRfZHJ2ZGF0YShjb21wb25lbnQpOw0KPiArCWludCBwcmV2X2ltcF9v
-ZmYsIGNoYW5nZWQgPSAwLCByZXQ7DQo+ICsNCj4gKwlpZiAoIXJ0NzIxLT5od19pbml0KQ0KPiAr
-CQlyZXR1cm4gMDsNCj4gKw0KPiArCXJldCA9IHBtX3J1bnRpbWVfcmVzdW1lX2FuZF9nZXQoY29t
-cG9uZW50LT5kZXYpOw0KPiArCWlmIChyZXQgPCAwKQ0KPiArCQlyZXR1cm4gcmV0Ow0KPiArDQo+
-ICsJcHJldl9pbXBfb2ZmID0gcnQ3MjEtPmltcF9vZmY7DQo+ICsJcnQ3MjEtPmltcF9vZmYgPSB1
-Y29udHJvbC0+dmFsdWUuaW50ZWdlci52YWx1ZVswXTsNCj4gKw0KPiArCWlmIChydDcyMS0+aW1w
-X29mZiA9PSAxKQ0KPiArCQlydF9zZGNhX2luZGV4X3VwZGF0ZV9iaXRzKHJ0NzIxLT5tYnFfcmVn
-bWFwLA0KPiBSVDcyMV9DQVBfUE9SVF9DVFJMLA0KPiArCQkJUlQ3MjFfSFBfQU1QXzJDSF9DQUwx
-LCAweDA0MDAsIDB4MDAwMCk7DQo+ICsJZWxzZQ0KPiArCQlydF9zZGNhX2luZGV4X3VwZGF0ZV9i
-aXRzKHJ0NzIxLT5tYnFfcmVnbWFwLA0KPiBSVDcyMV9DQVBfUE9SVF9DVFJMLA0KPiArCQkJUlQ3
-MjFfSFBfQU1QXzJDSF9DQUwxLCAweDA0MDAsIDB4MDQwMCk7DQo+ICsNCj4gKwljaGFuZ2VkID0g
-KHJ0NzIxLT5pbXBfb2ZmICE9IHByZXZfaW1wX29mZikgPyAxIDogMDsNCj4gKw0KPiArCXBtX3J1
-bnRpbWVfbWFya19sYXN0X2J1c3koY29tcG9uZW50LT5kZXYpOw0KPiArCXBtX3J1bnRpbWVfcHV0
-X2F1dG9zdXNwZW5kKGNvbXBvbmVudC0+ZGV2KTsNCj4gKw0KPiArCXJldHVybiBjaGFuZ2VkOw0K
-PiArfQ0KPiArDQo+ICBzdGF0aWMgaW50IHJ0NzIxX3NkY2FfZnVfaW5mbyhzdHJ1Y3Qgc25kX2tj
-b250cm9sICprY29udHJvbCwNCj4gIAlzdHJ1Y3Qgc25kX2N0bF9lbGVtX2luZm8gKnVpbmZvKQ0K
-PiAgew0KPiBAQCAtMTE3MSw2ICsxMjE0LDggQEAgc3RhdGljIGNvbnN0IHN0cnVjdCBzbmRfa2Nv
-bnRyb2xfbmV3DQo+IHJ0NzIxc19zZGNhX2NvbnRyb2xzW10gPSB7DQo+ICAJCVNEV19TRENBX0NU
-TChGVU5DX05VTV9BTVAsIFJUNzIxX1NEQ0FfRU5UX1VTRVJfRlUwNiwNCj4gIAkJCVJUNzIxX1NE
-Q0FfQ1RMX0ZVX1ZPTFVNRSwgQ0hfUiksIDAsIDB4NTcsIDAsDQo+ICAJCXJ0NzIxX3NkY2Ffc2V0
-X2dhaW5fZ2V0LCBydDcyMV9zZGNhX3NldF9nYWluX3B1dCwgb3V0X3ZvbF90bHZfcyksDQo+ICsJ
-U09DX1NJTkdMRV9FWFQoIkltcGVkYW5jZSBTZW5zaW5nIE9uT2ZmIiwgU05EX1NPQ19OT1BNLCAw
-LCAxLCAwLA0KPiArCQlydDcyMV9pbXBfb25vZmZfZ2V0LCBydDcyMV9pbXBfb25vZmZfcHV0KSwN
-Cj4gIH07DQo+IA0KPiAgc3RhdGljIGNvbnN0IHN0cnVjdCBzbmRfa2NvbnRyb2xfbmV3IHJ0NzIx
-dV9zZGNhX2NvbnRyb2xzW10gPSB7IGRpZmYgLS1naXQNCj4gYS9zb3VuZC9zb2MvY29kZWNzL3J0
-NzIxLXNkY2EuaCBiL3NvdW5kL3NvYy9jb2RlY3MvcnQ3MjEtc2RjYS5oIGluZGV4DQo+IDJhZTY4
-Y2UzZmRlMi4uYjU5NGZkOTcyMTlmIDEwMDY0NA0KPiAtLS0gYS9zb3VuZC9zb2MvY29kZWNzL3J0
-NzIxLXNkY2EuaA0KPiArKysgYi9zb3VuZC9zb2MvY29kZWNzL3J0NzIxLXNkY2EuaA0KPiBAQCAt
-NDYsNiArNDYsNyBAQCBzdHJ1Y3QgIHJ0NzIxX3NkY2FfcHJpdiB7DQo+ICAJYm9vbCBmdTFlX21p
-eGVyX211dGVbNF07DQo+ICAJaW50IHdmX2lkOw0KPiAgCWludCBod192aWQ7DQo+ICsJaW50IGlt
-cF9vZmY7DQo+ICB9Ow0KPiANCj4gIHN0cnVjdCBydDcyMV9zZGNhX2RtaWNfa2N0cmxfcHJpdiB7
-DQo+IC0tDQo+IDIuNTYuMQ0KDQo=
+From: Jack Yu <jack.yu@realtek.com>
+
+HP impedance sensing of RT721_S (BIT(10) of RT721_HP_AMP_2CH_CAL1) is
+enabled by the jack initial settings. Add an "Impedance Sensing Disable
+Switch" control so that it can be turned off for factory tests. The
+default value 0 leaves the hardware untouched.
+
+The setting is kept in the driver and applied again after
+rt721_sdca_jack_preset() re-initializes the jack function, so it is not
+lost on re-attach or reset.
+
+Signed-off-by: Jack Yu <jack.yu@realtek.com>
+---
+ sound/soc/codecs/rt721-sdca.c | 53 +++++++++++++++++++++++++++++++++--
+ sound/soc/codecs/rt721-sdca.h |  1 +
+ 2 files changed, 52 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/codecs/rt721-sdca.c b/sound/soc/codecs/rt721-sdca.c
+index 8bca6b553977..2b631bdb215f 100644
+--- a/sound/soc/codecs/rt721-sdca.c
++++ b/sound/soc/codecs/rt721-sdca.c
+@@ -1054,6 +1054,46 @@ static int rt721_sdca_fu0f_capture_put(struct snd_kcontrol *kcontrol,
+ 	return changed;
+ }
+ 
++static int rt721_imp_onoff_get(struct snd_kcontrol *kcontrol,
++			       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
++	struct rt721_sdca_priv *rt721 = snd_soc_component_get_drvdata(component);
++
++	ucontrol->value.integer.value[0] = rt721->imp_off;
++
++	return 0;
++}
++
++static int rt721_imp_onoff_put(struct snd_kcontrol *kcontrol,
++			       struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
++	struct rt721_sdca_priv *rt721 = snd_soc_component_get_drvdata(component);
++	bool off = !!ucontrol->value.integer.value[0];
++	int ret;
++
++	if (rt721->imp_off == off)
++		return 0;
++
++	rt721->imp_off = off;
++
++	if (!rt721->hw_init)
++		return 1;
++
++	ret = pm_runtime_resume_and_get(component->dev);
++	if (ret < 0)
++		return ret;
++
++	ret = rt_sdca_index_update_bits(rt721->mbq_regmap, RT721_CAP_PORT_CTRL,
++					RT721_HP_AMP_2CH_CAL1, BIT(10),
++					off ? 0 : BIT(10));
++
++	pm_runtime_put_autosuspend(component->dev);
++
++	return ret < 0 ? ret : 1;
++}
++
+ static int rt721_sdca_fu_info(struct snd_kcontrol *kcontrol,
+ 	struct snd_ctl_elem_info *uinfo)
+ {
+@@ -1171,6 +1211,8 @@ static const struct snd_kcontrol_new rt721s_sdca_controls[] = {
+ 		SDW_SDCA_CTL(FUNC_NUM_AMP, RT721_SDCA_ENT_USER_FU06,
+ 			RT721_SDCA_CTL_FU_VOLUME, CH_R), 0, 0x57, 0,
+ 		rt721_sdca_set_gain_get, rt721_sdca_set_gain_put, out_vol_tlv_s),
++	SOC_SINGLE_EXT("Impedance Sensing Disable Switch", SND_SOC_NOPM, 0, 1, 0,
++		       rt721_imp_onoff_get, rt721_imp_onoff_put),
+ };
+ 
+ static const struct snd_kcontrol_new rt721u_sdca_controls[] = {
+@@ -2075,10 +2117,17 @@ int rt721_sdca_io_init(struct device *dev, struct sdw_slave *slave)
+ 
+ 	rt721_sdca_dmic_preset(rt721);
+ 	rt721_sdca_amp_preset(rt721);
+-	if (rt721->wf_id == RT721_S)
++	if (rt721->wf_id == RT721_S) {
+ 		rt721_sdca_jack_preset(rt721);
+-	else
++
++		if (rt721->imp_off)
++			rt_sdca_index_update_bits(rt721->mbq_regmap,
++						  RT721_CAP_PORT_CTRL,
++						  RT721_HP_AMP_2CH_CAL1,
++						  BIT(10), 0);
++	} else {
+ 		rt721u_sdca_jack_preset(rt721);
++	}
+ 
+ 	if (rt721->hs_jack && (!rt721->first_hw_init))
+ 		rt721_sdca_jack_init(rt721);
+diff --git a/sound/soc/codecs/rt721-sdca.h b/sound/soc/codecs/rt721-sdca.h
+index 2ae68ce3fde2..6e4946f4f6a5 100644
+--- a/sound/soc/codecs/rt721-sdca.h
++++ b/sound/soc/codecs/rt721-sdca.h
+@@ -46,6 +46,7 @@ struct  rt721_sdca_priv {
+ 	bool fu1e_mixer_mute[4];
+ 	int wf_id;
+ 	int hw_vid;
++	bool imp_off;
+ };
+ 
+ struct rt721_sdca_dmic_kctrl_priv {
+-- 
+2.56.1
+
