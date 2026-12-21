@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4066081BBC
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E4F6073502
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fjZE4YNw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDt6lle8
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=tqGaMBOI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzL/s+Kq
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id A3CB1602A8;
-	Mon, 21 Dec 2026 18:17:36 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A3CB1602A8
+	by alsa0.perex.cz (Postfix) with ESMTPS id 096A4602BA;
+	Mon, 21 Dec 2026 18:17:58 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 096A4602BA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873466;
-	bh=fOZrq0o86QNs0whW/Mbvgw5BIWTW2PYF8HTYJIXRvys=;
+	s=default; t=1797873488;
+	bh=WlIKvN4xNbziJ1I2ibCP3V3JFadb91ng2Pnu8iYpEK4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=fjZE4YNw15Sdr+1DNABWi/VprvBF7373OscybN6Vot0LZznsCIGRnA79C7QDZC8/N
-	 pxYbwycaiTpD5hZlbVDikyx5npNiYmtefOeRnXDrYxo+gafaH82N2J5X17Zej3XMue
-	 7TPjF5hgiRjkVBrftmC5ptBavKK07BeYLvcc13n0=
+	b=tqGaMBOIExHPNdwO2jBKPO1H9rCtw6GCSCk4XtYb5s5IMgoFznIYuwKj/ViztL5QE
+	 CWcKd10Fj+oFZ0D0dvSVCH2ATiI9raN7Ucz+Q+6388uUQ9fMUnjctM4GtJp15FxJ68
+	 wJay07GOokQg4sNXveoO84HyQLsJ+8ZD2Mahfvc4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 4830AF8064C; Mon, 21 Dec 2026 18:16:30 +0100 (CET)
+	id 37813F8067A; Mon, 21 Dec 2026 18:16:55 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2780FF80649;
-	Mon, 21 Dec 2026 18:16:30 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id D9ECFF806CA;
+	Mon, 21 Dec 2026 18:16:54 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 00CD1F8060D; Mon, 21 Dec 2026 18:16:24 +0100 (CET)
+	id F08DDF8067E; Mon, 21 Dec 2026 18:16:48 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,66 +39,70 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873381;
-	b=kuquuKh9bVfZc+j6vEGQFHbHzenpNS7eaPE7zVkzYaWmgoJdOxeY4MfZh7Fl7ylq4wxv
-	 tPHFS5PzH3phPaVk+A5e15jJaxEHvGx/BZaIhBtAhm6d50YGMawp43llLv9k2umXgx3lh
-	 tCat3nSoA9Jfx/EF8iPM9I5acqMKbMGilkO+S3mHa8eExC0wY43wNhds6rE5+M8UcFzn+
-	 tPjrO2UZvCvbZau/qoZruq/N3FeKu0AjnNOYXqUzMvpou0JOoujc12PMWGde36q6Nk1qk
-	 nxkxc9YpwPjy04V/ABB0j39E5bzA5Bp7YTzPePr2KfoUqWOgn1u/SVnNsXBldZ5F+WQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873407;
+	b=fV/CbE/2hjgY/xm5nVaRntHw22CzgT0Juyeg1dp1007pPxb9kQhh/nPjSzmaXXWjhRKV
+	 WQHgDW48q2+BlKDEca65BGaAyAXG+ZA5loVUQPdyQ5jroVpeSBOQwblMcfKAlEHrnX/kr
+	 XMfhuyC9G9JQcB7l/RMIkxSNdq6C/T5Kb16JBvcR13B3CPlDdfIaKNojYFAxwxKfGdIQc
+	 ZED/Xa4Gds+V8JoOQipc2yWT4rTuu2AbZ/wVuArYGGOA+MDkuMeNueZuWICymEKrkY3UZ
+	 LXfBmSzAMVNSbDbrTtAFHLZqFTct3hrkGXzI4GCIF0W6aV+/ybPL0Fmwq+OjTqxyy7w==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873381;
+	c=relaxed/simple; t=1797873407;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=fOZrq0o86QNs0whW/Mbvgw5BIWTW2PYF8HTYJIXRvys=;
-	b=Wpf1edTw93FR90xXKncDjeMJJ7s055H/boygu08I7ADVfFOGbbwufE4IDqTNj+lgFil5
-	 OEcqHE8qfCftlmWdCwU3Zow20Ys6kWEfZrKRRgPJ0AiR4DoQO6e16VmnmcqokZLuMVBxI
-	 QHBSO70G30WvlhZ4xb7MVElRKmz5nydjnyj7Ih2e7ikCFys3TRfXaeU7BdsqYOVEgsfe8
-	 FH9/p8NvDUjGBEcxgjSUeKcZfJSkBk155lf3e20iFyM0w1oY62ihK4KT7zjiCM6oeqTNR
-	 ZNKufVsG2z489zZXdRzEDXZXUk8wfvShs1hWe79cZMXfITunmpPCMiLSV4OmVdh+ixA==
+	bh=WlIKvN4xNbziJ1I2ibCP3V3JFadb91ng2Pnu8iYpEK4=;
+	b=osfS0NZ8HwjPFAaugrMp7CxOEpwK4kCZbnAs1yKZuv+i2ievqqmvoPpuJ18uJr4iuJQ7
+	 I7YznaMYwd+wmItl/+BVscae0R/uXbinzUKwLpaTcU6vh05SH+KKlYoxpDx+tyzwW5l93
+	 w+JTsje9CzQlkM5r/rqlWLREv6YYBgKLGDmWPqkRJ7u+GAIIGxQnl2eZDQMHIE1dAcrjR
+	 boXmzNboZz7UE0foohou2kfe70qDvCM9JSImulxKw74tzQ2q5pwgmvOq+/57/UBhi76nj
+	 FpIYLCvQw3ld2MAa5UqykAFDI5QNG1reAb0i4AbHeuCT6yh+0rEOscGAXAUM2Szh2gg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ZDt6lle8;
+ header.s=k20260515 header.b="NzL/s+Kq";
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 34BB5F80557
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:16:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 34BB5F80557
+	by alsa1.perex.cz (Postfix) with ESMTPS id 33641F8067B
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:16:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 33641F8067B
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ZDt6lle8
+ header.s=k20260515 header.b=NzL/s+Kq
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 20D236217E;
-	Mon, 21 Dec 2026 17:16:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D2E1F000E4;
-	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1B42B62230;
+	Mon, 21 Dec 2026 17:16:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411A91F008B5;
+	Mon, 21 Dec 2026 17:16:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873378;
-	bh=SyN2kRUQvY1BxRJCvhzX+D8AOV80vf+dbc+7OMtDWLc=;
+	s=k20260515; t=1797873403;
+	bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZDt6lle8toPqu3yT8sVJBdz3PES7a5TyEdJYixbciCd4XnhhEsGR4bRa3253FZ5sZ
-	 HLn7d8Sc1vNyqErdjsYodDciZXp4lc7iPd+WmpEOCxwfI77184RRbOp4IcBEPd2xlf
-	 RtzaNFU113K9F2/ORfrpeFx5oLQSi8qdV1bpr6CdKFYsuP5V6hFhJu+Oj3LE2p4gpd
-	 uGRzN8v0oIJ/T0kHm2kBpRtZFkjrOQ559h2u9hEZFBhIb6np5tw2iJcZ76L4NOO5Jh
-	 wszcdSfuPAeuazpg78W4EIN0Zx+cf+oYKsgiT/cwWsj9uY0xQ0OwpK1XtsdggTidM/
-	 N5Ecx1CTT754Q==
+	b=NzL/s+KqNaEE0e5t/KAlYQFq6u41kTg6YyadBAnFYvj3kAMF/ABTSSzXw9EPcs2rs
+	 p/MtyiSSLZbGQZbYv/wk0cqzQIXNQHaC3g3q5oFjemy7M+9aN8gxPxB2vc5A5Nc3M+
+	 v0SqDXmhdB3zJD/nxgFyWOUxcmLSqww0O6kzih679t2jdLG3FIPPW6wmeT5MxP+WV4
+	 8kMfeaOPRZ0mTpv6jPX52FVTJEQRkVC5uwHogSzCAkytEHrRM3bobdKizfH7CVmjUb
+	 SzPcQbuJcjRKdMmuSthXvSJ0sVYXtfWZ7sFs3nFaFVPxSoMwSjoiv2r+++ba+4nQbI
+	 KFbHaTczjPmFA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	vkoul@kernel.org,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: compress: Set the draining state before
- the drain trigger
-Date: Mon, 21 Dec 2026 11:50:14 -0500
-Message-ID: <20261221171316.1184659-99-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8195: Use
+ devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:50:26 -0500
+Message-ID: <20261221171316.1184659-111-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +113,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 5COYTX6IYKT63TNMLQJDII7TP5WS7EOT
-X-Message-ID-Hash: 5COYTX6IYKT63TNMLQJDII7TP5WS7EOT
+Message-ID-Hash: T534BA3XADGFKA77PMHKYMFLXUKYAXQT
+X-Message-ID-Hash: T534BA3XADGFKA77PMHKYMFLXUKYAXQT
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +126,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/5COYTX6IYKT63TNMLQJDII7TP5WS7EOT/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/T534BA3XADGFKA77PMHKYMFLXUKYAXQT/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,384 +134,316 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 84aede82dd4e628d863d5eb597f3b164f1c1f2d9 ]
+[ Upstream commit 4169b6a5cdd350a6ad47525ec117eb887234b5f5 ]
 
-The state of the stream is set to SNDRV_PCM_STATE_DRAINING only after the
-drain trigger has been sent to the driver.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-Drivers can not block in the trigger callback and the drain is completed
-asynchronously: snd_compr_drain_notify() can be called either from the
-trigger callback itself or from a different context as soon as the
-trigger returns. If that happens before the core updates the state then
-the notification is lost: the state is overwritten with DRAINING right
-after it and the wait for the drain to complete will not be woken up.
-
-Set the state before the trigger is issued and restore it if the trigger
-fails. The partial_drain flag is cleared on the error path as well as it
-would otherwise be left set for the next drain.
-
-Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Link: https://patch.msgid.link/20261007084955.1256-5-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `84aede82dd4e` to the checked-out **Linux v7.3.6** tree. A
-driver can complete a drain before the ALSA core starts waiting. The
-core then overwrites the completed state with `DRAINING`, leaving the
-application waiting for a notification the driver already delivered. I
-verified an asynchronous completion path in this tree, applied the patch
-to a temporary copy, compiled the patched source, and tested both drain
-operations. [Local wait helper](/home/sasha/linux-
-cve/sound/core/compress_offload.c:931) · [Completion
-callback](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
+**Backport commit `4169b6a5cdd3` to the checked-out Linux v7.3.6 tree.**
+On MT8195 Cherry boards, unbinding the audio front end, or failing probe
+after its DMA pool has been assigned, leaves `dev->dma_mem` set. The
+next probe of the same device returns `-EBUSY` before the driver can
+register the audio component. The one-line fix applies cleanly, and its
+managed helper is already present in v7.3.6. [MT8195
+probe](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
+pcm.c:3066) · [Cherry board configuration](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:282) · [DMA
+assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: compress`, action `Set`. The stated
-  intent is to enter `DRAINING` before asking the driver to drain.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Peter
-  Ujfalusi <peter.ujfalusi@linux.intel.com>`, `Link: https://patch.msgid
-  .link/20261007084955.1256-5-peter.ujfalusi@linux.intel.com`, and
-  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. [Original submission](https://patch.msgid.link/20261007
-  084955.1256-5-peter.ujfalusi@linux.intel.com)
-- **1.3 Record:** The author describes two failures. Early completion
-  can leave a drain ioctl blocked. A rejected partial drain can leave
-  `partial_drain` set for the next operation. The message gives the
-  ordering that causes the hang, with no affected-version claim, crash
-  trace, or field report.
-- **1.4 Record:** The fix is explicit. Although the subject uses “Set,”
-  the body identifies the lost completion and the missing error
-  rollback.
+- **1.1 Record:** Subsystem `ASoC: mediatek: mt8195`. The action verb is
+  *Use*. The claimed intent is to release the device’s reserved-memory
+  assignment on removal by using managed initialization.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of the
+  review is addressed in phase 4. [Commit’s Link trailer](https://patch.
+  msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com)
+- **1.3 Record:** The author identifies a missing release on removal.
+  The message gives no affected version, user report, stack trace, or
+  observed symptom. The failed-reprobe consequence comes from the local
+  code.
+- **1.4 Record:** This is a resource-lifetime fix under a helper-
+  conversion subject. The original probe acquires an assignment that
+  neither its error exits nor its remove callback release.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** One file, `sound/core/compress_offload.c`, changes by
-  **+23/−1** across five ordinary diff hunks. The three affected
-  functions are `snd_compress_wait_for_drain()`, `snd_compr_drain()`,
-  and `snd_compr_partial_drain()`.
-- **2.2 Record:** Hunk 1 removes the state write from the wait helper
-  and documents the caller’s responsibility. Hunks 2–3 save the prior
-  state in the full-drain handler, set `DRAINING` before the trigger,
-  and restore the saved state on error. Hunks 4–5 do the same for
-  partial drain and clear `partial_drain` on error. A rejected partial
-  drain preserves `next_track`, so it can be retried. [Full
-  drain](/home/sasha/linux-cve/sound/core/compress_offload.c:966) ·
-  [Partial drain](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:1018)
-- **2.3 Record:** This is a completion-ordering bug. The notifier sets
-  `SETUP` for full drain or `RUNNING` for partial drain, then wakes the
-  queue. The old code can overwrite either result. The patched code
-  preserves it, so the wait predicate succeeds even if the wake happened
-  before the caller reached the wait. A stale `partial_drain` flag would
-  also make a later full-drain notification choose `RUNNING`.
-  [Notifier](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
-  · [Wait predicate](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:952)
-- **2.4 Record:** Regression risk is low. The driver sees the intended
-  in-progress state earlier. Both error paths restore the saved state,
-  and the patch adds no lock, allocation, interface, or change to the
-  wait predicate.
+- **2.1 Record:** One file, `sound/soc/mediatek/mt8195/mt8195-afe-
+  pcm.c`, changes by `+1/−1`. The only modified function is
+  `mt8195_afe_pcm_dev_probe()`.
+- **2.2 Record:** The single hunk changes
+  `of_reserved_mem_device_init(dev)` to
+  `devm_of_reserved_mem_device_init(dev)`. Both use `memory-region`
+  index zero. The managed helper allocates a cleanup record, performs
+  the assignment, and registers the record on success. The probe keeps
+  its existing error check. [Managed helper](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** Successful attachment to an active region allocates an
+  `rmem_assigned_device` and puts it on the OF assignment list. Release
+  removes the entry, invokes the backend’s release callback, and frees
+  the entry. For the coherent pool used on Cherry, the callback clears
+  `dev->dma_mem`. The physical carveout remains reserved for reuse. [OF
+  assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
+  [OF release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778) ·
+  [Coherent-pool release](/home/sasha/linux-
+  cve/kernel/dma/coherent.c:358)
+- **2.4 Record:** The cleanup covers both unbind and later probe
+  failure. Devres releases resources in reverse registration order, so
+  the pool stays attached while subsequently registered audio resources
+  unwind. The additional allocation can return `-ENOMEM` before
+  assignment. With `CONFIG_OF_RESERVED_MEM` disabled, the stub’s error
+  changes from `-ENOSYS` to `-EOPNOTSUPP`. Both errors terminate probe.
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540) · [Configuration
+  stubs](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:58)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the helper’s late state write to
-  `917f4b5cba78`. That version initially waited on a separate completion
-  flag. **`f44f2a5417b2` introduced the specific lost-completion hang**
-  by making both notification and waiting depend on `runtime->state`.
-  Both commits first appeared in v3.13. The separate stale-flag issue
-  dates to `f79a732a8325`, first present in v5.8. All three are
-  ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. I inspected the
-  originating diffs and checked release-tag ancestry directly.
-- **3.3 Record:** Recent changes in the local file address task restart,
-  metadata, gapless buffer geometry, and failed parameter setup. The
-  three upstream commits immediately preceding the candidate address
-  module lifetime, open-file registration, and disconnect handling.
-  Their diffs do not supply any part of the drain fix.
-- **3.4 Record:** Peter Ujfalusi is a listed Intel ASoC and SOF
-  maintainer and a recurring contributor to the local compressed-audio
-  core. His local commits include `eadf0118ab29` on gapless buffer
-  geometry and `612109762a80` on failed parameter setup. Vinod Koul is
-  the listed compressed-audio maintainer. [Compressed
-  audio](/home/sasha/linux-cve/MAINTAINERS:25631) · [Intel
-  ASoC](/home/sasha/linux-cve/MAINTAINERS:12988) ·
-  [SOF](/home/sasha/linux-cve/MAINTAINERS:25691)
-- **3.5 Record:** The fix stands alone. Local handlers, state type,
-  flags, notifier, and wait queue provide everything it uses. Applying
-  and compiling patch 04 by itself confirmed that conclusion.
+- **3.1 Record:** Blame identifies Trevor Wu’s `4d408ea0282c`, *ASoC:
+  mediatek: mt8195: support reserved memory assignment*. Its diff added
+  initialization without teardown. Ancestry checks place it after v5.16,
+  in v5.17-rc1 and v5.17, and in the checked-out HEAD.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified commit and the subsequent history of this file.
+  `863da1c17616` changed probe error reporting. Later remove-path fixes
+  addressed clock or runtime-PM cleanup.
+- **3.3 Record:** Recent local changes include IRQ lookup error
+  propagation (`ab550348af9d`) and runtime-resume error handling
+  (`7f031d2077ff`). Neither supplies the missing release. The candidate
+  was posted in a series and works independently of the sibling driver
+  conversions.
+- **3.4 Record:** Mukesh Ojha authored the corresponding MT8186 and
+  MT8188 conversions, among others. The path-limited author search
+  establishes that contribution. `MAINTAINERS` identifies Liam Girdwood
+  and Mark Brown for ASoC. [ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The prerequisite is `b71ace1a003e`, which introduced
+  the managed OF helper. It is an ancestor of HEAD. The local header
+  declares it, the core exports it, and the patched driver object
+  references that symbol.
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v5
-  04/28**. It found series revisions v1 through v5. This individual fix
-  was new in v5. During v4 review, Mark Brown identified the interval in
-  which the DSP could finish first. Ujfalusi agreed and proposed saving
-  and restoring the state on trigger failure. Brown subsequently
-  acknowledged applying the v5 series upstream. The retrieved v5 thread
-  contains no objection or stable nomination for patch 04. [Brown’s
-  review](https://lore.kernel.org/r/asTBaMNMC2UlWaKC@sirena.co.uk) ·
-  [Ujfalusi’s reply](https://lore.kernel.org/r/9724b0b1-80dc-4e73-a02c-
-  363354de0035@linux.intel.com) · [Maintainer response](https://lore.ker
-  nel.org/r/179137184235.2423942.7003058373537926327.b4-ty@b4)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Vinod Koul,
-  Jaroslav Kysela, Takashi Iwai, Liam Girdwood, Mark Brown, and `linux-
-  sound`. Brown’s review comment is directly documented. The recipient
-  list alone establishes no review endorsement from the others.
-- **4.3 Record:** The `Link` points to the patch. The evidence for
-  discovery is Brown’s review. I found no separate user or sanitizer
-  report and could not establish an affected-user count.
-- **4.4 Record:** The larger series adds SOF IPC4 compressed audio. Its
-  cover letter reports Arrow Lake IPC4 playback testing with MP3, AAC,
-  and Vorbis, plus NXP IPC3 testing with no drain coverage. The cover
-  letter does not claim that hardware testing exercised early
-  completion. Patch 04 independently fixes the existing core. [Series
-  cover letter](https://lore.kernel.org/r/20261007084955.1256-1-
-  peter.ujfalusi@linux.intel.com)
-- **4.5 Record:** The local stable-mail search returned no matching
-  discussion. Remote stable archive queries encountered HTTP errors or
-  timed out. A separate stable nomination or objection remains
-  **unverified** and carries no weight in the decision.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It found v1
+  patch **37/42** and v2 patch **9/12**. The v2 cover letter records a
+  rebase and carried review credit. Mark Brown’s v1 feedback concerned
+  splitting the cross-subsystem submission. The saved 16-message v2
+  thread contains no objection or stable nomination specific to patch 9.
+  V2 was the latest matching revision found. [V1 patch](https://patch.ms
+  gid.link/20260705194019.2565498-5-mukesh.ojha@oss.qualcomm.com) · [V2
+  patch](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-September/112572.html) · [V2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, MediaTek
+  maintainers Matthias Brugger and AngeloGioacchino Del Regno, and the
+  sound and MediaTek lists were included. Brown committed the patch. **I
+  did not count Dudau’s trailer as independent MT8195 review evidence.**
+  His archived review explicitly covers the HDLCD, Komeda, and Mali-DP
+  display drivers. [Dudau’s
+  review](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-July/109417.html)
+- **4.3 Record:** The commit links to the patch submission. I found no
+  MT8195 hardware failure report, affected-user count, or hardware test
+  result. Two targeted lore bug-report queries returned HTTP 404.
+- **4.4 Record:** V2 contains 12 conversions. The MT8195 AFE patch uses
+  the existing core helper and changes one driver. The separately posted
+  MT8195 SOF patch is for a different driver. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
+- **4.5 Record:** I found no stable-specific nomination, objection, or
+  rationale for this fix. Direct archive access was incomplete. A
+  broader stable-inbox query returned 379 messages, with no matching
+  MT8195 audio fix in the filtered results. This search result carries
+  no weight in the verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Call paths and reachability
 
-- **5.1 Record:** The two drain handlers and their shared wait helper
-  are the complete set of changed functions.
-- **5.2 Record:** `snd_compr_ioctl()` calls each handler from its
-  corresponding ioctl case while holding `stream->device->lock`. Both
-  handlers call the wait helper after a successful trigger. The compat
-  ioctl forwards to the same dispatcher. [Ioctl
-  dispatch](/home/sasha/linux-cve/sound/core/compress_offload.c:1397) ·
-  [File operations](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:1408)
-- **5.3 Record:** The handlers call `stream->ops->trigger()`. The helper
-  drops the device mutex and waits interruptibly for `state !=
-  DRAINING`. The notifier changes that state and wakes the queue without
-  acquiring the device mutex. The wait checks its condition before
-  sleeping. [Wait helper](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:943) · [Wait
-  implementation](/home/sasha/linux-cve/include/linux/wait.h:501)
-- **5.4 Record:** Intel SST provides a concrete local path. Its
-  compressed trigger submits a DSP drain request without waiting for
-  completion. The threaded IRQ path processes the firmware’s drain
-  message and invokes the registered callback, which reaches
-  `snd_compr_drain_notify()`. That path can run before the ioctl thread
-  executes its next state write. This establishes reachability
-  independently of the new SOF driver. [SST trigger](/home/sasha/linux-
-  cve/sound/soc/intel/atom/sst-mfld-platform-compress.c:184) · [Drain
-  request](/home/sasha/linux-
-  cve/sound/soc/intel/atom/sst/sst_stream.c:409) · [Firmware
-  notification](/home/sasha/linux-
-  cve/sound/soc/intel/atom/sst/sst_ipc.c:281)
-- **5.5 Record:** Qualcomm Q6ASM and Q6APM also notify from end-of-
-  stream event handlers. The core STOP path supplies a related state-
-  handling precedent: it clears `partial_drain` before notifying.
-  [Q6ASM](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6asm-dai.c:542) ·
-  [Q6APM](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6apm-dai.c:169) ·
-  [Core STOP](/home/sasha/linux-cve/sound/core/compress_offload.c:879)
+- **5.1 Record:** The sole modified function is
+  `mt8195_afe_pcm_dev_probe()`. The corresponding local remove callback
+  conditionally suspends the AFE and returns. [Remove
+  callback](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
+  pcm.c:3225)
+- **5.2 Record:** The driver registers the function as its platform
+  `.probe` callback for `mediatek,mt8195-audio`. The driver core reaches
+  it through `really_probe()` → `call_driver_probe()` →
+  `platform_probe()`. This is a binding operation, outside the PCM
+  streaming and IRQ paths. [Driver registration](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3242) · [Platform
+  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** DMA-mask setup, allocations, clock acquisition, IRQ
+  setup, and component registration follow reserved-memory assignment.
+  Errors at these stages can unwind probe. Both failed probe and unbind
+  reach `device_unbind_cleanup()`, which runs `devres_release_all()`.
+  [Probe body](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3066) · [Core
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** On Cherry, the enabled AFE references `afe_mem`, a
+  non-reusable `shared-dma-pool` with `no-map`. Its coherent backend
+  rejects a second assignment to the same device while `dev->dma_mem` is
+  set. Administrative sysfs unbind and bind can reach that path. [Pool
+  description](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:182) · [DMA
+  backend](/home/sasha/linux-cve/kernel/dma/coherent.c:338) · [Sysfs
+  handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** The local MT8192 driver pairs its unmanaged
+  initialization with `devm_add_action_or_reset()` and a reserved-memory
+  release callback. This provides an in-tree example of the same
+  lifetime requirement. [MT8192 probe](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
 
 ### Phase 6 — Local applicability
 
 - **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. Local lines 982 and 1043 issue the triggers before
-  line 943 assigns `DRAINING`. The reviewed source and notifier match
-  `HEAD`. [Late assignment](/home/sasha/linux-
-  cve/sound/core/compress_offload.c:943)
-- **6.2 Record:** `git apply --check --verbose` accepted all five hunks
-  with an eight-line offset and no conflicts. I applied the unmodified
-  patch to a temporary copy of the local source and compiled
-  `compress_offload.o` against the checkout’s configured kernel headers.
-- **6.3 Record:** Local history contains partial-drain completion-state
-  and pause-during-drain fixes. Inspection of their changes and the
-  current source confirms that the late write and missing partial-error
-  cleanup both persist.
+  `1a0388846138`. The unmanaged call is present at line 3066, and the
+  driver file matches HEAD.
+- **6.2 Record:** `git apply --check --verbose` succeeded with a 50-line
+  offset and no edits. In a temporary export of HEAD, I applied the
+  exact upstream diff and cross-built the ARM64 AFE composite object,
+  the OF reserved-memory object, and the coherent DMA object.
+- **6.3 Record:** Driver inspection, platform cleanup inspection, and
+  path-limited history found no equivalent release in this tree. The
+  prerequisite helper is present, but the local MT8195 driver still
+  calls the unmanaged initializer.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** — ALSA compressed-audio core. The
-  affected population is users of compressed-offload devices.
-  `CONFIG_SND_COMPRESS_OFFLOAD` controls the object build. [Core
-  Makefile](/home/sasha/linux-cve/sound/core/Makefile:57)
-- **7.2 Record:** The local `sound/core/` history is active, including
-  November fixes to compressed audio, PCM, and device lifetime. Blame
-  independently establishes the age of this particular bug.
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. This is the
+  MediaTek MT8195 ASoC audio front end, selected by
+  `CONFIG_SND_SOC_MT8195`. [Driver Kconfig](/home/sasha/linux-
+  cve/sound/soc/mediatek/Kconfig:316)
+- **7.2 Record:** The last 20 local commits under `sound/soc/mediatek`
+  show active maintenance, including MT8195 clock, IRQ, startup, and
+  probe-error fixes. Blame separately establishes the age of this
+  particular omission.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Applications using a driver that supports compressed
-  drain are affected. Partial drain additionally requires playback and a
-  previously signalled next track. [Partial-drain
-  checks](/home/sasha/linux-cve/sound/core/compress_offload.c:1034)
-- **8.2 Record:** The trigger is completion before the old helper writes
-  `DRAINING`. It is timing-dependent on the verified SST path. An
-  application with access to the device can issue the ioctl without a
-  capability check in the drain path. Field frequency is unknown.
-- **8.3 Record:** **HIGH** for the affected application. Its drain can
-  wait indefinitely after the device has finished. The wait is
-  interruptible, and a successful STOP can release it. The demonstrated
-  impact is a stalled audio operation. [Interruptible
-  wait](/home/sasha/linux-cve/sound/core/compress_offload.c:952) · [STOP
-  recovery](/home/sasha/linux-cve/sound/core/compress_offload.c:879)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The change preserves completed drains and corrects error
-  recovery. Its scope is three internal functions, and both success and
-  rollback paths passed focused tests.
+- **8.1 Record:** Exposure is platform- and configuration-specific. The
+  in-tree Acer Tomato and HP Dojo descriptions include the affected
+  Cherry configuration.
+- **8.2 Record:** The trigger is a successful pool assignment followed
+  by unbind or a later probe failure, then another probe of the same
+  device. The sysfs bind controls are mode `0200`. I verified an
+  administrative path. Field frequency and an unprivileged trigger
+  remain unverified.
+- **8.3 Record:** **HIGH functional impact on an affected device:** the
+  second assignment returns `-EBUSY`, the AFE probe exits, and audio
+  component registration cannot complete. The OF assignment entry also
+  remains allocated. I found no evidence of a kernel crash, data
+  corruption, or security impact.
+- **8.4 Record:** The benefit is restoring audio-driver recovery after a
+  failed probe or rebind. Regression risk is low. The patch changes one
+  initialization call, uses an existing helper, and leaves the streaming
+  path untouched. The additional allocation and disabled-config errno
+  difference are the identified costs.
 
-### Phase 9 — Synthesis
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes the local driver
-  completion path, the user-visible hang, independent identification
-  during review, clean application, successful compilation, and passing
-  state-transition tests. The residual risk is the earlier state
-  becoming visible to driver callbacks. Hardware timing on this
-  checkout, field incidence, and separate stable-list discussion remain
-  unverified.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.1 Record:** The evidence for backporting is the verified stale
+  assignment, the resulting `-EBUSY` on a board configuration present in
+  this tree, the available prerequisite, clean application, and
+  successful targeted tests. The limits are lack of an on-board run,
+  unknown field incidence, and unverified driver-specific independent
+  review.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The wait observes early
-  completion. Mock-driver tests covered immediate completion, deferred
-  completion, and trigger rejection for both handlers. |
-  | Fixes a real user-visible bug | PASS | The local firmware callback
-  can finish while the ioctl thread still has a pending write of
-  `DRAINING`. |
-  | Important issue | PASS | A completed audio operation can leave its
-  caller blocked indefinitely. |
-  | Small and contained | PASS | One file, +23/−1, five hunks. |
-  | No new feature or API | PASS | The diff changes internal state
-  ordering and error rollback. |
-  | Applies to this tree | PASS | All hunks applied as supplied, and the
-  patched translation unit compiled. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Release ordering checked,
+patched ARM64 objects built, isolated assignment and managed-release
+test passed. Hardware testing remains unverified. |
+| Fixes a real bug affecting users | PASS | A stale pool attachment
+prevents the AFE from rebinding on the identified board configuration. |
+| Important issue | PASS | The affected device loses audio-driver
+availability on reprobe. |
+| Small and contained | PASS | One function, one file, `+1/−1`. |
+| No new feature or API | PASS | Calls a helper already declared and
+exported by v7.3.6. |
+| Applies to this tree | PASS | Exact diff applied and compiled without
+adjustment. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary user-visible hang fix.
-- **9.4 Record:** Backport the individual commit to v7.3.6 as written.
-  It needs no companion patch or local adjustment.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver resource-cleanup and recovery fix.
+- **9.4 Record:** Backport the upstream change as written to v7.3.6.
 
 ### Verification
 
 | Phase | Verification actions and results |
 |---|---|
-| 1 | Checked the repository root, Makefile version, and `git describe
-HEAD`. A bounded subject search on local `master` found no match. The
-same path-limited search on `origin/master` located `84aede82dd4e`. Read
-its full message and trailers. |
-| 2 | Compared `git show` and `--numstat` with the supplied diff. Read
-the local handlers, notifier, and wait predicate. Confirmed the five
-hunks, +23/−1 scope, completion states, and error behavior. |
-| 3 | Ran line-range blame, inspected the historical diffs, and used
-`merge-base --is-ancestor` against `HEAD` and adjacent release tags.
-Checked bounded file, function, and author histories, the three
-preceding upstream diffs, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Matched patch ID
-`4e6cf2af0590`, read the 30-message v5 mailbox and both v4 review
-replies. Direct web fetches and some archive lookups failed. Retried
-through `b4` and `lei` after correcting local invocation errors. The
-patch discussion was recovered. A comprehensive stable-list result was
-unavailable. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace native and compat dispatch, ASoC trigger forwarding, SST request
-and IRQ completion, Qualcomm notifications, and STOP recovery. |
-| 6 | Confirmed the affected sources match `HEAD`. Checked recent file
-history and drain-related changes. Ran the clean-apply check, applied
-the patch in a temporary directory, built the x86-64 object, and
-verified it contained the wait helper and ioctl handler. |
-| 7 | Checked the Kconfig and Makefile entries, subsystem ownership, and
-the latest 20 `sound/core/` commits. |
-| 8 | Inspected device access, partial-drain gates, wait interruption,
-and STOP. Tested the patched functions and real notifier with a mock
-driver and wait primitive. Immediate and deferred completion, both error
-rollbacks, and full drain after rejected partial drain passed. An
-initial test-source extraction failed before compilation and was
-corrected. There was no local `/dev/snd` for a hardware test. |
-| 9 | Checked the local stable rules and candidate ancestry in mainline.
-Weighed the verified local failure and test results independently of
-stable-selection metadata. |
+| 1 | Located the exact commit by a file-limited subject search. `git
+show` confirmed the author, committer, body, four trailers, and blob
+IDs. |
+| 2 | Read the full patch, local probe and remove functions, both header
+configurations, OF bookkeeping, and devres implementation. Confirmed the
+one-line scope, allocation failure behavior, and cleanup order. |
+| 3 | Ran line-limited blame, inspected the introducing and helper
+commits, checked release and HEAD ancestry, and searched path-limited
+file, author, and helper history. Confirmed introduction in v5.17 and
+helper availability in HEAD. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
+saved thread, cover letters, and review replies. Direct web and mailbox
+requests encountered 403/503 responses. `b4` recovered the submission
+and thread. The narrow stable query returned 404, and the broader
+archive search yielded no relevant discussion. |
+| 5 | Traced platform dispatch, driver-core unwind, sysfs permissions,
+OF attachment and release, coherent and CMA backend selection, Cherry
+board references, and sibling-driver cleanup. Confirmed the `-EBUSY`
+return and its propagation before audio registration. |
+| 6 | Checked the release tag, Makefile, worktree-to-HEAD match, patch
+application, ARM64 configuration, object architecture, and helper
+reference/definition with `nm`. The first scratch build lacked an
+internal scheduler include dependency. After exporting the missing HEAD
+headers, all targeted objects built successfully. The checkout’s driver
+file remained unchanged. |
+| 7 | Read the driver Kconfig and Makefile, ASoC and MediaTek
+`MAINTAINERS` entries, and the last 20 path-limited subsystem commits. |
+| 8 | Ran an isolated AArch64 userspace test under QEMU using the tree’s
+coherent assignment/release functions and managed-wrapper code, with
+mocked OF lookup and devres plumbing. It confirmed `-EBUSY` on duplicate
+assignment and successful reuse across two managed release cycles. An
+actual MT8195 bind/unbind run and real-world incidence remain
+**unverified**. |
+| 9 | Compared the verified failure, prerequisite, patch scope, build,
+and test results with the local stable rules. The decision rests on the
+local code and verified recovery behavior. |
 
 **YES**
 
- sound/core/compress_offload.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ sound/soc/mediatek/mt8195/mt8195-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
-index 54f143f9496ea..b35cdb1ca90c3 100644
---- a/sound/core/compress_offload.c
-+++ b/sound/core/compress_offload.c
-@@ -947,8 +947,10 @@ static int snd_compress_wait_for_drain(struct snd_compr_stream *stream)
- 	 * It is expected that driver will notify the drain completion and then
- 	 * stream will be moved to SETUP state, even if draining resulted in an
- 	 * error. We can trigger next track after this.
-+	 *
-+	 * The state has been set to SNDRV_PCM_STATE_DRAINING by the caller,
-+	 * before the drain trigger was issued.
- 	 */
--	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
- 	mutex_unlock(&stream->device->lock);
+diff --git a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+index 8e38c50a8bd44..5bbac0e6ccf87 100644
+--- a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
++++ b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+@@ -3063,7 +3063,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	struct reset_control *rstc;
+ 	int i, irq_id, ret;
  
- 	/* we wait for drain to complete here, drain can return when
-@@ -973,6 +975,7 @@ static int snd_compress_wait_for_drain(struct snd_compr_stream *stream)
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to assign memory region\n");
  
- static int snd_compr_drain(struct snd_compr_stream *stream)
- {
-+	snd_pcm_state_t state;
- 	int retval;
- 
- 	switch (stream->runtime->state) {
-@@ -987,9 +990,20 @@ static int snd_compr_drain(struct snd_compr_stream *stream)
- 		break;
- 	}
- 
-+	/*
-+	 * The state must be set to draining before the trigger is issued as the
-+	 * drain can be completed by the driver either from the trigger callback
-+	 * itself or from a different context as soon as the trigger is called.
-+	 * A snd_compr_drain_notify() arriving before the state is updated would
-+	 * be lost and the wait for the drain to finish would never be woken up.
-+	 */
-+	state = stream->runtime->state;
-+	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
-+
- 	retval = stream->ops->trigger(stream, SND_COMPR_TRIGGER_DRAIN);
- 	if (retval) {
- 		pr_debug("SND_COMPR_TRIGGER_DRAIN failed %d\n", retval);
-+		stream->runtime->state = state;
- 		wake_up(&stream->runtime->sleep);
- 		return retval;
- 	}
-@@ -1025,6 +1039,7 @@ static int snd_compr_next_track(struct snd_compr_stream *stream)
- 
- static int snd_compr_partial_drain(struct snd_compr_stream *stream)
- {
-+	snd_pcm_state_t state;
- 	int retval;
- 
- 	switch (stream->runtime->state) {
-@@ -1048,9 +1063,16 @@ static int snd_compr_partial_drain(struct snd_compr_stream *stream)
- 		return -EPERM;
- 
- 	stream->partial_drain = true;
-+
-+	/* See the comment in snd_compr_drain() on the state handling */
-+	state = stream->runtime->state;
-+	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
-+
- 	retval = stream->ops->trigger(stream, SND_COMPR_TRIGGER_PARTIAL_DRAIN);
- 	if (retval) {
- 		pr_debug("Partial drain returned failure\n");
-+		stream->partial_drain = false;
-+		stream->runtime->state = state;
- 		wake_up(&stream->runtime->sleep);
- 		return retval;
- 	}
 -- 
 2.53.0
 
