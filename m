@@ -2,102 +2,109 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EC4619846A
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3902960D31FE
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:48:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=aeWxFJwT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjGexm3i
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=YYhmSXPJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVqak4PX
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 64E9160565;
-	Mon, 21 Dec 2026 18:47:45 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 64E9160565
+	by alsa0.perex.cz (Postfix) with ESMTPS id A52B5603AD;
+	Mon, 21 Dec 2026 18:48:03 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A52B5603AD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875275;
-	bh=REMq0qHbwy3Fc9/xrC9fQ8H7tpmYa3I7onBpKvJr5Jo=;
+	s=default; t=1797875293;
+	bh=SuIIoI6F7+Dt9J9Q53+ic5u5Do2jXDwNNaN+9YkJHN8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=aeWxFJwTk1EuScghYo6WdXB8BF2Fw/Zrruj78RsPYyMc4uJW3eMKlG4D2LLy2Qyhv
-	 zTlQTz26iuQkZ02y+UDuor2Krd+QzIfMQAQ72ItlDVo7ZBAB+n/yx2Aw2I+VoR1CQK
-	 I7WxQwO2+XhxrdYFOv+EsQi3UTqbmDwKW780yVcE=
+	b=YYhmSXPJTyWYrIumcJul4vXcEcLdPByVIs35e69M87+GcmlhMsdbUv89RMK3EbvMp
+	 ajKeyha1d2J6MMQPIx1aPZoHrhSSHDCjiimO8CzobQUd7PSX8XzLYFyjA20A6bTAZ4
+	 jxsfDUlkjC8tZc6BOmGr9HgGivlPKFmLWbve3sOg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 33B85F898E0; Mon, 21 Dec 2026 18:37:37 +0100 (CET)
+	id 71614F89A75; Mon, 21 Dec 2026 18:37:44 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id DF964F89A74;
-	Mon, 21 Dec 2026 18:37:36 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 17A0FF80CC4;
+	Mon, 21 Dec 2026 18:37:44 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7CF1BF898D9; Mon, 21 Dec 2026 18:37:32 +0100 (CET)
+	id 51D01F806ED; Mon, 21 Dec 2026 18:37:39 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874649;
-	b=QrHrowYlxHDoiEky2KFOjA7EuMC1s0sSp0DazeugluJa4dsajPA1dWqVl7wedx/xQpC4
-	 Tk0FfqibWV5HO+ZavtuLdncVI0yuY198sQ2CdWV7ufbY40isUi2vdjMsnP9pfzJyBF4Qv
-	 +wzJykvFcV4GAKa7awaMXCmmKer5LebCDLIkgAc794/C69iymNUdXEJtbLF+lSACbz1t5
-	 a2bYItKqefwg8kVoz7LXZ5/WCfNY3zs07FUcE/c/Wjyit1E0z1jPjT9xe7iRh4SMQnavo
-	 08IvP5PZnkj/S6V+Q7JadKFGGfFW/m9KDnyfVzbzlGjuSNEznPGmHnNO2FQAGAFn8Iw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874656;
+	b=GMY7fY/RoKgGsxYoIdvn29jLwTl43IyJG1LBokkW6lM1hy6OlG6RY4xbOnfrJjsIjQey
+	 f88749UWwf+QVfGFVkX87og9NP+ciG6D1u1BO9CdJog6AJzcbcgZRnlYNrGvmm1C0C7+O
+	 q2thYMJuhpONycti4bB0VW5Z3R7bomefxSpcmnU2N+CKwaZTZgQlkoAG66RK8HypaWdXS
+	 YSePrqyQkyf4aF77iL9WBMeISfRL2rapjBO2Ou2/YPbY2PXLay5kWOckTU1CwcgLiyJ5A
+	 Eu8SvOTxDFUupwRmG0TbLc0aGoHtWdAhu0R5626i9xZck06k1IBeLZhDF+ETX8CBIWw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874649;
+	c=relaxed/simple; t=1797874656;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=REMq0qHbwy3Fc9/xrC9fQ8H7tpmYa3I7onBpKvJr5Jo=;
-	b=YEZYhYz7vboSSiwIeEdFT6Xd9uyUqxPN1WAe9hRlu/HGDvXssVJ6AAeMdmOt6PVuJcX/
-	 G1HvQfLmx/exic0UJK3VVoyuvWu7c33lh8MVnK2SsZsKsOoKXVhRLON2Cj+YepqMiRuyZ
-	 Ubxe0KwdekO0+/t/ZexEokEVU2UqhOTwI5ik7NwoWm2QElCrK41pMO4yVd4vX2WMr0fb+
-	 4OmZc2E49RVnpPBD4tz9k/vkoT3GzFOaTCIXg3xWw3r4+Mye4A++cj168zLtio3PKtsf5
-	 njnXQcmqZpmt0xClkBBYAn67ZK1V2tblXqT/8Jhk/VNxAxI6j4nSX29P9uUmoILOMhA==
+	bh=SuIIoI6F7+Dt9J9Q53+ic5u5Do2jXDwNNaN+9YkJHN8=;
+	b=BMcQBWjAxffAXzRONwX5gvu/203RqsCMlTjAEWTRicH17Ay88+Aw3eTPVkHQ4/FA2Dql
+	 KeNXma336WkDsSkjcrkXFGQTEXWsaOWXN0lrL2DJt61d6RxnXfnawvxBzmF/8dPjTsGA3
+	 kz8TeLm6hi8jzY7KDwAZI1eqHIeUI205qdlQG4JBS1YkcVm4cwSeqMlA38y3NSDdkvYiO
+	 m3T+S8TmM8HNOyjb1jkQiXZf1f/HMPsm6PaK5Y5TgC4lkp6FYqaFrO88ip3ffZG0syC8F
+	 o3wOuAakJTvO1QLlnSu1eXzCPKWf9z62rluyqanIxLmLU5x1xYUcohfeZvbvePIXb3w==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=gjGexm3i;
+ header.s=k20260515 header.b=JVqak4PX;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 74ADEF80687
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:37:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 74ADEF80687
+	by alsa1.perex.cz (Postfix) with ESMTPS id 5B645F89A63
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:37:35 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5B645F89A63
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=gjGexm3i
+ header.s=k20260515 header.b=JVqak4PX
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4BD576258F;
-	Mon, 21 Dec 2026 17:37:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067241F008B3;
-	Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5E8CA62595;
+	Mon, 21 Dec 2026 17:37:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72CC01F000DA;
+	Mon, 21 Dec 2026 17:37:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874647;
-	bh=0DPRjvs/3s/8GOk+2aocRzg+5vs9VNNsatyg4scDeFo=;
+	s=k20260515; t=1797874654;
+	bh=Fbb/yTG1tcTAbTesH8CtRpkKA0YiHo43UNkyhzWaWsA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gjGexm3iPlewAjrcPRqGede6vBPlL6U9YrrKSADXx7us/SSAJwlwsKVZESvfUB8z7
-	 k7o0Fc0fhXVyYCkNpMDlFULqFLqxQa4jv3dvxH6jZsFRrLsiYLs+PFsTiiV+r4Bl16
-	 JxAsTlVYhDafZ6KJOlrqioKtnHy+OrvJmkfttUAd3ZCDbfs93QmsJSaciX9NSLw47k
-	 7shh7VS9g1sMKVfDm7SLRUDqYXfv0qzorps7Sa+B7VJR64+YQ8noDm191UjxkdhoC6
-	 DnU//0xkeCEo5AEG6exeUVpJuICgAKThCXRBJUtgm6I+3JL4Kkq63nKHVgTPoL4NkR
-	 f/LWe1MyhAGBA==
+	b=JVqak4PXMNSV77Het4WrBbn891I5oqB14p6q8qqU/Kq/H5XhhynuuDhGMiM2kzpdB
+	 YobtPtXay6gTNqTSymOniLKfa5S6N7ZzrBzD72PqOXTVsEcTHF6igRbF5Yaz3RDAls
+	 qn8lNpwM0JgteBq4fzIg+8mMLiM9bFemKMGosuNteZoRu9+oRpE4ynoKnr+Gq6jAcE
+	 1gQQ2VJeZ/Ai8iTlXp01RVVcxz1R8vebQ/z2Yp0xjaPkA3+b024REN1ZBT1UiSvEL/
+	 noEagE0JPLYSspSG1rSAfAoiUa/fgWUb8RAvmtpDlKiSk+kmxeXjos9PkwaMNZOe/9
+	 +0gfw+/E1KLqQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: yinguobing <yinguobing@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Olivier Louvignes <olivier@mgcrea.io>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	james.schulman@cirrus.com,
+	david.rhodes@cirrus.com,
+	tanureal@opensource.cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
+	patches@opensource.cirrus.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for Huawei
- WRT-WX9 (ALC256, 19e5:320d)
-Date: Mon, 21 Dec 2026 12:01:38 -0500
-Message-ID: <20261221171316.1184659-783-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: cs43130: Power the playback path down
+ when the stream closes
+Date: Mon, 21 Dec 2026 12:01:42 -0500
+Message-ID: <20261221171316.1184659-787-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +115,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: F6W23UEF43OBPDJAGSNIPHHNOOYOMLV6
-X-Message-ID-Hash: F6W23UEF43OBPDJAGSNIPHHNOOYOMLV6
+Message-ID-Hash: L4HKKQDPGKSNS4S5RFLK5GMB4DJ32HSU
+X-Message-ID-Hash: L4HKKQDPGKSNS4S5RFLK5GMB4DJ32HSU
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +128,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/F6W23UEF43OBPDJAGSNIPHHNOOYOMLV6/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/L4HKKQDPGKSNS4S5RFLK5GMB4DJ32HSU/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,329 +136,318 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: yinguobing <yinguobing@gmail.com>
+From: Olivier Louvignes <olivier@mgcrea.io>
 
-[ Upstream commit 7f5672dc187d2b14dbe06374011c4b9e10b04532 ]
+[ Upstream commit ef53f23c065dff0e593b6e6fc62cbc543074d1dd ]
 
-On the Huawei MateBook WRT-WX9 whose ALC256 codec reports subsystem ID
-19e5:320d, headphone jack presence detection never works: the
-"Headphone Jack" control stays off, PipeWire keeps the speaker route
-active, and audio plays from the internal speakers and the headphones at
-the same time.  Unplugging the headphones leaves the speakers working, so
-only insertion detection is broken.
+With use_pmdown_time set, DAPM keeps the playback path powered and
+unmuted for pmdown_time after a stream closes, and the DAC plays
+whatever its serial port carries meanwhile: on a HiBy R1 (CS43131 on an
+Ingenic X1600 I2S controller), white noise once a stream stops. Drop it
+from both component drivers, so that the path powers down as the stream
+closes.
 
-The existing quirk for this machine family is registered for 19e5:320f
-only, so this variant receives no fixup at all.  ALC256 on this board
-needs ALC269_FIXUP_HEADSET_MODE; without it the codec's jack detection is
-never enabled and GET_PIN_SENSE on the headphone pin (0x21) always reads 0.
-
-Verified on the affected machine by booting with
-snd-hda-intel.model=headset-mode, which applies the same fixup: the
-"Headphone Jack" control then reports "on" when a plug is inserted,
-GET_PIN_SENSE on pin 0x21 returns 0x80000000, the "Headphones" port
-becomes available in PipeWire, and the speaker is muted automatically on
-insertion.  HDMI audio profiles and the internal microphone keep working.
-
-Add a SND_PCI_QUIRK entry for 19e5:320d using ALC269_FIXUP_HEADSET_MODE.
-
-Signed-off-by: yinguobing <yinguobing@gmail.com>
-Link: https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Suggested-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Signed-off-by: Olivier Louvignes <olivier@mgcrea.io>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20261106214230.17417-1-olivier@mgcrea.io
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7f5672dc187d` to the checked-out v7.3.6 tree.** On the
-affected Huawei WRT-WX9, plugging in headphones leaves the internal
-speakers playing. The reporter verified that the existing `headset-mode`
-fixup restores jack detection and speaker muting. This tree has that
-fixup and the ALC256 driver, but lacks the `19e5:320d` entry that
-selects it. I verified that the one-line change merges and compiles
-locally. [Hardware report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7q
-cwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com) · [Local quirk
-table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496)
+Backport `ef53f23c065d` to the checked-out **Linux v7.3.6** tree. Both
+codec descriptions request delayed power-down here. Removing that
+request fixed audible white noise after playback closed on the
+reporter’s HiBy R1. The exact patch applies cleanly, and the patched
+codec object compiles locally. The main trade-off is that a rapid reopen
+can now incur a full DAC power-up on some chips. [Hardware test and
+original submission](https://lore.kernel.org/all/20261106214230.17417-1-
+olivier@mgcrea.io/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: hda/realtek`. Action `Add`. The
-  commit maps the Huawei WRT-WX9 subsystem ID `19e5:320d` to
-  `ALC269_FIXUP_HEADSET_MODE`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: yinguobing
-  <yinguobing@gmail.com>`, `Link:` to the submission, and `Signed-off-
-  by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes:`, `Reported-
-  by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or `Cc:` trailers.
-  The author supplied the hardware test in the submission. [Original sub
-  mission](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMT
-  pXGSTVK_k9J6Svg@mail.gmail.com)
-- **1.3 Record:** With headphones inserted, pin `0x21` returned `0`, the
-  ALSA jack control stayed off, and PipeWire kept the speaker route
-  active. With `snd-hda-intel.model=headset-mode`, the pin returned
-  `0x80000000`, the jack control switched on, and the speakers muted.
-  Unplugging restored speaker output. The internal microphone and HDMI
-  profiles still worked. The commit gives no kernel version. The
-  original report identifies `7.0.0-38-generic` as the test kernel.
-  [Hardware measurements](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qc
-  wndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com)
-- **1.4 Record:** The subject describes a table addition. Its purpose is
-  an explicit functional fix for headphone insertion and audio routing.
+| Step | Record: |
+|---|---|
+| 1.1 | **ASoC / cs43130**, action **power down**. Shut down the
+playback path when the stream closes. |
+| 1.2 | `Suggested-by` and `Reviewed-by` both name Charles Keepax
+`<ckeepax@opensource.cirrus.com>`. The two `Signed-off-by` trailers name
+Olivier Louvignes `<olivier@mgcrea.io>` and Mark Brown
+`<broonie@kernel.org>`. The remaining trailer is `Link`. There is no
+`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+[Commit](https://git.kernel.org/broonie/sound/c/ef53f23c065d) · [Link tr
+ailer](https://patch.msgid.link/20261106214230.17417-1-
+olivier@mgcrea.io) |
+| 1.3 | The author reports white noise after playback stops on a HiBy R1
+with a CS43131 and Ingenic X1600 I²S controller. The powered, unmuted
+DAC continues to play what its serial input carries during the delay.
+The commit body gives no kernel version or crash trace. |
+| 1.4 | This is an explicit audio correctness fix. The observed failure
+is unwanted output after the application has finished playback. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `sound/hda/codecs/realtek/alc269.c` changes by
-  **+1/−0**. The sole hunk adds an initializer to `alc269_fixup_tbl[]`.
-  It changes no function.
-- **2.2 Record:** Before the change, the table has a WRT-WX9 entry for
-  `19e5:320f` only. Afterward, `19e5:320d` selects the same fixup as the
-  tested `headset-mode` override. The change acts during normal codec
-  probe. [Quirk table](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:8496) · [Model
-  mapping](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8649)
-- **2.3 Record:** The bug is a missing board-specific audio quirk. One
-  detail qualifies the commit message’s statement that the board
-  receives no fixup at all. The local tree has a Huawei vendor fallback
-  for `ALC255_FIXUP_MIC_MUTE_LED`. That fallback supplies no headset-
-  mode handling. The proposed headset fixup also chains the microphone-
-  mute LED fixup. [Vendor fallback](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:8637) · [Fixup
-  chain](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:4897)
-- **2.4 Record:** The change is surgical. `SND_PCI_QUIRK` uses an exact
-  vendor and a `0xffff` subsystem-device mask. The `320f` variant
-  retains its own pin configuration. The main residual uncertainty is
-  hardware coverage: the report documents one `320d` machine. [Quirk
-  definition](/home/sasha/linux-cve/include/sound/core.h:433) · [ID
-  matcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:924)
+| Step | Record: |
+|---|---|
+| 2.1 | `sound/soc/codecs/cs43130.c`, **0 additions, 2 deletions**. The
+only modified objects are `soc_component_dev_cs43130_digital` and
+`soc_component_dev_cs43130_analog`. No function body changes. |
+| 2.2 | Each hunk removes `.use_pmdown_time = 1` from one static
+initializer. The field then defaults to zero. On normal playback
+teardown, ASoC can send the stop event immediately if no other component
+on the runtime requests the delay. |
+| 2.3 | The bug is a hardware power-sequencing policy error. The
+existing `cs43130_pcm_event()` already sets the PCM mute bits before
+power-down. The patch makes that sequence run when playback is torn down
+on the affected link. [PCM mute sequence](/home/sasha/linux-
+cve/sound/soc/codecs/cs43130.c:1267) · [ASoC stop
+decision](/home/sasha/linux-cve/sound/soc/soc-dapm.c:4681) |
+| 2.4 | The change uses the driver’s existing per-chip register
+sequences. Its material regression risk is more frequent power cycling
+across short gaps between streams. ASoC documents pop suppression
+between tracks as the reason for the delay. [Delayed-work
+rationale](/home/sasha/linux-cve/sound/soc/soc-core.c:425) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the neighboring Huawei entries to
-  `aeeb85f26c3bb`, the Realtek driver split. Following the old path
-  identifies `cbcdf8c4d35cd` as the original `320f` quirk, present by
-  v6.0 and in local `HEAD`. Neither commit establishes when the `320d`
-  hardware first needed its own entry. The earliest verified failure in
-  this investigation is the reporter’s test kernel.
-- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
-  `cbcdf8c4d35cd` confirms that it handled only `320f`.
-- **3.3 Record:** The recent file history includes independent headset,
-  speaker, and LED fixes. Nearby upstream commit `f82a447ceebd1` handles
-  a different Huawei machine and ID, `1e83:3e21`. The candidate uses
-  none of its additions.
-- **3.4 Record:** The author-scoped HDA history through the candidate
-  returned this submission only. `MAINTAINERS` lists Takashi Iwai and
-  Jaroslav Kysela for sound. Iwai signed the commit and replied to the
-  submission. [Sound maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25610) · [Iwai’s
-  reply](https://lore.kernel.org/all/8733tlsw8y.wl-tiwai@suse.de/)
-- **3.5 Record:** The local tree supplies the quirk macro, table, fixup
-  ID, callback, and chained LED fixup. The patch references no
-  prerequisite commit. Its one-line effect was independently verified
-  against the local file.
+| Step | Record: |
+|---|---|
+| 3.1 | The delayed behavior dates to the original driver,
+`8f1e5bf9b440`, first released in v4.14. Its legacy codec descriptor
+left `ignore_pmdown_time` clear. Blame attributes today’s analog flag to
+`97b566066ffc`, which preserved that behavior during the v4.17 component
+conversion. The digital copy came from `839e231a53b8`, which split the
+descriptors in v6.12. All three commits are ancestors of local `HEAD`. |
+| 3.2 | No `Fixes` target was supplied. The introducing driver,
+conversion, and descriptor split were verified directly. |
+| 3.3 | Recent local file history includes `e6eb5e269d88` for mutex
+guards and `910714d4e79b` for I²C initializers. Neither changes the
+playback-delay decision. The submitted v3 is standalone. |
+| 3.4 | Louvignes also submitted CS43130 clock-reference and frame-
+layout changes, `9c4dc9a07388` and `132ac7e51e25`. `MAINTAINERS` lists
+David Rhodes and Richard Fitzgerald for Cirrus audio codecs, and Liam
+Girdwood and Mark Brown for ASoC. [Cirrus entry](/home/sasha/linux-
+cve/MAINTAINERS:6245) · [ASoC entry](/home/sasha/linux-
+cve/MAINTAINERS:25662) |
+| 3.5 | No prerequisite is needed. In particular, `9c4dc9a07388`
+addresses clock accounting during `hw_params` and `hw_free`. The
+candidate only changes the component flags, and it applies and compiles
+against the local source without that clock patch. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list and hardware evidence
 
-- **4.1 Record:** `b4 dig` found the original submission by author and
-  subject after its exact patch-ID lookup failed. The attachment adds
-  the same line with different surrounding context. `b4 dig -a` found
-  one revision, v1. The recovered thread consists of the submission and
-  Iwai’s acceptance reply. Neither message contains a change request,
-  objection, or stable nomination. [Submission](https://patch.msgid.link
-  /CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com) ·
-  [Reply](https://lore.kernel.org/all/8733tlsw8y.wl-tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` and the message headers identify `alsa-
-  devel`, `linux-sound`, Takashi Iwai, and Jaroslav Kysela as
-  recipients. Iwai replied. The thread contains no independent hardware-
-  test report.
-- **4.3 Record:** One reporter identified the laptop and codec subsystem
-  ID `0x19e5320d` and provided before-and-after ALSA, pin-sense, and
-  PipeWire observations. The demonstrated failure is simultaneous
-  speaker and headphone playback during ordinary use. [Original hardware
-  report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTp
-  XGSTVK_k9J6Svg@mail.gmail.com)
-- **4.4 Record:** The posting has one patch attachment. Revision,
-  subject, and author searches found the same thread. No companion patch
-  was identified.
-- **4.5 Record:** The stable-archive search returned no match for
-  `19e5:320d`. The broader WRT-WX9 search found older messages whose
-  diffs specify `320f`. I found no stable-specific objection or
-  nomination for this variant.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched v3 by patch ID. `-a` returned v3 alone.
+Following the author’s earlier submission recovered v1 and v2 under
+their previous title. Brown requested a rebase of v1. In v2, Keepax
+raised a concern that a new `mute_stream()` callback might bypass chip-
+specific mute sequences and suggested removing `use_pmdown_time`. He
+reviewed the resulting v3. I found no later revision or objection to v3
+in the retrieved discussion. [v1 thread](https://lore.kernel.org/all/202
+61023152722.15912-2-olivier@mgcrea.io/) · [Keepax’s v2 review](https://l
+ore.kernel.org/all/at9rdZn3HA84d1iA@opensource.cirrus.com/) · [v3 review
+](https://lore.kernel.org/all/avGZLYM7b8EOt5p+@opensource.cirrus.com/) |
+| 4.2 | `b4 dig -w` confirmed that Brown, Girdwood, Rhodes, Fitzgerald,
+Keepax, `linux-sound`, and the Cirrus patches list received v3. Keepax
+supplied the review, and Brown supplied the maintainer sign-off. |
+| 4.3 | Louvignes tested the final change on the R1. He reported that
+the noise disappeared, codec bias returned to standby within **0.5
+seconds**, and a stream restarted in **0.08 seconds**. A faint power-
+down pop remained. This is one firsthand hardware report. The earlier
+submission names v7.3 as its test base; the final test note does not
+identify an exact kernel build. [Final test results](https://lore.kernel
+.org/all/20261106214230.17417-1-olivier@mgcrea.io/) · [Earlier test repo
+rt](https://lore.kernel.org/all/20261023202941.87999-2-
+olivier@mgcrea.io/) |
+| 4.4 | The earlier two-patch series addressed two audible failures.
+Patch 1 corrected clock accounting after rejected hardware parameters
+and concerned noise **during** playback. Patch 2 evolved into this
+standalone fix for noise **after close**. [Earlier series](https://lore.
+kernel.org/all/20261023202941.87999-1-olivier@mgcrea.io/) |
+| 4.5 | I found no stable nomination or stable-specific objection in the
+retrieved threads or search results. Some targeted archive requests
+failed, so the stable-list search is not exhaustive. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The only changed object is `alc269_fixup_tbl[]`. The
-  existing functions relevant to the decision are `alc269_probe()`,
-  `snd_hda_pick_fixup()`, and `alc_fixup_headset_mode()`. [Probe and
-  table lookup](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:9458)
-- **5.2 Record:** The local driver registers codec ID `0x10ec0256` as
-  ALC256 and uses `alc269_probe()` as its probe callback. That callback
-  passes the model list and quirk table to `snd_hda_pick_fixup()`. The
-  matching code checks the codec subsystem ID as a fallback, so the
-  codec ID pair supplied by the reporter is relevant even though the
-  initializer is named `SND_PCI_QUIRK`. [ALC256
-  registration](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:9537) · [Subsystem-ID
-  lookup](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:1020)
-- **5.3 Record:** `alc_fixup_headset_mode()` sets the headset pin-
-  parsing flags before probe, installs the headset and automute hooks
-  during probe, and updates headset state at initialization.
-  `alc_update_headset_mode()` reads jack presence and updates the
-  outputs. [Fixup implementation](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:2130) · [Headset-state
-  handling](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:2035)
-- **5.4 Record:** A physical insertion reaches the HDA jack-event
-  handler. The registered headphone callback dispatches the Realtek
-  automute hook, which updates headset state and outputs. ALSA reports
-  the jack state to userspace. The reporter observed the resulting
-  PipeWire route change. [Jack-event dispatch](/home/sasha/linux-
-  cve/sound/hda/common/jack.c:731) · [Callback
-  registration](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4730) ·
-  [Realtek callback](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:2102)
-- **5.5 Record:** The neighboring Huawei entries select board-specific
-  fixups. In particular, `320f` uses
-  `ALC256_FIXUP_ASUS_MIC_NO_PRESENCE`, which overrides a microphone pin.
-  Keeping separate exact entries preserves that distinction. [Huawei
-  entries](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496)
-  · [`320f` pin fixup](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:5878)
+| Step | Record: |
+|---|---|
+| 5.1 | The two component descriptors are the complete change. The
+relevant consumers are the codec’s I²C probe and ASoC’s runtime power-
+down decision. |
+| 5.2 | `cs43130_i2c_probe()` registers the analog descriptor for
+CS43130/CS43131 and the digital descriptor for CS43198/CS4399.
+`snd_soc_dapm_stream_stop()` consults
+`snd_soc_runtime_ignore_pmdown_time()` during playback teardown. [Probe
+selection](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:2611) ·
+[Runtime check](/home/sasha/linux-cve/sound/soc/soc-pcm.c:390) |
+| 5.3 | A zero timeout or link-level override already bypasses the
+delay. Otherwise, **any** component requesting it keeps it in effect.
+ASoC either queues delayed work or sends `SND_SOC_DAPM_STREAM_STOP`
+immediately. DAPM then updates widget power and runs the codec’s
+existing mute sequence when the PCM widget powers down. [Stop
+branches](/home/sasha/linux-cve/sound/soc/soc-dapm.c:4681) · [PCM
+widget](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:1423) |
+| 5.4 | A verified ordinary PCM path is `snd_pcm_release()` →
+`snd_pcm_release_substream()` → `do_hw_free()` → `soc_pcm_hw_free()` →
+`__soc_pcm_hw_free()` → `soc_pcm_hw_clean()` →
+`snd_soc_dapm_stream_stop()`. This occurs on final release of a
+configured playback substream. An application with access to the PCM
+device can reach it through normal use. [ALSA
+release](/home/sasha/linux-cve/sound/core/pcm_native.c:2776) · [ASoC
+hardware cleanup](/home/sasha/linux-cve/sound/soc/soc-pcm.c:1127) |
+| 5.5 | Nearby Cirrus drivers make different choices. CS4349 requests
+the delay; CS42L42 omits it. The evidence supports changing the
+CS43130-family driver specifically. [CS4349](/home/sasha/linux-
+cve/sound/soc/codecs/cs4349.c:251) · [CS42L42](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l42.c:589) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile confirms 7.3.6. The target driver and
-  headset-mode mapping exist, and a sound-tree search found no
-  `19e5:320d` entry. [Kernel version](/home/sasha/linux-cve/Makefile:2)
-  · [Local fixup](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:4897)
-- **6.2 Record:** The upstream diff fails ordinary `git apply --check`
-  because its trailing context includes a `19e5:3e13` entry absent
-  locally. **No prerequisite is needed.** The original email attachment
-  passes `git apply --check`, and a three-way file merge of the upstream
-  commit against local source succeeds with exactly one insertion. The
-  resulting `alc269.o` compiled against the local prepared tree.
-- **6.3 Record:** The current table and path-limited history contain the
-  `320f` fix and the vendor LED fallback. Neither maps `320d` to headset
-  mode. I found no equivalent local fix.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+Both active opt-ins are present. The local ASoC default timeout is
+**5,000 ms**. [Digital descriptor](/home/sasha/linux-
+cve/sound/soc/codecs/cs43130.c:2402) · [Analog
+descriptor](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:2418) ·
+[Timeout default](/home/sasha/linux-cve/sound/soc/soc-core.c:67) |
+| 6.2 | `git apply --check --cached --verbose` accepted both upstream
+hunks with a 14-line offset. The indexed driver blob matched `HEAD`. A
+temporary copy of the patched codec compiled with `W=1` against the
+checkout’s generated headers. No backport adjustment was necessary. |
+| 6.3 | Both flags and the delayed-stop branch remain in the local
+source. Path-limited history and inspection of the local DAI operations
+found no equivalent fix. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in reach. The change is in ALSA’s
-  Realtek HDA codec driver and selects behavior by subsystem ID. The
-  ALC269-family driver is built under `CONFIG_SND_HDA_CODEC_ALC269`.
-  [Kconfig](/home/sasha/linux-cve/sound/hda/codecs/realtek/Kconfig:45) ·
-  [Build rule](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/Makefile:20)
-- **7.2 Record:** The last 20 local Realtek-directory commits show
-  active maintenance, including fixes for headset microphones, internal
-  speakers, and mute LEDs.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL**, a Cirrus ASoC codec driver. The patch changes
+one hardware family’s playback behavior. |
+| 7.2 | The 20 most recent commits under `sound/soc/codecs` show active
+maintenance, including power-down GPIO and runtime-PM fixes. The CS43130
+file’s own history shows the delayed behavior substantially predates
+that activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The demonstrated affected population is users of a
-  Huawei WRT-WX9 with the ALC256 codec reporting `19e5:320d`, on kernels
-  using this driver.
-- **8.2 Record:** Ordinary headphone insertion is sufficient. The
-  reporter found the failure repeatable. A user needs physical access to
-  the jack and no administrative operation to encounter the symptom.
-  [Hardware report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZ
-  NxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com)
-- **8.3 Record:** **MEDIUM** severity. The speakers play audio the user
-  routed to headphones, and automatic switching fails. The report
-  documents a functional audio regression with directly observable
-  output.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The change restores expected behavior on every insertion for
-  the reported machine. An exact match selects an existing, hardware-
-  tested fixup, and that fixup retains the Huawei LED handling.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is hardware- and configuration-specific.
+`CONFIG_SND_SOC_CS43130` depends on I²C. Four chip IDs use the edited
+descriptors. The audible failure and successful fix were verified on the
+**CS43131**. [Kconfig](/home/sasha/linux-
+cve/sound/soc/codecs/Kconfig:1102) · [Hardware report](https://lore.kern
+el.org/all/20261106214230.17417-1-olivier@mgcrea.io/) |
+| 8.2 | The reported trigger is ordinary playback close while the serial
+input carries audible noise during the power-down delay. No special
+privilege beyond access to the PCM device is required. The frequency on
+other boards is unverified. |
+| 8.3 | **MEDIUM** severity. The hardware report describes loud unwanted
+output during a routine playback operation. The author directly verified
+that the final patch eliminated the post-close noise. |
+| 8.4 | **High benefit on the reported device, with a bounded but
+material timing risk.** A quick reopen can incur a full power cycle that
+ASoC previously could cancel. On CS43130 and CS4399, the existing PCM
+power-down sequence sleeps **130 ms**, and DAC power-up includes a
+**1,000 ms** sleep. The R1’s measured restart time applies only to its
+CS43131. The trade-off favors the fix given the confirmed audio failure,
+successful device test, and reuse of the reviewed power sequence. [PCM
+power-down](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:1267) ·
+[DAC power-up](/home/sasha/linux-cve/sound/soc/codecs/cs43130.c:1332) ·
+[Cancellation on prepare](/home/sasha/linux-cve/sound/soc/soc-
+pcm.c:1072) |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes measured hardware
-  behavior, a missing local ID, equivalence to the tested model
-  override, maintainer acceptance, and a successful local object build.
-  The practical limitation is a context mismatch in the upstream diff.
-  The posted attachment and three-way merge both resolve it. The first
-  affected release, behavior on additional `320d` units, and a hardware
-  boot of the patched v7.3.6 tree remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules explicitly include hardware quirks that fix a real
-  user problem. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Exact ID maps to the fixup
-tested on the affected laptop. The merged source compiles locally. |
-| Fixes a real user bug | PASS | ALSA jack state, codec pin sense,
-PipeWire routing, and audible output were checked. |
-| Fixes an important issue | PASS | Repeatable loss of speaker
-automuting during normal headphone use qualifies as a hardware quirk. |
-| Small and contained | PASS | One table entry, one file, +1/−0. |
-| No new feature or API | PASS | Reuses an existing fixup and codec
-driver. |
-| Can apply to this tree | PASS | Posted attachment applies directly.
-Three-way merging the upstream change produces the same insertion. |
-
-- **9.3 Record:** The applicable exception is a **hardware-specific
-  audio quirk** in an existing driver.
-- **9.4 Record:** The technical evidence supports backporting this
-  single entry to v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** firsthand failure and successful retest, confirmed
+mechanism in v7.3.6, Cirrus review, two-line scope, clean application
+and object build. **Against:** a faint residual pop on the R1 and
+additional power-cycle latency on rapid reopen. **Unverified:** audible
+behavior on the other three chips, an independent hardware run on
+exactly v7.3.6, and exhaustive stable-list history. |
+| 9.2 | **1. Correct and tested — PASS**, supported by the runtime logic
+and the author’s v3 hardware test. **2. Real user bug — PASS**, white
+noise after close. **3. Important issue — PASS**, a directly observed
+audio malfunction of medium severity. **4. Small and contained — PASS**,
+two deletions in one driver. **5. No new feature or API — PASS**,
+existing component policy only. **6. Local applicability — PASS**, both
+hunks apply and the patched object builds. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | This qualifies as a hardware-specific playback sequencing fix
+under the ordinary real-bug rule. It needs no device-ID, build, or
+documentation exception. |
+| 9.4 | The verified improvement on a normal playback path justifies the
+backport to this checkout. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified `7f5672dc187d` by path-limited subject search and read
-its full Git message. Compared its subject, trailers, claimed mechanism,
-and test results with the original email. |
-| 2 | Inspected the commit diff, blob pair, and `--numstat`. Confirmed
-one initializer, +1/−0. Read the exact-match macro, sibling entry,
-vendor fallback, and fixup chain. |
-| 3 | Blamed the Huawei rows and model mapping. Read the driver split,
-original `320f` commit, and neighboring Huawei commit. Used `merge-base
---is-ancestor` to verify the sibling’s history. Checked file, author,
-and fixup-related history with path limits and read `MAINTAINERS`. |
-| 4 | Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read both
-recovered messages, original headers, and the attachment. The public web
-fetch failed. The b4 archive service supplied the thread and the
-subject, author, and stable-list search results. |
-| 5 | With semcode unavailable, searched local source and read HDA
-driver binding, probe, PCI/codec matching, fixup dispatch, jack
-callbacks, output muting, and sibling quirks. Confirmed that
-`0x80000000` is the HDA pin-presence bit. [Presence
-definition](/home/sasha/linux-cve/include/sound/hda_verbs.h:415) |
-| 6 | Checked `HEAD`, the Makefile, target-file contents, and relevant
-history. Tested the upstream diff, a reduced-context diff, the original
-attachment, and a three-way merge. Confirmed the merged file differs by
-+1/−0 and compiled it as an isolated x86-64 object. The checkout’s saved
-configuration disables the Realtek driver, so this was an object-level
-build check. |
-| 7–8 | Read the driver Kconfig and Makefile and inspected 20 local
-subsystem commits. Grounded the reach and severity assessment in the
-exact ID match, normal jack-event path, and reporter’s measurements. |
-| 9 | Checked the six criteria against the local stable rules.
-**Unverified:** the first affected kernel, further affected units, and
-runtime behavior of a patched v7.3.6 kernel on the laptop. Runtime
-evidence comes from the reporter’s equivalent-fixup test. |
+- **Phase 1.** Matched the supplied subject and blob IDs against `git
+  show ef53f23c065d`. Checked the author, full body, and every trailer.
+- **Phase 2.** Read the complete two-hunk diff and `--numstat`. Compared
+  both initializers, the runtime flag test, and the codec’s mute and
+  power callbacks.
+- **Phase 3.** Ran line-limited `git blame`, inspected the three
+  historical commits, checked their ancestry against `HEAD`, and
+  compared adjacent release tags. Read path-limited file, author, and
+  subject histories and the relevant `MAINTAINERS` entries.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v1, v2,
+  and v3 mailboxes and searched lore by author, subject, and stable-list
+  address. Direct web fetches failed, but `b4` retrieved the original
+  messages and reviews. The broad stable archive query returned no
+  relevant discussion; narrower requests returned HTTP 503 or no match.
+- **Phase 5.** Traced the ALSA release and hardware-free callbacks, ASoC
+  stop decision, delayed worker, DAPM widget registration, codec mute
+  writes, and probe chip selection. Compared the CS4349 and CS42L42
+  flags.
+- **Phase 6.** Verified the tag, Makefile version, driver blob, both
+  local flag values, and absence of an equivalent fix. Dry-ran the exact
+  diff. The first temporary object build lacked the local
+  `cirrus_legacy.h` header; after copying that header from `HEAD`, `make
+  W=1` produced the patched x86-64 codec object. This was an object-only
+  build. The reviewed source remained unchanged.
+- **Phase 7.** Inspected the latest 20 codec-subsystem commits and the
+  CS43130-specific history.
+- **Phase 8.** Checked the Kconfig dependency, default timeout, quick-
+  reopen cancellation, chip-specific sleeps, and the author’s
+  measurements. No local hardware test was performed.
+- **Phase 9.** Compared the findings with the checked-out stable rules
+  and verified that the candidate is in the locally available mainline
+  history.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/cs43130.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index d78d166aeeab8..82828e4b356fb 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8684,6 +8684,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1854, 0x0490, "LG Gram Style 14 (14Z90RS)", ALC298_FIXUP_LG_GRAM_STYLE_14),
- 	SND_PCI_QUIRK(0x1854, 0x0554, "LG gram 16 (16Z90TR)", ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS),
- 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
-+	SND_PCI_QUIRK(0x19e5, 0x320d, "Huawei WRT-WX9", ALC269_FIXUP_HEADSET_MODE),
- 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
+diff --git a/sound/soc/codecs/cs43130.c b/sound/soc/codecs/cs43130.c
+index 48d88dad4ceb0..27b9819b1c9a1 100644
+--- a/sound/soc/codecs/cs43130.c
++++ b/sound/soc/codecs/cs43130.c
+@@ -2399,7 +2399,6 @@ static const struct snd_soc_component_driver soc_component_dev_cs43130_digital =
+ 	.set_sysclk		= cs43130_component_set_sysclk,
+ 	.set_pll		= cs43130_set_pll,
+ 	.idle_bias_on		= 1,
+-	.use_pmdown_time	= 1,
+ 	.endianness		= 1,
+ 	/* Don't take into account the ending analog widgets and routes */
+ 	.dapm_widgets		= hp_widgets,
+@@ -2415,7 +2414,6 @@ static const struct snd_soc_component_driver soc_component_dev_cs43130_analog =
+ 	.set_sysclk		= cs43130_component_set_sysclk,
+ 	.set_pll		= cs43130_set_pll,
+ 	.idle_bias_on		= 1,
+-	.use_pmdown_time	= 1,
+ 	.endianness		= 1,
+ 	.dapm_widgets		= hp_widgets,
+ 	.num_dapm_widgets	= ARRAY_SIZE(hp_widgets),
 -- 
 2.53.0
 
