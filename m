@@ -2,103 +2,103 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6C860894D4
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215E36074F92
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Gc3/sqPA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrZDVncs
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=vbeT8k8L;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZX+mWCb
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B36D5602CA;
-	Mon, 21 Dec 2026 18:18:12 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B36D5602CA
+	by alsa0.perex.cz (Postfix) with ESMTPS id 07EAB602D4;
+	Mon, 21 Dec 2026 18:18:31 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 07EAB602D4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873502;
-	bh=yVjwl06a9Zq+Qk51QFTRK/KmZJNNyCFciZxKiIuXbjY=;
+	s=default; t=1797873521;
+	bh=lHBVRjrVQjk0Q5upWhULc3ehtG2a35tL3FvfA5ic8oA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=Gc3/sqPADwWUOH7tvhBNyxBvdIa2hfgADpO3yWqBH+lUIPDQ69d9mRn57Lxqz/sb/
-	 3YEKxvOW+HisYEuR5lG4kcZDoESknGPsKj+pVPVUA3YwRH7Kmob6NmF4QYAmta+frP
-	 Sm8hMfSD7VSLamjxDYr84xbZkYUlpzJO4sbx3KA8=
+	b=vbeT8k8LsT9q651i39GkzmDmhZ9CyLxv+2OlU/eB1FNxCvAvocrEc4XFQjtn67+l8
+	 iiizPULS6se1sF0gd04bjSQ6U3w+emM2bRNuUkH0VTwiqG8DjOhpGIix0B3UVbdxRn
+	 gyjwrH8KbPqhJGj5tAXYx1U46nbpGoPIdv38/Nys=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5D58CF806EF; Mon, 21 Dec 2026 18:17:06 +0100 (CET)
+	id 4B86FF806DC; Mon, 21 Dec 2026 18:17:08 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 14575F806E9;
-	Mon, 21 Dec 2026 18:17:06 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id BACFFF80710;
+	Mon, 21 Dec 2026 18:17:08 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F10D5F8064F; Mon, 21 Dec 2026 18:16:59 +0100 (CET)
+	id 1D414F8062D; Mon, 21 Dec 2026 18:17:02 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873416;
-	b=b7mTdvULQUPrvJQ+IJD+mQ/8L9Dbf1/CosQJp7ZslH6KnmHl1xPwEqXQrpiicpLST22V
-	 bMg2qv0ySN1UiRcXbQt7gz4BI9yxzetQogZOUy8EwoHbDz5MwP7vUy29eSk7nwfTc8Qzf
-	 1ONbdIb/IIBVwvSzs5aBVDF2eb3ToJB1qLvg1j5OnfZlYMG9HV6Ycz9Pc96jA2cCkRhzY
-	 DCkR3PjoVrePJrLkpuqgVUlOBmiJUvNEqAJKHngOsRziTX0phHc4VDgXWNZ0IqiLY8BzN
-	 ehQk0X8y7nq7JzMmuR6K9DuIJU0s1bCn6VAypr9YqwIzFmzjq5dwvX2hf1F5g4nli5Q==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873419;
+	b=bXiy7tN+sek3nvq6W365YZf2WeXuKYWuS/uv2T54MAKVFoY46CWmI/8cNX3FCCFTFHY1
+	 Av8lQHi3T8xazql3qSsDm95HFwUfd3Ke0DpM83QMlBlsSYFEQJQlsnJD1paPUf4IFXHrl
+	 6dQv0xHBTKmsCcK3nssm84lkltbx7CtXXTwEwg53e2WsGDQhk4XUTZWfFCWmTcqh5oPE/
+	 JUznOPAlOmAA0Wd0Ol/Xdj87HiUqdV+w4Z8EwzJjhqJo9VzPon7a/HjnXAERP+27a6AsI
+	 XYJj9q/I+VPTFx5qbu9NIX741k3XxEA0dqTSynaWcpxo/enuZ+1tE+++NhCAkBSUqoA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873416;
+	c=relaxed/simple; t=1797873419;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=yVjwl06a9Zq+Qk51QFTRK/KmZJNNyCFciZxKiIuXbjY=;
-	b=pDbQ3OzIruu/Wko9J9l37wF+Fx5+n6GJXipH4mDyrJSMx3IIpJRIk8fDORzc0k/VlIfT
-	 5G7zW4ALauvB6tCP2mxgRNOBiGcFURHhH0A1IND7SBUPLmlGyWhJl0Hlr9ixrL6z5BeoM
-	 bYELNFLTkYJed/OA+ZQ9J055+BpbTXX/OCBMxYYRcpwzVTHOYL+DE4Ipgah/aSON0kLLU
-	 V54jJMdOUNprRgpwHvdzoqmATm9gmAJn6taKiRLEe3nxzvQHAxfN/6GUy60fWOreziMMe
-	 1Vaq+5K3iVj3SFn4ELoCALoW35ZMn7aHtNIelckrCvvNWH5UO/RmSIZjuGxF02cz4zg==
+	bh=lHBVRjrVQjk0Q5upWhULc3ehtG2a35tL3FvfA5ic8oA=;
+	b=SsE5yCPAyAPozCl43b7btoZQT2Ck3vwNmDPM76T3e8OKqwMhw+SPMWYAhm7d+jcfDpu8
+	 dFhwcTqX64DxteiGCcMzHxnz8arSiBYyv34Lt3axYLpavFH62wV/xaPpkZXHmOaJWAeys
+	 5lQcWzo0uLNb5+x0VXcGc7Mfk6OfnR5dsAk1Y48ZCvDZFksobXtdXmvvVWnZC/pg8KrR6
+	 eRfCANNtND5qkALjqzoR/6kDeHyFYQEvv4lqwIDytI1DILp/IMS+DlW6fejqlTD8X4Vl3
+	 DtSXLCp+9gGPc/oH2DZV6/iADfccYh4Mf3DYspPBUM91pAxAEw7FCNlKo+6eksK5qJg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=RrZDVncs;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=RZX+mWCb;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id A52FFF806C7
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:16:54 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A52FFF806C7
+	by alsa1.perex.cz (Postfix) with ESMTPS id 6AF80F806CB
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:16:58 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 6AF80F806CB
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=RrZDVncs
+ header.s=k20260515 header.b=RZX+mWCb
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E4FE640DF4;
-	Mon, 21 Dec 2026 17:16:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FAE71F008B4;
-	Mon, 21 Dec 2026 17:16:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 78A4B60132;
+	Mon, 21 Dec 2026 17:16:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138A01F000E7;
+	Mon, 21 Dec 2026 17:16:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873412;
-	bh=MEfduFthg6Cnq3tWIVeJAPj4kK5XJ0v6QB6GO0iLiCY=;
+	s=k20260515; t=1797873417;
+	bh=8w8J7wzVvr7atqrCUnbBMUeIg0xfylQeVgBKMYvY/oE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RrZDVncs2W2O92FsBmzltYUws45Z+OAoA+ftpA1rxeuOi6wNUyzqh1KpGMgxu1oF6
-	 5VgcCnDbKHYHAhjbWozkUdGBDkqJeC+FscUBD72nPuNavSexbEFif0m9hknMfb15TK
-	 PYi1sd/+0ZfoVAtODIYHUkYZnj2s74OXXiajdgr6Uvjc47Nzl0aXXBZD2WL/ZVZn2z
-	 AKSLIBXaksNiaxGD8EOs5aHduS28GBkgC0Q4u2hfZMaXW5D4Odq2kZ71YXZAHsvlzX
-	 xXQMrTxV+uhlS6/ddX+Qkegz4h/O+W5debDk0Dwrp7qlQek5LpLojhwps9tjOn52wQ
-	 36EDAoZtF7Wqw==
+	b=RZX+mWCbQU0fwqxRHfSDTdwcVmlDx2dEKamJZvukaBfZBe2BVuNNbu/eHBHGjMVPd
+	 2TryJAoGjdsMWbZC75Rvd1aTpd7yjVsK6VnrKTFNvgG4OcRUnJghnn3Zn7CL1l6k9i
+	 gf9+IkfAEvK/CG4z89hkI5biV4M4ltMd4D31h0O8QGtxn+dBy/7z1plVZya0NV4m79
+	 XUZZjQV/q3cqdSSbLbciq3NZBflwDLB3u1q9ogrP2imXmQOiMzWVllzwaAut7wJZjD
+	 Og1bjb93FaSsvkemY3x/e6e65g31J1xkvhqT0S1Pi9qUP2zbmlBesEokopm9hMdGjI
+	 ocTf89wRqavrA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Baojun Xu <baojun.xu@ti.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Harry Nixon <harryanixon@yahoo.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: amd: acp: Add support for more
- projects on ACP7.0
-Date: Mon, 21 Dec 2026 11:50:30 -0500
-Message-ID: <20261221171316.1184659-115-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: Fix speakers on ThinkBook Plus G3
+ IAP
+Date: Mon, 21 Dec 2026 11:50:32 -0500
+Message-ID: <20261221171316.1184659-117-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: WLRDXZDAV5D2FGPQYWBYD55ONXKHW3SH
-X-Message-ID-Hash: WLRDXZDAV5D2FGPQYWBYD55ONXKHW3SH
+Message-ID-Hash: VRGH5ATDZC7GIM6UKSDK7WH3NQRQMFBY
+X-Message-ID-Hash: VRGH5ATDZC7GIM6UKSDK7WH3NQRQMFBY
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WLRDXZDAV5D2FGPQYWBYD55ONXKHW3SH/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VRGH5ATDZC7GIM6UKSDK7WH3NQRQMFBY/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,356 +130,379 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Baojun Xu <baojun.xu@ti.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit a08578200344eb4b700d273b3b316f44bb8fcde1 ]
+[ Upstream commit 12455e2b8c3ae5ca368f368d8169ca37e9f718be ]
 
-Add ACPI match table entries to support additional projects using the
-TAS2783 codec on the ACP7.0 platform.
+Lenovo ThinkBook Plus G3 IAP shares PCI SSID 17aa:3891 with Yoga Pro
+7 14AHP9, but has a different codec SSID (0x17aa3875). Use
+HDA_CODEC_QUIRK to select ALC287_FIXUP_CS35L41_I2C_2 and add ACPI
+_SUB values 17AA3845/17AA3846 to the CS35L41 property table, since
+the BIOS provides no _DSD.
 
-Signed-off-by: Baojun Xu <baojun.xu@ti.com>
-Link: https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reported-by: Harry Nixon <harryanixon@yahoo.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222053
+Tested-by: Harry Nixon <harryanixon@yahoo.com>
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261001033920.111061-1-zhangheng@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a08578200344` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). It adds five HP board IDs to an existing audio-driver
-quirk. The tree already has the SoundWire machine tables and TAS2783
-codec driver, the patch applies cleanly, and the patched source
-compiles. Before-and-after tests confirmed the intended driver-selection
-change for all five IDs. End-to-end playback on those five models
-remains unverified.
+Backport `12455e2b8c3a` to the locally checked-out **v7.3.6** tree. Its
+current driver selects the Yoga speaker fixup on the ThinkBook and lacks
+both amplifier property entries. The reporter confirmed audible playback
+after applying all five table entries. The commit applies to v7.3.6
+without code changes, and both patched source files compiled. [Hardware
+test report](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c12)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ASoC: amd: acp`. Action `Add`. The claimed
-  intent is to support additional ACP7.0 systems using TAS2783 speaker
-  amplifiers.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Baojun Xu
-  <baojun.xu@ti.com>`, `Link:
-  https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com`, and
-  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
-  reporter, tester, reviewer, fixes, or stable trailers. [Original submi
-  ssion](https://patch.msgid.link/20261103131755.1558-1-
-  baojun.xu@ti.com)
-- **1.3 Record:** The body identifies the codec and platform. It gives
-  no kernel version, board-specific BIOS flag, playback symptom,
-  reproduction procedure, or test result. Its description of “ACPI match
-  table entries” is imprecise. The diff adds DMI entries that override
-  an ACPI-derived decision.
-- **1.4 Record:** This is a hardware workaround under an enablement
-  subject. A matching board bypasses a firmware flag that can prevent
-  the SoundWire-capable PCI driver from probing.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | **ALSA / HDA**, verb **Fix**. Restore the built-in
+speakers on the Lenovo ThinkBook Plus G3 IAP. |
+| 1.2 Tags | `Reported-by` and `Tested-by` both name Harry Nixon
+`<harryanixon@yahoo.com>`. `Signed-off-by` names Zhang Heng
+`<zhangheng@kylinos.cn>` and Takashi Iwai `<tiwai@suse.de>`. There are
+no `Fixes`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The
+remaining two trailers are [Closes — Bugzilla
+222053](https://bugzilla.kernel.org/show_bug.cgi?id=222053) and [Link —
+original submission](https://patch.msgid.link/20261001033920.111061-1-
+zhangheng@kylinos.cn). |
+| 1.3 Body | The ThinkBook and Yoga Pro 7 14AHP9 share PCI subsystem ID
+`17aa:3891`. The ThinkBook has codec subsystem ID `17aa:3875`, and its
+firmware omits the amplifier `_DSD` properties. The message gives no
+affected version or crash trace. The report identifies silent speakers
+and two failed amplifier probes on Ubuntu `7.0.0-34-generic`. [Original
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c0) |
+| 1.4 Hidden fix | The subject states the bug directly. The reason both
+drivers need entries is independently demonstrated by the reporter’s
+partial-patch and complete-patch tests. [Partial
+test](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c7) · [Complete
+test](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c12) |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, one hunk, **35 additions and zero
-  deletions**. Only `acp70_acpi_flag_override_table[]` changes. No
-  function body changes. [Local override table](/home/sasha/linux-
-  cve/sound/soc/amd/acp-config.c:26)
-- **2.2 Record:** On ACP revision `0x70` or later, the five boards
-  previously fell through to `snd_amd_acp_acpi_find_config()`. After the
-  patch, HP board vendor plus one of the following board names returns
-  configuration flag `0` before the ACPI lookup. This is a probe-time
-  decision. [Local selector](/home/sasha/linux-cve/sound/soc/amd/acp-
-  config.c:263)
-
-  | HP project | DMI board name |
-  |---|---|
-  | Cashmere-A | `8EF5` |
-  | Sundae | `8F6D` |
-  | SundaeWhip UMA | `8FA4` |
-  | SundaeWhip DSC | `8FA5` |
-  | Kata-A | `9056` |
-
-- **2.3 Record:** The mechanism is driver selection. The ACPI helper
-  reads `acp-audio-config-flag` and defaults to
-  `FLAG_AMD_LEGACY_ONLY_DMIC` when the property cannot be read.
-  `snd_acp63_probe()` returns `-ENODEV` for a nonzero flag. Returning
-  zero lets that driver proceed to its hardware checks and SoundWire
-  discovery. [ACPI lookup](/home/sasha/linux-cve/sound/soc/amd/acp-
-  config.c:263) · [PCI probe](/home/sasha/linux-
-  cve/sound/soc/amd/ps/pci-ps.c:574)
-- **2.4 Record:** The entries follow the adjacent HP quirks and
-  introduce no callback, allocation, locking, or API. Regression risk is
-  low. Both vendor and board name must match, but `DMI_MATCH` uses
-  substring comparison, so the strings do not guarantee exact model
-  identity. [DMI matcher](/home/sasha/linux-
-  cve/drivers/firmware/dmi_scan.c:847)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c` adds four lines.
+`sound/hda/codecs/side-codecs/cs35l41_hda_property.c` adds four. Total
+**+8/−0**, comprising five table entries and three comment lines. No
+function changes. |
+| 2.2 Hunk behavior | **Hunk 1** inserts codec `17aa:3875` before the
+shared Yoga PCI entry, selecting `ALC287_FIXUP_CS35L41_I2C_2` during
+codec probe. **Hunk 2** supplies two externally boosted amplifiers, left
+then right, with reset GPIO index 0 for `_SUB` values `17AA3845` and
+`17AA3846`. **Hunk 3** maps `CSC3551` with either `_SUB` to
+`generic_dsd_config`, making those settings reachable during amplifier
+probe. |
+| 2.3 Mechanism | Two hardware-description problems combine. The first
+matching PCI entry selects the Yoga fixup, and the amplifier driver
+falls back to firmware that lacks `cirrus,dev-index`. On the reported
+machine, fixing only the properties let both amplifiers probe, but the
+speakers remained silent while the Yoga fixup was active. [Probe
+results](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c7) ·
+[Diagnosis of the PCI
+match](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c11) |
+| 2.4 Quality and risk | The new codec entry uses a full device-ID mask.
+Other codec IDs skip that entry and can still match the existing Yoga
+PCI rule. Both ACPI IDs reuse an existing configuration also used by
+Lenovo `17AA3865` and `17AA3866`. The main validation limit is physical
+playback coverage for `17AA3845`. [Local match logic](/home/sasha/linux-
+cve/sound/hda/common/auto_parser.c:1023) · [Existing amplifier
+profiles](/home/sasha/linux-cve/sound/hda/codecs/side-
+codecs/cs35l41_hda_property.c:127) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the ACPI flag path to `8527ecc6cf25`,
-  first released in v6.8, and the DMI override to `d0426510a9e1`, first
-  released in v7.0. Both are ancestors of local `HEAD`. The evidence
-  identifies when the mechanism appeared. It does not date the first
-  affected HP firmware.
-- **3.2 Record:** No `Fixes:` target exists to follow. The identifiable
-  omission in this checkout is the five board matches.
-- **3.3 Record:** The same table already covers HP boards `8EA1` and
-  `8EA2` through `8393e0bf593b` and `4d6642d64cd0`. The latter records a
-  controlled hardware comparison on `8EA2`: without the override there
-  was no internal speaker PCM, and with it the TAS2783 amplifiers
-  enumerated and the playback PCM appeared. This verifies the mechanism
-  on a related HP model. [HP hardware test](https://patch.msgid.link/202
-  60825224640.13662-1-hskmahde@gmail.com)
-- **3.4 Record:** Baojun Xu is a listed TI audio maintainer and authored
-  `dedf4ccbcbd2`, which added ACP7.x SoundWire machine data for TAS2783.
-  Vijendar Mukunda is the listed AMD ASoC maintainer. [TI
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:26997) · [AMD
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:1047)
-- **3.5 Record:** The override, Baojun’s machine data, and
-  `28114992dd2f`, which added another TAS2783 machine configuration and
-  codec selection, are all in local `HEAD`. The entire ACP70 SoundWire
-  machine-table file is byte-identical here and in the candidate’s
-  upstream parent. I found no missing kernel prerequisite for this
-  patch. [Local machine table](/home/sasha/linux-
-  cve/sound/soc/amd/acp/amd-acp70-acpi-match.c:795)
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame through the Realtek driver split `aeeb85f26c3b`
+traces the shared PCI entry to `ad22051afdad9`, present in mainline
+**v6.10** and in this checkout. That dates the conflicting Yoga match.
+The first kernel on which this ThinkBook had silent speakers is
+unverified. The neighboring Lenovo amplifier fallback entries trace to
+`7a62ab9180196`. |
+| 3.2 Fixes target | No `Fixes` trailer to follow. I inspected
+`ad22051afdad9` directly. It added the `17aa:3891` bass-speaker quirk
+for the Yoga, which explains why replacing that entry outright would
+risk regressing the Yoga. |
+| 3.3 File history | Local history includes `6485da8579e2b`, a similar
+Lenovo Legion CS35L41 quirk. Recent Realtek changes concern other
+machines. The candidate is a standalone patch. |
+| 3.4 Author | Zhang Heng is a recurring HDA quirk contributor. The
+path-limited author history includes ThinkBook G8+ support
+(`4322ac247f4ce`) and a previous Lenovo quirk-order correction
+(`7e77c09e23dae`). Sound maintainer Takashi Iwai committed this patch.
+[Sound maintainers](/home/sasha/linux-cve/MAINTAINERS:25611) |
+| 3.5 Prerequisites | v7.3.6 contains `HDA_CODEC_QUIRK`, codec-aware
+first-match lookup, the two-amplifier I²C fixup, the property
+dispatcher, and `generic_dsd_config`. No prerequisite backport was
+identified. |
 
-### Phase 4 — Mailing-list and hardware evidence
+### Phase 4 — Mailing list and hardware report
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID and found two
-  revisions. V1 proposed 296 additions and one deletion across two
-  files. Automated review questioned link IDs, ASUS matching, and
-  machine-table ordering. Andy Shevchenko flagged a stray blank-line
-  removal. V2 dropped all topology edits and ASUS entries. Its automated
-  review flagged the inaccurate commit description. Mark Brown applied
-  v2 upstream. I found no v2 NAK or reviewer request for stable in the
-  retrieved thread. [V1 discussion](https://lore.kernel.org/all/20261103
-  034415.1495-1-baojun.xu@ti.com/T/) · [V2 discussion](https://lore.kern
-  el.org/all/20261103131755.1558-1-baojun.xu@ti.com/T/)
-- **4.2 Record:** `b4 dig -w` showed Mark Brown, Takashi Iwai, Andy
-  Shevchenko, AMD, HP and TI recipients, and the `linux-sound`, `alsa-
-  devel`, and `linux-kernel` lists. Brown’s reply confirms maintainer
-  acceptance. The retrieved thread contains no independent hardware-test
-  acknowledgment. [Maintainer reply](https://lore.kernel.org/all/1793727
-  13592.2270148.14622565162095930987.b4-ty@b4/)
-- **4.3 Record:** The commit link leads to the patch submission.
-  Searches found no independent failure report for these five boards.
-  The `linux-firmware` manifest does corroborate TAS2783 firmware under
-  four IDs, with link 0 and amplifier IDs `9`, `A`, `C`, and `D`
-  matching the local topology. I found no `9056` entry. The driver
-  constructs firmware names from the **PCI subsystem device ID**, so the
-  missing DMI-numbered filename alone does not establish a Kata-A
-  firmware failure. [Firmware manifest
-  examined](https://gitlab.com/kernel-firmware/linux-
-  firmware/-/blob/3c804b10fbda6f0f103cc9007cd7c6a6e5be4c0e/WHENCE) ·
-  [Firmware-name construction](/home/sasha/linux-
-  cve/sound/soc/codecs/tas2783-sdw.c:1190)
-- **4.4 Record:** The maintainer identified v2 as `[1/1]`. The revision
-  and author searches found no later submission or companion kernel
-  patch for these five entries. [V2 thread](https://lore.kernel.org/all/
-  20261103131755.1558-1-baojun.xu@ti.com/T/)
-- **4.5 Record:** Stable-list searches by exact subject and by board IDs
-  plus TAS2783/ACP7.0 returned no candidate-specific discussion. A
-  broader search found the related HP OmniBook quirk. I found no stated
-  stable objection.
+| Step | Record: |
+|---|---|
+| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
+revision, posted October 1, 2026. The thread contains the patch and
+Iwai’s acceptance reply. Neither message raises an objection, requests
+changes, or nominates the patch for stable. [Submission](https://lore.ke
+rnel.org/all/20261001033920.111061-1-zhangheng@kylinos.cn/) ·
+[Maintainer reply](https://lore.kernel.org/all/87cxtrxggx.wl-
+tiwai@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` identified sound maintainers Takashi Iwai
+and Jaroslav Kysela, Cirrus maintainers David Rhodes and Richard
+Fitzgerald, the sound and kernel lists, the Cirrus patches list, and the
+reporter. The thread documents Iwai’s response. [Original submission](ht
+tps://lore.kernel.org/all/20261001033920.111061-1-zhangheng@kylinos.cn/)
+|
+| 4.3 Bug report | One identified user reported that the speaker sink
+showed active playback while both amp probes failed with `-EINVAL`.
+After restoring the missing codec hunk, the reporter heard the startup
+sound and music. The working `7.0.14` log shows codec match `17aa:3875`
+and separate left and right amplifier bindings for `17AA3846`.
+[Report](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c0) ·
+[Playback
+confirmation](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c12) ·
+[Working boot log](https://bugzilla.kernel.org/attachment.cgi?id=310975)
+|
+| 4.4 Series | `b4 dig -a` found a single v1 patch. All five functional
+entries in the Bugzilla test patch match the commit. The reporter’s ACPI
+dump independently confirms that the same `CSC3551` device can return
+**either** `_SUB` value and declares two I²C addresses, `0x40` and
+`0x41`. [Test
+patch](https://bugzilla.kernel.org/attachment.cgi?id=310941) · [ACPI
+dump](https://bugzilla.kernel.org/attachment.cgi?id=310937) |
+| 4.5 Stable discussion | Searches by subject and bug reference found no
+separate stable-list discussion. This is a search result only and
+carries no weight in the verdict. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** No functions are added or modified.
-  `snd_amd_acp_find_config()` is the sole reader of the changed table.
-- **5.2 Record:** The selector has 12 direct callers, all PCI probe
-  functions. Six are in AMD’s ACP, ACP7x, PS, Renoir, Vangogh, and YC
-  drivers. Six are in the SOF drivers for ACP63, ACP70, ACP7x, Renoir,
-  Rembrandt, and Vangogh. For this case, the PS probe accepts zero, the
-  generic ACP probe requires a legacy flag, and the ACP70 SOF probe
-  requires a SOF flag. [PS probe](/home/sasha/linux-
-  cve/sound/soc/amd/ps/pci-ps.c:585) · [Generic ACP
-  probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:113) · [ACP70
-  SOF probe](/home/sasha/linux-cve/sound/soc/sof/amd/pci-acp70.c:86)
-- **5.3 Record:** `dmi_check_system()` evaluates the table. On a miss,
-  `snd_amd_acp_acpi_find_config()` calls `acpi_dev_get_property()`.
-  After a successful probe, `acp63_sdw_machine_select()` checks
-  discovered peripherals against the existing machine descriptions.
-  [Machine selection](/home/sasha/linux-cve/sound/soc/amd/ps/pci-
-  ps.c:309)
-- **5.4 Record:** PCI probe → configuration check → SoundWire discovery
-  → machine selection and registration → ALSA card registration.
-  Hardware enumeration triggers the changed code. Users encounter the
-  result through the available audio devices. [Discovery and
-  registration](/home/sasha/linux-cve/sound/soc/amd/ps/pci-ps.c:647) ·
-  [ALSA card registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
-  sdw-legacy-mach.c:573)
-- **5.5 Record:** The neighboring `8EA1` and `8EA2` entries use the same
-  HP vendor/board-name pairing and the same zero-return path. [Existing
-  HP entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:87)
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The affected objects are
+`alc269_fixup_tbl`, `cs35l41_config_table`, and
+`cs35l41_prop_model_table`. |
+| 5.2 Callers | `alc269_probe()` passes the codec table to
+`snd_hda_pick_fixup()`. On the amplifier side, `cs35l41_hda_read_acpi()`
+calls `cs35l41_add_dsd_properties()`, which walks the model table. Its
+selected callback, `generic_dsd_config()`, walks the configuration
+table. [Codec probe](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9458) · [ACPI
+probe](/home/sasha/linux-cve/sound/hda/codecs/side-
+codecs/cs35l41_hda.c:1914) · [Property dispatcher](/home/sasha/linux-
+cve/sound/hda/codecs/side-codecs/cs35l41_hda_property.c:576) |
+| 5.3 Callees | The selected fixup invokes `cs35l41_fixup_i2c_two()`.
+During pre-probe, `comp_generic_fixup()` initializes component matching
+for two `CSC3551` I²C amplifiers and installs the PCM playback hook.
+`generic_dsd_config()` supplies GPIO mapping, channel position and boost
+configuration. [Component setup](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:3292) · [Two-amp
+fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:3407) ·
+[Property handling](/home/sasha/linux-cve/sound/hda/codecs/side-
+codecs/cs35l41_hda_property.c:243) |
+| 5.4 Reachability | These are normal codec and I²C driver probe paths.
+`cs35l41_hda_i2c_probe()` calls `cs35l41_hda_probe()`, which reads ACPI
+and propagates a property failure as a probe error. Users experience the
+result during ordinary playback. [I²C entry point](/home/sasha/linux-
+cve/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c:13) · [Probe error
+handling](/home/sasha/linux-cve/sound/hda/codecs/side-
+codecs/cs35l41_hda.c:1985) |
+| 5.5 Similar patterns | The same local codec table places specific
+Legion codec entries before a shared PCI entry. The Lenovo 13X entries
+demonstrate the corresponding two-amp property fallback. [Codec ordering
+precedent](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8375)
+· [Property precedent](/home/sasha/linux-cve/sound/hda/codecs/side-
+codecs/cs35l41_hda_property.c:127) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  consistent with the Makefile. All five IDs are absent from the local
-  AMD ASoC code. The selector, SoundWire probe, machine table, and
-  TAS2783 driver are present.
-- **6.2 Record:** `git apply --check --verbose` accepted the upstream
-  diff without adjustment. I applied it to a temporary copy of the local
-  source and compiled `acp-config.o` successfully against the checkout’s
-  prepared x86-64 kernel headers.
-- **6.3 Record:** File history, board-name searches, and the before-
-  patch selector test found no equivalent override. The candidate itself
-  is not an ancestor of `HEAD`.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Yoga PCI entry is present. A search of `HEAD` found
+neither the ThinkBook codec entry nor either amplifier `_SUB` entry
+under `sound/hda`. [Local Yoga entry](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:8393) |
+| 6.2 Application | The commit’s standard Git diff passes `git apply
+--check` against both the checkout and index. The supplied 20-line-
+context rendering fails on an unrelated `0x3856` context row absent
+locally. The ordinary commit diff needs **no adjustment**. I applied it
+to temporary copies of the v7.3.6 files and compiled both patched
+objects. |
+| 6.3 Equivalent fixes | Searches by model, IDs and bug reference found
+no equivalent local fix. The local automatic Cirrus companion detector
+handles `CSC3554`, `CSC3556`, and `CSC3557`. Its device table does not
+cover this machine’s `CSC3551`. [Companion detector](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:3313) |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in scope. The change affects AMD ASoC
-  platform-audio selection on matching machines. The local legacy
-  SoundWire machine configuration selects the TAS2783 driver when its
-  SDCA and EFI conditions are satisfied. [Machine
-  Kconfig](/home/sasha/linux-cve/sound/soc/amd/acp/Kconfig:168)
-- **7.2 Record:** The subsystem is active. The latest 20 local AMD ASoC
-  changes include SoundWire fixes, board quirks, and TAS2783 Kconfig
-  dependency corrections `68ad2892b7f0` and `febeaa22ec3d`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in scope. The affected subsystem is
+ALSA HDA, specifically the Realtek ALC287 codec and Cirrus CS35L41 I²C
+speaker amplifiers on this laptop. |
+| 7.2 Activity | The most recent 20 local HDA commits include speaker,
+headset, LED and probe fixes. Recent changes to the two candidate files
+include comparable model-specific speaker quirks. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of matching HP boards
-  with the relevant ACP and SoundWire audio configuration.
-- **8.2 Record:** The decision runs at PCI probe. A nonzero firmware
-  flag, or an unreadable property that defaults to the legacy DMIC-only
-  flag, makes the override consequential. A firmware flag already equal
-  to zero yields the same selection result. Ordinary playback does not
-  invoke the selector.
-- **8.3 Record:** **MEDIUM severity** for hardware functionality. The
-  verified failure mechanism can leave the internal speakers without a
-  playback PCM. The related `8EA2` hardware test demonstrated that
-  outcome. The exact pre-patch symptoms on the five candidate boards
-  remain unverified.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** Restoring eligibility for SoundWire probing can restore a
-  missing audio function. The main residual risks are an unintended DMI
-  substring match and a board whose actual firmware or topology differs
-  from the author’s description.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Platform- and driver-specific. Affected users run the
+ThinkBook Plus G3 IAP with the ALC269-family codec driver and CS35L41
+I²C side-codec support. [Realtek Kconfig](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/Kconfig:45) · [Cirrus
+Kconfig](/home/sasha/linux-cve/sound/hda/codecs/side-codecs/Kconfig:43)
+|
+| 8.2 Trigger | Normal driver probe on the affected hardware. An
+ordinary playback attempt exposes the silence without requiring
+privileged user action or a timing race. [Observed
+behavior](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c0) |
+| 8.3 Severity | **HIGH for the affected device function.** Both built-
+in speakers are unusable even though the audio stack presents a running
+speaker sink. [Reporter’s
+diagnostics](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c0) |
+| 8.4 Trade-off | **High benefit for affected owners, low regression
+risk.** Playback recovery is demonstrated. The change adds five exact
+table entries, reuses working driver paths, and preserves the existing
+Yoga PCI fallback. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the narrow hardware quirk,
-  existing local dependencies, clean application, successful
-  compilation, before-and-after selector tests, and measured precedent
-  on related HP hardware. Evidence limiting confidence is the absence of
-  per-board BIOS readings and playback tests, especially for `9056`.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local rules explicitly admit hardware quirks and device ID additions.
-  [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 Record:** Evidence for backporting includes the reproduced
+failure, the partial test showing why both drivers need the change, the
+working stereo binding log, the firmware evidence for both IDs, and a
+clean local application and object build. The remaining uncertainty is
+runtime coverage. The documented hardware test used `17AA3846` on
+`7.0.14`. Playback on `17AA3845` and a hardware boot of the patched
+v7.3.6 tree were not independently verified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Compiled the patched source
-  and tested the selector on all five IDs with simulated inputs.
-  Hardware playback coverage remains unverified. |
-  | Fixes a real user problem or adds a device ID | PASS | Adds five
-  named board IDs to an existing driver-selection workaround. |
-  | Important issue | PASS | A blocked SoundWire probe can remove
-  internal speaker playback. Hardware quirks expressly qualify. |
-  | Small and contained | PASS | One static table, 35 added lines, one
-  file. |
-  | No new feature or API | PASS | Reuses the existing driver, topology,
-  and override behavior. |
-  | Applies to this tree | PASS | Exact upstream diff passed the
-  applicability check and the patched file compiled. |
+**9.2 Record:**
 
-- **9.3 Record:** The applicable exception is a **board-specific
-  hardware quirk in an existing driver**.
-- **9.4 Record:** The five entries are suitable for v7.3.6 as submitted.
-  The recommendation rests on the verified driver-selection change and
-  local hardware support. Successful playback on every listed board
-  remains an open hardware-validation question.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — match order verified in
+source, five functional rows matched to the hardware test patch,
+playback confirmed by the reporter. |
+| Fixes a real user-visible bug | **PASS** — both amp probes failed and
+the built-in speakers were silent. |
+| Important issue | **PASS** — complete loss of a hardware function. The
+local stable rules explicitly recognize hardware quirks. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| Small and contained | **PASS** — eight additions across three existing
+tables in two HDA driver files. |
+| No new feature or API | **PASS** — the patch selects and parameterizes
+existing driver behavior. |
+| Applies to the local tree | **PASS** — standard diff applied to v7.3.6
+source copies and both patched objects compiled. |
+
+**9.3 Record:** The applicable exception is a hardware-specific audio
+quirk for existing drivers.
+
+**9.4 Record:** The hardware test and the local probe paths support
+taking the complete commit for v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Resolved the subject on `origin/master`. `git show` confirmed SHA,
-author, committer, message, and all three trailers. |
-| 2 | Compared the supplied blob IDs and upstream diff. Both showed the
-same five entries and `+35/−0`. Read the local selector, DMI macros, and
-matcher to verify revision gating, substring semantics, and fallback
-behavior. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-histories, a selector-name history search, and `git merge-base --is-
-ancestor` checks. Read the original selector, override, TAS2783 support,
-and adjacent HP commits. Compared the machine-table blob IDs and checked
-maintainer roles. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both revision
-mailboxes. Direct web access failed, and `b4` rejected combining `-w`
-with `-m`. Separate calls recovered the recipients and full thread.
-Repeated the archive searches through `lei` by subject, author, board
-ID, and codec. Checked the TI firmware submissions and the pinned
-firmware manifest. |
-| 5 | Semcode was unavailable. `git grep` identified the sole table
-reader and 12 probe callers. Read the relevant probe guards, SoundWire
-discovery, peripheral matching, platform-device registration, and ALSA
-card registration. |
-| 6 | Checked the version tag, Makefile, target ancestry, local board
-IDs, scoped history, and patch applicability. Built the patched
-translation unit in a temporary directory. The tracked target file
-remained unchanged. |
-| 7 | Read AMD and TI maintainer entries, AMD and codec
-Kconfig/Makefiles, and the latest 20 local AMD ASoC commits. |
-| 8 | Compiled and ran the local DMI matcher and ACP selector with
-simulated PCI, DMI, and ACPI inputs. **32 cases passed before and 32
-after**. They covered all five IDs, nonzero and zero flags, an absent
-property, mismatched vendors, an older revision, an existing quirk, and
-an unrelated HP board. Compared the result with the published `8EA2`
-hardware test. |
-| 9 | Read the checkout’s stable rules and confirmed upstream ancestry.
-**Unverified:** actual BIOS flag, installed firmware, runtime topology,
-playback result, and affected-user count for each of the five boards. |
+| 1 | Identified the repository and detached `HEAD` with `git rev-
+parse`, `git describe HEAD`, and the Makefile version fields. The
+matching project directory had no memory index. A path-limited subject
+search on `origin/master` located `12455e2b8c3a`. `git show` verified
+the author, committer, body and trailers. |
+| 2 | Inspected `git show --numstat`, the full diff, quirk macros,
+configuration struct and neighboring rows. Confirmed three hunks, five
+functional entries, three comment lines and no removals. `git diff
+--check` passed. |
+| 3 | Ran line-limited blame on both files. Following the Realtek split
+required correcting the historical pathname to
+`sound/hda/codecs/realtek.c`. Blame there and `git show ad22051afdad9`
+confirmed the Yoga entry’s origin. Ancestry checks placed it in v6.10
+and `HEAD`, outside v6.9. Path-limited file, function, subject and
+author histories established the neighboring fixes and contributor
+record. |
+| 4 | Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read both
+messages in the saved thread. Direct web fetches failed, but Bugzilla
+HTML, REST comments and attachments were retrieved separately. Compared
+the test patch’s five rows with the commit, inspected the working boot
+log, and disassembled the DSDT with `acpixtract` and `iasl`. Verified
+both `_SUB` returns, two I²C addresses and no `_DSD` in the speaker
+device. The archive subject search returned the two sound-list messages.
+Stable-specific searches returned no match. |
+| 5 | Semcode was unavailable. Source searches and direct reads traced
+the codec registry, match loop, pre-probe callback, playback hook, I²C
+entry point, ACPI fallback and property dispatcher. Inspected sibling
+codec and amplifier entries for precedent. |
+| 6 | Searched `HEAD` for the model and all relevant IDs, checked
+candidate ancestry, and inspected the automatic companion detector. Ran
+standard, cached and 20-line-context apply checks. Compared surrounding
+source to identify the wide-context mismatch. Built both patched sources
+as x86-64 relocatable objects against the checkout’s prepared v7.3.6
+headers. Verified both ACPI strings in the amplifier object. The tracked
+driver files remained clean. |
+| 7 | Read the `SOUND` and Cirrus `MAINTAINERS` entries and reviewed the
+last 20 path-limited HDA commits. |
+| 8 | Checked the driver Kconfig entries and compared the reporter’s
+initial failures, partial fix, successful playback and final left/right
+binding log. Physical coverage is documented for one machine using
+`17AA3846`. |
+| 9 | Checked the findings against the local stable rules. The local
+build covered the two changed objects. Full-kernel boot and second-
+variant playback remain unverified. |
 
 **YES**
 
- sound/soc/amd/acp-config.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ sound/hda/codecs/realtek/alc269.c                   | 4 ++++
+ sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
-index f190d3cdc81e3..b89e3e6172f2c 100644
---- a/sound/soc/amd/acp-config.c
-+++ b/sound/soc/amd/acp-config.c
-@@ -98,6 +98,41 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "8EA2"),
- 		},
- 	},
-+	{
-+		/* HP Cashmere-A */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8EF5"),
-+		},
-+	},
-+	{
-+		/* HP Sundae */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8F6D"),
-+		},
-+	},
-+	{
-+		/* HP SundaeWhip UMA */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8FA4"),
-+		},
-+	},
-+	{
-+		/* HP SundaeWhip DSC */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8FA5"),
-+		},
-+	},
-+	{
-+		/* HP Kata-A */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "9056"),
-+		},
-+	},
- 	{
- 		/* Dell 14S DS14265 */
- 		.matches = {
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a0e0405d713d3..2c03c9eeee4bb 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8461,6 +8461,10 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x17aa, 0x3870, "Lenovo Yoga 7 14ARB7", ALC287_FIXUP_YOGA7_14ARB7_I2C),
+ 	SND_PCI_QUIRK(0x17aa, 0x3871, "Lenovo ThinkBook 16p Gen 3 ARH", ALC287_FIXUP_YOGA7_14ARB7_I2C),
+ 	SND_PCI_QUIRK(0x17aa, 0x3874, "Legion 7i 16IAX7", ALC287_FIXUP_CS35L41_I2C_2),
++	/* Lenovo ThinkBook Plus G3 IAP shares PCI SSID 17aa:3891 with Lenovo Yoga
++	 * Pro 7 14AHP9; use codec SSID to distinguish them.
++	 */
++	HDA_CODEC_QUIRK(0x17aa, 0x3875, "ThinkBook Plus G3 IAP", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x3877, "Lenovo Legion 7 Slim 16ARHA7", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x3878, "Lenovo Legion 7 Slim 16ARHA7", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x387d, "Yoga S780-16 pro Quad AAC", ALC287_FIXUP_TAS2781_I2C),
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index c4f2bbed07480..272421d1bc8bf 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -126,6 +126,8 @@ static const struct cs35l41_config cs35l41_config_table[] = {
+ 	{ "10433A60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
+ 	{ "17AA3865", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
+ 	{ "17AA3866", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
++	{ "17AA3845", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
++	{ "17AA3846", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
+ 	{ "17AA386E", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 2, -1, 0, 0, 0 },
+ 	{ "17AA386F", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
+ 	{ "17AA3874", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
+@@ -579,6 +581,8 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
+ 	{ "CSC3551", "10433A40", generic_dsd_config },
+ 	{ "CSC3551", "10433A50", generic_dsd_config },
+ 	{ "CSC3551", "10433A60", generic_dsd_config },
++	{ "CSC3551", "17AA3845", generic_dsd_config },
++	{ "CSC3551", "17AA3846", generic_dsd_config },
+ 	{ "CSC3551", "17AA3865", generic_dsd_config },
+ 	{ "CSC3551", "17AA3866", generic_dsd_config },
+ 	{ "CSC3551", "17AA386E", generic_dsd_config },
 -- 
 2.53.0
 
