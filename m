@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4EE61AC682
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302AC608ECA8
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=AapskNkq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXw7LjDq
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Q5quyHGs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WfKYERVh
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 177A6605FB;
-	Mon, 21 Dec 2026 18:50:18 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 177A6605FB
+	by alsa0.perex.cz (Postfix) with ESMTPS id 29F736059F;
+	Mon, 21 Dec 2026 18:50:06 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 29F736059F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875428;
-	bh=YhZypEzd3iy4QoOw78eTcmYOj8aosKk6cGCOgGTa53Y=;
+	s=default; t=1797875416;
+	bh=/HA2+PyIEag/AxkzC2eBr4KapZ8hFmj2u6Vz+BwZ0pg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=AapskNkq3MrdChjcTXJIfs+n68M8le2fnCmlc6VCXn16uhdqQ3EI6P6lQY9t0cvV+
-	 FdPLUMbD9kA6V40V4hpdd0H8Lzb/7+FhdOFpRImwUSbwkXKyl10hyEndpv9obaznVD
-	 jAGjx6dkpdcXESTP6kdrd/WHcoflpY6XHFcwEOhg=
+	b=Q5quyHGswi7yqn8teO2S017f/YVObYUD+8rZ/uuhLyIIF+AjL9uHP/l/wYFVLpbfv
+	 TDjkLvkusVV/VeB7csYhfV+U/uo2pEDNKiLQq1OaQGey7hMHUT75DCRAxDic7ZRW0C
+	 cl19HwmZP0IonNl7mwE/EiYWSop3lk2hgzkmgJss=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 1E155F89737; Mon, 21 Dec 2026 18:39:35 +0100 (CET)
+	id C26FCF89719; Mon, 21 Dec 2026 18:39:12 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 67160F8973B;
-	Mon, 21 Dec 2026 18:39:35 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 8D6CEF89719;
+	Mon, 21 Dec 2026 18:39:12 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 594C2F8971A; Mon, 21 Dec 2026 18:39:29 +0100 (CET)
+	id 1D2C5F896FB; Mon, 21 Dec 2026 18:39:07 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874767;
-	b=Y3dN3BfZ0fXWMQuJpQVxQpRRSLXazcBBGSS9GDq2F0ZhoFGOz2mxz+lwEx+wPk1uCMKz
-	 w0zsJ+WmqSHQ+j+NlzH8PmKvFo50Tv0bv2pobYYBCb1AgiWqabeT8oqRl39fJtIUyIP3h
-	 K0C2OxUqZ+oX8r1Ivd98/oAdTLEkjLzhMbSaqNWrlQnnuxGOyeGN0BJmuuZnDttC1ni3d
-	 SZSG72GaCl16dp8UoRDXMCs6yIvrv7J4KrUcKbuLNkK10o+x1WvsrOCKGUP2C+D2qk6ht
-	 j26KhO1zuKKF3/QHRoxwfMmgwfEWQSHovoqI/h9pFraycWhbAScTzE+lT2rf0vpXlHA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874742;
+	b=as8bwgQmmk+5EIlAcC4a3II83bV8H35oJOELpDKB4H2XJdJHWQAOTyC0fW9weJdOy4I4
+	 X83NGx0notbomZjN/DVtZuhoG2kEM0dZuGJuHhWw6ZtJLX+yRwTMPXzef6Bd2FIfwCW7y
+	 NEQ3GBieqK1T0x75RzJg4ZVacimX0dIrd517rS4MCEc1hGhQAOkpzPbwHp2HdfPAXbNuW
+	 tPXoNJPiWH8WEn+TohldaFuKoROeSdnkQXFFSJxiUkb8sCF7FjhH+YYm1v2+GfH6xaEIC
+	 pWBlFB7QaWicuEAzDfBVkgu0cX6+aoRv+kQtOeT/emz/iCWOXyvTZqfVJTSHjI12foQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874767;
+	c=relaxed/simple; t=1797874742;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=YhZypEzd3iy4QoOw78eTcmYOj8aosKk6cGCOgGTa53Y=;
-	b=SxpwaYMABCJbKAAE9tUhD0U/QmyDrY8p1YgWgdqPQn+ETCfP/0StcB200UzScHI09e06
-	 Q5McrCt1Rl0m/7sCAw2T3ksT485iwVuEccENIL0R7fUKhVAOrNOX1vLSb+3FgddTprryh
-	 HHLIjT6uUfRWvknahyhJgEvnEfKCds93TT0ynrAiz85V+izCmqxfimrJ4pcG4XhESghkY
-	 ZGvobajWQLyXHVNfBhyc4an5WNP+dLZK6udgYqWYpl6jP3GLy0rnYPoI8TCK/tRvUdMJp
-	 JXw62+AYCmDJzZxxjGCo5po+qiHk2+n8vdJQbze6ImZgMNfpZhKLacCfmGKoQQUhl+g==
+	bh=/HA2+PyIEag/AxkzC2eBr4KapZ8hFmj2u6Vz+BwZ0pg=;
+	b=qGHN9h9Lmcm+iMnENvlud0KCyWVSuswycTPDFKv0E0Qp6koTy2WUfEsBb0HOhMy5Xhrp
+	 th/WwlXHs4bj6ymUmufQsImQ0YSiuAxMx4ABCABl80VDreRJ9YGURo8a+s0xMXLUjjEaN
+	 fE4B9SeCKFShWBoc4KBh0bN2GQ2rIPJ0E5DAA7mDCetwjJ5IURdNF9D0l8F/R5sF7u4JH
+	 p40V2xtXeLnGs9S0QQtzCqlkKNwPuqztwA4VhVcY638QeU5umGj0bIN/kyyb8p+QmMD7f
+	 IgmNN46UA/cWQJH0KzCGMwggWrGD/V5A60aWdALXAm+S09v+67LKKSR6GCHX2hAMVRg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=bXw7LjDq;
+ header.s=k20260515 header.b=WfKYERVh;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 6F7F1F806F5
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:39:26 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 6F7F1F806F5
+	by alsa1.perex.cz (Postfix) with ESMTPS id 4A69EF80607
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:39:01 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4A69EF80607
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=bXw7LjDq
+ header.s=k20260515 header.b=WfKYERVh
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DF4A24571E;
-	Mon, 21 Dec 2026 17:39:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9DA1F000DA;
-	Mon, 21 Dec 2026 17:39:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B945D456F1;
+	Mon, 21 Dec 2026 17:38:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8131F000DA;
+	Mon, 21 Dec 2026 17:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874764;
-	bh=K2czS6yIRodvoaDaYit/Fa/pB0OIFgH2kqEdv/p6ovc=;
+	s=k20260515; t=1797874739;
+	bh=ZGNzEyXGhm7ySCej7nA/oZHSeuyaEhpyuhVBY5oL6Cw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bXw7LjDqfMIeeFrz2gadiQzO3HlyRUTqY91Tuis3CnPK+zXkXyH4vyi7S38c3cZav
-	 xmx23SwjjPSbm3wI70XFdOGATDc2Lt+c6+ygao4xpGSgWA1YxyLQ8NRBktxiVZUqwI
-	 1l+kQmz3SscyZyiCXtzDzp77Zz5EsGxKS7k2J4T0RBcxADgLAGfHg0A1sS4F4d3f/k
-	 5ENA0gmxJM1MdrlDOzk0ZuAjIusOa32lj+h+hhs2Sg253V2JNGxliYdzclChm4YinM
-	 zVBocZniUBVwxWUrE1OGznU1W0t/J8Ycns+Trfy2z1UpSKcF2JDGRDNprTPjJtordJ
-	 htRZor8iQm1oQ==
+	b=WfKYERVhzQ4juu9JFcJMCP6HW3LGGZVr6DxttBYC4g6H17AsAMGkvEU2sKi3yUShq
+	 AKstSpP5OqAizkRYoett+hEq0nQA/LzuNJ9s4yKX+1q9NdP0BRPvElaJenmGbqjAXP
+	 iGylt2y80rhlgbX2ECSE04b1sPgRIdPpZoGcKPwNsAVC8TtcpiPVLQyloGjidoYKLG
+	 5P/BxjGEMSHKOvdGSYWrtkGYOkXwOpNArZLg/ePMnCdmXu0hCygo6QL+f4dn0jHDOk
+	 ouaQ2+dljI4gPsivD0DgLQ5h2nVGlrOXW3kdNXLNMp+rFFVj8cyyN2NO5F72pbAxXI
+	 1BzVtECQ022KA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hanh Kieu <hhkieu@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: usb-audio: add Pioneer DJ DDJ-SZ
- support
-Date: Mon, 21 Dec 2026 12:02:43 -0500
-Message-ID: <20261221171316.1184659-848-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: amd: yc: Fall back to DMI quirk table
+ when _WOV returns 0
+Date: Mon, 21 Dec 2026 12:02:29 -0500
+Message-ID: <20261221171316.1184659-834-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 6KCC3IS4ZBIFQU73ZUEYEHKSU4PBFALV
-X-Message-ID-Hash: 6KCC3IS4ZBIFQU73ZUEYEHKSU4PBFALV
+Message-ID-Hash: P3555NT6XAV4VYDWI23EWFI2GC75KB25
+X-Message-ID-Hash: P3555NT6XAV4VYDWI23EWFI2GC75KB25
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6KCC3IS4ZBIFQU73ZUEYEHKSU4PBFALV/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/P3555NT6XAV4VYDWI23EWFI2GC75KB25/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,465 +130,293 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Hanh Kieu <hhkieu@gmail.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit eccc0dc233c83a5048136cdefe1fd1dd3a3c0600 ]
+[ Upstream commit cadc502ad7ec4246b7c2e482c071b77ae856c295 ]
 
-The Pioneer DJ DDJ-SZ exposes its audio interface as USB vendor-specific
-class (0xFF) rather than USB Audio Class, so it needs a quirks-table
-entry like its sibling Pioneer devices (DJM-750, DJM-850, DJM-900NXS2,
-DJM-450, DJM-V10) already have.
+Not all BIOS implementations report _WOV correctly. The DMI quirk
+table already serves as a fallback for machines with broken ACPI
+values (the _WOV read-failure path already falls through to it).
+Extend the same fallback to the _WOV=0 case so that DMI overrides
+can take effect for machines whose BIOS reports _WOV incorrectly.
 
-The device presents 10 channels of S24_3LE audio in both directions,
-fixed at 44.1kHz, on interface 0 altsetting 1: playback on endpoint
-0x01, capture on endpoint 0x82. The unit contains its own analog mixer,
-and each playback channel pair feeds one of its physical channel strips:
-0/1, 2/3, 4/5 and 6/7 feed strips 1-4 respectively, and 8/9 feed the
-booth output. The master output is produced in analog by that mixer and
-is not carried over USB at all. On the capture side, channels 8/9 are
-the mic input; capture channels 0-7 are not yet mapped to specific
-physical inputs.
-
-Implicit feedback needs no quirk flag here: is_pioneer_implicit_fb() in
-implicit.c already covers vendor 0x08e4 with a vendor-spec class
-interface and two endpoints, and the driver duly reports endpoint 0x82
-as the playback sync endpoint.
-
-Activation reuses the existing pioneer_djm_set_format_quirk() used by
-the DJM-750/850/900NXS2/450/V10 (SET_INTERFACE to altsetting 1, then a
-UAC-shaped SET_CUR sample-rate control transfer) with this device's own
-captured wIndex (0x0082). Unlike those devices, the DDJ-SZ additionally
-needs a vendor "arm" sequence before its capture path produces real
-audio -- without it, capture opens and runs with no USB/ALSA errors
-but delivers silence (a hard zero on every channel) rather than any
-error, so this is easy to miss. The arm sequence is six vendor control
-transfers (bmRequestType=0x40, bRequest=3, varying wValue/wIndex, each
-followed by a bmRequestType=0xc0, bRequest=0 status read), replicated
-byte-for-byte from a USB capture of the official Windows driver.
-
-All of the above -- endpoint numbers, format, channel mapping, and the
-arm sequence bytes -- were determined by capturing and decoding real USB
-traffic from the Windows driver (USBPcap + Wireshark) during
-enumeration, playback, and mic recording, then verifying the format
-hypothesis against actual de-interleaved payload data rather than
-packet-size arithmetic alone. Both playback and capture have been
-verified working with real audio, not just clean enumeration.
-
-Signed-off-by: Hanh Kieu <hhkieu@gmail.com>
-Link: https://patch.msgid.link/20260903231641.18536-1-hhkieu@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261105063153.353012-1-zhangheng@kylinos.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `eccc0dc233c8` to the checked-out Linux 7.3.6 tree.** The
-existing USB-audio driver has the Pioneer format and feedback helpers
-the DDJ-SZ needs, but lacks the device match, PCM formats, and capture
-initialization for USB ID `08e4:0191`. The author verified playback and
-microphone capture on the hardware. All three hunks apply cleanly, and
-the patched driver compiled locally. The principal argument against
-inclusion is size: 107 added lines exceed the documented stable limit.
-The exact device match, hardware test, and absence of changes to shared
-behavior justify the hardware-quirk exception in this case.
+**Backport `cadc502ad7ec4` to the checked-out v7.3.6 tree.** Its Yellow
+Carp audio driver returns `-ENODEV` before consulting the DMI quirk
+table when firmware reports `_WOV=0`. The one-line fix lets a matching
+machine reach microphone registration. For the ASUS TUF Gaming A16
+FA607NUQ that demonstrated the bug, also take companion commit
+`dfab155ecc7b2`. Its model entry is missing locally. Both patches apply
+cleanly. [Local probe](/home/sasha/linux-
+cve/sound/soc/amd/yc/acp6x-mach.c:964) · [Hardware test
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222214#c17)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: usb-audio`. Action `add`. The stated
-  intent is to make the Pioneer DJ DDJ-SZ work with the existing driver.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Hanh Kieu
-  <hhkieu@gmail.com>`, `Link:
-  https://patch.msgid.link/20260903231641.18536-1-hhkieu@gmail.com`, and
-  `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers. The hardware test is described in the body. [Original submis
-  sion](https://lore.kernel.org/all/20260903231641.18536-1-
-  hhkieu@gmail.com/)
-- **1.3 Record:** The author describes two distinct observations. The
-  vendor-specific audio interface needs an explicit driver entry. Once
-  its PCM streams are described, capture can run successfully while
-  returning zeros on every channel unless the device receives its vendor
-  initialization sequence. The author derived the sequence from a
-  Windows-driver USB trace and verified real playback and microphone
-  samples. The message identifies neither an affected kernel version nor
-  a regression commit.
-- **1.4 Record:** The subject accurately describes hardware enablement.
-  Its less obvious corrective element is the capture sequence. A device
-  entry and format descriptors alone would leave recording silently
-  broken.
+- **1.1 Record:** Subsystem `ASoC: amd: yc:`. Action “Fall back.” The
+  stated intent is to honor existing DMI overrides when a BIOS
+  incorrectly returns zero from `_WOV`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Zhang Heng
+  <zhangheng@kylinos.cn>`, the `Link` to the original submission, and
+  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. [Original submission](https://patch.msgid.link/20261105
+  063153.353012-1-zhangheng@kylinos.cn)
+- **1.3 Record:** The message identifies the firmware error and the
+  difference between a failed read and a successful read of zero. It
+  gives no model, kernel version, trace, or test result. The companion
+  submission identifies the missing internal digital microphone as the
+  user-visible symptom. [Companion submission](https://patch.msgid.link/
+  20261105063230.353658-1-zhangheng@kylinos.cn)
+- **1.4 Record:** This is an explicit probe-logic fix. A valid DMI entry
+  can be unreachable under the old branch.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | `sound/usb/quirks-table.h` gains 47 lines. `sound/usb/quirks.c`
-gains 60. Three hunks, 107 additions, zero deletions. The patch adds
-`ddj_sz_arm_quirk()` and extends `snd_usb_set_format_quirk()`. |
-| 2.2 | **Table hunk:** adds an exact vendor/product and interface-class
-match, with ten channels of packed `S24_3LE` at 44.1 kHz in each
-direction on interface 0, altsetting 1. Playback uses `0x01`, capture
-`0x82`. **Helper hunk:** adds six vendor writes, each followed by a
-status read. **Dispatch hunk:** on DDJ-SZ format setup, runs the new
-helper before the existing Pioneer sample-rate helper with `wIndex =
-0x0082`. |
-| 2.3 | Hardware initialization quirk. The table supplies the missing
-stream descriptions. The control sequence addresses the observed all-
-zero capture. Both operate on normal probe or PCM setup paths. |
-| 2.4 | The code follows the captured transaction order and confines the
-new dispatch to one USB ID. Its limitation is error handling. A negative
-transfer result stops the sequence and logs the failed step, but format
-setup continues. Short reads and returned status bytes are unchecked.
-The author reports successful operation with repeated arming. |
+- **2.1 Record:** One file, `sound/soc/amd/yc/acp6x-mach.c`, one
+  function, `acp6x_probe()`, one insertion and one deletion.
+- **2.2 Record:** The sole hunk replaces `return -ENODEV` with `goto
+  check_dmi_entry`. A zero result skips the `AcpDmicConnected` enable
+  path and goes directly to DMI matching. A match supplies the card for
+  registration. A miss on a fresh probe still returns `-ENODEV`. Read
+  failure already used that label, and a nonzero result retains its
+  existing behavior. [Probe and registration](/home/sasha/linux-
+  cve/sound/soc/amd/yc/acp6x-mach.c:964)
+- **2.3 Record:** The bug is incorrect precedence between two hardware-
+  detection mechanisms. The early return gives faulty firmware an
+  unconditional veto over a machine-specific override.
+- **2.4 Record:** The change reuses the existing lookup, card
+  validation, and registration code. The regression risk is confined to
+  a matching DMI entry taking precedence when firmware returns zero
+  intentionally. An unlisted machine cannot gain a card through this
+  fallback.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame dates the shared Pioneer format helper to
-  `3b85f5fc75d5`, first present in v5.12, and the Pioneer feedback
-  predicate to `fd9db1058c6c`, first present in v5.13. Both are
-  ancestors of local `HEAD`. The neighboring DJM-750MK2 table entry
-  traces to `6d2778816036`. These date the infrastructure. There is no
-  identified release that broke previously working DDJ-SZ audio.
-- **3.2 Record:** No `Fixes` target to follow. A path-limited history
-  search also found no earlier addition or removal of the DDJ-SZ ID in
-  either changed file on this tree.
-- **3.3 Record:** The recent local file history contains MicroBook II,
-  Behringer, and PreSonus fixes, among others. Earlier Pioneer changes
-  cover sibling devices and sample-rate setup. No DDJ-SZ prerequisite
-  series appeared in that history.
-- **3.4 Record:** The author search under `sound/usb` found this one
-  commit on `origin/master` and none on local `HEAD`. `MAINTAINERS`
-  lists Jaroslav Kysela and Takashi Iwai for sound. Iwai signed the
-  commit and answered the technical review question. [Sound
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **3.5 Record:** The format helper, corrected control-transfer
-  direction, feedback predicate, and quirk-table macros are all present
-  locally. The patch uses their existing interfaces. No prerequisite
-  backport was identified.
+- **3.1 Record:** `4095cf872084` introduced the zero-value bypass in
+  v6.13-rc1. It returned success without registering a card.
+  `984795e76def` introduced the literal `-ENODEV` return and the read-
+  failure fallback in v6.13-rc3. Both commits are ancestors of local
+  `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes` trailer. Blame and the
+  two historical diffs establish the origin independently.
+- **3.3 Record:** Recent local file history includes DMI entries for the
+  HP OmniBook 3, Acer Aspire Go 15, and Lenovo V15 G6 ARP. The candidate
+  was submitted as patch 1/2. Patch 2/2 adds the ASUS entry.
+- **3.4 Record:** Zhang Heng is a recurring AMD audio contributor. Local
+  history includes his Alienware m18 R1 and MSI Raider A18 quirks.
+  `MAINTAINERS` lists Vijendar Mukunda as AMD ASoC maintainer and
+  Venkata Prasad Potturu as reviewer. [AMD ASoC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1047)
+- **3.5 Record:** The candidate has no missing code prerequisite. The
+  dependency runs in the other direction for the reported ASUS laptop.
+  Its DMI entry needs this fallback to take effect when `_WOV=0`.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and hardware report
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID.
-  `-a` identified a single v1, and the saved thread contained nine
-  messages. Geraldo Nascimento questioned whether implicit feedback was
-  being selected correctly. Kieu checked the hardware descriptors and
-  dispatch path. Iwai confirmed that accepting an asynchronous secondary
-  input endpoint with `DATA` usage is intentional. The thread contains
-  no NAK or stable nomination. [Author’s descriptor check](https://lore.
-  kernel.org/all/20260904182023.4486-1-hhkieu@gmail.com/) ·
-  [Maintainer’s explanation](https://lore.kernel.org/all/87mrtsqmli.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` identified Kysela, Iwai, `linux-sound`,
-  and `linux-kernel` among the original recipients. Iwai participated
-  directly. [Review thread](https://lore.kernel.org/all/20260903231641.1
-  8536-1-hhkieu@gmail.com/)
-- **4.3 Record:** The `Link` leads to the hardware owner’s submission.
-  The archive search found the discussion and the sound pull request,
-  with no separate bug report or independent hardware tester identified.
-  The verified impact is loss of recording on the tested unit. The
-  number of affected owners is unknown.
-- **4.4 Record:** The submission is a standalone patch. The later dated
-  message from the author is a reply reporting descriptor checks. No
-  newer patch revision or companion fix surfaced.
-- **4.5 Record:** The stable-list archive queries found no matching
-  discussion of the DDJ-SZ or its USB ID. That search result carries no
-  weight against inclusion.
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found v1 of
+  the split series. An earlier submission combined the two changes.
+  Vijendar Mukunda requested the split, and Mark Brown’s reply records
+  acceptance of both patches. The retrieved threads contain no technical
+  NAK or stable nomination. [Maintainer’s split request](https://lore.ke
+  rnel.org/all/8bf1a5de-0f7d-4db9-b607-d44979fdbb4f@amd.com/) ·
+  [Acceptance reply](https://lists.openwall.net/linux-
+  kernel/2026/11/09/2636)
+- **4.2 Record:** `b4 dig -w` listed Vijendar Mukunda, Venkata Prasad
+  Potturu, Liam Girdwood, Mark Brown, Jaroslav Kysela, Takashi Iwai,
+  `linux-sound`, and `linux-kernel`, alongside the author. The review
+  evidence is Mukunda’s reply and Brown’s acceptance.
+- **4.3 Record:** Bug 222214 documents one reporter whose ASUS laptop
+  exposed only the HDA capture device. Adding the ASUS DMI match alone
+  did not restore the ACP microphone. The reporter then tested the same
+  one-line fallback with a board-name quirk and confirmed working
+  recording after reboot. An intermediate module-unload test produced an
+  oops. The report does not establish its cause. [DMI-only
+  test](https://bugzilla.kernel.org/show_bug.cgi?id=222214#c8) · [Tested
+  patch](https://bugzilla.kernel.org/attachment.cgi?id=311371) · [Unload
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222214#c15) ·
+  [Successful
+  capture](https://bugzilla.kernel.org/show_bug.cgi?id=222214#c17)
+- **4.4 Record:** The submitted companion matches board vendor and
+  product name. The reporter supplied both strings. The hardware-tested
+  variant used board vendor and board name, so the tested fallback line
+  is identical, while the DMI entry differs. [Reported DMI
+  values](https://bugzilla.kernel.org/show_bug.cgi?id=222214#c2) ·
+  [Patch 2/2](https://patch.msgid.link/20261105063230.353658-1-
+  zhangheng@kylinos.cn)
+- **4.5 Record:** Stable-list searches for the fallback subject and
+  `FA607NUQ` returned no results. I found no stable-specific nomination
+  or objection in those searches.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The changed functions are `ddj_sz_arm_quirk()` and
-  `snd_usb_set_format_quirk()`. The other change is a static USB device-
-  table entry.
-- **5.2 Record:** The sole local call to `snd_usb_set_format_quirk()` is
-  in `snd_usb_pcm_prepare()`, when data-endpoint preparation returns a
-  positive result. Both playback and capture register that prepare
-  callback. The added helper has one caller, the DDJ-SZ switch case.
-  [PCM prepare call](/home/sasha/linux-cve/sound/usb/pcm.c:695)
-- **5.3 Record:** The new helper uses `snd_usb_ctl_msg()` for control
-  transfers on endpoint zero. The existing Pioneer helper selects
-  interface 0, altsetting 1, then sends the three-byte sample rate.
-  During probe, the fixed-format code registers the streams and resolves
-  playback feedback from the secondary input endpoint. The local
-  predicate accepts the reported asynchronous `DATA` descriptor.
-  [Pioneer format helper](/home/sasha/linux-cve/sound/usb/quirks.c:1801)
-  · [Feedback predicate](/home/sasha/linux-cve/sound/usb/implicit.c:206)
-- **5.4 Record:** USB probe dispatches the composite quirk to the fixed-
-  endpoint handler for each stream. A process with access to the PCM
-  device can then reach the new sequence through
-  `SNDRV_PCM_IOCTL_PREPARE`, the ALSA prepare callback, and endpoint
-  preparation. No administrator privilege check appears in this prepare
-  path. [USB probe](/home/sasha/linux-cve/sound/usb/card.c:1058) · [PCM
-  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3460)
-- **5.5 Record:** Local DJM-750 and DJM-850 entries use the same fixed-
-  format mechanism. The DJM-450, DJM-900NXS2, and DJM-V10 already use
-  the same Pioneer rate helper with `0x0082`. The additional arming
-  sequence is specific to the DDJ-SZ. [Sibling dispatch
-  cases](/home/sasha/linux-cve/sound/usb/quirks.c:1904)
+- **5.1 Record:** `acp6x_probe()` is the only modified function.
+- **5.2 Record:** Its caller is the platform bus through
+  `acp6x_mach_driver.probe`. This is device binding, outside the audio
+  capture hot path. [Driver callback](/home/sasha/linux-
+  cve/sound/soc/amd/yc/acp6x-mach.c:998) · [Platform bus
+  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1507)
+- **5.3 Record:** `acpi_dev_get_property()` reads `AcpDmicConnected`,
+  `acpi_evaluate_integer()` reads `_WOV`, and `dmi_first_match()` finds
+  the override. The selected card goes to
+  `devm_snd_soc_register_card()`. The card defines one capture-only
+  link. [Card definition](/home/sasha/linux-
+  cve/sound/soc/amd/yc/acp6x-mach.c:30)
+- **5.4 Record:** In PDM mode, `snd_acp6x_probe()` registers the
+  `acp_yc_mach` child. Binding that child invokes the affected probe.
+  Users encounter the result when listing or recording from capture
+  devices. Opening a recording stream does not invoke this probe. [PCI
+  child registration](/home/sasha/linux-cve/sound/soc/amd/yc/pci-
+  acp6x.c:237) · [Reporter’s capture-device
+  listing](https://bugzilla.kernel.org/show_bug.cgi?id=222214)
+- **5.5 Record:** Renoir, ACP legacy, and Pink Sardine also read `_WOV`,
+  with different device-selection logic. Within Yellow Carp, the direct
+  precedent is the existing read-failure branch to `check_dmi_entry`.
+  [Local fallback](/home/sasha/linux-
+  cve/sound/soc/amd/yc/acp6x-mach.c:969)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `HEAD` is `1a0388846138`, tagged `v7.3.6`, on the
-  `stable/linux-7.3.y` tip. The Makefile reports `7.3.6`. Its USB-audio
-  table has no DDJ-SZ entry. The generic match requires Audio
-  Class/AudioControl, which does not match the reported vendor-specific
-  interface. The support gap exists in this checkout. [Local USB match
-  table](/home/sasha/linux-cve/sound/usb/card.c:1326)
-- **6.2 Record:** `git apply --check --verbose` passed all three hunks
-  with line offsets only. I applied the patch to a temporary copy of
-  this tree’s USB-audio sources. Both changed translation units
-  compiled, and Kbuild linked `snd-usb-audio.o`. The checkout’s
-  `.config` disables USB audio, so I explicitly selected the module
-  target for this compile check. No source adjustment was needed.
-- **6.3 Record:** Local source and path-limited history searches found
-  no equivalent ID entry, capture sequence, or DDJ-SZ fix. The shared
-  feedback rule supplies only one part of the required behavior.
+- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138`. The
+  buggy return is at line 968, before the DMI lookup at line 979. [Local
+  source](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:968)
+- **6.2 Record:** `git apply --check --verbose` succeeded at a 28-line
+  offset, with no edits needed. The differences between the candidate’s
+  parent file and the local file are in the DMI table. The patched local
+  driver object compiled successfully. The companion also applied
+  cleanly, including after the candidate in a temporary copy.
+- **6.3 Record:** Local source and scoped history show no equivalent
+  zero-value fallback. The local table also lacks a match for the
+  reported ASUS identity.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** ALSA USB audio is an important driver subsystem. This
-  change has peripheral scope because the new operations are gated by
-  one model’s USB ID.
-- **7.2 Record:** The latest 20 local commits under `sound/usb` show
-  active maintenance, including device quirks, mixer fixes, and PCM
-  fixes. The specific Pioneer helpers reused here date to 2021.
+- **7.1 Record:** **Peripheral, platform-specific.** This is the AMD
+  Yellow Carp ASoC machine driver for the internal digital microphone.
+  `CONFIG_SND_SOC_AMD_YC_MACH` depends on ACP6x and ACPI.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/amd/Kconfig:105)
+- **7.2 Record:** The last 20 local changes under `sound/soc/amd/yc/`
+  show active maintenance, including model quirks, a resume fix, and PDM
+  DMA fixes. Blame dates this particular probe decision to 2024.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is DDJ-SZ owners using a
-  kernel with `CONFIG_SND_USB_AUDIO` built in or loaded as a module.
-  [Driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13)
-- **8.2 Record:** The trigger is ordinary device use: connect the unit
-  and prepare a playback or capture stream. The author observed silent
-  capture when the streams were configured without arming. No race or
-  exceptional system condition is needed.
-- **8.3 Record:** **High functional impact for the affected owner.** The
-  stock tree lacks PCM support for this interface, and incomplete
-  initialization makes an apparently successful recording contain only
-  zeros. The evidence establishes a device-function failure. No kernel
-  crash or security impact was reported.
-- **8.4 Record:** **High benefit to affected users, low regression risk
-  to other hardware.** The material risks are confined to this model:
-  twelve synchronous control transfers during format setup and possible
-  continued silence after a transfer error. Real-audio testing and clean
-  local compilation favor inclusion.
+- **8.1 Record:** Affected users have an ACP6x digital microphone,
+  firmware that incorrectly returns zero, and a matching DMI entry once
+  the relevant quirks are installed. The FA607NUQ is the verified
+  hardware example.
+- **8.2 Record:** The trigger is deterministic at device binding. It
+  requires no recording operation or timing race. An ordinary user
+  observes the missing microphone. The driver core exposes explicit
+  rebinding through an owner-write-only sysfs attribute. [Bind
+  attribute](/home/sasha/linux-cve/drivers/base/bus.c:277)
+- **8.3 Record:** **Medium severity.** The affected user loses the
+  internal microphone as a capture source. The hardware report verifies
+  loss and recovery of that function. It does not attribute the
+  separately observed unload oops to the early return.
+- **8.4 Record:** **High benefit on the affected machine, low backport
+  risk.** The patch restores access to the existing hardware workaround.
+  Its only broadened behavior is allowing a table match after a zero
+  result. No hardware evidence established how many other listed
+  machines need this behavior.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the verified device match,
-  demonstrated capture failure, real-audio test, maintainer confirmation
-  of feedback behavior, existing prerequisites, clean application, and
-  successful compilation. Evidence against is the patch size and limited
-  handling of transfer failures. Independent hardware testing, the
-  purpose of every status read, and the physical mapping of capture
-  channels 0–7 remain unverified.
-- **9.2 Record:**
+- **9.1 Record:** The local defect, the reporter’s failed DMI-only test,
+  successful recording with the fallback, and clean local application
+  support backporting. The principal limitation is that the candidate
+  alone cannot restore the demonstrated ASUS laptop until its entry is
+  added. The number of other affected models and the cause of the unload
+  oops remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Hardware-derived sequence,
-author-tested playback and microphone capture, maintainer-confirmed
-feedback behavior, local compile check. |
-| Fixes a real user problem | PASS | The vendor-specific interface lacks
-PCM support, and omitting the arming sequence produces silent
-recordings. |
-| Important issue | PASS | Loss of audio functionality on the affected
-hardware qualifies as a hardware quirk under the local rules. |
-| Small and contained | FAIL | Scope is confined to one model, but the
-diff has 107 additions and 125 lines including standard context. The
-documented limit is 100 with context. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| No new feature or API | PASS | Adds device support within the existing
-driver and ALSA PCM API under the hardware-quirk exception. |
-| Applies to the local tree | PASS | All hunks apply cleanly, and the
-patched driver object builds. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Existing fallback reused,
+  exact branch change hardware-tested with a matching quirk, local
+  object build and mocked probe checks passed |
+  | Fixes a real user bug | PASS | Reporter verified that the internal
+  microphone disappeared and that recording returned |
+  | Important issue | PASS | Complete loss of a hardware capture
+  function, covered by the hardware-quirk rule |
+  | Small and contained | PASS | One line replaced in one probe |
+  | No new feature or API | PASS | Reuses the existing table, card, and
+  registration interface |
+  | Applies to this tree | PASS | Clean application to v7.3.6 and
+  successful compilation |
 
-- **9.3 Record:** The applicable exception is a hardware-specific
-  workaround in an existing driver. A USB ID alone would be insufficient
-  because the unit also needs fixed PCM descriptors and capture
-  initialization.
-- **9.4 Record:** The tested restoration of playback and capture for one
-  precisely matched device outweighs the size objection for Linux 7.3.6.
+- **9.3 Record:** The applicable exception is a **hardware firmware
+  workaround**. The candidate corrects when existing DMI overrides are
+  honored. The companion supplies the model entry.
+- **9.4 Record:** Take the fallback for v7.3.6 and include the companion
+  to deliver the verified ASUS microphone fix.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked repository root, Makefile, exact tag, and `HEAD`. Located
-the original commit with a path-limited subject search and read its full
-body and trailers. |
-| 2 | Compared `git show --numstat` with the three diff hunks. Counted
-107 additions and 18 context lines in the standard diff. `git diff
---check` passed. |
-| 3 | Ran line-limited blame on the adjacent table entries, format
-helper, dispatch, and feedback predicate. Used `git merge-base --is-
-ancestor` for prerequisites and release boundaries. Reviewed path-
-limited file, author, function, and device history and checked
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read all nine
-archived messages. Direct web access failed, including HTTP 403 from the
-archive HTML endpoint. The mbox interface supplied the thread and
-device-search results. An initial archive-client initialization error
-and a separate HTTP 503 were recovered through the configured client and
-an mbox query. Stable-specific searches returned no match. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace USB matching, composite dispatch, fixed stream creation, feedback
-selection, PCM ioctl and callback dispatch, endpoint preparation,
-control transfers, and sibling device cases. |
-| 6 | Checked exact-model and equivalent-fix history at `HEAD`. Dry-ran
-the original patch, applied it to temporary sources, compiled `card.o`
-and `quirks.o`, and linked `snd-usb-audio.o`. Verified the linked object
-contains the DDJ-SZ diagnostic. The checkout’s USB-audio sources
-remained clean. |
-| 7 | Read sound maintainership, USB-audio Kconfig and Kbuild entries,
-and the latest 20 commits under `sound/usb`. |
-| 8 | Cross-checked the hardware owner’s observations against the local
-call path and transfer-error handling. No DDJ-SZ was attached locally,
-so runtime audio behavior is verified by the author’s report only. |
-| 9 | Compared the measured diff and test evidence against the checked-
-out stable rules, including both the numerical size limit and explicit
-recognition of hardware quirks. |
+| 1 | Located the exact commit with a file-scoped subject search on
+`origin/master`. Read its complete message and trailers with `git show`.
+|
+| 2 | Inspected the full hunk, `--numstat`, local probe, capture link,
+and DMI table. Confirmed one branch replacement and the final missing-
+card guard. |
+| 3 | Ran line-limited blame, read both historical diffs, and checked
+release-tag and `HEAD` ancestry with `git merge-base --is-ancestor`.
+Reviewed file-, author-, and function-scoped history and `MAINTAINERS`.
+|
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read both
+threads. The web frontend failed to open several primary URLs. Direct
+HTTP retrieved the lore submission, earlier review, Bugzilla comments,
+and test attachments. Retried stable archive searches returned explicit
+no-results pages. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+PCI child creation, platform callback dispatch, ACPI/DMI selection, card
+registration, and sibling `_WOV` checks. |
+| 6 | Checked the exact tag, Makefile version, ancestry, local table,
+and file differences. Dry-ran both patches and applied them in order to
+a temporary copy. Built the candidate’s `acp6x-mach.o` with local Kbuild
+and confirmed it contains `acp6x_probe`. |
+| 7 | Read the AMD audio Kconfig, Makefiles, maintainer entries, and the
+last 20 Yellow Carp directory commits. |
+| 8 | Ran the actual probe body and local DMI table with mocked firmware
+and registration. All 54 cases passed across baseline, candidate alone,
+and both patches. Cases covered failed, zero, and nonzero `_WOV` reads,
+both `AcpDmicConnected` values, an existing match, an unlisted system,
+and the reported ASUS identity. Physical capture on this exact checkout
+was not tested. |
+| 9 | Checked the findings against the local stable rules. The
+recommendation relies on the verified probe defect and hardware
+workaround. Neither the unload oops nor an estimate of other affected
+machines contributed to the verdict. |
 
 **YES**
 
- sound/usb/quirks-table.h | 47 +++++++++++++++++++++++++++++++
- sound/usb/quirks.c       | 60 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 107 insertions(+)
+ sound/soc/amd/yc/acp6x-mach.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
-index 07c9e6098f805..6fa49f87ff39d 100644
---- a/sound/usb/quirks-table.h
-+++ b/sound/usb/quirks-table.h
-@@ -3541,6 +3541,53 @@ YAMAHA_DEVICE(0x7010, "UB99"),
- 		}
- 	}
- },
-+{
-+	/*
-+	 * Pioneer DJ DDJ-SZ
-+	 * 10 channels playback & 10 channels capture @ 44.1kHz S24LE
-+	 */
-+	USB_DEVICE_VENDOR_SPEC(0x08e4, 0x0191),
-+	QUIRK_DRIVER_INFO {
-+		QUIRK_DATA_COMPOSITE {
-+			{
-+				QUIRK_DATA_AUDIOFORMAT(0) {
-+					.formats = SNDRV_PCM_FMTBIT_S24_3LE,
-+					.channels = 10,
-+					.iface = 0,
-+					.altsetting = 1,
-+					.altset_idx = 1,
-+					.endpoint = 0x01,
-+					.ep_attr = USB_ENDPOINT_XFER_ISOC|
-+						   USB_ENDPOINT_SYNC_ASYNC,
-+					.rates = SNDRV_PCM_RATE_44100,
-+					.rate_min = 44100,
-+					.rate_max = 44100,
-+					.nr_rates = 1,
-+					.rate_table = (unsigned int[]) { 44100 }
-+				}
-+			},
-+			{
-+				QUIRK_DATA_AUDIOFORMAT(0) {
-+					.formats = SNDRV_PCM_FMTBIT_S24_3LE,
-+					.channels = 10,
-+					.iface = 0,
-+					.altsetting = 1,
-+					.altset_idx = 1,
-+					.endpoint = 0x82,
-+					.ep_idx = 1,
-+					.ep_attr = USB_ENDPOINT_XFER_ISOC|
-+						   USB_ENDPOINT_SYNC_ASYNC,
-+					.rates = SNDRV_PCM_RATE_44100,
-+					.rate_min = 44100,
-+					.rate_max = 44100,
-+					.nr_rates = 1,
-+					.rate_table = (unsigned int[]) { 44100 }
-+				}
-+			},
-+			QUIRK_COMPOSITE_END
-+		}
-+	}
-+},
- {
- 	/*
- 	 * Pioneer DJ DJM-750MK2
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 0bfcc9a8b0800..7efb642609b99 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -1799,6 +1799,62 @@ static void set_format_emu_quirk(struct snd_usb_substream *subs,
- 	subs->pkt_offset_adj = (emu_samplerate_id >= EMU_QUIRK_SR_176400HZ) ? 4 : 0;
- }
- 
-+/*
-+ * The DDJ-SZ needs a vendor "arm" sequence before its capture path
-+ * produces real audio; without it capture runs with no USB or ALSA error
-+ * but delivers a hard zero on every channel. The sequence is replicated
-+ * byte-for-byte from a USB capture of the Windows driver: each write is
-+ * followed by a status read whose content is a fixed value regardless of
-+ * what was written, but the read is replicated too, since it is unclear
-+ * whether the device requires it to process the preceding write.
-+ *
-+ * This runs from snd_usb_set_format_quirk(), i.e. on every format setup
-+ * rather than once per device. Re-arming is harmless in practice and
-+ * keeps the device armed if it is reset behind our back.
-+ */
-+static void ddj_sz_arm_quirk(struct usb_device *dev)
-+{
-+	static const struct {
-+		u16 value;
-+		u16 index;
-+		u8 read_len;
-+	} cmds[] = {
-+		{ 0x0100, 0x8002, 6 },
-+		{ 0x0200, 0x8002, 6 },
-+		{ 0x0303, 0x8002, 6 },
-+		{ 0x0403, 0x8002, 6 },
-+		{ 0x050a, 0x8002, 6 },
-+		{ 0x0000, 0x8003, 2 },
-+	};
-+	u8 buf[6];
-+	unsigned int i;
-+	int err;
-+
-+	for (i = 0; i < ARRAY_SIZE(cmds); i++) {
-+		err = snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0), 3,
-+				      USB_DIR_OUT | USB_TYPE_VENDOR |
-+				      USB_RECIP_DEVICE,
-+				      cmds[i].value, cmds[i].index, NULL, 0);
-+		if (err < 0)
-+			goto err_out;
-+
-+		err = snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0), 0,
-+				      USB_DIR_IN | USB_TYPE_VENDOR |
-+				      USB_RECIP_DEVICE,
-+				      0x0000, cmds[i].index, buf,
-+				      cmds[i].read_len);
-+		if (err < 0)
-+			goto err_out;
-+	}
-+
-+	return;
-+
-+err_out:
-+	dev_warn(&dev->dev,
-+		 "DDJ-SZ: arm sequence step %u failed (%d), capture may be silent\n",
-+		 i, err);
-+}
-+
- static int pioneer_djm_set_format_quirk(struct snd_usb_substream *subs,
- 					u16 windex)
- {
-@@ -1980,6 +2036,10 @@ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
- 	case USB_ID(0x08e4, 0x0163): /* Pioneer DJM-850 */
- 		pioneer_djm_set_format_quirk(subs, 0x0086);
- 		break;
-+	case USB_ID(0x08e4, 0x0191): /* Pioneer DDJ-SZ */
-+		ddj_sz_arm_quirk(subs->dev);
-+		pioneer_djm_set_format_quirk(subs, 0x0082);
-+		break;
- 	case USB_ID(0x0dba, 0x5000):
- 		mbox3_set_format_quirk(subs, fmt); /* Digidesign Mbox 3 */
- 		break;
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 9fe154de2ec69..64e5620c7ceb2 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -1007,7 +1007,7 @@ static int acp6x_probe(struct platform_device *pdev)
+ 	if (!ACPI_FAILURE(ret)) {
+ 		wov_en = dmic_status;
+ 		if (!wov_en)
+-			return -ENODEV;
++			goto check_dmi_entry;
+ 	} else {
+ 		/* Incase of ACPI method read failure then jump to check_dmi_entry */
+ 		goto check_dmi_entry;
 -- 
 2.53.0
 
