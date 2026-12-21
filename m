@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2E260BD289
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E3760BD4DD
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=AKfE697j;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7DmgPGn
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=vAgzqAzA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxUZPANG
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id BA7276047C;
-	Mon, 21 Dec 2026 18:40:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BA7276047C
+	by alsa0.perex.cz (Postfix) with ESMTPS id B0DA36039B;
+	Mon, 21 Dec 2026 18:40:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B0DA36039B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874819;
-	bh=CTxy2LckmHv3XcJvF5W67iJEXD/gy/k3MqUAYAQdeKw=;
+	s=default; t=1797874833;
+	bh=haotpU9JZGSkeJNo2zaw1fsKLmJYRfUIKzD7jzu1vgQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=AKfE697jsxpE0/24Pn/596rtoe7DGrpH5txP4SZKpw87jmmQZvmyOV5jBOnqqUy7H
-	 MM2nkBFnyCkBi0x0k9izXNxu+PDFZaAwrDgO//mI7xlCUoNRNcso6jXtkFZFXSo2C3
-	 V2ZJFHxA5gYIcWRIOv9lOCpg+RAe7eNF5hX/L8lM=
+	b=vAgzqAzAzBzl60qxzvot/51IeZf4CkfZOrxznVwmE1P3lywzs+MqqK5hh4b+O9g8t
+	 r8L+bqEzLqZhNDt/aWUdOSdnBrogmbtxsbwT8OC+jxqBr0afO9MwuJ62cl68YYrLBq
+	 +rvkdBAfkvENjGEH9D3p4QXgcLxEWjHC0V5+VOr0=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id E300BF89772; Mon, 21 Dec 2026 18:32:22 +0100 (CET)
+	id B20E5F8993F; Mon, 21 Dec 2026 18:32:31 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id B082BF89769;
-	Mon, 21 Dec 2026 18:32:22 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 91371F89943;
+	Mon, 21 Dec 2026 18:32:31 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 2EFE9F89744; Mon, 21 Dec 2026 18:32:18 +0100 (CET)
+	id C1831F8976A; Mon, 21 Dec 2026 18:32:26 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,67 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874336;
-	b=JTZxmSE/E4Ywtu2ODFmu5qaPS5tnC3BCwzobpU2fEhErdjiaFbr/s2qkiMNQulGkeTdx
-	 guwjhGwJCKljG6hKUKGwQrhO9PJvB8Y3p6RdaebUQ5Mf9vrFb7UGFTkPD8afQAv384ch+
-	 nPyRx/rLcF6SRS8hm7xeV1lRUHPlderi6DLG2dsU5iQ3FHDxWrGFnCCrXhN5i4/V6Fjcs
-	 Q1HjdTlatBK73BsgWSU7T6BCNX8eDX08LH5LxkCCg3As3bfOjM/5reK50mISEx9LhoWED
-	 HnMXLQf8jiCmSIUTjwCAfgRguP7WL/YXePcGJsEwpg1I4W4XDcDvzwxVDYd/X0n+9DA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874345;
+	b=lIqqrm2kcUaMNtrsL40cKuF9/P/xFujCYdx61c+oeZtkXjwjxSnXF2K0sann/zUeXZdt
+	 d5Z/jJlPh07wWDcavwP4KPrekzpFFGpP+eTEa+sceVAwJA/e/99ETWs6yNnO95ogYB+b7
+	 E9qW6/PDEMgHsHrIQb9bX8kXSgiRW81XSgovmNEw+mYs30/0G+SxJZ/Jkj0vkvblmii9t
+	 apoRD41/9ym7L3CSKMn+qix6Ml9Ok7IYwFkDX06xBKOZoDZHqaLweDrb+L/GBn/zfuTQO
+	 BEUd+qZUhhMtX0JteJZvCHG7wcHTIwGF+cLtkdoEDqrL0HuyUd8A2474q40ybOE4cZQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874336;
+	c=relaxed/simple; t=1797874345;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=CTxy2LckmHv3XcJvF5W67iJEXD/gy/k3MqUAYAQdeKw=;
-	b=RrtOCtcnloh+KiSFff8LASqFouEzBeK+YHQp2MiDDZfidQSQjS0cavHoSETkD+tWePSZ
-	 rkCzVSHe5Qz2eFCx+zFBr2/xSoztFrgVFcK3tD7z5xVExrkgx8vHIibT4iO/Q+Cx+E4Z3
-	 h1+04fxR2JkejQ6f4D7xpMCNfzOlU3frdVJVwK5jEPLdlwIriZgLuapN/7a3Yl2hcyMK5
-	 d02PlvU1bPeNvYT1okkHwmyYxqSO3ka5i+VCVGOBTVJ5ZuzmsgF9cNib4Y6xxKzRo7BxQ
-	 fy5oOn7U4RP019kpUoD9RPLP0WQcwKaGnZv3gX+5D/QUygzqgmL0buCpg2tiezaADkA==
+	bh=haotpU9JZGSkeJNo2zaw1fsKLmJYRfUIKzD7jzu1vgQ=;
+	b=Jytg4LF591CCpJIlBzNNh6DrpkYAxBnFPVBGQMFWGpHTWxWn0RpovBc6id75/yEtuf7a
+	 4nbC7mu+srsrPAU537d1I/K4xEOO2aFfd/viYk6i4Rv1ne47Kh7SWrSTbj9awVv4b+05Z
+	 Du/w/M4h+iJfAyT4bWQu6rsIjK6GxcmoAZ3iOgYVnNTj+i319O0L9JcNLJ00gFkmxcW5E
+	 CNmZtG2aNnj8uA3DK0JCy0Wxrvgqjb/8efkjxPz2r/2EwxEc1DvFKYOaqd6QHgnMC/uxT
+	 z8Yt1DaN7z40S3Nu8bWdD2ZY5TMuyFFgX8qHpI0aVq50k5yDiRA/UOiOYNw8fShpZwQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=E7DmgPGn;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=LxUZPANG;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 9649CF806D4
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:32:15 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 9649CF806D4
+	by alsa1.perex.cz (Postfix) with ESMTPS id E6435F8979B
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:32:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz E6435F8979B
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=E7DmgPGn
+ header.s=k20260515 header.b=LxUZPANG
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AB37A62352;
-	Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469A91F00AC4;
-	Mon, 21 Dec 2026 17:32:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 92BDD419F6;
+	Mon, 21 Dec 2026 17:32:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8171F000E8;
+	Mon, 21 Dec 2026 17:32:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874334;
-	bh=681pM895WQwf13WlcxDz8uLs/gOeXELMVz1TXC3QCWY=;
+	s=k20260515; t=1797874342;
+	bh=GnUW8aVdkdssUIL689C9BuZfmrDmhYA5GtINSzhkWJs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E7DmgPGnShBcTewrGi6DQW1BJLyuTuV5vKAKuKWTxFAMccBAVCtc0gEqFhKw6dYNy
-	 MVCD0KTZq4oQrBeMuNbEyIn2PPVoSDMWRLNjciLJGzQfYL1a90rOY8c0940tm4ZkIw
-	 5eVcF5xaaLXw00MWE6LbiGGN2zx7wm/icXKoFaQAA+SNxOfaA6bTt7QfzDORHq7YFn
-	 JD5YKUoeVzJ0naxJUDWDdWZk6iXB97IsT3fXpjwNzCEjSfiCbWnCqoemHXrrgSwoue
-	 Z8Z7kxVP182ZYPsCM93h7mLN9ATIq6ujgF8fodsiiCwmRMfvqk/dWsEZDYu/xsCsCQ
-	 McA0LJHSvrSsw==
+	b=LxUZPANGiWiFkYJfbflQzZBVKedcA2A0xwcDt44YK+h2r9I0QIfYDzbYIC9abUSWb
+	 Ms7w6gIqe0cSoHwJgd4BvuZ35d9DHI2/MBVuDiZ1phNA/yIxFyhZNJTSVuCNtEKkxL
+	 N7BvxGjIiLI0BWci7Z8H4q0SREasEGuSBneAae84uuLJVtXSakXX62/Wu7OMDkMJX3
+	 LrJDHv2ghxwaYMnpd8LqraVTMWuA4P+1mOQJrzAzx0duXoEbL5EPU+ms4ZqtTQnX2S
+	 rCAPOSuf0kY2ejEgnyEDdPGWOi6eVpcm/eLgvThhnV7bGlKrebOvt5hoqF/5Z9zcHf
+	 7gJarfcNWMP4g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Stefan Binding <sbinding@opensource.cirrus.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: tlv320aic31xx: Register regulator
- notifier from the I2C probe
-Date: Mon, 21 Dec 2026 11:58:40 -0500
-Message-ID: <20261221171316.1184659-605-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Override malformed _DSD
+ properties for various laptops
+Date: Mon, 21 Dec 2026 11:58:44 -0500
+Message-ID: <20261221171316.1184659-609-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: ZMIRHATF5J4K3YDZKEBKGXHLRY373EVA
-X-Message-ID-Hash: ZMIRHATF5J4K3YDZKEBKGXHLRY373EVA
+Message-ID-Hash: QTV63R6MKKKXKCWEDESM2MPXSOWECVXP
+X-Message-ID-Hash: QTV63R6MKKKXKCWEDESM2MPXSOWECVXP
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ZMIRHATF5J4K3YDZKEBKGXHLRY373EVA/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QTV63R6MKKKXKCWEDESM2MPXSOWECVXP/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,347 +129,336 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Stefan Binding <sbinding@opensource.cirrus.com>
 
-[ Upstream commit 10e2ccaae4971fa1812b40d37d7d6ed3fcfb9102 ]
+[ Upstream commit e0f6c0c60adc73582b40803a5c172077c5a4e84f ]
 
-aic31xx registers its regulator disable notifiers from the ASoC
-component probe, but the associated devres cleanup is tied to the
-underlying I2C device.
+Several HP laptops have malformed and incorrect _DSD properties used by
+the CS35L41 HDA driver. This results in audio for those laptops being
+broken. We can fix this by overriding the _DSD for those laptops,
+ensuring the driver uses the correct settings.
 
-The notifiers are only mishandled when the sound card is unregistered
-and re-registered while the I2C device stays bound. On that path the
-component probe runs again and re-registers the same notifier_block on
-the still-registered regulator notifier chain and corrupts the chain.
+The laptops whose _DSD will be overridden are:
 
-Move the notifier registration to aic31xx_i2c_probe() so it runs once
-per I2C device bind, right after the supplies are requested there.
+- 103C8E11
+- 103C8E12
+- 103C8E13
+- 103C8E3A
+- 103C8E3B
+- 103C8E60
+- 103C8E61
+- 103C8E62
+- 103C8E75
+- 103C8F57
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-4-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Stefan Binding <sbinding@opensource.cirrus.com>
+Link: https://patch.msgid.link/20261105170341.219204-1-sbinding@opensource.cirrus.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `10e2ccaae497` to the checked-out Linux v7.3.6 tree.** When
-the sound card rebinds while its I2C codec stays bound, the driver tries
-to register the same regulator notifier twice. On this tree, the
-notifier core warns and returns `-EEXIST` before modifying the chain.
-ASoC propagates that error and the sound card fails to register. This
-loss of audio is sufficient grounds for the backport. [Notifier
-duplicate check](/home/sasha/linux-cve/kernel/notifier.c:17) · [Card
-bind error path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063)
+Backport `e0f6c0c60adc` to **Linux 7.3.6** with a 20-line table
+adjustment. This tree already recognizes all ten HP laptops as two-
+amplifier CS35L41 systems, but its amplifier driver has no property
+override for any of them. The adjusted patch applies cleanly, compiles
+against 7.3.6, and selects the upstream configuration for all ten IDs.
+[Verified backport patch](/tmp/cs35l41-hp-
+review.XBrGju5G/cs35l41-hp-7.3.6.patch)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ASoC: tlv320aic31xx`. Verb `Register`. The
-intent is to register regulator disable notifiers once per I2C bind. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
-https://patch.msgid.link/20260913101531.2787654-4-
-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>` are the complete trailers. There are no reporter,
-tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
-| 1.3 Body | The author identifies a mismatch between component-probe
-registration and I2C-device cleanup. The message claims chain corruption
-on card rebind. It gives no affected version or codec-specific trace.
-The local code establishes the warning and failed card bind. |
-| 1.4 Hidden fix | This is a lifecycle fix. Moving the loop changes how
-often the driver registers a persistent notifier block. |
+| 1.1 | Subsystem `ALSA: hda: cs35l41`. The verb is **Override**. The
+intent is to restore laptop audio by overriding malformed ACPI `_DSD`
+properties. |
+| 1.2 | The complete trailers are `Signed-off-by: Stefan Binding
+<sbinding@opensource.cirrus.com>`, the submission `Link`, and `Signed-
+off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`, reporter,
+tester, reviewer, acknowledgment, or stable trailers. [Submission link](
+https://patch.msgid.link/20261105170341.219204-1-
+sbinding@opensource.cirrus.com) |
+| 1.3 | The author identifies broken audio on ten HP subsystem IDs and
+attributes it to incorrect firmware properties. The message gives
+neither a kernel version nor a probe log. |
+| 1.4 | This is an explicit hardware bug fix. The tables supply
+configuration that the existing driver would otherwise try to obtain
+from firmware. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/tlv320aic31xx.c`, with 14
-insertions and 16 deletions across two functions. |
-| 2.2 Hunks | `aic31xx_codec_probe()` loses the notifier loop and its
-loop index. It still sets up the regcache, controls, widgets, and output
-voltage. `aic31xx_i2c_probe()` gains the loop immediately after
-successful supply acquisition. A registration error is logged against
-the I2C device and returned before the component is published. |
-| 2.3 Mechanism | Each of the six notifier blocks lives in the I2C
-driver's private data. Managed registration attaches cleanup to the
-regulator consumer device, which is the I2C device. Card teardown clears
-the component's card association while those registrations remain live.
-|
-| 2.4 Quality and risk | The callback uses the private data, optional
-reset GPIO, regmap, and device, all initialized before the new
-registration point. It can handle a disable event before component
-probe. Reverse devres release order removes successful registrations
-before releasing the supplies, including on partial I2C probe failure.
-[Callback](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic31xx.c:1199)
-· [Managed registration](/home/sasha/linux-
-cve/drivers/regulator/devres.c:646) · [Devres release
-order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
+| 2.1 | One file, `sound/hda/codecs/side-codecs/cs35l41_hda_property.c`,
+with 19 insertions and 3 deletions upstream. Two static tables change.
+No function changes. |
+| 2.2 | The first hunk adds eight configurations and changes the boost
+peak from 4,500 to 4,000 mA for `103C8E13` and `103C8E60`. All ten
+specify two internal-boost amplifiers, left then right, with 1,000 nH
+inductance and 24 µF capacitance. The `103C8F07` edit is whitespace
+only. The second hunk adds the eight missing `CSC3551` matches to
+`generic_dsd_config`. |
+| 2.3 | The failure occurs during normal device probe. Without a
+matching override, the driver parses firmware. On the documented
+`103C8E13`, both amplifiers failed to read `cirrus,dev-index` and probe
+returned `-EINVAL`. A successful override bypasses that parser.
+[Hardware report and
+logs](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c0) |
+| 2.4 | The change is confined to matching hardware. The residual risk
+is the electrical configuration specified for those boards. The local
+boost code accepts 4,000 mA, and three existing HP entries use the same
+complete configuration. Independent hardware testing of the final values
+remains unverified. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | `e00447fafbf7` introduced the loop in v3.15 and
-paired it with explicit codec removal. **`0bb423f2eaaf` introduced the
-mismatch in v5.1** by switching to managed registration and deleting the
-component remove callback. Both commits are ancestors of local `HEAD`. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The diff of
-`0bb423f2eaaf` independently establishes where the lifetime changed. |
-| 3.3 File history | Recent local changes include firmware cleanup
-(`e420e87ddc9a`), I2C ID initializers (`910714d4e79b`), and DAPM updates
-(`1ddafb83a431`). The registration loop remains in component probe. |
-| 3.4 Author | Chancel Liu has prior ASoC work in `fsl-asoc-card`,
-`fsl_sai`, and codec drivers. The local `MAINTAINERS` lists signatory
-Mark Brown and Liam Girdwood for ASoC. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Dependencies | The change reuses the existing notifier API,
-callback, private data, supply array, and I2C probe. The other five
-series commits touch different codec files. This patch stands alone. |
+| 3.1 | Blame attributes the upstream 4,500 mA entries to `fd86c06ad614`
+for `103C8E13` and `e72cc359a603` for `103C8E60`. Neither is an ancestor
+of the target, and neither row exists there. The generic table
+implementation, `8c4c216db8fb`, was present by v6.7. A first affected
+kernel release cannot be assigned from blame because the underlying
+defect is in laptop firmware. |
+| 3.2 | No `Fixes` target. I inspected both earlier model commits
+directly. Each describes a malformed `_DSD` causing `cirrus,dev-index`
+parsing to fail. |
+| 3.3 | File history also identifies `85ef6509bfc1` as the source of the
+neighboring `103C8F07` row. All three earlier model commits added table
+entries only. None supplies executable code required by this fix. |
+| 3.4 | Stefan Binding authored the generic configuration table and
+earlier HP quirks. Local `MAINTAINERS` lists Takashi Iwai, who committed
+this patch, as a sound maintainer. |
+| 3.5 | The matcher, callback, configuration fields, and all ten Realtek
+companion fixups exist in 7.3.6. The missing upstream rows cause a
+textual conflict that can be resolved entirely within the two tables. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing lists and hardware reports
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-patch 3/6. `b4 dig -a` found v1 only. Mark Brown acknowledged applying
-the series upstream. The retrieved thread contains no objection, change
-request, or stable nomination for patch 3. [Original patch](https://patc
-h.msgid.link/20260913101531.2787654-4-chancel.liu@oss.nxp.com) ·
-[Maintainer reply](https://lore.kernel.org/all/178939428864.1239410.2921
-15422550832572.b4-ty@b4/) |
-| 4.2 Review | `b4 dig -w` confirmed both ASoC maintainers, `linux-
-sound`, and `linux-kernel` were included. Charles Keepax reviewed
-patches 1, 2, 5, and 6. His replies do not cover patch 3. |
-| 4.3 Bug report and testing | The commit link leads to the submission.
-The cover letter reports a duplicate-notifier warning and identifies
-**WM8962** as the codec tested. I found no TLV320AIC31xx hardware test,
-separate user report, or affected-user count in the thread. [Author’s
-cover letter](https://lists.openwall.net/linux-kernel/2026/09/13/380) |
-| 4.4 Series context | WM8962, WM8995, and TLV320AIC3x had related
-notifier fixes. CS42L52 and CS42L56 had beep-device lifetime fixes. None
-supplies code required by this patch. |
-| 4.5 Stable discussion | An exact-subject stable archive query returned
-“No results found”. A broader codec/notifier query returned 33 messages
-and yielded no discussion specific to this fix. |
+| 4.1 | `b4 dig` matched the submission by exact patch ID. It found one
+revision, v1. The thread contains the patch and Iwai’s acceptance, with
+no objection, requested change, or stable nomination. [Original
+thread](https://lore.kernel.org/linux-
+sound/20261105170341.219204-1-sbinding@opensource.cirrus.com/) ·
+[Maintainer reply](https://lore.kernel.org/linux-sound/87h5huqs03.wl-
+tiwai@suse.de/) |
+| 4.2 | `b4 dig -w` identified Jaroslav Kysela and Takashi Iwai as
+recipients, alongside the Linux sound, Linux kernel, and Cirrus patches
+lists and Binding. Iwai’s reply establishes maintainer acceptance. |
+| 4.3 | Two users reported probe failures on `103C8E13`. One verified
+both stereo channels and playback after suspend/resume with the earlier
+single-ID patch. I checked the actual test attachment: it used **4,500
+mA**. That validates the override mechanism on hardware. Testing of this
+candidate’s **4,000 mA** setting is unverified. [Second
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c2) ·
+[Playback test](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c5) ·
+[Tested patch](https://bugzilla.kernel.org/attachment.cgi?id=311357) |
+| 4.4 | `b4 dig -a` found a standalone patch. The earlier OmniBook
+changes were separate submissions. |
+| 4.5 | A stable-list search by subject and representative board IDs
+returned no matches. I found no stable-specific objection or nomination
+in that search. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The two modified functions are `aic31xx_codec_probe()`
-and `aic31xx_i2c_probe()`. `aic31xx_regulator_event()` is the existing
-callback whose timing changes. |
-| 5.2 Callers | The I2C core dispatches the bus probe through
-`i2c_driver.probe`. ASoC dispatches the codec probe through
-`snd_soc_component_probe()` during card binding. These are driver and
-card lifecycle paths. [I2C dispatch](/home/sasha/linux-
-cve/drivers/i2c/i2c-core-base.c:593) · [ASoC
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
-| 5.3 Callees | `devm_regulator_register_notifier()` calls
-`regulator_register_notifier()`, which uses the blocking notifier chain.
-An identical block produces `WARN` and `-EEXIST` before either link
-assignment. The codec probe returns that error. [Regulator
-core](/home/sasha/linux-cve/drivers/regulator/core.c:5279) · [Notifier
-insertion](/home/sasha/linux-cve/kernel/notifier.c:17) |
-| 5.4 Reachability | The local FSL machine driver supports `fsl,imx-
-audio-tlv320aic31xx` and registers its card against the platform device.
-Card teardown clears `component->card`. Rebinding reaches
-`snd_soc_bind_card()` → `soc_probe_link_components()` →
-`soc_probe_component()` → codec probe. A duplicate-registration error
-takes the cleanup path before `snd_card_register()`. [Machine
-driver](/home/sasha/linux-cve/sound/soc/fsl/fsl-asoc-card.c:1374) ·
-[Component teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) ·
-[ALSA registration](/home/sasha/linux-cve/sound/soc/soc-core.c:2172) |
-| 5.5 Siblings | Local WM8962, WM8995, and TLV320AIC3x sources also
-register managed regulator notifiers in component probe. The series
-addresses those drivers separately. |
+| 5.1 | The affected data are `cs35l41_prop_model_table` and
+`cs35l41_config_table`. Their consumers are
+`cs35l41_add_dsd_properties()` and `generic_dsd_config()`, respectively.
+|
+| 5.2 | Both I²C and SPI probes call `cs35l41_hda_probe()`. The ten HP
+Realtek fixups select two **I²C** `CSC3551` companions. `103C8E60`
+reaches the same fixup through its mute-LED quirk. |
+| 5.3 | `cs35l41_hda_read_acpi()` obtains the subsystem ID and tries the
+override first. The generic callback selects the matching configuration,
+assigns the speaker channel and boost parameters, and marks the
+configuration valid. `cs35l41_hda_apply_properties()` passes those
+settings to boost initialization. |
+| 5.4 | The relevant path is I²C probe → HDA probe → ACPI read →
+property-table lookup. A successful lookup skips
+`cs35l41_hda_parse_acpi()`. Device probing triggers this path
+automatically. An ordinary user encounters the consequence during
+speaker playback. |
+| 5.5 | Existing HP entries `103C8C15`, `103C8C16`, and `103C8C17` use
+the identical configuration and callback. `103C89C6` provides another
+local example of overriding incorrect firmware properties. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Target and presence | `git describe HEAD` reports **v7.3.6**,
-commit `1a0388846138`. Its codec probe still contains the affected loop.
-[Local driver](/home/sasha/linux-
-cve/sound/soc/codecs/tlv320aic31xx.c:1375) |
-| 6.2 Application and build | The local driver blob exactly matches the
-candidate’s preimage, `43bcbc5449e1`. `git apply --check` passed. The
-patched codec object compiled in an isolated v7.3.6 build with ASoC,
-I2C, this codec, and real regulator support enabled. No backport
-adjustment is needed. |
-| 6.3 Equivalent fixes | The notifier core already guards against
-duplicate insertion. The driver still propagates `-EEXIST`, and local
-file history and source show no equivalent fix for card registration. |
+| 6.1 | The checkout initially pointed to `1a0388846138`, tagged
+**v7.3.6**. A concurrent checkout moved `HEAD` during inspection, as
+confirmed by the reflog. I pinned the assessment and final build to the
+initial commit. Its Realtek table contains all ten IDs, and its CS35L41
+property tables contain none. |
+| 6.2 | The upstream diff fails `git apply --check` because its context
+assumes `103C8E13`, `103C8E60`, and `103C8F07` already exist. The local
+backport inserts all ten final configurations and all ten matches. It
+passes `git apply --check --whitespace=error`, adds exactly 20 lines,
+and preserves every pre-existing line byte-for-byte. [Verified backport
+patch](/tmp/cs35l41-hp-review.XBrGju5G/cs35l41-hp-7.3.6.patch) |
+| 6.3 | The existing Realtek fixups identify companion amplifiers. They
+do not supply the missing CS35L41 properties. The unmodified local
+matcher missed all ten IDs in a dispatch test. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the TI codec driver. The
-failure affects the sound card using that codec. |
-| 7.2 Activity | The latest 20 local `sound/soc/codecs/` commits include
-power-management, GPIO, and control fixes. The subsystem is active,
-while blame dates this particular mismatch to 2019. |
+| 7.1 | **PERIPHERAL** in kernel-wide scope. This affects ALSA HDA
+speaker-amplifier support on specific HP laptops. |
+| 7.2 | The recent local side-codec history includes active probe,
+firmware, calibration, and model-specific fixes. The matching mechanism
+itself predates the affected models. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems using this codec with
-`CONFIG_SND_SOC_TLV320AIC31XX` and `CONFIG_REGULATOR`. With regulator
-support disabled, the registration stub returns success. The checkout’s
-existing `.config` disables ASoC and regulators, so the compile check
-used a separate enabled configuration. [Codec
-Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2335) ·
-[Regulator stub](/home/sasha/linux-
-cve/include/linux/regulator/consumer.h:608) |
-| 8.2 Trigger | A subsequent card bind while the codec’s I2C binding
-persists. This requires no timing race. The driver-core bind controls
-are owner-write-only (`0200`). I verified an administrative path. An
-unprivileged trigger and field frequency are unverified. [Driver bind
-controls](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **High for availability of the affected card.** The
-warning is followed by failed card instantiation, leaving the card
-unavailable after rebind. The local duplicate check prevents the chain
-corruption claimed in the message. |
-| 8.4 Trade-off | **High benefit on affected rebinds, low regression
-risk.** The main behavior change is earlier callback availability and
-earlier reporting of registration failures. Source inspection and a
-mocked probe test verified the callback’s prerequisites at that point. |
+| 8.1 | The affected population is users of the ten identified HP boards
+with the CS35L41 HDA I²C driver enabled. |
+| 8.2 | The trigger is ordinary amplifier probe with affected firmware.
+The `103C8E13` reporter observed the error on every boot. No user action
+or timing window was required. [Boot
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c0) |
+| 8.3 | **HIGH for speaker functionality.** Both amplifiers can fail
+probe, leaving the built-in speakers quiet and distorted. The documented
+impact is loss of usable audio. [Hardware
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222202) |
+| 8.4 | **High benefit for affected users, low regression risk.** The
+adaptation restores a configuration path with demonstrated playback
+benefit, matches specific IDs, and changes no shared driver logic. The
+remaining uncertainty is physical validation of the final settings
+across the ten boards. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The evidence for backporting is a verified card-
-registration failure, an identifiable introducing commit in local
-ancestry, an exact preimage match, and a small fix that aligns
-registration with cleanup. The limits are the hardware-specific trigger
-and the absence of a direct TLV320AIC31xx hardware test. Field frequency
-remains unknown.
+**9.1 Record:** The strongest evidence for backporting is the
+combination of reproducible probe failures, an independently
+demonstrated playback recovery, existing local support for all ten
+companion devices, and a verified table-only adaptation. The
+qualifications are the raw patch conflict and limited hardware coverage
+for the final settings.
 
-**9.2 Record:** Stable rules assessment follows the checkout’s [stable
-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
+**9.2 Record:**
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Callback dependencies and
-teardown order checked. Patched object compiled. Mocked probe tests
-passed. Hardware testing reported for the related WM8962 case only. |
-| Real user-visible bug | PASS | The propagated `-EEXIST` prevents ALSA
-card registration. |
-| Important issue | PASS | The affected sound card loses functionality
-after rebind. |
-| Small and contained | PASS | One driver, two functions, +14/−16 lines.
-|
-| No new feature or API | PASS | Moves existing registration using the
-same callback and API. |
-| Applies to this tree | PASS | Identical preimage, clean apply check,
-successful object build. |
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** for table placement, dispatch,
+and compilation. The earlier hardware test establishes playback recovery
+on one model. Exact-value hardware coverage is unverified. |
+| Fixes a real user-visible bug | **PASS** — two reports on `103C8E13`,
+including probe logs. |
+| Important issue | **PASS** — persistent loss of usable built-in
+speaker audio qualifies as a hardware quirk under the local stable
+rules. |
+| Small and contained | **PASS** — one file, two tables, 20 insertions
+in the backport. |
+| No new feature or API | **PASS** — the patch reuses the existing
+callback and data structures. |
+| Applies to the local tree | **PASS** — the adjusted patch applies and
+the affected object builds on the pinned target. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-functional driver fix.
+**9.3 Record:** The applicable exception is a hardware-specific firmware
+workaround in an existing driver.
 
-**9.4 Record:** Backport the upstream change as written to v7.3.6.
+**9.4 Record:** Backport the ten final upstream configurations directly.
+The older 4,500 mA rows and the unrelated `103C8F07` entry are
+unnecessary.
 
 ### Verification
 
-- **Phase 1.** Matched the supplied subject on `origin/master` and
-  `v7.4-rc1` with path-limited history. Read the full commit, author,
-  committer, and trailers with `git show`.
-- **Phase 2.** Checked `git show --numstat --patch`, both complete probe
-  bodies, the disable callback, regulator devres ownership, and reverse
-  cleanup order.
-- **Phase 3.** Blamed both modified regions, inspected the original
-  driver and managed-registration conversion, and checked release
-  boundaries and local ancestry with `git merge-base --is-ancestor`.
-  Inspected path-limited file, author, function, and series history.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. The web reader could not
-  open lore directly, so I retrieved and read the 12-message thread
-  mbox. Initial stable archive requests returned HTTP 403. A subsequent
-  archive query succeeded, and the exact-subject search returned an
-  explicit empty result.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection verified I2C dispatch, card bind and teardown,
-  callback dependencies, notifier duplicate detection, error
-  propagation, and sibling patterns.
-- **Phase 6.** Checked the release and `HEAD`, compared driver blobs,
-  ran the apply check, and built `tlv320aic31xx.o`. `nm` confirmed
-  references to real regulator functions. Disassembly placed notifier
-  registration in the I2C probe after supply acquisition and before
-  component publication.
-- **Phase 7.** Checked the ASoC `MAINTAINERS` entry and the latest 20
-  codec-subsystem commits.
-- **Phase 8.** Checked Kconfig, the disabled-regulator stub, machine-
-  driver support, and bind permissions. A temporary harness exercised
-  the patched probe and callback bodies with mocked services. One I2C
-  probe followed by two component probes registered each of six supplies
-  exactly once. All six early disable callbacks marked the cache dirty
-  and asserted the mock reset. A simulated third registration failure
-  propagated `-ENOMEM` before component publication.
-- **Phase 9.** Compared the results with the local stable rules. Direct
-  TLV320AIC31xx hardware behavior, field frequency, and the number of
-  affected users remain unverified. The decision rests on the local code
-  path and the verified loss of card registration.
+- **Phase 1.** Located the exact candidate with a path-limited subject
+  search. `git show` verified the subject, body, author, committer, and
+  trailers.
+- **Phase 2.** `git show --numstat`, the two diff hunks, and the
+  configuration struct verified the counts, IDs, units, and field order.
+  `git diff --check` identified the upstream `103C8F07` indentation
+  change.
+- **Phase 3.** Scoped blame, file and author logs, commit inspection,
+  ancestry checks, release tags, and `MAINTAINERS` verified the origins
+  of the rows, the existing framework, and maintainer roles.
+- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mbox
+  modes and read both messages. Direct web fetches were blocked.
+  Bugzilla’s REST API supplied the report, comments, and test
+  attachment. After correcting a local-store access issue and a command-
+  line error, `lei` completed the stable-list search.
+- **Phase 5.** With semcode unavailable, used `git grep` and source
+  inspection in the pinned tree to trace bus probe, Realtek fixup
+  chaining, ACPI parsing, GPIO handling, channel assignment, boost
+  programming, and sibling configurations.
+- **Phase 6.** Verified the initial SHA, tag, Makefile, and checkout
+  movement. Tested raw and adjusted patch application on source from
+  that SHA. Compared all 20 inserted rows with upstream and all other
+  lines with the target. Compiled and ran the original and adapted table
+  matchers with hardware callbacks stubbed. All ten target IDs and six
+  control cases passed their expected results in each version.
+- **Phase 7.** Read the 20 most recent path-limited side-codec commits
+  and checked local driver Kconfig and Makefile entries.
+- **Phase 8.** Cross-checked the reported error against the local ACPI
+  validator, parser, and probe error path. Checked each of the ten
+  Realtek IDs and the accepted boost-current range.
+- **Phase 9.** Checked the local stable rules and mainline ancestry. An
+  initial object build used shared checkout headers, so I repeated it
+  from pinned 7.3.6 sources. After supplying headers omitted from the
+  temporary source snapshot, the x86-64 build succeeded with
+  `CONFIG_SND_HDA_SCODEC_CS35L41_I2C=y`. No physical test of the final
+  4,000 mA backport was verified.
 
 **YES**
 
- sound/soc/codecs/tlv320aic31xx.c | 30 ++++++++++++++----------------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+ .../codecs/side-codecs/cs35l41_hda_property.c | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/tlv320aic31xx.c b/sound/soc/codecs/tlv320aic31xx.c
-index 43bcbc5449e1a..b0df6e6435e7c 100644
---- a/sound/soc/codecs/tlv320aic31xx.c
-+++ b/sound/soc/codecs/tlv320aic31xx.c
-@@ -1366,27 +1366,12 @@ static int aic31xx_set_jack(struct snd_soc_component *component,
- static int aic31xx_codec_probe(struct snd_soc_component *component)
- {
- 	struct aic31xx_priv *aic31xx = snd_soc_component_get_drvdata(component);
--	int i, ret;
-+	int ret;
- 
- 	dev_dbg(aic31xx->dev, "## %s\n", __func__);
- 
- 	aic31xx->component = component;
- 
--	for (i = 0; i < ARRAY_SIZE(aic31xx->supplies); i++) {
--		aic31xx->disable_nb[i].nb.notifier_call =
--			aic31xx_regulator_event;
--		aic31xx->disable_nb[i].aic31xx = aic31xx;
--		ret = devm_regulator_register_notifier(
--						aic31xx->supplies[i].consumer,
--						&aic31xx->disable_nb[i].nb);
--		if (ret) {
--			dev_err(component->dev,
--				"Failed to request regulator notifier: %d\n",
--				ret);
--			return ret;
--		}
--	}
--
- 	regcache_cache_only(aic31xx->regmap, true);
- 	regcache_mark_dirty(aic31xx->regmap);
- 
-@@ -1791,6 +1776,19 @@ static int aic31xx_i2c_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return dev_err_probe(aic31xx->dev, ret, "Failed to request supplies\n");
- 
-+	for (i = 0; i < ARRAY_SIZE(aic31xx->supplies); i++) {
-+		aic31xx->disable_nb[i].nb.notifier_call = aic31xx_regulator_event;
-+		aic31xx->disable_nb[i].aic31xx = aic31xx;
-+		ret = devm_regulator_register_notifier(aic31xx->supplies[i].consumer,
-+						       &aic31xx->disable_nb[i].nb);
-+		if (ret) {
-+			dev_err(aic31xx->dev,
-+				"Failed to request regulator notifier: %d\n",
-+				ret);
-+			return ret;
-+		}
-+	}
-+
- 	aic31xx_configure_ocmv(aic31xx);
- 
- 	if (aic31xx->irq > 0) {
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index 9584320582854..46744457b8550 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -85,9 +85,17 @@ static const struct cs35l41_config cs35l41_config_table[] = {
+ 	{ "103C8C51", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
+-	{ "103C8E13", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+-	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+-	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
++	{ "103C8E11", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E12", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E13", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E3A", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E3B", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E61", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E62", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E75", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++ 	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
++	{ "103C8F57", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
+ 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+ 	{ "10431463", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+@@ -544,9 +552,17 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
+ 	{ "CSC3551", "103C8C6A", hp_i2c_int_2amp_dual_spkid },
+ 	{ "CSC3551", "103C8CDD", generic_dsd_config },
+ 	{ "CSC3551", "103C8CDE", generic_dsd_config },
++	{ "CSC3551", "103C8E11", generic_dsd_config },
++	{ "CSC3551", "103C8E12", generic_dsd_config },
+ 	{ "CSC3551", "103C8E13", generic_dsd_config },
++	{ "CSC3551", "103C8E3A", generic_dsd_config },
++	{ "CSC3551", "103C8E3B", generic_dsd_config },
+ 	{ "CSC3551", "103C8E60", generic_dsd_config },
++	{ "CSC3551", "103C8E61", generic_dsd_config },
++	{ "CSC3551", "103C8E62", generic_dsd_config },
++	{ "CSC3551", "103C8E75", generic_dsd_config },
+ 	{ "CSC3551", "103C8F07", generic_dsd_config },
++	{ "CSC3551", "103C8F57", generic_dsd_config },
+ 	{ "CSC3551", "104312AF", generic_dsd_config },
+ 	{ "CSC3551", "10431433", generic_dsd_config },
+ 	{ "CSC3551", "10431463", generic_dsd_config },
 -- 
 2.53.0
 
