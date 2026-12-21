@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30C760BBC36
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1D26072A1B
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CD2kneOs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE98Ffmu
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=mBMWnK3W;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMVe9RZq
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 084B56031D;
-	Mon, 21 Dec 2026 18:23:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 084B56031D
+	by alsa0.perex.cz (Postfix) with ESMTPS id 543E760338;
+	Mon, 21 Dec 2026 18:23:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 543E760338
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873818;
-	bh=cEyq81ltLhdbB9CdxwY1iQcZTO1+oFXEsBOx1SayM0A=;
+	s=default; t=1797873836;
+	bh=uDt2MsTKL11oIPd+3hs1suBpK4MAopNzcRlBF+Lp7+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=CD2kneOs+KkogklbsOBEizXOR3inzvJ3emN4EzOfPkK0JRv7Dh9wtrkM1QM+REmTJ
-	 6+/j3CjPmcGDJ4OD8b/0i5Epl01uv+l/fbTQI6H0EwZm/Y152LOp7rL61kmw+//brG
-	 fO/ga9cpusKUl/KxuzPAeW6hoJv9TYB7BVcT/cWE=
+	b=mBMWnK3WqH3YoA65thM6kVxTMq/kRlGc2t5qDlD0hng04xL1fgbhzLOdpnUR6UxAm
+	 lGRwCs03LqBRaDZkqda9qAcWbjEVqYjrcKcHCS/mEoja5FL0T1Bmwfvo0+Pekiis5B
+	 c1k9JAbDhn0GoHe5aQ5h8DkQ8TiUy+vC7aeW2tzQ=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 015A3F80858; Mon, 21 Dec 2026 18:21:04 +0100 (CET)
+	id 78042F80C88; Mon, 21 Dec 2026 18:21:08 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 65EC3F80879;
-	Mon, 21 Dec 2026 18:21:04 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 292A6F80C93;
+	Mon, 21 Dec 2026 18:21:08 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 0458FF80854; Mon, 21 Dec 2026 18:20:59 +0100 (CET)
+	id 613DAF80854; Mon, 21 Dec 2026 18:21:02 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873657;
-	b=o9jVhk2Esn/hS8qGCYpkMtEXuCNUvd34dnsyca6kZVkO4T5DWvPY9k/Dn7ll/ybZaYNm
-	 ZFsSYNqtUubQ8sSyuHrsoRnwx3hHw7fIWAh9QIsvZvaOd2eU+4Y3mw22FTZ+5uou++1TX
-	 2sV4I3vGhoNobu/6WTXTAjdh731t6Fy2HQxcB+NM/qkKfwaE6uJgAzCXJcibtdZeaDRvE
-	 FArU3rWbJ5xBmdL7XPwt4Nf0vaHsZgW3X8H/pVgtAAzOcRd545sshPSnFGNFCDw5rhtSf
-	 M6Q/g4wec4PoM9gZCxlC3U4utE//BmUPtdUsBvf7WROUap1QpQywYLhFnq+03fkqf3A==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873661;
+	b=QD2K0xjvzXSQ0TAsB6mVz25QnwirRSzUhiZ2K7oTM1bYRKcO7PVONBiW0MxvY98KO3sE
+	 V9CWYaByuDNUywYGvPdtdIjyEWr7WFaT6mu0b7cr1YH1TUEpXglsjCwHyHUsJQi13xp+Z
+	 jPZproiOpzhurudYIW9JboGxIfXJJ5SV23NvCbDtSXl+9nlm3dfllM3qgmL3umSxJ1Pz7
+	 unwLtxt4un90zO8pf7ls0e60zu4e+ODMxnz+d72I9EMFprXYlF+xqfQbMAvNpoDIe6FLY
+	 E9Q7asbhW07gYijS0rf92Z0+973MaNA9KhX3WavygNnvYWzOSyJzUaLJ8qPYmkOzufg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873657;
+	c=relaxed/simple; t=1797873661;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=cEyq81ltLhdbB9CdxwY1iQcZTO1+oFXEsBOx1SayM0A=;
-	b=RHlLvl++LWF1GXYcjTqHEHyVM/6ywqfUk1jOenheVlirsUmRrORrbV2JbD/O9EP9Dtoj
-	 AZxrtTJim4nHF0QURD1gCXSxUidRlziwqdUvB0spd+PFIYLN32/k/4StSGQtJF9IywXO6
-	 5SFDgpdZH8Yrp69zJAyrDnks4ULShFBbFzg+TP5HgGjkF457qJtcsM/1ATZpGm1KOWKpr
-	 IKkiS7JZitqdAiOij3Fh9NBlPkgn5LVuB8mYyPDl71/AegRh+l5Mk/S40MAlTvEku+U8p
-	 WNmakMhMJaM9ESV2D0DSESxuuzzBojNkncG1lKZLtuzrrH04Jp6lRcPiBvEpFEEE1TQ==
+	bh=uDt2MsTKL11oIPd+3hs1suBpK4MAopNzcRlBF+Lp7+A=;
+	b=Cj+qvnFhkMVEBhBH/1DwkauTUTHMWr3NoJYZRMQBLNV89rEn95D7Q1X1kJ8GXCTcAn3c
+	 Yuka0SAO5YN4j3ZXQRIKlsIK/ArCxETL9lT2TCrbBMf5FYk5Ni7oS0vi2O6zhtainBpKl
+	 VcaSXyV9kwS1xEr0wshpBeC6fghemTd8mCIE387ejWaQklFumLYimV2GjYnvpnDdP1cKK
+	 IAof6Ik8ITEpp7MllQQFQt7hQgRfqSIsX1P7QAu3FsG8/Oi+H893H+/zV/ub9c5cj7y7A
+	 motNsHJUI6N6EtukchY6OrVddabkmS8u9a/L21MfdtgQ70QQ5oL17JDV5Fp2EQ8wUnw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=mE98Ffmu;
+ header.s=k20260515 header.b=OMVe9RZq;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 85CA6F80844
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:56 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 85CA6F80844
+	by alsa1.perex.cz (Postfix) with ESMTPS id AB62FF8070D
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:59 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz AB62FF8070D
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=mE98Ffmu
+ header.s=k20260515 header.b=OMVe9RZq
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D919541390;
-	Mon, 21 Dec 2026 17:20:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDE941F000D9;
-	Mon, 21 Dec 2026 17:20:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8406643AA8;
+	Mon, 21 Dec 2026 17:20:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B891F000E4;
+	Mon, 21 Dec 2026 17:20:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873654;
-	bh=pQ+fevp3A+oy4tg1RjO8TjHhUnMmy99T6HfOdQ/6vUI=;
+	s=k20260515; t=1797873658;
+	bh=1LJQNyM8uzHtrDNF4ZieKqJZX5+0pHhfiDsapVn0fOY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mE98Ffmu4E56M+gXkxKNkEkHsUFhp+OhGKOFgKJiQ7dw1UfuYFmQen421YtIJrxq0
-	 HoMdNaXgO/dntwqrAIoSGNjt5r+mW9yJO08WJOfkLsExeq+LF2vV8M1dvw4QE5y6rp
-	 CkPKtFwPoYeN1IKZ97Rg7jqNX/ExAWstqFRFPD4jtjWvOEvS3XT1z7xDn20bAys0Vz
-	 IcYe2LndAuEaMLTZ47+W+WhbQz2wkpIha/4DdLRDXxUWcFasP/aQNrnezTHqJRPE2E
-	 rrrDG7ouwl+juiXkO/Re3MLuYZiZ/zruH8LCtOwZQT5nlOGlzdDnUnXjRMjvY/jnd4
-	 g9ztSw17I2C6Q==
+	b=OMVe9RZqnCQIaQpHUWaojTzxKcqMspgo07+lWe6xW/McBuexAWmEdUjPF6hUbv0dO
+	 OTXuvCPMoGNGk504v1tMbmS7KaRME2VuPaf2+aOvyY4eeal+4mSkjym1k9dkN2sc57
+	 MRVFuwkm9C6Q27toD6BsM9vXxwqJ0At+P8mfIDZW6OU9FkDhiEfIzTeMEktLaGe7iI
+	 eCwX7xSXkP0+jLuXNqb8rtofCT/0RASe8N1m6B54WoKcscs4Z7y8HboyGozhg9djmR
+	 rKRz6OnGuzFOovd5nFo6dEmq1T1mgNUZAmvBBtNMbj7VxVAUpGhAefZt1e2EhM//aJ
+	 R0JB2WxBZYeyg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Munique Feitoza <muniquefeitoz4@gmail.com>,
+Cc: bui duc phuc <phucduc.bui@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Fix Mic Capture Volume
- resolution for WebCamera 32e6:9221
-Date: Mon, 21 Dec 2026 11:52:44 -0500
-Message-ID: <20261221171316.1184659-249-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: pcm: Propagate snd_pcm_stop() errors in
+ snd_pcm_drop()
+Date: Mon, 21 Dec 2026 11:52:46 -0500
+Message-ID: <20261221171316.1184659-251-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 3VJ4UO7ZPGU4HKVUFH47XNIPZSFDRN2T
-X-Message-ID-Hash: 3VJ4UO7ZPGU4HKVUFH47XNIPZSFDRN2T
+Message-ID-Hash: 55T4HMQ6PEYBZVJBV4ON36OOURT36IWK
+X-Message-ID-Hash: 55T4HMQ6PEYBZVJBV4ON36OOURT36IWK
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3VJ4UO7ZPGU4HKVUFH47XNIPZSFDRN2T/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/55T4HMQ6PEYBZVJBV4ON36OOURT36IWK/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,291 +129,293 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-[ Upstream commit ea6e108b09b91c1686494ff77a6b750a574640fe ]
+[ Upstream commit c1d6580f70951de5952cf9142829c0d2d291aa43 ]
 
-The WebCamera (32e6:9221) reports Mic Capture Volume with range 0..6144
-(0..24 dB) and resolution 1, triggering:
+snd_pcm_drop() currently ignores the return value of
+snd_pcm_stop() and returns a pre-initialized zero instead.
 
-  Warning! Unlikely big volume step count (=6144), linear volume or
-  wrong cval->res?
-  [5] FU [Mic Capture Volume] ch = 1, val = 0/6144/1
+Store the return value of snd_pcm_stop() in 'result' so that any
+error is propagated to the caller.
 
-Add QUIRK_FLAG_MIC_RES_384 for 0x32e6:0x9221 so the mixer uses a 384
-resolution step (16 steps of 1.5 dB across 0..24 dB).
+Found by manual code inspection.
 
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
-Link: https://patch.msgid.link/20261201183231.34279-1-muniquefeitoz4@gmail.com
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Link: https://patch.msgid.link/20260916094014.33609-1-phucduc.bui@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The WebCamera 32e6:9221 quirk belongs in this 7.3.6 tree. The mixer
-already knows how to fix this class of bogus mic volume, and this device
-is simply missing from the table.
+Backport `c1d6580f7095` to the checked-out **v7.3.6** tree. A PCM
+application can receive success from `SNDRV_PCM_IOCTL_DROP` while its
+playback stream remains `DRAINING` and the kernel has issued no STOP.
+The patch returns `-EBADFD` for that failed operation. I verified the
+difference in a focused before-and-after test of the local PCM code.
+[DROP implementation](/home/sasha/linux-
+cve/sound/core/pcm_native.c:2264)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [ALSA usb-audio] [Fix] Mic Capture Volume
-resolution for WebCamera 32e6:9221. The subject is an explicit fix for
-one USB audio device.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: pcm`. Action `Propagate`. The stated
+intent is to return the result of `snd_pcm_stop()` to the DROP caller. |
+| 1.2 Tags | `Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>` ·
+`Link:
+https://patch.msgid.link/20260916094014.33609-1-phucduc.bui@gmail.com` ·
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
+trailers. |
+| 1.3 Body | The author found the discarded return value by manual
+inspection. The message identifies false success but gives no failing
+workload, crash trace, affected version, or test result. |
+| 1.4 Hidden fix | The subject describes the fix directly. Its
+significance comes from what DROP promises an application: a successful
+transition of the linked streams to `SETUP`. |
 
-**Step 1.2:** Record: Tags present:
-- Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com> (author)
-- Link: https://patch.msgid.link/20261201183231.34279-1-
-  muniquefeitoz4@gmail.com
-- Signed-off-by: Takashi Iwai <tiwai@suse.de> (ALSA maintainer, applied
-  the patch)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-  stable. Absence of Fixes: and Cc: stable is expected for this review
-  and is not a negative signal.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: The webcam reports Mic Capture Volume as 0..6144
-(0..24 dB) with resolution 1. On probe the driver logs `Warning!
-Unlikely big volume step count (=6144)` and `[5] FU [Mic Capture Volume]
-ch = 1, val = 0/6144/1`. The fix adds `QUIRK_FLAG_MIC_RES_384` so the
-control uses a 384-unit step: 6144/384 = 16 steps of 1.5 dB. No kernel
-version range is stated. Root cause, as written by the author, is a
-bogus descriptor resolution.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/core/pcm_native.c`, **+2/−2**. Both
+edits are inside `snd_pcm_drop()`. |
+| 2.2 Before and after | The first hunk removes the zero initializer
+from `result`. The second assigns `snd_pcm_stop(...)` to `result`. Every
+path reaching `return result` executes that assignment. The earlier
+`-ENXIO` and `-EBADFD` returns remain direct. |
+| 2.3 Mechanism | `snd_pcm_pre_stop()` returns `-EBADFD` for an `OPEN`
+stream. Group validation checks every member before executing any stop
+action. DROP discards that validation failure. The low-level
+`snd_pcm_do_stop()` itself returns zero even if the driver’s STOP
+callback returns an error, so the candidate does not expose driver
+errors. |
+| 2.4 Quality | The assignment fixes the false success at the point
+where the error is lost. It changes no lock, callback, or state
+transition. The observable compatibility change is confined to callers
+that previously received success after a rejected stop. |
 
-**Step 1.4:** Record: This is a direct bug fix, not a hidden one. It is
-also a device quirk, which stable rules treat as a real hardware
-workaround.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The ignored call and zero initializer trace to
+`1da177e4c3f4`, the initial Git import tagged `v2.6.12-rc2`. That is the
+earliest verifiable version. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspection of
+the initial import independently confirms the discarded stop result. |
+| 3.3 File history | Recent local changes include `ac38ef8274d0`, which
+unlinks streams before release, and `bac6a5a3c962`, which addresses
+drain/unlink lifetime. The ioctl still discards the stop result after
+those changes. |
+| 3.4 Author | bui duc phuc has other ALSA core error-handling commits,
+including `ae1f30f4bdaa` and `a0a47b0ae2d8`. The local `MAINTAINERS`
+lists Jaroslav Kysela and Takashi Iwai for SOUND. |
+| 3.5 Prerequisites | The patch uses the existing `int` return from
+`snd_pcm_stop()`. It references no prerequisite, and both hunks apply
+directly to local source. |
 
-**Step 2.1:** Record: `sound/usb/quirks.c`, +2/−0. One new `DEVICE_FLG`
-entry in `quirk_flags_table[]`. Single-file, surgical. No function body
-changes.
+### Phase 4 — Mailing list
 
-**Step 2.2:** Record: Before, 32e6:9221 matches no device entry, so
-`quirk_flags` stays clear and `volume_control_quirks()` leaves
-`cval->res` at the descriptor value 1. After, probe sets
-`QUIRK_FLAG_MIC_RES_384`. When the control name is `Mic Capture Volume`,
-`volume_control_quirks()` sets `cval->res = 384`. That runs from
-`get_min_max_with_quirks()` before `check_insane_volume_range()`.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID and found
+one revision, v1. The two-message thread contains the submission and
+Iwai’s reply confirming application to `for-next`. The reply raises no
+objection and makes no stable recommendation. [Original
+discussion](https://lore.kernel.org/linux-
+sound/20260916094014.33609-1-phucduc.bui@gmail.com/T/) |
+| 4.2 Review | Both SOUND maintainers, `linux-sound`, and `linux-kernel`
+were recipients. Iwai replied and signed off. The thread contains no
+independent test report. [Maintainer
+reply](https://lore.kernel.org/linux-sound/87se39jt7f.wl-tiwai@suse.de/)
+|
+| 4.3 Bug report | The linked message is the patch submission. It
+attributes discovery to inspection. I found no separate user report or
+affected-user count. [Submission](https://lists.openwall.net/linux-
+kernel/2026/09/16/1065) |
+| 4.4 Series | A standalone `[PATCH]`. The separately posted change to
+move the DROP state check under the stream lock addresses a different
+failure and is unnecessary for this return-value fix. [Separate locking
+patch](https://lists.openwall.net/linux-kernel/2026/10/06/1077) |
+| 4.5 Stable discussion | No stable-specific technical argument surfaced
+in the searches. Direct stable-archive queries returned errors, so
+archive-wide absence is **unverified** and carries no weight in the
+verdict. |
 
-**Step 2.3:** Record: Hardware quirk. USB audio volume units are 1/256
-dB, so range 6144 is 24 dB and resolution 1 is 6144 steps. With `min ==
-0` and `max > 0`, `check_insane_volume_range()` uses threshold 384 and
-warns. Resolution 384 yields 16 steps and stays under that threshold.
-The same flag is already used for other webcams in this file.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: Obviously correct and minimal.
-`snd_usb_init_quirk_flags_table()` does a linear ID match and returns on
-the first hit, so this entry cannot change any other device. Regression
-risk is limited to this VID:PID. The 384 step matches the reported range
-exactly (6144/384 = 16) and matches the existing webcam workaround.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | Only `snd_pcm_drop()`. |
+| 5.2 Callers | `snd_pcm_common_ioctl()` returns the result to native
+and compat callers. `snd_pcm_kernel_ioctl()` also returns it.
+`snd_pcm_release_substream()` calls DROP after unlinking and ignores its
+result. |
+| 5.3 Callees | DROP checks the addressed stream, acquires the stream
+lock, resumes a paused stream if necessary, and calls `snd_pcm_stop()`.
+The stop action selects single-stream or group handling. An `OPEN`
+member aborts group validation before `snd_pcm_do_stop()` or
+`snd_pcm_post_stop()` runs. |
+| 5.4 Reachability | Userspace can link two equally prepared streams and
+issue `HW_FREE` on one unmapped member. That member moves to `OPEN`
+while its peer stays `PREPARED`. DROP on the peer passes its own initial
+check, fails the group check, and returns zero on v7.3.6. This path
+needs no race. [Link checks](/home/sasha/linux-
+cve/sound/core/pcm_native.c:2310) · [Per-stream
+HW_FREE](/home/sasha/linux-cve/sound/core/pcm_native.c:956) · [Group
+validation](/home/sasha/linux-cve/sound/core/pcm_native.c:1282) |
+| 5.5 Analogues | The neighboring PAUSE ioctl already returns its action
+result. `snd_pcm_drain_done()` also returns its single-stream stop
+result. |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: The buggy behavior is a missing table entry, not a
-logic error in old lines. The mechanism it depends on is
-`QUIRK_FLAG_MIC_RES_384`, added by `d6e6b9218ced5` ("ALSA: usb-audio:
-Make mic volume workarounds globally applicable", Takashi Iwai,
-2024-11-05). `check_insane_volume_range()` and the warning text come
-from `52dc4b190a31d` (2026-03-04). Both are ancestors of tag `v7.3.6`.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `HEAD` is `1a0388846138`, exactly tagged `v7.3.6`. The
+Makefile reports `7.3.6`. The reviewed file matches `HEAD` and contains
+the ignored call. |
+| 6.2 Application | `git apply --check --verbose` succeeded. Both hunks
+matched at a three-line offset. No edits or prerequisite backports are
+needed. |
+| 6.3 Equivalent fix | Local path-limited history and direct inspection
+show no equivalent correction. The local function still returns its
+initialized zero after calling stop. |
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The descriptor bug
-is device firmware behavior; the kernel side has had the workaround flag
-since 2024.
+### Phase 7 — Subsystem
 
-**Step 3.3:** Record: Recent `sound/usb/quirks.c` history is a stream of
-per-device quirk lines. `658109ba39303` ("ALSA: usb-audio: Add mic
-resolution quirk for Logitech Webcam C200") is already in `v7.3.6` and
-describes the same warning and a "uselessly fine-grained mixer control",
-with `Cc: stable@vger.kernel.org`. This webcam patch is a single
-standalone patch, not "patch X/Y".
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**. This is the ALSA PCM core shared by
+playback and capture devices built with `CONFIG_SND_PCM`. |
+| 7.2 Activity | The latest 20 local `sound/core/` changes include PCM
+lifetime, DMA synchronization, and timestamp fixes. The subsystem is
+active, while blame dates this particular defect to the initial import.
+|
 
-**Step 3.4:** Record: Munique Feitoza has this one `sound/usb` commit.
-Takashi Iwai, the sound maintainer, applied it.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. `volume_control_quirks()`
-in `v7.3.6` already does `cval->res = 384` for `QUIRK_FLAG_MIC_RES_384`
-when the control is named `Mic Capture Volume`. The new line only sets
-that existing flag.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Applications with access to the affected PCM devices,
+particularly applications managing linked streams. |
+| 8.2 Trigger | A linked peer reaches `OPEN` while the addressed stream
+remains eligible for DROP. The relevant ioctls require PCM device access
+and have no additional capability check. Field frequency is unknown. |
+| 8.3 Severity | **MEDIUM**. A playback member can finish draining
+individually, then undergo `HW_FREE` while its peer is still draining.
+In the focused test, DROP on that peer returned `0`, issued zero STOP
+callbacks, and left it `DRAINING`. With the patch it returned `-EBADFD`,
+accurately reporting that playback had not been stopped. [Per-stream
+drain completion](/home/sasha/linux-cve/sound/core/pcm_lib.c:217) |
+| 8.4 Trade-off | **Moderate benefit, very low regression risk.** A
+caller can detect that its immediate-stop request failed and decide how
+to recover. Successful DROP operations keep their existing result. |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1:** Record: `b4 dig` found one revision, submitted 2026-12-01:
-https://patch.msgid.link/20261201183231.34279-1-
-muniquefeitoz4@gmail.com. Takashi Iwai replied on 2026-12-02
-(`87wlpsxev0.wl-tiwai@suse.de`): "Applied now. Thanks." No NAK, no
-requested changes, no stable nomination in the thread.
+**9.1 Record:** The strongest evidence for backporting is a reachable,
+tested false-success case on a state-changing ioctl, coupled with a two-
+line correction that applies cleanly. The limits are that the patch only
+reports the failed stop, and neither field frequency nor hardware-level
+testing was established.
 
-**Step 4.2:** Record: Original recipients were Jaroslav Kysela, Takashi
-Iwai, linux-sound@vger.kernel.org, and linux-kernel@vger.kernel.org. The
-sound maintainer both received and applied it.
+**9.2 Record:** Applying the requested checklist and the [local stable
+kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10):
 
-**Step 4.3:** Record: No separate bugzilla or syzbot report. The bug
-report is the probe warning quoted in the patch. Impact is users of this
-webcam: a warning on mixer build and a 6144-step mic volume control.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The local before-and-after test
+observed `0` versus `-EBADFD` on the failed group stop, and success on a
+valid group stop. Hardware and locking were mocked. |
+| Real user-visible bug | PASS | The userspace ioctl returns the
+discarded result directly. |
+| Important issue | PASS | An immediate-stop request can report
+completion while playback remains in the draining state and receives no
+STOP. |
+| Small and contained | PASS | Two lines replaced in one function. |
+| No new feature or API | PASS | The existing ioctl returns an existing
+PCM state error. |
+| Applies to this tree | PASS | Both hunks passed the dry run on v7.3.6.
+|
 
-**Step 4.4:** Record: Standalone v1. No companion patches.
+**9.3 Record:** No exception category applies. This qualifies as an
+ordinary correctness fix.
 
-**Step 4.5:** Record: The patch thread has no stable discussion. A lore
-stable search was blocked by the site's bot check (Anubis), so a prior
-stable-list thread was not confirmed.
+**9.4 Record:** The verified playback-control failure warrants
+backporting to this checkout.
 
-## Phase 5: Code paths
+### Verification
 
-**Step 5.1:** Record: No function is modified. The data change is
-consumed by `snd_usb_init_quirk_flags_table()` and
-`volume_control_quirks()`.
-
-**Step 5.2:** Record: `snd_usb_init_quirk_flags()` in `sound/usb/card.c`
-calls `snd_usb_init_quirk_flags_table()` while the USB audio device is
-created. `volume_control_quirks()` is called from
-`get_min_max_with_quirks()` when a `kctl` is passed. Call sites:
-`__build_feature_ctl()` (`mixer.c:2020`) and `mixer.c:1549`. That is
-device enumeration, not a syscall hot path.
-
-**Step 5.3:** Record: The flag path sets `chip->quirk_flags` and later
-assigns `cval->res`. It does not allocate, lock, or touch other devices.
-
-**Step 5.4:** Record: Plugging in 32e6:9221 reaches mixer construction,
-the warning, and the volume control. Any user of that webcam hits it. It
-is not a privilege boundary.
-
-**Step 5.5:** Record: `v7.3.6` already has 13 `QUIRK_FLAG_MIC_RES_384`
-uses in `sound/usb/quirks.c` (Logitech webcams and others) plus
-`QUIRK_FLAG_MIC_RES_16` entries such as the NexiGo N930W. This is the
-same pattern, not a new mechanism.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: This checkout is Linux 7.3.6 (`Makefile` VERSION
-7, PATCHLEVEL 3, SUBLEVEL 6; `git describe` is
-`v7.3.6-9106-gd1461b6bd0c5b`; tag `v7.3.6` is "Linux 7.3.6",
-2026-11-23). In tag `v7.3.6`, `QUIRK_FLAG_MIC_RES_384` and the warning
-exist, and `0x32e6` does not appear anywhere under `sound/`. The bug is
-present in this tree.
-
-**Step 6.2:** Record: Clean apply. In `v7.3.6`, `DEVICE_FLG(0x32bb,
-0x0004, /* HiBy FC4 */)` is immediately followed by `DEVICE_FLG(0x3302,
-0x17c2, /* TTGK Technology USB-C Audio */)`, which is the insertion
-point. The flag macro and the mixer handler match what the patch uses.
-
-**Step 6.3:** Record: No existing entry for 32e6:9221 in `v7.3.6`. No
-other fix for this ID.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: ALSA USB audio (`sound/usb`). The subsystem is
-important; this change is device-specific.
-
-**Step 7.2:** Record: `quirks.c` is actively extended with small device
-entries. The workaround flag itself has been stable since 2024.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific. Only USB ID 32e6:9221.
-
-**Step 8.2:** Record: Trigger is probing the webcam's mixer (plug-in or
-driver bind). It is reliable, not a rare race. Any user of that camera
-hits it. It is not exploitable by an unprivileged process on a machine
-without the device.
-
-**Step 8.3:** Record: Failure mode is a kernel warning plus a mic
-capture control with 6144 steps instead of 16, so the volume control is
-effectively unusable. The control is still registered:
-`check_insane_volume_range()` only changes the log, and
-`snd_usb_mixer_add_control()` still runs. Severity for affected users is
-MEDIUM (broken mixer control and a warning), not a panic or data
-corruption.
-
-**Step 8.4:** Record: Benefit is real for owners of this camera and
-matches quirks already shipped in 7.3.6. Risk is very low: two lines,
-existing flag, exact ID match, maintainer applied the only submitted
-revision unchanged. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** Record: For: real probe warning, unusable mic volume
-granularity, existing tested quirk mechanism, two-line device ID, clean
-fit on 7.3.6, maintainer applied it, same class as the C200 quirk
-already in this tree. Against: one device, no crash or corruption, no
-separate Tested-by, no explicit stable nomination. Unresolved: stable-
-list search was blocked by the lore bot check; the patch thread itself
-contains no such discussion.
-
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. Same flag and control name as
-   existing webcam entries; maintainer applied v1 unchanged. The author
-   reported the live warning. There is no separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Quoted probe warning and a
-   6144-step Mic Capture Volume on 32e6:9221.
-3. Important issue? PASS as a hardware quirk that makes the mic volume
-   control usable. It is not a crash, deadlock, or corruption bug.
-4. Small and contained? PASS. +2 lines in one table.
-5. No new features or APIs? PASS. Reuses `QUIRK_FLAG_MIC_RES_384`.
-6. Can apply to this tree? PASS. Flag, handler, and insertion anchors
-   are in `v7.3.6`; the device ID is not.
-
-**Step 9.3:** Record: Hardware quirk for a broken USB audio descriptor.
-That category is appropriate for stable.
-
-**Step 9.4:** This 7.3.6 tree already implements the 384-step mic
-workaround and warns on this exact descriptor. Adding 32e6:9221 fixes
-that camera without changing any other device.
-
-## Verification
-
-- [Phase 1] Commit message tags: author SOB, Link to msgid
-  `20261201183231.34279-1-muniquefeitoz4@gmail.com`, Takashi Iwai SOB.
-  No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc: stable.
-- [Phase 2] Diff is two lines in `quirk_flags_table[]`:
-  `DEVICE_FLG(0x32e6, 0x9221, QUIRK_FLAG_MIC_RES_384)`.
-- [Phase 2] `volume_control_quirks()` (`mixer.c`) sets `cval->res = 384`
-  only for the control name `Mic Capture Volume`.
-- [Phase 2] `check_insane_volume_range()` warns when `steps > 384` for a
-  `min == 0 < max` range; 6144/1 trips it, 6144/384 does not. The
-  control is still added afterward.
-- [Phase 2] `snd_usb_init_quirk_flags_table()` matches one USB ID and
-  returns.
-- [Phase 3] `git merge-base --is-ancestor d6e6b9218ced5 v7.3.6` and
-  `52dc4b190a31d v7.3.6` both succeeded. `0x32e6` is absent from the
-  parent of the quirk commit and from tag `v7.3.6`.
-- [Phase 3] C200 quirk `658109ba39303` is in `v7.3.6` history and its
-  message describes the same warning, calls the control uselessly fine-
-  grained, and has `Cc: stable@vger.kernel.org`.
-- [Phase 4] `b4 dig -c 30a396ee7444d1` and `-a`: single v1. `-w`:
-  Kysela, Iwai, linux-sound, linux-kernel. Mbox reply from Iwai:
-  "Applied now. Thanks."
-- [Phase 4] WebFetch of lore returned 403. Stable-list curl hit an
-  Anubis challenge, so a stable-list thread was not confirmed.
-  UNVERIFIED: any stable@ discussion outside the saved patch mbox.
-- [Phase 5] Call path: `card.c` quirk init at device create;
-  `volume_control_quirks()` from `get_min_max_with_quirks()` in
-  `__build_feature_ctl()` and at `mixer.c:1549`.
-- [Phase 6] `git describe`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile:
-  7.3.6. Tag date 2026-11-23. In `v7.3.6`, HiBy FC4 (`0x32bb:0x0004`) is
-  directly followed by TTGK (`0x3302:0x17c2`), and
-  `volume_control_quirks()` already assigns `cval->res = 384`.
-- [Phase 8] Failure mode verified in code: `usb_audio_warn` plus a
-  6144-step mixer control. Not an oops.
+- **Phase 1.** Located the exact subject on `origin/master` and read
+  `git show` for `c1d6580f70951de5952cf9142829c0d2d291aa43`. The body
+  and three trailers match the submission.
+- **Phase 2.** Inspected the patch, numstat, and full local DROP and
+  stop-action bodies. Confirmed the two replacements, all return paths,
+  and the unconditional zero in the driver-facing stop action.
+- **Phase 3.** Ran line-limited blame, inspected the initial import and
+  its exact tag, checked ancestry, and searched path-limited file and
+  author history. The initial import is an ancestor of local `HEAD`. The
+  candidate is present on `origin/master`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both messages
+  from the retrieved mailbox. Direct web and raw-lore fetches failed,
+  but the mailbox supplied the complete original thread. Web searches
+  and three targeted b4 stable-list queries did not establish any
+  separate stable discussion.
+- **Phase 5.** Traced native, compat, kernel-ioctl, and release callers.
+  Read the link, hardware-free, group-validation, stop, pause, and per-
+  stream drain-completion code. Confirmed that group validation precedes
+  every STOP callback.
+- **Phase 6.** Checked `git describe`, Makefile version fields, local
+  history, ancestry, source status, and `git apply --check --verbose`.
+  The reviewed source matches `HEAD`. Initial sandbox commands failed
+  because `/tmp` had exhausted its inodes. The checkout checks succeeded
+  on retry.
+- **Phase 7.** Checked `MAINTAINERS`, PCM Kconfig and Makefile entries,
+  playback and capture file operations, and the latest 20 path-limited
+  `sound/core/` commits.
+- **Phase 8.** Compiled the relevant local functions before and after
+  applying the patch to a temporary copy. Tested `PREPARED/OPEN` and
+  `DRAINING/OPEN` linked pairs, a valid group DROP, an addressed `OPEN`
+  stream, and a driver STOP returning `-EIO`. Both failed-group cases
+  changed from `0` to `-EBADFD`. The controls passed on both versions.
+  The first test setup hit the full `/tmp` inode table and succeeded
+  with workspace-local temporary storage. **Unverified:** physical-
+  device behavior and field incidence.
+- **Phase 9.** Compared the verified behavior, test scope, diff size,
+  and apply result against the checkout’s stable rules. The decision
+  rests on the observable ioctl failure.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/core/pcm_native.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 9e79f833122b2..16de668b98756 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2760,6 +2760,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
- 	DEVICE_FLG(0x32bb, 0x0004, /* HiBy FC4 */
- 		   QUIRK_FLAG_DSD_RAW),
-+	DEVICE_FLG(0x32e6, 0x9221, /* WebCamera */
-+		   QUIRK_FLAG_MIC_RES_384),
- 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x3302, 0x39c3, /* NiceHCK Octave */
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 15b7d5cf2f4c5..aa3596d847ce6 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -2295,7 +2295,7 @@ static int snd_pcm_drain(struct snd_pcm_substream *substream,
+ static int snd_pcm_drop(struct snd_pcm_substream *substream)
+ {
+ 	struct snd_pcm_runtime *runtime;
+-	int result = 0;
++	int result;
+ 	
+ 	if (PCM_RUNTIME_CHECK(substream))
+ 		return -ENXIO;
+@@ -2310,7 +2310,7 @@ static int snd_pcm_drop(struct snd_pcm_substream *substream)
+ 	if (runtime->state == SNDRV_PCM_STATE_PAUSED)
+ 		snd_pcm_pause(substream, false);
+ 
+-	snd_pcm_stop(substream, SNDRV_PCM_STATE_SETUP);
++	result = snd_pcm_stop(substream, SNDRV_PCM_STATE_SETUP);
+ 	/* runtime->control->appl_ptr = runtime->status->hw_ptr; */
+ 
+ 	return result;
 -- 
 2.53.0
 
