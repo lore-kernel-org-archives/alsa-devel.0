@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0629A6108EF6
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8976F609BFDD
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=EEzTPlNn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHhp13ub
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=dH4PbqEp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etAbkYBC
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9496460257;
-	Mon, 21 Dec 2026 18:31:31 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9496460257
+	by alsa0.perex.cz (Postfix) with ESMTPS id EE6326030D;
+	Mon, 21 Dec 2026 18:31:50 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz EE6326030D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874301;
-	bh=dA8k0xfN9nxDUz+hcby8WLiNDSZMo0jrQ9AlRkVqVeU=;
+	s=default; t=1797874321;
+	bh=SbZw7rH7DIkVsWGUnxj/4kQom3xpwDIqUMkJ6ye7eCI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=EEzTPlNnVco8tt8k836xBobnNHU94muGjg8rFF58cegWvnz4KpyaEIPlmbWTLo+VB
-	 56p/AwXQhVqh7mZCpjU+HiX3ohC6xdBZc1OrlGXeqNeyL+vCGQ5KSw3L93Z8sJyGkF
-	 3RUvaqpXSEZ28Iq5idVGeb6yKS6Qf8F102bEoL1Y=
+	b=dH4PbqEp83wmDHPrWHsM5EL5gTCXSUyVhfTVE3Lj4Si8BXe3sOBA/h8ZCqlrD/uTZ
+	 tIUDLvE8iRptfeF2aGglXgN71oEg/g8CtjG74/2TY+Ukm0WyCQaW6DTmh3zi9CiRYE
+	 QJ2MVHPhgemB/xvWJP/Kss1XFeptRFpwatmCV3tc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 91B47F89797; Mon, 21 Dec 2026 18:26:55 +0100 (CET)
+	id 976B2F8973C; Mon, 21 Dec 2026 18:27:18 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2F526F89795;
-	Mon, 21 Dec 2026 18:26:55 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 4932FF8973E;
+	Mon, 21 Dec 2026 18:27:18 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id AA62FF89721; Mon, 21 Dec 2026 18:26:50 +0100 (CET)
+	id DD7ABF89722; Mon, 21 Dec 2026 18:27:12 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,65 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874009;
-	b=YdVSWwluHQ+S+MKXMHWkuIQ/YahS7FLsxnKDDs9HdFUwMF05DvysIA6LYwsTrvn2zu69
-	 MsbJrNOjXH4cEEl8aoWJVY5+V8EBhioGycWTX8o8wXsb2faQHVOYaagCDKehhZSlcqRFV
-	 wvMBw+9tk1c+VSKjNABZrRvktX7AxHvh1kFW7GToGJt4uYNYdjQnxwdUnkTJU60Rc/UVB
-	 x3cCD1FPRJ7X4P/uGDnwW5kEWzWqd5UxWEqlG+KAeszfq5wgeAEiunpc6G+CZ2S/dxtk7
-	 2LnIm7aYlxv2wRqbs+MRQNsFPkLTh1Jijqwc5mYYoT/f4ONoMbwbfCTzYwOVHHdUbnA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874031;
+	b=gF+HTXtYFeS8eSmEPYQAGrFDqQa42SuXC4jdvQwySq7bxP5GvHK9YWaw0IAyE1+lLT7T
+	 nreEpNipZyGWsplGBMrrSWHuEST6KaePYMPcYAEDveNqlzyHD+AWKesltA4zxuh86Gvf3
+	 m2QaEp4xdng/fq/wP3/HfuC+3fwV75wjhU/85gplE0x69mTBKT+ICNW+YdckGYvnF0C6O
+	 uQpal4ekzzCPODbpo8QCPSFqC+0IwWejcde4MzFF/ip0hZfYyF+dCkA+6xV1KL+O/Epun
+	 +41SaPUqewayqiQNTyLza3N6nUuohPjOymqW2BOQ2Odc2kVicdmPQNMb4ZY+9kwX5zQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874009;
+	c=relaxed/simple; t=1797874031;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=dA8k0xfN9nxDUz+hcby8WLiNDSZMo0jrQ9AlRkVqVeU=;
-	b=NyyqSHoQuDifPQOsf6mMefC/QwvJN791PaKg7Tx6yl60UEqab9dWXzsjpKSMPeQTCTGN
-	 7TLMAceLiWPx3yGgSWXTkFM9a/mlRZtObI8+VWvc4dDBy1fi4De+r+WQLgCfbS+PeSy1t
-	 MLY2k29Hsxgft3klTuPR5axuj2Kc9bEzl1RDOGchOz7PbvaKI+8fSQbaNyQntepW9lD37
-	 5XV6jJgZYa2UnvIM94Ncp+lgd2FA2SwOQ9D8fG5lGXC+7y3MoJ0aCKbjB0ghfZ+tBp7zE
-	 HESEs3SXMTluxfquCidGb6CVEEEH0nm9ebh1+9h6qkly7Z2EDPZ2hN7Go84Mzn/qLHA==
+	bh=SbZw7rH7DIkVsWGUnxj/4kQom3xpwDIqUMkJ6ye7eCI=;
+	b=fpmjQAKrQuvmtuMowdV9cLQl/eZM1d/xe8VFXAukQz9MvYHI04fkPoQEYWgr+t1n0gQN
+	 Qx/w1XYOy75L1PK6/J0oTRe21YbFN87qc+3YklQbSWFo7m88J6nSOBBy0xo3Pffr+oDzT
+	 PXYaOZAwqv9IUq4rd74swL1W61HUrKbiWWANRAcQUgmGUy6WgTTt5Wl76vhmNFZywtcFZ
+	 uZhG8YOHdYkTH6CLwsV2O60ZMO+IrQwxDmDXzHaF/TeYbgQ/d2mS5hs4WA3uSDfRP8zFW
+	 5NPBYdJhbF30KSocFvEtrDxHybabQjnUW0nnUAJkZDxiP7pIn/GtA66dq5i42V0dSRQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DHhp13ub;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=etAbkYBC;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id ABB47F89727
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:47 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz ABB47F89727
+	by alsa1.perex.cz (Postfix) with ESMTPS id 4237DF806F5
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:27:10 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4237DF806F5
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DHhp13ub
+ header.s=k20260515 header.b=etAbkYBC
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 79B154308A;
-	Mon, 21 Dec 2026 17:26:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64AD81F000DA;
-	Mon, 21 Dec 2026 17:26:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4BCF8622F6;
+	Mon, 21 Dec 2026 17:27:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6FC1F000DC;
+	Mon, 21 Dec 2026 17:27:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874006;
-	bh=okXTwv7cBo4v1VMN0ZWDQ0q2ssEvVAv7n89TiuHpn9s=;
+	s=k20260515; t=1797874029;
+	bh=YbwJU9M1x4z2D0qneshyQxiy4VPsdeN3biE5LVVDyNM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DHhp13ubpmrHItlV/YsoqJtrLBcRqGEo6Sj6z8e0ArzfSn5PPwUfzw3RJ7YXUIzMD
-	 IUy1ercjkvBkpMe8HNsNDLXVZb2IQxY1k6XTfCmL84CwY0qdmENL78UcYhSwpyCBdh
-	 WMTROdLIsA/GzeEADDTd2mo3lGF58r/L1pUiE1Wp4XTEeim4+/edAy2RhG79UxpqPj
-	 W7iQjHN+Ndvg0G0pppILJ3++DpfG22cg56rne58aRPbCmRNI6RNNKI6CRHp4n5mTmc
-	 NtedBavxB6a4O2X90QCj3LMpUgbXl9mDttxnpjpgFPp55TlNXaPE6DJ1hDo+utrkTZ
-	 +Ebqxz70FZCMg==
+	b=etAbkYBCIRSfEt/7uRNcmUetLoFH3vG1xCjY7OGl2MqitR3v4jhXxop9gXEJEv+qn
+	 PZxAZO/GhmyF4Mnlz1Pra+H09YWOFhy0AmmHg0Hn7w4VJVC1Izj8Frd6+BNYSMCBn0
+	 893q4o18vOw+8kN7gFGON8uu02ZA/8ppgEAMmaBWdK/DOvEXHazlYgNML7ht2i1Cyy
+	 O6yJ7cyWw+1OrGZ4uuhsz5N8wdapU7k4+X2q0l4M9ZjQskSw/LoSaHhXFDPspNfFxV
+	 fLKDuvxNm+crtRVq8DeIlOm8ItKQ0H3VJA8R0yPIOP2ldUdSBDEo0BScQC+y6JCw5h
+	 n2lByM+/nZXgA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ilya Pavlukhin <i.pavluhin@ya.ru>,
+Cc: renpanpan <renpanpan@kylinos.cn>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for CLSA0102
-Date: Mon, 21 Dec 2026 11:55:44 -0500
-Message-ID: <20261221171316.1184659-429-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Fix card name for CVT Touch
+ Device (1ff7:0f33)
+Date: Mon, 21 Dec 2026 11:55:55 -0500
+Message-ID: <20261221171316.1184659-440-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: G5PKVZ3PEWEQY57CT7M4GHTGQS2LI6WH
-X-Message-ID-Hash: G5PKVZ3PEWEQY57CT7M4GHTGQS2LI6WH
+Message-ID-Hash: 6QNMSBJYQZ7HHBOULRHAF2DDCWMI3UR3
+X-Message-ID-Hash: 6QNMSBJYQZ7HHBOULRHAF2DDCWMI3UR3
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/G5PKVZ3PEWEQY57CT7M4GHTGQS2LI6WH/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6QNMSBJYQZ7HHBOULRHAF2DDCWMI3UR3/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,339 +129,320 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Ilya Pavlukhin <i.pavluhin@ya.ru>
+From: renpanpan <renpanpan@kylinos.cn>
 
-[ Upstream commit 7cd9f9f4e1f5fdf22720e1dd13050c6de67cde9e ]
+[ Upstream commit 3a2be9a1c44c14a6836a5c551c350c1b0a147dcf ]
 
-The Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0) drives its bass speakers
-with two CS35L41 amplifiers, described by ACPI HID CLSA0102 without a
-_DSD. The node has the same layout as CLSA0100/CLSA0101: both amps in
-one node, reset on GPIO index 0 and the interrupt on a GpioInt. Unlike
-the Legion 7 there is no speaker ID GPIO, index 2 is the interrupt line.
+The CVT Touch Device (1ff7:0f33) is a USB composite device (HID + UAC
+audio). Its iProduct string "Touch Device" is generic and does not
+identify the audio function. Windows names the audio function
+"MAXHUB Speaker" from the UAC OUTPUT_TERMINAL iTerminal descriptor.
 
-The Windows driver runs the amps from an external VSPK supply
-(ExternalVspkControl, boost converter disabled), so use
-CS35L41_EXT_BOOST with the VSPK switch on GPIO1. With the internal
-boost converter enabled the amps report "Amp short error" during
-playback.
+Add a quirk entry to override the card shortname to "MAXHUB Speaker"
+with QUIRK_NO_INTERFACE to preserve normal stream and mixer creation.
 
-There is no _SUB in the ACPI node, so the firmware files are looked up
-by the codec SSID, 17aa3856.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=215632
-Assisted-by: Claude Opus 5
-Signed-off-by: Ilya Pavlukhin <i.pavluhin@ya.ru>
+Signed-off-by: renpanpan <renpanpan@kylinos.cn>
+Link: https://patch.msgid.link/20261027090913.37647-1-renpanpan@kylinos.cn
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20260920092808.17234-4-i.pavluhin@ya.ru
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking. The series is self-contained and applies cleanly
-to 7.3.6. Here is the write-up.
+**Backport `3a2be9a1c44c` to the checked-out Linux v7.3.6 tree.** ALSA
+identifies the speaker on USB device `1ff7:0f33` as “Touch Device.” The
+author tested the quirk on an MT81C and confirmed that
+`/proc/asound/cards` displayed “MAXHUB Speaker.” The patch applies
+cleanly, and a local before-and-after test confirmed that only the
+target AudioControl interface acquired the override. The compatibility
+risk is limited to configurations that identify this card by its old
+name or automatically generated ALSA ID. [Hardware test
+report](https://lore.kernel.org/linux-
+usb/20261030121740.250336-1-rppxj178543@163.com/) · [Author’s
+confirmation](https://lore.kernel.org/linux-
+usb/20261102030359.17222-1-rppxj178543@163.com/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**1.1** Record: `ALSA: hda: cs35l41:`, verb "Add support for". It
-enables a new ACPI HID (CLSA0102) for the bass-speaker amplifiers of the
-Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0).
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `ALSA: usb-audio`. Verb `Fix`. The stated intent is to
+identify the audio function of one CVT composite device. |
+| 1.2 | All trailers, in order, are `Signed-off-by: renpanpan
+<renpanpan@kylinos.cn>`, `Link:
+https://patch.msgid.link/20261027090913.37647-1-renpanpan@kylinos.cn`,
+and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
+trailers. Hardware test evidence appears separately in the discussion. |
+| 1.3 | The author reports that the device-level `iProduct` names the
+composite device “Touch Device,” while the audio output terminal
+identifies the speaker as “MAXHUB Speaker.” ALSA exposes the former as
+the card name. The message gives no affected kernel version, crash, or
+playback failure. |
+| 1.4 | The subject accurately describes the fix. The diff corrects
+identification and contains no hidden resource, locking, or error-path
+change. |
 
-**1.2** Record: tags:
-- `Link:` bugzilla 215632
-- `Assisted-by: Claude Opus 5`
-- SoB from Ilya Pavlukhin (author) and Takashi Iwai (maintainer)
-- `Link:` patch.msgid `20260920092808.17234-4`, which makes it patch 3/4
-- No Reported-by, Tested-by, Fixes or Cc: stable tags.
+### Phase 2 — Diff
 
-**1.3** Record: the symptom is that on Linux only the two tweeters work
-and the two bass speakers stay silent. The ACPI node has no `_DSD`, and
-its layout matches CLSA0100/0101 except that index 2 is the interrupt
-line, not a speaker ID GPIO. Windows runs the amps with an external VSPK
-supply. With the internal boost the amps report "Amp short error". There
-is no `_SUB`, so firmware lookup uses the codec SSID 17aa3856.
+| Step | Record: |
+|---|---|
+| 2.1 | One hunk in `sound/usb/quirks-table.h`, **21 additions and 0
+deletions**. It adds one entry to `usb_audio_ids[]`. No function
+changes. |
+| 2.2 | Before the patch, the generic AudioControl match supplies no
+product-name override. Afterward, the earlier entry matches the vendor,
+product, interface class, and interface subclass and supplies `MAXHUB
+Speaker`. The HID interface fails the class check. |
+| 2.3 | This is a hardware naming quirk. `usb_audio_make_shortname()`
+uses the supplied `product_name`. In `usb_audio_probe()`,
+`QUIRK_NO_INTERFACE` leaves `err` positive, so probe proceeds to
+`snd_usb_create_streams()` and `snd_usb_create_mixer()`. [Naming
+code](/home/sasha/linux-cve/sound/usb/card.c:615) · [Probe
+code](/home/sasha/linux-cve/sound/usb/card.c:1055) |
+| 2.4 | The change is narrowly matched and introduces no descriptor
+parsing. The shortname also feeds the longname and, by default, the ALSA
+card ID. That gives the rename a small but concrete compatibility cost.
+[Longname construction](/home/sasha/linux-cve/sound/usb/card.c:682) ·
+[Card registration](/home/sasha/linux-cve/sound/core/init.c:937) |
 
-**1.4** Record: this is hardware enablement (a new ID plus a board
-config), not a hidden bug fix. It belongs to the device-ID/quirk class.
+### Phase 3 — Git history
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the adjacent entries to Arturia commits
+`0da18c2dd1cc` and `31183edd9cb3`. Neither introduced the CVT issue. The
+`iProduct` fallback already existed in `1da177e4c3f4` (v2.6.12-rc2). The
+first release in which this particular hardware exhibited the problem is
+unknown. |
+| 3.2 | No `Fixes` target to follow. The evidence identifies a missing
+device-specific override, with no identified regression commit. |
+| 3.3 | Recent table history includes MicroBook II and PreSonus fixes.
+The neighboring upstream changes concern other devices. The candidate is
+a standalone patch. |
+| 3.4 | The path-limited author search found this one commit by
+renpanpan in upstream `sound/usb` history and none at local `HEAD`.
+`MAINTAINERS` lists Takashi Iwai, the committer and second signatory, as
+a SOUND maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:25610) |
+| 3.5 | Both the product-name override and `QUIRK_NO_INTERFACE` handling
+exist locally. The history search, clean application, and successful
+object build identified no prerequisite. |
 
-**2.1** Record: 2 files, +31/-0.
-- `cs35l41_hda_i2c.c` +3: a new `strstr` branch in
-  `cs35l41_hda_i2c_probe()` and an ACPI match entry.
-- `cs35l41_hda_property.c` +28: a new static
-  `lenovo_yoga_slim7_carbon_no_acpi()` and one table entry.
+### Phase 4 — Mailing-list evidence
 
-It is a surgical, driver-local change.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the October 27 submission by patch ID. `-a`
+found v1. A separate October 29 posting has the identical patch ID. Iwai
+accepted the patch on October 31. The retrieved submission thread
+contains no objection, requested revision, or stable nomination. [Submis
+sion](https://patch.msgid.link/20261027090913.37647-1-
+renpanpan@kylinos.cn) · [Maintainer
+reply](https://lore.kernel.org/all/87wlqxrh6n.wl-tiwai@suse.de/) |
+| 4.2 | `b4 dig -w` and the saved headers show the submission went to
+Takashi Iwai and Jaroslav Kysela, with `alsa-devel`, `linux-kernel`, and
+the author copied. Iwai personally replied. |
+| 4.3 | The author reported testing on an MT81C running Kylin V10-SP1,
+then explicitly confirmed the corrected `/proc/asound/cards` output.
+This establishes one tested system. The thread gives no broader
+affected-user count. [Test report](https://lore.kernel.org/linux-
+usb/20261030121740.250336-1-rppxj178543@163.com/) · [Observed
+result](https://lore.kernel.org/linux-
+usb/20261102030359.17222-1-rppxj178543@163.com/) |
+| 4.4 | A separate discussion considered reading `iTerminal` for
+composite devices generally. Iwai accepted the per-device fix, and the
+author deferred the general change after confirming the quirk resolved
+the issue. No companion patch is needed. [Maintainer’s
+explanation](https://lore.kernel.org/linux-usb/87bj89reo9.wl-
+tiwai@suse.de/) |
+| 4.5 | A stable-list archive search for the device ID and both
+identifying names returned no match. I found no stable-specific
+nomination or objection in the material retrieved. |
 
-**2.2** Record: before the patch, CLSA0102 does not match and the probe
-returns `-ENODEV`. After it, the probe binds, and
-`cs35l41_add_dsd_properties()` sends HID CLSA0102 (ssid NULL, so any
-SSID matches) to the new function. That function sets:
-- the index from the I2C address
-- the reset GPIO at index 0
-- `speaker_id = -ENOENT`
-- `CS35L41_EXT_BOOST`
-- GPIO1 as the VSPK switch and GPIO2 as the interrupt
+### Phase 5 — Code semantics
 
-**2.3** Record: category (h), hardware enablement. It copies
-`lenovo_legion_no_acpi()`'s CLSA0101 branch, minus the speaker-ID GPIO
-lookup.
+| Step | Record: |
+|---|---|
+| 5.1 | No function is added or modified. The affected data is the
+`usb_audio_ids[]` table included by `card.c`. [Table and driver
+registration](/home/sasha/linux-cve/sound/usb/card.c:1326) |
+| 5.2 | USB core consumes the table during interface binding and calls
+the registered `usb_audio_probe()`. Within the driver,
+`find_last_interface()` also matches against the table, and
+`get_alias_quirk()` scans it for configured aliases. |
+| 5.3 | On first card creation, `snd_usb_audio_create()` calls
+`usb_audio_make_shortname()` and `usb_audio_make_longname()`. The
+shortname helper checks the device-name preset, then the quirk product
+name, then the USB product string. This USB ID has no competing preset.
+|
+| 5.4 | The path is USB interface binding → `usb_audio_probe()` → card
+creation → card naming. Userspace can observe the result through
+`/proc/asound/cards` or `SNDRV_CTL_IOCTL_CARD_INFO` with access to the
+corresponding interface. [USB probe dispatch](/home/sasha/linux-
+cve/drivers/usb/core/driver.c:399) · [ALSA control
+result](/home/sasha/linux-cve/sound/core/control.c:889) |
+| 5.5 | The local driver already overrides ambiguous USB product names.
+For example, its name table gives two devices reporting “USB Sound
+Device” distinct card names. [Existing examples](/home/sasha/linux-
+cve/sound/usb/card.c:529) |
 
-**2.4** Record: obviously correct by comparison with the existing Legion
-handler. Code paths run only for HID CLSA0102, so the regression risk
-for other systems is nil.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The local naming fallback is present. A before-patch test using the
+reported product string returned **Touch Device** for the target
+AudioControl interface. |
+| 6.2 | `git apply --check --verbose` succeeded at line 4135 with a
+−302-line offset. No edits were needed. Kbuild compiled the patched
+local `sound/usb/card.c` into `card.o` in a temporary directory. |
+| 6.3 | Searches of local USB-audio code and path-limited history found
+no CVT or MAXHUB override. The other local `0x1ff7` entry is for product
+`0x0f81`, a webcam. |
 
-**3.1** Record: the code it extends (`lenovo_legion_no_acpi`, the prop-
-model table, the i2c probe matching) is present in 7.3.6
-(`cs35l41_hda_property.c:416-439`, `:464-465`;
-`cs35l41_hda_i2c.c:22-47`).
+### Phase 7 — Subsystem context
 
-**3.2** Record: no Fixes: tag, which is expected for enablement.
+| Step | Record: |
+|---|---|
+| 7.1 | ALSA USB audio is an **IMPORTANT** device-driver subsystem. The
+affected population for this change is one USB product. |
+| 7.2 | The last 20 local `sound/usb` commits show active maintenance,
+including mixer, synchronization, boot-quirk, and device-specific fixes
+in November 2026. |
 
-**3.3** Record: this is patch 3/4 of a series. Mainline commits:
-- 1/4 `e4f960371ffdc` ACPI: scan: Add CLSA0102 to the serial bus ignore
-  list (Rafael ack)
-- 2/4 `5a0f971766c27` platform/x86: serial-multi-instantiate: Add
-  CLSA0102
-- 3/4 `7cd9f9f4e1f5f` (this patch)
-- 4/4 `2afb053cf1e92` ALSA: hda/realtek: Add quirk for Lenovo Yoga Slim
-  7 Carbon 14ACN6
+### Phase 8 — Impact and risk
 
-All four are in v7.4-rc1 and none are in HEAD. This patch does nothing
-useful on its own:
-- Without 1/4 and 2/4 the I2C clients for both amps are never created.
-- Without 4/4 the codec never binds the amps and never clocks I2S, so
-  the amps fail with `Enable(1) failed: -110`.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is users of `1ff7:0f33` with
+`CONFIG_SND_USB_AUDIO` built in or loaded as a module. |
+| 8.2 | The naming issue occurs during ordinary card creation when the
+device supplies the reported product string. It requires no timing
+window or privileged application action. An application with ALSA
+control-device access can read the resulting name. |
+| 8.3 | **LOW severity.** The verified failure is a misleading speaker
+name during device identification. The hardware report documents the
+visible correction. It reports no loss of audio, crash, or corruption. |
+| 8.4 | **Modest benefit, low risk, favorable trade-off.** The practical
+risk is a configuration tied to the old name. With no explicit card ID
+or naming collision, ALSA derives the ID from the last word, so `Device`
+becomes `Speaker`. I found no report of an actual configuration break.
+[ID derivation](/home/sasha/linux-cve/sound/core/init.c:692) · [ID
+assignment](/home/sasha/linux-cve/sound/core/init.c:937) |
 
-**3.4** Record: the author is a first-time contributor. Takashi Iwai
-(maintainer) applied the series after Stefan Binding (Cirrus) confirmed
-it.
+### Phase 9 — Synthesis
 
-**3.5** Record: prerequisites in this tree:
-- `CS35l41_VSPK_SWITCH` and `CS35L41_EXT_BOOST` handling exist
-  (`cs35l41_hda.c:697,1716`).
-- The codec-SSID fallback for a missing `_SUB` exists
-  (`cs35l41_hda.c:1489-1491`).
-- For 4/4, `comp_generic_fixup` exists (`alc269.c:3292`) and
-  HDA_CODEC_QUIRK is used in the local table.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** observed hardware issue, confirmed correction, precise
+interface match, successful local build and tests, maintainer
+acceptance. **Against:** low severity and a possible name-based
+configuration change. **Unresolved:** first affected release, installed
+population, and prevalence of configurations using the old ID. |
+| 9.2 | Stable-rule results are below. |
+| 9.3 | The applicable exception is a **hardware-specific quirk** in an
+existing driver. The local stable rules explicitly include hardware
+quirks. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 | The tested correction and narrow match justify backporting the
+upstream patch as written to v7.3.6. |
 
-## Phase 4: Mailing list
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | Author’s hardware test,
+local object build, and before-and-after matching tests. |
+| 2. Fixes a real user-visible bug | **PASS** | The author confirmed the
+corrected speaker name in `/proc/asound/cards`. |
+| 3. Serious failure | **FAIL** | The demonstrated impact is
+identification. The hardware-quirk exception applies. |
+| 4. Small and contained | **PASS** | One table entry, one file, 21
+added lines including comments. |
+| 5. No new feature or API | **PASS** | Uses the existing product-name
+override and probe behavior. |
+| 6. Applies to the local tree | **PASS** | Clean application and
+successful compilation against this checkout. |
 
-**4.1** Record: b4 dig finds only v1 (4 patches plus cover). In the
-thread:
-- Takashi asked for Cirrus confirmation.
-- Stefan Binding replied "Looks all OK to me" and said he will send
-  firmware to linux-firmware.
-- Takashi then applied the series to sound for-next.
-- Rafael acked 1/4 and objected only to the Assisted-by tag ("Come
-  on."), not to the code.
-- Nobody NAKed it or nominated it for stable.
+### Verification
 
-**4.2** Record: the maintainers who reviewed it are Takashi Iwai (ALSA),
-Rafael Wysocki (ACPI) and Stefan Binding (Cirrus).
-
-**4.3** Record: the cover letter says it was tested on the 14ACN6 (BIOS
-H5CN42WW) with all four speakers working. Tuned firmware
-(`cs35l41-dsp1-spk-prot-17aa3856*`) is not in linux-firmware yet, so the
-driver falls back to the default spk-prot firmware. I did not fetch the
-bugzilla page.
-
-**4.4** Record: all four patches are needed together (see 3.3).
-
-**4.5** Record: no stable-list discussion found. Precedent: the similar
-per-laptop CS35L41 enablement "ALSA: hda: Add Lenovo Legion 7i 16IAX7
-17AA3874 quirk" went into both 6.12.y (`2e2a77d9fe9d1`) and 6.18.y
-(`6b3d24620ed7a`).
-
-## Phase 5: Code semantics
-
-**5.1** Record: functions touched are `cs35l41_hda_i2c_probe()` and the
-new `lenovo_yoga_slim7_carbon_no_acpi()`. The latter is reached through
-`cs35l41_add_dsd_properties()` (`property.c:576-590`).
-
-**5.2–5.4** Record: called during I2C probe of the amp clients. That
-happens at boot on this laptop only.
-
-**5.5** Record: the pattern is the same as CLSA0100/0101 at every layer
-(scan.c, SMI, cs35l41, realtek).
-
-## Phase 6: Local tree
-
-**6.1** Record: the tree is v7.3.6. The driver and all surrounding
-infrastructure exist here. CLSA0102 is absent from every layer.
-
-**6.2** Record: all four series patches pass `git apply --check` on
-7.3.6. 1/4 to 3/4 apply exactly; 4/4 applies with line offsets only.
-
-**6.3** Record: no earlier CLSA0102 support exists, and no other table
-entry for SSID 0x3856 exists in `alc269.c`.
-
-## Phase 7: Subsystem
-
-**7.1** Record: ALSA HDA side-codec driver. Peripheral criticality: one
-laptop model.
-
-**7.2** Record: actively maintained. Per-model CS35L41 entries are
-routinely backported.
-
-## Phase 8: Impact and risk
-
-**8.1** Record: affects owners of the Yoga Slim 7 Carbon 14ACN6, a 2021
-Ryzen 5000 laptop. The bugzilla report dates from 2022.
-
-**8.2** Record: no trigger is involved. On every boot of that laptop,
-half the speakers don't work.
-
-**8.3** Record: failure mode is non-working hardware (bass speakers
-silent). Severity: medium for the affected users. No crash.
-
-**8.4** Record: benefit is moderate for a real user population. Risk is
-very low: the code only matches HID CLSA0102, and the realtek quirk only
-matches codec SSID 17aa:3856.
-
-## Phase 9: Synthesis
-
-**9.1** Evidence:
-- **For:**
-  - device-ID/quirk-class enablement for existing drivers
-  - tiny and isolated, cannot affect other machines
-  - tested on the hardware and confirmed by the Cirrus maintainer
-  - the whole series applies cleanly to 7.3.6
-  - same-type precedent shipped in 6.12.y and 6.18.y
-- **Against:**
-  - useless without its three siblings
-  - adds a new (small) board-config function, not just a table line
-  - tuned firmware not yet in linux-firmware (default firmware fallback
-    works)
-
-**9.2** Stable rules checklist:
-1. Obviously correct and tested: PASS (hardware-tested, Cirrus OK,
-   mirrors the CLSA0101 path)
-2. Fixes a real bug that affects users: PASS (silent bass speakers,
-   bugzilla 215632)
-3. Important issue: FAIL on its own (no crash or corruption), but
-   covered by the hardware-enablement exception
-4. Small and contained: PASS (+31 lines; series is +61)
-5. No new features or APIs: PASS (new HID for an existing driver, no
-   user API)
-6. Applies to the local tree: PASS (all four apply)
-
-**9.3** Exception category: new device ID plus hardware quirk for an
-existing driver.
-
-**9.4** Decision: backport as part of the full 4-patch series. 1/4
-(`e4f960371ffdc`), 2/4 (`5a0f971766c27`) and 4/4 (`2afb053cf1e92`) must
-go with it. Taking this patch alone would add a match that never
-produces working audio.
-
-## Verification
-
-- [Phase 1] Read the full commit message. It is patch -4 of msgid
-  `20260920092808.17234`, with no Reported-by or Tested-by.
-- [Phase 2] Read the diff: +3 lines in i2c.c, +28 in property.c, all
-  keyed on "CLSA0102".
-- [Phase 3] `git log --grep CLSA0102 origin/master`: found the 4-commit
-  series. `merge-base --is-ancestor`: all four are in v7.4-rc1 and none
-  are in HEAD.
-- [Phase 3] grep in 7.3.6: CLSA0100/0101 exist in scan.c:1765, serial-
-  multi-instantiate.c:427 and the cs35l41 files. CLSA0102 is absent
-  everywhere.
-- [Phase 3] `cs35l41_hda.c:1489-1491`: the codec-SSID fallback for a
-  missing `_SUB` is present. `CS35l41_VSPK_SWITCH` and EXT_BOOST
-  handling are present.
-- [Phase 4] `b4 dig -a`: only v1 exists. I saved the thread mbox and
-  read the cover letter, Rafael's ack, Takashi's request, Stefan
-  Binding's OK, and Takashi's "applied to for-next".
-- [Phase 4] Precedent: `git log stable/linux-6.12.y` and
-  `stable/linux-6.18.y` contain the Legion 7i 17AA3874 quirk backport.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds for all
-  four series patches; 4/4 needs only offsets.
-- [Phase 6] grep `alc269.c` for 0x3856: no existing entry, so no
-  collision.
-- UNVERIFIED: I did not open the bugzilla 215632 page, so I can't say
-  how many users are affected.
-- UNVERIFIED: no build or boot test of the series on 7.3.6.
-
-This is per-laptop hardware enablement in the device-ID/quirk class,
-with no effect on other systems. It is worth taking for 7.3.y only
-together with the other three CLSA0102 patches.
+- **Phase 1.** Located the exact subject on `origin/master`. `git show`
+  verified the author, committer, full body, trailers, and diff against
+  the supplied candidate.
+- **Phase 2.** Inspected the one-hunk patch with `git show --numstat
+  --patch`. Read the match flags, shortname precedence, longname
+  construction, and stream/mixer branch.
+- **Phase 3.** Ran line-limited blame on the insertion site, naming
+  helper, and probe branch. Read the original `iProduct` fallback and
+  its Makefile version. Checked path-limited file, function, and author
+  history, `MAINTAINERS`, and ancestry of the existing naming and probe
+  code.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the two-
+  message submission thread and the related Linux USB discussion.
+  Compared both posted diffs with the commit using `git patch-id
+  --stable`. All three yielded
+  `844ac64bc4018eed877b09d82b2a99f80c8fd17d`. Direct web access failed,
+  but b4/liblore retrieved the messages. The stable-list query returned
+  no match, and a control query returned results.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace USB matching and probe dispatch, ALSA card
+  creation and registration, proc output, the control ioctl, and
+  comparable naming overrides.
+- **Phase 6.** Verified `HEAD` using `git describe`, the release commit,
+  and the Makefile. Searched for competing fixes, dry-applied the patch,
+  and built the affected object from a patched temporary copy. A host-
+  side harness exercised the local USB match routines, driver table, and
+  shortname helper with synthetic descriptors. All five cases passed
+  before and after patching. Only target AudioControl acquired the
+  override. Target HID and AudioStreaming had no direct table match, and
+  changing either vendor or product retained generic naming.
+- **Phase 7.** Read the SOUND maintainer entry, USB-audio Kconfig and
+  Makefile, and the 20 most recent local subsystem commits.
+- **Phase 8.** Checked default card-ID derivation and how ALSA exports
+  the shortname, longname, and ID. No target unit was attached locally.
+  Physical-device confirmation comes from the author. Local playback and
+  mixer operation on that hardware remain unverified.
+- **Phase 9.** Compared the results with the checked-out stable rules.
+  The test builds used temporary files, and the final tracked-worktree
+  check was clean.
 
 **YES**
 
- .../hda/codecs/side-codecs/cs35l41_hda_i2c.c  |  3 ++
- .../codecs/side-codecs/cs35l41_hda_property.c | 28 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
+ sound/usb/quirks-table.h | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c b/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
-index fdf406e92fca4..59b82238f2b8b 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
-@@ -23,6 +23,8 @@ static int cs35l41_hda_i2c_probe(struct i2c_client *clt)
- 		device_name = "CLSA0100";
- 	else if (strstr(dev_name(&clt->dev), "CLSA0101"))
- 		device_name = "CLSA0101";
-+	else if (strstr(dev_name(&clt->dev), "CLSA0102"))
-+		device_name = "CLSA0102";
- 	else if (strstr(dev_name(&clt->dev), "CSC3551"))
- 		device_name = "CSC3551";
- 	else
-@@ -45,6 +47,7 @@ static const struct i2c_device_id cs35l41_hda_i2c_id[] = {
- static const struct acpi_device_id cs35l41_acpi_hda_match[] = {
- 	{"CLSA0100", 0 },
- 	{"CLSA0101", 0 },
-+	{"CLSA0102", 0 },
- 	{"CSC3551", 0 },
- 	{}
- };
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-index 416d7bf3e289c..c4f2bbed07480 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-@@ -439,6 +439,33 @@ static int lenovo_legion_no_acpi(struct cs35l41_hda *cs35l41, struct device *phy
- 	return 0;
- }
+diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
+index 9f5b06ebdfc8e..e6099b431b136 100644
+--- a/sound/usb/quirks-table.h
++++ b/sound/usb/quirks-table.h
+@@ -4245,6 +4245,27 @@ QUIRK_RME_DIGIFACE(0x3fa0),
+ 	}
+ },
  
 +/*
-+ * Device CLSA0102 (Lenovo Yoga Slim 7 Carbon 14ACN6) has the same ACPI layout as CLSA010(0/1):
-+ * no _DSD, both amps in one node, reset on GPIO index 0. It has no speaker ID GPIO, the
-+ * interrupt GPIO sits at index 2. The speakers use an external VSPK supply switched by GPIO1
-+ * (the Windows driver sets ExternalVspkControl and keeps the boost converter off).
++ * CVT Touch Device (1ff7:0f33) is a USB composite device with HID + UAC
++ * audio interfaces. The device iProduct is "Touch Device" but Windows
++ * displays the audio function as "MAXHUB Speaker" (from iTerminal).
++ * Override the card shortname to match the Windows display name, while
++ * keeping normal stream/mixer creation (ifnum = QUIRK_NO_INTERFACE).
 + */
-+static int lenovo_yoga_slim7_carbon_no_acpi(struct cs35l41_hda *cs35l41, struct device *physdev,
-+					    int id, const char *hid)
 +{
-+	struct cs35l41_hw_cfg *hw_cfg = &cs35l41->hw_cfg;
++	.match_flags = USB_DEVICE_ID_MATCH_DEVICE |
++		       USB_DEVICE_ID_MATCH_INT_CLASS |
++		       USB_DEVICE_ID_MATCH_INT_SUBCLASS,
++	.idVendor = 0x1ff7,
++	.idProduct = 0x0f33,
++	.bInterfaceClass = USB_CLASS_AUDIO,
++	.bInterfaceSubClass = USB_SUBCLASS_AUDIOCONTROL,
++	.driver_info = (unsigned long) &(const struct snd_usb_audio_quirk) {
++		.product_name = "MAXHUB Speaker",
++		.ifnum = QUIRK_NO_INTERFACE,
++	}
++},
 +
-+	/* check I2C address to assign the index */
-+	cs35l41->index = id == 0x40 ? 0 : 1;
-+	cs35l41->channel_index = 0;
-+	cs35l41->reset_gpio = gpiod_get_index(physdev, NULL, 0, GPIOD_OUT_HIGH);
-+	cs35l41->speaker_id = -ENOENT;
-+	hw_cfg->spk_pos = cs35l41->index;
-+	hw_cfg->bst_type = CS35L41_EXT_BOOST;
-+	hw_cfg->gpio1.func = CS35l41_VSPK_SWITCH;
-+	hw_cfg->gpio1.valid = true;
-+	hw_cfg->gpio2.func = CS35L41_INTERRUPT;
-+	hw_cfg->gpio2.valid = true;
-+	hw_cfg->valid = true;
-+
-+	return 0;
-+}
-+
- static int missing_speaker_id_gpio2(struct cs35l41_hda *cs35l41, struct device *physdev, int id,
- 				    const char *hid)
- {
-@@ -463,6 +490,7 @@ struct cs35l41_prop_model {
- static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
- 	{ "CLSA0100", NULL, lenovo_legion_no_acpi },
- 	{ "CLSA0101", NULL, lenovo_legion_no_acpi },
-+	{ "CLSA0102", NULL, lenovo_yoga_slim7_carbon_no_acpi },
- 	{ "CSC3551", "10251826", generic_dsd_config },
- 	{ "CSC3551", "1025182C", generic_dsd_config },
- 	{ "CSC3551", "10251844", generic_dsd_config },
+ #undef QUIRK_AF16RIG_CLOCK
+ #undef QUIRK_AF16RIG
+ 
 -- 
 2.53.0
 
