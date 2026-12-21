@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2474B606CBBB
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C09606A6B9
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:57:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Fuv1zYmH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZU8vc11v
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CFOrCVXa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hnn6zFkS
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7A88A60746;
-	Mon, 21 Dec 2026 18:57:26 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7A88A60746
+	by alsa0.perex.cz (Postfix) with ESMTPS id 366E76058E;
+	Mon, 21 Dec 2026 18:57:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 366E76058E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875856;
-	bh=1u9AH0+RUW1Hor+7GZdyIm36QwcfUte93QqPyWDxIy8=;
+	s=default; t=1797875871;
+	bh=GzqOVCxKYYFmFUFrzS+AGnziSMsed6JRf8pHBw72p3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=Fuv1zYmHZzz8RF8j+hhlACFDPFQGUimGCrJ+bw9Uq3fmbqLWBl57MZe1WL8K0AorV
-	 4p4bJL5plEGkEflfLqgxnbcvOGedc50bxw33eSl0Ko7s/zBo36p1V3lWhhxQkISZEM
-	 K8VSry55IBP+0V+OCq2TneFTpT2XbmqpNvaogfnk=
+	b=CFOrCVXaZbmAOm7Cns/jGwrVvJk+WbNCZ9iKTPZxuF3NiGx5SYhOeZskB+F40NgfT
+	 aUz/H6alXFNi0+nXsQKhmf9nk3xCUQLD/KHYMf8AUKWvGiYko+CFCz7MLGJ2M/LKJs
+	 SNoM2rG9rmcpKix6brx7H8StzEsU2T/6MNTe/V30=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C19A3F89C02; Mon, 21 Dec 2026 18:44:00 +0100 (CET)
+	id DFE41F89C13; Mon, 21 Dec 2026 18:44:06 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 485EEF89C0B;
-	Mon, 21 Dec 2026 18:44:00 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id BA4EBF89C1A;
+	Mon, 21 Dec 2026 18:44:06 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 6F9B4F89BF2; Mon, 21 Dec 2026 18:43:55 +0100 (CET)
+	id B0DE2F89C0F; Mon, 21 Dec 2026 18:44:01 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875034;
-	b=dQ9jlrao58eeJU7TleSF3pBiBWW0emlzWdzp+RC9BqM1TvKQzn5Cs+Nw4ILbLN7rZzwf
-	 A7FbhavD2jvwT22iS4Xbvfgog1irKkcztvRZtv2jUkr8nMDcxFCju3ywmG7KpDWCAwtoO
-	 mpXwTnXdnG3ucmVGrySKcsLQvoqKiM75+yywqLaZ3d1F+DWWjwqy5eptbx1yF04kS49ZR
-	 BhAzNSsPU4MCGQU0GWWkQ8mOPJIpdZsNGhtCOnTERc6JUL4YdGCYR8IoJIs66DFeGpkOy
-	 jpXjezZDYU+nXo2h0R8ietZNkW4zKUjxvzdMjRLzUMqoZ5wlHJ7+3t1dEs+UwEDpg5Q==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875040;
+	b=GZvJIFl7C1xUew4Y2BdhBsTfHgtDgt8UZR7TkXShfGrg4NXE0eVC6+7EgqsXQrVeTgZM
+	 HuvyQrAPTmNgbdxUU9w+c3b8EGpZ28FqxM9FIxmVZAKGFlEOpUqJ+akmgXeGeTu6dDth4
+	 eub+aWR5+7eWTTpXP0fjXuUAeHRleeA75VhOJNZH9kqzWdT8TfDCISlQiIJ9jnU0kv0gU
+	 yv/tBkaTpDswKOKsh22ElRx8FfPDM4xz+XtmICHGmIAai5CFYyL6b7RHbPgg0796KPGnY
+	 jm5EH38Psz+zWD1HUtHV80k+ab2N++YWoJR9IJmS/VE34FNO8ICUqR3Ip2bX67xDdCg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875034;
+	c=relaxed/simple; t=1797875040;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=1u9AH0+RUW1Hor+7GZdyIm36QwcfUte93QqPyWDxIy8=;
-	b=P1vvdUs4/7IkFS7NtC8DyW2HSELXc2PBVV5I8gdtj1haWscAqiIlWyMzoSsCbG3v+wcW
-	 Qzuro9qWaYoVb5p3X49kk3orTeDlSPGTyOSu53GdYJWjX5x1gBV1gzk2GODGR46onavKL
-	 4Qbhf+/KNjI+zO76w8k+NK0jk+XSLJiFF9OrMOyYvYNr+RpETVJWocqfKUH+chLLOLDwX
-	 rEURB1uuq6J9mn1Gzr5HOrZYGUjHQGB8coS5gLG62jhs4TI3xkJ+RyS5ZsI+UUC4hIJD6
-	 1OvvnA9kp6bF4gOVXzdsFVB7ocgj2y+MnWJzIv6RMEICO8yRPO9iocG/7B+LWEexsow==
+	bh=GzqOVCxKYYFmFUFrzS+AGnziSMsed6JRf8pHBw72p3c=;
+	b=iyH8IfKPpN+EmD3Q+wVPD5DSEBk0t1RoLay1eUNSwQtRyDRH6dxKsCh5RrZzcGl1lUFM
+	 5tQmFVt/FQZbw+5hA/+vPIQuTLpSbu9mQrgZt416sSuUL4iA87+CNzzdKup9Q29LE3WsQ
+	 T9CAPq0Y6Xj7lHNKkeIAX8XhrR24ji4TcMLusGMao4glrp+87GVhnqvdh4OdUzWpZAGhQ
+	 Syoci564sZJ1t8yaEaXvldt1MjDrOngfZP4gjymdcFD1Edi1e4Ee0opa7ok2bw7z44yDs
+	 00CSZDcX1pFnOEgtlftwp39gfluA+uSWJ6b547qPps4O4fHXCiav2++tyuu6n03tQNg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ZU8vc11v;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=Hnn6zFkS;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 2BF9DF80C6E
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:43:53 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 2BF9DF80C6E
+	by alsa1.perex.cz (Postfix) with ESMTPS id 97F98F89BF6
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:43:58 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 97F98F89BF6
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ZU8vc11v
+ header.s=k20260515 header.b=Hnn6zFkS
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 30471626FA;
-	Mon, 21 Dec 2026 17:43:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C4E1F000D9;
-	Mon, 21 Dec 2026 17:43:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 16D1B45845;
+	Mon, 21 Dec 2026 17:43:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0565A1F00AC4;
+	Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875031;
-	bh=bw/POxRpEDRUpVKm7ji8PL96P3Y5rUwgIVY8EJOxYrA=;
+	s=k20260515; t=1797875037;
+	bh=NUaf2fJSdrKBexyDSHqk4tUxStxD9MR8vlAEGLK2b2A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZU8vc11vcMuD0bAql4GsNfTl3a/ULjK/4GQUo+5aOjsMqzES7SZksnfUUPEMyQD7+
-	 RXqMp20ymuSd1GYA5CVQcPfGXmMHte3X3gGSXMJMhLmxVE9ThCPAmDm6uydP+ft+Z2
-	 ZY1YRfBUoBOIjQMHMwPCsZlJ4vly2R8S51BDSTZy6IhghChEWrgQmp6pqwJ9FvwYlF
-	 +65AxH5javP5Md8M8TWqQIwuUayAWn9hkCvolQGZ6PWdG/9+2s67ULcTQ+fmC43d+L
-	 XGhTe/CsU17oLkJrd7qVBxQLhvn58cBL+LcEJTWJMhBse7cDW7xwXIXpaEaTSMO79/
-	 MH0NZLRjHlemQ==
+	b=Hnn6zFkSX18g565uoAEVOn7XxxcNdP8VOPraPmFMinBuny8JZFi4TFk0h0RMW75IQ
+	 vH33br+qlH+EnFeUGbSg0pJR94EOvtvfFQ0EoC/yGGIPp0SjjbQMEi2j8xxKJTHeSQ
+	 Oxi53KVAExdgyUeQXTZFFTYwd/w7zW7BSJv08qbQiAcg3RqpnRsDbvtnNFUfrWdRCZ
+	 CR5Rlia6MsEMk4HN9+4DSYpbGRZU6tNG09YiSWQXui3IodlH67FjkouUKUx8NOjwWA
+	 tgYRpzUMfdhmhaUqZoHR+scMXGuArU1iOgSieLDfRUJUZw+i12X+e+0xPaGkoVJP+O
+	 kk+KNcRtMlfuw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nazmi Maizan <nazmi.maizan1@gmail.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Fix speakers on COLORFUL
- L1 Plus
-Date: Mon, 21 Dec 2026 12:05:17 -0500
-Message-ID: <20261221171316.1184659-1002-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for HP
+ OmniBook 7 14-hg0xxx
+Date: Mon, 21 Dec 2026 12:05:20 -0500
+Message-ID: <20261221171316.1184659-1005-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,10 +106,9 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: KQJSAEWR34GEEVREMVWLZMQDP4RRGXHD
-X-Message-ID-Hash: KQJSAEWR34GEEVREMVWLZMQDP4RRGXHD
+Message-ID-Hash: NPWU7IASXKLN3MXI3IJFMV2Q7IKVCTUN
+X-Message-ID-Hash: NPWU7IASXKLN3MXI3IJFMV2Q7IKVCTUN
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/KQJSAEWR34GEEVREMVWLZMQDP4RRGXHD/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/NPWU7IASXKLN3MXI3IJFMV2Q7IKVCTUN/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,188 +128,246 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Nazmi Maizan <nazmi.maizan1@gmail.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit ecefaa2dc097e07c51231e6831c406d1fdb17557 ]
+[ Upstream commit 85ef6509bfc1eb41743ea333bf6854b2eed2f9be ]
 
-The COLORFUL L1 Plus (Rimbook L1 Plus) with an ALC233 codec has silent
-built-in speakers. Its firmware marks pin 0x1b as unused (0x411111f0),
-although it is connected to the speakers.
+The HP OmniBook 7 14-hg0xxx (SSID 103C8F07) uses two CS35L41
+amplifiers connected via I2C. The left speaker works, but the right
+speaker is silent because the cs35l41-hda driver fails to probe with
+-EINVAL:
 
-Retasking pin 0x1b to an internal speaker (0x90170110) restores audible
-output. I tested this pin-only correction with the early HDA firmware
-patch loader on Fedora and confirmed that it still worked after reboot.
+  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: Failed property cirrus,dev-index: -22
+  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: error -EINVAL: Platform not supported
+  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: probe with driver cs35l41-hda failed with error -22
 
-Add the subsystem ID 2782:a248 to the quirk table and reuse
-ALC233_FIXUP_MEDION_MTL_SPK, which applies the same pin correction.
+Add the missing SSID entry to the CS35L41 configuration and property
+tables, using the generic DSD configuration and the same parameters as
+other HP laptops (e.g. 103C8CDE). This allows both amplifiers to probe
+and restores the right speaker.
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222155
-Signed-off-by: Nazmi Maizan <nazmi.maizan1@gmail.com>
-Link: https://patch.msgid.link/20261020162323.23202-1-nazmi.maizan1@gmail.com
+Tested on HP OmniBook 7 14-hg0xxx (SSID 103C8F07).
+
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222124
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261016130219.690074-1-zhangheng@kylinos.cn
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It is a one-line hardware quirk:
-it adds the COLORFUL L1 Plus (subsystem ID 2782:a248) to the Realtek
-quirk table and reuses an existing fixup. That fixup is already in this
-tree, and the patch applies cleanly.
+## Verdict for 7.3.6: YES
 
-## Phase 1: Commit message
-- **1.1** Record: subsystem is `ALSA: hda/realtek`; the verb is "Fix";
-  the intent is to make the built-in speakers work on the COLORFUL L1
-  Plus (ALC233 codec).
-- **1.2** Record: the tags are a `Link:` to bugzilla.kernel.org #222155
-  (user bug report), the author's `Signed-off-by:` (Nazmi Maizan), a
-  `Link:` to the patch msgid, and a `Signed-off-by:` from Takashi Iwai,
-  the ALSA maintainer. There is no `Fixes:` tag and no `Cc: stable`,
-  which is expected for these candidates.
-- **1.3** Record: the built-in speakers make no sound because the
-  firmware marks pin 0x1b as unused (0x411111f0) even though the
-  speakers are wired to it. Retasking the pin to 0x90170110 (internal
-  speaker) restores sound. The author tested this pin-only change with
-  the early HDA firmware patch loader on Fedora, and it kept working
-  after reboot.
-- **1.4** Record: nothing is hidden. This is an explicit hardware quirk
-  for a laptop whose speakers are silent.
+This adds a quirk-table entry so a specific laptop's second speaker
+amplifier can probe. That falls under the stable exception for hardware
+quirks and IDs. Two cautions for the backport: it does not apply cleanly
+here, and a later upstream commit corrects one value in the line it
+adds.
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `sound/hda/codecs/realtek/alc269.c`, +1/-0.
-  The only change is a new entry in `alc269_fixup_tbl[]`. Surgical.
-- **2.2** Record: before the change, a codec with SSID 2782:a248 matched
-  no quirk and pin 0x1b stayed unused, so there was no speaker output.
-  After it, the table matches and `ALC233_FIXUP_MEDION_MTL_SPK` sets pin
-  0x1b to 0x90170110.
-- **2.3** Record: category (h), hardware workaround. It is a quirk table
-  entry and a BIOS pin-config override.
-- **2.4** Record: obviously correct. It only fires for this exact
-  subsystem ID. The reused fixup is a pure `HDA_FIXUP_PINS` with no
-  chain, and other machines already use it. Regression risk is close to
-  zero.
+### Phase 1: Commit message
+- **1.1 Subject.** Subsystem "ALSA: hda: cs35l41". Verb "Add support".
+  It enables a machine whose firmware lookup data (SSID) is missing from
+  the driver's tables. **Record:** quirk/ID addition for HP OmniBook 7
+  14-hg0xxx (SSID 103C8F07).
+- **1.2 Tags.**
+  - Closes: bugzilla.kernel.org #222124
+  - Signed-off-by: Zhang Heng (author) and Takashi Iwai (sound
+    maintainer)
+  - Link: patch.msgid.link/20261016130219.690074-1-zhangheng@kylinos.cn
+  - None of Fixes:, Reported-by:, Tested-by: tags, Reviewed-by: or Cc:
+    stable. The body does say "Tested on HP OmniBook 7 14-hg0xxx".
+  - **Record:** a user-filed bugzilla, author-tested on the real
+    hardware, applied by the maintainer.
+- **1.3 Body.** The right speaker is silent because cs35l41-hda fails to
+  probe. The log shows "Failed property cirrus,dev-index: -22", then
+  "Platform not supported", then "probe ... failed with error -22". The
+  fix adds the SSID to the config table and the property table using
+  `generic_dsd_config`, with the same parameters as 103C8CDE.
+  **Record:** the laptop's ACPI `_DSD` lacks usable CS35L41 properties,
+  so without an override entry one amplifier never probes and half the
+  speakers produce no sound.
+- **1.4 Hidden fix?** Not hidden. This is an explicit hardware-
+  enablement quirk for broken firmware. **Record:** hardware quirk /
+  workaround category.
 
-## Phase 3: Git history
-- **3.1** Record: the fixup body comes from fe6900bd8156 (2022, in the
-  old `patch_realtek.c`). It moved to `alc269.c` in aeeb85f26c3b ("ALSA:
-  hda: Split Realtek HD-audio codec driver"). The neighbouring `0x2782,
-  0x4900 "MEDION E15443"` entry uses the same fixup.
-- **3.2** Record: there is no `Fixes:` tag. This adds hardware support;
-  it does not fix a regression.
-- **3.3** Record: recent history on the file is all independent one-line
-  quirk additions. There are no prerequisites and this is not part of a
-  series.
-- **3.4** Record: the author appears to be a first-time or occasional
-  contributor. The maintainer (Takashi Iwai) applied the patch.
-- **3.5** Record: the only dependency is the
-  `ALC233_FIXUP_MEDION_MTL_SPK` enum and its fixup, both present here
-  (`alc269.c:4415`, `alc269.c:7099`). The patch stands alone.
+### Phase 2: Diff
+- **2.1 Scope.** One file, +2 lines: one row in `cs35l41_config_table[]`
+  and one in `cs35l41_prop_model_table[]`. No code change. **Record:**
+  single-file data-only change.
+- **2.2 Flow.**
+  - Before: for SSID 103C8F07, `cs35l41_add_dsd_properties()` finds no
+    row and returns -ENOENT. The driver then falls back to
+    `cs35l41_hda_parse_acpi()`, which fails at "cirrus,dev-index"
+    (cs35l41_hda.c:1814/1906/1938).
+  - After: the lookup finds the row, `generic_dsd_config()` fills
+    `hw_cfg` from the table, and probe succeeds.
+  - The new row is only used when the SSID matches.
+  - **Record:** affects only probe on this one SSID.
+- **2.3 Mechanism.** **Record:** category h (hardware workaround / quirk
+  table entry).
+- **2.4 Quality.** The parameters are identical to existing HP 2-amp
+  INTERNAL-boost entries. No other machine can be affected because
+  matching is an exact `strcasecmp` on the SSID. **Record:** obviously
+  correct, essentially zero regression risk.
+  - One caveat: Cirrus later corrected this row's boost peak from 3900
+    to 4000 mA (mainline 2aa774d278af7, see 3.3).
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig -a` found a single revision, v1 at https://pat
-  ch.msgid.link/20261020162323.23202-1-nazmi.maizan1@gmail.com. The
-  thread has 2 messages: the patch, and Takashi's "Applied now. Thanks."
-  There were no objections or NAKs.
-- **4.2** Record: the patch went to linux-sound@vger.kernel.org and
-  tiwai@suse.com, and the maintainer applied it directly.
-- **4.3** Record: I did not fetch bugzilla #222155. The user report and
-  the author's own test are described in the commit message.
-- **4.4** Record: there is no related series.
-- **4.5** Record: no stable-specific discussion found. I did not search
-  the stable list in depth.
+### Phase 3: Git history
+- **3.1 Blame.** The `generic_dsd_config` / override infrastructure is
+  long established and present in this tree. The Realtek codec quirk for
+  this machine, `SND_PCI_QUIRK(0x103c, 0x8f07, "HP Agusta G7KX",
+  ALC287_FIXUP_CS35L41_I2C_2)` at
+  `sound/hda/codecs/realtek/alc269.c:7926`, came from 8dbbd39d0605b9
+  (2026-03-30) and is in 7.3.6. **Record:** 7.3.6 already routes this
+  laptop to cs35l41 but lacks the property override, so the bug is live
+  here.
+- **3.2 Fixes: tag.** Not applicable: there is none.
+- **3.3 Related history.** In mainline, before this commit, the file got
+  7cd9f9f4e1f5f, 12455e2b8c3ae and e72cc359a603d (which adds 103C8E60).
+  After it came fd86c06ad6147, e0f6c0c60adc7, and 2aa774d278af7
+  ("Correct Boost values for several laptops with overridden ACPI").
+  That last one changes 103C8F07's peak from 3900 to 4000 and also
+  touches 103C8CDD/8CDE/8E60. None of these are in 7.3.6. **Record:**
+  standalone; there is one follow-up correction worth noting.
+- **3.4 Author.** Zhang Heng (Kylin) is an occasional HDA quirk
+  contributor. The patch was applied by the subsystem maintainer.
+- **3.5 Dependencies.** Nothing is needed functionally. The diff context
+  includes the 103C8E60 line, which does not exist in 7.3.6. **Record:**
+  no functional prerequisites; context conflict only.
 
-## Phase 5: Code semantics
-- **5.1** Record: no functions change, only quirk table data.
-- **5.2–5.4** Record: the table is matched at codec probe through the
-  standard fixup-pick path, so it only affects machines whose codec
-  reports SSID 2782:a248.
-- **5.5** Record: the same fixup already serves two other machines
-  ("MEDION NM14LNL" 1e39:ca14 and "MEDION E15443" 2782:4900). This is
-  the normal way the subsystem handles BIOSes with broken pin configs.
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a`: one revision only (v1, 2026-10-16). Takashi Iwai
+  replied "Applied to for-next branch now." There were no objections,
+  NAKs or stable discussion.
+- **4.2** The patch went to linux-sound and was applied by the
+  maintainer.
+- **4.3** I did not fetch the bugzilla page; its contents are
+  UNVERIFIED. A lore search for 103C8F07 found linux-firmware 20260410
+  update mails that mention the SSID, so DSP firmware for this machine
+  appears to be distributed. Only the subject matched; I did not open
+  those mails.
+- **4.4** The boost-correction thread: Stefan Binding (Cirrus) posted it
+  and Takashi applied it, with no stable tag.
+- **4.5** No stable-list discussion found.
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1** Record: the file, the fixup and the table all exist in this
-  tree. The 2782:a248 entry is missing; grepping `sound/` for `0x2782,
-  0xa248` found nothing, so nothing in the tree already claims that ID.
-- **6.2** Record: `git apply --check` of upstream ecefaa2dc097e succeeds
-  ("Hunk #1 succeeded at 8561 (offset -165 lines)"). It applies cleanly.
-- **6.3** Record: ecefaa2dc097e is not an ancestor of HEAD, and no other
-  fix for this machine is present.
+### Phase 5: Code semantics
+- **5.1** No functions change; two static tables are extended.
+- **5.2** Lookup happens in `cs35l41_add_dsd_properties()`, called from
+  the cs35l41 HDA probe path (cs35l41_hda.c:1938). It runs once per
+  amplifier at device probe.
+- **5.3** `generic_dsd_config()` matches the SSID, checks the ACPI
+  companion, adds GPIO mappings if `_DSD` is absent, and fills `hw_cfg`.
+- **5.4** Reached at boot or module load on this laptop. No userspace
+  trigger is needed: it is always hit on this machine.
+- **5.5** Dozens of identical HP and ASUS rows exist. This is the
+  standard pattern, and such rows have routinely gone to stable.
 
-## Phase 7: Subsystem
-- **7.1** Record: HDA Realtek codec driver. It is a widely used driver,
-  but this change only affects one laptop model.
-- **7.2** Record: the file is very active, and almost every change is a
-  quirk addition, which stable routinely takes.
+### Phase 6: This tree (v7.3.6)
+- **6.1** The file and infrastructure exist. 103C8F07 is absent from
+  both tables, and the Realtek-side quirk is present, so the bug is
+  present here.
+- **6.2** `git apply --check` fails on context. `patch -F3` succeeds but
+  drops the rows at arbitrary positions (after 104312AF and after
+  10431EE2). That works, because lookup is a linear search over the
+  whole table, but it is sloppy. **Record:** trivial manual backport:
+  insert both rows directly after 103C8CDE.
+- **6.3** No earlier fix for this SSID exists in the tree.
 
-## Phase 8: Impact and risk
-- **8.1** Record: only COLORFUL L1 Plus (Rimbook L1 Plus) owners are
-  affected.
-- **8.2** Record: it triggers on every boot of that machine. Without the
-  quirk the speakers never work.
-- **8.3** Record: the failure is complete loss of built-in speaker
-  output. That is a real functional failure for the user, though not a
-  crash (MEDIUM–HIGH for affected users).
-- **8.4** Record: the benefit is high for affected users and the risk is
-  minimal (one line, matched by exact SSID). The trade-off is strongly
-  favourable.
+### Phase 7: Subsystem
+- **7.1** HDA side-codec driver for CS35L41 amplifiers on specific
+  laptops. **Record:** PERIPHERAL, limited to one hardware model.
+- **7.2** The tables are very actively extended, with frequent SSID
+  additions.
 
-## Phase 9: Synthesis
-- **9.1** For: this is a stable exception category (hardware quirk); it
-  fixes speakers that produce no sound on real hardware; the author
-  tested it; the maintainer applied it; it is one line; it reuses an
-  existing fixup and applies cleanly to 7.3.6. Against: nothing found.
-  Unresolved: I did not read the bugzilla report itself.
-- **9.2** Stable rules:
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS (speakers produce no sound).
-  3. Important issue: PASS (hardware is unusable; quirks are an accepted
-     exception).
-  4. Small and contained: PASS (+1 line).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (verified clean apply).
-- **9.3** Record: exception category is "hardware quirk / workaround",
-  specifically a Realtek codec quirk.
-- **9.4** Decision: YES.
+### Phase 8: Impact and risk
+- **8.1** Affects owners of the HP OmniBook 7 14-hg0xxx only.
+- **8.2** Triggers on every boot on that machine.
+- **8.3** Failure mode: one internal speaker is permanently silent.
+  **Record:** MEDIUM; a functional hardware defect, not a crash.
+- **8.4** Benefit: restores audio on a shipping laptop. Risk: about
+  zero, since it is a data-only row matched by an exact SSID.
+  **Record:** favourable.
+  - The boost peak this patch sets (3900 mA) is lower than the 4000 mA
+    Cirrus later declared correct. I have not verified what practical
+    effect a 100 mA lower peak limit has.
 
-## Verification
-- [Phase 1] Read the full upstream commit ecefaa2dc097e: one bugzilla
-  `Link:`, the maintainer's SoB, and a described user test.
-- [Phase 2] Diff: one `SND_PCI_QUIRK(0x2782, 0xa248, ...)` line added to
-  `alc269_fixup_tbl[]`.
-- [Phase 3] `git blame`: the `ALC233_FIXUP_MEDION_MTL_SPK` body (pin
-  0x1b → 0x90170110, no chain) is from fe6900bd8156 and was moved by
-  aeeb85f26c3b. It is present at `alc269.c:7099`.
-- [Phase 3] `git log -S`: the fixup is also used by "MEDION NM14LNL"
-  (e64826e5e367a) and "MEDION E15443".
-- [Phase 4] `b4 dig -a`: single v1 submission. The mbox has 2 messages,
-  the patch and Takashi Iwai's "Applied now. Thanks."
-- [Phase 6] `git describe HEAD`: v7.3.6. `git merge-base --is-ancestor`:
-  the commit is not in the tree. `git apply --check`: applies cleanly at
-  offset -165.
-- [Phase 6] grep `sound/` for 2782:a248: no existing entry.
-- UNVERIFIED: the contents of bugzilla #222155 (not fetched), and
-  whether any other machine ships with SSID 2782:a248 (0x2782 is a
-  vendor ID shared by many machines, but this exact SSID is not in the
-  tree). Neither affects the decision.
+### Phase 9: Synthesis
+- **For:**
+  - Standard hardware-quirk exception.
+  - Tested on the real hardware and applied by the maintainer.
+  - 2 data lines, and the bug is live in 7.3.6.
+- **Against:**
+  - Needs a trivial context adjustment.
+  - The boost value was later revised by 2aa774d278af7. If 2aa774d278af7
+    is also considered, its 103C8F07 hunk would need adapting for 7.3.y
+    (it also changes 103C8E60, which is absent here).
+- **Stable rules:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS (tested on the hardware) |
+| 2 | Real bug | PASS (bugzilla #222124, right speaker dead) |
+| 3 | Important | PASS (falls under the quirk exception: hardware non-
+functional) |
+| 4 | Small | PASS (+2 lines) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS with a trivial context fix |
+
+- **Exception category:** hardware quirk / workaround.
+
+### Verification
+- [Phase 6] `git describe HEAD` gives v7.3.6; Makefile is 7.3.6.
+- [Phase 6] `grep` found no 103C8F07 and no 103C8E60 in the local file;
+  103C8CDE is at lines 87 and 513.
+- [Phase 3] `git blame` on `alc269.c:7926`: the 0x8f07 CS35L41_I2C_2
+  quirk is from 8dbbd39d0605b9, an ancestor of HEAD.
+- [Phase 3] `git merge-base --is-ancestor`: none of 7cd9f9f4e1f5f,
+  12455e2b8c3ae, e72cc359a603d, fd86c06ad6147, e0f6c0c60adc7 or
+  2aa774d278af7 is in the tree.
+- [Phase 3] `git show 2aa774d278af7`: changes 103C8F07 from 3900 to 4000
+  mA. No stable tag. It is in next-20261119.
+- [Phase 3] Upstream commit 85ef6509bfc1e, first in next-20261019.
+- [Phase 2/5] Read `cs35l41_add_dsd_properties()` and
+  `generic_dsd_config()`: exact SSID `strcasecmp` match with a linear
+  scan, and the fallback to `cs35l41_hda_parse_acpi()` that gives the
+  "cirrus,dev-index" error.
+- [Phase 6] `git apply --check` fails at line 86. `patch -F3` dry run on
+  a copy succeeds, but the rows land in wrong positions.
+- [Phase 4] `b4 dig -a`: single v1. The thread mbox has only Takashi's
+  "Applied to for-next" reply.
+- [Phase 4] `b4 dig` on 2aa774d278af7: Cirrus author, applied by
+  Takashi, no stable discussion.
+- [Phase 4] `lei` search for 103C8F07: only these patches plus linux-
+  firmware 20260410 mails (subject match only, not opened).
+- UNVERIFIED: the bugzilla #222124 contents; the practical audio effect
+  of a 3900 vs 4000 mA boost peak.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 2bafd01b29d9b..91b7071006d2a 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8732,6 +8732,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x2782, 0x4900, "MEDION E15443", ALC233_FIXUP_MEDION_MTL_SPK),
- 	SND_PCI_QUIRK(0x2782, 0xa128, "Positivo N15RPE-S", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
- 	SND_PCI_QUIRK(0x2782, 0xa212, "Lunnen Ground 14", ALC269VC_FIXUP_LUNNEN_GROUND_14),
-+	SND_PCI_QUIRK(0x2782, 0xa248, "COLORFUL L1 Plus", ALC233_FIXUP_MEDION_MTL_SPK),
- 	SND_PCI_QUIRK(0x7017, 0x2014, "Star Labs StarFighter", ALC233_FIXUP_STARLABS_STARFIGHTER),
- 	SND_PCI_QUIRK(0x8086, 0x2073, "Intel NUC 8 Hades Canyon",
- 		      ALC700_FIXUP_INTEL_HADES_CANYON),
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index 5c390ffbe74c9..c50c7e6895336 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -86,6 +86,7 @@ static const struct cs35l41_config cs35l41_config_table[] = {
+ 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
+ 	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
++	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
+ 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
+ 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+ 	{ "10431463", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+@@ -543,6 +544,7 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
+ 	{ "CSC3551", "103C8CDD", generic_dsd_config },
+ 	{ "CSC3551", "103C8CDE", generic_dsd_config },
+ 	{ "CSC3551", "103C8E60", generic_dsd_config },
++	{ "CSC3551", "103C8F07", generic_dsd_config },
+ 	{ "CSC3551", "104312AF", generic_dsd_config },
+ 	{ "CSC3551", "10431433", generic_dsd_config },
+ 	{ "CSC3551", "10431463", generic_dsd_config },
 -- 
 2.53.0
 
