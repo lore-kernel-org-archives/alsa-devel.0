@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C838606A650
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:06:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C0A606A64E
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:06:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=HeLx89RL;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mSG8LfW0
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CV9gsQpC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dqn7JKxJ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id E0A9D6093A;
-	Mon, 21 Dec 2026 19:06:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz E0A9D6093A
+	by alsa0.perex.cz (Postfix) with ESMTPS id B8205605D4;
+	Mon, 21 Dec 2026 19:06:22 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B8205605D4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876376;
-	bh=4gV8HFUb7X0AbL/tdEo2E2dxKIYJN45+YiIO36e6vu4=;
+	s=default; t=1797876392;
+	bh=FidlpwfmJTHmBb8X4cD78TKNkBm7il2+6mLTsSo2+oU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=HeLx89RLoKB45eFJVbsOUVzqlxFoeRnUDstFbk1jQnmuF31y4KJKw7uCXBYM2n8Ac
-	 yJGGbzUiPSNHS5u3ECawGXuzv6IwzoeJ07Otgqv1qb8pRmr7a88NkzcX+g/a1Efhbd
-	 fTElYaAcKnBH8FpLo9NU/fDYeVsWDtQFttro6ij8=
+	b=CV9gsQpCCTk4Pmv8sbmXW6k8QCDfNbiIaIY/fMtKIv0/r0Sat7HMAQfMP9qRrPzQ8
+	 fnARi8X+fwxIgnr2k+Eg7POCsdlmAfUB3YsX+hGWAUNNXIVs1pcakaGy05kSu32EWn
+	 KofgTFI1/YgMTFGC6g7Ip7ZtE5Yb7yCIJ0fDh0GY=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BCD3DF8973E; Mon, 21 Dec 2026 18:50:25 +0100 (CET)
+	id DF167F89D69; Mon, 21 Dec 2026 18:50:34 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 95843F89D50;
-	Mon, 21 Dec 2026 18:50:24 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id BEB72F89D6B;
+	Mon, 21 Dec 2026 18:50:34 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id E0514F89D3C; Mon, 21 Dec 2026 18:50:18 +0100 (CET)
+	id 1BC73F89720; Mon, 21 Dec 2026 18:50:29 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,66 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875413;
-	b=IR4nvefGGcjt2aDx8yYEh1yo5+U3/p2w6C1LDk/zL8uUsqKGR9aMGyfs0Wfm8dNFXxDZ
-	 dGbpLnr8oTlxzd63QsmpXfya7nAWVKVxS1c1Y+YoZGbl1hWLJXIMpRX1wTUn0p3RhryiW
-	 y4ftNyr6t0pP5EJqrXsDeKe32q6Hz+QTUpczhRjec6yqsg6TDfJZdMfx3Ek8+Y5uv0chj
-	 OPki6sdynT3Zux3NlfBIC/VU7IpE97U5cXY5S1oYPt0aMkbky74rv97LSeNNiLiKR93ON
-	 RMvBY9fXGSiEkSIE5Py83BDhsqyEKoFohahDwDixUGu/qkHRwKJX+HlTZyJNTVlPAkQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875427;
+	b=qXdl6+g63hTElcrsaN1YwE4iFeomgNv3stFuw3VMq8peAARnXaAHfBf6tsfXDkOPpH+u
+	 Qv2ZHWPQIUyajD8fLzx7FeSgrkzERGGBbKYE+MPIdY6W1ZEBjWk3d3I+amy8ffxg/gzVk
+	 WsCCaNvQYsWRhpVcRSISJYLv+pmx7H5BBqAzBpn0vNqcI0YlmZ/TIcBGGmq3IQ5GQreaL
+	 2xRBJ5ZhkBkIeQzhbjypfyqxoocpfXb9WFTBrBjYN8Pr2ikG3fTvJd03tvyGttaQfCrHm
+	 EW/S2axjSP0wxxTk4KlgP3DGcaHmqbDvw+d17Znm487YtRs3Zncyk4QIWjTBXTH04Sw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875413;
+	c=relaxed/simple; t=1797875427;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=4gV8HFUb7X0AbL/tdEo2E2dxKIYJN45+YiIO36e6vu4=;
-	b=X+jeJK8QBVHQgHmV6FLX5uyQfBCp3QRo5sBQiVHGvqy/TQ7F7K4UF4fSqwll1D9A1Qo8
-	 HS4JU3IxSzH9HjWzeY7vA9SUR29u0ek2fflTpq0s8CzBXMHOoVrmSzvoF/qlgt2TLZ9kJ
-	 VSKS9AWurmSSOMqUxQ/OnJY0Flq6ZpT99gqKsjdMSTMPxdH81ykeJHfZJffyqzAZPfeRp
-	 tIaR4afwFgsHRxYwBNmphkRtigJtVHk8KvIbglFKHknMAqiDfMtiET2Ja+471S6XNs9nJ
-	 x5kGMSdbJ/v/znhM1n/8VuxgU/U2i9kaPAxCuutGif9Z/doHosiMoybHg9cUeX/+FFA==
+	bh=FidlpwfmJTHmBb8X4cD78TKNkBm7il2+6mLTsSo2+oU=;
+	b=aGxbfBOFGu5GBV1TOOpl716CDpU+5Lb6uRjgzGl4KEVvLACwA74xEYR+OW/RQqYGACzU
+	 N8tFCkOvHYgfRqkhLpZbNDixAG5UqHLt+mxRxwKZkRdJ2ooXnWW7oh2agxTBV1M1LwQ6Y
+	 Wb59bw+a6NVcLEbOo5NDr10Bpi6XBthszgH0XVUahf20XymAnVu81sxiPPVdQPcnvPjN1
+	 hcKQs1XC14seoT4Dl3UFpqMGeEsx52oFwVuEbFUA1i5J2aexgKTAfAVkD04d6jz6SwjZx
+	 YKfI+dWljfbESWlDvYZ68DTkhdoKP/OV+oU71dgzk3wciK/oZ9qxWUY/+Hw3x4hJKgQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=mSG8LfW0;
+ header.s=k20260515 header.b=dqn7JKxJ;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id BEFDEF89D16
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:50:11 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BEFDEF89D16
+	by alsa1.perex.cz (Postfix) with ESMTPS id 75C11F807CA
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:50:26 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 75C11F807CA
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=mSG8LfW0
+ header.s=k20260515 header.b=dqn7JKxJ
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8A57E4099C;
-	Mon, 21 Dec 2026 17:50:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AEE11F000DB;
-	Mon, 21 Dec 2026 17:50:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 376F045A39;
+	Mon, 21 Dec 2026 17:50:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 229D31F000DB;
+	Mon, 21 Dec 2026 17:50:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875410;
-	bh=txd6kHZx/0RqfryPFqTkWflLTG2XkpvYa2jrXkSg93A=;
+	s=k20260515; t=1797875425;
+	bh=ojbcg7XJ2c7ZeNcMY6kefWJZsHupPU+pgC0H02VXaC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mSG8LfW0okKWorAqizSn/CfS3tusVHdN1XT3LR8RZ7oYgXjNtA4Cs+aauhzIjDkXY
-	 mCUnp7wfvtjYui6zPoLwD985IIgRuSA61SDNMV4l5kQ7E+fFv3nlDF6bOY7yDNTFza
-	 LdzGfSdD7zmJEm2tNPlDLn/mXu8Q/YH0RrsXvzq/xsa0PnbwzzyX0BHKCFatBhxiU3
-	 7rdasDfinAZxTkZ+eCYup0PK1al5tUG2jwLjiVauBmihr9Cgeu5a6xlUjBWGSumAW8
-	 A9IytQSHMXVYVwKGQMzXmbqcEZENmDFTqucD6B0T0mwUXB5fp6TqequVmOdqJZgxMh
-	 PhTDKywSX/BRw==
+	b=dqn7JKxJsHAKc7Wl1jyFtQi0uDrakfjSWvwRZOSfQE56Ol26mIZXouB3LkZTJbG9P
+	 9Po97J8nzFhybifyJ0DRdGoBpabppTAlaIGg3cD5oCtAxZQCVxEeMrQKaq/Y4JxJyA
+	 GoANWwTguqKvtWEoulKBNSKU4Ho4OSwswcS/FZVvoDJow5dQzw+Lat5AsKLM2WURMO
+	 c9LIlKP4L9q/ZUFuLSEX8OxSpO42t4cor7L6uH37t5Gf2iH5hWz03pXylJhcCm6GS4
+	 psk4P0PoWBL1ChBs8fdI0eBaSOdmT6lV+Wvaya0QRcAE8ztYdtXEKz8UWBekPM5MFX
+	 A2NmnO/7Y3lhw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mikolaj Kucharski <mikolaj@kucharski.name>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Ernst Persson <ernstp@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Xiaomi REDMI
- Book 14 2025 (AMD)
-Date: Mon, 21 Dec 2026 12:08:40 -0500
-Message-ID: <20261221171316.1184659-1205-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Extend quirk for HP Pavilion
+ All-in-One 27-ca1xxx
+Date: Mon, 21 Dec 2026 12:08:48 -0500
+Message-ID: <20261221171316.1184659-1213-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,10 +106,9 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 4WJD6KYCWZE7LUS4QCHYTSK5GA2RTUOA
-X-Message-ID-Hash: 4WJD6KYCWZE7LUS4QCHYTSK5GA2RTUOA
+Message-ID-Hash: FZT42JP4FKYHAZYVQNYXMCS3QPBNBJSC
+X-Message-ID-Hash: FZT42JP4FKYHAZYVQNYXMCS3QPBNBJSC
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/4WJD6KYCWZE7LUS4QCHYTSK5GA2RTUOA/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FZT42JP4FKYHAZYVQNYXMCS3QPBNBJSC/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,330 +128,207 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Mikolaj Kucharski <mikolaj@kucharski.name>
+From: Ernst Persson <ernstp@gmail.com>
 
-[ Upstream commit e35cdd54ef7779e97e8057d30ebb432974df60f9 ]
+[ Upstream commit 8d61d55bedb7e1ee553ec3f43a9dc0feecb9da3c ]
 
-The internal digital microphones on the Xiaomi REDMI Book 14 2025 (AMD),
-board TM2422, are not detected because the BIOS exposes neither the
-_WOV method nor the AcpDmicConnected property. The ACP6x PCI driver
-creates the acp_yc_mach platform device, but acp6x_probe() returns
--ENODEV, so no capture card is registered.
+A quirk was added in commit 704de5697008 ("ALSA: hda/realtek: Add quirk
+for HP Pavilion All-in-One 27-ca1xxx")
+Also enable the quirk for the actual 89e9 model named there.
 
-Add a DMI quirk entry for this board, in the same way as for the
-related TM2423 board.
-
-DMI information:
-  sys_vendor:   XIAOMI
-  product_name: REDMI Book 14 2025(AMD)
-  board_vendor: XIAOMI
-  board_name:   TM2422
-  bios_version: RMARB4B1P0606
-
-The ACP is PCI 1022:15e2 rev 0x60, subsystem 1d72:2422.
-
-Diagnosis and patch were prepared with the help of an AI coding
-assistant (Claude Code); the change was reviewed and tested by the
-submitter.
-
-Signed-off-by: Mikolaj Kucharski <mikolaj@kucharski.name>
-Link: https://patch.msgid.link/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=216139
+Signed-off-by: Ernst Persson <ernstp@gmail.com>
+Link: https://patch.msgid.link/20261027-realtek-alc274-v1-1-c0eae15d0c55@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e35cdd54ef77` to the checked-out Linux v7.3.6 tree.** On the
-reported Xiaomi TM2422, the existing driver reaches its DMI fallback but
-finds no matching board, so it returns `-ENODEV` before registering the
-internal microphone. The seven-line quirk supplies the missing match. I
-verified that the reported DMI values match exactly one entry after the
-change and that the patched driver object compiles. The submitter
-performed the hardware test. [Local probe](/home/sasha/linux-
-cve/sound/soc/amd/yc/acp6x-mach.c:963) · [Original submission](https://l
-ore.kernel.org/all/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa/)
+## Analysis: 8d61d55bedb7e "ALSA: hda/realtek: Extend quirk for HP
+Pavilion All-in-One 27-ca1xxx" for the 7.3.y tree (v7.3.6)
 
-### Phase 1 — Commit message
+The patch adds one PCI subsystem ID, HP 103c:0x89e9, to two tables: the
+Realtek fixup table and the HDA controller power_save denylist. Both
+tables already hold the same quirk for the sibling board 103c:0x8a6b,
+added by 704de5697008e, which is in v7.3. This is a hardware quirk for a
+driver that already exists here, it applies cleanly, and it carries
+almost no risk.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: amd: yc`. Action `Add`. The stated
-intent is to restore internal microphone detection on the AMD REDMI Book
-14 2025 with board TM2422. |
-| 1.2 Tags | `Signed-off-by: Mikolaj Kucharski <mikolaj@kucharski.name>`
-· `Link:
-https://patch.msgid.link/awNg5lUNAYmZ2tOx@gdkpeagp.my.home.arpa` ·
-`Signed-off-by: Mark Brown <broonie@kernel.org>`. These are the complete
-commit trailers. The body attributes review and testing to the
-submitter. |
-| 1.3 Body | The submitter reports that BIOS `RMARB4B1P0606` exposes
-neither `_WOV` nor `AcpDmicConnected`. The ACP is `1022:15e2`, revision
-`0x60`, subsystem `1d72:2422`. The PCI driver creates `acp_yc_mach`, but
-machine probe returns `-ENODEV` and the capture card is missing. The
-report gives no affected kernel version or stack trace. |
-| 1.4 Hidden fix | The symptom is explicit. “Add” describes the table
-edit that repairs a user-visible failure. |
+### Phase 1: Commit message
+- **1.1 Subject.** Subsystem `ALSA: hda/realtek`, verb "Extend". It
+  enables an existing quirk for one more HP All-in-One board.
+- **1.2 Tags.** Link to bugzilla.kernel.org #216139. Signed-off-by Ernst
+  Persson, the author. Link to the patch msgid. Signed-off-by Takashi
+  Iwai, the ALSA maintainer. There is no Reported-by, Tested-by, Fixes:
+  or Cc: stable.
+- **1.3 Body.** It points to 704de5697008e, which added the quirk for
+  0x8a6b, and says the quirk should also cover "the actual 89e9 model
+  named there". In mainline, the denylist entry for 0x8a6b is already
+  labelled "HP 89E9". 704de5697008e describes the symptom on this
+  machine family: no sound from the internal speakers or the headphone
+  jack, plus clicks and pops unless power_save is disabled.
+- **1.4 Hidden fix?** No. It is openly a quirk-table addition, meant to
+  make audio work on 89e9 boards.
 
-### Phase 2 — Diff and correctness
+### Phase 2: Diff
+- **2.1 Scope.** Two files, +2/-0 lines, data tables only:
+  - `alc269_fixup_tbl[]` in `sound/hda/codecs/realtek/alc269.c`
+  - `power_save_denylist[]` in `sound/hda/controllers/intel.c`
+- **2.2 Effect.** Before the patch, a 103c:89e9 machine gets no fixup
+  and power_save stays on. After it, that machine gets
+  `ALC274_FIXUP_HP_VERBS`: COEF writes chained to
+  `ALC274_FIXUP_HP_89E9_GPIO`, which toggles GPIO to enable the amp. Its
+  controller is also forced to power_save=0.
+- **2.3 Category.** Hardware quirk (category h).
+- **2.4 Quality.** It is obviously correct: it copies the 0x8a6b entries
+  exactly. Only machines with SSID 103c:89e9 are affected, and nothing
+  else in `sound/hda/` uses 89e9.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/amd/yc/acp6x-mach.c`, one hunk,
-**+7/−0**. Only `yc_acp_quirk_table[]` changes. No function body
-changes. |
-| 2.2 Before and after | On the reported firmware, a failed `_WOV`
-lookup jumps to `check_dmi_entry`. Before the patch, the reported DMI
-values select no entry and the null-card check returns `-ENODEV`.
-Afterward, the new entry supplies `&acp6x_card` and probe reaches
-`devm_snd_soc_register_card()`. |
-| 2.3 Mechanism | A board-specific firmware workaround on the normal
-device-probe path. The existing `acp6x_card` already defines a capture-
-only `DMIC capture` link. |
-| 2.4 Quality and risk | The entry follows the adjacent TM2423 quirk and
-requires both board vendor `XIAOMI` and board name `TM2422`. `DMI_MATCH`
-uses substring matching, so a longer board identifier containing
-`TM2422` from a matching vendor could also qualify. The patch changes no
-probe logic or interfaces. |
+### Phase 3: Git history
+- **3.1 Blame.** Both 0x8a6b lines come from 704de5697008e. `git
+  describe --contains` puts that commit in next-20260722, and `merge-
+  base --is-ancestor 704de5697008e v7.3` confirms it is in v7.3.
+- **3.2 Fixes: target.** There is no Fixes: tag. The commit it builds
+  on, 704de5697008e, is in this tree.
+- **3.3 Related changes.** There are no other 89e9/ALC274 follow-ups
+  between 704de5697008e and origin/master. The patch is standalone, not
+  part of a series.
+- **3.4 Author.** This is Ernst Persson's only commit under `sound/` in
+  origin/master, so the author is most likely an affected user. The
+  maintainer applied it.
+- **3.5 Dependencies.** `ALC274_FIXUP_HP_VERBS`,
+  `ALC274_FIXUP_HP_89E9_GPIO` and `alc274_fixup_hp_89e9_amp()` are all
+  present in this tree (alc269.c:4064, 7235, 7239).
 
-The card definition, neighboring quirk, and DMI comparison are all
-present in this checkout. [Capture card](/home/sasha/linux-
-cve/sound/soc/amd/yc/acp6x-mach.c:30) · [TM2423
-entry](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:923) · [DMI
-matching implementation](/home/sasha/linux-
-cve/drivers/firmware/dmi_scan.c:847)
+### Phase 4: Mailing list
+- **4.1 Thread.** Fetched with `lei q` on msgid 20261027-realtek-
+  alc274-v1-1-c0eae15d0c55@gmail.com. There was a single v1, and Takashi
+  Iwai replied "Applied now. Thanks." 26 minutes after posting. There
+  were no objections and no further revisions.
+- **4.2 Reviewers.** The ALSA maintainer applied it directly.
+- **4.3 Bug report.** bugzilla #216139 returned HTTP 403, so I could not
+  read the reporter details.
+- **4.4 Series.** This is a single patch.
+- **4.5 Stable discussion.** None appears in the thread.
 
-### Phase 3 — Git history
+### Phase 5: Code semantics
+- **5.1 Functions.** The diff changes no functions, only two tables.
+- **5.2 Callers.** `alc269_fixup_tbl` is consumed by
+  `snd_hda_pick_fixup()` during codec probe. `power_save_denylist` is
+  consumed by `set_default_power_save()` through
+  `snd_pci_quirk_lookup()`.
+- **5.3 Callees.** `alc274_fixup_hp_89e9_amp()` toggles GPIO 0x03 with a
+  100 ms sleep on `HDA_FIXUP_ACT_INIT`.
+- **5.4 Reachability.** Both lookups run at boot and probe on the
+  matching HP hardware.
+- **5.5 Similar patterns.** This is the routine HP SSID-quirk pattern
+  seen throughout the table.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `fa991481b8b22` introduced the machine driver and its
-unmatched-DMI rejection in v5.16. `984795e76def` established the current
-failed-`_WOV` fallback in v6.13. `bc734d167ac5` added the neighboring
-RedmiBook 16 TM2423 entry. These date the mechanism and precedent. The
-first kernel on which anyone observed the TM2422 failure is unknown. |
-| 3.2 Fixes target | No `Fixes:` trailer or identified regression commit
-to follow. The issue is a missing board entry. |
-| 3.3 File history | Recent local changes include comparable quirks for
-HP, Acer, Lenovo and Xiaomi. The candidate is a standalone table
-addition. |
-| 3.4 Author | A path-limited author search found this candidate as
-Kucharski’s only matching commit under `sound/soc/amd` through the
-candidate revision. `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC
-and Mark Brown among the ASoC maintainers. |
-| 3.5 Dependencies | I checked the nearby upstream commit
-`cadc502ad7ec`, which handles `_WOV` **returning zero**. It is absent
-from local `HEAD`. The reported TM2422 firmware **omits the method**,
-and v7.3.6 already takes the DMI fallback on evaluation failure. That
-upstream change is unnecessary for this backport. |
+### Phase 6: This tree
+- **6.1 Code present.** The tree is v7.3.6, and both the 0x8a6b quirk
+  and the fixup chain are present.
+- **6.2 Applying.** `git apply --check` succeeds with only line offsets
+  (-167 and -1).
+- **6.3 Existing 89e9 entry.** None exists in this tree.
 
-### Phase 4 — Mailing list and report
+### Phase 7: Subsystem
+- **7.1 Subsystem.** HDA Realtek codec quirks, a common driver. Each
+  quirk affects only the matching hardware.
+- **7.2 Activity.** Quirk additions are frequent here and routinely go
+  to stable.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the patch by patch ID.
-It found one revision, v1, submitted November 22, 2026. The retrieved
-thread contains the submission and Mark Brown’s November 23 upstream
-application reply. It contains no requested change, objection or
-reviewer stable nomination. |
-| 4.2 Recipients | The original email went to Mark Brown and Vijendar
-Mukunda, with `linux-sound`, `linux-kernel` and `stable` copied. Brown
-replied. The thread contains no separate review or test from Mukunda. |
-| 4.3 Bug report | Kucharski supplied the hardware and firmware
-identifiers and reported reviewing and testing the change. The archive
-search found one reporting submitter and no independent hardware test. |
-| 4.4 Series | The original subject is `[PATCH]`, `b4` returned only v1,
-and Brown’s reply identifies it as `[1/1]`. No companion patch was
-found. |
-| 4.5 Stable discussion | A stable-list search for `TM2422` returned the
-same submission and reply. The stable address was in the email Cc
-header. Neither message gives a separate stable-specific technical
-assessment. |
+### Phase 8: Impact and risk
+- **8.1 Who is affected.** Owners of HP Pavilion All-in-One 27-ca1xxx
+  machines with SSID 103c:89e9.
+- **8.2 Trigger.** Every boot on that hardware.
+- **8.3 Severity.** Inferred from 704de5697008e, not checked against
+  #216139: no speaker or headphone output, and pops while power_save is
+  on. For those users this is MEDIUM-HIGH, because audio does not work
+  at all.
+- **8.4 Risk vs benefit.** Two table lines limited to one SSID, so the
+  risk is very low. The benefit is working audio on real hardware.
 
-[Original report and patch](https://lore.kernel.org/all/awNg5lUNAYmZ2tOx
-@gdkpeagp.my.home.arpa/) · [Maintainer reply](https://lore.kernel.org/al
-l/179545628055.25092.17562854443052654825.b4-ty@b4/)
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff changes static table data. Its sole local
-consumer is `acp6x_probe()`. |
-| 5.2 Callers | `acp6x_mach_driver.probe` points to `acp6x_probe()`. The
-platform bus invokes that callback when the `acp_yc_mach` device binds.
-|
-| 5.3 Callees | The probe reads `AcpDmicConnected`, evaluates `_WOV`,
-calls `dmi_first_match()`, retrieves the selected card and calls
-`devm_snd_soc_register_card()`. The added entry changes the card
-selected at the DMI step. |
-| 5.4 Call chain | `snd_acp6x_probe()` accepts PCI revision `0x60`. On
-its PDM path it registers the DMA, DMIC codec and `acp_yc_mach` platform
-devices. Machine-driver binding then evaluates the quirk. The user
-experiences the failure when trying to record, but the decision occurs
-during device probe. |
-| 5.5 Similar patterns | The local TM2423 entry uses the same board-
-vendor and board-name fields and selects the same card. I checked the
-full local table against the submitted DMI values. It yielded zero
-matches before the patch and exactly one afterward. |
-
-[PCI probe](/home/sasha/linux-cve/sound/soc/amd/yc/pci-acp6x.c:144) ·
-[Platform-device registration](/home/sasha/linux-
-cve/sound/soc/amd/yc/pci-acp6x.c:250) · [Machine-driver
-binding](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:998)
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138e`. The Makefile agrees. This checkout contains the driver,
-capture card, DMI fallback and TM2423 entry. Its AMD ASoC code has no
-TM2422 entry. |
-| 6.2 Apply and build | The upstream commit’s normal diff passed `git
-apply --check` at line 927, offset −28. The expanded 20-line context
-supplied in the question fails verbatim because it includes later
-unrelated board entries. The same expanded diff passes with `-C3`. The
-seven added lines require **no edits**. I applied the normal diff to a
-temporary source copy and compiled `acp6x-mach.o` with the checkout’s
-Kbuild. |
-| 6.3 Equivalent fixes | Searches of the local source and path-limited
-history found other Xiaomi quirks and firmware-detection fixes. Testing
-the reported identifiers against the current table confirmed that none
-covers this board. |
-
-### Phase 7 — Subsystem and maintainers
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in kernel-wide scope. This is the AMD
-Yellow Carp ASoC machine driver. The affected function is the laptop’s
-built-in microphone capture. |
-| 7.2 Activity | The most recent 20 local `sound/soc/amd` commits
-include device quirks, DMA rollback fixes and configuration fixes. The
-machine-driver file also has recent board-specific additions. |
-
-[AMD ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:1047) · [ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the reported TM2422 hardware and firmware
-with the ACP6x PCI and YC machine drivers enabled and DMI available.
-`CONFIG_SND_SOC_AMD_YC_MACH` depends on `CONFIG_SND_SOC_AMD_ACP6x` and
-ACPI. |
-| 8.2 Trigger | Ordinary device binding on the reported firmware is
-sufficient. The failure is deterministic for the supplied identifiers
-and driver path. No unprivileged action or timing race is required. |
-| 8.3 Severity | **MEDIUM**. The internal microphone capture card is
-unavailable to applications. The observed consequence is complete loss
-of that hardware function. |
-| 8.4 Benefit and risk | **High benefit for affected users, low
-regression risk.** The quirk restores the existing capture path using
-two DMI fields. The residual matching risk is the substring behavior
-described in step 2.4. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence in favor is a submitter-tested hardware
-failure, a verified local path to `-ENODEV`, a matching precedent, a
-clean standard-context apply and a successful object build. The
-limitations are one hardware report and substring-based board matching.
-The first affected kernel and behavior on other BIOS revisions remain
-unverified.
-
-**9.2 Record:** The local stable rules explicitly include hardware
-quirks among qualifying real-world fixes. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Submitter-tested, local DMI
-selection verified before and after, patched object compiled. |
-| 2. Fixes a real user bug | PASS | The reported firmware leaves the
-internal microphone without a registered capture card. |
-| 3. Important issue | PASS | Complete loss of built-in microphone
-capture on the affected board qualifies as a hardware quirk. |
-| 4. Small and contained | PASS | Seven additions in one existing driver
-table. |
-| 5. No new feature or API | PASS | Reuses the existing capture card and
-registration path. |
-| 6. Applies to the local tree | PASS | The upstream commit diff applies
-without modification to v7.3.6. |
-
-**9.3 Record:** The applicable exception is a board-specific hardware
-workaround in an existing driver.
-
-**9.4 Record:** The technical evidence supports including this commit in
-the checked-out tree. No prerequisite or source-level adjustment is
-needed.
+### Phase 9: Synthesis
+- **Evidence for:**
+  - A standard hardware-quirk addition to an existing driver.
+  - It reuses a fixup already in 7.3.
+  - It applies cleanly.
+  - The maintainer applied it.
+  - It has a bug report link.
+- **Evidence against:** none of substance. The 89e9 symptom is inferred
+  from the sibling 0x8a6b commit because the bugzilla page could not be
+  read.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS. It copies the existing entries.
+  2. Fixes a real bug: PASS. There is a bugzilla link, though its
+     contents are unverified.
+  3. Important issue: PASS, under the hardware-quirk exception (no
+     audio).
+  4. Small and contained: PASS, +2 lines.
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category:** hardware quirk / ID addition.
 
 ### Verification
+- [Phase 1] Read the commit message: two Link tags and two SoBs, no
+  Reported-by, Tested-by or Fixes:.
+- [Phase 2] Diff: one `SND_PCI_QUIRK` line in each of `alc269_fixup_tbl`
+  and `power_save_denylist`.
+- [Phase 3] `git describe HEAD` gives v7.3.6. `merge-base --is-ancestor
+  704de5697008e v7.3` gives IN-v7.3. `git log -S0x8a6b` finds only
+  704de5697008e.
+- [Phase 3] Read the fixup definitions in the tree:
+  `ALC274_FIXUP_HP_VERBS` chains to `ALC274_FIXUP_HP_89E9_GPIO`, and
+  `alc274_fixup_hp_89e9_amp()` exists.
+- [Phase 3] `git log --author="Ernst Persson" origin/master -- sound/`
+  returns only this commit. No follow-ups after 704de5697008e touch 89e9
+  or ALC274.
+- [Phase 4] `lei q` returned 3 messages: v1 only, and Takashi Iwai's
+  "Applied now. Thanks."
+- [Phase 5] `grep -rni 89e9 sound/hda/` finds no existing 0x89e9 SSID
+  entry, only the fixup names and the "HP 89E9" label.
+- [Phase 6] `git show 8d61d55bedb7e | git apply --check` succeeds with
+  offsets only.
+- UNVERIFIED: the contents of bugzilla #216139 (HTTP 403), so the exact
+  89e9 symptom and reporter count are not confirmed. The symptom is
+  inferred from the sibling commit 704de5697008e for the same machine
+  family.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject with a file-limited Git search and read
-the full commit. Confirmed the author, all three trailers, hardware
-identifiers, firmware diagnosis and submitter’s test statement. |
-| 2 | Inspected `git show --numstat`, the full hunk, card definition,
-probe, `DMI_MATCH` macro and `dmi_matches()`. Confirmed +7/−0, both
-required substrings and reuse of the capture-only card. `git diff
---check` passed. |
-| 3 | Blamed the local probe and neighboring entry, inspected the
-original driver and relevant follow-up commits, and checked ancestry
-against release boundaries and `HEAD`. Examined recent file history,
-function-related history, author history and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w` and `-m` variants. Read both
-messages in the downloaded mbox. Board, author/subsystem and stable-list
-searches through b4’s Lore client returned the same thread. Direct web
-access failed, including an HTTP 403 from Lore. The mbox supplied the
-message contents and headers. |
-| 5 | Used Git grep and source inspection to trace PCI identification,
-platform-device creation, platform binding, machine probe and ASoC
-registration. Evaluated the complete DMI tables before and after
-applying the patch to a temporary copy. |
-| 6 | Verified the tag, Makefile version, `HEAD` and working-file blob.
-Checked ordinary and extended-context apply results, compiled the
-patched object and confirmed its probe, quirk table and registration
-reference with `nm`. The checkout’s `.config` has ASoC disabled, so this
-was an explicit object build. No full audio-stack or local hardware test
-was performed. |
-| 7 | Read both applicable maintainer entries and the latest 20 path-
-limited commits for the machine-driver file and AMD ASoC subsystem. |
-| 8 | Checked Kconfig, Kbuild, the PCI revision switch, PDM device-
-registration branch and missing-card return path against the submitter’s
-report. Severity and risk are assessments of that verified scope. |
-| 9 | Read the checkout’s stable rules and verified that the candidate
-is reachable from `origin/master`. Independent hardware testing,
-population size and behavior on other BIOS revisions remain unverified
-and were not used to broaden the recommendation. |
+This is a two-line hardware quirk that extends an existing fixup,
+already in this tree, to the board's other subsystem ID. It applies
+cleanly and carries negligible regression risk.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ sound/hda/controllers/intel.c     | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 64e5620c7ceb2..2fc16cc62cb8a 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -969,6 +969,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "TM2423"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "XIAOMI"),
-+			DMI_MATCH(DMI_BOARD_NAME, "TM2422"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index ff7ca083fc4c8..1f028f628b369 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7864,6 +7864,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8a4f, "HP Victus 15-fa0xxx (MB 8A4F)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8a50, "HP Victus 15-fa0xxx (MB 8A50)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8a6b, "HP Pavilion All-in-One Desktop 27-ca1xxx", ALC274_FIXUP_HP_VERBS),
++	SND_PCI_QUIRK(0x103c, 0x89e9, "HP Pavilion All-in-One Desktop 27-ca1xxx", ALC274_FIXUP_HP_VERBS),
+ 	SND_PCI_QUIRK(0x103c, 0x8a6e, "HP EDNA 360", ALC287_FIXUP_CS35L41_I2C_4),
+ 	SND_PCI_QUIRK(0x103c, 0x8a74, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a75, "HP ProBook 450 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
+index 9686684abf2e5..66b92556b5546 100644
+--- a/sound/hda/controllers/intel.c
++++ b/sound/hda/controllers/intel.c
+@@ -2330,6 +2330,7 @@ static const struct snd_pci_quirk power_save_denylist[] = {
+ 	SND_PCI_QUIRK(0x17aa, 0x5079, "Lenovo Thinkpad E15", 0),
+ 	/* https://bugzilla.kernel.org/show_bug.cgi?id=220694 */
+ 	SND_PCI_QUIRK(0x103c, 0x8a6b, "HP 89E9", 0),
++	SND_PCI_QUIRK(0x103c, 0x89e9, "HP 89E9", 0),
+ 	{}
+ };
+ 
 -- 
 2.53.0
 
