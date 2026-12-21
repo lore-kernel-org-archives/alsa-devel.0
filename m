@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18620606A33D
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E446606AF4E
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=PWg0nHEG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7anxuhS
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fFubQY7e;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbXdxstp
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 97F87608E1;
-	Mon, 21 Dec 2026 19:03:04 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 97F87608E1
+	by alsa0.perex.cz (Postfix) with ESMTPS id 97577608EB;
+	Mon, 21 Dec 2026 19:03:24 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 97577608EB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876194;
-	bh=p0NxvEdVr+T9aBZp//II3hDTLAwFOasTp7F6QGF+TeU=;
+	s=default; t=1797876214;
+	bh=CTUylbzOk9rYOZYeVEQkx1CduxqEfqHbr4u1NNZTe3s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=PWg0nHEGkZnDIiOONOUNAKvuWA8h8dPVZlv3a8DccE8iRO4bfVfLaeBy97y/ioUWC
-	 gwgVuxLn/iSR6fXBDMWOHX+3+5srmHJ6kZvPSHG5K8fMtOiQI4WYUVftW1Z5TNNYvI
-	 A4lWvlc93skAq/pwUH/CwRahi3jG9JD5J5kmTeBA=
+	b=fFubQY7eVvv1msolTFbytbCv3WX65fS8f8OcdRaQp+VQYQ0NGnX/Z7TMmwuE7YfOo
+	 XzFAhQnfz8s0/TBHBiYojL0i8nnlhNtRNiSpB5VmBCqAPf9c3p4okl8clnAwG3Sjzh
+	 sniPWSRvX+Lbm0dMhpYFILNhiwg8ni0VM2mHL02E=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D7387F89C92; Mon, 21 Dec 2026 18:48:53 +0100 (CET)
+	id A69AEF89CA1; Mon, 21 Dec 2026 18:48:57 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4D49BF89C90;
-	Mon, 21 Dec 2026 18:48:53 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 32202F89CA3;
+	Mon, 21 Dec 2026 18:48:57 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id E4FEDF89627; Mon, 21 Dec 2026 18:48:44 +0100 (CET)
+	id C7EABF89AB0; Mon, 21 Dec 2026 18:48:51 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875323;
-	b=qmpOb6UvM/l1Sq2t/7wG8tDvM6miDOzgK/w7Z0W+5rS2h/YN6A4kT6TynVle7e/EQUvK
-	 AwuqtZx3xmiHQE+RRbnniD3Q1+5cZ/5l30430X8H/2VFTOMJ0kMmWZZZhQJfRcfqWF/iR
-	 SjCsn0zfOHWHfvghFXpVdajyUZPIMNBQFtbacBumYXNobxA1DqxzX2+KTLcrCT7QGtWNF
-	 qzH2+Cuv3/+veA8P7GrtEhtO9xZCKzII5b7cUz/0ETG6t0zWwVHyOrgaTwNXr29mcs31E
-	 rkn17lkWw0+HZVZDmCML1U+4iSxAJ9r3OgOPxBfftIq6Ad1qKB0Wh+TvgCBXkZrBaxA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875328;
+	b=pt1Au5tDKwnN+ooOh1P3mpzM3X/IO1AnL9W+c+QOvvcV6TX7SggtlPd97nmKX6/k0I9W
+	 COMruUOhUJRXb2keZiIHOI1tY5VYRnCqxrZOHacEdzQr/ULs/GwPlWSylZqK/BPM/iWRa
+	 hP8FzZtF81CH4tKgu3ABBbLe84wHTTgyIHS45fsg2Dm9St7DpkEHxksv6XZ/6MjAt2vrV
+	 aTvocFNVNtXdQRNbPA0oxjE8wtSzcL0VdRP4OHr2Mv3xlqjmQ7HMmMcMnls4OxrvIyGHy
+	 2dWZgMuHX5RG/46yJqvfind7+J3eVvfOoTeeqh5jRQuG+urUc4z9MyNH3o7l0OTu63w==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875323;
+	c=relaxed/simple; t=1797875328;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=p0NxvEdVr+T9aBZp//II3hDTLAwFOasTp7F6QGF+TeU=;
-	b=Jns8N48kRjkLF4aKp59HNQQOyZ9Gvri/3AhMzKze0X8bQ05rGkBqHVUIEov8lY3Zsf+h
-	 +nQJh7+DhqR/v2jsgYsI67RMqCmpmZqm2m48EEACCrE0F2Z0tP4JJC6d52Dz7P8VJ6IJb
-	 kQPuFLQrk1c6PhZhCswa5MGADqV7oGw4s14BRBlPlpUnL+tJUVxPYHR8JIWLmei/K7DEW
-	 tF3hTlFyvTe7W/6GDQLIQbrYgjICzkyAkuRUDhALeYVS31cdxiFFBpqx0JZgnDqQNTlcJ
-	 F+SMY87uXSAQfsOX77U8j2FgHtCShu+EQdAQ/VMkV0JUM3JIvSQaxtW5L3l0It+PEhA==
+	bh=CTUylbzOk9rYOZYeVEQkx1CduxqEfqHbr4u1NNZTe3s=;
+	b=V4xp2CaUCqkL8fbCuENx3rqd1xkoq1IhYVRTA+QR3x5knd5b8BKo6i+XAJoTPUxDAmsl
+	 B3NAG3GQPojUfNS15WzrD/kfw52xkaWXE6CD/ltKijQH7y+Mbw5q8o5qLLYr1XzP/zFfc
+	 cig0Sm0FBBBsJHH5OmGeNpqGO+6hocJ5i9t0m4mxdgMghT0Kz4bjlVVRj/N4JLjtuXrVk
+	 Cym8mmofh86d6NjQYpgKtL8mhdDeZQ3Wc9kq5TtmJ9q0jUMIlR+2sssZO3kiZWRsI/+xF
+	 nf4eGaKK5u5rinKXRD3FKTYGMMzqPKs4onqlFg0FQwR5C9AVmKdWCevULWb4/qcrJiQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=V7anxuhS;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=ZbXdxstp;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id BFF5BF805FD
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:48:41 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BFF5BF805FD
+	by alsa1.perex.cz (Postfix) with ESMTPS id 5EC58F89AA6
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:48:47 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5EC58F89AA6
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=V7anxuhS
+ header.s=k20260515 header.b=ZbXdxstp
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9265145995;
-	Mon, 21 Dec 2026 17:48:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804621F000DB;
-	Mon, 21 Dec 2026 17:48:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 72EAF627C6;
+	Mon, 21 Dec 2026 17:48:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7FC1F000D9;
+	Mon, 21 Dec 2026 17:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875320;
-	bh=3DuvlI1wRU8YtyekL3lHrTY6oYiIH00kREqDboogigc=;
+	s=k20260515; t=1797875326;
+	bh=/pyqyUvec2D2/oEEP2GIHDV83mfJVq92TBbTuX2Nhcs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V7anxuhSQde8ivYw8zqGMyK4K5iJvGmmITjfbUZYx5heM6Q5pT+NY0zbnoLy4bz+F
-	 AXWg40ZD8ydh6Cp9rlifvMOqkGpoDo3wl95bkjYttvaX3n/jIpmTtZsymJ/HBCegxk
-	 7rOo/+3FvM8fBM1+s21uUPFVAiloI3j8TCFt109VagkNNJ0ztWnPFCivJp8XIv7rOA
-	 xB3ee9yce9hMvBHM22/9Sl41P14jf1dwUfGW7pm68MXJP2aMNKWFCOhpVvZtdZMhp8
-	 ljCDgquAVe2Y+2Zyq+ybFx63vKxSC0DjDZscJpbBABvKhLNJRUxye2OS0xSYEz9DqM
-	 otXYYbOhHyI3Q==
+	b=ZbXdxstp8usC7PMFsjMtgx/6RBCKS+nhuA3nKHOnOaOybrkA087dlhhRg/hA4OhCt
+	 V8SoU4cJnVoegKsP97OwWVgx3RUmlpPw2BaTXw6Ci5KK3U4mhLFzTAipFqIlMrIcYq
+	 9YYcAP6RMjYGhtWztgGP+Pck0bKCQI2P6otE9aUUsz4DKnFQive9S4cpa91g9pNPqc
+	 wf1LbmwnCyHB1E4JJ8pzdpg4gtkEXexVSknCvUJl3ODUYqSf8Mjvj5iT/CVHl88c/0
+	 2367pK/sRh42pdDqw5wvz3ARvQBiGrA3GJJqGVzxne6X0tIg2YSLyruUFivlETdky4
+	 SAMhWKgqTuadw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
+Cc: Nicolas Chauvet <kwizart@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: opl3: Clear voice channels before
- freeing their sets
-Date: Mon, 21 Dec 2026 12:07:50 -0500
-Message-ID: <20261221171316.1184659-1155-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Add quirk for Logitech HD
+ Pro Webcam c920
+Date: Mon, 21 Dec 2026 12:07:53 -0500
+Message-ID: <20261221171316.1184659-1158-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: XJVUPWNVO6OD75IMC2KTSJSIEOPHZXE5
-X-Message-ID-Hash: XJVUPWNVO6OD75IMC2KTSJSIEOPHZXE5
+Message-ID-Hash: DXIAAYWMT5YFZJBPU2VJTFN5ACIP2OUJ
+X-Message-ID-Hash: DXIAAYWMT5YFZJBPU2VJTFN5ACIP2OUJ
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/XJVUPWNVO6OD75IMC2KTSJSIEOPHZXE5/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DXIAAYWMT5YFZJBPU2VJTFN5ACIP2OUJ/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,318 +129,209 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Nicolas Chauvet <kwizart@gmail.com>
 
-[ Upstream commit 02b1d5127f37683448ef35798b3a6310d1d38761 ]
+[ Upstream commit d602fe6d26c923b1e6193f5a96bfd7b8fbce5027 ]
 
-The card-owned OPL3 voice array survives sequencer-driver unbind, but
-its chan pointers refer to the native or OSS port's channel set. Neither
-port's private_free callback clears those pointers before freeing its set.
+Quirky device sample:
+  usb 5-2: new high-speed USB device number 2 using xhci_hcd
+  usb 5-2: New USB device found, idVendor=046d, idProduct=08e5, bcdDevice= 0.0c
+  usb 5-2: New USB device strings: Mfr=0, Product=2, SerialNumber=0
+  usb 5-2: Product: HD Pro Webcam C920
+   ...
+  uvcvideo 5-2:1.0: Found UVC 1.00 device HD Pro Webcam C920 (046d:08e5)
+  uvcvideo 5-2:1.1: Failed to set UVC probe control : -32 (exp. 26).
+  usb 5-2: current rate 16000 is different from the runtime rate 32000
+  usb 5-2: reset high-speed USB device number 2 using xhci_hcd
+  usb 5-2: current rate 16000 is different from the runtime rate 32000
+  usb 5-2: current rate 16000 is different from the runtime rate 32000
+  usb 5-2: current rate 16000 is different from the runtime rate 32000
 
-A direct NOTEON in the initial SYNTH mode can leave a voice allocated
-without a subscription. Even with fix_dur zero and no timer, unbind and
-rebind followed by direct PITCHBEND can read the old channel:
-
-  Sequencer driver unbind/rebind      Direct PITCHBEND
-  -----------------------------      ----------------
-  snd_seq_delete_kernel_client()
-    port_free()
-      free channel set
-  snd_opl3_seq_probe()
-    allocate new channel set
-                                     snd_opl3_pitch_ctrl()
-                                       snd_opl3_update_pitch()
-                                         old voice->chan is non-NULL
-                                         snd_opl3_calc_pitch()
-                                           read freed channel
-
-Clearing only note_off_check or the voice state does not protect this
-path: snd_opl3_update_pitch() tests the channel pointer itself.
-
-Key off active voices before clearing their channel pointers, delayed-
-note flags and state under voice_lock. Direct events need no
-subscription, so port deletion need not call synth_unuse() to reset the
-hardware. Merely marking a keyed-on voice off would retain hardware
-KEYON and cause a later note to miss the key-on transition. Reuse
-snd_opl3_kill_voice() before either channel set is freed.
-
-Visit higher-numbered voices first. In initial SYNTH mode, direct
-NOTEON events map channels to fixed voices without reserving them through
-the allocator: a 4-op primary can coexist with an independently keyed-on
-2-op partner at voice + 3. Killing the primary clears that partner's
-software state without keying off its register. Ascending cleanup would
-then skip the partner. Retiring the partner first guarantees its key-off
-before the primary can change its state, on both register banks.
-
-The lock also excludes a timer or pitch update already using a voice.
-Both private_free callbacks must do the cleanup because an in-flight OSS
-event can refill the shared voice array after the native port has been
-drained and freed. That event can only reference its own still-live set;
-the OSS callback's final cleanup retires that reference before freeing
-its set as well.
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Nicolas Chauvet <kwizart@gmail.com>
+Link: https://patch.msgid.link/20261016094404.13802-1-kwizart@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-2@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for v7.3.6. This is a real, long-standing use-
-after-free with an 18-line fix that applies cleanly and only runs when
-the sequencer client is torn down.
+# Should "ALSA: usb-audio: Add quirk for Logitech HD Pro Webcam c920"
+(upstream d602fe6d26c92) go into 7.3.y?
+
+**Answer: yes.** It is a two-line hardware quirk for a very common
+webcam. Two things to know before queuing it:
+
+1. **It needs a hand fix.** The trailing context line comes from the
+   Brio 100 quirk (a46d9d8ed0e85), which is not in 7.3.6. Plain `patch`
+   fails. At fuzz 3 it reports success but puts the entry at line 2526,
+   next to the Cambridge Audio entries, which is the wrong place. Either
+   put the two lines in by hand after the 0x08ca (Quickcam Fusion)
+   entry, or take a46d9d8ed0e85 first. That one is also a standalone
+   two-line quirk.
+2. **It quietly removes a delay the C920 gets today.** The quirk table
+   stops at the first match. Right now 046d:08e5 matches the Logitech-
+   wide entry and gets a 1 ms delay after each control message
+   (`QUIRK_FLAG_CTL_MSG_DELAY_1M`). The new device entry carries only
+   `QUIRK_FLAG_GET_SAMPLE_RATE`, so the C920 loses that delay. The other
+   Logitech entries in the table repeat `CTL_MSG_DELAY_1M` for this
+   reason, so this omission may be an oversight. Mainline has the same
+   behaviour and nothing has been reported against it so far.
 
 ## Phase 1: Commit message
-- **1.1** Subsystem is `ALSA: opl3`, the verb is "Clear". The intent is
-  to stop OPL3 voices from keeping pointers into a MIDI channel set
-  after that set has been freed.
-- **1.2** Tags:
-  - `Assisted-by: LLM`
-  - `Signed-off-by:` Cen Zhang (author) and Takashi Iwai (ALSA
-    maintainer)
-  - `Link:` to patch.msgid (v4, patch 2/3)
-  - No Reported-by, Tested-by, Fixes or Cc: stable.
-- **1.3** The bug: `opl3->voices[]` belongs to the card, but
-  `voices[].chan` points into the native or OSS port's channel set. The
-  two `private_free` callbacks free those sets without clearing the
-  pointers. After a sequencer-driver unbind and rebind, a direct
-  PITCHBEND goes `snd_opl3_pitch_ctrl()` → `snd_opl3_update_pitch()`,
-  which passes the `vp->chan == NULL` check and then
-  `snd_opl3_calc_pitch()` reads the freed channel. The delayed note-off
-  timer also passes the stale `vp->chan` to
-  `snd_opl3_note_off_unsafe()`.
-- **1.4** It is an explicit UAF fix, not hidden behind cleanup wording.
+- **1.1** Subsystem is `ALSA: usb-audio`. The verb is "Add quirk", so
+  this is a hardware workaround.
+- **1.2** Tags: author SoB (Nicolas Chauvet), `Link:` to patch.msgid
+  20261016094404.13802-1-kwizart@gmail.com, and an SoB from Takashi
+  Iwai, the ALSA maintainer. There are no Reported-by, Tested-by, Fixes
+  or Cc: stable tags.
+- **1.3** The log shows the C920 (046d:08e5) printing "current rate
+  16000 is different from the runtime rate 32000" again and again, with
+  a USB device reset in between. The device answers the sample-rate
+  read-back (UAC1 GET_CUR SAMPLING_FREQ) with a wrong value.
+- **1.4** Not a hidden fix. It is an openly stated device workaround.
 
 ## Phase 2: Diff
-- **2.1** 18 lines added, nothing removed, across 4 files:
-  - new `snd_opl3_clear_voices()` in `opl3_midi.c`
-  - one call each in `snd_opl3_synth_free_port()` and
-    `snd_opl3_oss_free_port()`
-  - a prototype in `opl3_voice.h`
-- **2.2** Before: the channel set was freed while `voices[].chan` still
-  pointed into it. After: under `voice_lock`, every active voice is
-  keyed off in hardware through the existing `snd_opl3_kill_voice()`,
-  and then `chan`, `note_off_check` and `state` are cleared, all before
-  the set is freed.
-- **2.3** Category is memory safety (UAF read). In SYNTH mode the timer
-  path takes a garbage `chan->number` from freed memory and uses it to
-  index `snd_opl3_oss_map[]`. The only bound is `< MAX_OPL3_VOICES` on a
-  signed int, so a negative value is possible. That corruption path is
-  theoretical; I did not demonstrate it.
-- **2.4** The fix looks correct.
-  - It walks voices in descending order. That ordering was a v4 change
-    in response to the Sashiko finding that ascending order could leave
-    a 4-op partner keyed on.
-  - The lock nesting `voice_lock` → `opl3->command` is the same as the
-    existing note-off path.
-  - Regression risk is very low. The new code only runs at port free,
-    which happens only when the sequencer client is deleted. The OSS
-    port is created at probe time and is not deleted on OSS close
-    (checked in `opl3_oss.c`), so normal playback is unaffected.
+- **2.1** `sound/usb/quirks.c`, 2 lines added, one entry in the
+  `quirk_flags_table` data table. No code changes.
+- **2.2** Before: the C920 falls through to the Logitech-wide entry, so
+  it gets `CTL_MSG_DELAY_1M`, and `set_sample_rate_v1()` does the
+  GET_CUR read-back and warns on a mismatch. After: the device entry
+  matches first, the read-back is skipped (`sound/usb/clock.c:497`), and
+  the C920 no longer gets the 1 ms delay.
+- **2.3** Category: hardware quirk. The read-back is only a check. The
+  rate is still set with SET_CUR, and errors from that are still
+  returned.
+- **2.4** About as small as a change gets. The only risk is the lost
+  delay described at the top.
 
 ## Phase 3: Git history
-- **3.1** `git blame`: both `free_port` callbacks and the `vp->chan ==
-  NULL` check come from `^1da177e4c3f41` (2.6.12) or `5b1646a8eceff0`
-  (2005). The bug has existed since the start of git history.
-- **3.2** There is no Fixes: tag to follow.
-- **3.3** This is patch 2/3 of a v4 series in mainline:
-  - `a71cef6f64115`: initialize the timer before publishing a port
-  - this patch: `02b1d5127f376`
-  - `9194d8dd4196f`: `timer_shutdown_sync()` in `seq_remove`
-
-  Each one fixes a separate lifetime bug. This patch needs neither of
-the others: `git apply --check` succeeds on v7.3.6 without patch 1.
-Patch 3 also applies cleanly here.
-- **3.4** The author is an outside contributor. The maintainer applied
-  all three patches.
-- **3.5** No prerequisites. `guard(spinlock_irqsave)` is already used in
-  this file, `snd_opl3_kill_voice()` is defined above the new function,
-  and the call sites and new function all build into `snd-opl3-synth`
-  (checked the Makefile), so no export is needed.
+- **3.1** The neighbouring entries go back to 2021 (4d4dee0aefec3, the
+  commit that introduced `quirk_flags`) and 2024 (d6e6b9218ced5). The
+  flag and the lookup code have been stable for years.
+- **3.2** No Fixes: tag. The Logitech-wide delay came from 54a2a3898f469
+  (2020): "requests like get/set frequency return as failed despite
+  actually succeeding", seen on 3 of 3 Logitech devices tried.
+- **3.3** Standalone patch, not part of a series. The 7.3.y stable
+  releases already carry similar quirk backports to this file, including
+  b732d57875d8f, a GET_SAMPLE_RATE quirk for the PreSonus AudioBox whose
+  only symptom was log noise.
+- **3.4** The author is an outside contributor. The subsystem maintainer
+  applied it.
+- **3.5** No code prerequisites. Only the context line from
+  a46d9d8ed0e85 is missing.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig`: the series went through v1 (a single patch), v2, v3
-  and v4. The applied version is the latest (v4, 2026-10-25).
-  - Takashi's reply to v1 pointed the author to the Sashiko findings.
-  - Sashiko's review of v3 found the 4-op partner key-off problem, which
-    v4 fixed.
-  - Takashi on v4: "Applied all three patches now."
-- **4.2** Sent to perex, tiwai, linux-sound and LKML.
-- **4.3** No bug report or reproducer. The bug was found by LLM-assisted
-  code analysis.
-- **4.4** Series context as in 3.3.
-- **4.5** A lore search for opl3 threads since 2026-10-01 turned up only
-  this series and its v1. I saw no stable-specific discussion and no
-  NAKs.
+- **4.1** `b4 dig -a` finds only v1. The one reply is from Takashi Iwai:
+  "Applied to for-next branch". No objections and no stable nomination.
+- **4.2** The maintainer handled it directly.
+- **4.3** No separate bug report. The commit log is the evidence.
+- **4.4** No related ALSA patches. A lore search for C920 found an
+  unrelated uvcvideo patch, "media: uvcvideo: add device entry for
+  Logitech C920 (046d:08e5)", from Nov 22–23. It found no regression
+  reports about this quirk.
+- **4.5** No discussion on the stable list found.
 
 ## Phase 5: Code semantics
-- **5.1** New function `snd_opl3_clear_voices()`, called from the two
-  `private_free` callbacks.
-- **5.2** Those callbacks run only from `port_free()` in `seq_ports.c`,
-  after `snd_use_lock_sync()` and after unsubscribe. That context can
-  sleep and holds no lock that conflicts with `voice_lock`.
-- **5.3** It calls `snd_opl3_kill_voice()`, which writes the hardware
-  KEYON register.
-- **5.4** Reachability:
-  - Setting up the bad state needs a privileged unbind/rebind of the
-    snd_seq driver, or `rmmod`/`modprobe` of `snd-opl3-synth`.
-  - After that, any user with `/dev/snd/seq` access can send a direct
-    PITCHBEND that reads the freed set.
-  - A pending fixed-duration note timer reaches the same stale pointer.
-- **5.5** I did not search other drivers for the same pattern. Within
-  opl3, the same stale pointer is reached from both the pitch path and
-  the timer path.
+- **5.1** No functions change. The new data is read by
+  `snd_usb_init_quirk_flags_table()` and checked in
+  `set_sample_rate_v1()`.
+- **5.2** The table is read once at probe, through
+  `snd_usb_audio_create()` → `snd_usb_init_quirk_flags()`. The flag is
+  only checked on the UAC1 rate-set path, which runs each time a stream
+  is configured.
+- **5.3** With the flag set, the GET_CUR read-back is skipped. Without
+  the delay flag, `snd_usb_ctl_msg_quirk()` no longer sleeps 1 ms after
+  control messages for this device.
+- **5.4** Any C920 user hits this path when they open the microphone.
+- **5.5** The same GET_SAMPLE_RATE pattern appears more than 30 times in
+  the table, including Logitech ConferenceCam Connect (0x084c) and MS
+  Lifecam.
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6 and the buggy code is present unchanged.
-- **6.2** The patch applies cleanly (`git apply --check` returns 0).
-- **6.3** No equivalent fix is already in this tree.
+## Phase 6: This tree
+- **6.1** The tree is v7.3.6. There is no 08e5 entry, and the flag, the
+  lookup and the Logitech-wide entry (line 2593) are all present.
+- **6.2** Does not apply cleanly; see point 1 at the top.
+- **6.3** No other fix for this device is in the tree.
 
 ## Phase 7: Subsystem
-The affected area is the ALSA OPL3 FM synth: a peripheral, mature
-driver. It is used by legacy ISA cards and several PCI cards (cmipci,
-ymfpci, als4000 and others), and by emulated AdLib/SB16 in VMs.
+- USB audio class driver. Its importance is driver-level, but the C920
+  is one of the most widely used webcams. The file sees frequent quirk
+  additions.
 
 ## Phase 8: Impact and risk
-- **Who is affected:** systems with an OPL3 device and the sequencer
-  driver loaded.
-- **Trigger:** needs root to rebind the driver or reload the module,
-  then an ordinary sequencer user sends an event.
-- **Failure mode:** a UAF read of freed slab memory, which KASAN would
-  flag. There is a theoretical out-of-bounds index into the voice array.
-  Severity: medium to high.
-- **Risk:** very low. 18 lines, teardown-only, and it reuses an existing
-  helper.
+- **8.1** Affects C920 (046d:08e5) owners only.
+- **8.2** Triggers every time the microphone stream is configured.
+- **8.3** Repeated warnings, and a read-back request the firmware
+  answers wrongly. Severity is low to medium. I could not confirm that
+  audio is actually broken without the patch.
+- **8.4** Small benefit for many users. Risk is very low: one data entry
+  for one device, the same as mainline. The lost 1 ms delay is the only
+  regression path.
 
 ## Phase 9: Synthesis
-**For:**
-- Real UAF present since 2.6.12.
-- Tiny, self-contained fix that applies cleanly.
-- Four review rounds, a design issue caught and fixed before merge,
-  applied by the maintainer.
-- Only touches the teardown path.
+**For:** a device quirk in an existing driver, which is an accepted
+stable exception; two lines of data; applied by the maintainer; and
+7.3.y has already taken an equivalent GET_SAMPLE_RATE-only quirk.
 
-**Against:**
-- Setting up the trigger needs root.
-- Legacy hardware.
-- No reported crash.
+**Against:** the visible symptom is mainly log noise; the patch needs a
+hand context fix; and it drops `CTL_MSG_DELAY_1M` for this device.
 
-**Stable rules:**
-1. Obviously correct: PASS (reviewed, simple logic under an existing
-   lock).
-2. Real bug: PASS (code-verified UAF).
-3. Important: PASS (memory safety).
-4. Small: PASS (+18 lines).
-5. No new features: PASS (internal helper only).
-6. Applies: PASS.
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. The author's log implies it was
+   tested on the device; there is no Tested-by tag.
+2. Fixes a real bug: PASS. The device firmware answers the rate read-
+   back wrongly.
+3. Important issue: borderline, but covered by the quirk exception.
+4. Small and contained: PASS, 2 lines.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS with a trivial context fix.
 
-No exception category applies. Patches 1/3 and 3/3 are worth considering
-on their own merits, but this one does not depend on them.
+**Exception category:** hardware quirk.
 
 ## Verification
-- [Phase 1] Read the full message of mainline commit `02b1d5127f376` in
-  origin/master. Tags as listed; no Fixes, Cc: stable or Reported-by.
-- [Phase 2] Read `snd_opl3_kill_voice`, `snd_opl3_update_pitch`,
-  `snd_opl3_pitch_ctrl`, `snd_opl3_timer_func`, `snd_opl3_calc_pitch`
-  and both `free_port` callbacks in v7.3.6. Confirmed that the stale
-  `vp->chan` is dereferenced and that `snd_midi_channel_free_set()` does
-  a `kfree`.
-- [Phase 2] Confirmed the OSS port is created only at probe time
-  (`snd_opl3_init_seq_oss`) and not deleted on OSS close.
-- [Phase 3] `git blame` attributes the code to `1da177e4c3f41` and
-  `5b1646a8eceff0` (2005).
-- [Phase 3] `git show` on `a71cef6f64115` and `9194d8dd4196f`: separate
-  fixes, no dependency from this patch on them.
-- [Phase 3] `git apply --check` on v7.3.6 succeeds for this patch and
-  for patch 3/3.
-- [Phase 3] `merge-base --is-ancestor`: the commit is in v7.4-rc1.
-- [Phase 4] `b4 dig -a`: v2, v3 and v4 found. `b4 dig -m`: read
-  Takashi's "Applied all three patches now."
-- [Phase 4] Pulled the replies with `lei`: Sashiko's v3 finding (fixed
-  by the descending loop in v4) and Takashi's v1 reply.
-- [Phase 5] `seq_ports.c` `port_free()`: `private_free` runs after
-  `use_lock` is drained and subscribers are cleared, with no conflicting
-  locks held.
-- [Phase 5] Makefile: the new function and both callers are all in `snd-
-  opl3-synth`.
-- [Phase 6] `git describe`: v7.3.6.
-- Not verified: no runtime reproduction or KASAN run, and no compile
-  test. Whether the theoretical out-of-bounds index can actually happen
-  was not tested. Neither affects the verdict, which rests on the UAF
-  read confirmed from the code.
+- [Phase 1] Read the upstream commit d602fe6d26c92: the tags are as
+  listed above.
+- [Phase 2] Read `set_sample_rate_v1()` in `clock.c`: the flag only
+  skips the read-back, and the mismatch path only logs a warning.
+- [Phase 2/5] Read `snd_usb_init_quirk_flags_table()`: it returns on the
+  first match, so the device entry replaces the Logitech-wide
+  `CTL_MSG_DELAY_1M` (local line 2593, also present in mainline).
+- [Phase 3] `git log -S`: the Logitech-wide delay came from
+  54a2a3898f469; its rationale is quoted above.
+- [Phase 3] `git log v7.3..HEAD`: b732d57875d8f, a GET_SAMPLE_RATE
+  quirk, is already in 7.3.y.
+- [Phase 4] `b4 dig -a`: v1 only. The thread mbox has Takashi's "Applied
+  to for-next branch."
+- [Phase 4] lei search on lore: no follow-up or regression report for
+  the ALSA quirk.
+- [Phase 6] `git describe HEAD` gives v7.3.6. There is no 08e5 entry,
+  and a46d9d8ed0e85 is not an ancestor of HEAD.
+- [Phase 6] `git apply --check` fails, and so do `-C1` and `patch -F2`.
+  `patch -F3` "succeeds" at line 2526, which is the wrong place.
+- [Phase 6] `an/linus-next` has no later change to the C920 entry.
+- UNVERIFIED: whether the C920 microphone actually fails without the
+  patch, or only logs warnings.
+- UNVERIFIED: whether any C920 unit needs the 1 ms control-message
+  delay.
 
 **YES**
 
- sound/drivers/opl3/opl3_midi.c  | 15 +++++++++++++++
- sound/drivers/opl3/opl3_oss.c   |  1 +
- sound/drivers/opl3/opl3_seq.c   |  1 +
- sound/drivers/opl3/opl3_voice.h |  1 +
- 4 files changed, 18 insertions(+)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/drivers/opl3/opl3_midi.c b/sound/drivers/opl3/opl3_midi.c
-index 6d3c5b5a35ffc..de611214cdac3 100644
---- a/sound/drivers/opl3/opl3_midi.c
-+++ b/sound/drivers/opl3/opl3_midi.c
-@@ -632,6 +632,21 @@ static void snd_opl3_kill_voice(struct snd_opl3 *opl3, int voice)
- 
- }
- 
-+void snd_opl3_clear_voices(struct snd_opl3 *opl3)
-+{
-+	int i;
-+
-+	guard(spinlock_irqsave)(&opl3->voice_lock);
-+	/* A 4-op primary clears its higher-numbered partner's state. */
-+	for (i = MAX_OPL3_VOICES - 1; i >= 0; i--) {
-+		if (opl3->voices[i].state > 0)
-+			snd_opl3_kill_voice(opl3, i);
-+		opl3->voices[i].chan = NULL;
-+		opl3->voices[i].note_off_check = 0;
-+		opl3->voices[i].state = SNDRV_OPL3_ST_OFF;
-+	}
-+}
-+
- /*
-  * Release a note in response to a midi note off.
-  */
-diff --git a/sound/drivers/opl3/opl3_oss.c b/sound/drivers/opl3/opl3_oss.c
-index 6d39b2b77b80c..1f01d27955fe9 100644
---- a/sound/drivers/opl3/opl3_oss.c
-+++ b/sound/drivers/opl3/opl3_oss.c
-@@ -41,6 +41,7 @@ static void snd_opl3_oss_free_port(void *private_data)
- {
- 	struct snd_opl3 *opl3 = private_data;
- 
-+	snd_opl3_clear_voices(opl3);
- 	snd_midi_channel_free_set(opl3->oss_chset);
- }
- 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index 99d53dd1a36ea..1004a7df1b8cf 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -152,6 +152,7 @@ static void snd_opl3_synth_free_port(void *private_data)
- {
- 	struct snd_opl3 *opl3 = private_data;
- 
-+	snd_opl3_clear_voices(opl3);
- 	snd_midi_channel_free_set(opl3->chset);
- }
- 
-diff --git a/sound/drivers/opl3/opl3_voice.h b/sound/drivers/opl3/opl3_voice.h
-index be9ccca2d9523..aa81512d23c9a 100644
---- a/sound/drivers/opl3/opl3_voice.h
-+++ b/sound/drivers/opl3/opl3_voice.h
-@@ -13,6 +13,7 @@ int snd_opl3_synth_use_inc(struct snd_opl3 * opl3);
- void snd_opl3_synth_use_dec(struct snd_opl3 * opl3);
- int snd_opl3_synth_setup(struct snd_opl3 * opl3);
- void snd_opl3_synth_cleanup(struct snd_opl3 * opl3);
-+void snd_opl3_clear_voices(struct snd_opl3 *opl3);
- 
- /* Prototypes for opl3_midi.c */
- void snd_opl3_note_on(void *p, int note, int vel, struct snd_midi_channel *chan);
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index c7ab7284ae5dd..799dc45b8c053 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2447,6 +2447,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_CTL_MSG_DELAY_1M),
+ 	DEVICE_FLG(0x046d, 0x08ca, /* Logitech Quickcam Fusion */
+ 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
++	DEVICE_FLG(0x046d, 0x08e5, /* Logitech HD Pro Webcam c920 */
++		   QUIRK_FLAG_GET_SAMPLE_RATE),
+ 	DEVICE_FLG(0x046d, 0x094c, /* Logitech Brio 100 */
+ 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
+ 	DEVICE_FLG(0x046d, 0x0991, /* Logitech QuickCam Pro */
 -- 
 2.53.0
 
