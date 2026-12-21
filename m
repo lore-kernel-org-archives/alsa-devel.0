@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80D36102353
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27295606E10E
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=sjJe/CxY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Saorm4Ub
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=NnViY/Ka;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bswsny7L
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id D2A736026F;
-	Mon, 21 Dec 2026 18:30:57 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D2A736026F
+	by alsa0.perex.cz (Postfix) with ESMTPS id 54F83603FB;
+	Mon, 21 Dec 2026 18:31:10 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 54F83603FB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874267;
-	bh=3IRG7OauiwT8zeyFToy2cqy0l93a8JtXE9u8nrOumfE=;
+	s=default; t=1797874280;
+	bh=wWRlYAsu4/pBXh3hwPdzFeOhgkYDOla3g7LU1l/Jd5c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=sjJe/CxYLBKFoWwuGsC29U/3T07yr/jwjg87JyMjjBe3628hfBocL+9R+wWnhGsjV
-	 DOtOOVFC/AKN3TvYpSbbwLelffjxr56y5yUhrYPlx6PbOXb2GKoanJDGU7V6jS780C
-	 ghI/N20WIkw6jHQmvyTBU5McGUdBA2uQtOF3PNzw=
+	b=NnViY/Ka7Qr8w4hRTwdOHA1XVmYgVdrRix3TR0rFyqMd+PjPAadOcRCySyl5Jv9mb
+	 vif5gHshgjNq2sPrwupB/A3jo3cOQ1rYEn9lRdCzh1+oG2saK9xviWwV2Zw6uya+x7
+	 Hk89kKH0xgkQelBjT4xWUK851RwAfguJ+qd9Us28=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 1A35DF89709; Mon, 21 Dec 2026 18:26:36 +0100 (CET)
+	id 04177F89784; Mon, 21 Dec 2026 18:26:45 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 3415AF8970C;
-	Mon, 21 Dec 2026 18:26:36 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 93CDBF89720;
+	Mon, 21 Dec 2026 18:26:45 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 44696F896EA; Mon, 21 Dec 2026 18:26:31 +0100 (CET)
+	id 454BDF89704; Mon, 21 Dec 2026 18:26:40 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,64 +39,67 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873989;
-	b=WJW1iInvLcE8AuqVQmiNzWdrU21292MFhj6+fdbqR7+O+UsY5ihNgNn+Qq9Y/VlEQtUa
-	 wyGhTQPxU6QNq7TUuE58I2V7m4rWCTphN70TuN1MdVJ8+fIqib2+TNtt+u6q8CcPmkO2U
-	 jXLEzKLdSkNNdeLXqEui0nLf/1ILT2V6wcfYUrGezz9yaI25fJUa0pX0B4nJOgSMUL2mo
-	 Uq+PHYxgqLrVQjZV7uZQ4DnE8joD2BGmqTXVUutxIqUb2cuF7JYPRIdc1zZ0FVFlksrlZ
-	 2IcZOpikJ/RLtBkEo6EIJ/v4AuedoSOFw3lXqm86SGBG+vBw8vhj5FGH/+rGaaXLY+A==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873995;
+	b=GfTKL0Lei+gXsHhppX58VPmSt4P9+qzLBO8gHniNBHwEb06Uw1RebiuUT8ueYBSpailC
+	 e9Q+9rtQ7INfzRFwI9QGIpCNMxTD+eMnhkOhgRTzRDhTfj2nAsQKcWlK0KGN5WGsHYibU
+	 ttUztTSpbYdLdq/1GyBUMaeOvI+muUpByh4EFFJo3v71ELyD86wmu+JreXLwxXv220Z8s
+	 SAAGpCAaBLLnh0tOHJ3e0t0vl1b154AN4BOdKAiRoh2vE74yJUi/uXpdJwjmvX1+3nQcY
+	 cOb4xM14bvJQSvdZfrsEVE7TMdJl9ujCXzR3vo+7XNiiSI9gH2E1L7QyHd3pbQZwANA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873989;
+	c=relaxed/simple; t=1797873995;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=3IRG7OauiwT8zeyFToy2cqy0l93a8JtXE9u8nrOumfE=;
-	b=pDFhY5R19c+oiJq6MwXKk/Il+pY7asvuOSioszcp4R9wF2VjEuKlF7uomYyHRznXtGaq
-	 RByA4Mxf9roZO+X504mM/rTr0do5Vdrk7+4AN1H0r+B1ZVnja3teKP/n1H48ZG5K0G559
-	 ueLNRz1AVjp47uoSJkmiXqdhcHscGUmCsnZbhkdTMou6YU4S5Fso5lEHdyCSHQhBxN2Iy
-	 MMjaQrFwyZyyb0TEkGlaRm76Z7TryQ3DOhD18sTI5R1td2Dj9I7GkCqvLTBDj6wYCTGQb
-	 Z7I8VrupKELVNqfv5KveQyQMtvRqPO5PMdU7iN/98fTd4C6/JJeT/RXC8kgYZBLzGrw==
+	bh=wWRlYAsu4/pBXh3hwPdzFeOhgkYDOla3g7LU1l/Jd5c=;
+	b=ggrE6yE6cbvZFmw08Qw4RM5otStGb6hTiQydmyHhEMpc7X6lus3bPAy0hj2nURLM86Ur
+	 WWxhbu6Qkfhl9CzwOcF4MRAOXHINftrIBiGLzUYeWGGYSgLJF2lQ+AzlRlEqsWjh4k7ZC
+	 QVeLdrZ5kD1CRkonYg2jqPnp9eAh2HwxYstWTDZhHrUqma+yKZHE1pwzbUyAu+gdCfSPL
+	 DIxb/qcbd3k5t1M95v3fYzRF3KTwCOZWAomVDKGYIhrO/cJ3ucy5VGkiX0UVElqcUAARq
+	 IV2XmtRrVFAftJs1DZkvHg5YWChWSWKW/yU+qjaPFCvdyjLSs5S1CmwXRehxzosPS3A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Saorm4Ub;
+ header.s=k20260515 header.b=bswsny7L;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 229DBF896E3
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 229DBF896E3
+	by alsa1.perex.cz (Postfix) with ESMTPS id 7A8B1F896F0
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:34 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7A8B1F896F0
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Saorm4Ub
+ header.s=k20260515 header.b=bswsny7L
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F14234045B;
-	Mon, 21 Dec 2026 17:26:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D11D21F000DA;
-	Mon, 21 Dec 2026 17:26:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1EF6B4045B;
+	Mon, 21 Dec 2026 17:26:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BB91F000DC;
+	Mon, 21 Dec 2026 17:26:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873986;
-	bh=zo+m8C8GkeNqttt9wsX/J9ocrcx0CIFQyy89b4IjcFc=;
+	s=k20260515; t=1797873993;
+	bh=DJzIs8bTBgDVdABiVTH50FXaxs6zo6vMgycCIOJQ7g8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Saorm4UbIskr8+tClgRLzat6KCxSqtjg0Xr4QLLSyKksPO9WhpY952yU27y/e65nS
-	 AN23vLIz+rOGxrvaOnXqujnT2orzo17vg1cCI1HlMUVTMpaJa4t1LKR67D0TlNAkIo
-	 SgkjFJUE8RhEsTwMFeDLf1ZdP+GTJSg55oNnbaCrFSDvW3b8J+G/7Ldckz3tIDUNUN
-	 m+QBcdLM44dc+ii440X9nHirWx4Cpw9rfmu0P+MXWxaH9sZNPrrfVoXqflogDKr/DD
-	 x9gEjt4TA4yEYu0G+3m6YhRMFNAvo1c6b3NSb8XrocAtaOkeqDe4h+GuN9w5iUHupK
-	 jJw1RHrckemXQ==
+	b=bswsny7LPnamd3VcT1ARXnSSyflTz1Wrlt/U2L860YEyQZYxHlu5mEUbZP+5hYlhr
+	 LZraUwth7GXlBDMHUgo9lEJNvz/5saiROecT4g3/3i2QqjR7Tz1UsSAloL1h+z4Dqs
+	 0bwGc/8ogjv0REsS+bUtU+UsiKeQ2UVOA32bPldvnvRfLOUaJZJ6vNe96205D0Eb5K
+	 x4ORF4Q0vDiX1oCIbaiINANrcP1/Gl6zGOm+6rfjFSi7zKkEJMs5tGARnQN0vzHSQm
+	 kQOgYn0riJ0oWchGnhN4WrDItMNOMyoTm90cywDyykLtcGhzsI0sQbMrZpzZeUhxuh
+	 9p3H1JzHYAP+A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: seq: Don't lose partial read failure
-Date: Mon, 21 Dec 2026 11:55:35 -0500
-Message-ID: <20261221171316.1184659-420-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: wm8962: Fix regulator notifier and beep
+ leaks on card re-bind
+Date: Mon, 21 Dec 2026 11:55:38 -0500
+Message-ID: <20261221171316.1184659-423-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,8 +110,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: BETY6ZPSI66WTTHPS74YZ2IK6YQEK7EK
-X-Message-ID-Hash: BETY6ZPSI66WTTHPS74YZ2IK6YQEK7EK
+Message-ID-Hash: Y4Q2UK3SUMTUBAJILY6JYJGC6K6NO6LW
+X-Message-ID-Hash: Y4Q2UK3SUMTUBAJILY6JYJGC6K6NO6LW
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/BETY6ZPSI66WTTHPS74YZ2IK6YQEK7EK/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/Y4Q2UK3SUMTUBAJILY6JYJGC6K6NO6LW/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,312 +131,445 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 7e1f297fcef8fc3376774ed40e5f2b5ad9098e43 ]
+[ Upstream commit b9e5343ba72a07a12d364e8ba6874e2a8fb617c6 ]
 
-snd_seq_read() returns an error even if one or more events have been
-successfully read before the error (except for -EAGAIN case), but this
-rather doesn't follow the POSIX standard that wants the processed
-bytes.  Change the behavior to return the processed bytes when it's
-positive, instead.
+wm8962 registers its regulator disable notifiers and allocates its beep
+input device from the ASoC component probe, but the associated devres
+cleanup is tied to the underlying I2C device.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261007172533.14667-8-tiwai@suse.de
+These resources are only leaked when the sound card is unregistered and
+re-registered while the I2C device stays bound. On that path the
+component probe runs again and:
+
+- re-registers the same notifier_block on the still-registered
+  regulator notifier chain, which triggers
+
+    notifier callback wm8962_regulator_event_N already registered
+    WARNING: ... at kernel/notifier.c:23 notifier_chain_register
+
+  and corrupts the chain.
+
+- allocates and registers a new beep input device every time while
+  wm8962_free_beep() only clears the pointer, leaking the previous
+  input device and its sysfs/input node.
+
+Fix both:
+- Move the regulator notifier registration to wm8962_i2c_probe() so it
+  runs once per I2C device bind.
+
+- Allocate the beep device with input_allocate_device() and pair it
+  with the component lifecycle: input_free_device() on registration
+  failure and input_unregister_device() in wm8962_free_beep().
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260913101531.2787654-2-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7e1f297fcef8` to the checked-out `v7.3.6` tree.**
-`snd_seq_read()` can return `-EFAULT` after it has copied a complete
-event to userspace and removed that event from the FIFO. The caller
-loses the byte count, and retrying cannot recover the consumed event. In
-a focused test, the original function returned `-EFAULT` after one
-28-byte event. The patched function returned `28` and left the failed
-event available for retry. The patch applies cleanly, and the patched
-kernel object builds.
+Backport `b9e5343ba72a` to the checked-out **v7.3.6** tree
+(`1a0388846138`). Each successful WM8962 card re-bind can leave another
+beep input device registered until the I²C codec detaches. The next
+component probe also attempts to register the same regulator notifiers
+again. The local driver matches the patch preimage byte for byte, the
+patch applies cleanly, and the patched driver object compiles.
 
-### Phase 1. Commit message
+One claim in the commit message overstates the impact on this tree. The
+notifier core detects the duplicate, warns, and returns `-EEXIST` before
+modifying the chain. The input-device leak and repeated kernel warning
+justify the backport on their own. [Local notifier duplicate
+check](/home/sasha/linux-cve/kernel/notifier.c:22)
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: seq:` is the subsystem. “Don’t lose” means
-preserve the count of bytes successfully read before a later error. |
-| 1.2 Tags | `Reported-by: Sashiko <sashiko-bot@kernel.org>` · `Signed-
-off-by: Takashi Iwai <tiwai@suse.de>` · `Link:
-https://patch.msgid.link/20261007172533.14667-8-tiwai@suse.de`. These
-are the complete trailers. |
-| 1.3 Body | The author identifies the existing `-EAGAIN` exception and
-explains that other errors can hide completed reads. The message gives
-no affected version, crash trace, or runtime test. POSIX explicitly
-requires a byte count when a signal interrupts a read after progress.
-The concrete ALSA copy-fault case is verified independently below.
-[Original submission](https://patch.msgid.link/20261007172533.14667-8-
-tiwai@suse.de) · [POSIX `read()`](https://pubs.opengroup.org/onlinepubs/
-9799919799/functions/read.html) |
-| 1.4 Hidden fix | This is an explicit user-visible correctness fix. The
-evidence is the mismatch between the return value and events already
-consumed. |
-
-### Phase 2. Diff
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, one function, one hunk, **3 additions and 3
-deletions** in `snd_seq_read()`. [Local source](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:480) |
-| 2.2 Before and after | Before, only `-EAGAIN` yielded to a positive
-`result`. After, any positive `result` is returned. With zero completed
-bytes, a negative error is returned, or zero if there was no error. The
-existing call to put back the current cell still runs before the return
-decision. |
-| 2.3 Mechanism | A successful iteration frees its cell and counts its
-bytes. A later header or payload copy can fail with `-EFAULT`. The old
-return discarded the only count of those completed events. A partly
-copied event is excluded from that count. [Read loop](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:447) · [Payload
-copy](/home/sasha/linux-cve/sound/core/seq/seq_memory.c:147) |
-| 2.4 Quality | The change is confined to the return decision. The
-regression risk is the intentional difference a caller sees after
-partial progress. Event layout, locking, and FIFO ownership follow the
-same code on both sides of the patch. |
+| 1.1 Subject | `ASoC: wm8962` · `Fix` · Align regulator-notifier and
+beep-device ownership with their respective lifetimes across card re-
+bind. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
+https://patch.msgid.link/20260913101531.2787654-2-
+chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete commit trailers. The
+mailing-list review is recorded separately in phase 4. |
+| 1.3 Body | The author describes a sound card being unregistered and
+registered again while the codec stays bound to I²C. The symptoms are a
+duplicate-notifier warning and an additional registered input device.
+The message supplies the warning site and identifies the device-lifetime
+mismatch. It gives no affected version. |
+| 1.4 Hidden fix | The two lifetime fixes are explicit. The diff also
+fixes an error path omitted from the message: failed input registration
+previously cleared `wm8962->beep` and continued to create the writable
+`beep` attribute. Its store method passes that pointer to
+`input_event()`. [Beep registration and sysfs
+handler](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3336) |
 
-### Phase 3. Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both the `-EAGAIN` exception and the error-first return
-trace to `1da177e4c3f41`, the `v2.6.12-rc2` Git import. I verified both
-lines in that snapshot. This establishes a lower bound on the bug’s age.
-Its pre-Git origin is unverified. |
-| 3.2 Introducing commit | There is no `Fixes:` target to follow. The
-import containing the behavior is an ancestor of local `HEAD`. |
-| 3.3 File history | Nearby changes include `705dd6dcbc0ea`, which
-cleared a variable-event pointer on read, and `c2c2489fb5dc4`, which
-changed `clientptr()` RCU handling. The local file still has the
-original return logic. |
-| 3.4 Author | Takashi Iwai is a listed SOUND maintainer. His local
-sequencer history includes the compat-ioctl fix `1c1967f098cf7` and the
-`clientptr()` change. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | The entire local `seq_clientmgr.c` and the
-candidate’s parent version have the same Git blob, `ba5619d0b0b0b`. The
-patch uses only existing variables and helpers. It stands alone. |
-
-### Phase 4. Mailing-list and external research
+### Phase 2 — Diff and fix quality
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched v3 patch 7/7. The read
-fix was v1 patch 5/5 and v2 patch 7/7. All three submissions have the
-same patch ID. Cezary Rojewski questioned whether the final `err < 0`
-test was redundant and explicitly called that concern nonblocking. Iwai
-preferred the explicit check at the userspace return boundary. No later
-revision appeared in the searches. [Submission](https://patch.msgid.link
-/20261007172533.14667-8-tiwai@suse.de) · [Review
-exchange](https://lore.kernel.org/linux-sound/87cxtk5rnq.wl-
-tiwai@suse.de/) |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify Iwai,
-`linux-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
-Rojewski participated in review. The commit carries no formal review or
-test trailer. |
-| 4.3 Report | Sashiko is the credited reporter. The linked message is
-the patch submission. The archive search did not establish a separate
-runtime report, a reporter severity rating, or an affected-user count. |
-| 4.4 Series | The six siblings address a compat ioctl, PCM test driver
-issues, proc/card cleanup, and loopback control flow. The cover letter
-attributes revision changes to those patches, and the read fix’s
-identical patch IDs confirm its diff stayed constant. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20261007172533.14667-1-tiwai@suse.de/) |
-| 4.5 Stable discussion | The original thread contained no stable
-nomination or objection. Exact-subject and broader stable-list searches
-found no substantive discussion of this fix. The broader hits were
-release material matching unrelated text. |
+| 2.1 Inventory | One file, `sound/soc/codecs/wm8962.c`, with **28
+additions and 24 deletions** across four existing functions. Most of the
+notifier change moves the existing eight callback assignments and
+registration loop. |
+| 2.2 Hunk behavior | **1.** `wm8962_init_beep()` switches from I²C-
+device-managed allocation to explicit input allocation. **2.** On
+registration failure it frees the device, clears the pointer, and
+returns before creating the attribute. **3.** `wm8962_free_beep()`
+unregisters a successfully registered input device on component removal.
+**4.** `wm8962_probe()` drops notifier registration. **5.**
+`wm8962_i2c_probe()` performs it after regmap setup and device
+identification. A registration error now takes the supply-disable unwind
+path. |
+| 2.3 Mechanism | The regulator callbacks use the codec-private regmap,
+which already exists at the new registration site. Their lifetime can
+therefore follow the I²C bind. The beep input device carries component
+state and is created on each component probe, so its registration needs
+to end at component removal. [Notifier callback](/home/sasha/linux-
+cve/sound/soc/codecs/wm8962.c:98) · [Input ownership
+rules](/home/sasha/linux-cve/drivers/input/input.c:2363) |
+| 2.4 Quality and risk | The allocation, registration-failure, and
+removal paths follow the input API. Two details matter for review.
+First, a notifier registration failure, including `-ENOMEM`, now fails
+codec probe where the old code logged and continued. Second, beep
+teardown still cancels work before disconnecting the input device. The
+event callback can queue work, so cancellation alone does not guarantee
+a final drain while the input device remains registered. That ordering
+concern predates the patch. [Regulator registration](/home/sasha/linux-
+cve/drivers/regulator/devres.c:646) · [Beep event
+callback](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3312) · [Work
+cancellation contract](/home/sasha/linux-cve/kernel/workqueue.c:4586) |
 
-### Phase 5. Code semantics
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Changed functions | `snd_seq_read()` is the sole changed function.
+| 3.1 Blame and origin | `a2ce64750e07` converted beep allocation to
+devres and removed explicit unregister, first released in **v3.9**.
+`0bb423f2eaaf` converted notifier registration to devres and removed the
+component-remove unregister loop, first released in **v5.1**. Both
+commits are ancestors of local `HEAD`. Blame also identifies
+`f4ee271709f0`, the later component-API conversion on the beep
+allocation line. |
+| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. The two
+origins above were identified by blame and path-limited history, then
+verified by inspecting their diffs. |
+| 3.3 File history | The recent local WM8962 history includes mutex-
+guard conversion, regcache error propagation, and DAI changes. The local
+file still contains both lifetime mismatches. The candidate is patch 1
+of 6. The five subsequent patches modify other codec files. |
+| 3.4 Author | Chancel Liu has prior WM8962 work, including
+`3ca507bf9961` on clock-register updates, and other ASoC card-lifecycle
+work including `de27e0cadcce`. The local `MAINTAINERS` entry lists Liam
+Girdwood and signatory Mark Brown for ASoC. [ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | No prerequisite was identified. All called APIs
+exist locally, the complete driver preimage matches, and the individual
+patch compiles against this tree. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+Its revision search found v1, posted September 13, 2026, as patch 1/6.
+The retrieved thread contains Charles Keepax’s `Reviewed-by` and Mark
+Brown’s maintainer response. It contains no objection, requested
+revision, or stable nomination for this patch. [Original submission](htt
+ps://patch.msgid.link/20260913101531.2787654-2-chancel.liu@oss.nxp.com)
+· [Keepax
+review](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/15384.html) |
+| 4.2 Recipients | `b4 dig -w` confirmed Girdwood, Brown, Jaroslav
+Kysela, Takashi Iwai, Cirrus recipients, `linux-sound`, and `linux-
+kernel`. Keepax explicitly reviewed the WM8962 patch. [Original
+recipients](https://lists.openwall.net/linux-kernel/2026/09/13/381) |
+| 4.3 Bug report and testing | The author’s cover letter explicitly
+reports verification on **WM8962**. The commit link leads to the patch
+submission. The archive search found the series and its replies, with no
+separate incident report or affected-user count. [Author’s cover
+letter](https://lkml.iu.edu/2609.1/13343.html) |
+| 4.4 Series dependencies | The siblings address notifier ownership in
+WM8995, TLV320AIC31xx, and TLV320AIC3x, and beep ownership in CS42L52
+and CS42L56. Their diffs are independent of WM8962. [Series
+contents](https://lkml.iu.edu/2609.1/13343.html) |
+| 4.5 Stable discussion | Searches scoped to the stable list ID and to
+stable recipients found no matching discussion. Direct lore web access
+failed, but `b4` retrieved the original thread and the mailing-list
+mirrors corroborated it. Separate stable-list commentary remains
+unverified. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `wm8962_init_beep()`, `wm8962_free_beep()`,
+`wm8962_probe()`, and `wm8962_i2c_probe()`. |
+| 5.2 Callers | `wm8962_probe()` calls beep initialization.
+`wm8962_remove()` calls beep cleanup. Both are ASoC component callbacks.
+The I²C core separately invokes `wm8962_i2c_probe()` through the
+registered I²C driver. These are probe/remove paths. [Component
+callbacks](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3587) · [I²C
+driver](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:4013) |
+| 5.3 Callees | The regulator helper registers on a blocking notifier
+chain and attaches successful cleanup to the consumer device. The input
+core publishes each successfully registered device and unregisters a
+managed device when its owner detaches. Clearing the driver’s pointer
+releases neither registration. [Regulator devres](/home/sasha/linux-
+cve/drivers/regulator/devres.c:646) · [Input
+registration](/home/sasha/linux-cve/drivers/input/input.c:2436) |
+| 5.4 Reachability | The local Freescale machine driver supports
+`fsl,imx-audio-wm8962` and registers its card against the platform
+device. ASoC card unbind removes the component from the card. A
+subsequent card bind probes it again. The codec’s I²C device can stay
+bound throughout. The driver-core manual bind/unbind attributes have
+mode `0200`. [Machine driver](/home/sasha/linux-cve/sound/soc/fsl/fsl-
+asoc-card.c:1374) · [ASoC card teardown](/home/sasha/linux-
+cve/sound/soc/soc-core.c:1944) · [Driver-core
+permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 5.5 Similar patterns | Local source searches confirmed the same
+managed beep-allocation pattern in CS42L52 and CS42L56 and managed
+notifier calls in the three sibling regulator drivers. |
+
+### Phase 6 — Local-tree applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, confirmed by
+the Makefile. Local WM8962 still allocates the managed beep device at
+line 3358, clears its pointer at line 3396, and registers managed
+notifiers from component probe at line 3546. [Beep
+allocation](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3358) ·
+[Beep removal](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3396) ·
+[Notifier registration](/home/sasha/linux-
+cve/sound/soc/codecs/wm8962.c:3546) |
+| 6.2 Backport difficulty | **Clean apply.** The local blob and
+candidate preimage are both `8a9598161b357`. `git apply --check
+--verbose` succeeded. An isolated build of the patched `wm8962.o`
+succeeded with ASoC, WM8962, input, I²C, and regulator support enabled.
 |
-| 5.2 Callers | `snd_seq_f_ops.read` points to `snd_seq_read()`. The
-sequencer registers these operations on its character device. VFS
-invokes the callback for `read()` and through its `readv()` fallback.
-[Registration](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:2681) · [VFS read
-dispatch](/home/sasha/linux-cve/fs/read_write.c:572) · [Vectored
-dispatch](/home/sasha/linux-cve/fs/read_write.c:848) |
-| 5.3 Callees | `snd_seq_fifo_cell_out()` dequeues a cell.
-`copy_to_user()` and `snd_seq_expand_var_event()` transfer its contents.
-`snd_seq_cell_free()` releases a completed cell. On error,
-`snd_seq_fifo_cell_putback()` restores the current cell to the head when
-it still belongs to the active pool. [FIFO
-implementation](/home/sasha/linux-cve/sound/core/seq/seq_fifo.c:150) ·
-[Cell release](/home/sasha/linux-cve/sound/core/seq/seq_memory.c:233) |
-| 5.4 Reachability | `read()` → `ksys_read()` → `vfs_read()` →
-`snd_seq_read()`. Opening `/dev/snd/seq` for input creates a client
-FIFO. The path is reachable by an unprivileged process with device read
-access. [Syscall](/home/sasha/linux-cve/fs/read_write.c:705) ·
-[Sequencer open](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:305) |
-| 5.5 Similar code | The native sequencer write path and the OSS
-sequencer read path already give a positive transfer count precedence
-over a later error. [Native write](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:1116) · [OSS read](/home/sasha/linux-
-cve/sound/core/seq/oss/seq_oss_rw.c:75) |
+| 6.3 Equivalent fix | Path-limited history and direct source inspection
+found no equivalent local fix. The checkout’s default `.config` disables
+ASoC, so the compile check explicitly enabled the affected configuration
+in a temporary build directory. |
 
-### Phase 6. Local applicability
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
-The old `-EAGAIN` exception and error-first return are present at lines
-483–487. [Local return path](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:483) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
-succeeded with the upstream diff. The complete patched `seq_clientmgr.c`
-also compiled to a kernel object using this checkout’s configuration and
-headers. |
-| 6.3 Equivalent fix | The path-limited history search found no
-equivalent partial-read fix. The old code and the observed `-EFAULT`
-result independently confirm the bug remains in this checkout. |
+| 7.1 Criticality | **PERIPHERAL**, specific to the WM8962 ASoC codec
+driver. The patch changes no ASoC, regulator, or input core code. [Codec
+configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2679) |
+| 7.2 Activity | The last 20 local `sound/soc/codecs` commits include
+October 2026 fixes for powerdown GPIOs, runtime-PM unbind, clocking, and
+timer removal. This driver’s two ownership conversions date back
+substantially further, as established in phase 3. |
 
-### Phase 7. Subsystem context
+### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** for ALSA sequencer clients. This is
-the native sequencer’s userspace read interface. Its build is controlled
-by `CONFIG_SND_SEQUENCER`, enabled in the local configuration.
-[Sequencer Makefile](/home/sasha/linux-cve/sound/core/seq/Makefile:19) |
-| 7.2 Activity | The 20 most recent local sequencer commits include
-compat, locking, timer, and teardown fixes. Blame establishes that this
-particular return rule predates that recent work. |
+| 8.1 Affected users | Systems using a WM8962 codec. Its driver depends
+on I²C and input. The duplicate-notifier warning additionally requires
+regulator support. With regulator support disabled, the notifier helper
+is a successful stub. [Codec Kconfig](/home/sasha/linux-
+cve/sound/soc/codecs/Kconfig:2679) · [Regulator stub](/home/sasha/linux-
+cve/include/linux/regulator/consumer.h:608) |
+| 8.2 Trigger | Card unbind/re-bind while the I²C device stays attached.
+Each additional successful beep registration leaves another device
+behind in the old code. This requires a lifecycle transition beyond
+ordinary playback. I verified an administrator-accessible route.
+Unprivileged reachability and field frequency are unverified. |
+| 8.3 Severity | **MEDIUM for the demonstrated re-bind failure:**
+persistent extra input devices and a repeatable kernel warning. The
+separate registration-error path can expose a sysfs handler with a null
+input pointer, a higher-consequence defect established by inspection. I
+found no corresponding crash report. The duplicate-notifier branch
+returns before changing chain links. [Input pointer
+use](/home/sasha/linux-cve/drivers/input/input.c:391) · [Notifier
+guard](/home/sasha/linux-cve/kernel/notifier.c:22) |
+| 8.4 Risk–benefit | **Moderate benefit, low regression risk.** The fix
+removes a recurring device leak and warning on affected hardware. The
+main behavior change to weigh is failure of I²C probe if notifier setup
+fails. The driver already has the supply-disable unwind, and devres
+releases previously registered notifiers. [Probe
+unwind](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3885) · [Driver-
+core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
 
-### Phase 8. Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Applications reading multiple events from the
-native ALSA sequencer in one call. |
-| 8.2 Trigger | At least one event completes, then a later event
-encounters a non-`EAGAIN` error such as a user-copy fault. This requires
-no timing race. An undersized variable-event payload buffer returns
-`-EAGAIN`, a case the old code already handled after progress. Field
-frequency is unverified. [Payload size check](/home/sasha/linux-
-cve/sound/core/seq/seq_memory.c:183) |
-| 8.3 Severity | **MEDIUM.** The application receives an error with no
-count for events it already consumed. Those events cannot be read again.
-The verified consequence is loss of sequencer input from the
-application’s perspective. |
-| 8.4 Trade-off | **Moderate benefit, very low regression risk.** The
-test distinguished the two behaviors on later copy faults and confirmed
-the existing results for first-event faults, `-EAGAIN`, zero-length
-reads, and successful reads. |
-
-### Phase 9. Synthesis
+### Phase 9 — Synthesis and stable rules
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence | **For:** demonstrable loss of the completed-event
-count, a long-standing reachable path, matching ALSA precedent,
-maintainer review discussion, a clean apply, a successful object build,
-and focused tests. **Limitations:** the trigger is narrow, field
-incidence is unknown, and testing used a harness with simulated FIFO and
-user-copy operations. |
-| 9.2 Stable rules | Results below. The local rules include user-visible
-correctness defects among qualifying issues. [Stable kernel
+| 9.1 Evidence | **For:** verified local lifetime mismatch, accumulating
+registered devices, duplicate warning, additional error-path correction,
+author-reported WM8962 verification, independent review, exact preimage,
+clean application, and successful object build. **Against:** hardware-
+specific scope, a card-lifecycle trigger, and stricter notifier-error
+handling. **Unresolved:** field frequency, separate stable discussion,
+and runtime behavior under concurrent beep activity during teardown. I
+did not perform a local hardware test. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS** for the
+targeted lifetime fixes, supported by the API contracts, author’s WM8962
+verification, and local build. **2. Real user-visible bug — PASS**,
+stale input registrations and kernel warnings. **3. Important issue —
+PASS**, a repeatable resource leak and a separate unsafe error path.
+**4. Small and contained — PASS**, one file and 52 changed lines, much
+of it moved code. **5. No new features or APIs — PASS. 6. Applies to the
+local tree — PASS**, exact preimage and clean apply. [Local stable
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | None applies. The ordinary bug-fix criteria cover
-this change. |
-| 9.4 Decision | The demonstrated loss of completed input justifies
-applying the upstream patch unchanged to this checkout. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The return follows the
-completed-event counter. Ten focused cases ran on each version, and the
-patched object built. |
-| Fixes a real user-visible bug | **PASS** | A copy fault after one
-complete event produced `-EFAULT` on the local code and `28` on the
-patched code. |
-| Important issue | **PASS** | The consumed event cannot be recovered by
-retrying. Severity is medium. |
-| Small and contained | **PASS** | Three lines added, three removed, one
-function. |
-| No new feature or API | **PASS** | Corrects the result of the existing
-read operation. |
-| Applies to this tree | **PASS** | Identical preimage and successful
-indexed apply check. |
+rules.rst:6) |
+| 9.3 Exceptions | None needed. This qualifies as a driver bug fix under
+the ordinary stable rules. |
+| 9.4 Decision | Backport the standalone WM8962 change to v7.3.6. The
+local evidence supports that decision without relying on notifier-chain
+corruption or a security claim. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `HEAD`, the exact tag, and Makefile version. Located the
-candidate with a path-limited subject search and read its full commit
-message and trailers. |
-| 2 | Inspected `git show`, `--numstat`, the entire read loop, and the
-payload-copy helper. Confirmed the single hunk and the ordering of copy,
-cell release, accounting, and error return. |
-| 3 | Ran line-limited blame, inspected the Git import, checked
-ancestry, and searched file and author history with path limits.
-Compared the local and upstream-parent blob IDs and checked Iwai’s
-maintainer entry. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the saved
-review thread and cover letter, and computed the patch ID from each
-archived revision. Direct lore web requests returned HTTP 403, so I used
-`b4` and the public-inbox mirror to check the discussion and stable
-searches. Retrieved the POSIX text directly. [Archived
-thread](https://lore.kernel.org/linux-
-sound/20261007172533.14667-8-tiwai@suse.de/) |
-| 5 | Used `git grep` and source inspection for the callback,
-registration, syscall dispatch, FIFO operations, payload handling, and
-sibling return conventions. Semcode was unavailable. |
-| 6 | Ran `git apply --check --index`, checked local and subsequent file
-history, and built the patched translation unit with Kbuild in a
-temporary directory. The final tracked worktree check was clean. |
-| 7 | Inspected Kconfig, Makefiles, the local configuration,
-`MAINTAINERS`, and 20 path-limited subsystem commits. |
-| 8 | Compiled both versions of the actual read function in a userspace
-harness. Fixed-event and variable-payload copy faults after one event
-changed from `-EFAULT` to `28`. The other eight cases gave identical
-results, and retry assertions passed. The initial harness compile needed
-the kernel header’s `__packed` definition. There was no `/dev/snd/seq`
-for a live-device test. |
-| 9 | Checked the results against the local stable rules. A sandbox
-space error interrupted the final read-only checks. The retries
-completed and confirmed the `readv()` path, exact tag, clean tracked
-worktree, and built object. |
+- **Phase 1.** Located the exact candidate by a path-limited subject
+  search, read its full message and trailers, and compared its claims
+  with the driver and notifier core.
+- **Phase 2.** Read the complete diff and `--numstat`, the affected
+  driver functions, the regulator callback and unwind, input
+  registration/free contracts, and the workqueue cancellation contract.
+  These establish the five hunk effects and both teardown and probe-
+  error considerations.
+- **Phase 3.** Ran targeted `git blame`, path-limited pickaxe, file
+  history, function-name and author searches. Inspected both conversion
+  diffs. `git merge-base --is-ancestor` confirmed both origins in `HEAD`
+  and established the first-release boundaries using the adjacent
+  release tags.
+- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the
+  12-message thread, including the cover letter, Keepax review, and
+  Brown response. Direct web fetches failed. The original submission and
+  review were independently readable in the mailing-list mirror.
+  Separate stable-list queries returned no match.
+- **Phase 5.** Semcode was unavailable. Searched the local sources and
+  read the machine-driver, ASoC, I²C, regulator, input, sysfs, and
+  workqueue call paths. Checked the five sibling drivers and compared
+  their series diffs.
+- **Phase 6.** Checked the tag, Makefile, `HEAD`, file history, preimage
+  hash, and `git apply --check`. Built the candidate source in
+  isolation, verified its postimage hash `ea984b81297ac`, confirmed the
+  x86-64 object and its input/regulator symbol references, and checked
+  that the tracked driver remained clean.
+- **Phase 7.** Read codec Kconfig, Kbuild, and `MAINTAINERS`, and
+  inspected the 20 most recent path-limited codec commits.
+- **Phase 8.** Checked bind/unbind permissions, actual notifier and stub
+  behavior, input publication and removal, the sysfs pointer use, and
+  probe-failure cleanup. **Unverified:** local hardware reproduction, an
+  unprivileged re-bind route, affected-user count, and a runtime crash.
+- **Phase 9.** Compared the verified scope, behavior, test evidence, and
+  applicability with the checked-out `Documentation/process/stable-
+  kernel-rules.rst`.
 
 **YES**
 
- sound/core/seq/seq_clientmgr.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ sound/soc/codecs/wm8962.c | 52 +++++++++++++++++++++------------------
+ 1 file changed, 28 insertions(+), 24 deletions(-)
 
-diff --git a/sound/core/seq/seq_clientmgr.c b/sound/core/seq/seq_clientmgr.c
-index ff33f6d727288..38b823338cc56 100644
---- a/sound/core/seq/seq_clientmgr.c
-+++ b/sound/core/seq/seq_clientmgr.c
-@@ -480,11 +480,11 @@ static ssize_t snd_seq_read(struct file *file, char __user *buf, size_t count,
- 	if (err < 0) {
- 		if (cell)
- 			snd_seq_fifo_cell_putback(fifo, cell);
--		if (err == -EAGAIN && result > 0)
--			err = 0;
+diff --git a/sound/soc/codecs/wm8962.c b/sound/soc/codecs/wm8962.c
+index 4cfafb5e43a58..5e718eb7ccb75 100644
+--- a/sound/soc/codecs/wm8962.c
++++ b/sound/soc/codecs/wm8962.c
+@@ -3355,7 +3355,7 @@ static void wm8962_init_beep(struct snd_soc_component *component)
+ 	struct wm8962_priv *wm8962 = snd_soc_component_get_drvdata(component);
+ 	int ret;
+ 
+-	wm8962->beep = devm_input_allocate_device(component->dev);
++	wm8962->beep = input_allocate_device();
+ 	if (!wm8962->beep) {
+ 		dev_err(component->dev, "Failed to allocate beep device\n");
+ 		return;
+@@ -3376,8 +3376,10 @@ static void wm8962_init_beep(struct snd_soc_component *component)
+ 
+ 	ret = input_register_device(wm8962->beep);
+ 	if (ret != 0) {
++		input_free_device(wm8962->beep);
+ 		wm8962->beep = NULL;
+ 		dev_err(component->dev, "Failed to register beep device\n");
++		return;
  	}
  
--	return (err < 0) ? err : result;
-+	if (result > 0)
-+		return result;
-+	return err < 0 ? err : 0;
+ 	ret = device_create_file(component->dev, &dev_attr_beep);
+@@ -3393,7 +3395,10 @@ static void wm8962_free_beep(struct snd_soc_component *component)
+ 
+ 	device_remove_file(component->dev, &dev_attr_beep);
+ 	cancel_work_sync(&wm8962->beep_work);
+-	wm8962->beep = NULL;
++	if (wm8962->beep) {
++		input_unregister_device(wm8962->beep);
++		wm8962->beep = NULL;
++	}
+ 
+ 	snd_soc_component_update_bits(component, WM8962_BEEP_GENERATOR_1, WM8962_BEEP_ENA,0);
  }
+@@ -3525,34 +3530,12 @@ static void wm8962_free_gpio(struct snd_soc_component *component)
+ static int wm8962_probe(struct snd_soc_component *component)
+ {
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
+-	int ret;
+ 	struct wm8962_priv *wm8962 = snd_soc_component_get_drvdata(component);
+ 	int i;
+ 	bool dmicclk, dmicdat;
  
+ 	wm8962->component = component;
  
+-	wm8962->disable_nb[0].notifier_call = wm8962_regulator_event_0;
+-	wm8962->disable_nb[1].notifier_call = wm8962_regulator_event_1;
+-	wm8962->disable_nb[2].notifier_call = wm8962_regulator_event_2;
+-	wm8962->disable_nb[3].notifier_call = wm8962_regulator_event_3;
+-	wm8962->disable_nb[4].notifier_call = wm8962_regulator_event_4;
+-	wm8962->disable_nb[5].notifier_call = wm8962_regulator_event_5;
+-	wm8962->disable_nb[6].notifier_call = wm8962_regulator_event_6;
+-	wm8962->disable_nb[7].notifier_call = wm8962_regulator_event_7;
+-
+-	/* This should really be moved into the regulator core */
+-	for (i = 0; i < ARRAY_SIZE(wm8962->supplies); i++) {
+-		ret = devm_regulator_register_notifier(
+-						wm8962->supplies[i].consumer,
+-						&wm8962->disable_nb[i]);
+-		if (ret != 0) {
+-			dev_err(component->dev,
+-				"Failed to register regulator notifier: %d\n",
+-				ret);
+-		}
+-	}
+-
+ 	wm8962_add_widgets(component);
+ 
+ 	/* Save boards having to disable DMIC when not in use */
+@@ -3742,6 +3725,27 @@ static int wm8962_i2c_probe(struct i2c_client *i2c)
+ 
+ 	regcache_cache_bypass(wm8962->regmap, false);
+ 
++	wm8962->disable_nb[0].notifier_call = wm8962_regulator_event_0;
++	wm8962->disable_nb[1].notifier_call = wm8962_regulator_event_1;
++	wm8962->disable_nb[2].notifier_call = wm8962_regulator_event_2;
++	wm8962->disable_nb[3].notifier_call = wm8962_regulator_event_3;
++	wm8962->disable_nb[4].notifier_call = wm8962_regulator_event_4;
++	wm8962->disable_nb[5].notifier_call = wm8962_regulator_event_5;
++	wm8962->disable_nb[6].notifier_call = wm8962_regulator_event_6;
++	wm8962->disable_nb[7].notifier_call = wm8962_regulator_event_7;
++
++	/* This should really be moved into the regulator core */
++	for (i = 0; i < ARRAY_SIZE(wm8962->supplies); i++) {
++		ret = devm_regulator_register_notifier(wm8962->supplies[i].consumer,
++						       &wm8962->disable_nb[i]);
++		if (ret != 0) {
++			dev_err(&i2c->dev,
++				"Failed to register regulator notifier: %d\n",
++				ret);
++			goto err_enable;
++		}
++	}
++
+ 	ret = wm8962_reset(wm8962);
+ 	if (ret < 0) {
+ 		dev_err(&i2c->dev, "Failed to issue reset\n");
 -- 
 2.53.0
 
