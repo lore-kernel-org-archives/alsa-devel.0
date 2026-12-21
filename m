@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB9E606F9F9
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E4066081BBC
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=K2gHdNHB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LSH68s4H
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fjZE4YNw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDt6lle8
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 2CC2A60283;
-	Mon, 21 Dec 2026 18:17:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2CC2A60283
+	by alsa0.perex.cz (Postfix) with ESMTPS id A3CB1602A8;
+	Mon, 21 Dec 2026 18:17:36 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A3CB1602A8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873454;
-	bh=oD7+B9HQYqXy2rQrYxvu6LzEehTbKOvzfnFhln0hMCo=;
+	s=default; t=1797873466;
+	bh=fOZrq0o86QNs0whW/Mbvgw5BIWTW2PYF8HTYJIXRvys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=K2gHdNHBrin1FT/VqTuYSDdfsvJXPwLZuujoGuPgvrZPBG2v7XsnWdNpkXTXhLEGP
-	 3E36V+3sWW7hY9KNgyevn+E+froDalcmPbz9zMH+oE0uo8RxzFKix3ujBNVyCb2vF/
-	 Kt3rC3v9veTjH96iRaTlf26BMTNMGd1T859r/EV8=
+	b=fjZE4YNw15Sdr+1DNABWi/VprvBF7373OscybN6Vot0LZznsCIGRnA79C7QDZC8/N
+	 pxYbwycaiTpD5hZlbVDikyx5npNiYmtefOeRnXDrYxo+gafaH82N2J5X17Zej3XMue
+	 7TPjF5hgiRjkVBrftmC5ptBavKK07BeYLvcc13n0=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 2D6FFF80753; Mon, 21 Dec 2026 18:15:57 +0100 (CET)
+	id 4830AF8064C; Mon, 21 Dec 2026 18:16:30 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id C5063F8075B;
-	Mon, 21 Dec 2026 18:15:57 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2780FF80649;
+	Mon, 21 Dec 2026 18:16:30 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id CD6EEF806DD; Mon, 21 Dec 2026 18:15:51 +0100 (CET)
+	id 00CD1F8060D; Mon, 21 Dec 2026 18:16:24 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,67 +38,67 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873346;
-	b=FAHEgyAxzse4Ao/sUD5EXgeaahjrRE0Uh7sLpTiJEsbw0xy+bTshCCkDz0aiKxRjB8qg
-	 kaGYhqOZDTgRpenRxdyamS91IJc52xdCxoO6UiHuuECZpwezFV7pNuED4l69rvy6H+AOu
-	 XThY/dtZvP+1ajcWpW0zW7nib3feDF4mRLSzssEAnKowvmP08kPy2MEN06wgxzj81xS1f
-	 TIBgLDAlJmsdo6x9EVDfJPfY0QAZK82HSpdKZ2mvU5kP4sW2MN54SuzL/olp4THsr7VVm
-	 VWd3o4VUK2NfuW8kLspASJV14Wptks+7ETVoZZGord1Lm2lfAiTYW9uGohMV9lfQfKA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873381;
+	b=kuquuKh9bVfZc+j6vEGQFHbHzenpNS7eaPE7zVkzYaWmgoJdOxeY4MfZh7Fl7ylq4wxv
+	 tPHFS5PzH3phPaVk+A5e15jJaxEHvGx/BZaIhBtAhm6d50YGMawp43llLv9k2umXgx3lh
+	 tCat3nSoA9Jfx/EF8iPM9I5acqMKbMGilkO+S3mHa8eExC0wY43wNhds6rE5+M8UcFzn+
+	 tPjrO2UZvCvbZau/qoZruq/N3FeKu0AjnNOYXqUzMvpou0JOoujc12PMWGde36q6Nk1qk
+	 nxkxc9YpwPjy04V/ABB0j39E5bzA5Bp7YTzPePr2KfoUqWOgn1u/SVnNsXBldZ5F+WQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873346;
+	c=relaxed/simple; t=1797873381;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=oD7+B9HQYqXy2rQrYxvu6LzEehTbKOvzfnFhln0hMCo=;
-	b=fpFs8lKNfoPs3rLYt67e6hhHIlfuQ2F24HgmsovgrKmDBlC3FwfaZRdG5ggJA1R/KtCp
-	 hJGcbDw+p9V6xs8m+nOOyX+huwsC95nvOOebp8gza2XlQPRZeFS8HaBMUo/bPmG0Lzp6Q
-	 c2IfVQrsHuktfyjg4TUpdlekAH9XLhEnqxqsxb81XwTQSZCmwNnpZZha0HdN8m5G2ssHp
-	 0rzBaDml5ECqEOAwnDeJbtagjKC9jcR3umqyVDXUVILL07KIMK+oidtBubr48MOUNtb0W
-	 kcsnAu8gRQU05ciE7hxj97fimSZj998tIJlkRtZpB95BQj6wpM+6RENURZ0hHwsVkPg==
+	bh=fOZrq0o86QNs0whW/Mbvgw5BIWTW2PYF8HTYJIXRvys=;
+	b=Wpf1edTw93FR90xXKncDjeMJJ7s055H/boygu08I7ADVfFOGbbwufE4IDqTNj+lgFil5
+	 OEcqHE8qfCftlmWdCwU3Zow20Ys6kWEfZrKRRgPJ0AiR4DoQO6e16VmnmcqokZLuMVBxI
+	 QHBSO70G30WvlhZ4xb7MVElRKmz5nydjnyj7Ih2e7ikCFys3TRfXaeU7BdsqYOVEgsfe8
+	 FH9/p8NvDUjGBEcxgjSUeKcZfJSkBk155lf3e20iFyM0w1oY62ihK4KT7zjiCM6oeqTNR
+	 ZNKufVsG2z489zZXdRzEDXZXUk8wfvShs1hWe79cZMXfITunmpPCMiLSV4OmVdh+ixA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=LSH68s4H;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=ZDt6lle8;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 2AC20F80149
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:15:45 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 2AC20F80149
+	by alsa1.perex.cz (Postfix) with ESMTPS id 34BB5F80557
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:16:20 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 34BB5F80557
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=LSH68s4H
+ header.s=k20260515 header.b=ZDt6lle8
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D165A4066B;
-	Mon, 21 Dec 2026 17:15:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83FB1F000E7;
-	Mon, 21 Dec 2026 17:15:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 20D236217E;
+	Mon, 21 Dec 2026 17:16:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D2E1F000E4;
+	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873341;
-	bh=Igfb91e6TwSvsFAd4YMFSEIDC8HT+HJfjXnrnOll/3Q=;
+	s=k20260515; t=1797873378;
+	bh=SyN2kRUQvY1BxRJCvhzX+D8AOV80vf+dbc+7OMtDWLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LSH68s4HuVRf5GReDTgzqQRNE2UawNdEC/Q6aN8NREKEY7jSRclK5W5oEERAWz16x
-	 3OKHdkH9Ng2cdhxmnw0ADixrv7kv+fABksxB6vz9egKtBGaAYpphdOxdF2yl882y4W
-	 BLi6PEnid0W9Wuhaqyl1Chg0kWJ7N2LZfsprm7yzJwQjSM/1WDCxsfGV1nJARe4OC+
-	 sh4JDiK0AG8z5GFFSApbu8Q1ueTiLVVXYWJtXVX1/x9CKG10JPsB+WlWEG4kLYC9kT
-	 G8UQv4lpdAETNYTM9a2CFJhgMbvStF4Gqw3dWsWFPfea35ZkPMeVZQexe4dAZ4BMdl
-	 dLdkwMIIfpGRg==
+	b=ZDt6lle8toPqu3yT8sVJBdz3PES7a5TyEdJYixbciCd4XnhhEsGR4bRa3253FZ5sZ
+	 HLn7d8Sc1vNyqErdjsYodDciZXp4lc7iPd+WmpEOCxwfI77184RRbOp4IcBEPd2xlf
+	 RtzaNFU113K9F2/ORfrpeFx5oLQSi8qdV1bpr6CdKFYsuP5V6hFhJu+Oj3LE2p4gpd
+	 uGRzN8v0oIJ/T0kHm2kBpRtZFkjrOQ559h2u9hEZFBhIb6np5tw2iJcZ76L4NOO5Jh
+	 wszcdSfuPAeuazpg78W4EIN0Zx+cf+oYKsgiT/cwWsj9uY0xQ0OwpK1XtsdggTidM/
+	 N5Ecx1CTT754Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
+	vkoul@kernel.org,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: amd: yc: Add DMI quirk for Acer Nitro
- AN515-46
-Date: Mon, 21 Dec 2026 11:49:54 -0500
-Message-ID: <20261221171316.1184659-79-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: compress: Set the draining state before
+ the drain trigger
+Date: Mon, 21 Dec 2026 11:50:14 -0500
+Message-ID: <20261221171316.1184659-99-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 5PDHFSHUWYRXL5EEJ2CNV4NRSA3MLFS5
-X-Message-ID-Hash: 5PDHFSHUWYRXL5EEJ2CNV4NRSA3MLFS5
+Message-ID-Hash: 5COYTX6IYKT63TNMLQJDII7TP5WS7EOT
+X-Message-ID-Hash: 5COYTX6IYKT63TNMLQJDII7TP5WS7EOT
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/5PDHFSHUWYRXL5EEJ2CNV4NRSA3MLFS5/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/5COYTX6IYKT63TNMLQJDII7TP5WS7EOT/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,298 +130,384 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 874d50f9be871d1ded0452d3807b04484e7745a6 ]
+[ Upstream commit 84aede82dd4e628d863d5eb597f3b164f1c1f2d9 ]
 
-Add a DMI match entry so the ACP6x sound card is selected on the
-Acer Nitro AN515-46.
+The state of the stream is set to SNDRV_PCM_STATE_DRAINING only after the
+drain trigger has been sent to the driver.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222239
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn
+Drivers can not block in the trigger callback and the drain is completed
+asynchronously: snd_compr_drain_notify() can be called either from the
+trigger callback itself or from a different context as soon as the
+trigger returns. If that happens before the core updates the state then
+the notification is lost: the state is overwritten with DRAINING right
+after it and the wait for the drain to complete will not be woken up.
+
+Set the state before the trigger is issued and restore it if the trigger
+fails. The partial_drain flag is cleared on the error path as well as it
+would otherwise be left set for the next drain.
+
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Link: https://patch.msgid.link/20261007084955.1256-5-peter.ujfalusi@linux.intel.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Acer Nitro AN515-46 quirk should be backported to this 7.3.6 tree.
-The Yellow Carp ACP6x machine driver is already here, the laptop's ACPI
-does not enable the digital mic, and one DMI table entry turns it on.
+Backport `84aede82dd4e` to the checked-out **Linux v7.3.6** tree. A
+driver can complete a drain before the ALSA core starts waiting. The
+core then overwrites the completed state with `DRAINING`, leaving the
+application waiting for a notification the driver already delivered. I
+verified an asynchronous completion path in this tree, applied the patch
+to a temporary copy, compiled the patched source, and tested both drain
+operations. [Local wait helper](/home/sasha/linux-
+cve/sound/core/compress_offload.c:931) · [Completion
+callback](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the ACP6x card
-is selected on the Acer Nitro AN515-46].
+- **1.1 Record:** Subsystem `ALSA: compress`, action `Set`. The stated
+  intent is to enter `DRAINING` before asking the driver to drain.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Peter
+  Ujfalusi <peter.ujfalusi@linux.intel.com>`, `Link: https://patch.msgid
+  .link/20261007084955.1256-5-peter.ujfalusi@linux.intel.com`, and
+  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. [Original submission](https://patch.msgid.link/20261007
+  084955.1256-5-peter.ujfalusi@linux.intel.com)
+- **1.3 Record:** The author describes two failures. Early completion
+  can leave a drain ioctl blocked. A rejected partial drain can leave
+  `partial_drain` set for the next operation. The message gives the
+  ordering that causes the hang, with no affected-version claim, crash
+  trace, or field report.
+- **1.4 Record:** The fix is explicit. Although the subject uses “Set,”
+  the body identifies the lost completion and the missing error
+  rollback.
 
-**Step 1.2:** Record:
-- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222239
-- Link:
-  https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn
-- Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-- Signed-off-by: Mark Brown <broonie@kernel.org>
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Acked-by on the
-  upstream commit `874d50f9be871d1ded0452d3807b04484e7745a6`
-- Upstream author date 2026-11-10, committed by Mark Brown 2026-11-30
+### Phase 2 — Diff analysis
 
-**Step 1.3:** Record: The internal ACP6x DMIC is not created on the Acer
-Nitro AN515-46, so capture falls back to the muffled ALC287 analog mic.
-The author states the fix is a DMI match that selects `acp6x_card`. Bug
-222239 was filed against 7.2.15-300.fc45 on an AN515-46 (Ryzen 7 6800H,
-AMD ACP `[1022:15e2]` rev 60) with `product_name=Nitro AN515-46`,
-`board_vendor=RB`, `board_name=Jimny_RBH`. Zhang Heng wrote that the
-acpidump shows this machine needs the quirk.
+- **2.1 Record:** One file, `sound/core/compress_offload.c`, changes by
+  **+23/−1** across five ordinary diff hunks. The three affected
+  functions are `snd_compress_wait_for_drain()`, `snd_compr_drain()`,
+  and `snd_compr_partial_drain()`.
+- **2.2 Record:** Hunk 1 removes the state write from the wait helper
+  and documents the caller’s responsibility. Hunks 2–3 save the prior
+  state in the full-drain handler, set `DRAINING` before the trigger,
+  and restore the saved state on error. Hunks 4–5 do the same for
+  partial drain and clear `partial_drain` on error. A rejected partial
+  drain preserves `next_track`, so it can be retried. [Full
+  drain](/home/sasha/linux-cve/sound/core/compress_offload.c:966) ·
+  [Partial drain](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:1018)
+- **2.3 Record:** This is a completion-ordering bug. The notifier sets
+  `SETUP` for full drain or `RUNNING` for partial drain, then wakes the
+  queue. The old code can overwrite either result. The patched code
+  preserves it, so the wait predicate succeeds even if the wake happened
+  before the caller reached the wait. A stale `partial_drain` flag would
+  also make a later full-drain notification choose `RUNNING`.
+  [Notifier](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
+  · [Wait predicate](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:952)
+- **2.4 Record:** Regression risk is low. The driver sees the intended
+  in-progress state earlier. Both error paths restore the saved state,
+  and the patch adds no lock, allocation, interface, or change to the
+  wait predicate.
 
-**Step 1.4:** Record: This is not a hidden bug fix. It is an explicit
-hardware-quirk addition.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame attributes the helper’s late state write to
+  `917f4b5cba78`. That version initially waited on a separate completion
+  flag. **`f44f2a5417b2` introduced the specific lost-completion hang**
+  by making both notification and waiting depend on `runtime->state`.
+  Both commits first appeared in v3.13. The separate stale-flag issue
+  dates to `f79a732a8325`, first present in v5.8. All three are
+  ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. I inspected the
+  originating diffs and checked release-tag ancestry directly.
+- **3.3 Record:** Recent changes in the local file address task restart,
+  metadata, gapless buffer geometry, and failed parameter setup. The
+  three upstream commits immediately preceding the candidate address
+  module lifetime, open-file registration, and disconnect handling.
+  Their diffs do not supply any part of the drain fix.
+- **3.4 Record:** Peter Ujfalusi is a listed Intel ASoC and SOF
+  maintainer and a recurring contributor to the local compressed-audio
+  core. His local commits include `eadf0118ab29` on gapless buffer
+  geometry and `612109762a80` on failed parameter setup. Vinod Koul is
+  the listed compressed-audio maintainer. [Compressed
+  audio](/home/sasha/linux-cve/MAINTAINERS:25631) · [Intel
+  ASoC](/home/sasha/linux-cve/MAINTAINERS:12988) ·
+  [SOF](/home/sasha/linux-cve/MAINTAINERS:25691)
+- **3.5 Record:** The fix stands alone. Local handlers, state type,
+  flags, notifier, and wait queue provide everything it uses. Applying
+  and compiling patch 04 by itself confirmed that conclusion.
 
-**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
-element in `yc_acp_quirk_table`. Single-file, surgical.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2:** Record: Before, `dmi_first_match()` skips this laptop and
-`acp6x_probe()` returns `-ENODEV` when ACPI also does not set the card.
-After, board vendor `RB` plus product name `Nitro AN515-46` sets driver
-data to `&acp6x_card`, and the probe registers the DMIC card. Normal
-probe path only; other machines are unchanged.
+- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v5
+  04/28**. It found series revisions v1 through v5. This individual fix
+  was new in v5. During v4 review, Mark Brown identified the interval in
+  which the DSP could finish first. Ujfalusi agreed and proposed saving
+  and restoring the state on trigger failure. Brown subsequently
+  acknowledged applying the v5 series upstream. The retrieved v5 thread
+  contains no objection or stable nomination for patch 04. [Brown’s
+  review](https://lore.kernel.org/r/asTBaMNMC2UlWaKC@sirena.co.uk) ·
+  [Ujfalusi’s reply](https://lore.kernel.org/r/9724b0b1-80dc-4e73-a02c-
+  363354de0035@linux.intel.com) · [Maintainer response](https://lore.ker
+  nel.org/r/179137184235.2423942.7003058373537926327.b4-ty@b4)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Vinod Koul,
+  Jaroslav Kysela, Takashi Iwai, Liam Girdwood, Mark Brown, and `linux-
+  sound`. Brown’s review comment is directly documented. The recipient
+  list alone establishes no review endorsement from the others.
+- **4.3 Record:** The `Link` points to the patch. The evidence for
+  discovery is Brown’s review. I found no separate user or sanitizer
+  report and could not establish an affected-user count.
+- **4.4 Record:** The larger series adds SOF IPC4 compressed audio. Its
+  cover letter reports Arrow Lake IPC4 playback testing with MP3, AAC,
+  and Vorbis, plus NXP IPC3 testing with no drain coverage. The cover
+  letter does not claim that hardware testing exercised early
+  completion. Patch 04 independently fixes the existing core. [Series
+  cover letter](https://lore.kernel.org/r/20261007084955.1256-1-
+  peter.ujfalusi@linux.intel.com)
+- **4.5 Record:** The local stable-mail search returned no matching
+  discussion. Remote stable archive queries encountered HTTP errors or
+  timed out. A separate stable nomination or objection remains
+  **unverified** and carries no weight in the decision.
 
-**Step 2.3:** Record: Hardware quirk. `DMI_MATCH` is a substring match
-(`strstr` in `dmi_matches()`). The pair matches the reporter's DMI
-strings and follows the existing `RB` + `Nitro ANV15-41` / `Nitro
-AN17-41` entries. Those product names do not overlap `Nitro AN515-46`.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: Obviously correct and minimal. A non-match leaves
-the bug in place; it does not change other laptops. No new API, lock, or
-data structure. The bugzilla draft matched `DMI_PRODUCT_NAME` against
-`Jimny_RBH` (that is the board name). The committed patch uses `Nitro
-AN515-46`, which is the product name the reporter published.
+- **5.1 Record:** The two drain handlers and their shared wait helper
+  are the complete set of changed functions.
+- **5.2 Record:** `snd_compr_ioctl()` calls each handler from its
+  corresponding ioctl case while holding `stream->device->lock`. Both
+  handlers call the wait helper after a successful trigger. The compat
+  ioctl forwards to the same dispatcher. [Ioctl
+  dispatch](/home/sasha/linux-cve/sound/core/compress_offload.c:1397) ·
+  [File operations](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:1408)
+- **5.3 Record:** The handlers call `stream->ops->trigger()`. The helper
+  drops the device mutex and waits interruptibly for `state !=
+  DRAINING`. The notifier changes that state and wakes the queue without
+  acquiring the device mutex. The wait checks its condition before
+  sleeping. [Wait helper](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:943) · [Wait
+  implementation](/home/sasha/linux-cve/include/linux/wait.h:501)
+- **5.4 Record:** Intel SST provides a concrete local path. Its
+  compressed trigger submits a DSP drain request without waiting for
+  completion. The threaded IRQ path processes the firmware’s drain
+  message and invokes the registered callback, which reaches
+  `snd_compr_drain_notify()`. That path can run before the ioctl thread
+  executes its next state write. This establishes reachability
+  independently of the new SOF driver. [SST trigger](/home/sasha/linux-
+  cve/sound/soc/intel/atom/sst-mfld-platform-compress.c:184) · [Drain
+  request](/home/sasha/linux-
+  cve/sound/soc/intel/atom/sst/sst_stream.c:409) · [Firmware
+  notification](/home/sasha/linux-
+  cve/sound/soc/intel/atom/sst/sst_ipc.c:281)
+- **5.5 Record:** Qualcomm Q6ASM and Q6APM also notify from end-of-
+  stream event handlers. The core STOP path supplies a related state-
+  handling precedent: it clears `partial_drain` before notifying.
+  [Q6ASM](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6asm-dai.c:542) ·
+  [Q6APM](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6apm-dai.c:169) ·
+  [Core STOP](/home/sasha/linux-cve/sound/core/compress_offload.c:879)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: The machine driver dates to `fa991481b8b22`
-(2021-10-18, "ASoC: amd: add YC machine driver using dmic"), which is in
-`v7.3.6`. The surrounding Swift SFA16-41 and IRBIS 15NBC1011 entries are
-in `v7.3.6` at the insertion point. `git blame` attributes the new entry
-to `3c3bb5b9f99cc` (Zhang Heng, 2026-11-10).
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. Local lines 982 and 1043 issue the triggers before
+  line 943 assigns `DRAINING`. The reviewed source and notifier match
+  `HEAD`. [Late assignment](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:943)
+- **6.2 Record:** `git apply --check --verbose` accepted all five hunks
+  with an eight-line offset and no conflicts. I applied the unmodified
+  patch to a temporary copy of the local source and compiled
+  `compress_offload.o` against the checkout’s configured kernel headers.
+- **6.3 Record:** Local history contains partial-drain completion-state
+  and pause-during-drain fixes. Inspection of their changes and the
+  current source confirms that the late write and missing partial-error
+  cleanup both persist.
 
-**Step 3.2:** Record: No Fixes: tag. Nothing to follow.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: The file is a long series of one-entry DMI quirks.
-This patch is standalone, not "patch X/Y". The same author also wrote
-`c1418abd81f5a` ("Fall back to DMI quirk table when `_WOV` returns 0").
-That change is not in the `v7.3.6` tag. It is not required for this
-laptop (Phase 5).
+- **7.1 Record:** **IMPORTANT** — ALSA compressed-audio core. The
+  affected population is users of compressed-offload devices.
+  `CONFIG_SND_COMPRESS_OFFLOAD` controls the object build. [Core
+  Makefile](/home/sasha/linux-cve/sound/core/Makefile:57)
+- **7.2 Record:** The local `sound/core/` history is active, including
+  November fixes to compressed audio, PCM, and device lifetime. Blame
+  independently establishes the age of this particular bug.
 
-**Step 3.4:** Record: Zhang Heng is a regular contributor of `yc` DMI
-quirks. Mark Brown, the ASoC maintainer, applied the patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: The patch only needs `yc_acp_quirk_table`,
-`acp6x_card`, and the existing `check_dmi_entry` path. All three are in
-`v7.3.6`. It applies at the Swift SFA16-41 / IRBIS boundary with no
-context drift.
+- **8.1 Record:** Applications using a driver that supports compressed
+  drain are affected. Partial drain additionally requires playback and a
+  previously signalled next track. [Partial-drain
+  checks](/home/sasha/linux-cve/sound/core/compress_offload.c:1034)
+- **8.2 Record:** The trigger is completion before the old helper writes
+  `DRAINING`. It is timing-dependent on the verified SST path. An
+  application with access to the device can issue the ioctl without a
+  capability check in the drain path. Field frequency is unknown.
+- **8.3 Record:** **HIGH** for the affected application. Its drain can
+  wait indefinitely after the device has finished. The wait is
+  interruptible, and a successful STOP can release it. The demonstrated
+  impact is a stalled audio operation. [Interruptible
+  wait](/home/sasha/linux-cve/sound/core/compress_offload.c:952) · [STOP
+  recovery](/home/sasha/linux-cve/sound/core/compress_offload.c:879)
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The change preserves completed drains and corrects error
+  recovery. Its scope is three internal functions, and both success and
+  rollback paths passed focused tests.
 
-## Phase 4: Mailing list and bug report
+### Phase 9 — Synthesis
 
-**Step 4.1:** Record: `b4 dig` found a single v1,
-https://patch.msgid.link/20261110025236.206625-1-zhangheng@kylinos.cn.
-The saved thread has the submission and Mark Brown's apply message only.
-He applied it to `broonie/sound.git for-7.4` as commit `874d50f9be87`.
-No NAK, no requested changes, no stable nomination in the thread.
+- **9.1 Record:** Evidence for backporting includes the local driver
+  completion path, the user-visible hang, independent identification
+  during review, clean application, successful compilation, and passing
+  state-transition tests. The residual risk is the earlier state
+  becoming visible to driver callbacks. Hardware timing on this
+  checkout, field incidence, and separate stable-list discussion remain
+  unverified.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**Step 4.2:** Record: Recipients were Mark Brown, `linux-
-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The wait observes early
+  completion. Mock-driver tests covered immediate completion, deferred
+  completion, and trigger rejection for both handlers. |
+  | Fixes a real user-visible bug | PASS | The local firmware callback
+  can finish while the ioctl thread still has a pending write of
+  `DRAINING`. |
+  | Important issue | PASS | A completed audio operation can leave its
+  caller blocked indefinitely. |
+  | Small and contained | PASS | One file, +23/−1, five hunks. |
+  | No new feature or API | PASS | The diff changes internal state
+  ordering and error rollback. |
+  | Applies to this tree | PASS | All hunks applied as supplied, and the
+  patched translation unit compiled. |
 
-**Step 4.3:** Record: Bug 222239, status NEW, importance P3, one
-reporter (AstomKhan, 2026-11-06). Modules `snd_acp6x_pdm_dma`,
-`snd_soc_dmic`, and `snd_soc_acp6x_mach` load with use count 0; `arecord
--l` shows only ALC287 analog. Zhang's 2026-11-10 comment says the
-attached acpidump confirms a DMI entry is required. No user Tested-by
-after the final strings.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary user-visible hang fix.
+- **9.4 Record:** Backport the individual commit to v7.3.6 as written.
+  It needs no companion patch or local adjustment.
 
-**Step 4.4:** Record: Not part of a multi-patch series.
+### Verification
 
-**Step 4.5:** Record: No stable-list discussion in the thread. Lore web
-fetch returned 403; the mbox from `b4 dig -m` is the discussion that was
-available.
-
-## Phase 5: Code semantics
-
-**Step 5.1:** Record: `yc_acp_quirk_table` only. The probe that consumes
-it is `acp6x_probe()`.
-
-**Step 5.2:** Record: `yc_acp_quirk_table` is used only from
-`acp6x_probe()` via `dmi_first_match()`. `acp6x_probe()` is the probe of
-platform device `acp_yc_mach`, registered from `snd_acp6x_probe()` in
-`sound/soc/amd/yc/pci-acp6x.c` when the PCI revision is 0x60, 0x6f, or
-0x62 and the pin config selects PDM mode. The bug report's device is rev
-60, which this PCI probe accepts. This runs at device enumeration on
-boot.
-
-**Step 5.3:** Record: On match, the probe sets platform driver data to
-`&acp6x_card` and calls `devm_snd_soc_register_card()`.
-
-**Step 5.4:** Record: Reachable on this laptop whenever the ACP6x PCI
-driver binds. The acpidump shows why the quirk is the path that works:
-
-- `\_SB.PCI0.GP17.ACP._WOV` exists and returns `\F5WV`.
-- `\F5WV` is a `Name` initialized to `0x01` in `ssdt5` and is not
-  written by any other table, so `_WOV` returns 1.
-- `AcpDmicConnected` does not appear in any extracted table, so
-  `is_dmic_enable` stays false.
-
-In `v7.3.6`, a successful non-zero `_WOV` does not return early. With
-`AcpDmicConnected` absent, the probe falls through to the DMI table and
-returns `-ENODEV` when nothing matches. This entry is what makes `card`
-non-NULL. The separate `_WOV == 0` fallback is a different path; this
-machine's `_WOV` returns 1.
-
-**Step 5.5:** Record: `v7.3.6` already has the same shape of entry for
-`RB` / `Nitro ANV15-41` and `RB` / `Nitro AN17-41`. No existing string
-matches `Nitro AN515-46`.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: Local tree is `v7.3.6-9106-gd1461b6bd0c5b`,
-Makefile `7.3.6`. `sound/soc/amd/yc/acp6x-mach.c` and `acp6x_probe()`
-exist in tag `v7.3.6`. `git merge-base --is-ancestor
-874d50f9be871d1ded0452d3807b04484e7745a6 v7.3.6` is false, and `v7.3.6`
-has no `Nitro AN515-46` entry. The bug is present on this baseline. The
-reporter hit it on 7.2.15, which uses the same probe logic.
-
-**Step 6.2:** Record: Clean apply. The pre- and post-context lines
-(Swift SFA16-41, then IRBIS 15NBC1011) are unchanged in `v7.3.6`.
-
-**Step 6.3:** Record: No other commit in `v7.3.6` adds this product.
-`git log --grep='Nitro AN515-46' -- sound/soc/amd/yc/acp6x-mach.c` shows
-only this change.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: `sound/soc/amd` machine driver. Driver-specific.
-Importance is the laptop's internal microphone, not a core kernel path.
-
-**Step 7.2:** Record: The quirk table is actively extended; `v7.3.6`
-already carries many equivalent entries, and the driver itself has been
-in-tree since 2021. `CONFIG_SND_SOC_AMD_YC_MACH` depends on
-`SND_SOC_AMD_ACP6x` and `ACPI` (`X86 && PCI`). Fedora's 7.2 kernel built
-it.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Users of the Acer Nitro AN515-46 (board vendor
-`RB`). Every other machine keeps its current behavior.
-
-**Step 8.2:** Record: Trigger is boot-time probe on that DMI identity.
-Not an unprivileged syscall attack. The reporter's machine hits it on
-every boot: DMIC card absent, only the analog mic is listed.
-
-**Step 8.3:** Record: Missing internal digital microphone. Severity
-MEDIUM (broken audio function on that laptop; the analog mic still
-enumerates). No oops, leak, or corruption. This is the hardware-quirk
-exception: a one-entry workaround so existing driver code binds to
-broken/incomplete BIOS data.
-
-**Step 8.4:** Record: Benefit is a working DMIC for this laptop, which
-is what bug 222239 asks for. Risk is very low: seven lines, data only,
-same pattern as quirks already in this file. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real user bug with DMI strings and an acpidump;
-`_WOV` returns 1 and `AcpDmicConnected` is absent, so the DMI table is
-the enabling path in `v7.3.6`; strings match the report; identical to
-quirks already shipped in this driver; maintainer applied it; tiny and
-machine-specific.
-
-Against: no runtime Tested-by from the reporter, and the failure is a
-missing mic rather than a crash. The draft bugzilla patch used the board
-name in the product field; the committed patch uses the product name the
-reporter gave.
-
-Unresolved: none that affect the verdict. The acpidump return value of
-`_WOV` was checked directly.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Table entry matches reported DMI;
-   maintainer applied it; acpidump confirms the probe reaches the table.
-   No separate runtime Tested-by.
-2. Fixes a real bug that affects users? PASS. Bug 222239, internal DMIC
-   not created.
-3. Important issue? PASS as a hardware quirk for non-functional onboard
-   audio. Failure severity itself is MEDIUM.
-4. Small and contained? PASS. +7 lines, one file.
-5. No new features or APIs? PASS. Existing card, new match only.
-6. Can apply to this tree? PASS. Context is present in `v7.3.6` and the
-   dependency path does not need the `_WOV == 0` fallback.
-
-**Step 9.3:** Record: Hardware quirk / workaround for an existing
-driver. That category is stable material.
-
-**Step 9.4:** Backport it. Owners of this Nitro lose the internal
-digital mic on 7.3.6, the fix is the same seven-line DMI pattern this
-file already uses, and the ACPI tables show the quirk is sufficient on
-this baseline.
-
-Verification:
-- [Phase 1] Upstream `874d50f9be87`: subject, Closes bug 222239, SOBs
-  from Zhang Heng and Mark Brown; no Fixes/Reported-by/Tested-by
-- [Phase 2] Diff is +7 in `yc_acp_quirk_table`: `DMI_BOARD_VENDOR "RB"`
-  and `DMI_PRODUCT_NAME "Nitro AN515-46"`
-- [Phase 2] `dmi_matches()` in `drivers/firmware/dmi_scan.c` uses
-  `strstr` unless `exact_match` is set
-- [Phase 3] Driver introduced by `fa991481b8b22` (2021-10-18), ancestor
-  of `v7.3.6`; insertion context Swift SFA16-41 / 15NBC1011 present in
-  `v7.3.6`
-- [Phase 3] `c1418abd81f5a` / upstream `cadc502ad7ec` (`_WOV == 0`
-  fallback) is not an ancestor of `v7.3.6`
-- [Phase 4] `b4 dig -c 874d50f9be87`: single v1; `b4 dig -w`: Brown,
-  linux-sound, linux-kernel; mbox contains only the patch and Brown's
-  for-7.4 apply
-- [Phase 4] Bugzilla 222239: reporter on 7.2.15, DMI strings as cited,
-  Zhang confirmed from acpidump; attachment 311416 used product name
-  `Jimny_RBH`; committed patch uses `Nitro AN515-46`
-- [Phase 5] `acp6x_probe()` calls `dmi_first_match(yc_acp_quirk_table)`;
-  `snd_acp6x_probe()` accepts PCI rev 0x60 and registers `acp_yc_mach`
-- [Phase 5] `v7.3.6` probe returns `-ENODEV` only when `_WOV` evaluates
-  successfully and is 0; otherwise it reaches the DMI table
-- [Phase 5] acpidump from attachment 311420, `iasl -d ssdt5.dat`: `_WOV`
-  returns `\F5WV`; `Name (F5WV, 0x01)`; `F5WV` occurs only in
-  `ssdt5.dat`; no `AcpDmicConnected` in any extracted table
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; quirk ancestor check against
-  `v7.3.6` failed; `git grep Nitro AN515-46 v7.3.6` found nothing
-- [Phase 6] `v7.3.6` already has `RB` / `Nitro ANV15-41` and `RB` /
-  `Nitro AN17-41`
-- [Phase 7] `CONFIG_SND_SOC_AMD_YC_MACH` depends on `SND_SOC_AMD_ACP6x
-  && ACPI`
-- [Phase 8] Failure mode is a missing DMIC card on one laptop model,
-  triggered at probe
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, and `git describe
+HEAD`. A bounded subject search on local `master` found no match. The
+same path-limited search on `origin/master` located `84aede82dd4e`. Read
+its full message and trailers. |
+| 2 | Compared `git show` and `--numstat` with the supplied diff. Read
+the local handlers, notifier, and wait predicate. Confirmed the five
+hunks, +23/−1 scope, completion states, and error behavior. |
+| 3 | Ran line-range blame, inspected the historical diffs, and used
+`merge-base --is-ancestor` against `HEAD` and adjacent release tags.
+Checked bounded file, function, and author histories, the three
+preceding upstream diffs, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Matched patch ID
+`4e6cf2af0590`, read the 30-message v5 mailbox and both v4 review
+replies. Direct web fetches and some archive lookups failed. Retried
+through `b4` and `lei` after correcting local invocation errors. The
+patch discussion was recovered. A comprehensive stable-list result was
+unavailable. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace native and compat dispatch, ASoC trigger forwarding, SST request
+and IRQ completion, Qualcomm notifications, and STOP recovery. |
+| 6 | Confirmed the affected sources match `HEAD`. Checked recent file
+history and drain-related changes. Ran the clean-apply check, applied
+the patch in a temporary directory, built the x86-64 object, and
+verified it contained the wait helper and ioctl handler. |
+| 7 | Checked the Kconfig and Makefile entries, subsystem ownership, and
+the latest 20 `sound/core/` commits. |
+| 8 | Inspected device access, partial-drain gates, wait interruption,
+and STOP. Tested the patched functions and real notifier with a mock
+driver and wait primitive. Immediate and deferred completion, both error
+rollbacks, and full drain after rejected partial drain passed. An
+initial test-source extraction failed before compilation and was
+corrected. There was no local `/dev/snd` for a hardware test. |
+| 9 | Checked the local stable rules and candidate ancestry in mainline.
+Weighed the verified local failure and test results independently of
+stable-selection metadata. |
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/core/compress_offload.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 5325ecd0515db..2d5772370aaa2 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -682,6 +682,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Swift SFA16-41"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
+index 54f143f9496ea..b35cdb1ca90c3 100644
+--- a/sound/core/compress_offload.c
++++ b/sound/core/compress_offload.c
+@@ -947,8 +947,10 @@ static int snd_compress_wait_for_drain(struct snd_compr_stream *stream)
+ 	 * It is expected that driver will notify the drain completion and then
+ 	 * stream will be moved to SETUP state, even if draining resulted in an
+ 	 * error. We can trigger next track after this.
++	 *
++	 * The state has been set to SNDRV_PCM_STATE_DRAINING by the caller,
++	 * before the drain trigger was issued.
+ 	 */
+-	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
+ 	mutex_unlock(&stream->device->lock);
+ 
+ 	/* we wait for drain to complete here, drain can return when
+@@ -973,6 +975,7 @@ static int snd_compress_wait_for_drain(struct snd_compr_stream *stream)
+ 
+ static int snd_compr_drain(struct snd_compr_stream *stream)
+ {
++	snd_pcm_state_t state;
+ 	int retval;
+ 
+ 	switch (stream->runtime->state) {
+@@ -987,9 +990,20 @@ static int snd_compr_drain(struct snd_compr_stream *stream)
+ 		break;
+ 	}
+ 
++	/*
++	 * The state must be set to draining before the trigger is issued as the
++	 * drain can be completed by the driver either from the trigger callback
++	 * itself or from a different context as soon as the trigger is called.
++	 * A snd_compr_drain_notify() arriving before the state is updated would
++	 * be lost and the wait for the drain to finish would never be woken up.
++	 */
++	state = stream->runtime->state;
++	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
++
+ 	retval = stream->ops->trigger(stream, SND_COMPR_TRIGGER_DRAIN);
+ 	if (retval) {
+ 		pr_debug("SND_COMPR_TRIGGER_DRAIN failed %d\n", retval);
++		stream->runtime->state = state;
+ 		wake_up(&stream->runtime->sleep);
+ 		return retval;
+ 	}
+@@ -1025,6 +1039,7 @@ static int snd_compr_next_track(struct snd_compr_stream *stream)
+ 
+ static int snd_compr_partial_drain(struct snd_compr_stream *stream)
+ {
++	snd_pcm_state_t state;
+ 	int retval;
+ 
+ 	switch (stream->runtime->state) {
+@@ -1048,9 +1063,16 @@ static int snd_compr_partial_drain(struct snd_compr_stream *stream)
+ 		return -EPERM;
+ 
+ 	stream->partial_drain = true;
++
++	/* See the comment in snd_compr_drain() on the state handling */
++	state = stream->runtime->state;
++	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
++
+ 	retval = stream->ops->trigger(stream, SND_COMPR_TRIGGER_PARTIAL_DRAIN);
+ 	if (retval) {
+ 		pr_debug("Partial drain returned failure\n");
++		stream->partial_drain = false;
++		stream->runtime->state = state;
+ 		wake_up(&stream->runtime->sleep);
+ 		return retval;
+ 	}
 -- 
 2.53.0
 
