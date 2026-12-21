@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFC46081448
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC2D7613B50A
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ELRkOJyD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4xN1inE
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=uph3ZLOS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDt5hon0
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id C275460422;
-	Mon, 21 Dec 2026 18:37:17 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C275460422
+	by alsa0.perex.cz (Postfix) with ESMTPS id 0FD1D6042C;
+	Mon, 21 Dec 2026 18:37:33 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 0FD1D6042C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874647;
-	bh=2Mg33Fzvrx0k/jRKMAUXP3yKuQP4ikSn5lr+uyhP8vw=;
+	s=default; t=1797874663;
+	bh=z+K+TQh/bFN6uzVTWFIHvhM5N3I4UAOYQ/67zFNdC2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=ELRkOJyDX/f/ezJOlP2HEC9t7Ft7nV7Vh5/C3iqCXhbC0yFC32wMSsA6YJEdXI0v4
-	 qem3swqSSwDHhFkXWfwMIxmAEnDXMVpm3m4xHG/QX9Ja4yZyKi+Wbeufy9aSpNDbhI
-	 EiPbMUYUsfHAMROQIhUQ6rwhaG5/G8ODIw2V70EU=
+	b=uph3ZLOSTKdUchv42yJkNoIOWDFz5uIDtDzhLcLLHTXYhREOHCfZuQWN949tH5ymc
+	 geVq6JyaG1hsDmu8T1557N26EnbN8jIvGFTtUJLxHkfbbSfUtBR9HXeijyWZQL94xT
+	 1YsQET53mdk4+p2gUy7O554D8nJZKG3LLslpCJRo=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7E216F80CBA; Mon, 21 Dec 2026 18:30:17 +0100 (CET)
+	id 61422F898F6; Mon, 21 Dec 2026 18:30:20 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4A853F898CD;
-	Mon, 21 Dec 2026 18:30:17 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 423FDF898F4;
+	Mon, 21 Dec 2026 18:30:20 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 81E32F80687; Mon, 21 Dec 2026 18:30:11 +0100 (CET)
+	id 89999F80687; Mon, 21 Dec 2026 18:30:12 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874208;
-	b=i3YxSA0Cor///tq/IiiqolD0c/U+3M7R/lBWucErAlkFY9H2ie+Bal98T6ik7ekB9gWX
-	 +oixM3U/3AUn1a0DJhycCnsSabnZiTUZpbGltJpgYWjxRttD+SavRYUZiKFXCPMMX7mTc
-	 mO7OE8s8URZafLMy9eKGyvWIqTtoDg/1Pe7t7NxGj4GsL2BhGy4blvoMd5SM962jdz/gr
-	 MAgYouGpmEMXY7q27J0xySS9XlSeQOuJJk8GgPXWg1/0Pop47gsvhRgwKNsV9Vc3zT1SA
-	 tgj/s/ml3o2SLjWwb4+NLjtcIoQUUh52whXNEHWeWUqf5zSoWHKFck6r1GHeSKYsCTQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874206;
+	b=ir21mRZMvMBwqh57NaDzHaTpYf4MRt8ULCg+Uw0xtYJ5x251PuyhwgGvBaNf+DiOmeRB
+	 F9NHmQO0WKscB7WRvTyf2Y6phiQvfLL2DfEE6+1BVtZRXY+PQYdn9sEaw0kEVp8jPhsoQ
+	 kdzPMqX/FoYjS1U8tTG/WuN9PmWIrqlh9QudCYSjqYVvquLhN4NHy/Ugfc1RhLJPj6qom
+	 RuFWO9OrvHjBg87UC3Mk1Mijb/FZXd8TPUMMjWmWf4MSe5yrPeqh3CKhS5a1TzAQbTppc
+	 fe2pIhoMykyNwh7tUDgM4ByuoDNZ8CmCAHyOzMTyHDnzvsw4JpUGNPla2y9JRJaShSw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874208;
+	c=relaxed/simple; t=1797874206;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=2Mg33Fzvrx0k/jRKMAUXP3yKuQP4ikSn5lr+uyhP8vw=;
-	b=PWINJuXbuDUGZnjSk9vxMaozgb/joH3B0bw8CWif3aY88swN1i6LoSC4Pg7rCVALfozL
-	 uyV6OY+MV216OwQwk6Ofbo4+RbBuKifKvRyH6X4GwJey0e680bsY3Ca2MCOpUaBpXRjKH
-	 OYhvkJVn5Vi7C/ubm5URuXmS1KsP3A+1yTQmSFecwwbihRkBvG2fQ1ozJqe/vEfd3tXlT
-	 hHe6rd0QUkVcwgIDC1Ge3pOySihbYSNPSrBtCBOh3nugl9oPnK2VQXgqMPdHKDc/ZQVxK
-	 NDL4AUfw6jfaVOsl5gEBrpOcPdDRoTIewRe558gcZoh28Q5l6yXGSlAr/w3KolwATVA==
+	bh=z+K+TQh/bFN6uzVTWFIHvhM5N3I4UAOYQ/67zFNdC2I=;
+	b=cV6kNuBUgVDHMN2JB5HsH0lsR7Strxf+/ENL0O0YsygK1w9wyV98P7YVi9gKlYefM879
+	 J3ArjHoXOgep9tJpTIBkurR3uBGwuChKgHeQe4ZOaMgEUHhVjd1nnYAKLhi6Qrca8vift
+	 CfNENJj2ZY6M50iC4fdDFe1Gr1ZemD3YRZ4JCexfL6+WIiLR3HNqCQvWOlSojEmqYgSTt
+	 JulIgpRZK+xUWqLkL/1jnP59bYKjzKraHWrhhkfTtuXs5rkkCoUdLJvCykGBeF8yvALOn
+	 Q4JVqe/CM3IZAgVGUiGoLLB26Qly3UkU19QSpodVKCuq7rnwI5jzc8mnqxizL5INBhA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=m4xN1inE;
+ header.s=k20260515 header.b=dDt5hon0;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 99A2EF898D2
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:30:07 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 99A2EF898D2
+	by alsa1.perex.cz (Postfix) with ESMTPS id 721E5F80C92
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:30:05 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 721E5F80C92
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=m4xN1inE
+ header.s=k20260515 header.b=dDt5hon0
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9B3AB62460;
-	Mon, 21 Dec 2026 17:30:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31DAE1F000D9;
-	Mon, 21 Dec 2026 17:30:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7B1706248A;
+	Mon, 21 Dec 2026 17:30:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 533311F000DA;
+	Mon, 21 Dec 2026 17:30:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874206;
-	bh=WK+bh7nl2nAJ5r4rWc1wIiKJNHJsKztQY6OXAlIOKGQ=;
+	s=k20260515; t=1797874203;
+	bh=IKhe4aGLqu9sWqhAq2Rhbigw86rLyAekpVjgupOk/5E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m4xN1inETpGqCLO2dcpLTfWdPaJMJ/JRFuvKnhjd9j/LPjH9tRhCEt35uoRWcEnoT
-	 wsNRfB6GbJI7/0wvvhcQmyN7yXhCntyII3/OKT9m6paEVv5Pezwc9147N723SblgAh
-	 1fkw+wm2hYbmfQaEw8PQa75QnpC11mRiu82EH93twYH/7ALwZWjtlGqkL0h2yPIjLn
-	 ubxqkRGfhrLbhpXHTb/OBfbgQfirad5VtFbiS4BIX8aK8Xh73mjUCZaL2tzKfgiwqr
-	 ahtF8wT0vhcLNg9Ik2T9VK5JqOspGazwo+d0W+nKEoYgssSxqGF8WH0y2mCBUGAMKV
-	 I3zNnyfwYE0SA==
+	b=dDt5hon0D5fZfrWAGiFzFD9yILEejhJlVNgi6FspQ2xJsFv1WcgK6K47zDngLT1sa
+	 un/FgOYZs6tdmu9HNq464DiYFyyPnmOAELVoKURWDQUhkHwDECNQSwKRFGQnF/Ar3C
+	 P3MYuRW+SeNgaql3g0Z+RCP0ABDwH6wkDnPLP5b9Yv/nAIN3NN+z/t37hRV2EtUkN/
+	 Wao+u9gl/zZigk0AS1lbWPz7wmjseVZaD1LT3eJ8dEGCmZxP8aGbrEt+kzCPxs9KmG
+	 fD8kI1RZmWl9lcqJDFEvXZE7aitRc4rhUxwlJpcsh6BekEfhHCMel5T/WzKWN+HQMi
+	 zrYp2Jmq4738Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "chris@kode54.net" <chris@kode54.net>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Marco Giunta <marco_giunta@outlook.it>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add quirk flags for Logitech PRO
- X 2 LIGHTSPEED
-Date: Mon, 21 Dec 2026 11:57:32 -0500
-Message-ID: <20261221171316.1184659-537-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda: aw88399: Switch to use
+ acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 11:57:30 -0500
+Message-ID: <20261221171316.1184659-535-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: WQL6HBONA2O3WXNNXVXCIUZGBLNDZCMG
-X-Message-ID-Hash: WQL6HBONA2O3WXNNXVXCIUZGBLNDZCMG
+Message-ID-Hash: L3W2S67UEXXUNSTFNQBYE3L5CKU7PB2M
+X-Message-ID-Hash: L3W2S67UEXXUNSTFNQBYE3L5CKU7PB2M
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WQL6HBONA2O3WXNNXVXCIUZGBLNDZCMG/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/L3W2S67UEXXUNSTFNQBYE3L5CKU7PB2M/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,342 +129,319 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: "chris@kode54.net" <chris@kode54.net>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 4fc210ff1deaa67579b4f36c820a91c0a222e363 ]
+[ Upstream commit 7df0f9ee9c5a1aa70b9b34ec719324d2961cb7a7 ]
 
-The receiver of the Logitech PRO X 2 LIGHTSPEED headset (046d:0af7)
-resets itself on ordinary requests such as SET_INTERFACE when it has
-been hotplugged and not yet gone through a reset of its own. When the
-probe-time interface setup runs shortly after configuration, the
-receiver can instead stop answering control requests altogether until
-its watchdog resets it about 77 seconds later, and the headset may not
-pair afterwards.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Skip the probe-time interface setup, so that the first alt setting
-change happens at stream open. The receiver still resets once there,
-but re-enumerates within half a second and then works normally. Also
-set IFACE_DELAY: the delay after SET_INTERFACE lets the receiver drop
-off before the sample rate request is sent; otherwise that request is
-in flight when the device disappears and the disconnect waits for the
-control message timeout, delaying recovery by five seconds.
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-Keep CTL_MSG_DELAY_1M from the Logitech vendor entry, which a device
-entry replaces.
-
-A receiver that is present at boot is not affected.
-
-Assisted-by: AI
-Signed-off-by: Christopher Snowhill <chris@kode54.net>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261120120356.10909-3-chris@kode54.net
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Acked-by: Marco Giunta <marco_giunta@outlook.it>
+Link: https://patch.msgid.link/2568518.jE0xQCEvom@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `4fc210ff1dea` to the checked-out **Linux v7.3.6** tree. A
-hotplugged Logitech PRO X 2 LIGHTSPEED receiver can stop responding for
-about 77 seconds and still fail to pair. The author tested the
-workaround on two USB ports with v7.3.5. In both tests the receiver
-recovered within half a second and played normally. The three-line patch
-applies cleanly to v7.3.6, and I compiled the patched object against
-this checkout. [Hardware test report](https://lore.kernel.org/linux-
-sound/20261120120356.10909-1-chris@kode54.net/)
+Backport `7df0f9ee9c5a` to the checked-out **v7.3.6** tree. Its AW88399
+driver takes a device reference after the ACPI lookup has released the
+lock protecting that device. The replacement helper already exists in
+v7.3.6 and takes the reference while holding the lock. The upstream
+patch applies cleanly, and I compiled the patched driver object. Runtime
+behavior on affected hardware remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: usb-audio`. Action `Add`. The commit
-  assigns existing quirk flags to receiver `046d:0af7` to change when
-  the driver configures its streaming interface.
-- **1.2 Record:** The complete trailers are `Assisted-by: AI`, `Signed-
-  off-by: Christopher Snowhill <chris@kode54.net>`, `Signed-off-by:
-  Takashi Iwai <tiwai@suse.de>`, and `Link:
-  https://patch.msgid.link/20261120120356.10909-3-chris@kode54.net`.
-  There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
-  `Acked-by`, or stable `Cc` trailers. The cover letter supplies the
-  test evidence. [Original submission](https://patch.msgid.link/20261120
-  120356.10909-3-chris@kode54.net)
-- **1.3 Record:** The author observed that a freshly hotplugged receiver
-  can wedge during probe-time interface setup. Its watchdog resets it
-  about 77 seconds later, and pairing can still fail. Deferring the
-  active alternate setting until stream setup leaves one receiver reset.
-  Delaying the next request then avoids a further five-second control-
-  transfer timeout. The author reports that receivers present at boot do
-  not exhibit the failure. The commit gives no first affected version.
-  [Patch and failure description](https://lists.openwall.net/linux-
-  kernel/2026/11/20/1651)
-- **1.4 Record:** The subject describes a table addition. Its purpose is
-  explicit in the body and verified by the playback test: it restores
-  usable hotplug behavior on hardware the driver already supports.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ALSA: hda: aw88399`, verb **Switch**. The stated intent
+is to use the reference-taking ACPI lookup in the amplifier probe. |
+| 1.2 Tags | `Signed-off-by: Rafael J. Wysocki
+<rafael.j.wysocki@intel.com>` · `Acked-by: Marco Giunta
+<marco_giunta@outlook.it>` · `Link:
+https://patch.msgid.link/2568518.jE0xQCEvom@rafael.j.wysocki`. No other
+trailers are present. |
+| 1.3 Body | The author describes a potential use-after-free if the
+physical device is removed after lookup releases `physical_node_lock`.
+The message gives no observed crash, reproducer, or affected version. |
+| 1.4 Hidden fix | The subject reads like an API migration. The body
+identifies a separate reason to take it for stable: the existing caller
+has a gap between finding the device and acquiring its reference.
+[Original submission](https://patch.msgid.link/2568518.jE0xQCEvom@rafael
+.j.wysocki) |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One hunk in `sound/usb/quirks.c`, **3 insertions, 0
-  deletions**. It adds one `DEVICE_FLG` entry to `quirk_flags_table[]`.
-  No function body changes.
-- **2.2 Record:** Before the patch, `046d:0af7` reaches the Logitech
-  vendor entry and receives `CTL_MSG_DELAY_1M`. Afterward, the exact
-  device entry supplies that flag plus `SKIP_IFACE_SETUP` and
-  `IFACE_DELAY`. The lookup returns after its first match, so explicitly
-  carrying the vendor flag is necessary. [Local table
-  lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739)
-- **2.3 Record:** This is a hardware timing workaround. The skip flag
-  bypasses the parser’s per-format interface, pitch, and sample-rate
-  setup after it registers the stream and endpoints. The delay flag
-  makes endpoint setup wait 50 ms after a successful interface change.
-  The enclosing probe path still requests alternate setting zero after
-  parsing. The precise change is to defer selection of the *active
-  streaming setting*. [Parser](/home/sasha/linux-
-  cve/sound/usb/stream.c:1257) · [Enclosing probe
-  path](/home/sasha/linux-cve/sound/usb/card.c:319) · [Endpoint
-  delay](/home/sasha/linux-cve/sound/usb/endpoint.c:935)
-- **2.4 Record:** The exact VID/PID bounds the regression risk. The two
-  behavioral costs for this receiver are deferred initialization and an
-  extra 50 ms on qualifying interface changes, including after recovery.
-  The existing 1–2 ms class-control delay is preserved. [Control-message
-  delay](/home/sasha/linux-cve/sound/usb/quirks.c:1993)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one hunk, one function, **+1/−2**. The
+change is confined to `aw88399_hda_acpi_probe()`. [Driver source](
+/home/sasha/linux-cve/sound/hda/codecs/side-codecs/aw88399_hda.c:212) |
+| 2.2 Before and after | On the normal probe path,
+`get_device(acpi_get_first_physical_node(adev))` acquires the reference
+after the inner call returns. `acpi_bus_get_primary_device(adev)`
+selects the same first node and calls `get_device()` before its mutex
+guard goes out of scope. [Both helper
+implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:777) |
+| 2.3 Mechanism | This is a reference-acquisition race.
+`acpi_bind_one()` holds a reference for the physical-node association.
+`acpi_unbind_one()` removes the entry under the same mutex, then drops
+that reference. The old lookup returns a pointer without acquiring a
+reference of its own. [ACPI binding and unbinding](/home/sasha/linux-
+cve/drivers/acpi/glue.c:324) |
+| 2.4 Quality | The new helper returns one owned reference or `NULL`.
+The existing `__free(put_device)` balances that reference across all
+returns, and the existing `-ENODEV` path handles `NULL`. The patch adds
+no lock acquisition order or driver error path. [Cleanup
+definition](/home/sasha/linux-cve/include/linux/device.h:1369) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the restored probe-time interface setup
-  to `16f1f838442d`, present by v6.2, and its UAC1 ordering to
-  `5fadc941d075`. The Logitech vendor delay comes from `f748385471f7`,
-  the endpoint delay flag from `1f074fe56987`, and the skip flag from
-  `38c322068a26`, present by v7.0. All are ancestors of local `HEAD`.
-  The neighboring `3ac761b613c7` entry is for product `0aba`. These
-  dates establish the code history. The first release on which this
-  receiver exhibited the fault is unknown.
-- **3.2 Record:** No `Fixes:` target is supplied. The author documents a
-  receiver firmware interaction and gives no kernel regression boundary.
-- **3.3 Record:** The candidate is patch 2/2. Its parent,
-  `9d30450b6ac8`, strips whitespace from the `quirk_flags` module-
-  parameter string. Recent local file history also contains an older
-  mixer fix for this exact receiver, examined in 6.3.
-- **3.4 Record:** The path-limited author search found these two
-  submissions by `chris@kode54.net` in the candidate’s history and no
-  earlier match in local `sound/usb/` history under that address.
-  Snowhill supplied the hardware tests. `MAINTAINERS` lists Jaroslav
-  Kysela and Takashi Iwai for sound. Iwai signed the commit and replied
-  to the submission. [Sound maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25610)
-- **3.5 Record:** Patch 1 is absent from local ancestry and is
-  unnecessary here. Card initialization reads the built-in table
-  directly, then separately processes text overrides. The constants,
-  table matcher, and both behavioral flag consumers exist in v7.3.6.
-  [Initialization order](/home/sasha/linux-cve/sound/usb/card.c:710)
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame points to `5713fea91f18`, which
+converted the release to automatic cleanup. Reading its parent history
+shows that **`de7027c9149f` introduced the two-step lookup with the
+driver**. Both commits are ancestors of `v7.3-rc1` and local `HEAD`, and
+neither is an ancestor of `v7.2`. The first release series carrying this
+driver bug was v7.3. |
+| 3.2 `Fixes:` | No `Fixes:` trailer to follow. Inspection of the
+driver-creation and cleanup diffs independently establishes the origin.
+|
+| 3.3 File history | The four local file commits cover driver creation,
+two Lenovo enablement changes, and automatic cleanup. The cleanup
+retained the same lookup expression. Upstream submitted this fix as
+patch 11/17. |
+| 3.4 Author | `MAINTAINERS` lists Rafael J. Wysocki as ACPI maintainer.
+His related commits include `72530e1f72b0`, introducing the helper, and
+`a9ba4dd2f18b` and `87ee7d704f69`, using it in ACPI platform and scan
+code. Marco Giunta authored the original driver and acknowledged this
+conversion. [ACPI maintainership](/home/sasha/linux-cve/MAINTAINERS:278)
+|
+| 3.5 Prerequisites | The functional prerequisite, `72530e1f72b0`, is an
+ancestor of local `HEAD`. Series patch 1, `e7280ab196ba`, exposes the
+header to builds without ACPI. The AW88399 I²C configuration requires
+ACPI, and its existing include path already declares the helper. Patch
+11 can stand alone here. [Driver Kconfig](/home/sasha/linux-
+cve/sound/hda/codecs/side-codecs/Kconfig:20) · [Header
+inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30) |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched patch 2/2 by patch ID. Its revision
-  search found v1 of the November series. The four-message thread
-  contains the cover letter, both patches, and Iwai’s reply confirming
-  he applied both upstream. The reply records no objection, requested
-  revision, or stable nomination. [Original
-  thread](https://lore.kernel.org/linux-
-  sound/20261120120356.10909-1-chris@kode54.net/T/)
-- **4.2 Record:** `b4 dig -w` identified Takashi Iwai, Jaroslav Kysela,
-  Rong Zhang, Christopher Snowhill, `linux-sound`, and `linux-kernel`.
-  Both listed sound maintainers received it. Iwai replied. [Submission
-  headers](https://lists.openwall.net/linux-kernel/2026/11/20/1651)
-- **4.3 Record:** Snowhill is the firsthand tester. On v7.3.5, cold
-  hotplugs on a front-panel PROM21 port and a rear CPU xHCI port behind
-  a hub both recovered within half a second and played normally. The
-  cover also reports a warning-free `W=1` build of `sound/usb/` with the
-  series. I found one firsthand reporter of this timing failure in the
-  matched thread. [Cover letter and test
-  results](https://lore.kernel.org/linux-
-  sound/20261120120356.10909-1-chris@kode54.net/)
-- **4.4 Record:** The cover describes separate tests for the sysfs
-  parser and the receiver. Source inspection confirms the receiver entry
-  can be taken independently. [Companion parser
-  patch](https://lore.kernel.org/linux-
-  sound/20261120120356.10909-2-chris@kode54.net/)
-- **4.5 Record:** The stable-archive model-name search returned an
-  earlier mixer `GET_CUR` discussion for this receiver. I found no
-  stable-specific technical objection or nomination concerning the
-  November hotplug workaround. The narrower stable query for the ID and
-  watchdog returned HTTP 404, so the archive search cannot establish an
-  exhaustive negative. [Earlier mixer patch](https://lore.kernel.org/sta
-  ble/20260817132539.375555340@linuxfoundation.org/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
+patch ID to **v1 11/17**. `b4 dig -a` found only v1. The saved thread
+contains Giunta’s acknowledgement and no objection or stable nomination
+for this patch. [Patch and discussion](https://lore.kernel.org/all/25685
+18.jE0xQCEvom@rafael.j.wysocki/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed that the recipients included
+sound maintainers Jaroslav Kysela and Takashi Iwai, `linux-sound`,
+`linux-acpi`, and LKML. The patch-specific acknowledgement came from
+Giunta. [Archived reply](https://lore.kernel.org/all/SN6PR19MB23030375FC
+66A5E8F4296C9AFC832@SN6PR19MB2303.namprd19.prod.outlook.com/) |
+| 4.3 Bug report | The commit link leads to the patch. Neither the patch
+nor its reply reports a hardware failure or sanitizer finding. A
+targeted archive search found no separate AW88399 crash report for this
+issue. The number of affected users is unknown. |
+| 4.4 Series | The cover letter calls out header visibility. Patches 10
+and 12 convert CS35L41 and TAS2781, and patch 17 removes the old helper.
+Those sibling conversions and the removal are unnecessary for this
+driver change. [Series cover letter](https://lore.kernel.org/all/7995179
+.EvYhyI6sBW@rafael.j.wysocki/) |
+| 4.5 Stable discussion | Direct lore web requests returned HTTP 403.
+The fallback archive search found no AW88399-specific stable discussion
+mentioning this helper or lock. A later hardware-enablement thread
+mentions the candidate because it shifts source lines. [Later
+discussion](https://lists.openwall.net/linux-kernel/2026/10/10/376) |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The only modified symbol is the static
-  `quirk_flags_table[]`. Its direct reader is
-  `snd_usb_init_quirk_flags_table()`.
-- **5.2 Record:** On USB probe, `usb_audio_probe()` calls
-  `snd_usb_audio_create()`, which initializes the flags. Normal stream
-  discovery then goes through `snd_usb_create_streams()`,
-  `snd_usb_create_stream()`, and `snd_usb_parse_audio_interface()` to
-  the parser that tests the skip flag. [USB probe](/home/sasha/linux-
-  cve/sound/usb/card.c:952) · [Stream discovery](/home/sasha/linux-
-  cve/sound/usb/card.c:319)
-- **5.3 Record:** On PCM preparation, `snd_usb_pcm_prepare()` calls
-  `snd_usb_endpoint_prepare()`. On its interface-first path, endpoint
-  setup selects the active interface before pitch and sample-rate setup.
-  `endpoint_set_interface()` implements the 50 ms delay. The USB control
-  helper uses 5,000 ms get/set timeouts, and disconnect waits for
-  outstanding users. Those details support the timing mechanism in the
-  report. [PCM preparation](/home/sasha/linux-cve/sound/usb/pcm.c:670) ·
-  [Operation order](/home/sasha/linux-cve/sound/usb/endpoint.c:1498) ·
-  [Timeouts](/home/sasha/linux-cve/include/linux/usb.h:1936) ·
-  [Disconnect wait](/home/sasha/linux-cve/sound/usb/card.c:1135)
-- **5.4 Record:** Physical hotplug reaches USB probe automatically. An
-  application with access to the PCM device can reach endpoint
-  preparation through ordinary ALSA playback and
-  `SNDRV_PCM_IOCTL_PREPARE`. The user-visible trigger requires no
-  driver-management operation. [PCM ioctl dispatch](/home/sasha/linux-
-  cve/sound/core/pcm_native.c:3460)
-- **5.5 Record:** The local table already uses `SKIP_IFACE_SETUP` for
-  the SMSL USB DAC and Focusrite devices, with explicit model exceptions
-  for some Focusrite hardware. The candidate uses the existing mechanism
-  at product scope. [SMSL entry](/home/sasha/linux-
-  cve/sound/usb/quirks.c:2435) · [Focusrite entries](/home/sasha/linux-
-  cve/sound/usb/quirks.c:2601)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `aw88399_hda_acpi_probe()` is the sole changed
+function. |
+| 5.2 Callers | Its sole direct caller is `aw88399_hda_probe()`, reached
+from the registered `aw88399_hda_i2c_probe()` callback during device
+binding. [Common probe](/home/sasha/linux-cve/sound/hda/codecs/side-
+codecs/aw88399_hda.c:260) · [I²C callback](/home/sasha/linux-
+cve/sound/hda/codecs/side-codecs/aw88399_hda_i2c.c:14) |
+| 5.3 Callees | The probe finds the first ACPI device matching
+`AWDZ8399`, obtains its first physical device, releases the ACPI-device
+reference, and uses the physical device’s handle to read `_SUB`. The
+ACPI-device reference and the physical-device reference have distinct
+lifetimes. [Probe body](/home/sasha/linux-cve/sound/hda/codecs/side-
+codecs/aw88399_hda.c:196) |
+| 5.4 Reachability | I²C device binding reaches the lookup. Device
+deletion reaches `device_platform_notify_remove()`,
+`acpi_device_notify_remove()`, and `acpi_unbind_one()`. The probe
+performs a first-match lookup by hardware ID, so it cannot assume the
+returned physical device is the I²C client already being probed.
+Administrative driver binding is exposed through an owner-write-only
+attribute. An unprivileged trigger was not established. [ACPI
+lookup](/home/sasha/linux-cve/drivers/acpi/utils.c:1059) · [Device
+deletion](/home/sasha/linux-cve/drivers/base/core.c:3970) · [Binding
+attribute](/home/sasha/linux-cve/drivers/base/bus.c:277) |
+| 5.5 Similar patterns | The local CS35L41 and TAS2781 I²C/SPI drivers
+also use the two-step expression. Local ACPI platform code already pairs
+the replacement helper with `__free(put_device)`, as proposed here.
+[Existing use of the replacement](/home/sasha/linux-
+cve/drivers/acpi/acpi_platform.c:148) |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138e`. The local table lacks an exact `046d:0af7` entry, and
-  the probe sequence implicated by the author is present. The flag
-  definitions and the relevant card, stream, PCM, endpoint, clock, and
-  control-helper files are identical to the author-tested v7.3.5 tag.
-  The intervening `quirks.c` change concerns Behringer boot handling.
-- **6.2 Record:** `git apply --check --index --verbose` accepted the
-  upstream hunk at local line 2293 with a line offset only. I applied it
-  independently to a temporary copy of the local source and compiled
-  `quirks.o` with `W=1`. The compilation produced no warnings. No
-  backport edits are required.
-- **6.3 Record:** `c973e61895db` previously added a mixer `GET_CUR`
-  quirk for `046d:0af7`. `9e8a6fc3b1a5` removed that entry when its
-  mixer behavior became the default. Both commits are local ancestors.
-  Neither supplies the probe skip or endpoint delay needed for this
-  hotplug failure.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138`. The Makefile agrees. Both `HEAD` and the working file
+have the exact upstream preimage blob, `11cef49230242`. [Affected
+line](/home/sasha/linux-cve/sound/hda/codecs/side-
+codecs/aw88399_hda.c:213) |
+| 6.2 Backport difficulty | `git apply --check --index` passed. Applying
+the patch to a temporary copy produced the exact upstream result blob,
+`439ad45557a4d`. Kbuild compiled the patched x86-64 driver object, and
+`nm` confirmed references to `acpi_bus_get_primary_device` and
+`put_device`. No source adjustment was needed. |
+| 6.3 Equivalent fix | Path-limited history found the earlier cleanup.
+Reading the current caller and both helper implementations confirms that
+the reference-acquisition gap is still present. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** for this change. It affects one
-  receiver in the ALSA USB Audio driver, built under
-  `CONFIG_SND_USB_AUDIO`. The checkout’s saved configuration disables
-  that option. The source-tree decision applies to users who enable the
-  driver. [Driver configuration](/home/sasha/linux-
-  cve/sound/usb/Kconfig:13)
-- **7.2 Record:** The last 20 local `sound/usb/` changes include device
-  quirks, mixer corrections, and driver fixes. The file history includes
-  exact-product quirks for the Logitech C200 and the distinct PRO X
-  Wireless.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in reach. The changed code is the
+ALSA HDA side-codec driver for the AW88399 amplifier. The shared ACPI
+implementation is outside the diff. |
+| 7.2 Activity | The 20 most recent local side-codec commits include
+November fixes for CS35L41 ACPI reference handling and TAS2781
+calibration. The narrower AW88399 file history contains four commits. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of receiver
-  `046d:0af7` with USB audio enabled. The table match is device-
-  specific.
-- **8.2 Record:** The documented trigger is an ordinary cold hotplug
-  before the receiver has reset itself. The application-side trigger is
-  starting a stream with PCM access. The author observed the behavior on
-  two port topologies. Its frequency across the installed population is
-  unknown.
-- **8.3 Record:** **HIGH for affected users.** The receiver can be
-  unavailable for about 77 seconds and pairing can still fail. One
-  firmware reset persists with the workaround, but both reported tests
-  recovered promptly and played audio. [Hardware
-  observations](https://lore.kernel.org/linux-
-  sound/20261120120356.10909-1-chris@kode54.net/)
-- **8.4 Record:** **High device-specific benefit, low regression risk.**
-  The improvement was measured on hardware. The cost is bounded to one
-  product, with an existing 50 ms delay on applicable interface changes.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Systems that bind the AW88399 HDA I²C driver to
+matching hardware. The tree includes Lenovo Legion models and an
+`AWDZ8399` platform entry describing two amplifier instances. The driver
+configuration depends on I²C, ACPI, and ASoC. [Platform
+entry](/home/sasha/linux-cve/drivers/platform/x86/serial-multi-
+instantiate.c:310) · [Lenovo model entries](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:8445) |
+| 8.2 Trigger | Probe must overlap removal of the physical device
+returned by the lookup, with its final reference released before the old
+caller obtains one. The code establishes the ownership gap. Its
+frequency on shipping hardware is unknown. |
+| 8.3 Severity | **HIGH if triggered.** `get_device()` accesses the
+device’s embedded kobject, so a stale pointer is a kernel memory-safety
+failure. An actual crash, privilege escalation, or other observed
+outcome is unverified. [Device reference
+implementation](/home/sasha/linux-cve/drivers/base/core.c:3872) |
+| 8.4 Trade-off | High consequence for the affected driver, narrow
+exposure, and low backport risk. The patch closes the lifetime gap using
+an existing exported helper, preserves the caller’s reference balance,
+and compiled against the target tree. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the firsthand
-  failure report, two successful port tests, local code-path
-  verification, clean application, and successful object build.
-  Limitations are the residual first-stream reset, one firsthand tester,
-  and no independent hardware run on v7.3.6. The first affected kernel
-  release remains unknown.
-- **9.2 Record:**
+**9.1 Record:** The evidence for backporting is the exact vulnerable
+expression in v7.3.6, the verified teardown and reference semantics, the
+available helper, the driver author’s acknowledgement, and the clean
+application and compilation. The limits are the hardware-specific reach,
+unknown incidence, and absence of a runtime test on an affected machine.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Local flag semantics match the
-  workaround. The author verified playback on two ports. |
-  | Fixes a real user-visible bug | PASS | Cold hotplug can wedge the
-  receiver and prevent pairing. |
-  | Important issue | PASS | Prolonged loss of headset availability.
-  Hardware quirks explicitly qualify under the local rules. |
-  | Small and contained | PASS | Three added lines, one table entry, one
-  USB product. |
-  | No new feature or API | PASS | Reuses three existing flags in the
-  existing driver. |
-  | Applies to the local tree | PASS | Upstream hunk applies cleanly and
-  the patched object compiles. |
+**9.2 Record:** Assessment against the [local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
 
-- **9.3 Record:** The applicable stable category is a **hardware
-  quirk**. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** Backport the device-table commit by itself to v7.3.6.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Lock and ownership semantics
+verified in source. Patched-object build passed. Test coverage was
+compile-only. |
+| Fixes a real bug affecting users | **PASS** | A supported hardware
+probe performs a reference acquisition outside the lock protecting the
+lookup. |
+| Important issue | **PASS** | Potential kernel use-after-free on device
+removal. |
+| Small and contained | **PASS** | One driver function, +1/−2. |
+| No new feature or API | **PASS** | Calls an existing GPL-exported
+helper. |
+| Applies to this tree | **PASS** | Exact preimage, successful
+application check, exact result blob, and successful object build. |
+
+**9.3 Record:** No exception category applies. This qualifies as a
+driver memory-safety fix.
+
+**9.4 Record:** The reference-lifetime correction has standalone value
+for v7.3.6. The rest of the API migration is unnecessary for this
+backport.
 
 ### Verification
 
-| Phase | Verification action and result |
+| Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, `Makefile`, `git describe HEAD`, and
-commit identity. A path-limited subject search located `4fc210ff1dea` on
-`origin/master`. Read its full body and trailers. The matching project-
-memory path had no `memory/` directory. |
-| 2 | Inspected the upstream patch and `--numstat`, local table order,
-flag mask, first-match return, parser guard, enclosing alternate-zero
-request, and both delay implementations. Confirmed one three-line
-insertion. |
-| 3 | Ran line-limited blame, inspected the originating commits, checked
-release-tag and local ancestry, and searched file, subsystem, function,
-and author history with path limits. Confirmed the existing flag
-implementations and separate parser change. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
-all four thread messages. Direct Lore web fetches failed. The `b4` mbox
-and an accessible mailing-list mirror verified the submission. Archive
-searches located the sound thread and the earlier stable mixer patch.
-The narrower stable query returned 404. |
-| 5 | Semcode was unavailable. Used source searches and function bodies
-to trace USB probe, table initialization, stream parsing, PCM ioctl
-dispatch, endpoint setup, control timeouts, and disconnect. Compared
-sibling quirk entries. |
-| 6 | Compared v7.3.5 with local `HEAD`, inspected both historical mixer
-commits, checked forward application against the index, and built a
-temporary patched `quirks.o`. `nm` confirmed the table and lookup
-function in the object. The tracked driver source stayed clean. |
-| 7 | Checked `MAINTAINERS`, Kconfig, Kbuild, the saved configuration,
-and the last 20 path-limited subsystem commits. Confirmed driver scope,
-maintainers, and recent activity. |
-| 8 | Cross-checked timing and pairing claims against the author’s
-messages. USB enumeration found no attached `046d:0af7`, so local
-hardware timing and pairing remain **unverified**. |
-| 9 | Checked the local stable rules and ran `git diff --check`
-successfully. Local strict checkpatch on the formatted commit reported
-zero errors and one metadata warning: the `From` display name is the
-email address, while the sign-off uses Christopher Snowhill’s name. The
-warning concerns attribution formatting. |
+| 1 | Matched the subject in path-limited upstream history. `git show`
+verified the commit body, author, and three trailers against the
+supplied candidate. |
+| 2 | Compared both Git blobs and checked `--numstat`. Read both ACPI
+lookup helpers, physical-node bind/unbind, `get_device()`, and the
+cleanup definition to verify selection, locking, and reference balance.
+|
+| 3 | Used line-limited blame, read the original driver and cleanup
+diffs, checked bounded file and author histories, and used `merge-base
+--is-ancestor` to establish introduction and prerequisite availability.
+Checked maintainer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig` with plain, `-a`, `-w`, and `-m` modes. Read the
+cover letter, patch, acknowledgement, and sibling subjects. Direct web
+fetches failed, so I checked archive mirrors and retried the targeted
+queries through `b4`’s archive backend. The resulting searches
+established no separate incident or stable-specific objection. |
+| 5 | Semcode was unavailable. Source searches and direct reads located
+the I²C caller, HID lookup, `_SUB` consumer, device-deletion callbacks,
+binding permissions, and sibling lookup patterns. |
+| 6 | Compared `git describe`, Makefile version, `HEAD` blob, and
+working-file hash. Checked application against the index, applied the
+diff in `/tmp`, verified the resulting hash, compiled the object with
+Kbuild, and inspected its symbols with `nm`. The checked-out driver file
+still matches `HEAD`. |
+| 7 | Checked the file location, Kconfig, `MAINTAINERS`, and the latest
+20 path-limited side-codec commits to establish scope and activity. |
+| 8 | Checked the platform instance table, Lenovo model entries, and
+driver-core lifetime paths. **Unverified:** real-world trigger
+frequency, an unprivileged route, an observed crash, and runtime
+behavior on AW88399 hardware. No matching ACPI device appeared on the
+test host. |
+| 9 | Read the local stable rules and checked the candidate’s upstream
+ancestry. The recommendation rests on the target-tree code and build
+evidence. |
 
 **YES**
 
- sound/usb/quirks.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/hda/codecs/side-codecs/aw88399_hda.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 1ed7e84ae7474..5817f44564dd5 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2464,6 +2464,9 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 	DEVICE_FLG(0x046d, 0x0aba, /* Logitech PRO X Wireless */
- 		   QUIRK_FLAG_MIXER_GET_CUR_OK |
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
-+	DEVICE_FLG(0x046d, 0x0af7, /* Logitech PRO X 2 LIGHTSPEED */
-+		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_SKIP_IFACE_SETUP |
-+		   QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x0499, 0x1506, /* Yamaha THR5 */
- 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
- 	DEVICE_FLG(0x0499, 0x1509, /* Steinberg UR22 */
+diff --git a/sound/hda/codecs/side-codecs/aw88399_hda.c b/sound/hda/codecs/side-codecs/aw88399_hda.c
+index 11cef49230242..439ad45557a4d 100644
+--- a/sound/hda/codecs/side-codecs/aw88399_hda.c
++++ b/sound/hda/codecs/side-codecs/aw88399_hda.c
+@@ -209,8 +209,7 @@ static int aw88399_hda_acpi_probe(struct aw88399_hda *aw88399)
+ 		return -ENODEV;
+ 	}
+ 
+-	struct device *physdev __free(put_device) =
+-		get_device(acpi_get_first_physical_node(adev));
++	struct device *physdev __free(put_device) = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!physdev)
+ 		return -ENODEV;
 -- 
 2.53.0
 
