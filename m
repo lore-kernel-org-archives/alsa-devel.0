@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC87960D31D5
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EC4619846A
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=jmzUqrjn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIvBDbAF
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=aeWxFJwT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjGexm3i
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 4448C60555;
-	Mon, 21 Dec 2026 18:47:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4448C60555
+	by alsa0.perex.cz (Postfix) with ESMTPS id 64E9160565;
+	Mon, 21 Dec 2026 18:47:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 64E9160565
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875258;
-	bh=4v0EnEoVNDG4UdXrqyme/8Q1BmFXzhESrNnaucgkWw0=;
+	s=default; t=1797875275;
+	bh=REMq0qHbwy3Fc9/xrC9fQ8H7tpmYa3I7onBpKvJr5Jo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=jmzUqrjnOKrDsrqT7urQwDkQVM0KR15RXDqTMOMhKbjXXnnWu8NHsO3FC8DzLW7nV
-	 VcXD7z28ooJ155lDBZNRuCjpi/VuNtQxiP1vMSBJLPGUMGUUZewyKgjDYjVMcYOEgr
-	 d7NxFgwQxecYivy1thtP73QfCXJEB4bV1quPVWsY=
+	b=aeWxFJwTk1EuScghYo6WdXB8BF2Fw/Zrruj78RsPYyMc4uJW3eMKlG4D2LLy2Qyhv
+	 zTlQTz26iuQkZ02y+UDuor2Krd+QzIfMQAQ72ItlDVo7ZBAB+n/yx2Aw2I+VoR1CQK
+	 I7WxQwO2+XhxrdYFOv+EsQi3UTqbmDwKW780yVcE=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A4DBFF898D5; Mon, 21 Dec 2026 18:37:31 +0100 (CET)
+	id 33B85F898E0; Mon, 21 Dec 2026 18:37:37 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 33C0DF898D5;
-	Mon, 21 Dec 2026 18:37:31 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id DF964F89A74;
+	Mon, 21 Dec 2026 18:37:36 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id EC435F80C07; Mon, 21 Dec 2026 18:37:25 +0100 (CET)
+	id 7CF1BF898D9; Mon, 21 Dec 2026 18:37:32 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,68 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874644;
-	b=rXq4u/x6KLMAj0P0bUtZhOteyxHqFJJfwBwf2fisaAzpTCljMabbOlB9tNZpWuxPLQD8
-	 Pvb+ZSRrkaNmvXBls5UBclBhlsVW8yVSZA2zq9CIcu/NVTXLxFkVpf2O67m/LvuSQTI1N
-	 C9hwdexry9Cm8XIZoldI+gxmEY9d7nhAdxKaucVU9mymunlkqlW+2KFHGcrA8Otu2VJ85
-	 1Ikhb/iI/zG9sseeVqcAN5gBcqXB/nL19euafCV+6uxtmpBPcwxn4i14YgvftH7KqNfrm
-	 jsqUF9aPoVx5E1+Fi75HMBedZ37N51Nmk42yV00nGK5UgXEB5R6+rGSMFOUIvJ8U91A==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874649;
+	b=QrHrowYlxHDoiEky2KFOjA7EuMC1s0sSp0DazeugluJa4dsajPA1dWqVl7wedx/xQpC4
+	 Tk0FfqibWV5HO+ZavtuLdncVI0yuY198sQ2CdWV7ufbY40isUi2vdjMsnP9pfzJyBF4Qv
+	 +wzJykvFcV4GAKa7awaMXCmmKer5LebCDLIkgAc794/C69iymNUdXEJtbLF+lSACbz1t5
+	 a2bYItKqefwg8kVoz7LXZ5/WCfNY3zs07FUcE/c/Wjyit1E0z1jPjT9xe7iRh4SMQnavo
+	 08IvP5PZnkj/S6V+Q7JadKFGGfFW/m9KDnyfVzbzlGjuSNEznPGmHnNO2FQAGAFn8Iw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874644;
+	c=relaxed/simple; t=1797874649;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=4v0EnEoVNDG4UdXrqyme/8Q1BmFXzhESrNnaucgkWw0=;
-	b=BJwZasXTQPonF7ULEZotm/tkdEFnaYP7lnFWSJkPNnpJVoRAks0b0CUHH72P+LYprrv4
-	 jjh2XFNn6v8rbxoLdsExn6/NCTW8O9frDyP/A66sm6LTHGnvWphtaMcwIHJXUEy7wrNVv
-	 joQYvsAMN0Zv4k+5CwbnaHCyhYWumjsDT4dpQqiw+gOawrTLYq2ooMPsHTlT0tgoxCprR
-	 +0ipvtT4Dzq9cAjyxq5a5KsWkUqxucDFcVOc6TCGb7gBOb1dYbdyoMpMbBlztaEOutt4I
-	 5Oa87yuMyZkLEQ5nsjWf0vho1O3OaO1c3pIaGXH86uxpRWVvLF+Nd+eTZO022FoTLQQ==
+	bh=REMq0qHbwy3Fc9/xrC9fQ8H7tpmYa3I7onBpKvJr5Jo=;
+	b=YEZYhYz7vboSSiwIeEdFT6Xd9uyUqxPN1WAe9hRlu/HGDvXssVJ6AAeMdmOt6PVuJcX/
+	 G1HvQfLmx/exic0UJK3VVoyuvWu7c33lh8MVnK2SsZsKsOoKXVhRLON2Cj+YepqMiRuyZ
+	 Ubxe0KwdekO0+/t/ZexEokEVU2UqhOTwI5ik7NwoWm2QElCrK41pMO4yVd4vX2WMr0fb+
+	 4OmZc2E49RVnpPBD4tz9k/vkoT3GzFOaTCIXg3xWw3r4+Mye4A++cj168zLtio3PKtsf5
+	 njnXQcmqZpmt0xClkBBYAn67ZK1V2tblXqT/8Jhk/VNxAxI6j4nSX29P9uUmoILOMhA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=GIvBDbAF;
+ header.s=k20260515 header.b=gjGexm3i;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 0947AF80687
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:37:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 0947AF80687
+	by alsa1.perex.cz (Postfix) with ESMTPS id 74ADEF80687
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:37:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 74ADEF80687
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=GIvBDbAF
+ header.s=k20260515 header.b=gjGexm3i
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 16BE96248A;
-	Mon, 21 Dec 2026 17:37:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E881F000E8;
-	Mon, 21 Dec 2026 17:37:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4BD576258F;
+	Mon, 21 Dec 2026 17:37:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067241F008B3;
+	Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874641;
-	bh=qB8ueWkUNInxPSVXQwoor3ZsRiCGsr9RkJNkcM9uJMY=;
+	s=k20260515; t=1797874647;
+	bh=0DPRjvs/3s/8GOk+2aocRzg+5vs9VNNsatyg4scDeFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GIvBDbAFymIUpYEUOmCPRpT+rcNLjyRQq420L4QGCVn3azTw/sDX+SsH66wQP39pI
-	 GCFbYJtVluLMIyD1AOMLOFiBNDl1MPo81WeaQGK3m3x2Xcz1AGU+pfWYQHMoV9yaBd
-	 bwJtOGh5cw7DcpKOYDHhQKQMk1PsA62aRg2m7bR/8ts/4tKWRJ48qkD6w9Lw5VubBI
-	 9m9Cd9IIldhhxv7/m0H4QO8O1F6ZojkKPO061yTOZuXs+FGbo06GJLdfHcjR6Mf7bD
-	 jLBUYOvCxJNTia4xOuWTbM8EqC6O2cFd3Dcwy9vbOw16kUIbJlZ1xM28XbTHLiEEzQ
-	 RNsaaW55M/ZHg==
+	b=gjGexm3iPlewAjrcPRqGede6vBPlL6U9YrrKSADXx7us/SSAJwlwsKVZESvfUB8z7
+	 k7o0Fc0fhXVyYCkNpMDlFULqFLqxQa4jv3dvxH6jZsFRrLsiYLs+PFsTiiV+r4Bl16
+	 JxAsTlVYhDafZ6KJOlrqioKtnHy+OrvJmkfttUAd3ZCDbfs93QmsJSaciX9NSLw47k
+	 7shh7VS9g1sMKVfDm7SLRUDqYXfv0qzorps7Sa+B7VJR64+YQ8noDm191UjxkdhoC6
+	 DnU//0xkeCEo5AEG6exeUVpJuICgAKThCXRBJUtgm6I+3JL4Kkq63nKHVgTPoL4NkR
+	 f/LWe1MyhAGBA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: yinguobing <yinguobing@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	andersson@kernel.org,
-	yung-chuan.liao@linux.intel.com,
-	linux-arm-msm@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soundwire: qcom: cache SCP_ADDRPAGE1/2 to
- preserve MBQ atomicity
-Date: Mon, 21 Dec 2026 12:01:35 -0500
-Message-ID: <20261221171316.1184659-780-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for Huawei
+ WRT-WX9 (ALC256, 19e5:320d)
+Date: Mon, 21 Dec 2026 12:01:38 -0500
+Message-ID: <20261221171316.1184659-783-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -111,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 5U72364XEYMHWYLNSBB5T2EEPAGVD2HH
-X-Message-ID-Hash: 5U72364XEYMHWYLNSBB5T2EEPAGVD2HH
+Message-ID-Hash: F6W23UEF43OBPDJAGSNIPHHNOOYOMLV6
+X-Message-ID-Hash: F6W23UEF43OBPDJAGSNIPHHNOOYOMLV6
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -124,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/5U72364XEYMHWYLNSBB5T2EEPAGVD2HH/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/F6W23UEF43OBPDJAGSNIPHHNOOYOMLV6/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -132,428 +129,329 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+From: yinguobing <yinguobing@gmail.com>
 
-[ Upstream commit eb9ea1a0fa28abe7a511cb67363a0cc835a02f04 ]
+[ Upstream commit 7f5672dc187d2b14dbe06374011c4b9e10b04532 ]
 
-qcom_swrm_xfer_msg() reprograms SCP_ADDRPAGE1/2 before every paged
-transfer, even when the paging window hasn't changed. Besides the
-wasted bus transactions, this breaks the atomicity that SoundWire
-Classic Multi-Byte Quantity (MBQ) writes rely on: the kernel's MBQ
-regmap emits an MBQ pair as two sdw_write_no_pm() calls to bit-13
-aliases sharing the same page, and the intervening PAGE writes
-invalidate the MBQ high-byte staging on Peripherals that observe
-them.  On WCD9378 FU42 Q7.8 Channel Volume this drops the MSB byte
-silently.
+On the Huawei MateBook WRT-WX9 whose ALC256 codec reports subsystem ID
+19e5:320d, headphone jack presence detection never works: the
+"Headphone Jack" control stays off, PipeWire keeps the speaker route
+active, and audio plays from the internal speakers and the headphones at
+the same time.  Unplugging the headphones leaves the speakers working, so
+only insertion detection is broken.
 
-Per SDCA v1.1 sections 12.2.5 and 12.2.8.2.1, MBQ pairs are expected
-to be atomic on the wire.  Cache the last-programmed page values per
-Slave, skip the FIFO write when they match, and invalidate on
-re-attach since SCP_ADDRPAGE1/2 reset to defaults on re-enumeration.
+The existing quirk for this machine family is registered for 19e5:320f
+only, so this variant receives no fixup at all.  ALC256 on this board
+needs ALC269_FIXUP_HEADSET_MODE; without it the codec's jack detection is
+never enabled and GET_PIN_SENSE on the headphone pin (0x21) always reads 0.
 
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Verified on the affected machine by booting with
+snd-hda-intel.model=headset-mode, which applies the same fixup: the
+"Headphone Jack" control then reports "on" when a plug is inserted,
+GET_PIN_SENSE on pin 0x21 returns 0x80000000, the "Headphones" port
+becomes available in PipeWire, and the speaker is muted automatically on
+insertion.  HDMI audio profiles and the internal microphone keep working.
+
+Add a SND_PCI_QUIRK entry for 19e5:320d using ALC269_FIXUP_HEADSET_MODE.
+
+Signed-off-by: yinguobing <yinguobing@gmail.com>
+Link: https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Qualcomm SoundWire paging path in this 7.3.6 tree rewrites
-`SCP_ADDRPAGE1/2` on every paged transfer. That inserts bus writes
-between the two halves of a Multi-Byte Quantity (MBQ) update and drops
-the high byte. The cache fix is already the form Vinod Koul applied
-upstream, and it applies cleanly here.
+**Backport `7f5672dc187d` to the checked-out v7.3.6 tree.** On the
+affected Huawei WRT-WX9, plugging in headphones leaves the internal
+speakers playing. The reporter verified that the existing `headset-mode`
+fixup restores jack detection and speaker muting. This tree has that
+fixup and the ALC256 driver, but lacks the `19e5:320d` entry that
+selects it. I verified that the one-line change merges and compiles
+locally. [Hardware report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7q
+cwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com) · [Local quirk
+table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [soundwire: qcom] [cache] [keep SCP_ADDRPAGE1/2
-programmed only when the page changes, so MBQ pairs stay atomic on the
-wire]
+- **1.1 Record:** Subsystem `ALSA: hda/realtek`. Action `Add`. The
+  commit maps the Huawei WRT-WX9 subsystem ID `19e5:320d` to
+  `ALC269_FIXUP_HEADSET_MODE`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: yinguobing
+  <yinguobing@gmail.com>`, `Link:` to the submission, and `Signed-off-
+  by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes:`, `Reported-
+  by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or `Cc:` trailers.
+  The author supplied the hardware test in the submission. [Original sub
+  mission](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMT
+  pXGSTVK_k9J6Svg@mail.gmail.com)
+- **1.3 Record:** With headphones inserted, pin `0x21` returned `0`, the
+  ALSA jack control stayed off, and PipeWire kept the speaker route
+  active. With `snd-hda-intel.model=headset-mode`, the pin returned
+  `0x80000000`, the jack control switched on, and the speakers muted.
+  Unplugging restored speaker output. The internal microphone and HDMI
+  profiles still worked. The commit gives no kernel version. The
+  original report identifies `7.0.0-38-generic` as the test kernel.
+  [Hardware measurements](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qc
+  wndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com)
+- **1.4 Record:** The subject describes a table addition. Its purpose is
+  an explicit functional fix for headphone insertion and audio routing.
 
-**Step 1.2:** Record: Tags present:
-- Signed-off-by: Srinivas Kandagatla
-  <srinivas.kandagatla@oss.qualcomm.com> (author; Qualcomm SoundWire
-  maintainer)
-- Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
-- Link: https://patch.msgid.link/20260902112838.1369446-1-
-  srinivas.kandagatla@oss.qualcomm.com
-- Signed-off-by: Vinod Koul <vkoul@kernel.org> (SoundWire maintainer,
-  applied the patch)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-  stable. Absence of Fixes/Cc stable is expected for this review.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: `qcom_swrm_xfer_msg()` programs `SCP_ADDRPAGE1`
-and `SCP_ADDRPAGE2` before every paged message. The MBQ regmap sends one
-logical multi-byte write as two `sdw_write_no_pm()` calls to the same
-page (the data register and its bit-13 alias). The page writes that the
-second call emits land between those two bytes. Peripherals that treat
-an MBQ pair as atomic drop the staged high byte. On WCD9378 function
-unit 42, control Q7.8 Channel Volume, the MSB disappears with no error.
-SDCA v1.1 §§12.2.5 and 12.2.8.2.1 require that pair to be atomic on the
-wire. The fix caches the last page per slave, skips the FIFO write when
-it matches, and clears the cache on re-attach because those registers
-return to their defaults on re-enumeration.
+- **2.1 Record:** `sound/hda/codecs/realtek/alc269.c` changes by
+  **+1/−0**. The sole hunk adds an initializer to `alc269_fixup_tbl[]`.
+  It changes no function.
+- **2.2 Record:** Before the change, the table has a WRT-WX9 entry for
+  `19e5:320f` only. Afterward, `19e5:320d` selects the same fixup as the
+  tested `headset-mode` override. The change acts during normal codec
+  probe. [Quirk table](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:8496) · [Model
+  mapping](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8649)
+- **2.3 Record:** The bug is a missing board-specific audio quirk. One
+  detail qualifies the commit message’s statement that the board
+  receives no fixup at all. The local tree has a Huawei vendor fallback
+  for `ALC255_FIXUP_MIC_MUTE_LED`. That fallback supplies no headset-
+  mode handling. The proposed headset fixup also chains the microphone-
+  mute LED fixup. [Vendor fallback](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:8637) · [Fixup
+  chain](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:4897)
+- **2.4 Record:** The change is surgical. `SND_PCI_QUIRK` uses an exact
+  vendor and a `0xffff` subsystem-device mask. The `320f` variant
+  retains its own pin configuration. The main residual uncertainty is
+  hardware coverage: the report documents one `320d` machine. [Quirk
+  definition](/home/sasha/linux-cve/include/sound/core.h:433) · [ID
+  matcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:924)
 
-**Step 1.4:** Record: This is an explicit protocol bug fix, not a
-cleanup. The "wasted bus transactions" sentence is secondary. The
-failure is a silent wrong register value.
+### Phase 3 — Git history
 
-## PHASE 2: DIFF ANALYSIS
+- **3.1 Record:** Blame attributes the neighboring Huawei entries to
+  `aeeb85f26c3bb`, the Realtek driver split. Following the old path
+  identifies `cbcdf8c4d35cd` as the original `320f` quirk, present by
+  v6.0 and in local `HEAD`. Neither commit establishes when the `320d`
+  hardware first needed its own entry. The earliest verified failure in
+  this investigation is the reporter’s test kernel.
+- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
+  `cbcdf8c4d35cd` confirms that it handled only `320f`.
+- **3.3 Record:** The recent file history includes independent headset,
+  speaker, and LED fixes. Nearby upstream commit `f82a447ceebd1` handles
+  a different Huawei machine and ID, `1e83:3e21`. The candidate uses
+  none of its additions.
+- **3.4 Record:** The author-scoped HDA history through the candidate
+  returned this submission only. `MAINTAINERS` lists Takashi Iwai and
+  Jaroslav Kysela for sound. Iwai signed the commit and replied to the
+  submission. [Sound maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25610) · [Iwai’s
+  reply](https://lore.kernel.org/all/8733tlsw8y.wl-tiwai@suse.de/)
+- **3.5 Record:** The local tree supplies the quirk macro, table, fixup
+  ID, callback, and chained LED fixup. The patch references no
+  prerequisite commit. Its one-line effect was independently verified
+  against the local file.
 
-**Step 2.1:** Record: `drivers/soundwire/qcom.c` only. Lore patch:
-+28/−10. Functions touched: `qcom_swrm_ctrl` (two `s16` cache arrays),
-`qcom_swrm_set_slave_dev_num()`, `qcom_swrm_xfer_msg()`,
-`qcom_swrm_probe()`. Single-file surgical change.
+### Phase 4 — Mailing-list investigation
 
-**Step 2.2:** Record:
-- Struct: add `page1_cache[]` / `page2_cache[]`, indexed like the
-  existing `status[]` (`SDW_MAX_DEVICES + 1`), sentinel −1 = unknown.
-- Probe: after `devm_kzalloc()`, `memset` both arrays to `0xff` so each
-  `s16` is −1. `kzalloc` would leave 0, which is a valid page and would
-  skip the first program of page 0.
-- `qcom_swrm_xfer_msg()`: when `msg->page` is set, write `SCP_ADDRPAGE1`
-  only if `page1_cache[dev_num] != addr_page1`, then store the new
-  value; same for page 2. A failed FIFO write returns before the cache
-  update.
-- `qcom_swrm_set_slave_dev_num()`: on `SDW_SLAVE_ATTACHED`, set both
-  cache slots for that device number to −1.
+- **4.1 Record:** `b4 dig` found the original submission by author and
+  subject after its exact patch-ID lookup failed. The attachment adds
+  the same line with different surrounding context. `b4 dig -a` found
+  one revision, v1. The recovered thread consists of the submission and
+  Iwai’s acceptance reply. Neither message contains a change request,
+  objection, or stable nomination. [Submission](https://patch.msgid.link
+  /CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com) ·
+  [Reply](https://lore.kernel.org/all/8733tlsw8y.wl-tiwai@suse.de/)
+- **4.2 Record:** `b4 dig -w` and the message headers identify `alsa-
+  devel`, `linux-sound`, Takashi Iwai, and Jaroslav Kysela as
+  recipients. Iwai replied. The thread contains no independent hardware-
+  test report.
+- **4.3 Record:** One reporter identified the laptop and codec subsystem
+  ID `0x19e5320d` and provided before-and-after ALSA, pin-sense, and
+  PipeWire observations. The demonstrated failure is simultaneous
+  speaker and headphone playback during ordinary use. [Original hardware
+  report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTp
+  XGSTVK_k9J6Svg@mail.gmail.com)
+- **4.4 Record:** The posting has one patch attachment. Revision,
+  subject, and author searches found the same thread. No companion patch
+  was identified.
+- **4.5 Record:** The stable-archive search returned no match for
+  `19e5:320d`. The broader WRT-WX9 search found older messages whose
+  diffs specify `320f`. I found no stable-specific objection or
+  nomination for this variant.
 
-**Step 2.3:** Record: Logic/correctness fix on the bus command path. MBQ
-high and low bytes share page bits. `SDW_SDCA_MBQ_CTL(reg)` is `reg |
-BIT(13)`. Page 1 is bits 30:23 and page 2 is bits 22:15
-(`SDW_SCP_ADDRPAGE1_MASK` / `SDW_SCP_ADDRPAGE2_MASK`), so bit 13 does
-not change the page. Both `sdw_write_no_pm()` calls still set
-`msg->page`. Today each call pushes both page registers onto the command
-FIFO before the payload, so the second call's page writes sit between
-the MSB and the LSB. Skipping them when the page is unchanged leaves the
-pair as two data bytes back to back.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: The fix matches the failure. Cache is updated only
-after a successful FIFO write, so a failed page-2 program is retried and
-a successful page-1 program is not repeated. `addr_page1`/`addr_page2`
-are `u8`; the `s16` sentinel −1 matches no page value. Scope is the
-paged branch only. Non-paged transfers never read the cache. Regression
-risk is low: a stale cache would mis-direct later paged accesses, and
-the only invalidation is re-attach. That matches the author's reset
-claim, and the attach path is the one this driver already uses to assign
-device numbers.
+- **5.1 Record:** The only changed object is `alc269_fixup_tbl[]`. The
+  existing functions relevant to the decision are `alc269_probe()`,
+  `snd_hda_pick_fixup()`, and `alc_fixup_headset_mode()`. [Probe and
+  table lookup](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9458)
+- **5.2 Record:** The local driver registers codec ID `0x10ec0256` as
+  ALC256 and uses `alc269_probe()` as its probe callback. That callback
+  passes the model list and quirk table to `snd_hda_pick_fixup()`. The
+  matching code checks the codec subsystem ID as a fallback, so the
+  codec ID pair supplied by the reporter is relevant even though the
+  initializer is named `SND_PCI_QUIRK`. [ALC256
+  registration](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9537) · [Subsystem-ID
+  lookup](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:1020)
+- **5.3 Record:** `alc_fixup_headset_mode()` sets the headset pin-
+  parsing flags before probe, installs the headset and automute hooks
+  during probe, and updates headset state at initialization.
+  `alc_update_headset_mode()` reads jack presence and updates the
+  outputs. [Fixup implementation](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/realtek.c:2130) · [Headset-state
+  handling](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/realtek.c:2035)
+- **5.4 Record:** A physical insertion reaches the HDA jack-event
+  handler. The registered headphone callback dispatches the Realtek
+  automute hook, which updates headset state and outputs. ALSA reports
+  the jack state to userspace. The reporter observed the resulting
+  PipeWire route change. [Jack-event dispatch](/home/sasha/linux-
+  cve/sound/hda/common/jack.c:731) · [Callback
+  registration](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4730) ·
+  [Realtek callback](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/realtek.c:2102)
+- **5.5 Record:** The neighboring Huawei entries select board-specific
+  fixups. In particular, `320f` uses
+  `ALC256_FIXUP_ASUS_MIC_NO_PRESENCE`, which overrides a microphone pin.
+  Keeping separate exact entries preserves that distinction. [Huawei
+  entries](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496)
+  · [`320f` pin fixup](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:5878)
 
-## PHASE 3: GIT HISTORY
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: `git blame` on `qcom_swrm_xfer_msg()` lines
-978–990 attributes the unconditional page writes to `999f80904763f`
-("soundwire: qcom: add SCP address paging support", Jorijn van der
-Graaf, committed 2026-07-14). The function itself dates to
-`02efb49aa805c` (2020). The bug appeared with paging support, which is
-in this tree (`git merge-base --is-ancestor` exit 0). `name-rev` places
-that commit in `next-20260715`, and it is contained in v7.3
-(2026-10-18).
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile confirms 7.3.6. The target driver and
+  headset-mode mapping exist, and a sound-tree search found no
+  `19e5:320d` entry. [Kernel version](/home/sasha/linux-cve/Makefile:2)
+  · [Local fixup](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:4897)
+- **6.2 Record:** The upstream diff fails ordinary `git apply --check`
+  because its trailing context includes a `19e5:3e13` entry absent
+  locally. **No prerequisite is needed.** The original email attachment
+  passes `git apply --check`, and a three-way file merge of the upstream
+  commit against local source succeeds with exactly one insertion. The
+  resulting `alc269.o` compiled against the local prepared tree.
+- **6.3 Record:** The current table and path-limited history contain the
+  `320f` fix and the vendor LED fallback. Neither maps `320d` to headset
+  mode. I found no equivalent local fix.
 
-**Step 3.2:** Record: No Fixes: tag. The introducing commit is
-`999f80904763f`. Its message says pages are programmed on every paged
-message "rather than cached per device" and calls a cache a possible
-follow-up. It also says no mainline peripheral on a Qualcomm bus set
-`paging_support` yet, and names WCD9378 as the first user, verified on a
-Fairphone 6. That follow-up is this patch, and it is a correctness fix,
-not only a traffic cut.
+### Phase 7 — Subsystem context
 
-**Step 3.3:** Record: Recent history of `drivers/soundwire/qcom.c` is
-unrelated (mclk property, dynamic `sruntime`, port-exhaustion fix, v3.1
-support). No "patch X/Y". Standalone.
+- **7.1 Record:** **PERIPHERAL** in reach. The change is in ALSA’s
+  Realtek HDA codec driver and selects behavior by subsystem ID. The
+  ALC269-family driver is built under `CONFIG_SND_HDA_CODEC_ALC269`.
+  [Kconfig](/home/sasha/linux-cve/sound/hda/codecs/realtek/Kconfig:45) ·
+  [Build rule](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/Makefile:20)
+- **7.2 Record:** The last 20 local Realtek-directory commits show
+  active maintenance, including fixes for headset microphones, internal
+  speakers, and mute LEDs.
 
-**Step 3.4:** Record: Srinivas Kandagatla wrote `qcom_swrm_xfer_msg()`
-and is the Qualcomm SoundWire author. Nearby commits from him on this
-driver are controller fixes and version support. Vinod Koul applied this
-patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5:** Record: Depends only on the paging block from
-`999f80904763f`, which is already in this checkout. `msg->page`,
-`addr_page1`, and `addr_page2` exist. No other commit is required.
-Upstream commit `eb9ea1a0fa28` is not an ancestor of HEAD.
+- **8.1 Record:** The demonstrated affected population is users of a
+  Huawei WRT-WX9 with the ALC256 codec reporting `19e5:320d`, on kernels
+  using this driver.
+- **8.2 Record:** Ordinary headphone insertion is sufficient. The
+  reporter found the failure repeatable. A user needs physical access to
+  the jack and no administrative operation to encounter the symptom.
+  [Hardware report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZ
+  NxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com)
+- **8.3 Record:** **MEDIUM** severity. The speakers play audio the user
+  routed to headphones, and automatic switching fails. The report
+  documents a functional audio regression with directly observable
+  output.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The change restores expected behavior on every insertion for
+  the reported machine. An exact match selects an existing, hardware-
+  tested fixup, and that fixup retains the Huawei LED handling.
 
-## PHASE 4: MAILING LIST
+### Phase 9 — Synthesis
 
-**Step 4.1:** Record: Lore thread https://lore.kernel.org/all/2026090211
-2838.1369446-1-srinivas.kandagatla@oss.qualcomm.com/ (linux-sound,
-2026-09-02). One revision. The author noted the same reprogram-every-
-time pattern in the Cadence and AMD masters and deferred a core-wide
-cache. Vinod Koul replied "Applied, thanks!" and recorded commit
-`eb9ea1a0fa28abe7a511cb67363a0cc835a02f04`. No NAK, no requested
-changes, no Cc: stable from reviewers.
+- **9.1 Record:** Evidence for backporting includes measured hardware
+  behavior, a missing local ID, equivalence to the tested model
+  override, maintainer acceptance, and a successful local object build.
+  The practical limitation is a context mismatch in the upstream diff.
+  The posted attachment and three-way merge both resolve it. The first
+  affected release, behavior on additional `320d` units, and a hardware
+  boot of the patched v7.3.6 tree remain unverified.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local stable rules explicitly include hardware quirks that fix a real
+  user problem. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.2:** Record: To: Vinod Koul. Cc: Srini, Yung-Chuan Liao,
-Pierre-Louis Bossart, linux-arm-msm, linux-sound, linux-kernel, Faiz
-Nabi Kuchay. The SoundWire maintainer both received and applied it.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact ID maps to the fixup
+tested on the affected laptop. The merged source compiles locally. |
+| Fixes a real user bug | PASS | ALSA jack state, codec pin sense,
+PipeWire routing, and audible output were checked. |
+| Fixes an important issue | PASS | Repeatable loss of speaker
+automuting during normal headphone use qualifies as a hardware quirk. |
+| Small and contained | PASS | One table entry, one file, +1/−0. |
+| No new feature or API | PASS | Reuses an existing fixup and codec
+driver. |
+| Can apply to this tree | PASS | Posted attachment applies directly.
+Three-way merging the upstream change produces the same insertion. |
 
-**Step 4.3:** Record: No separate bugzilla or syzbot report. The
-reproduction is in the commit text: WCD9378 FU42 Q7.8 Channel Volume
-loses its MSB.
+- **9.3 Record:** The applicable exception is a **hardware-specific
+  audio quirk** in an existing driver.
+- **9.4 Record:** The technical evidence supports backporting this
+  single entry to v7.3.6.
 
-**Step 4.4:** Record: Single patch, not a series. The Cadence/AMD remark
-is explicitly out of scope.
+### Verification
 
-**Step 4.5:** Record: The thread has no stable discussion. No reason is
-given for keeping it out of stable.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1:** Record: `qcom_swrm_xfer_msg`,
-`qcom_swrm_set_slave_dev_num`, `qcom_swrm_probe`.
-
-**Step 5.2:** Record: `qcom_swrm_xfer_msg` is `sdw_master_ops.xfer_msg`.
-Callers reach it through `sdw_transfer()` / `sdw_transfer_unlocked()` in
-`drivers/soundwire/bus.c`. Normal slave I/O, including
-`sdw_write_no_pm()`, takes `bus->msg_lock` first.
-`qcom_swrm_set_slave_dev_num()` runs from `qcom_swrm_enumerate()`, which
-the IRQ handler calls on `NEW_SLAVE_ATTACHED` and
-`CHANGE_ENUM_SLAVE_STATUS`.
-
-**Step 5.3:** Record: The paged branch calls
-`qcom_swrm_cmd_fifo_wr_cmd()` (`u8` data, device number,
-`SDW_SCP_ADDRPAGE1` 0x48 / `SDW_SCP_ADDRPAGE2` 0x49). MBQ regmap
-(`regmap_sdw_mbq_write_impl`) issues two separate `sdw_write_no_pm()`
-calls, so each takes and drops `msg_lock`. The page commands of the
-second call are what break the pair. The cache removes those commands
-when the page is unchanged. It does not add a lock across the pair; the
-breakage fixed here is the controller's own inserted writes, which
-happen on every MBQ update, not only under concurrency.
-
-**Step 5.4:** Record: Reachable from any slave register write whose
-address is paged. `sdw_fill_msg()` sets `msg->page` for addresses at or
-above `SDW_REG_OPTIONAL_PAGE` (0x10000) when `paging_support` is set.
-SDCA space extends to `SDW_SDCA_MAX_REGISTER` (0x47FFFFFF). Userspace
-volume and mixer controls on such a codec hit this on every MBQ write.
-In this tree, no Qualcomm codec driver sets `paging_support`
-(`wcd937x`/`wcd938x`/`wcd939x` use `devm_regmap_init_sdw` and do not).
-Paging-capable MBQ codecs that do exist (Realtek SDCA, es9356, and
-others) are not wired to `qcom,soundwire` in `arch/arm64/boot/dts/qcom`.
-The reported WCD9378 driver is not in this tree. The controller path is
-live; the in-tree board DTs do not exercise it. Downstream Qualcomm
-codec drivers on this controller do.
-
-**Step 5.5:** Record: Cadence (`cdns_program_scp_addr`) and AMD
-(`amd_program_scp_addr`) also program the page on every paged message.
-This patch does not change them. Group device numbers 12–14 are not used
-as transfer targets anywhere in the tree. `sdw_fill_msg()` rejects
-paging for device 0 and 15. Slave numbers used here are
-1..`SDW_MAX_DEVICES` (11), which fits `page1_cache[SDW_MAX_DEVICES +
-1]`.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1:** Record: Tree is Linux 7.3.6 (`Makefile`
-VERSION/PATCHLEVEL/SUBLEVEL, `git describe` → `v7.3.6`, HEAD
-`1a0388846138e`, 2026-11-23). The buggy block is present at
-`drivers/soundwire/qcom.c` lines 978–990. Introduced 2026-07-14, inside
-the 7.3 series (v7.3 tagged 2026-10-18). `page1_cache` is absent.
-
-**Step 6.2:** Record: Clean apply. The blob of
-`drivers/soundwire/qcom.c` at HEAD is
-`55678a30cd4a1eeea7439ee403d236f0f74eb109`, the patch's preimage. `git
-apply --check` on the lore mbox succeeded.
-
-**Step 6.3:** Record: `git log --grep` on this file finds no earlier
-page-cache or MBQ-atomicity fix. Upstream `eb9ea1a0fa28` is not in HEAD.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: `drivers/soundwire/` — Qualcomm SoundWire master.
-Criticality IMPORTANT for Snapdragon audio (every recent qcom
-laptop/phone with this controller), PERIPHERAL relative to the whole
-kernel. The bug is confined to paged transactions.
-
-**Step 7.2:** Record: The file is actively maintained through 2026 (v3.1
-support, paging, port allocation fixes). Paging itself is new in this
-series, which is why the MBQ interaction showed up now.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Driver-specific. Qualcomm SoundWire masters, and
-only slaves that both advertise paging and issue MBQ (or any other back-
-to-back paged pair that must be atomic). Current in-tree qcom codecs do
-not set `paging_support`, so their traffic does not enter the changed
-branch.
-
-**Step 8.2:** Record: Every MBQ write to a paged register. That is the
-normal path for an SDCA volume/gain control, not an error path. An
-unprivileged user who can change the mixer can hit it. It is not timing-
-dependent: the page writes are inserted on every second half of the
-pair.
-
-**Step 8.3:** Record: Silent wrong peripheral register value (high byte
-discarded). No oops, hang, or host-memory corruption. For a channel-
-volume control that is a mis-programmed gain. Severity HIGH for machines
-that actually do paged MBQ on this controller, and not user-visible on
-the in-tree qcom codecs that never page.
-
-**Step 8.4:** Record: Benefit is high on the paging path this series
-just added: volume and other multi-byte SDCA controls keep both bytes.
-Benefit is nil for non-paging codecs, and their behavior stays the same
-because `msg->page` stays false. Risk is low: about 20 lines, no new
-API, no lock-order change, error returns unchanged, clean apply onto
-this exact file. A stale cache after a reset that did not go through
-`qcom_swrm_set_slave_dev_num()` would be worse than the original bug.
-The attach IRQ and the `clock_stop_not_supported` resume path both run
-`qcom_swrm_enumerate()` (resume waits on `ctrl->enumeration`, which that
-function completes). Clock-stop that keeps the slave context leaves the
-page registers intact, so the cache stays valid.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** Record:
-- For: reproduced silent MSB loss; mechanism matches
-  `regmap_sdw_mbq_write_impl()` plus `qcom_swrm_xfer_msg()`; small;
-  maintainer-applied; paging support that introduced it is in 7.3.6;
-  patch applies with no fuzz; non-paging codecs do not execute the new
-  branch.
-- Against: no in-tree qcom codec sets `paging_support`, and WCD9378
-  itself is not in this tree, so a stock 7.3.6 userspace on in-tree DTs
-  does not hit it. No Fixes: or stable tag (not a reason to reject).
-  Cadence/AMD are left unchanged on purpose.
-- Unresolved: none that affect the verdict. The SDCA section citations
-  were not re-read from the MIPI PDF; the kernel MBQ sequence and the
-  qcom page writes were.
-
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. The control flow is local and
-   matches the stated wire sequence. The author hit it on WCD9378
-   volume. Vinod Koul applied it unchanged.
-2. Fixes a real bug that affects users? PASS. Paged MBQ writes on this
-   controller lose the high byte. The paging feature those writes need
-   was merged into this tree for that class of codec.
-3. Important? PASS. Silent corruption of codec control values (channel
-   volume), not a crash. Serious for any device that uses the path;
-   harmless when paging is off.
-4. Small and contained? PASS. One file, +28/−10.
-5. No new features or APIs? PASS. Same `xfer_msg` behavior, fewer FIFO
-   commands when the page is unchanged.
-6. Applies to this tree? PASS. `git apply --check` succeeded; preimage
-   blob matches.
-
-**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a contained correctness fix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The broken page
-reprogramming is already shipped here, the repair does not depend on
-anything missing, and devices that never page keep the old command
-stream.
-
-## Verification
-
-- [Phase 1] Parsed the supplied message and the lore original: subject,
-  SOB Kandagatla, Cc Kuchay, Link msgid
-  `20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com`, SOB
-  Vinod Koul. No Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is one file. Confirmed `SDW_SDCA_MBQ_CTL` is `reg |
-  BIT(13)` (`sdw_registers.h:352`), page masks are bits 30:23 and 22:15,
-  and `regmap_sdw_mbq_write_impl()` is two `sdw_write_no_pm()` calls
-  (`regmap-sdw-mbq.c:82-91`). Current `qcom_swrm_xfer_msg()` always
-  writes both page registers when `msg->page` is set (lines 978–990).
-- [Phase 3] `git blame -L 972,990 -- drivers/soundwire/qcom.c` →
-  `999f80904763f`. `git merge-base --is-ancestor 999f80904763f HEAD`
-  exit 0. `git merge-base --is-ancestor eb9ea1a0fa28 HEAD` exit 1. `git
-  show 999f80904763f` describes the uncached page program and names
-  WCD9378 as not yet in mainline.
-- [Phase 4] `curl` of the lore raw message and `t.mbox.gz`: single v1,
-  Vinod Koul "Applied" as `eb9ea1a0fa28`. No other replies.
-- [Phase 5] `xfer_msg` is the only qcom master op (`qcom.c:1148`).
-  `sdw_transfer()` holds `msg_lock` (`bus.c:298`). `paging_support`
-  grep: set by non-qcom codecs and by DisCo `mipi-sdw-paging-supported`;
-  not set in `wcd937x-sdw.c`, `wcd938x-sdw.c`, or `wcd939x-sdw.c`. No
-  `wcd9378` / `WCD9378` driver in the tree. `SDW_MAX_DEVICES` is 11.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `VERSION = 7`,
-  `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git rev-parse
-  HEAD:drivers/soundwire/qcom.c` → `55678a30cd4a1…`, matching the patch
-  index. `git apply --check` on the mbox printed `Checking patch
-  drivers/soundwire/qcom.c` and exited 0.
-- [Phase 7] Subsystem path `drivers/soundwire/qcom.c`; recent log
-  includes paging, v3.1, and port fixes.
-- [Phase 8] Failure mode taken from the commit and matched to the two-
-  write MBQ sequence. Attach invalidation is in the enumerate path used
-  by the slave-status IRQ (`qcom.c:745-754`) and by the reset resume
-  path that waits on `enumeration`.
-- UNVERIFIED: MIPI SDCA PDF text for §§12.2.5 and 12.2.8.2.1 was not
-  fetched. The kernel sequence that inserts page writes between the MBQ
-  bytes was verified in-tree.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified `7f5672dc187d` by path-limited subject search and read
+its full Git message. Compared its subject, trailers, claimed mechanism,
+and test results with the original email. |
+| 2 | Inspected the commit diff, blob pair, and `--numstat`. Confirmed
+one initializer, +1/−0. Read the exact-match macro, sibling entry,
+vendor fallback, and fixup chain. |
+| 3 | Blamed the Huawei rows and model mapping. Read the driver split,
+original `320f` commit, and neighboring Huawei commit. Used `merge-base
+--is-ancestor` to verify the sibling’s history. Checked file, author,
+and fixup-related history with path limits and read `MAINTAINERS`. |
+| 4 | Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read both
+recovered messages, original headers, and the attachment. The public web
+fetch failed. The b4 archive service supplied the thread and the
+subject, author, and stable-list search results. |
+| 5 | With semcode unavailable, searched local source and read HDA
+driver binding, probe, PCI/codec matching, fixup dispatch, jack
+callbacks, output muting, and sibling quirks. Confirmed that
+`0x80000000` is the HDA pin-presence bit. [Presence
+definition](/home/sasha/linux-cve/include/sound/hda_verbs.h:415) |
+| 6 | Checked `HEAD`, the Makefile, target-file contents, and relevant
+history. Tested the upstream diff, a reduced-context diff, the original
+attachment, and a three-way merge. Confirmed the merged file differs by
++1/−0 and compiled it as an isolated x86-64 object. The checkout’s saved
+configuration disables the Realtek driver, so this was an object-level
+build check. |
+| 7–8 | Read the driver Kconfig and Makefile and inspected 20 local
+subsystem commits. Grounded the reach and severity assessment in the
+exact ID match, normal jack-event path, and reporter’s measurements. |
+| 9 | Checked the six criteria against the local stable rules.
+**Unverified:** the first affected kernel, further affected units, and
+runtime behavior of a patched v7.3.6 kernel on the laptop. Runtime
+evidence comes from the reporter’s equivalent-fixup test. |
 
 **YES**
 
- drivers/soundwire/qcom.c | 38 ++++++++++++++++++++++++++++----------
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-index c5e48e8a84429..3ee64a7496364 100644
---- a/drivers/soundwire/qcom.c
-+++ b/drivers/soundwire/qcom.c
-@@ -221,6 +221,9 @@ struct qcom_swrm_ctrl {
- 	u32 slave_status;
- 	u32 wr_fifo_depth;
- 	bool clock_stop_not_supported;
-+	/* Per-Slave SCP_ADDRPAGE1/2 shadow; -1 = unknown. */
-+	s16 page1_cache[SDW_MAX_DEVICES + 1];
-+	s16 page2_cache[SDW_MAX_DEVICES + 1];
- };
- 
- struct qcom_swrm_data {
-@@ -630,6 +633,10 @@ static void qcom_swrm_set_slave_dev_num(struct sdw_bus *bus,
- 		mutex_lock(&bus->bus_lock);
- 		set_bit(devnum, bus->assigned);
- 		mutex_unlock(&bus->bus_lock);
-+
-+		/* Re-attach resets SCP_ADDRPAGE1/2 to defaults; invalidate. */
-+		ctrl->page1_cache[devnum] = -1;
-+		ctrl->page2_cache[devnum] = -1;
- 	}
- }
- 
-@@ -976,17 +983,25 @@ static enum sdw_command_response qcom_swrm_xfer_msg(struct sdw_bus *bus,
- 	int ret, i, len;
- 
- 	if (msg->page) {
--		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
--						msg->dev_num,
--						SDW_SCP_ADDRPAGE1);
--		if (ret)
--			return ret;
-+		if (ctrl->page1_cache[msg->dev_num] != msg->addr_page1) {
-+			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
-+							msg->dev_num,
-+							SDW_SCP_ADDRPAGE1);
-+			if (ret)
-+				return ret;
- 
--		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
--						msg->dev_num,
--						SDW_SCP_ADDRPAGE2);
--		if (ret)
--			return ret;
-+			ctrl->page1_cache[msg->dev_num] = msg->addr_page1;
-+		}
-+
-+		if (ctrl->page2_cache[msg->dev_num] != msg->addr_page2) {
-+			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
-+							msg->dev_num,
-+							SDW_SCP_ADDRPAGE2);
-+			if (ret)
-+				return ret;
-+
-+			ctrl->page2_cache[msg->dev_num] = msg->addr_page2;
-+		}
- 	}
- 
- 	if (msg->flags == SDW_MSG_FLAG_READ) {
-@@ -1561,6 +1576,9 @@ static int qcom_swrm_probe(struct platform_device *pdev)
- 	if (!ctrl)
- 		return -ENOMEM;
- 
-+	memset(ctrl->page1_cache, 0xff, sizeof(ctrl->page1_cache));
-+	memset(ctrl->page2_cache, 0xff, sizeof(ctrl->page2_cache));
-+
- 	data = of_device_get_match_data(dev);
- 	ctrl->max_reg = data->max_reg;
- 	ctrl->reg_layout = data->reg_layout;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index d78d166aeeab8..82828e4b356fb 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8684,6 +8684,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1854, 0x0490, "LG Gram Style 14 (14Z90RS)", ALC298_FIXUP_LG_GRAM_STYLE_14),
+ 	SND_PCI_QUIRK(0x1854, 0x0554, "LG gram 16 (16Z90TR)", ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS),
+ 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
++	SND_PCI_QUIRK(0x19e5, 0x320d, "Huawei WRT-WX9", ALC269_FIXUP_HEADSET_MODE),
+ 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
 -- 
 2.53.0
 
