@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AC260730CF
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9B661664B3
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Ifmlxa93;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLO5Vhac
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=uj2ZmevR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knZx4FnV
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B62C1604E0;
-	Mon, 21 Dec 2026 18:42:04 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B62C1604E0
+	by alsa0.perex.cz (Postfix) with ESMTPS id DAC6D604C8;
+	Mon, 21 Dec 2026 18:42:20 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz DAC6D604C8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874934;
-	bh=s8UIC2hUWygESltluN+Nfh+B44PIRCEMxSv5WUlweZQ=;
+	s=default; t=1797874950;
+	bh=dlePVfZAYGC5WlOeRw1SjoTYhHKOlzpbN6CxBh/5ZVE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=Ifmlxa93VBRz759iuQiXlSJSDnBBuRuWlPfuLt/TyxjMx/sUqU/GqZ4V5IinBwi+z
-	 g2TZ5VKStDxEvKuT7HSl0+C1GUob8Il7u8EQMSQtTlCUjDapwA7LDa+bjHrSxVzcQo
-	 ePe8yL6qpSY38Uq0eutay4xPEMqlXONDaJk/OZM0=
+	b=uj2ZmevRB5z1sZox1wpvZFeKmwnnh12P4re++zrUyCGptAgLJO/uVoPC5TKapRF9M
+	 ueEcLLI1huFT7XL3sTVUTxD4yt4fPo6cMaTjb7ofDIatg1wRI/pJMjjjdGNF6iHZMH
+	 YObch2muSozLAVhGjU/BTm/8GA7J428PHzrhfznI=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 29E6CF80C22; Mon, 21 Dec 2026 18:33:52 +0100 (CET)
+	id 2DAEEF897EB; Mon, 21 Dec 2026 18:33:55 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id A5C89F8976F;
-	Mon, 21 Dec 2026 18:33:52 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 1713FF89802;
+	Mon, 21 Dec 2026 18:33:55 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 89DC0F80809; Mon, 21 Dec 2026 18:33:45 +0100 (CET)
+	id 39778F806B9; Mon, 21 Dec 2026 18:33:48 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,67 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874423;
-	b=re+okrPafJVcypyESMBUqUoG7rQvnnRmgAuyTOmh3LzhSYm9xqH/FmAZ/dTacyccfARK
-	 TtF9sH8D0mrNiRkX0PjOtNSSj9VtYllc3K/VItdBYtBzOp3IcKRE2Wks1vAeV0mvUZ0jz
-	 cQTFYnr85si+KTQG7PLT2ybp5GD4vgNF1ytEEZBSMg/lKhB9teHTQnBR7MHCgeCpXAT12
-	 d/YY/bWTnaai/MhA6QPc90+8k5C/4JzgpRJa/yEabZosHXdJGA1fcDjVUigQ6AquKeg4t
-	 PDPSNcUvh6mnm3q1U2Br8JPz368qWO5ek+hVquzJvTw3mzJyvsDGC9rqf5nZUO/DZxg==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874427;
+	b=hLLnoTbzgVQ9gEHoB+UV7eEvgO88dxo07YFG8IwkgfZ4HgBNq8T7JBOAl7dtksYECXWM
+	 lPz+sl9coEc9fhb6Je/58Nknlz0nQMOHlnQ63/jS7EfGPWQ/Rb1ChTlJgpGgK3sQX43+H
+	 PIs8Dm1hB6bIDfvThOeCrRc90So9YH9xG0aP8r+lc9r2HJ6xLMCrhsYN7TnJQcM/rly2P
+	 ms2CzyIwmaAxrBY9r2E4cvpIuNBiK0vFxYiXs3+XOhwGnoFUtrRqTNxnBNDBNH4f+Ta6+
+	 EPkXu69EH0XP1iIAT/+Hz+fQeGEPtCB6tGDcwsNA6PRz/lIDJlFJcHsBSG9bKEGPJCA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874423;
+	c=relaxed/simple; t=1797874427;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=s8UIC2hUWygESltluN+Nfh+B44PIRCEMxSv5WUlweZQ=;
-	b=LAGXLUbXpvvgJIqSq8ufGBRn+DlhwT/WOABkIw97wAAHZZi5+xHjQ7UUcioBA14JG+vU
-	 ghRoSeSIIKANJLgseMV4O1QXt0XX7tNu6Hcz5I2wT4/kPK5FGorYlA/uEaDVK88AAL3pK
-	 8CgB3E32iZ5IGLz0ija5nqearnQWQtkFNPG1DopjOTBSf+4wwOrCdEBBs2XOiNe7bpo98
-	 HmlDIV1Nv7oHEGP3xfLn/oLLpMrgFUnQ9adN6GE9VlJHiVarMaHUNfXeRyXGv3rounJbf
-	 yKRr8rzNcZZ2O9ERD+XFTJonBf1t+Q/oPB9VrcXRdSRbFdsKt/5okZDHQNH7NwbABAQ==
+	bh=dlePVfZAYGC5WlOeRw1SjoTYhHKOlzpbN6CxBh/5ZVE=;
+	b=IIZmVvlsSLJj4q/0W15SsfT5sJHZr+0Dt7hgwIGnUK/NKPbBpXhZFUJCzRDoQparkJtD
+	 Fb1pBIym+J9MbFsg582zB9C5jEO+fL/K6AK7w7IQd112Fx1nO58I7Xzx/TqeVOxPgNU7c
+	 mSmvoYE4NvpAA1UPEGoXBPS9ZoMuhE0JbCBXozCgNM/l0WE6YgJqoiH9WI8odHh780Sza
+	 m2D6MBMySyxe+Nd/7gFhNeysMK7RFJ/4O3oJGMSZs6oSYEDly9QrwGKa250hMg1pjmXdp
+	 9IfTnU88Vuw71vlJ6Uy2BOQWrtKMS5LtZUURQE/DtNYvGNqC/9Wzmz891Xq5P0hGySg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=JLO5Vhac;
+ header.s=k20260515 header.b=knZx4FnV;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 9A3EBF806B9
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:33:42 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 9A3EBF806B9
+	by alsa1.perex.cz (Postfix) with ESMTPS id BC0A9F80607
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:33:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BC0A9F80607
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=JLO5Vhac
+ header.s=k20260515 header.b=knZx4FnV
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 70C19623C9;
-	Mon, 21 Dec 2026 17:33:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7C31F000DA;
-	Mon, 21 Dec 2026 17:33:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D15E3624AC;
+	Mon, 21 Dec 2026 17:33:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1C51F000E8;
+	Mon, 21 Dec 2026 17:33:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874421;
-	bh=mf7em6ZJejQtzfIv0Aan8uTVwJ8T/iMKmKpYAMfxRCk=;
+	s=k20260515; t=1797874424;
+	bh=QxgzTTzVOkc5pSIdxqFAFQRg2uSLno8ajmZGFG/c4C4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JLO5VhacVLAVBX5BtPKiTXD9ZYoCwyBnsBpaX0EwfsUfGOwCTtBkB8ps4ri13uAxU
-	 3jL5FEyspRjM8nTrjTmI8xWtN70FGrQHYQf7hPdOvV/EfH96OFrwZbw4hkcoS4LzNe
-	 rFa9xkq3mwnCjTNGG7S3qvScrlfQWF/VKL+ycUmYvCdiF9Kpe8LqSBoLG0dnNciDKy
-	 iI10SKsWtdfTFzWCI3KUINgcfGooqfm6VYtjLJXsqFJLVmVaiOl1IPAp3Aypy31aRf
-	 MUfcPZL2C6lgDJjRMgCmh5JqFUoFFh3CMBPOC+8bpfftMPeuxhywj578T7qk7nlSgS
-	 1sYQheNgz6SVQ==
+	b=knZx4FnV1cawMMZzVxW4PR77zbGdxs2K2PDH5x0VDDa68T/TXI4aWfIZjlSPH/Fg3
+	 mTU7jXOKb5Ed/yEt8HNgfd3NO2Nv1mj0gOYDdXRUThYNf7swat3H0F+iDRKVLGbndn
+	 CLRoLkqdFv9uvKizr1xKUEAwYZgQ2b+/HyDMqz0LSDe7FRIUn7Uj7nkwEfpua+Ygg7
+	 kWhakNkUKo7FAO7CkQcStHhgsH/KHWMsNM9N8twWwoHejZGSVclL/taGLCMJLfeCVw
+	 Tm1HBkx6XieY8b6PZ3+bFN5NJrnMpeUFpVDmdH1DToo14EQzjSKv/Nuqq/2lH+av+E
+	 L2as9AZD7J5TA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Bharat Dev Burman <bharat.singh7924@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: wm8995: Register regulator notifiers
- from the bus probe
-Date: Mon, 21 Dec 2026 11:59:27 -0500
-Message-ID: <20261221171316.1184659-652-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda/realtek: Enable mute LED on HP
+ Pavilion Gaming 15 dk-2xxx
+Date: Mon, 21 Dec 2026 11:59:29 -0500
+Message-ID: <20261221171316.1184659-654-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: FXO56NMZY7O66D63E5PQDTUVRHT6QLC2
-X-Message-ID-Hash: FXO56NMZY7O66D63E5PQDTUVRHT6QLC2
+Message-ID-Hash: U6J72VQF7A3VCUDYJIDKVQVCNJFOT2EX
+X-Message-ID-Hash: U6J72VQF7A3VCUDYJIDKVQVCNJFOT2EX
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FXO56NMZY7O66D63E5PQDTUVRHT6QLC2/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/U6J72VQF7A3VCUDYJIDKVQVCNJFOT2EX/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,408 +129,308 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Bharat Dev Burman <bharat.singh7924@gmail.com>
 
-[ Upstream commit 644914663c9f9820310d0384f61c42a836d3ed3a ]
+[ Upstream commit c79cbc470fe20824274229622b02061c1e506fcb ]
 
-wm8995 requests its regulator supplies and registers the regulator
-disable notifiers from the ASoC component probe, but the associated
-devres cleanup is tied to the underlying I2C/SPI device.
+The mute LED on the HP Pavilion Gaming 15 dk-2xxx (PCI SSID 103c:88e5)
+does not work out of the box.
 
-These resources are only mishandled when the sound card is unregistered
-and re-registered while the bus device stays bound. On that path the
-component probe runs again and re-registers the same notifier_block on
-the still-registered regulator notifier chain and corrupts the chain.
+Add a quirk entry to map this device to ALC245_FIXUP_HP_MUTE_LED_COEFBIT,
+which was verified to control the mute LED properly by a laptop owner
+via hda-verb testing.
 
-Move the supply request and notifier registration into a helper,
-wm8995_hw_init(), and call it from wm8995_i2c_probe() and
-wm8995_spi_probe() so they run once per bus device bind. The regulator
-enable and the register accesses that need the component stay in
-wm8995_probe().
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-3-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Bharat Dev Burman <bharat.singh7924@gmail.com>
+Link: https://patch.msgid.link/20261208232657.19592-2-bharat.singh7924@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `644914663c9f` to the checked-out **v7.3.6** tree. Rebinding a
-sound card while its WM8995 bus device stays bound makes the current
-driver acquire eight regulator consumers again and attempt to register
-the same eight notifier blocks. The local notifier core detects each
-duplicate and returns `-EEXIST` before modifying the chain. The warning
-and the leaked regulator consumers are sufficient grounds for
-backporting. [WM8995 probe](/home/sasha/linux-
-cve/sound/soc/codecs/wm8995.c:1996) · [Notifier duplicate
-check](/home/sasha/linux-cve/kernel/notifier.c:17) · [Regulator bulk
-acquisition](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
+The mute LED on the HP Pavilion Gaming 15 dk-2xxx stays dead because
+this 7.3.6 tree never maps PCI SSID `103c:88e5` to the coefficient-bit
+fixup that already drives the same LED on other HP models. That is a
+one-entry hardware quirk, and it belongs in this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: wm8995`. Action verb `Register`. The
-intent is to register regulator notifiers once per bus-device bind. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
-https://patch.msgid.link/20260913101531.2787654-3-
-chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete commit trailers. |
-| 1.3 Body | The author identifies a lifetime mismatch between the
-repeatable component probe and bus-device cleanup. The message claims
-notifier-chain corruption on card rebind. It gives no affected version
-or WM8995 crash trace. The local duplicate check establishes a warning
-and rejected registration. |
-| 1.4 Hidden fix | The subject describes moving registration. The
-functional fix is to give regulator acquisition, notifier registration,
-and their cleanup the same lifetime. |
+**Step 1.1.** Subject: `ALSA: hda/realtek:` / **Enable** / map HP
+Pavilion Gaming 15 dk-2xxx so its mute LED works.
 
-### Phase 2 — Diff
+**Step 1.2.** Tags in the upstream commit
+`c79cbc470fe20824274229622b02061c1e506fcb`:
+- Signed-off-by: Bharat Dev Burman `<bharat.singh7924@gmail.com>`
+- Link: `https://patch.msgid.link/20261208232657.19592-2-
+  bharat.singh7924@gmail.com`
+- Signed-off-by: Takashi Iwai `<tiwai@suse.de>`
+- No `Fixes:` tag (expected for this review)
+- No `Reported-by:` / `Tested-by:` / `Reviewed-by:` in the git message
+- The v2 email was sent **Cc: stable@vger.kernel.org** and to `linux-
+  sound@vger.kernel.org`. Takashi Iwai (HDA maintainer) and Realtek’s
+  Kailang Yang were on the recipients. The stable Cc is in the mail
+  headers, not a `Cc:` trailer in the committed text.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/wm8995.c`, **27 additions
-and 14 deletions**. The patch adds the private helper `wm8995_hw_init()`
-and changes `wm8995_probe()`, `wm8995_spi_probe()`, and
-`wm8995_i2c_probe()`. |
-| 2.2 Hunk behavior | The first hunk moves supply naming and acquisition
-into the helper. The second moves notifier registration there, returns
-the first registration error, and leaves supply enable, ID read, reset,
-and register programming in component probe. The third and fourth call
-the helper from SPI and I²C respectively, after regmap creation and
-before component registration. |
-| 2.3 Mechanism | On a second probe, `_regulator_bulk_get()` overwrites
-the reusable consumer array with fresh handles. Each managed bulk-
-cleanup record points to that **same array**. At teardown,
-`regulator_bulk_free()` releases and clears the current entries, so the
-earlier handles escape bulk cleanup. Separately, the notifier core warns
-on the duplicate blocks, and the old driver logs the errors and
-continues. [Managed bulk cleanup](/home/sasha/linux-
-cve/drivers/regulator/devres.c:241) · [Bulk release](/home/sasha/linux-
-cve/drivers/regulator/core.c:5530) |
-| 2.4 Quality and risk | The move is safe for callbacks that arrive
-before component probe. Each disable callback uses the already-created
-regmap. Managed cleanup runs in reverse acquisition order. The material
-behavior change is that a notifier registration error now fails bus
-probe, preventing the codec from binding with incomplete notification
-coverage. [Callback](/home/sasha/linux-
-cve/sound/soc/codecs/wm8995.c:394) · [Devres release
-order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
+**Step 1.3.** The mute LED on HP Pavilion Gaming 15 dk-2xxx (PCI SSID
+`103c:88e5`) does not work out of the box. The author maps it to
+`ALC245_FIXUP_HP_MUTE_LED_COEFBIT`, which a laptop owner checked with
+`hda-verb`. No stack trace, no version range, no crash. The failure is a
+dead mute LED.
 
-### Phase 3 — Git history
+**Step 1.4.** This is not a disguised cleanup. The subject and body
+describe a missing device quirk.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `0bb423f2eaaf` introduced this lifetime mismatch. It
-converted WM8995 to managed supply and notifier APIs and removed the
-matching component-remove cleanup. It is an ancestor of local `HEAD` and
-first appeared in the v5.1 release cycle. |
-| 3.2 Fixes target | No `Fixes:` trailer. Inspection of the blame-
-identified commit confirmed both sides of the change. The earlier
-`5992c58781a3` had explicitly added notifier unregister and bulk free to
-WM8995 removal. |
-| 3.3 Related history | The subsequent local file history includes
-regcache, DAPM, and bus-API changes. The acquisition and registration
-identified by blame are still in component probe. The candidate was
-submitted as patch 2 of 6. |
-| 3.4 Author | Chancel Liu has multiple earlier ASoC commits, including
-FSL card and SAI fixes, and authored the sibling WM8962 fix. Local
-`MAINTAINERS` lists Liam Girdwood and Mark Brown for ASoC. Brown signed
-off this commit. [ASoC maintainers](/home/sasha/linux-
-cve/MAINTAINERS:25662) |
-| 3.5 Prerequisites | The helper is private, both bus probes exist
-locally, and all called APIs are present. The sibling patches change
-other codec drivers. The WM8995 patch applies and compiles
-independently. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1.** One file, `sound/hda/codecs/realtek/alc269.c`: **+2 /
+−0**. The only change is a new row in `alc269_fixup_tbl[]`. Scope:
+single-file data-table addition.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-Its revision search found v1 only. Charles Keepax replied directly to
-patch 2 with `Reviewed-by`. The retrieved thread contains no objection
-or requested revision for WM8995. [Original submission](https://patch.ms
-gid.link/20260913101531.2787654-3-chancel.liu@oss.nxp.com) · [Keepax
-review](https://lore.kernel.org/linux-
-sound/aqftXSqnbrdM2lFE@opensource.cirrus.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed Girdwood, Brown, Keepax, the
-Cirrus patches list, `linux-sound`, and `linux-kernel` among the
-recipients. Brown acknowledged application of the series. [Maintainer
-reply](https://lore.kernel.org/linux-
-sound/178939428864.1239410.292115422550832572.b4-ty@b4/) |
-| 4.3 Bug report | The author verified the rebind problem on **WM8962**
-and identified WM8995 by the same code pattern. The thread documents a
-duplicate-notifier warning. It gives no WM8995 hardware test, crash
-report, or affected-user count. [Series cover letter](https://patch.msgi
-d.link/20260913101531.2787654-1-chancel.liu@oss.nxp.com) |
-| 4.4 Series | The five siblings address WM8962, TLV320AIC31xx,
-TLV320AIC3x, CS42L52, and CS42L56. None supplies code needed by WM8995.
-[Series cover letter](https://patch.msgid.link/20260913101531.2787654-1-
-chancel.liu@oss.nxp.com) |
-| 4.5 Stable discussion | The retrieved 12-message thread contains no
-stable nomination or stable-specific objection. Targeted stable-list
-searches yielded no matching discussion. Direct archive access returned
-HTTP 403, so a broader absence is unverified. |
+**Step 2.2.** Before, SSID `103c:88e5` is absent, so probe falls through
+to the HP vendor quirk `ALC269_FIXUP_HP_MUTE_LED`. That path only
+programs a VREF mute LED when DMI contains `HP_Mute_LED_%d_%x`. After,
+the SSID matches `ALC245_FIXUP_HP_MUTE_LED_COEFBIT` during
+`alc269_probe()` and the coefficient-bit LED callback is installed at
+pre-probe. Only this PCI subsystem ID takes the new path.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Hardware quirk. `alc245_fixup_hp_mute_led_coefbit()` sets
+coefficient index `0x0b`, mask `3 << 2`, on `2 << 2`, off `1 << 2`, then
+registers `coef_mute_led_set`. The same fixup is already used for other
+HP SSIDs in this file, including `103c:88ee`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `wm8995_hw_init()`, `wm8995_probe()`,
-`wm8995_i2c_probe()`, and `wm8995_spi_probe()`. |
-| 5.2 Callers | The I²C and SPI cores invoke the respective bus-driver
-probe callbacks. In the patched driver, each calls `wm8995_hw_init()`.
-ASoC invokes `wm8995_probe()` through `soc_component_dev_wm8995.probe`
-during card binding. [Driver callbacks](/home/sasha/linux-
-cve/sound/soc/codecs/wm8995.c:2175) · [ASoC probe
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
-| 5.3 Callees | The helper calls `devm_regulator_bulk_get()` and
-`devm_regulator_register_notifier()`. Component probe still calls
-`regulator_bulk_enable()` and performs codec register I/O. Failed bus
-probe invokes driver-core managed cleanup for resources already
-acquired. [Notifier ownership](/home/sasha/linux-
-cve/drivers/regulator/devres.c:646) · [Driver-core
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:765) |
-| 5.4 Reachability | Card unregistration reaches
-`soc_remove_component()`, which clears `component->card`. A later card
-bind reaches `soc_probe_link_components()` → `soc_probe_component()` →
-`snd_soc_component_probe()` → `wm8995_probe()`. This path can run while
-the codec bus device remains bound. [Component removal and
-probe](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Card
-bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) |
-| 5.5 Similar patterns | Local WM8962 and both TLV320 drivers also
-register managed regulator notifiers from component probe. WM8996
-provides a local example of acquiring supplies and registering notifiers
-in I²C probe. [WM8962](/home/sasha/linux-
-cve/sound/soc/codecs/wm8962.c:3546) · [WM8996](/home/sasha/linux-
-cve/sound/soc/codecs/wm8996.c:2786) |
+**Step 2.4.** The change is the usual `SND_PCI_QUIRK` line, limited to
+one SSID, and it reuses an existing fixup. A wrong coefficient would
+affect only this laptop’s LED path; the owner’s `hda-verb` check and the
+identical programming on nearby HP boards make that unlikely. No API,
+locking, or control-flow change.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile independently reports `7.3.6`. The affected
-calls are present in local `wm8995_probe()`. [Kernel
-version](/home/sasha/linux-cve/Makefile:2) · [Affected
-calls](/home/sasha/linux-cve/sound/soc/codecs/wm8995.c:2008) |
-| 6.2 Backport difficulty | **Clean apply.** Local `HEAD` and the
-candidate parent have the identical WM8995 file blob, `799989a5bf0f2`.
-`git apply --check --verbose` passed. No adjustment is needed. |
-| 6.3 Equivalent fix | File history and direct inspection found no
-equivalent local repair. Both local bus probes still go directly from
-regmap setup to component registration. |
+**Step 3.1.** `ALC245_FIXUP_HP_MUTE_LED_COEFBIT` and
+`alc245_fixup_hp_mute_led_coefbit()` are in
+`v7.3.6:sound/hda/codecs/realtek/alc269.c` (enum at line 4389, fixup
+entry at line 6954). The function body arrived with the Realtek driver
+split `aeeb85f26c3bb` (2025-07-11), which is an ancestor of `v7.3.6`. At
+`v7.3.6` the table already has the neighbors this patch inserts between:
 
-### Phase 7 — Subsystem context
+```
+103c:88dd  HP Pavilion 15z-ec200          ALC285_FIXUP_HP_MUTE_LED
+103c:88eb  HP Victus 16-e0xxx
+ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT
+103c:88ed  HP Victus 16-e0xxx (MB 88ED)
+ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT
+```
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, confined to the WM8995 ASoC codec.
-The patch changes one codec driver and exposes no new interface. |
-| 7.2 Activity | The last 20 local codec-subsystem commits include
-active probe, power-management, clock, and control fixes. The last local
-WM8995 change was a May 2026 I²C ID initializer update. The affected
-regulator code dates to the 2019 conversion. |
+`103c:88e5` is not in that file at `v7.3.6`, and `git grep 0x88e5 v7.3.6
+-- sound/` is empty. Upstream `c79cbc470fe` is not an ancestor of
+`v7.3.6`.
 
-### Phase 8 — Impact and risk
+**Step 3.2.** No `Fixes:` tag. Nothing to follow. The missing row is an
+omission, not a regression of a specific earlier commit.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | WM8995 systems using I²C or SPI and the regulator
-framework. With `CONFIG_REGULATOR` disabled, the relevant acquisition
-and registration APIs are stubs. The checkout’s current `.config`
-disables ASoC and regulators. The verdict covers supported
-configurations of this source tree. [Codec
-configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2723) ·
-[Regulator stubs](/home/sasha/linux-
-cve/include/linux/regulator/consumer.h:446) |
-| 8.2 Trigger | The card is removed and bound again while the codec bus
-driver stays attached. Timing or concurrent execution is unnecessary.
-Driver bind/unbind attributes are owner-write-only (`0200`). An
-unprivileged trigger and the frequency in deployed systems are
-unverified. [Driver bind attributes](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **MEDIUM** for a repeatable kernel warning and leaked
-regulator consumers on an affected rebind. On systems configured with
-`panic_on_warn=1`, the warning can panic the kernel. The ordinary same-
-chain duplicate returns before the list insertion. [Duplicate
-handling](/home/sasha/linux-cve/kernel/notifier.c:21) · [Warning-to-
-panic policy](/home/sasha/linux-cve/kernel/panic.c:528) |
-| 8.4 Trade-off | **Meaningful benefit, low regression risk.** The patch
-prevents both repeated acquisitions and duplicate registrations. The
-risk is concentrated at bus probe, where supply availability is checked
-earlier and notifier failure now stops binding. |
+**Step 3.3.** Recent history of `alc269.c` is a stream of the same kind
+of SSID quirk. This patch does not depend on another commit in a series.
+The message-id suffix `-2` is the v2 submission, not patch 2/N.
 
-### Phase 9 — Synthesis
+**Step 3.4.** Bharat Dev Burman also added `72919c57a055f` (“ALSA:
+hda/realtek: add HP Victus 16-e0xxx mute LED quirk”) in this file.
+Takashi Iwai committed the upstream patch.
 
-**9.1 Record:** The case for backporting rests on the local warning, the
-independently traced handle leak, correct resource ownership after the
-change, a direct reviewer endorsement, and an exact preimage match. The
-limitations are the narrow trigger, stricter probe failure behavior, and
-lack of a WM8995 hardware run. Neither chain corruption nor a field
-crash is needed to justify the fix.
+**Step 3.5.** No prerequisite commit. The enum, the fixup function, and
+`snd_hda_gen_add_mute_led_cdev()` are already in this tree. The patch
+can stand alone.
 
-**9.2 Record:**
+## Phase 4: Mailing list
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Callback and cleanup
-ordering verified. The patched object compiled with both transports.
-Mocked tests exercised repeated component probes and setup failures on
-both buses. WM8995 hardware testing remains unverified. |
-| Fixes a real user-affecting bug | **PASS** | A supported card
-lifecycle repeats regulator acquisition and provokes a kernel warning. |
-| Important issue | **PASS** | Leaked consumers persist beyond their
-intended lifetime, and the warning is fatal under `panic_on_warn=1`. |
-| Small and contained | **PASS** | One driver, 27 additions and 14
-deletions. |
-| No new feature or API | **PASS** | One private helper reorganizes
-existing calls. |
-| Applies to this tree | **PASS** | Identical preimage, successful apply
-check, and successful object build. |
+**Step 4.1.** `b4 dig -c c79cbc470fe20824274229622b02061c1e506fcb` found
+the thread:
+- v1 (2026-12-06): https://patch.msgid.link/20261206163627.87681-1-
+  bharat.singh7924@gmail.com
+- v2 (2026-12-09): https://patch.msgid.link/20261208232657.19592-2-
+  bharat.singh7924@gmail.com
 
-**9.3 Record:** No exception is required. This is a driver resource-
-lifetime fix.
+v1 and v2 add the same two lines. Takashi rejected v1 only because the
+context did not match (`88eb` had changed): “The patch can't be applied
+either Linus upstream or sound.git tree for-next branch cleanly. Please
+rebase and resubmit.” v2 was rebased onto the current table. Takashi
+replied “Applied now. Thanks.” No NAK of the quirk itself. v2 is the
+committed revision.
 
-**9.4 Record:** Take the upstream change as written for v7.3.6.
+**Step 4.2.** `b4 dig -w` recipients include Takashi Iwai, Jaroslav
+Kysela, Kailang Yang, `linux-sound@vger.kernel.org`, and
+`stable@vger.kernel.org`. The maintainer applied it.
 
-### Verification
+**Step 4.3.** There is no bugzilla or syzbot report. The only user
+evidence is the commit text: a laptop owner confirmed the coefficient
+with `hda-verb`. That is unverified beyond the author’s statement; the
+mail thread does not add a separate test report.
 
-- **Phase 1.** Matched the supplied subject against path-limited
-  upstream history. `git show` confirmed the full message, author,
-  committer, and three trailers for `644914663c9f`.
-- **Phase 2.** Compared the preimage and postimage, checked `--numstat`,
-  and read each hunk. Traced regulator allocation, bulk devres storage,
-  notifier registration, duplicate detection, and bulk release to
-  establish the local warning and leak.
-- **Phase 3.** Ran line-bounded `git blame`, inspected `0bb423f2eaaf`
-  and `5992c58781a3`, and checked ancestry. The managed conversion is
-  absent from v5.0, present in v5.1-rc1, and present in local `HEAD`.
-  File- and subsystem-limited logs established subsequent changes,
-  author history, and sibling scope.
-- **Phase 4.** Ran `b4 dig` with the commit, revision, recipient, and
-  mbox options. Read all 12 messages, including Keepax’s WM8995 review
-  and Liu’s WM8962 testing statement. Web retrieval failed and direct
-  archive requests returned 403. The b4 archive search recovered the
-  original discussion. An initial archive API query lacked b4
-  configuration and was retried after initialization. Stable-list
-  queries returned no match.
-- **Phase 5.** Semcode was unavailable. Source searches and function
-  reads verified both bus dispatch paths, card teardown and re-probe,
-  callback dependencies, devres release order, and sibling
-  implementations.
-- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
-  file blob IDs, local file history, and `git apply --check`. Built the
-  patched `wm8995.o` against the checkout’s generated headers with both
-  bus paths and regulator support enabled for the compile. `nm`
-  confirmed both probe functions and references to the real regulator
-  APIs.
-- **Phases 7–8.** Checked `MAINTAINERS`, the last 20 codec changes,
-  Kconfig, the local `.config`, bind-attribute permissions, notifier
-  code, and the warning-to-panic path.
-- **Phase 9.** Checked the local stable rules. A temporary harness ran
-  the four patched function bodies with mocked kernel and hardware
-  calls. On each bus, two component probes produced one bulk acquisition
-  and eight total registrations. A failed bulk acquisition and failures
-  at each of the eight notifier positions propagated without registering
-  the component. This tests driver control flow. Physical WM8995
-  behavior, deployment frequency, and a WM8995 field crash remain
-  unverified. [Stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 4.4.** Not a multi-patch series. v2 is a rebase of the same one-
+line quirk.
+
+**Step 4.5.** Lore HTML search returned 403, so a separate stable-list
+archive search could not be read. The v2 message itself was delivered to
+`stable@vger.kernel.org` (`X-Mailing-List: stable@vger.kernel.org` in
+the mbox). Nothing in the thread argues against stable.
+
+## Phase 5: Code semantics
+
+**Step 5.1.** No function body changes. The edited object is
+`alc269_fixup_tbl[]`. The fixup it points at is
+`alc245_fixup_hp_mute_led_coefbit()`. The consumer is `alc269_probe()`.
+
+**Step 5.2.** `alc269_probe()` is the Realtek ALC269 codec `.probe`
+(`alc269.c` line 9784). `snd_hda_pick_fixup()` walks `alc269_fixup_tbl`
+by PCI SSID and returns on the first match
+(`sound/hda/common/auto_parser.c`). If `fixup_id` is already set, later
+pin and vendor lookups do nothing. After this entry matches, the HP
+vendor fallback `ALC269_FIXUP_HP_MUTE_LED` is not used for this machine.
+
+**Step 5.3.** The coefbit fixup, on `HDA_FIXUP_ACT_PRE_PROBE`, fills
+`spec->mute_led_coef` and calls `snd_hda_gen_add_mute_led_cdev(codec,
+coef_mute_led_set)`.
+
+**Step 5.4.** Reachable when the HDA driver probes an ALC269-class codec
+on this laptop (`CONFIG_SND_HDA_CODEC_ALC269`). That is every boot of
+this model, not a syscall an unprivileged user aims at a bug. Other
+machines do not match `103c:88e5`.
+
+**Step 5.5.** The same table already binds
+`ALC245_FIXUP_HP_MUTE_LED_COEFBIT` to many HP SSIDs, including Victus
+`103c:88ee` immediately below the insertion point. This is the
+established pattern, not a new mechanism.
+
+## Phase 6: This tree
+
+**Step 6.1.** Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile
+`7.3.6`. The quirk table, the coefbit fixup, and the
+`88dd`/`88eb`/`88ed` neighbors are in `v7.3.6`. SSID `103c:88e5` is not.
+The bug is present in this tree. Upstream `c79cbc470fe` is not an
+ancestor of `v7.3.6` (`merge-base --is-ancestor` exit 1).
+
+**Step 6.2.** The v2 hunk context matches `v7.3.6` around the insertion
+(same `88dd`, `88eb`, `88ed`, `88ee` lines). Expected apply: clean, or
+trivial line-number fuzz. The fixup symbol does not need a rename or a
+dependency commit.
+
+**Step 6.3.** No other quirk in `sound/` at `v7.3.6` mentions `0x88e5`.
+Nothing else already programs this SSID.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Sound / HD-audio Realtek codec. **IMPORTANT** for laptop
+audio users, **PERIPHERAL** relative to core kernel: only owners of this
+SSID change behavior.
+
+**Step 7.2.** `alc269.c` is actively receiving SSID quirks (many in the
+recent path-limited log). The fixup this patch reuses has been in the
+file since the 2025 driver split and through `v7.3.6`.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Driver-specific and config-specific: HP Pavilion Gaming 15
+dk-2xxx with PCI subsystem `103c:88e5`, when
+`CONFIG_SND_HDA_CODEC_ALC269` is built.
+
+**Step 8.2.** Trigger is codec probe on that hardware. It is not a race
+and not an unprivileged security trigger. Every boot of that laptop hits
+it.
+
+**Step 8.3.** Failure mode: mute LED does not follow mute state.
+Severity **MEDIUM** as a user-visible hardware defect. It is not an
+oops, hang, or data corruption. `Documentation/process/stable-kernel-
+rules.rst` lists a hardware quirk as a problem stable accepts.
+
+**Step 8.4.** Benefit: mute LED works on a shipping laptop, using a
+fixup this tree already trusts for sibling HP boards. Risk: two lines,
+one SSID, no shared-structure change. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**For:** Real bug on real hardware; owner-tested coefficient; maintainer
+applied v2; explicitly mailed to stable; two-line SSID quirk; required
+fixup and table context already in `v7.3.6`; same pattern as existing HP
+mute-LED entries; stable rules name hardware quirks as in-scope.
+
+**Against:** Not a crash, leak, or security bug. Impact is one laptop
+model’s LED. User testing is the author’s report, not an independent
+`Tested-by`.
+
+**Unresolved:** Could not read lore HTML (403). No separate stable-list
+discussion beyond the patch being Cc’d there.
+
+Stable checklist:
+1. Obviously correct and tested: **PASS**. Standard table entry; `hda-
+   verb` check; maintainer applied it.
+2. Fixes a real bug that affects users: **PASS**. Mute LED dead on this
+   SSID.
+3. Important issue: **PASS** as a hardware quirk (stable rules name that
+   category). Not a crash or security bug.
+4. Small and contained: **PASS**. +2 lines, one file.
+5. No new features or APIs: **PASS**. Reuses
+   `ALC245_FIXUP_HP_MUTE_LED_COEFBIT`.
+6. Applies to this tree: **PASS**. Fixup and insertion context are in
+   `v7.3.6`; SSID is not.
+
+Exception category: audio codec hardware quirk (`SND_PCI_QUIRK` for one
+laptop).
+
+This should be backported to this 7.3.6 tree.
+
+Verification:
+- [Phase 1] `git show -s c79cbc470fe`: subject, body, Bharat and Takashi
+  sign-offs, Link tag; no `Fixes:` trailer
+- [Phase 1] v2 mbox: `Cc: stable@vger.kernel.org`, `X-Mailing-List:
+  stable@vger.kernel.org`
+- [Phase 2] Upstream stat: `sound/hda/codecs/realtek/alc269.c | 2 ++`;
+  local file shows the new `103c:88e5` row between `88dd` and `88eb`
+- [Phase 2] Read `alc245_fixup_hp_mute_led_coefbit()` (coef `0x0b`, mask
+  `3 << 2`) and `alc269_fixup_hp_mute_led()` (DMI `HP_Mute_LED_%d_%x`
+  only)
+- [Phase 3] `git grep v7.3.6`: enum and fixup present; `0x88e5` absent
+  from `sound/`
+- [Phase 3] `git merge-base --is-ancestor aeeb85f26c3bb v7.3.6` exit 0;
+  `c79cbc470fe` vs `v7.3.6` exit 1
+- [Phase 3] `git log --author="Bharat Dev Burman" --
+  sound/hda/codecs/realtek/alc269.c`: this quirk and the Victus 16-e0xxx
+  quirk
+- [Phase 4] `b4 dig -c c79cbc470fe`: v1 and v2 URLs; v2 is the applied
+  revision
+- [Phase 4] v1 mbox: Takashi asked for a rebase only; v2 mbox: “Applied
+  now. Thanks.”
+- [Phase 4] `b4 dig -w`: Takashi, Kailang, linux-sound, stable
+- [Phase 4] UNVERIFIED: lore HTML and the stable-list search page
+  returned HTTP 403; thread content came from `b4` mboxes
+- [Phase 5] `alc269_probe()` calls `snd_hda_pick_fixup()` on
+  `alc269_fixup_tbl`; `snd_hda_pick_fixup()` returns immediately if
+  `fixup_id` is already set
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6
+- [Phase 6] `v7.3.6` lines around the insertion match the v2 context
+  (`88dd`, `88eb`, `88ed`, `88ee`); `630c45e92db44b` (88ed) is an
+  ancestor of `v7.3.6`
+- [Phase 7] `sound/hda/codecs/realtek/Kconfig`: `SND_HDA_CODEC_ALC269`
+- [Phase 8] Failure mode taken from the commit text and from the vendor-
+  fallback function: LED not programmed unless the DMI string exists
 
 **YES**
 
- sound/soc/codecs/wm8995.c | 41 ++++++++++++++++++++++++++-------------
- 1 file changed, 27 insertions(+), 14 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/soc/codecs/wm8995.c b/sound/soc/codecs/wm8995.c
-index 799989a5bf0f2..35cbd0fb7f1a5 100644
---- a/sound/soc/codecs/wm8995.c
-+++ b/sound/soc/codecs/wm8995.c
-@@ -1993,23 +1993,17 @@ static int wm8995_set_bias_level(struct snd_soc_component *component,
- 	return 0;
- }
- 
--static int wm8995_probe(struct snd_soc_component *component)
-+static int wm8995_hw_init(struct device *dev, struct wm8995_priv *wm8995)
- {
--	struct wm8995_priv *wm8995;
--	int i;
--	int ret;
--
--	wm8995 = snd_soc_component_get_drvdata(component);
--	wm8995->component = component;
-+	int i, ret;
- 
- 	for (i = 0; i < ARRAY_SIZE(wm8995->supplies); i++)
- 		wm8995->supplies[i].supply = wm8995_supply_names[i];
- 
--	ret = devm_regulator_bulk_get(component->dev,
--				      ARRAY_SIZE(wm8995->supplies),
-+	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(wm8995->supplies),
- 				      wm8995->supplies);
- 	if (ret) {
--		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
-+		dev_err(dev, "Failed to request supplies: %d\n", ret);
- 		return ret;
- 	}
- 
-@@ -2024,16 +2018,27 @@ static int wm8995_probe(struct snd_soc_component *component)
- 
- 	/* This should really be moved into the regulator core */
- 	for (i = 0; i < ARRAY_SIZE(wm8995->supplies); i++) {
--		ret = devm_regulator_register_notifier(
--						wm8995->supplies[i].consumer,
--						&wm8995->disable_nb[i]);
-+		ret = devm_regulator_register_notifier(wm8995->supplies[i].consumer,
-+						       &wm8995->disable_nb[i]);
- 		if (ret) {
--			dev_err(component->dev,
-+			dev_err(dev,
- 				"Failed to register regulator notifier: %d\n",
- 				ret);
-+			return ret;
- 		}
- 	}
- 
-+	return 0;
-+}
-+
-+static int wm8995_probe(struct snd_soc_component *component)
-+{
-+	struct wm8995_priv *wm8995;
-+	int ret;
-+
-+	wm8995 = snd_soc_component_get_drvdata(component);
-+	wm8995->component = component;
-+
- 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8995->supplies),
- 				    wm8995->supplies);
- 	if (ret) {
-@@ -2216,6 +2221,10 @@ static int wm8995_spi_probe(struct spi_device *spi)
- 		return ret;
- 	}
- 
-+	ret = wm8995_hw_init(&spi->dev, wm8995);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_snd_soc_register_component(&spi->dev,
- 				     &soc_component_dev_wm8995, wm8995_dai,
- 				     ARRAY_SIZE(wm8995_dai));
-@@ -2249,6 +2258,10 @@ static int wm8995_i2c_probe(struct i2c_client *i2c)
- 		return ret;
- 	}
- 
-+	ret = wm8995_hw_init(&i2c->dev, wm8995);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_snd_soc_register_component(&i2c->dev,
- 				     &soc_component_dev_wm8995, wm8995_dai,
- 				     ARRAY_SIZE(wm8995_dai));
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 5cce6302cafe9..d88d1a20227b2 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7855,6 +7855,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x88d0, "HP Pavilion 15-eh1xxx (mainboard 88D0)", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x88d1, "HP Pavilion 15-eh1xxx (mainboard 88D1)", ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88dd, "HP Pavilion 15z-ec200", ALC285_FIXUP_HP_MUTE_LED),
++	SND_PCI_QUIRK(0x103c, 0x88e5, "HP Pavilion Gaming 15 dk-2xxx",
++		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88eb, "HP Victus 16-e0xxx", ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x88ed, "HP Victus 16-e0xxx (MB 88ED)",
+ 		      ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
 -- 
 2.53.0
 
