@@ -2,105 +2,104 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652D560C2195
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AC260730CF
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=nnKSdZg+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9UD9AIA
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Ifmlxa93;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLO5Vhac
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id D4CC4604D0;
-	Mon, 21 Dec 2026 18:41:45 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D4CC4604D0
+	by alsa0.perex.cz (Postfix) with ESMTPS id B62C1604E0;
+	Mon, 21 Dec 2026 18:42:04 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B62C1604E0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874915;
-	bh=F/Ygq1+Oc2/AFjlCRgYuuxNGSt+i+JOJUKt3TGWg+h4=;
+	s=default; t=1797874934;
+	bh=s8UIC2hUWygESltluN+Nfh+B44PIRCEMxSv5WUlweZQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=nnKSdZg++Ue4xTJIOuQZBk8GT3RbaHO9PycnxnZ6IxXNgdlMFwM+4kAXGgWK26clK
-	 PxlEQ2MhxVBFx14c4ll29qRsP9TUxXcKO8wsPjEoy114lJIdVkGCpHR4+kKpRdvS78
-	 OYDINeRsFCDATbDCbRiahfUsI279umeVA5uFgTEY=
+	b=Ifmlxa93VBRz759iuQiXlSJSDnBBuRuWlPfuLt/TyxjMx/sUqU/GqZ4V5IinBwi+z
+	 g2TZ5VKStDxEvKuT7HSl0+C1GUob8Il7u8EQMSQtTlCUjDapwA7LDa+bjHrSxVzcQo
+	 ePe8yL6qpSY38Uq0eutay4xPEMqlXONDaJk/OZM0=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A238EF8998D; Mon, 21 Dec 2026 18:33:18 +0100 (CET)
+	id 29E6CF80C22; Mon, 21 Dec 2026 18:33:52 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 658CCF89997;
-	Mon, 21 Dec 2026 18:33:18 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id A5C89F8976F;
+	Mon, 21 Dec 2026 18:33:52 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 39D92F8977F; Mon, 21 Dec 2026 18:33:11 +0100 (CET)
+	id 89DC0F80809; Mon, 21 Dec 2026 18:33:45 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874389;
-	b=QGnLhThjUuHA6ISvXJzjYAS2U1ivYtmuxXtaDbJPHqtSS56Pr+LFBbM2EFntiZ4kdJIL
-	 v9hwhQqA2sJWD+gB52pXHT6xARc19wz2uaxWim4ywCqutZ8YF5tf8WkuNljIyoT9bkg6+
-	 TnnoBi/zKh6QxHlQ0woMNEhVr9/FUurh1VyqDKLn2fzOikCb6SVHuuJqKon2cfDPgsT7i
-	 3TIn23ggtLd6PV9zoeegRq9eYnhBa5/pBaaUe8m9YqAhS440OjE2ttFj0ppI+8B8Yd0o5
-	 44ERrsCUujpyBfhNv3WXoY7BM6yEnylm1Q3d05MbPW3Aetlu6q6xSAM5z/aUFEFLDWQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874423;
+	b=re+okrPafJVcypyESMBUqUoG7rQvnnRmgAuyTOmh3LzhSYm9xqH/FmAZ/dTacyccfARK
+	 TtF9sH8D0mrNiRkX0PjOtNSSj9VtYllc3K/VItdBYtBzOp3IcKRE2Wks1vAeV0mvUZ0jz
+	 cQTFYnr85si+KTQG7PLT2ybp5GD4vgNF1ytEEZBSMg/lKhB9teHTQnBR7MHCgeCpXAT12
+	 d/YY/bWTnaai/MhA6QPc90+8k5C/4JzgpRJa/yEabZosHXdJGA1fcDjVUigQ6AquKeg4t
+	 PDPSNcUvh6mnm3q1U2Br8JPz368qWO5ek+hVquzJvTw3mzJyvsDGC9rqf5nZUO/DZxg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874389;
+	c=relaxed/simple; t=1797874423;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=F/Ygq1+Oc2/AFjlCRgYuuxNGSt+i+JOJUKt3TGWg+h4=;
-	b=UlCcgMzwEQwbCaBKQc8yonOg+eg7iX8P8Z9uVGnSMvRCyss4p67Ng4l6dDi0dLA0OU08
-	 FuPILd0kFkho8Ifzza5DqZO6Pc8G2oZauAdIUhykJ6G/ynVjMiTVb6hZkajOPjV7Rs6IS
-	 33MWSH7e7EgTQmBi6NAw6h6yNKEtrvrECan8TGiNosaKyV2iWIuXYrNJKcoPRvHqizc73
-	 1DG1QHcypucw3Z6L0NQXxPMq8kWN9SjEFHrHJdivCjz3Q2YdIgmJ3ZyF65TDB6diUU6gW
-	 bbJYeC02t5YmlQNR0rgt9iMwckDM6RwcNM7thsPayLZ1BOvhPgbP1XU8nff+oTlCK+A==
+	bh=s8UIC2hUWygESltluN+Nfh+B44PIRCEMxSv5WUlweZQ=;
+	b=LAGXLUbXpvvgJIqSq8ufGBRn+DlhwT/WOABkIw97wAAHZZi5+xHjQ7UUcioBA14JG+vU
+	 ghRoSeSIIKANJLgseMV4O1QXt0XX7tNu6Hcz5I2wT4/kPK5FGorYlA/uEaDVK88AAL3pK
+	 8CgB3E32iZ5IGLz0ija5nqearnQWQtkFNPG1DopjOTBSf+4wwOrCdEBBs2XOiNe7bpo98
+	 HmlDIV1Nv7oHEGP3xfLn/oLLpMrgFUnQ9adN6GE9VlJHiVarMaHUNfXeRyXGv3rounJbf
+	 yKRr8rzNcZZ2O9ERD+XFTJonBf1t+Q/oPB9VrcXRdSRbFdsKt/5okZDHQNH7NwbABAQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=X9UD9AIA;
+ header.s=k20260515 header.b=JLO5Vhac;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 386D5F80724
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:33:08 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 386D5F80724
+	by alsa1.perex.cz (Postfix) with ESMTPS id 9A3EBF806B9
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:33:42 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 9A3EBF806B9
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=X9UD9AIA
+ header.s=k20260515 header.b=JLO5Vhac
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3E82A62385;
-	Mon, 21 Dec 2026 17:33:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7331F008B4;
-	Mon, 21 Dec 2026 17:33:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 70C19623C9;
+	Mon, 21 Dec 2026 17:33:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF7C31F000DA;
+	Mon, 21 Dec 2026 17:33:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874386;
-	bh=2zgPOj3Zvq7wF+agH2m3crew3sThE+cfQ0baYN8LABc=;
+	s=k20260515; t=1797874421;
+	bh=mf7em6ZJejQtzfIv0Aan8uTVwJ8T/iMKmKpYAMfxRCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X9UD9AIA7AsYqPub2iSrVTBA6nk8BzqP7ltfuo/GPI2tlk2uRWPTwFkcsDJMsX0i1
-	 kWwKlhbfsHmgoMUQ/rQ+zJIiriKqdCRl9TTz9cWs2y0YhKQ6KIvVjnt9HMJh36G7v4
-	 2HwQDnlQ1Ebw17JGLSa8dMr0qecxz98eyWrK9jPzLfDDeR4922pNZ+h/H666GULZA4
-	 VZ9Xa4DEhKiGY0c4iEkhH5W2qiLCBBOoo6hx5TgLuWZp9gaovwM3pUm76YhEKKJwBm
-	 fshzfeUAATptpyt2Z99z3OMvPCPHQNW6bemdOoXgaOI0upSOzWYAnmcgOkHsGhjo/h
-	 FDoVt4ypmmvJg==
+	b=JLO5VhacVLAVBX5BtPKiTXD9ZYoCwyBnsBpaX0EwfsUfGOwCTtBkB8ps4ri13uAxU
+	 3jL5FEyspRjM8nTrjTmI8xWtN70FGrQHYQf7hPdOvV/EfH96OFrwZbw4hkcoS4LzNe
+	 rFa9xkq3mwnCjTNGG7S3qvScrlfQWF/VKL+ycUmYvCdiF9Kpe8LqSBoLG0dnNciDKy
+	 iI10SKsWtdfTFzWCI3KUINgcfGooqfm6VYtjLJXsqFJLVmVaiOl1IPAp3Aypy31aRf
+	 MUfcPZL2C6lgDJjRMgCmh5JqFUoFFh3CMBPOC+8bpfftMPeuxhywj578T7qk7nlSgS
+	 1sYQheNgz6SVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
 	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: rt5514: Move clk acquisition
- to the i2c probe
-Date: Mon, 21 Dec 2026 11:59:09 -0500
-Message-ID: <20261221171316.1184659-634-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: wm8995: Register regulator notifiers
+ from the bus probe
+Date: Mon, 21 Dec 2026 11:59:27 -0500
+Message-ID: <20261221171316.1184659-652-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -111,8 +110,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: DKWLYA3ION75WREBW6EBDSMDGBMCDP2A
-X-Message-ID-Hash: DKWLYA3ION75WREBW6EBDSMDGBMCDP2A
+Message-ID-Hash: FXO56NMZY7O66D63E5PQDTUVRHT6QLC2
+X-Message-ID-Hash: FXO56NMZY7O66D63E5PQDTUVRHT6QLC2
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -124,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DKWLYA3ION75WREBW6EBDSMDGBMCDP2A/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FXO56NMZY7O66D63E5PQDTUVRHT6QLC2/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -134,326 +133,406 @@ List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
 From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit cc2977e802181ce6d239734be1ce02bfdbea2380 ]
+[ Upstream commit 644914663c9f9820310d0384f61c42a836d3ed3a ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the codec clocks with devm_clk_get*(component->dev, ...) in the
-component probe therefore leaks clk references on every card
-bind/unbind cycle.
+wm8995 requests its regulator supplies and registers the regulator
+disable notifiers from the ASoC component probe, but the associated
+devres cleanup is tied to the underlying I2C/SPI device.
 
-Move the mclk and dsp_calib_clk acquisition to rt5514_i2c_probe() so
-the clk references are tied to the physical device lifetime.
+These resources are only mishandled when the sound card is unregistered
+and re-registered while the bus device stays bound. On that path the
+component probe runs again and re-registers the same notifier_block on
+the still-registered regulator notifier chain and corrupts the chain.
+
+Move the supply request and notifier registration into a helper,
+wm8995_hw_init(), and call it from wm8995_i2c_probe() and
+wm8995_spi_probe() so they run once per bus device bind. The regulator
+enable and the register accesses that need the component stay in
+wm8995_probe().
 
 Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Link: https://patch.msgid.link/20260923061305.4041197-12-chancel.liu@oss.nxp.com
+Link: https://patch.msgid.link/20260913101531.2787654-3-chancel.liu@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cc2977e80218` to the checked-out **v7.3.6** tree. Each ASoC
-card rebind can acquire fresh clock references while the RT5514 I²C
-device still owns the previous ones. Moving the lookups to I²C probe
-stops that accumulation. The patch applies without edits, the patched
-codec object builds, and nine simulated probe cases passed. RT5514
-hardware testing remains unverified.
+Backport `644914663c9f` to the checked-out **v7.3.6** tree. Rebinding a
+sound card while its WM8995 bus device stays bound makes the current
+driver acquire eight regulator consumers again and attempt to register
+the same eight notifier blocks. The local notifier core detects each
+duplicate and returns `-EEXIST` before modifying the chain. The warning
+and the leaked regulator consumers are sufficient grounds for
+backporting. [WM8995 probe](/home/sasha/linux-
+cve/sound/soc/codecs/wm8995.c:1996) · [Notifier duplicate
+check](/home/sasha/linux-cve/kernel/notifier.c:17) · [Regulator bulk
+acquisition](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | `ASoC: codecs: rt5514` · `Move` · Acquire the codec
-clocks when the I²C driver probes. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` ·
-`Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>` · `Signed-
-off-by: Mark Brown <broonie@kernel.org>` · `Link:` points to the [v2 sub
-mission](https://patch.msgid.link/20260923061305.4041197-12-
-chancel.liu@oss.nxp.com). These are all four trailers. |
-| 1.3 Body | The author describes a cumulative clock-reference leak on
-card unbind/rebind while the codec stays bound to I²C. The message gives
-no affected release, crash trace, or measured memory loss. |
-| 1.4 Hidden fix | The subject sounds like code movement. The body
-explicitly identifies the ownership error, and the local acquisition and
-teardown paths confirm it. |
+| 1.1 Subject | Subsystem `ASoC: wm8995`. Action verb `Register`. The
+intent is to register regulator notifiers once per bus-device bind. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
+https://patch.msgid.link/20260913101531.2787654-3-
+chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete commit trailers. |
+| 1.3 Body | The author identifies a lifetime mismatch between the
+repeatable component probe and bus-device cleanup. The message claims
+notifier-chain corruption on card rebind. It gives no affected version
+or WM8995 crash trace. The local duplicate check establishes a warning
+and rejected registration. |
+| 1.4 Hidden fix | The subject describes moving registration. The
+functional fix is to give regulator acquisition, notifier registration,
+and their cleanup the same lifetime. |
 
 ### Phase 2 — Diff
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/rt5514.c`, with 11
-insertions and 12 deletions across two probe functions. |
-| 2.2 Hunks | `rt5514_probe()` loses both clock lookups and the
-platform-device conversion. It still stores the component pointer and
-initializes `pll3_cal_value`. `rt5514_i2c_probe()` gains both lookups
-after platform data or firmware properties are read and before regmap
-setup and component registration. |
-| 2.3 Mechanism | The managed clock helper adds a devres entry to the
-I²C device on success. ASoC card teardown clears `component->card` and
-permits another probe, while the old entries remain on the I²C device. A
-subsequent successful lookup of a real clock adds another consumer
-reference. |
-| 2.4 Quality and risk | The lookups still use the same device and clock
-names. MCLK errors still propagate, and only `-EPROBE_DEFER` from the
-named calibration clock aborts probe. The behavior change to weigh is
-timing. These decisions now occur at I²C probe, so a card-only rebind no
-longer retries an absent clock or an ignored calibration-clock error. |
+| 2.1 Inventory | One file, `sound/soc/codecs/wm8995.c`, **27 additions
+and 14 deletions**. The patch adds the private helper `wm8995_hw_init()`
+and changes `wm8995_probe()`, `wm8995_spi_probe()`, and
+`wm8995_i2c_probe()`. |
+| 2.2 Hunk behavior | The first hunk moves supply naming and acquisition
+into the helper. The second moves notifier registration there, returns
+the first registration error, and leaves supply enable, ID read, reset,
+and register programming in component probe. The third and fourth call
+the helper from SPI and I²C respectively, after regmap creation and
+before component registration. |
+| 2.3 Mechanism | On a second probe, `_regulator_bulk_get()` overwrites
+the reusable consumer array with fresh handles. Each managed bulk-
+cleanup record points to that **same array**. At teardown,
+`regulator_bulk_free()` releases and clears the current entries, so the
+earlier handles escape bulk cleanup. Separately, the notifier core warns
+on the duplicate blocks, and the old driver logs the errors and
+continues. [Managed bulk cleanup](/home/sasha/linux-
+cve/drivers/regulator/devres.c:241) · [Bulk release](/home/sasha/linux-
+cve/drivers/regulator/core.c:5530) |
+| 2.4 Quality and risk | The move is safe for callbacks that arrive
+before component probe. Each disable callback uses the already-created
+regmap. Managed cleanup runs in reverse acquisition order. The material
+behavior change is that a notifier registration error now fails bus
+probe, preventing the codec from binding with incomplete notification
+coverage. [Callback](/home/sasha/linux-
+cve/sound/soc/codecs/wm8995.c:394) · [Devres release
+order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | `c9506bb84b62` introduced managed MCLK
-acquisition in codec probe, first released in v4.8. `fc9cab058376` added
-the calibration-clock lookup, first released in v4.16. `67e9bf093372`
-later converted MCLK to the optional helper. All three are ancestors of
-local `HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` trailer to follow. The
-introducing diffs and release ancestry establish provenance directly. |
-| 3.3 File history | Recent local changes include bias-restore error
-propagation and device-ID initializer updates. The candidate parent also
-has DAI-format metadata and a PM-ops naming change absent locally.
-Neither affects clock acquisition. |
-| 3.4 Author | Chancel Liu has multiple ASoC contributions in the local
-history, including machine-driver and clock-handling changes. Cezary
-Rojewski, the reviewer, authored the earlier RT5514 optional-MCLK
-conversion. Mark Brown is a listed ASoC maintainer. |
-| 3.5 Prerequisites | Both clock helpers, private fields, platform-data
-parsing, and callbacks already exist locally. The patch uses no symbol
-introduced by a sibling patch. |
+| 3.1 Blame | `0bb423f2eaaf` introduced this lifetime mismatch. It
+converted WM8995 to managed supply and notifier APIs and removed the
+matching component-remove cleanup. It is an ancestor of local `HEAD` and
+first appeared in the v5.1 release cycle. |
+| 3.2 Fixes target | No `Fixes:` trailer. Inspection of the blame-
+identified commit confirmed both sides of the change. The earlier
+`5992c58781a3` had explicitly added notifier unregister and bulk free to
+WM8995 removal. |
+| 3.3 Related history | The subsequent local file history includes
+regcache, DAPM, and bus-API changes. The acquisition and registration
+identified by blame are still in component probe. The candidate was
+submitted as patch 2 of 6. |
+| 3.4 Author | Chancel Liu has multiple earlier ASoC commits, including
+FSL card and SAI fixes, and authored the sibling WM8962 fix. Local
+`MAINTAINERS` lists Liam Girdwood and Mark Brown for ASoC. Brown signed
+off this commit. [ASoC maintainers](/home/sasha/linux-
+cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | The helper is private, both bus probes exist
+locally, and all called APIs are present. The sibling patches change
+other codec drivers. The WM8995 patch applies and compiles
+independently. |
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` identified patch 11/21 in v1
-and v2. Both mailed diffs and the commit have the same patch ID. The
-subject gained `codecs:` in v2. Rojewski’s direct reply gives his review
-tag. I found no RT5514-specific objection or stable nomination in the
-retrieved discussion. [v1](https://patch.msgid.link/20260921104640.19415
-54-12-chancel.liu@oss.nxp.com) · [v2
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+Its revision search found v1 only. Charles Keepax replied directly to
+patch 2 with `Reviewed-by`. The retrieved thread contains no objection
+or requested revision for WM8995. [Original submission](https://patch.ms
+gid.link/20260913101531.2787654-3-chancel.liu@oss.nxp.com) · [Keepax
 review](https://lore.kernel.org/linux-
-sound/061ae74c-6e3b-49e5-8725-09d104463d16@intel.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that ASoC maintainers Mark
-Brown and Liam Girdwood, RT5514 contributor Oder Chiou, reviewer Cezary
-Rojewski, `linux-sound`, and `linux-kernel` were included. |
-| 4.3 Bug report and testing | The author explicitly says the individual
-fixes came from code analysis and lacked hardware testing. The WM8962
-tests confirmed the broader card-rebind lifetime problem. They covered
-regulator notifiers and beep devices. I found no RT5514 field report or
-affected-user count. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [WM8962 test
-context](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | The 21 patches address individual codec resources. Patch
-21 changes DSP context teardown in `rt5514-spi.c`. Patch 11 applies and
-builds independently. |
-| 4.5 Stable discussion | The stable archive returned HTTP errors, and
-the supplementary web search found no matching discussion. A separate
-stable nomination or objection remains unverified. |
+sound/aqftXSqnbrdM2lFE@opensource.cirrus.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed Girdwood, Brown, Keepax, the
+Cirrus patches list, `linux-sound`, and `linux-kernel` among the
+recipients. Brown acknowledged application of the series. [Maintainer
+reply](https://lore.kernel.org/linux-
+sound/178939428864.1239410.292115422550832572.b4-ty@b4/) |
+| 4.3 Bug report | The author verified the rebind problem on **WM8962**
+and identified WM8995 by the same code pattern. The thread documents a
+duplicate-notifier warning. It gives no WM8995 hardware test, crash
+report, or affected-user count. [Series cover letter](https://patch.msgi
+d.link/20260913101531.2787654-1-chancel.liu@oss.nxp.com) |
+| 4.4 Series | The five siblings address WM8962, TLV320AIC31xx,
+TLV320AIC3x, CS42L52, and CS42L56. None supplies code needed by WM8995.
+[Series cover letter](https://patch.msgid.link/20260913101531.2787654-1-
+chancel.liu@oss.nxp.com) |
+| 4.5 Stable discussion | The retrieved 12-message thread contains no
+stable nomination or stable-specific objection. Targeted stable-list
+searches yielded no matching discussion. Direct archive access returned
+HTTP 403, so a broader absence is unverified. |
 
 ### Phase 5 — Code semantics
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Functions | `rt5514_probe()` and `rt5514_i2c_probe()`. |
-| 5.2 Callers | ASoC invokes `rt5514_probe()` through
-`soc_component_dev_rt5514.probe` during card binding. The I²C core
-invokes `rt5514_i2c_probe()` through `rt5514_i2c_driver.probe` during
-device binding. |
-| 5.3 Callees | The relevant clock helpers reach `__devm_clk_get()`. Its
-release callback calls `clk_put()`. The I²C core releases its devres
-group on failed probe and driver removal. Since the patched driver
-acquires clocks before registering the component, reverse-order cleanup
-unregisters the component before releasing its clocks. |
-| 5.4 Reachability | The RK3399 Gru machine driver registers its card
-against the platform device. Card binding reaches
-`soc_probe_link_components()`, `soc_probe_component()`, then the RT5514
-callback. Unbinding that machine driver tears down the card while the
-separate I²C codec can stay bound. |
-| 5.5 Similar patterns | Local RT5616 and RT5640 also acquire optional
-MCLK in component probe. Separate patches in the series make the
-corresponding change for those codecs. |
+| 5.1 Functions | `wm8995_hw_init()`, `wm8995_probe()`,
+`wm8995_i2c_probe()`, and `wm8995_spi_probe()`. |
+| 5.2 Callers | The I²C and SPI cores invoke the respective bus-driver
+probe callbacks. In the patched driver, each calls `wm8995_hw_init()`.
+ASoC invokes `wm8995_probe()` through `soc_component_dev_wm8995.probe`
+during card binding. [Driver callbacks](/home/sasha/linux-
+cve/sound/soc/codecs/wm8995.c:2175) · [ASoC probe
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 Callees | The helper calls `devm_regulator_bulk_get()` and
+`devm_regulator_register_notifier()`. Component probe still calls
+`regulator_bulk_enable()` and performs codec register I/O. Failed bus
+probe invokes driver-core managed cleanup for resources already
+acquired. [Notifier ownership](/home/sasha/linux-
+cve/drivers/regulator/devres.c:646) · [Driver-core
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:765) |
+| 5.4 Reachability | Card unregistration reaches
+`soc_remove_component()`, which clears `component->card`. A later card
+bind reaches `soc_probe_link_components()` → `soc_probe_component()` →
+`snd_soc_component_probe()` → `wm8995_probe()`. This path can run while
+the codec bus device remains bound. [Component removal and
+probe](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Card
+bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) |
+| 5.5 Similar patterns | Local WM8962 and both TLV320 drivers also
+register managed regulator notifiers from component probe. WM8996
+provides a local example of acquiring supplies and registering notifiers
+in I²C probe. [WM8962](/home/sasha/linux-
+cve/sound/soc/codecs/wm8962.c:3546) · [WM8996](/home/sasha/linux-
+cve/sound/soc/codecs/wm8996.c:2786) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. Both managed lookups are present in the [local component
-probe](/home/sasha/linux-cve/sound/soc/codecs/rt5514.c:1099). |
-| 6.2 Application | `git apply --check --verbose` succeeded. The second
-hunk moved by 12 lines and required no edit. The exact patch applied to
-a temporary copy of the local source, and that copy built with
-`CONFIG_SND_SOC_RT5514=m` and `CONFIG_COMMON_CLK=y`. |
-| 6.3 Equivalent fixes | The local driver still reacquires the clocks
-and has no component `.remove` callback or explicit clock put. File
-history and the card teardown implementation revealed no equivalent fix.
-|
+| 6.1 Tree and code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile independently reports `7.3.6`. The affected
+calls are present in local `wm8995_probe()`. [Kernel
+version](/home/sasha/linux-cve/Makefile:2) · [Affected
+calls](/home/sasha/linux-cve/sound/soc/codecs/wm8995.c:2008) |
+| 6.2 Backport difficulty | **Clean apply.** Local `HEAD` and the
+candidate parent have the identical WM8995 file blob, `799989a5bf0f2`.
+`git apply --check --verbose` passed. No adjustment is needed. |
+| 6.3 Equivalent fix | File history and direct inspection found no
+equivalent local repair. Both local bus probes still go directly from
+regmap setup to component registration. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** in reach. The affected code is the
-Realtek RT5514 I²C codec driver. Both Rockchip RK3399 Gru and MediaTek
-MT8173 machine configurations select it. |
-| 7.2 Activity | The latest 20 local codec-subsystem commits include
-clock, power-down, and unbind fixes. The RT5514 file history shows that
-these particular clock acquisitions predate that recent activity. |
+| 7.1 Criticality | **PERIPHERAL**, confined to the WM8995 ASoC codec.
+The patch changes one codec driver and exposes no new interface. |
+| 7.2 Activity | The last 20 local codec-subsystem commits include
+active probe, power-management, clock, and control fixes. The last local
+WM8995 change was a May 2026 I²C ID initializer update. The affected
+regulator code dates to the 2019 conversion. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Systems using the RT5514 ASoC component and managed
-clock implementation. A real clock lookup retains a consumer reference.
-Even an absent optional MCLK can retain a devres allocation because the
-optional helper returns `NULL` and the managed wrapper records that
-successful result. |
-| 8.2 Trigger | Rebinding the sound card while the codec stays bound, or
-retrying card probe after a clock was acquired. Driver sysfs `bind` and
-`unbind` are owner-write-only and root-owned by default. I verified no
-ordinary unprivileged audio-operation trigger. Field frequency is
-unknown. |
-| 8.3 Severity | **MEDIUM.** Retained resources grow with repeated
-probes and are reclaimed on I²C driver teardown. No RT5514 crash, OOM,
-corruption, or security impact was established. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
-removes repeatable accumulation with a two-function change. Earlier
-clock lookup is the material risk. The lookups occur after their
-configuration is available, and the error and deferral cases passed the
-focused test. |
+| 8.1 Population | WM8995 systems using I²C or SPI and the regulator
+framework. With `CONFIG_REGULATOR` disabled, the relevant acquisition
+and registration APIs are stubs. The checkout’s current `.config`
+disables ASoC and regulators. The verdict covers supported
+configurations of this source tree. [Codec
+configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2723) ·
+[Regulator stubs](/home/sasha/linux-
+cve/include/linux/regulator/consumer.h:446) |
+| 8.2 Trigger | The card is removed and bound again while the codec bus
+driver stays attached. Timing or concurrent execution is unnecessary.
+Driver bind/unbind attributes are owner-write-only (`0200`). An
+unprivileged trigger and the frequency in deployed systems are
+unverified. [Driver bind attributes](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **MEDIUM** for a repeatable kernel warning and leaked
+regulator consumers on an affected rebind. On systems configured with
+`panic_on_warn=1`, the warning can panic the kernel. The ordinary same-
+chain duplicate returns before the list insertion. [Duplicate
+handling](/home/sasha/linux-cve/kernel/notifier.c:21) · [Warning-to-
+panic policy](/home/sasha/linux-cve/kernel/panic.c:528) |
+| 8.4 Trade-off | **Meaningful benefit, low regression risk.** The patch
+prevents both repeated acquisitions and duplicate registrations. The
+risk is concentrated at bus probe, where supply availability is checked
+earlier and notifier failure now stops binding. |
 
 ### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the demonstrable local
-leak, correct cleanup ordering, independent review, clean application,
-successful build, and focused callback tests. The considerations against
-are the earlier lookup and limited trigger. RT5514 hardware behavior,
-field incidence, and separate stable-list discussion remain unverified.
+**9.1 Record:** The case for backporting rests on the local warning, the
+independently traced handle leak, correct resource ownership after the
+change, a direct reviewer endorsement, and an exact preimage match. The
+limitations are the narrow trigger, stricter probe failure behavior, and
+lack of a WM8995 hardware run. Neither chain corruption nor a field
+crash is needed to justify the fix.
 
 **9.2 Record:**
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Ownership matches I²C cleanup.
-The configured object build and nine simulated probe cases passed.
-Hardware coverage is unverified. |
-| Fixes a real user-affecting bug | PASS | Card rebind can reacquire
-resources still retained by the codec device. |
-| Important issue | PASS | Repeated kernel resource retention on a
-verified lifecycle path, with medium severity. |
-| Small and contained | PASS | One driver, two functions, +11/−12 lines.
-|
-| No new features or APIs | PASS | The patch relocates existing lookups
-and introduces no interface. |
-| Applies to the local tree | PASS | Exact patch applied and compiled
-against v7.3.6. |
+| Obviously correct and tested | **PASS** | Callback and cleanup
+ordering verified. The patched object compiled with both transports.
+Mocked tests exercised repeated component probes and setup failures on
+both buses. WM8995 hardware testing remains unverified. |
+| Fixes a real user-affecting bug | **PASS** | A supported card
+lifecycle repeats regulator acquisition and provokes a kernel warning. |
+| Important issue | **PASS** | Leaked consumers persist beyond their
+intended lifetime, and the warning is fatal under `panic_on_warn=1`. |
+| Small and contained | **PASS** | One driver, 27 additions and 14
+deletions. |
+| No new feature or API | **PASS** | One private helper reorganizes
+existing calls. |
+| Applies to this tree | **PASS** | Identical preimage, successful apply
+check, and successful object build. |
 
-**9.3 Record:** No exception is needed. This qualifies as a resource-
-leak fix.
+**9.3 Record:** No exception is required. This is a driver resource-
+lifetime fix.
 
-**9.4 Record:** The repeatable leak and low-risk, independently
-applicable fix justify backporting to this checkout.
+**9.4 Record:** Take the upstream change as written for v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Matched the supplied subject, body, trailers, and diff to
-  upstream commit `cc2977e802181ce6d239734be1ce02bfdbea2380`. [Upstream
-  commit](https://git.kernel.org/broonie/sound/c/cc2977e80218)
-- **Phase 2.** Checked `git show --numstat`, both diff hunks, property
-  parsing, and clock consumers. The DSP path guards calibration-clock
-  errors, and bias handling enables and disables MCLK. [Codec
-  source](/home/sasha/linux-cve/sound/soc/codecs/rt5514.c:324)
-- **Phase 3.** Ran line-limited blame, inspected the introducing
-  commits, checked release-tag and `HEAD` ancestry, and searched path-
-  limited file and author history. Compared the candidate parent
-  directly with the local driver.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Retrieved both
-  revisions and the earlier WM8962 thread, compared patch IDs, and read
-  the cover letters and RT5514 review. `b4` recovered the messages
-  despite intermittent HTTP 503 responses. Direct stable-archive access
-  still failed on retry.
-- **Phase 5.** With semcode unavailable, traced registration, callback
-  dispatch, teardown, and clock release directly in source. [ASoC card
-  teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
-  [Component dispatch](/home/sasha/linux-cve/sound/soc/soc-
-  component.c:328) · [Managed clock acquisition](/home/sasha/linux-
-  cve/drivers/clk/clk-devres.c:22) · [I²C cleanup](/home/sasha/linux-
-  cve/drivers/i2c/i2c-core-base.c:583)
-- **Phase 6.** Verified the tag, Makefile version, original source,
-  forward application, and clean driver worktree. Built the patched
-  `rt5514.o` in isolation and checked its references to both managed
-  clock getters.
-- **Phase 7.** Read `MAINTAINERS`, codec and machine Kconfig entries,
-  and the latest 20 path-limited codec commits. [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) · [Rockchip
-  configuration](/home/sasha/linux-cve/sound/soc/rockchip/Kconfig:82) ·
-  [MediaTek configuration](/home/sasha/linux-
-  cve/sound/soc/mediatek/Kconfig:120)
-- **Phase 8.** Checked sysfs ownership and permissions. A temporary
-  harness exercised the patched probe bodies and local managed-clock
-  helper with simulated devices, providers, and cleanup. All nine cases
-  passed, covering present and absent clocks, fatal and deferred errors,
-  and a later device-ID failure. Each successful case ran ten component
-  probes without another clock acquisition. [Driver sysfs
-  controls](/home/sasha/linux-cve/drivers/base/bus.c:233) · [Optional
-  clock semantics](/home/sasha/linux-cve/include/linux/clk.h:1251)
-- **Phase 9.** Compared the observed scope, test results, lifecycle
-  behavior, and applicability with the checked-out [stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:6).
+- **Phase 1.** Matched the supplied subject against path-limited
+  upstream history. `git show` confirmed the full message, author,
+  committer, and three trailers for `644914663c9f`.
+- **Phase 2.** Compared the preimage and postimage, checked `--numstat`,
+  and read each hunk. Traced regulator allocation, bulk devres storage,
+  notifier registration, duplicate detection, and bulk release to
+  establish the local warning and leak.
+- **Phase 3.** Ran line-bounded `git blame`, inspected `0bb423f2eaaf`
+  and `5992c58781a3`, and checked ancestry. The managed conversion is
+  absent from v5.0, present in v5.1-rc1, and present in local `HEAD`.
+  File- and subsystem-limited logs established subsequent changes,
+  author history, and sibling scope.
+- **Phase 4.** Ran `b4 dig` with the commit, revision, recipient, and
+  mbox options. Read all 12 messages, including Keepax’s WM8995 review
+  and Liu’s WM8962 testing statement. Web retrieval failed and direct
+  archive requests returned 403. The b4 archive search recovered the
+  original discussion. An initial archive API query lacked b4
+  configuration and was retried after initialization. Stable-list
+  queries returned no match.
+- **Phase 5.** Semcode was unavailable. Source searches and function
+  reads verified both bus dispatch paths, card teardown and re-probe,
+  callback dependencies, devres release order, and sibling
+  implementations.
+- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
+  file blob IDs, local file history, and `git apply --check`. Built the
+  patched `wm8995.o` against the checkout’s generated headers with both
+  bus paths and regulator support enabled for the compile. `nm`
+  confirmed both probe functions and references to the real regulator
+  APIs.
+- **Phases 7–8.** Checked `MAINTAINERS`, the last 20 codec changes,
+  Kconfig, the local `.config`, bind-attribute permissions, notifier
+  code, and the warning-to-panic path.
+- **Phase 9.** Checked the local stable rules. A temporary harness ran
+  the four patched function bodies with mocked kernel and hardware
+  calls. On each bus, two component probes produced one bulk acquisition
+  and eight total registrations. A failed bulk acquisition and failures
+  at each of the eight notifier positions propagated without registering
+  the component. This tests driver control flow. Physical WM8995
+  behavior, deployment frequency, and a WM8995 field crash remain
+  unverified. [Stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 **YES**
 
- sound/soc/codecs/rt5514.c | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ sound/soc/codecs/wm8995.c | 41 ++++++++++++++++++++++++++-------------
+ 1 file changed, 27 insertions(+), 14 deletions(-)
 
-diff --git a/sound/soc/codecs/rt5514.c b/sound/soc/codecs/rt5514.c
-index 58aecd4c83a60..85c472ba2b1b9 100644
---- a/sound/soc/codecs/rt5514.c
-+++ b/sound/soc/codecs/rt5514.c
-@@ -1099,18 +1099,6 @@ static int rt5514_set_bias_level(struct snd_soc_component *component,
- static int rt5514_probe(struct snd_soc_component *component)
+diff --git a/sound/soc/codecs/wm8995.c b/sound/soc/codecs/wm8995.c
+index 799989a5bf0f2..35cbd0fb7f1a5 100644
+--- a/sound/soc/codecs/wm8995.c
++++ b/sound/soc/codecs/wm8995.c
+@@ -1993,23 +1993,17 @@ static int wm8995_set_bias_level(struct snd_soc_component *component,
+ 	return 0;
+ }
+ 
+-static int wm8995_probe(struct snd_soc_component *component)
++static int wm8995_hw_init(struct device *dev, struct wm8995_priv *wm8995)
  {
- 	struct rt5514_priv *rt5514 = snd_soc_component_get_drvdata(component);
--	struct platform_device *pdev = to_platform_device(component->dev);
+-	struct wm8995_priv *wm8995;
+-	int i;
+-	int ret;
 -
--	rt5514->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(rt5514->mclk))
--		return PTR_ERR(rt5514->mclk);
--
--	if (rt5514->pdata.dsp_calib_clk_name) {
--		rt5514->dsp_calib_clk = devm_clk_get(&pdev->dev,
--				rt5514->pdata.dsp_calib_clk_name);
--		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
--			return -EPROBE_DEFER;
--	}
+-	wm8995 = snd_soc_component_get_drvdata(component);
+-	wm8995->component = component;
++	int i, ret;
  
- 	rt5514->component = component;
- 	rt5514->pll3_cal_value = 0x0078b000;
-@@ -1273,6 +1261,17 @@ static int rt5514_i2c_probe(struct i2c_client *i2c)
- 	else
- 		rt5514_parse_dp(rt5514, &i2c->dev);
+ 	for (i = 0; i < ARRAY_SIZE(wm8995->supplies); i++)
+ 		wm8995->supplies[i].supply = wm8995_supply_names[i];
  
-+	rt5514->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
-+	if (IS_ERR(rt5514->mclk))
-+		return PTR_ERR(rt5514->mclk);
+-	ret = devm_regulator_bulk_get(component->dev,
+-				      ARRAY_SIZE(wm8995->supplies),
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(wm8995->supplies),
+ 				      wm8995->supplies);
+ 	if (ret) {
+-		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
++		dev_err(dev, "Failed to request supplies: %d\n", ret);
+ 		return ret;
+ 	}
+ 
+@@ -2024,16 +2018,27 @@ static int wm8995_probe(struct snd_soc_component *component)
+ 
+ 	/* This should really be moved into the regulator core */
+ 	for (i = 0; i < ARRAY_SIZE(wm8995->supplies); i++) {
+-		ret = devm_regulator_register_notifier(
+-						wm8995->supplies[i].consumer,
+-						&wm8995->disable_nb[i]);
++		ret = devm_regulator_register_notifier(wm8995->supplies[i].consumer,
++						       &wm8995->disable_nb[i]);
+ 		if (ret) {
+-			dev_err(component->dev,
++			dev_err(dev,
+ 				"Failed to register regulator notifier: %d\n",
+ 				ret);
++			return ret;
+ 		}
+ 	}
+ 
++	return 0;
++}
 +
-+	if (rt5514->pdata.dsp_calib_clk_name) {
-+		rt5514->dsp_calib_clk = devm_clk_get(&i2c->dev,
-+						     rt5514->pdata.dsp_calib_clk_name);
-+		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
-+			return -EPROBE_DEFER;
-+	}
++static int wm8995_probe(struct snd_soc_component *component)
++{
++	struct wm8995_priv *wm8995;
++	int ret;
 +
- 	rt5514->i2c_regmap = devm_regmap_init_i2c(i2c, &rt5514_i2c_regmap);
- 	if (IS_ERR(rt5514->i2c_regmap)) {
- 		ret = PTR_ERR(rt5514->i2c_regmap);
++	wm8995 = snd_soc_component_get_drvdata(component);
++	wm8995->component = component;
++
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8995->supplies),
+ 				    wm8995->supplies);
+ 	if (ret) {
+@@ -2216,6 +2221,10 @@ static int wm8995_spi_probe(struct spi_device *spi)
+ 		return ret;
+ 	}
+ 
++	ret = wm8995_hw_init(&spi->dev, wm8995);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&spi->dev,
+ 				     &soc_component_dev_wm8995, wm8995_dai,
+ 				     ARRAY_SIZE(wm8995_dai));
+@@ -2249,6 +2258,10 @@ static int wm8995_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	ret = wm8995_hw_init(&i2c->dev, wm8995);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 				     &soc_component_dev_wm8995, wm8995_dai,
+ 				     ARRAY_SIZE(wm8995_dai));
 -- 
 2.53.0
 
