@@ -2,108 +2,101 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3084860AB5E1
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7283606F9C3
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ha9yEf8/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/8jvhKl
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=HoNfuyz5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kvy3Fdn1
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 3A0F960238;
-	Mon, 21 Dec 2026 18:21:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 3A0F960238
+	by alsa0.perex.cz (Postfix) with ESMTPS id 524A8602D8;
+	Mon, 21 Dec 2026 18:21:54 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 524A8602D8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873713;
-	bh=RPsZLLtsWGg+ic6yYtTM63iblOdKJ8K7D+b83X5lUQY=;
+	s=default; t=1797873724;
+	bh=kHSM+osmupACQWnY8lxWYPJ8J2CFbMvq+3g6rUnfhGQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=ha9yEf8/wU/54G9R7Dq6uTid0Ts/BF8PSgWr8Pbk6z7fT4ef+OUq4E111V+L87HVB
-	 VPpjdiAURUcUWr+oNddk/yDZrg+hsphib8HfUTQVAIwk1yItwAWjVULmWZvQT6IqiR
-	 dwEWZQWykYRBKS3utLm7Y51P+BRNvUs/U5kPmIJQ=
+	b=HoNfuyz5U42p5syiJhAFO31qMD3AT4ugfRUfVjiGdKj2spgBzH137xTvpJ/wqxajn
+	 bKyDcCZIDLUasC1ZTfQ2N6qQwEyYVs0CZniMmBAH2lBEY+bxpH44f74AEr8ApU1Jfw
+	 LfPbT5DlTfuj/fifz+D+McuxSig3G45zaQ4m9/sA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DCD22F80774; Mon, 21 Dec 2026 18:19:49 +0100 (CET)
+	id 79B29F80803; Mon, 21 Dec 2026 18:19:55 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 13925F80759;
-	Mon, 21 Dec 2026 18:19:49 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 439F8F807B6;
+	Mon, 21 Dec 2026 18:19:55 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 4345EF8063E; Mon, 21 Dec 2026 18:19:42 +0100 (CET)
+	id 12EE0F80746; Mon, 21 Dec 2026 18:19:47 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873579;
-	b=pQyzn6oDjZG7Dxd6q/WAmTN5QLjUNP/NboxqtQO0RZIAh7clLjt8jmF9aNf4aqjZqHyj
-	 rCLTAFFH05+06YYT1IQykaCsuWIn3wNBGLJd0heaoHzjFDjEiEpL3NYVLZXHjCXSZwSL2
-	 dHpdqqd2/pwO2PO+jr3OZkQmrVHIjy1BJif/HsklGyOB/BB6ObxvjHIIx7nSFPdXvqkyb
-	 5Erph0PhGTzjDcRmV1btOQs1y3mUqPBRiJeWarUbQuIxfMW3UEf/aSRXiFACO6MOLkLFj
-	 4P8wBO3lIbb8lm0Kz6QXnmYiyHFimwxfVfkwotphmbUO8df2dkTvzpKPRifr7Wmztig==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873585;
+	b=BkWD+TFY08GujxmBz7gU0soK9C4YHzhjj4i8ehMvNEMr65Hy4CNF250X6OlSnwCR7gV4
+	 CpYm2oLG8a+Wss12Po7P1yi1BJOVtJZMyeq8mxNAk7ezJvEzTxfUEsI/c/iJcAwYKSVOK
+	 IW+RZJQdGmJ3cGq99jbMHs43EeslTRnC2yVgiXLJpmR23YlTAs2BEdOYgHWe2p4JE89cP
+	 JGahKndeqJzuQsKoRLqV0vZn39LiEQu3WAAzN3KEMaGGsGoet54jYnNimNJOTO8x+L6wN
+	 2/fQp58UGaZNMMcEsPT1q2UBqhP9/m5G79iCq7nzNhPZnIsl2MVngik4fOgvI+hb2UA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873579;
+	c=relaxed/simple; t=1797873585;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RPsZLLtsWGg+ic6yYtTM63iblOdKJ8K7D+b83X5lUQY=;
-	b=ioYx9jYCP2j4Htk8KVPAHwQrCBtySN2cyzCvs5zXfLVJgRlJ1iaIsvvCVQysekBKZJLI
-	 RNiq6WL+VrE1h3xmc1XioC94XERVNX3nNuAqAGXe0O/i8ujaRMxKa2m2lQRJQHLzelvC9
-	 TvNMfgEj7nydRuOxmsVrAlhLFmqJE0CGV8UVOsSxFawuhWLiy3tZ1ssWEnrS9aAIGo73Q
-	 4eaMEIdE6QIj/JjuyQeDZ5xM9wl1IgaduxKLA5XqMDaz2nntpCUOmKAdsGnMzJovVXK3X
-	 BKrlDRvBHvhIb4HR9zl8nBwkot1monOwGPx5OeCQ8tDHxjoB6FsiiQT/apkFp8ujrLQ==
+	bh=kHSM+osmupACQWnY8lxWYPJ8J2CFbMvq+3g6rUnfhGQ=;
+	b=m8jcWwIVhw2fLSmJNdVSch6sC0jOFcUVv+RpyX/W/cdvk1i0kZUQjwGX8p0p9Kn1ltrs
+	 rcv7dCcvF8oPIlmwrx7qLL4QFSTo2/a3Gd1iEsPNcjD8+XoHASBpjssr9x51g2IaAalx+
+	 aEoMZKMUj4bnqtezxYX84wf48x+8+ZsUUJ9U78Y9P1MYmLcSMzoDQ/Xu1Yw3EFjoxchoL
+	 2ELrDIgavOkAB5LQxKVLr1EgIQexav/0/lGQDpZsy96JIBt2mJQXk9AnPIAPCza+DaWTE
+	 YQ738iA/RycYzfoPcKrHloxXcjdzsVccQ8IXS5UcZg4Fd4i0I0BzIlrsjrih7BGQKjA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="Z/8jvhKl";
+ header.s=k20260515 header.b=Kvy3Fdn1;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 59D84F8060D
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:19:38 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 59D84F8060D
+	by alsa1.perex.cz (Postfix) with ESMTPS id 16654F806D9
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:19:44 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 16654F806D9
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Z/8jvhKl
+ header.s=k20260515 header.b=Kvy3Fdn1
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D1504452B6;
-	Mon, 21 Dec 2026 17:19:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4521F1F000E8;
-	Mon, 21 Dec 2026 17:19:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DA2AF40273;
+	Mon, 21 Dec 2026 17:19:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4541F000D9;
+	Mon, 21 Dec 2026 17:19:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873576;
-	bh=N10UdvSSi6ADFt8bTcHJLjGO98Wfb9d3rMkEKbZ/qoM=;
+	s=k20260515; t=1797873582;
+	bh=4Z0O/AAIFG3AEp4r9oTQDanh1J8vNDmMzUy4HmW0RU0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z/8jvhKlqOCDPahXP7dDzpZRlcs+Pxjys/NEi0owgWK8aSvI7NIV8cq/ULHdr1sCl
-	 PuHsi9MWRoaN//x5QAtTvyDTsdqtC4f3BrRiQsPB0L3k7aw3WwytS5/CgRkrn/6x4D
-	 zjcW0FcvyftKFCF9zazuH18oB18ESHeQOH2xZ5NoWQdJrHVEK/3ILZnEP8ZDeO+lgF
-	 /g/KTyj+Kr4JZSZfC4KdEzuO66Seb6449i69rEiqMBJ3Ic9aAgKbVesZd3nCdi+5tv
-	 m6vjrKRtpuVZhFyJus7lRsvt76OISrvW0ubQjL1OxPcS+uW6wogMCR2lhfHBNAMa7b
-	 VeeIRlTjb1HFA==
+	b=Kvy3Fdn1pxflNgsFglIQDkSphDn2N5GlWP9ks2qZHkxWz+WpM2Nww84OV2mwoe37S
+	 z4Cp4173DpaQ+PM0gjhUV/xNscF1RZt/NDzRGeXaYLoHJcpBHYmY1jt8vVJXYhHd+w
+	 6+8+5zwybZR9/2UCKQKX50LM+muQzWW9Qxk3Uhz+lp/twHu5U4xvc83Ipxg+jt/JiO
+	 AuKUytuZfXLVXQDTV/hsOBj6CAoSO52EcZzNeICU/mL0CJPPhrzYum+O8G+bTX9C2W
+	 rSfPUUNdM59Fz/RSg0yqg1If0k6cmNvqX0aVOgEFAyCloDWqJjJ+MIDXfqRSWB3bZC
+	 hHhQd/umzBqEA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cezary Rojewski <cezary.rojewski@intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	perex@perex.cz,
-	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: Intel: avs: Verify sizes of configs
- coming from topology
-Date: Mon, 21 Dec 2026 11:51:58 -0500
-Message-ID: <20261221171316.1184659-203-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] soundwire: dmi-quirks: Disable ghost rt711
+ on Lenovo Yoga Slim 7
+Date: Mon, 21 Dec 2026 11:52:02 -0500
+Message-ID: <20261221171316.1184659-207-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -114,8 +107,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: F6MOQRXM6F2CRBPOV3LSW4LNMWNVGADP
-X-Message-ID-Hash: F6MOQRXM6F2CRBPOV3LSW4LNMWNVGADP
+Message-ID-Hash: BTHSTVNRPWEODPHNKZIO5GWT6YTPA2BW
+X-Message-ID-Hash: BTHSTVNRPWEODPHNKZIO5GWT6YTPA2BW
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -127,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/F6MOQRXM6F2CRBPOV3LSW4LNMWNVGADP/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/BTHSTVNRPWEODPHNKZIO5GWT6YTPA2BW/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -135,255 +128,318 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Cezary Rojewski <cezary.rojewski@intel.com>
+From: Bard Liao <yung-chuan.liao@linux.intel.com>
 
-[ Upstream commit 6e6aedb1f8767e343707d89651a2051bff28be07 ]
+[ Upstream commit e0cb731652a1bebf962086f17d1b7c9d060cb7d6 ]
 
-Before operating on the init_config or NHLT-blob entries check whether
-their sizes are within bounds of the block being parsed.
+The device reports both cs42l43 and rt711. But the rt711 codec does not
+physically exist. Adding a quirk to disable the ghost device.
 
-Signed-off-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Link: https://patch.msgid.link/20261015190240.729793-3-cezary.rojewski@intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20260928105640.3014318-3-yung-chuan.liao@linux.intel.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Summary:** I recommend backporting this to 7.3.6. It is a 6-line
-bounds check that stops the AVS driver from reading past the topology
-firmware buffer when the file is malformed. It applies cleanly, and the
-other two patches from the same series are already in this tree.
+Backport `e0cb731652a1` to the checked-out **Linux v7.3.6**. This tree
+already has the Lenovo `83R0` audio-topology quirk, but SoundWire still
+registers the nonexistent RT711. On this model, that can select a
+headset topology and leave the internal speaker and microphone
+unavailable. A hardware tester verified that adding the proposed remap
+exposed the correct audio devices. The upstream diff needs one context
+adjustment. I verified the adjusted diff applies and compiled the
+changed object. [Hardware
+test](https://github.com/thesofproject/linux/issues/5948) · [Backport
+diff for v7.3.6](/tmp/sdw-83R0-review.2CscoyVo/backport.patch)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **Step 1.1** Record: subsystem `ASoC: Intel: avs`; action verb
-  "Verify"; intent is to bounds-check the sizes of init_config and NHLT-
-  blob entries that come from the topology file.
-- **Step 1.2** Record: tags are the author's Signed-off-by (Cezary
-  Rojewski, AVS maintainer per MAINTAINERS:12989), `Link: https://patch.
-  msgid.link/20261015190240.729793-3-cezary.rojewski@intel.com`, and
-  Mark Brown's Signed-off-by. There is no Reported-by, Tested-by,
-  Reviewed-by, Fixes: or Cc: stable.
-- **Step 1.3** Record: the body says sizes must be checked against the
-  block being parsed before use. The cover letter says the patch fixes
-  "problems found by static analyzers". It gives no stack trace and no
-  version information.
-- **Step 1.4** Record: this is a bug fix worded as hardening. A length
-  field taken from the file drives a `memcpy` / `devm_kmemdup` with no
-  bounds check, which is an out-of-bounds read.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `soundwire: dmi-quirks`. Action `Disable`.
+Suppress the firmware-described RT711 on the Lenovo Yoga Slim 7. |
+| 1.2 Tags | `Signed-off-by: Bard Liao <yung-
+chuan.liao@linux.intel.com>` · `Reviewed-by: Charles Keepax
+<ckeepax@opensource.cirrus.com>` · `Link:
+https://patch.msgid.link/20260928105640.3014318-3-yung-
+chuan.liao@linux.intel.com` · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. No other trailers. |
+| 1.3 Body | The author says the machine advertises both CS42L43 and
+RT711 although the RT711 is physically absent. The commit identifies the
+firmware error and the intended workaround. It gives no kernel version,
+crash trace, or playback test. |
+| 1.4 Hidden fix | The subject explicitly describes a hardware
+workaround. The user-visible consequence was established separately in
+the hardware reports. |
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff
 
-- **Step 2.1** Record: one file, `sound/soc/intel/avs/topology.c`,
-  +6/-0. Functions: `avs_tplg_parse_initial_configs()` and
-  `avs_tplg_parse_nhlt_configs()`. A single-file surgical change.
-- **Step 2.2** Record:
-  - **Hunk 1 (init configs).**
-    - Before: the return value of `parse_dictionary_entries()` was
-      ignored. `config->length`, read from the file, was then used
-      directly in `devm_kmemdup(init_config_data, config->length)`.
-      After that, `block_size -= esize` could wrap, because `block_size`
-      is a u32.
-    - After: a parse error is returned, and `config->length >
-      block_size` gives -EINVAL.
-  - **Hunk 2 (NHLT).**
-    - Before: `memcpy(config->blob->capabilities, tuples + esize,
-      capabilities_size)`, where `capabilities_size` comes from the file
-      through `avs_parse_nhlt_config_size()`.
-    - After: -EINVAL if `capabilities_size > block_size`.
-- **Step 2.3** Record: bounds check / OOB read (category d). The
-  destination buffers are sized from the same length field, so this is
-  not a heap write overflow. The read source can run past the end of the
-  firmware buffer. In the init-config path the u32 `block_size` can also
-  wrap, which lets the loop keep walking `tuples` out of bounds.
-- **Step 2.4** Record: the fix is obviously correct, and only invalid
-  topologies take the new error paths. One thing to know: the check
-  compares against `block_size` before the tuple size is subtracted, so
-  it is somewhat loose. It still stops arbitrary large lengths. A valid
-  topology always has length ≤ the remaining block, so the regression
-  risk is negligible.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/soundwire/dmi-quirks.c`, **16
+additions and 0 deletions** across two hunks. Both change static data.
+No function changes. |
+| 2.2 Before and after | Hunk 1 adds `ghost_rt711[]`, mapping link-0
+address `0x000030025d071101` to zero. Hunk 2 selects that map when DMI
+vendor matches `LENOVO` and product name matches `83R0`. Previously this
+model passed the RT711 address through during ACPI enumeration. |
+| 2.3 Mechanism | `find_slave()` rejects a zero address before
+`sdw_slave_add()`. The CS42L43 has a distinct link-0 address,
+`0x00003001fa424301`, so it remains eligible for registration. |
+| 2.4 Quality and risk | The patch uses an existing suppression
+mechanism. `DMI_MATCH` uses substring matching, so the regression risk
+is a machine matching both DMI strings that also has a real RT711 at
+that exact address. The hardware tester verified both DMI values on the
+affected model. [Hardware
+test](https://github.com/thesofproject/linux/issues/5948) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **Step 3.1** Record:
-  - The init-config parser comes from 1b4217ebbb3e9, "Add topology
-    parsing support for initial config", released in v6.9. It was
-    adjusted by e9ca3db9f01a7 in v6.14.
-  - The NHLT parser comes from dd9896d41fdf1, "Allow the topology to
-    carry NHLT data", released in v6.19.
-  - Both are in this tree.
-- **Step 3.2** Record: there is no Fixes: tag. The implicit targets,
-  1b4217ebbb3e9 and dd9896d41fdf1, are both ancestors of HEAD.
-- **Step 3.3** Record:
-  - The upstream commit is 6e6aedb1f8767, first in next-20261016 and in
-    v7.4-rc1. It is patch 2/3 of a series.
-  - Patches 1/3 (85bc213f96ac0) and 3/3 (05c2975b42672) are already in
-    v7.3.x as 4d5918f0ada39 and dada72f660b69.
-  - 681e91035dc79, "Refactor and fix init_config access", is already in
-    v7.3.
-  - The patch is standalone.
-- **Step 3.4** Record: the author is the AVS driver maintainer.
-- **Step 3.5** Record: no prerequisites. `git apply --check` of the
-  upstream patch on v7.3.6 returns rc=0.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `f6594cdfec4c` introduced the DMI remapper and
+`6558b667a729` introduced rejection of a zero override. Both first
+appeared in v5.13. `4dab2b904414` added an analogous Realtek suppression
+table. These dates establish the history of the workaround mechanism.
+The first affected Lenovo firmware release is unknown. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. The defect identified by
+the author is a false hardware description in firmware. |
+| 3.3 File history | The preceding series patch, `21f4552fbaaf`, adds
+product `83SN` for the Yoga 7 Pro. The nearby Surface entry,
+`d32e04c05234`, handles an RT1320. Neither supplies code this candidate
+needs. |
+| 3.4 Author | `MAINTAINERS` lists Bard Liao and Vinod Koul as SoundWire
+maintainers. Bard also authored the local global ghost-address list,
+`b7a5d101d7d2`. Charles Keepax, the reviewer, is listed as an SDCA
+maintainer. |
+| 3.5 Prerequisites | All SoundWire prerequisites are present. The
+complementary ASoC fix `c26d18964a93`, which makes `83R0` skip the fixed
+CS42L43 topology, is also an ancestor of local `HEAD`. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list and hardware reports
 
-- **Step 4.1** Record: `b4 dig` found one revision (v1) at the
-  patch.msgid.link URL above. The only reply on the thread is Amadeusz
-  Sławiński's comment on 1/3. Patch 2/3 received no comments and no
-  NAKs. Mark Brown applied the series to for-7.4.
-- **Step 4.2** Record: sent To broonie and linux-sound, Cc tiwai, perex,
-  amade and LKML.
-- **Step 4.3** Record: there is no bug report. The cover letter
-  attributes the finding to static analysis.
-- **Step 4.4** Record: the two sibling patches are already in stable;
-  this one was left out, presumably because it has no Fixes: tag.
-- **Step 4.5** Record: both lei searches timed out, so the results are
-  partial. The partial results show the subject only in the 7.4 merge-
-  window pull requests, with no stable discussion.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` identified the candidate as
+patch 2/2. `-a` found v1. The cover letter identifies this patch as new
+and patch 1 as a resend. Charles Keepax reviewed it and Vinod Koul
+acknowledged applying the series upstream. The retrieved thread contains
+no objection, requested revision, or stable nomination.
+[Submission](https://patch.msgid.link/20260928105640.3014318-3-yung-
+chuan.liao@linux.intel.com) ·
+[Review](https://lkml.iu.edu/2609.3/09301.html) |
+| 4.2 Recipients | `b4 dig -w` listed Vinod Koul, Pierre-Louis Bossart,
+Peter Ujfalusi, Bard Liao, `linux-sound`, and `linux-kernel`. The saved
+thread confirms Keepax’s review. |
+| 4.3 Hardware evidence | Ari Sunarya verified `LENOVO`/`83R0` with
+`dmidecode`. With the topology quirk alone, the laptop exposed phantom
+jack outputs and lacked speaker and microphone endpoints. Adding the
+RT711 remap produced speaker, HDMI, and digital microphone endpoints.
+Separately, Krzysztof Hałasa reported ghost RT711 access on 7.3 and
+working audio on patched 7.3.4 after also adjusting local audio
+settings. A third reporter supplied a device listing showing both codecs
+on `83R0`. [Controlled hardware
+test](https://github.com/thesofproject/linux/issues/5948) · [7.3.4 field
+report](https://lore-kernel.gnuweeb.org/linux-
+sound/m31p8sx403.fsf@t19.piap.pl/T/) · [Additional device
+listing](https://github.com/thesofproject/linux/issues/6064) |
+| 4.4 Series context | Patch 1/2 is independent. The change that matters
+for end-to-end audio is the separately submitted ASoC topology quirk
+already present in v7.3.6. [ASoC
+submission](https://lists.openwall.net/linux-kernel/2026/09/28/1254) |
+| 4.5 Stable discussion | The direct stable archive returned HTTP 403.
+Its public mirror returned no results for the subject, SHA, or `83R0`.
+On `linux-sound`, Keepax specifically asked for a 7.3 test with this
+commit. I found no formal stable nomination or objection in the material
+retrieved. [Mailing-list exchange](https://lore-
+kernel.gnuweeb.org/linux-sound/m31p8sx403.fsf@t19.piap.pl/T/) |
 
-## Phase 5: Semantic analysis
+### Phase 5 — Code semantics
 
-- **Step 5.1** Record: the modified functions are
-  `avs_tplg_parse_initial_configs()` and
-  `avs_tplg_parse_nhlt_configs()`.
-- **Step 5.2** Record: both are called only from `avs_manifest()`, at
-  topology.c:2110 and :2129. `avs_manifest()` is the `.manifest`
-  callback that soc-topology calls while loading the AVS topology
-  firmware.
-- **Step 5.3** Record: the callees are `parse_dictionary_entries()`,
-  `devm_kmemdup()` and `memcpy()`. `avs_parse_nhlt_config_size()`
-  allocates the blob using the size taken from the file.
-- **Step 5.4** Record: the path is component probe → topology load from
-  /lib/firmware → manifest parse. soc-topology checks the outer header
-  against `fw->size`, but these inner lengths are only checked by the
-  AVS driver. Triggering the bug needs a malformed or corrupted topology
-  file, which is root-controlled, so unprivileged users cannot reach it.
-- **Step 5.5** Record: sibling parsers already use bounded helpers such
-  as `avs_tplg_vendor_array_lookup_next()`, which checks `tuples_size >
-  block_size`. These two raw-data paths were the gaps.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is modified. `sdw_dmi_override_adr()`
+consumes the new table entry. |
+| 5.2 Callers | Intel installs the helper as
+`sdw_intel_ops.override_adr`. `find_slave()` invokes it during both ACPI
+child discovery and duplicate checking. |
+| 5.3 Callees | The helper calls `dmi_first_match()`, compares the full
+address, and returns the remapped value. `sdw_acpi_find_one()` skips the
+child when `find_slave()` returns false. Accepted children proceed to
+`sdw_slave_add()` and `device_register()`. |
+| 5.4 Reachability | `intel_link_probe()` → `sdw_bus_master_add()` →
+`sdw_acpi_find_slaves()` → `sdw_acpi_find_one()` → `find_slave()`. This
+runs during ordinary driver probe. SOF later uses the resulting
+peripheral list for machine selection. [Intel probe](/home/sasha/linux-
+cve/drivers/soundwire/intel_auxdevice.c:356) · [ACPI
+discovery](/home/sasha/linux-cve/drivers/soundwire/slave.c:110) · [SOF
+machine selection](/home/sasha/linux-cve/sound/soc/sof/intel/hda.c:1350)
+|
+| 5.5 Similar patterns | The local `ghost_realtek[]` already maps an
+absent RT722 to zero on other systems. The global ghost list covers a
+different address. Neither suppresses this RT711 on `83R0`. [Local quirk
+tables](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:101) |
 
-## Phase 6: Local tree
+### Phase 6 — Applicability to this checkout
 
-- **Step 6.1** Record: the tree is v7.3.6, and the buggy code is present
-  there byte-for-byte.
-- **Step 6.2** Record: the patch applies cleanly.
-- **Step 6.3** Record: no equivalent fix is already in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The SoundWire table has no `83R0` entry. The local Lunar
+Lake machine table still has an RT711 topology that matches the ghost’s
+address. [Lunar Lake machine table](/home/sasha/linux-
+cve/sound/soc/intel/common/soc-acpi-intel-lnl-match.c:745) |
+| 6.2 Backport difficulty | **Minor context adjustment.** `git apply
+--check` accepted the first upstream hunk and rejected the second
+because its neighboring Surface entry is absent. Placing the same Lenovo
+entry before the local table terminator passed `git apply --check`. The
+resulting file’s blob ID begins `570ff05b8454`, matching the exact
+postimage Bard supplied to the hardware tester. The object compiled
+against the local tree. [Verified
+diff](/tmp/sdw-83R0-review.2CscoyVo/backport.patch) · [Author’s
+hardware-test diff](https://github.com/thesofproject/linux/issues/5948)
+|
+| 6.3 Existing related fix | `c26d18964a93` handles topology selection
+for this model. Inspection of its code and the hardware comparison
+establish that SoundWire address suppression is the missing part. [Local
+ASoC quirk](/home/sasha/linux-cve/sound/soc/intel/common/soc-acpi-intel-
+sdca-quirks.c:56) |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **Step 7.1** Record: Intel AVS audio driver, PERIPHERAL to IMPORTANT.
-  It is the default audio stack on a range of Intel platforms.
-- **Step 7.2** Record: the driver is actively maintained and gets
-  regular hardening fixes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral, platform-specific.** The affected code
+is Intel SoundWire audio discovery on a particular laptop configuration.
+|
+| 7.2 Activity | The 20 most recent local `drivers/soundwire/` commits
+include Intel probe and power-management work, bus fixes, and several
+comparable hardware quirks. The remap mechanism predates those changes.
+|
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **Step 8.1** Record: affects users of the AVS driver.
-- **Step 8.2** Record: triggered only by a malformed topology file at
-  load time. Not reachable by unprivileged users.
-- **Step 8.3** Record: an out-of-bounds read of the firmware buffer. It
-  can oops if the read crosses the end of the buffer's mapping, and
-  garbage data can end up in configs sent to the DSP. Severity MEDIUM.
-- **Step 8.4** Record: low-to-moderate benefit, very low risk. The ratio
-  favors backporting.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Lenovo Yoga Slim 7 `83R0` systems whose firmware
+advertises the absent link-0 RT711, using Intel SoundWire and ACPI. |
+| 8.2 Trigger | Normal audio-driver probe reads the firmware entry. The
+issue requires neither a timing window nor an unprivileged caller. |
+| 8.3 Severity | **High for affected users.** Hardware testing showed
+the wrong topology could leave the laptop without its internal speaker
+and microphone endpoints. The NULL dereference mentioned in the later
+mailing-list thread was investigated separately and does not contribute
+to this rating. [Hardware
+comparison](https://github.com/thesofproject/linux/issues/5948) ·
+[Follow-up report](https://lore-kernel.gnuweeb.org/linux-
+sound/m31p8sx403.fsf@t19.piap.pl/T/) |
+| 8.4 Balance | High benefit on the affected model and low regression
+risk. The change is restricted by two DMI fields and one full SoundWire
+address. The local backport produces the same source file used for the
+successful hardware test. |
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis and stable criteria
 
-**For:**
-- It is a real OOB-read and size-underflow bug in code that has shipped
-  since v6.9 and v6.19.
-- The fix is 6 lines, comes from the maintainer, has been in mainline
-  since v7.4-rc1, and applies cleanly.
-- Its two sibling patches are already in this tree.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | The hardware comparison, matching local code, existing
+ASoC companion, and successful object build support backporting. The
+original diff needs a context adjustment. I did not boot v7.3.6 on
+physical `83R0` hardware. The earliest affected BIOS and total affected
+population remain unverified. |
+| 9.2 Stable rules | **1. PASS** — verified zero-address handling and a
+hardware-tested remap. **2. PASS** — users documented incorrect
+enumeration and missing audio endpoints. **3. PASS** — loss of internal
+audio is a material hardware failure. **4. PASS** — 16 additions in one
+table file. **5. PASS** — no new feature or API. **6. PASS** — the
+adjusted backport applies and compiles. |
+| 9.3 Exception | **Hardware quirk.** The local stable rules explicitly
+list hardware quirks as eligible fixes. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15) |
+| 9.4 Decision basis | This checkout contains the affected enumeration
+path and the companion topology fix. Adding the tested model-specific
+remap completes the correction. |
 
-**Against:**
-- It needs a malformed, root-supplied file to trigger.
-- It came from static analysis, not a user report.
+### Verification
 
-**Unresolved:**
-- The lei searches timed out, so the stable-list search is incomplete.
-- I did not check how the firmware buffer is allocated, so whether an
-  over-read faults or silently reads adjacent memory is unverified.
-
-**Stable rules checklist:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct | PASS |
-| 2 | Real bug | PASS: an unchecked length from the file is used in
-memcpy/kmemdup |
-| 3 | Important | PASS, borderline: memory-safety hardening of firmware
-parsing |
-| 4 | Small | PASS: +6 lines |
-| 5 | No new features | PASS |
-| 6 | Applies | PASS: clean |
-
-**Exception category:** none.
-
-**Decision:** Firmware and topology parser bounds checks of this kind
-are routinely taken into stable. The fix carries essentially no
-regression risk, closes an OOB read, and fills the gap left when its
-siblings were picked.
-
-## Verification
-
-- [Phase 1] Read the upstream commit 6e6aedb1f8767: no Fixes:, Reported-
-  by or review tags. The cover letter (from the b4 mbox) says the issues
-  were found by static analyzers.
-- [Phase 2] Read both functions in the local tree. Confirmed that
-  `config->length` and `capabilities_size` come from topology tokens,
-  and that `avs_parse_nhlt_config_size()` allocates the blob from the
-  same size, so the hazard is a source over-read.
-- [Phase 3] `git blame` attributes the code to 1b4217ebbb3e9 (v6.9),
-  dd9896d41fdf1 (v6.19) and e9ca3db9f01a7; all are ancestors of HEAD.
-  Siblings 4d5918f0ada39 and dada72f660b69 are in v7.3..HEAD. `git log
-  --grep=6e6aedb1f876` on origin/master found no follow-up fix.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6: rc=0.
-- [Phase 4] `b4 dig -a`: single v1 revision. The mbox shows no comments
-  on 2/3 and Mark Brown's "Applied to for-7.4".
-- [Phase 4] lei searches timed out; partial results show the subject
-  only in the 7.4 pull requests.
-- [Phase 5] Callers: only `avs_manifest()`. soc-topology validates the
-  outer header payload against `fw->size` (soc-topology.c:1994) but not
-  these inner lengths.
-- [Phase 6] `git describe` gives v7.3.6. `git merge-base --is-ancestor
-  6e6aedb1f8767 v7.4-rc1` returns true.
-- UNVERIFIED: how the firmware buffer is allocated, and therefore
-  whether an over-read faults or silently reads adjacent data.
-- UNVERIFIED: complete lore and stable-list coverage, because the
-  searches timed out.
+- **Phase 1.** Located the exact non-merge commit by subject and file
+  path. `git show` confirmed its author, body, four trailers, and
+  upstream SHA.
+- **Phase 2.** Compared the candidate’s parent and result blobs. `git
+  show --numstat` confirmed two data-only hunks and `+16/−0`. Checked
+  both codec addresses against the local Lunar Lake definitions.
+- **Phase 3.** Ran bounded `git blame`, path-limited file and author
+  histories, `git show` on neighboring changes, and `git merge-base
+  --is-ancestor` for framework and companion commits. Checked maintainer
+  roles in `MAINTAINERS`.
+- **Phase 4.** The first `b4 dig` request returned HTTP 503. A retry
+  succeeded. Ran `-a`, `-w`, and `-m` and read the five-message thread.
+  Checked the hardware reports, the companion submission, and the stable
+  archive queries. The GitHub API supplied the additional device report
+  when the web view was unavailable.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace the callback, zero-address rejection,
+  registration, construction of the Intel peripheral list, and SOF
+  machine matching. Checked DMI substring semantics and sibling quirks.
+- **Phase 6.** Verified the tag, Makefile version, local tables, and
+  path history. Tested the original and adjusted diffs, applied the
+  adjustment to a temporary copy, and compared its blob ID with the
+  published test diff. Kbuild produced `dmi-quirks.o`, and `nm`
+  confirmed the new table in the object. The checked-out source file was
+  unchanged.
+- **Phase 7.** Checked the SoundWire `MAINTAINERS` entry, `Kconfig`,
+  `Makefile`, and the 20 most recent subsystem commits.
+- **Phase 8.** Cross-checked the reported endpoint loss and recovery
+  against the DMI gate, ACPI probe path, and topology tables. The 7.3.4
+  user also changed audio settings, so the controlled hardware
+  comparison is the evidence for the quirk’s specific effect.
+- **Phase 9.** Compared the verified change and test results with the
+  local stable rules. Physical testing of this exact v7.3.6 build and
+  exhaustive stable-list history remain unverified.
 
 **YES**
 
- sound/soc/intel/avs/topology.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/soundwire/dmi-quirks.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/sound/soc/intel/avs/topology.c b/sound/soc/intel/avs/topology.c
-index 5d70be63a4a7c..3134a331e23f9 100644
---- a/sound/soc/intel/avs/topology.c
-+++ b/sound/soc/intel/avs/topology.c
-@@ -1720,6 +1720,10 @@ static int avs_tplg_parse_initial_configs(struct snd_soc_component *comp,
- 					       AVS_TKN_INIT_CONFIG_ID_U32,
- 					       mod_init_config_parsers,
- 					       ARRAY_SIZE(mod_init_config_parsers));
-+		if (ret)
-+			return ret;
-+		if (config->length > block_size)
-+			return -EINVAL;
+diff --git a/drivers/soundwire/dmi-quirks.c b/drivers/soundwire/dmi-quirks.c
+index 0daa877cd9055..62a10398a973d 100644
+--- a/drivers/soundwire/dmi-quirks.c
++++ b/drivers/soundwire/dmi-quirks.c
+@@ -130,6 +130,15 @@ static const struct adr_remap microsoft_sp11_intel[] = {
+ 	{}
+ };
  
- 		block_size -= esize;
++static const struct adr_remap ghost_rt711[] = {
++	/* rt711 on link0 */
++	{
++		0x000030025d071101ull,
++		0x0000000000000000ull
++	},
++	{}
++};
++
+ static const struct dmi_system_id adr_remap_quirk_table[] = {
+ 	/* TGL devices */
+ 	{
+@@ -277,6 +286,13 @@ static const struct dmi_system_id adr_remap_quirk_table[] = {
+ 		},
+ 		.driver_data = (void *)microsoft_sp11_intel,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83R0"),
++		},
++		.driver_data = (void *)ghost_rt711,
++	},
+ 	{}
+ };
  
-@@ -1790,6 +1794,8 @@ static int avs_tplg_parse_nhlt_configs(struct snd_soc_component *comp,
- 		/* With tuples parsed, the blob shall be allocated. */
- 		if (!config->blob)
- 			return -EINVAL;
-+		if (config->blob->capabilities_size > block_size)
-+			return -EINVAL;
- 
- 		/* Consume the raw data and move to the next entry. */
- 		memcpy(config->blob->capabilities, (u8 *)tuples + esize,
 -- 
 2.53.0
 
