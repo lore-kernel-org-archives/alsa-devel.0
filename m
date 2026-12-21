@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8976F609BFDD
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78F2609D8B5
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=dH4PbqEp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etAbkYBC
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=it7uMDNG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJU7W4QP
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id EE6326030D;
-	Mon, 21 Dec 2026 18:31:50 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz EE6326030D
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2F0AE60205;
+	Mon, 21 Dec 2026 18:32:05 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2F0AE60205
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874321;
-	bh=SbZw7rH7DIkVsWGUnxj/4kQom3xpwDIqUMkJ6ye7eCI=;
+	s=default; t=1797874335;
+	bh=l/KWaIROv26mDZFYBVF5erOUWBKkChQ8WW/8aciQVEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=dH4PbqEp83wmDHPrWHsM5EL5gTCXSUyVhfTVE3Lj4Si8BXe3sOBA/h8ZCqlrD/uTZ
-	 tIUDLvE8iRptfeF2aGglXgN71oEg/g8CtjG74/2TY+Ukm0WyCQaW6DTmh3zi9CiRYE
-	 QJ2MVHPhgemB/xvWJP/Kss1XFeptRFpwatmCV3tc=
+	b=it7uMDNG8iXKwQMkdCD/Tb4taiLaqQy3ddZ6bS2I7OqmcAsqVMXylVPqptD/65WLm
+	 O8fFhAGvwRFlqPqqa41HLo5EhKjLu0OnDbdvq77fHcjyZwjkb4EMkTOEhVC9/kUL87
+	 QjiFhBqzImwJG3MCeGWMa4gCUstP0x/Dyfdtt6JQ=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 976B2F8973C; Mon, 21 Dec 2026 18:27:18 +0100 (CET)
+	id 7C15EF89757; Mon, 21 Dec 2026 18:27:35 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4932FF8973E;
-	Mon, 21 Dec 2026 18:27:18 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 30187F8975F;
+	Mon, 21 Dec 2026 18:27:35 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DD7ABF89722; Mon, 21 Dec 2026 18:27:12 +0100 (CET)
+	id 233BFF8974A; Mon, 21 Dec 2026 18:27:29 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874031;
-	b=gF+HTXtYFeS8eSmEPYQAGrFDqQa42SuXC4jdvQwySq7bxP5GvHK9YWaw0IAyE1+lLT7T
-	 nreEpNipZyGWsplGBMrrSWHuEST6KaePYMPcYAEDveNqlzyHD+AWKesltA4zxuh86Gvf3
-	 m2QaEp4xdng/fq/wP3/HfuC+3fwV75wjhU/85gplE0x69mTBKT+ICNW+YdckGYvnF0C6O
-	 uQpal4ekzzCPODbpo8QCPSFqC+0IwWejcde4MzFF/ip0hZfYyF+dCkA+6xV1KL+O/Epun
-	 +41SaPUqewayqiQNTyLza3N6nUuohPjOymqW2BOQ2Odc2kVicdmPQNMb4ZY+9kwX5zQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874047;
+	b=ngxEz3pFhSW/3/fRcUgVNabADHmGBLsSPL0FpEC0Ayq04gk+8GT2xeVliuKx7KDBCSP9
+	 wlcnqHTp6wKNCvoOktlBcEtZsbOaDhbPqBchuG6O3UqPmbD5KDUeg1wBxymtx9DhrFfrt
+	 r5hEB/ijlGq75GmOFhuWkpQ46Nc2vOPt9+T7xvDyOVAjZPuNU2Vb3AbiOKefKrr17ZiYN
+	 +91wMUcI6uV+QL4LhtPrGhEYkT6BTdJ7HrFkxUpT2sUcdJLyXWZ9wHFHQzBHEreXByfm9
+	 jLpoBbDXXSKnTqslprzvoBXw1Kgt2RPMPtIMU5r8VHJmd9VdLfAW7nIuHQcAh6gpncw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874031;
+	c=relaxed/simple; t=1797874047;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=SbZw7rH7DIkVsWGUnxj/4kQom3xpwDIqUMkJ6ye7eCI=;
-	b=fpmjQAKrQuvmtuMowdV9cLQl/eZM1d/xe8VFXAukQz9MvYHI04fkPoQEYWgr+t1n0gQN
-	 Qx/w1XYOy75L1PK6/J0oTRe21YbFN87qc+3YklQbSWFo7m88J6nSOBBy0xo3Pffr+oDzT
-	 PXYaOZAwqv9IUq4rd74swL1W61HUrKbiWWANRAcQUgmGUy6WgTTt5Wl76vhmNFZywtcFZ
-	 uZhG8YOHdYkTH6CLwsV2O60ZMO+IrQwxDmDXzHaF/TeYbgQ/d2mS5hs4WA3uSDfRP8zFW
-	 5NPBYdJhbF30KSocFvEtrDxHybabQjnUW0nnUAJkZDxiP7pIn/GtA66dq5i42V0dSRQ==
+	bh=l/KWaIROv26mDZFYBVF5erOUWBKkChQ8WW/8aciQVEo=;
+	b=c8c4Q83gKqoh20/T32iTrZt1t8tfdNaz5smm5z5p30ZPzxPTG10V9X4K2b7aeMZhH9b+
+	 2yK6xX79kTcGgSKoL2SpftjfewpmXCrBYr9lbv1SPYZ/KwvJYKxIRgDflfx1WWF6MDxPM
+	 3dzuqUbFM43t4FahoBWuOQ0qUecNVt4S5x0VtcvkJj7TmR/pD+LOyRIgcAm9CXLD1MHQ8
+	 G5BFToxLgR2J3cz4OjJw84AJzLaCXED18eHdprC0tsV5CYTRHgBUpQsHCSpybyLvyGrR0
+	 MsldlCunsYGsB1tkRqbo1nXU/KL5+qfZaoPexydqPtX2fzZa5C91TfLz4hw6IGXEffA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=etAbkYBC;
+ header.s=k20260515 header.b=KJU7W4QP;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 4237DF806F5
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:27:10 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4237DF806F5
+	by alsa1.perex.cz (Postfix) with ESMTPS id 42479F89749
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:27:26 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 42479F89749
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=etAbkYBC
+ header.s=k20260515 header.b=KJU7W4QP
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4BCF8622F6;
-	Mon, 21 Dec 2026 17:27:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6FC1F000DC;
-	Mon, 21 Dec 2026 17:27:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5699C6240A;
+	Mon, 21 Dec 2026 17:27:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88D81F000DA;
+	Mon, 21 Dec 2026 17:27:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874029;
-	bh=YbwJU9M1x4z2D0qneshyQxiy4VPsdeN3biE5LVVDyNM=;
+	s=k20260515; t=1797874045;
+	bh=3rfzttj/h5iGkKrZLAnSRpkmFKbyn9z1YuxXAP1St+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=etAbkYBCIRSfEt/7uRNcmUetLoFH3vG1xCjY7OGl2MqitR3v4jhXxop9gXEJEv+qn
-	 PZxAZO/GhmyF4Mnlz1Pra+H09YWOFhy0AmmHg0Hn7w4VJVC1Izj8Frd6+BNYSMCBn0
-	 893q4o18vOw+8kN7gFGON8uu02ZA/8ppgEAMmaBWdK/DOvEXHazlYgNML7ht2i1Cyy
-	 O6yJ7cyWw+1OrGZ4uuhsz5N8wdapU7k4+X2q0l4M9ZjQskSw/LoSaHhXFDPspNfFxV
-	 fLKDuvxNm+crtRVq8DeIlOm8ItKQ0H3VJA8R0yPIOP2ldUdSBDEo0BScQC+y6JCw5h
-	 n2lByM+/nZXgA==
+	b=KJU7W4QPLjCcaV/X8R3j1WvpWBWn+w1xBvVG6mHxxJldIjdABqRds+FlVCG7ERlGv
+	 LbSvEpG2KAvdEvdkAIPu8KSyzQRrx44pHb252ONgjwUDhCXxnum82uKbSxrEY0I87t
+	 PJ+Igmbt3yzsh93hUDnqcKYy0Y78OuJT9gLzuZa+zbjAeu5fuRApfrd741ZZT0Mr+g
+	 ZZkWQ1d5eqNwhiaNTFdThFY30bOmushYGM/tFgJFVI2j/9M3v0LcDAGWVFuNHR0kRa
+	 /YLP5fmn6elafeXoOJ/io6OsTc64lo8cPL/z2fpCKL/yxwDjdM32GfnfpmPJpQa2Go
+	 B1xpwj4LrgKlQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: renpanpan <renpanpan@kylinos.cn>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Roman Maidanovych via B4 Relay <devnull+devuarpd.gmail.com@kernel.org>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Fix card name for CVT Touch
- Device (1ff7:0f33)
-Date: Mon, 21 Dec 2026 11:55:55 -0500
-Message-ID: <20261221171316.1184659-440-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix DAC binding for Lenovo
+ Legion Pro 7 16ARX8H
+Date: Mon, 21 Dec 2026 11:56:04 -0500
+Message-ID: <20261221171316.1184659-449-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 6QNMSBJYQZ7HHBOULRHAF2DDCWMI3UR3
-X-Message-ID-Hash: 6QNMSBJYQZ7HHBOULRHAF2DDCWMI3UR3
+Message-ID-Hash: WUR57L3562SZMOFLNJ33DBXH2SG6VBVK
+X-Message-ID-Hash: WUR57L3562SZMOFLNJ33DBXH2SG6VBVK
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6QNMSBJYQZ7HHBOULRHAF2DDCWMI3UR3/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WUR57L3562SZMOFLNJ33DBXH2SG6VBVK/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,320 +130,358 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: renpanpan <renpanpan@kylinos.cn>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 3a2be9a1c44c14a6836a5c551c350c1b0a147dcf ]
+[ Upstream commit df6cc85923d96381a24f2a24ac2cb6ac92220a8e ]
 
-The CVT Touch Device (1ff7:0f33) is a USB composite device (HID + UAC
-audio). Its iProduct string "Touch Device" is generic and does not
-identify the audio function. Windows names the audio function
-"MAXHUB Speaker" from the UAC OUTPUT_TERMINAL iTerminal descriptor.
+The Lenovo Legion Pro 7 16ARX8H (SSID 17aa:38a7) uses the TAS2781
+I2C DAC. The generic ALC287_FIXUP_TAS2781_I2C quirk assumes two
+speakers (0x14 and 0x17). It forcibly binds 0x14 to DAC 0x02, and
+binds 0x17 and 0x21 to DAC 0x03.
 
-Add a quirk entry to override the card shortname to "MAXHUB Speaker"
-with QUIRK_NO_INTERFACE to preserve normal stream and mixer creation.
+However, this machine only has 0x17 as the speaker and lacks 0x14,
+which leads to incorrect DAC binding. To fix this, chain the
+alc295_fixup_asus_dacs() fixup before the generic quirk to ensure
+the correct DAC routing for this hardware layout.
 
-Signed-off-by: renpanpan <renpanpan@kylinos.cn>
-Link: https://patch.msgid.link/20261027090913.37647-1-renpanpan@kylinos.cn
+Tested-by: Roman Maidanovych via B4 Relay <devnull+devuarpd.gmail.com@kernel.org>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=221735
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261104100427.474270-1-zhangheng@kylinos.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3a2be9a1c44c` to the checked-out Linux v7.3.6 tree.** ALSA
-identifies the speaker on USB device `1ff7:0f33` as “Touch Device.” The
-author tested the quirk on an MT81C and confirmed that
-`/proc/asound/cards` displayed “MAXHUB Speaker.” The patch applies
-cleanly, and a local before-and-after test confirmed that only the
-target AudioControl interface acquired the override. The compatibility
-risk is limited to configurations that identify this card by its old
-name or automatically generated ALSA ID. [Hardware test
-report](https://lore.kernel.org/linux-
-usb/20261030121740.250336-1-rppxj178543@163.com/) · [Author’s
-confirmation](https://lore.kernel.org/linux-
-usb/20261102030359.17222-1-rppxj178543@163.com/)
+**Backport `df6cc85923d9` to the checked-out `v7.3.6` tree.** Its
+Realtek driver still assigns the Legion’s speaker and headphone pins to
+the same DAC. A user showed that this can leave both outputs nearly
+silent after a headphone plug/unplug cycle. On the affected hardware,
+the minimal patch gave each output its own DAC and volume control. All
+three hunks apply cleanly to `v7.3.6`, and the patched codec source
+compiled successfully. [Hardware
+report](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1) ·
+[Hardware test](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c12)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `ALSA: usb-audio`. Verb `Fix`. The stated intent is to
-identify the audio function of one CVT composite device. |
-| 1.2 | All trailers, in order, are `Signed-off-by: renpanpan
-<renpanpan@kylinos.cn>`, `Link:
-https://patch.msgid.link/20261027090913.37647-1-renpanpan@kylinos.cn`,
-and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-trailers. Hardware test evidence appears separately in the discussion. |
-| 1.3 | The author reports that the device-level `iProduct` names the
-composite device “Touch Device,” while the audio output terminal
-identifies the speaker as “MAXHUB Speaker.” ALSA exposes the former as
-the card name. The message gives no affected kernel version, crash, or
-playback failure. |
-| 1.4 | The subject accurately describes the fix. The diff corrects
-identification and contains no hidden resource, locking, or error-path
-change. |
+- **1.1 Record:** Subsystem `ALSA: hda/realtek`. Action `Fix`. The
+  stated intent is to correct DAC binding on the Lenovo Legion Pro 7
+  16ARX8H with codec subsystem ID `17aa:38a7`.
+- **1.2 Record:** `Tested-by` Roman Maidanovych via B4 Relay
+  `<devnull+devuarpd.gmail.com@kernel.org>`. `Signed-off-by` Zhang Heng
+  `<zhangheng@kylinos.cn>` and Takashi Iwai `<tiwai@suse.de>`. The two
+  `Link` trailers point to the bug report and original submission. There
+  are no `Fixes`, `Reported-by`, `Reviewed-by`, `Acked-by`, or stable
+  `Cc` trailers. [Bug
+  221735](https://bugzilla.kernel.org/show_bug.cgi?id=221735) ·
+  [Original submission](https://patch.msgid.link/20261104100427.474270-
+  1-zhangheng@kylinos.cn)
+- **1.3 Record:** The message identifies a hardware-layout mismatch. The
+  generic fixup assigns DAC `0x02` to speaker pin `0x14` and DAC `0x03`
+  to both `0x17` and `0x21`. This machine uses only `0x17` for its
+  speaker. The message supplies no affected version, crash trace, or
+  detailed playback symptom. The linked report supplies the playback
+  evidence. [Reporter’s
+  diagnosis](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1)
+- **1.4 Record:** This is an explicit functional fix. Its significance
+  is that a desktop mixer can attenuate both physical outputs through
+  their shared DAC. [Reporter’s mixer and codec
+  observations](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One hunk in `sound/usb/quirks-table.h`, **21 additions and 0
-deletions**. It adds one entry to `usb_audio_ids[]`. No function
-changes. |
-| 2.2 | Before the patch, the generic AudioControl match supplies no
-product-name override. Afterward, the earlier entry matches the vendor,
-product, interface class, and interface subclass and supplies `MAXHUB
-Speaker`. The HID interface fails the class check. |
-| 2.3 | This is a hardware naming quirk. `usb_audio_make_shortname()`
-uses the supplied `product_name`. In `usb_audio_probe()`,
-`QUIRK_NO_INTERFACE` leaves `err` positive, so probe proceeds to
-`snd_usb_create_streams()` and `snd_usb_create_mixer()`. [Naming
-code](/home/sasha/linux-cve/sound/usb/card.c:615) · [Probe
-code](/home/sasha/linux-cve/sound/usb/card.c:1055) |
-| 2.4 | The change is narrowly matched and introduces no descriptor
-parsing. The shortname also feeds the longname and, by default, the ALSA
-card ID. That gives the rename a small but concrete compatibility cost.
-[Longname construction](/home/sasha/linux-cve/sound/usb/card.c:682) ·
-[Card registration](/home/sasha/linux-cve/sound/core/init.c:937) |
+- **2.1 Record:** One file, `sound/hda/codecs/realtek/alc269.c`, with
+  **8 insertions and 1 deletion**. The three hunks touch an enum,
+  `alc269_fixups[]`, and `alc269_fixup_tbl[]`. No function body changes.
+- **2.2 Record:** Hunk 1 appends the private ID
+  `ALC287_FIXUP_TAS2781_I2C_DAC`. Hunk 2 defines it using the existing
+  `alc295_fixup_asus_dacs()` callback and the existing TAS2781 chain.
+  Hunk 3 switches the `17aa:38a7` codec entry to that ID, in its
+  existing position ahead of the shared PCI ID `17aa:386f`. [Local quirk
+  table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8377)
+- **2.3 Record:** The code establishes an important detail about
+  execution order. `.chained_before = true` makes the dispatcher execute
+  the **generic TAS2781 chain first**. Its ThinkPad callback installs
+  the shared-DAC preferences. The outer callback then replaces them with
+  speaker `0x17 → 0x02` and headphone `0x21 → 0x03` during `PRE_PROBE`.
+  This last assignment is the one the output parser reads.
+  [Dispatcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:793)
+  · [Generic mapping](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:2784) · [Replacement
+  mapping](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:2507)
+- **2.4 Record:** The patch preserves TAS2781 amplifier setup and the
+  headset fixups. Its regression risk is low because it changes one
+  codec match and uses an existing routing callback. The material risk,
+  incorrect speaker or headphone behavior after switching outputs, was
+  exercised on the target hardware. [Hardware
+  test](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c12)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the adjacent entries to Arturia commits
-`0da18c2dd1cc` and `31183edd9cb3`. Neither introduced the CVT issue. The
-`iProduct` fallback already existed in `1da177e4c3f4` (v2.6.12-rc2). The
-first release in which this particular hardware exhibited the problem is
-unknown. |
-| 3.2 | No `Fixes` target to follow. The evidence identifies a missing
-device-specific override, with no identified regression commit. |
-| 3.3 | Recent table history includes MicroBook II and PreSonus fixes.
-The neighboring upstream changes concern other devices. The candidate is
-a standalone patch. |
-| 3.4 | The path-limited author search found this one commit by
-renpanpan in upstream `sound/usb` history and none at local `HEAD`.
-`MAINTAINERS` lists Takashi Iwai, the committer and second signatory, as
-a SOUND maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 | Both the product-name override and `QUIRK_NO_INTERFACE` handling
-exist locally. The history search, clean application, and successful
-object build identified no prerequisite. |
+- **3.1 Record:** `git blame` attributes the `38a7` codec match to
+  `d35dfb6329ac`. That commit selected the TI amplifier quirk for this
+  model, bringing the generic DAC preferences with it. Ancestry checks
+  place the entry in `v7.2-rc4` and outside `v7.2-rc3`. Its first
+  mainline release was `v7.2`. This dates the specific codec match under
+  review.
+- **3.2 Record:** The candidate has no `Fixes` trailer. Inspection of
+  the introducing diff and an ancestry check independently confirm that
+  `d35dfb6329ac` is in local `HEAD`.
+- **3.3 Record:** The related local commit `7e77c09e23da` reordered the
+  `38a7` and `38a8` entries. Its diff kept both on the generic TAS2781
+  quirk. The recent file history showed other machine-specific fixes.
+  The candidate was submitted as patch 1 of 3.
+- **3.4 Record:** Zhang Heng is a recurring contributor to this driver.
+  The path-limited author history includes the Legion table reorder and
+  several other codec quirks. `MAINTAINERS` lists Takashi Iwai, the
+  final signatory, and Jaroslav Kysela as sound maintainers. [Local
+  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** The codec match, DAC callback, TAS2781 chain, and
+  `chained_before` dispatcher semantics are all present locally. Patch 1
+  stands alone. Patch 2 consumes the ID introduced by patch 1 for a
+  second codec ID. [Patch 2 diff](https://linux.googlesource.com/linux/k
+  ernel/git/torvalds/linux/+/994cd0af4dcd1ae34c990deb06079d7b1e30a1da)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and hardware report
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the October 27 submission by patch ID. `-a`
-found v1. A separate October 29 posting has the identical patch ID. Iwai
-accepted the patch on October 31. The retrieved submission thread
-contains no objection, requested revision, or stable nomination. [Submis
-sion](https://patch.msgid.link/20261027090913.37647-1-
-renpanpan@kylinos.cn) · [Maintainer
-reply](https://lore.kernel.org/all/87wlqxrh6n.wl-tiwai@suse.de/) |
-| 4.2 | `b4 dig -w` and the saved headers show the submission went to
-Takashi Iwai and Jaroslav Kysela, with `alsa-devel`, `linux-kernel`, and
-the author copied. Iwai personally replied. |
-| 4.3 | The author reported testing on an MT81C running Kylin V10-SP1,
-then explicitly confirmed the corrected `/proc/asound/cards` output.
-This establishes one tested system. The thread gives no broader
-affected-user count. [Test report](https://lore.kernel.org/linux-
-usb/20261030121740.250336-1-rppxj178543@163.com/) · [Observed
-result](https://lore.kernel.org/linux-
-usb/20261102030359.17222-1-rppxj178543@163.com/) |
-| 4.4 | A separate discussion considered reading `iTerminal` for
-composite devices generally. Iwai accepted the per-device fix, and the
-author deferred the general change after confirming the quirk resolved
-the issue. No companion patch is needed. [Maintainer’s
-explanation](https://lore.kernel.org/linux-usb/87bj89reo9.wl-
-tiwai@suse.de/) |
-| 4.5 | A stable-list archive search for the device ID and both
-identifying names returned no match. I found no stable-specific
-nomination or objection in the material retrieved. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. `b4 dig -a` found
+  one posted revision, v1, dated November 4, 2026. Earlier prototypes
+  were exchanged in Bugzilla. The four-message mailing-list thread
+  contains the three submissions and Iwai’s acceptance, with no
+  objection, requested change, or explicit stable nomination. [Submissio
+  n](https://patch.msgid.link/20261104100427.474270-1-
+  zhangheng@kylinos.cn) · [Maintainer
+  reply](https://lkml.iu.edu/hypermail/linux/kernel/2611.0/11154.html)
+- **4.2 Record:** `b4 dig -w` identified Iwai, Kysela, the Realtek
+  contact `kailang@realtek.com`, `linux-sound`, `linux-kernel`, Zhang
+  Heng, and Roman Maidanovych. Iwai replied. Maidanovych supplied the
+  hardware test. [Discussion thread](https://lore-
+  kernel.gnuweeb.org/lkml/87zevou09a.wl-tiwai%40suse.de/T/)
+- **4.3 Record:** One hardware tester is documented. With the generic
+  quirk active, the reporter observed nearly silent headphones and both
+  outputs stuck at low volume after jack switching. A newer PipeWire
+  profile avoided the audible failure on their setup, although the
+  shared routing persisted. On `7.3.1`, the reporter tested the minimal
+  DAC change and supplied the resulting codec connections: `0x17 →
+  0x02`, `0x21 → 0x03`. Independent mixer controls, repeated
+  plug/unplug, speaker playback, and desktop volume keys worked. The
+  report separately tracks TAS2781 runtime-suspend trouble. [Original
+  symptom](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1) ·
+  [PipeWire
+  qualification](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c5)
+  · [Final test and codec
+  dump](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c12)
+- **4.4 Record:** Patch 2 extends the new quirk to `17aa:38a8`. Patch 3
+  addresses boot-time pop noise on an ASUS PRIME B650M-K in `alc662.c`.
+  Neither is needed for the `38a7` correction. [Series
+  thread](https://lore-kernel.gnuweeb.org/lkml/87zevou09a.wl-
+  tiwai%40suse.de/T/)
+- **4.5 Record:** Stable-list archive searches found discussion of the
+  earlier amplifier-selection fix. Searches for this DAC fix found no
+  separate stable-specific nomination, rejection, or technical
+  objection. That is limited to the archive results retrieved. [Earlier
+  stable-list discussion](https://lore-kernel.gnuweeb.org/stable/2026071
+  2213708.1835469-1-damien.laine@gmail.com/)
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | No function is added or modified. The affected data is the
-`usb_audio_ids[]` table included by `card.c`. [Table and driver
-registration](/home/sasha/linux-cve/sound/usb/card.c:1326) |
-| 5.2 | USB core consumes the table during interface binding and calls
-the registered `usb_audio_probe()`. Within the driver,
-`find_last_interface()` also matches against the table, and
-`get_alias_quirk()` scans it for configured aliases. |
-| 5.3 | On first card creation, `snd_usb_audio_create()` calls
-`usb_audio_make_shortname()` and `usb_audio_make_longname()`. The
-shortname helper checks the device-name preset, then the quirk product
-name, then the USB product string. This USB ID has no competing preset.
-|
-| 5.4 | The path is USB interface binding → `usb_audio_probe()` → card
-creation → card naming. Userspace can observe the result through
-`/proc/asound/cards` or `SNDRV_CTL_IOCTL_CARD_INFO` with access to the
-corresponding interface. [USB probe dispatch](/home/sasha/linux-
-cve/drivers/usb/core/driver.c:399) · [ALSA control
-result](/home/sasha/linux-cve/sound/core/control.c:889) |
-| 5.5 | The local driver already overrides ambiguous USB product names.
-For example, its name table gives two devices reporting “USB Sound
-Device” distinct card names. [Existing examples](/home/sasha/linux-
-cve/sound/usb/card.c:529) |
+- **5.1 Record:** The candidate changes no functions. The decisive
+  existing callbacks are `tas2781_fixup_tias_i2c()`,
+  `alc285_fixup_thinkpad_x1_gen7()`, and `alc295_fixup_asus_dacs()`.
+- **5.2 Record:** `alc269_probe()` passes the model and quirk tables to
+  `snd_hda_pick_fixup()`, then invokes `snd_hda_apply_fixup(PRE_PROBE)`
+  before parsing the outputs. `__snd_hda_apply_fixup()` dispatches the
+  callbacks through the selected table entry. This is codec
+  initialization. [Probe](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9458) · [Callback
+  dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:811)
+- **5.3 Record:** The TAS2781 callback calls `comp_generic_fixup()` for
+  the `TIAS2781` I²C component. The ThinkPad callback allows DACs `0x02`
+  and `0x03` for pin `0x17` and supplies its default preferences. The
+  outer callback assigns a static preference table. The generic parser
+  reads those pairs through `get_preferred_dac()` during
+  `try_assign_dacs()`. [Component setup](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:3292) · [DAC
+  selection](/home/sasha/linux-cve/sound/hda/codecs/generic.c:1392)
+- **5.4 Record:** The HDA driver binds the ALC287 to `alc269_probe()`.
+  The selected fixup runs before `alc269_parse_auto_config()` calls into
+  the generic parser. Users encounter the resulting routing through
+  ordinary playback, volume adjustment, and headphone switching. [Codec
+  registration](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9550) · [User
+  observations](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1)
+- **5.5 Record:** The local ASUS UX430UA quirk already uses the same DAC
+  callback. The adjacent Legion `38a8` entry uses the generic mapping in
+  this checkout and is addressed separately upstream. [Existing callback
+  use](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8010) ·
+  [Sibling patch](https://linux.googlesource.com/linux/kernel/git/torval
+  ds/linux/+/994cd0af4dcd1ae34c990deb06079d7b1e30a1da)
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local naming fallback is present. A before-patch test using the
-reported product string returned **Touch Device** for the target
-AudioControl interface. |
-| 6.2 | `git apply --check --verbose` succeeded at line 4135 with a
-−302-line offset. No edits were needed. Kbuild compiled the patched
-local `sound/usb/card.c` into `card.o` in a temporary directory. |
-| 6.3 | Searches of local USB-audio code and path-limited history found
-no CVT or MAXHUB override. The other local `0x1ff7` entry is for product
-`0x0f81`, a webcam. |
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The top-level Makefile agrees. The local `38a7` entry
+  still points directly to `ALC287_FIXUP_TAS2781_I2C`. [Local
+  source](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8377)
+- **6.2 Record:** `git apply --check --verbose` accepted all three
+  upstream hunks with line offsets only. I also applied the diff to a
+  temporary copy of the exact `HEAD` source and compiled `alc269.o`
+  against this checkout. No backport adjustment was needed.
+- **6.3 Record:** The local history contains the earlier amplifier match
+  and table reorder. Inspection of the active chain confirms that the
+  shared-DAC mapping remains effective. No equivalent correction was
+  found.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | ALSA USB audio is an **IMPORTANT** device-driver subsystem. The
-affected population for this change is one USB product. |
-| 7.2 | The last 20 local `sound/usb` commits show active maintenance,
-including mixer, synchronization, boot-quirk, and device-specific fixes
-in November 2026. |
+- **7.1 Record:** ALSA HD-audio, Realtek ALC269-family driver for the
+  ALC287 codec. **PERIPHERAL** for impact scope: this change targets a
+  single laptop codec SSID. [Codec table](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:8377)
+- **7.2 Record:** The subsystem is active. The last 20 local commits
+  under `sound/hda/codecs/realtek/` include November fixes for speaker
+  output, microphones, codec initialization, and mute LEDs.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users of `1ff7:0f33` with
-`CONFIG_SND_USB_AUDIO` built in or loaded as a module. |
-| 8.2 | The naming issue occurs during ordinary card creation when the
-device supplies the reported product string. It requires no timing
-window or privileged application action. An application with ALSA
-control-device access can read the resulting name. |
-| 8.3 | **LOW severity.** The verified failure is a misleading speaker
-name during device identification. The hardware report documents the
-visible correction. It reports no loss of audio, crash, or corruption. |
-| 8.4 | **Modest benefit, low risk, favorable trade-off.** The practical
-risk is a configuration tied to the old name. With no explicit card ID
-or naming collision, ALSA derives the ID from the last word, so `Device`
-becomes `Speaker`. I found no report of an actual configuration break.
-[ID derivation](/home/sasha/linux-cve/sound/core/init.c:692) · [ID
-assignment](/home/sasha/linux-cve/sound/core/init.c:937) |
+- **8.1 Record:** The affected population is owners of the Lenovo Legion
+  Pro 7 16ARX8H reporting **codec** SSID `17aa:38a7`, using the Realtek
+  HDA driver and TAS2781 I²C speaker support. The shared **PCI** SSID
+  `17aa:386f` alone does not identify this hardware. [Reported hardware
+  identifiers](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c0)
+- **8.2 Record:** The wrong preferences are installed at codec probe. An
+  ordinary desktop user can encounter the audible failure by switching
+  between headphones and speakers with a mixer profile that attenuates
+  the shared control. The reporter also verified that the symptom
+  depends on mixer policy.
+  [Trigger](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c1) ·
+  [Profile-dependent
+  behavior](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c5)
+- **8.3 Record:** **MEDIUM severity.** The documented failure is loss of
+  usable audio and volume control on the affected device. The hardware
+  test confirms independent controls and working playback after the
+  change. [Test
+  results](https://bugzilla.kernel.org/show_bug.cgi?id=221735#c12)
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch corrects the topology in the driver, preserves
+  amplifier initialization, and confines the new routing to one codec
+  match. The tester exercised both outputs and the transition between
+  them. [Tested
+  patch](https://bugzilla.kernel.org/attachment.cgi?id=311351)
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** observed hardware issue, confirmed correction, precise
-interface match, successful local build and tests, maintainer
-acceptance. **Against:** low severity and a possible name-based
-configuration change. **Unresolved:** first affected release, installed
-population, and prevalence of configurations using the old ID. |
-| 9.2 | Stable-rule results are below. |
-| 9.3 | The applicable exception is a **hardware-specific quirk** in an
-existing driver. The local stable rules explicitly include hardware
-quirks. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 | The tested correction and narrow match justify backporting the
-upstream patch as written to v7.3.6. |
+- **9.1 Record:** Evidence for backporting includes the active incorrect
+  mapping in local source, an observed playback failure, a hardware test
+  with before-and-after routing, a clean application, and a successful
+  object build. The limiting evidence is that one tester is documented
+  and some userspace profiles mask the symptom. Runtime behavior on the
+  exact `v7.3.6` build was not independently tested.
+- **9.2 Record:** The six requested stable checks give the following
+  results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Author’s hardware test,
-local object build, and before-and-after matching tests. |
-| 2. Fixes a real user-visible bug | **PASS** | The author confirmed the
-corrected speaker name in `/proc/asound/cards`. |
-| 3. Serious failure | **FAIL** | The demonstrated impact is
-identification. The hardware-quirk exception applies. |
-| 4. Small and contained | **PASS** | One table entry, one file, 21
-added lines including comments. |
-| 5. No new feature or API | **PASS** | Uses the existing product-name
-override and probe behavior. |
-| 6. Applies to the local tree | **PASS** | Clean application and
-successful compilation against this checkout. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Dispatcher order and DAC
+  values agree with the hardware test. |
+  | Real user-visible bug | PASS | The reporter observed nearly silent
+  outputs and ineffective desktop volume control. |
+  | Important issue | PASS | Normal playback can become unusable on the
+  affected hardware. The stable rules expressly include hardware quirks.
+  |
+  | Small and contained | PASS | One file, +8/−1, three hunks, 34 diff
+  lines including standard context and headers. |
+  | No new feature or API | PASS | The patch corrects routing behind
+  existing playback and mixer functionality using a private fixup ID. |
+  | Applies to this tree | PASS | All three hunks applied cleanly and
+  the patched codec object compiled. |
+
+- **9.3 Record:** The applicable stable exception is a **hardware-
+  specific audio-routing quirk** for an existing driver and an existing
+  device match.
+- **9.4 Record:** Backport the candidate as written to `v7.3.6`. The
+  hardware-tested change corrects the local routing defect without a
+  prerequisite patch.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject on `origin/master`. `git show`
-  verified the author, committer, full body, trailers, and diff against
-  the supplied candidate.
-- **Phase 2.** Inspected the one-hunk patch with `git show --numstat
-  --patch`. Read the match flags, shortname precedence, longname
-  construction, and stream/mixer branch.
-- **Phase 3.** Ran line-limited blame on the insertion site, naming
-  helper, and probe branch. Read the original `iProduct` fallback and
-  its Makefile version. Checked path-limited file, function, and author
-  history, `MAINTAINERS`, and ancestry of the existing naming and probe
-  code.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the two-
-  message submission thread and the related Linux USB discussion.
-  Compared both posted diffs with the commit using `git patch-id
-  --stable`. All three yielded
-  `844ac64bc4018eed877b09d82b2a99f80c8fd17d`. Direct web access failed,
-  but b4/liblore retrieved the messages. The stable-list query returned
-  no match, and a control query returned results.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace USB matching and probe dispatch, ALSA card
-  creation and registration, proc output, the control ioctl, and
-  comparable naming overrides.
-- **Phase 6.** Verified `HEAD` using `git describe`, the release commit,
-  and the Makefile. Searched for competing fixes, dry-applied the patch,
-  and built the affected object from a patched temporary copy. A host-
-  side harness exercised the local USB match routines, driver table, and
-  shortname helper with synthetic descriptors. All five cases passed
-  before and after patching. Only target AudioControl acquired the
-  override. Target HID and AudioStreaming had no direct table match, and
-  changing either vendor or product retained generic naming.
-- **Phase 7.** Read the SOUND maintainer entry, USB-audio Kconfig and
-  Makefile, and the 20 most recent local subsystem commits.
-- **Phase 8.** Checked default card-ID derivation and how ALSA exports
-  the shortname, longname, and ID. No target unit was attached locally.
-  Physical-device confirmation comes from the author. Local playback and
-  mixer operation on that hardware remain unverified.
-- **Phase 9.** Compared the results with the checked-out stable rules.
-  The test builds used temporary files, and the final tracked-worktree
-  check was clean.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located `df6cc85923d96381a24f2a24ac2cb6ac92220a8e` by a path-
+limited subject search. Read its full message and all five trailers. |
+| 2 | Read `git show --numstat` and the complete diff. Checked both DAC
+tables, the TAS2781 chain, and the dispatcher’s `chained_before`
+implementation. |
+| 3 | Ran focused `git blame`, inspected the introducing and reorder
+diffs, and checked ancestry against `HEAD` and release tags. Reviewed
+path-limited file, function-name, and author history and the local
+`MAINTAINERS` entry. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Read all four archived
+messages. Direct web fetches and some archive queries failed. The saved
+mbox, alternate lore archives, and Bugzilla REST API supplied the
+thread, report, comments, and attachment. Compared the tested attachment
+with the upstream diff: **all nine added or removed lines are
+identical**. |
+| 5 | Used `git grep` and source inspection to trace codec registration,
+probe, SSID lookup, fixup dispatch, component setup, output parsing, DAC
+selection, and sibling uses. An initial generic-parser path lookup
+missed; the implementation was verified in `sound/hda/codecs/generic.c`.
+|
+| 6 | Verified `HEAD`, the Makefile version, the target file’s agreement
+with `HEAD`, and local history. Dry-run application passed. An isolated
+build of the patched `alc269.o` produced an x86-64 relocatable object. |
+| 7 | Read the codec and side-codec Kconfig and Makefiles and the latest
+20 path-limited Realtek subsystem commits. |
+| 8 | Cross-checked the scope, trigger, and severity against the local
+match logic and Bugzilla comments 1, 5, 7, and 12. The reporter
+explicitly separated the runtime-suspend problem from the DAC test. |
+| 9 | Checked the local stable rules, upstream ancestry, diff size,
+prerequisites, and test evidence. **Unverified:** a hardware run on
+exactly `v7.3.6` and the number of affected users beyond the documented
+tester. |
 
 **YES**
 
- sound/usb/quirks-table.h | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
-index 9f5b06ebdfc8e..e6099b431b136 100644
---- a/sound/usb/quirks-table.h
-+++ b/sound/usb/quirks-table.h
-@@ -4245,6 +4245,27 @@ QUIRK_RME_DIGIFACE(0x3fa0),
- 	}
- },
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 82828e4b356fb..4372b8b03fb03 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4545,6 +4545,7 @@ enum {
+ 	ALC256_FIXUP_IPASON_SMARTBOOK_S1,
+ 	ALC256_FIXUP_ASUS_SPEAKER_COEFS,
+ 	ALC245_FIXUP_MINISFORUM_V3_MIC_NO_PRESENCE,
++	ALC287_FIXUP_TAS2781_I2C_DAC,
+ };
  
-+/*
-+ * CVT Touch Device (1ff7:0f33) is a USB composite device with HID + UAC
-+ * audio interfaces. The device iProduct is "Touch Device" but Windows
-+ * displays the audio function as "MAXHUB Speaker" (from iTerminal).
-+ * Override the card shortname to match the Windows display name, while
-+ * keeping normal stream/mixer creation (ifnum = QUIRK_NO_INTERFACE).
-+ */
-+{
-+	.match_flags = USB_DEVICE_ID_MATCH_DEVICE |
-+		       USB_DEVICE_ID_MATCH_INT_CLASS |
-+		       USB_DEVICE_ID_MATCH_INT_SUBCLASS,
-+	.idVendor = 0x1ff7,
-+	.idProduct = 0x0f33,
-+	.bInterfaceClass = USB_CLASS_AUDIO,
-+	.bInterfaceSubClass = USB_SUBCLASS_AUDIOCONTROL,
-+	.driver_info = (unsigned long) &(const struct snd_usb_audio_quirk) {
-+		.product_name = "MAXHUB Speaker",
-+		.ifnum = QUIRK_NO_INTERFACE,
-+	}
-+},
-+
- #undef QUIRK_AF16RIG_CLOCK
- #undef QUIRK_AF16RIG
- 
+ /* A special fixup for Lenovo C940 and Yoga Duet 7;
+@@ -7050,6 +7051,12 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC285_FIXUP_THINKPAD_HEADSET_JACK,
+ 	},
++	[ALC287_FIXUP_TAS2781_I2C_DAC] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc295_fixup_asus_dacs,
++		.chained_before = true,
++		.chain_id = ALC287_FIXUP_TAS2781_I2C,
++	},
+ 	[ALC287_FIXUP_ASUS_ALLY_X] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+@@ -8556,7 +8563,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	HDA_CODEC_QUIRK(0x17aa, 0x386a, "Lenovo Yoga 7 16IAP7", ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),
+ 	HDA_CODEC_QUIRK(0x17aa, 0x386e, "Legion Y9000X 2022 IAH7", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x386e, "Yoga Pro 7 14ARP8", ALC285_FIXUP_YOGA_SPEAKER2_TO_DAC1),
+-	HDA_CODEC_QUIRK(0x17aa, 0x38a7, "Legion Pro 7 16ARX8H", ALC287_FIXUP_TAS2781_I2C), /* this must match before PCI SSID 17aa:386f below */
++	HDA_CODEC_QUIRK(0x17aa, 0x38a7, "Legion Pro 7 16ARX8H", ALC287_FIXUP_TAS2781_I2C_DAC), /* this must match before PCI SSID 17aa:386f below */
+ 	HDA_CODEC_QUIRK(0x17aa, 0x38a8, "Legion Pro 7 16ARX8H", ALC287_FIXUP_TAS2781_I2C), /* this must match before PCI SSID 17aa:386f below */
+ 	SND_PCI_QUIRK(0x17aa, 0x386f, "Legion Pro 7i 16IAX7", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x3870, "Lenovo Yoga 7 14ARB7", ALC287_FIXUP_YOGA7_14ARB7_I2C),
 -- 
 2.53.0
 
