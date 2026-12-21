@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DD960987DF
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BBA606E100
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=itXmijJc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIeG/ZsF
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=gt9FVUIh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UET2W4em
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id A3969602C4;
-	Mon, 21 Dec 2026 18:19:53 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A3969602C4
+	by alsa0.perex.cz (Postfix) with ESMTPS id E2B1760211;
+	Mon, 21 Dec 2026 18:20:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz E2B1760211
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873603;
-	bh=ctJGAp1roi4kvRvDY9tyggIsVM1Qxel/DUts+lGZ1Yw=;
+	s=default; t=1797873626;
+	bh=6fHURORYdLjOrzan7FaHp4cF45f1Rsh9PMcek+ufmDk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=itXmijJcrCMxGD0wZbfufc2hXz0GRdT3UxwQqYynhLzjCkQ6/4F0W8kzFkh0RztO3
-	 8WpVk97ciOz/aVasbLb+yMg02tX03i+3eygkSlU+ZaoVtJtYMCtKyq0G4btVWpx/0H
-	 QZCwVUIRjE6eveRnkDMBLfSxc1mA6yQskvIkSpFM=
+	b=gt9FVUIhrlmpjiTmlGUJHum80KSbwVxcFgLHS+DrChyt/+oRk0F1vNHuwKjcS/YLz
+	 58eib/zNOEzf0uRQnJQQ6qKzn9NP4MbR+2R/FnUlt2NjDUVJ3zZzznJhX3JSIZqWwn
+	 27BAURT3sjFkQMon5BQcfiehQsgV0IXuhA0DIXd4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D7CD4F805B2; Mon, 21 Dec 2026 18:18:13 +0100 (CET)
+	id 33266F80791; Mon, 21 Dec 2026 18:18:29 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 8EB76F806B7;
-	Mon, 21 Dec 2026 18:18:13 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 135FBF806C8;
+	Mon, 21 Dec 2026 18:18:29 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 82E12F8067B; Mon, 21 Dec 2026 18:18:07 +0100 (CET)
+	id A71BBF806B7; Mon, 21 Dec 2026 18:18:24 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,67 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873485;
-	b=R+U0NU0iiiZMETPaQ1+U1NF1kLV+ry3gbixxHg22XwagFKiy9+o6R6ocuSQwh+YgR/E5
-	 bx1lLb1CpXdSwQf7olo9gb4jhCbQh4QlPrArxhGP8gg3fsc22EjvHv0Y2or0v/5yG7poX
-	 SKyqfDmhg87U+we+T8HwuZ8ds6MQCH9VPnT7gjYwzENwZNy07PACpdj1WnnXOtfj3dqlk
-	 NAbHnE+EAXTrHT+H3gdR2NlO1waraRKMm3J08d1mERdIkLInuruLTaNwfH0KV1fvfIShD
-	 FNf5CwHr7j1OUzmKuTDldqhJwKgyqlJS8zgQcOmSuaaa03ppcFvJwx4huXCA3lvue0g==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873502;
+	b=WEDm8GuCU/cfhHTjVy3sP03x++1DxDNFOzcWALd9q10dYQ+h+Z8N6Vo8yRSCtWvbJNCm
+	 aoUyBFZy1z+6eKYQjmgGXUpIsc0MuA5Jo0VppfZfMlsRZbRrtFAwnKpjl2lMZMq2S2U4r
+	 JIG42t8CqBGtvR1JDfK+tRK4Sk1lOkGm1Vrofpdn2E31tMpSPCYdgWsuQALuLqDxGPQoL
+	 QLrgy1cFEB7ZieJlMknHcnVzJppAyUbnPB4KsoGX3OPGY4vrOyTYwvPEx5KyEsTN5WKBb
+	 MhKeNb5Pbi4IkNVHT5PjHcGAERX4ii9GQaKC8nQVuCosjVxOVjhWz+yC/UpO9ukCOtw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873485;
+	c=relaxed/simple; t=1797873502;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ctJGAp1roi4kvRvDY9tyggIsVM1Qxel/DUts+lGZ1Yw=;
-	b=MPYR8sjo14fu3EQUXDsmnJ+jDS2UcjfoRLJGLrBwUgJmIDloa0F8yMNqImsqJZkSrVru
-	 9LbDYJjDtZSbDufrkdcXK5e+7RblQtb8FctDzQ4oiJsgwC51YaGwV3uZHgAje7Gwy90oP
-	 K80ZwpOLDiWnRE/2u2MlgSQWvlbGnQHMHBKE/vyAo1b2Wc4TFIbQV+mFCJVL3zu0ZggsN
-	 x/f8ZnflxrlGjBcKK/dyV2HMWRWP/1uzo8ApKgSXrDttkQMr3M9la+6a4fg5GZCtyykQa
-	 SRiDIJcUwLxnZvmsR0wCQfUBu6qnKwmYfQt++ojLvA/9ImHwwNNbd8lPaQ4b2dcXKZw==
+	bh=6fHURORYdLjOrzan7FaHp4cF45f1Rsh9PMcek+ufmDk=;
+	b=cJJ/JyoVx/bl4PQCL6B/KNYSWUT8rYdNBEdeTU3giBu8vWzsvnrcfmwulzwNsTX1uN5V
+	 eAxHc5NMQxBkx2p96OCHAI54OV92aqPC/Z2lN/IGV0fmN9lKooL3Nx1mLRaxrPeSNZuto
+	 twKgK1popQiTDziHtlIeCYr6zjcxrvBxcr7WnFw5L9QTOUsa+wecMg1UidMnTHZ5sgDpJ
+	 s92IzZdnN+JNcJtQSNDBiZeAeXbzRZnCW7ZclpMGXhxknSLtRZY6wx8fkKq7c7oZpx241
+	 j+SVqz64WVFMJBc6/lQ7LahG13bITVxxNzI5FKP2yHdoAYhhAyVeFJAFjZRnIsvjjeA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="bIeG/ZsF";
+ header.s=k20260515 header.b=UET2W4em;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 13CF8F80671
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:18:04 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 13CF8F80671
+	by alsa1.perex.cz (Postfix) with ESMTPS id A4C76F80680
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:18:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A4C76F80680
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=bIeG/ZsF
+ header.s=k20260515 header.b=UET2W4em
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1F30362263;
-	Mon, 21 Dec 2026 17:18:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A3271F000DA;
-	Mon, 21 Dec 2026 17:18:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7E27062252;
+	Mon, 21 Dec 2026 17:18:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C0C1F000DC;
+	Mon, 21 Dec 2026 17:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873482;
-	bh=SoXcXfTm7dX6FwQHBe028SLoGjmvVXYoUze8ugYbNHg=;
+	s=k20260515; t=1797873500;
+	bh=bsI+kKm0WOKoiHNir4QZKaM5q9KOxyfdOXmCxD8cru4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bIeG/ZsFBj1/GtKFV/kJJGuZ8H0N3Y77BLnGWzJsEe3ufwFO+ZoHURuRU+SIr+pK/
-	 9zNHO+krPu/A24Eu9Qi+B9/frcQaKQgCSPulGI1xMsH5CNoMePEZTslRUXP9XW7eJv
-	 X5bmrzb0eIIiF1ZaUUt2QcvoYbTY1OCLjX3Kbwo1JTEnO+c75/U4V7z0tYo7IohkEN
-	 8wL3fF3qXBvzdwq77eGjRXlyeL3UjttosJ1aiIpg0rqpCyMIEtzBjUMIL8IF3j0w4w
-	 C+R7MG1kSnv+Ts0alGEEuxhSzAesRzaphw9nVu5EXkW1ruf3eURQKlgFpVfgx+LlIY
-	 dvZcp6jOKUwwQ==
+	b=UET2W4emtS1mTij4FRYsGZL3tt4Dq8766mhf1yc/ocpnUgRs3WUUtf4she/K5XXYe
+	 9glYPhd7yGE7lpVab61HPNmYK8tDXl+WT+SWcxSIHoAGQHXH7KevwPL+EGf55+p/qE
+	 1gYj6XElhE95p5TI6wIuJAIPUfhN8CJHIOL7vgBNJeO9eTFW3rQhUOjjbx1wY61M5O
+	 W0LY1hade7DysIfcSEvxILv0lWx7nnk7ubCtz8SMKpBB16ZZjOpjrTKm6338SDOvFm
+	 cL6k3sRFtWxNoY1ALEmPyyoQTxIXVW+8Kf0XiUoq2pazBXnYRO39K8n2i6EXQZbFFU
+	 bDjgn0T9qL2Tg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jack Yu <jack.yu@realtek.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Cen Zhang <zzzccc427@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: rt1320: make SRAM registers readable
- to stop being cached
-Date: Mon, 21 Dec 2026 11:51:08 -0500
-Message-ID: <20261221171316.1184659-153-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: emux: Guard the OSS argument during
+ port initialization
+Date: Mon, 21 Dec 2026 11:51:18 -0500
+Message-ID: <20261221171316.1184659-163-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: DENUNIN2LY4WV6JKLZX3RKUS6SEXXNTQ
-X-Message-ID-Hash: DENUNIN2LY4WV6JKLZX3RKUS6SEXXNTQ
+Message-ID-Hash: MG3FTATO2SHDZFIWWVWZN2KPFZKXTDSS
+X-Message-ID-Hash: MG3FTATO2SHDZFIWWVWZN2KPFZKXTDSS
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DENUNIN2LY4WV6JKLZX3RKUS6SEXXNTQ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/MG3FTATO2SHDZFIWWVWZN2KPFZKXTDSS/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,336 +129,401 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Jack Yu <jack.yu@realtek.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit eb169cc54b87fc2c633c2343c6060c5955efb69d ]
+[ Upstream commit d6e4158d92936987d963040c8ae2657a328459b8 ]
 
-rt1320_volatile_register() marks the SRAM ranges 0x10000000-0x10008fff
-and 0x1000c000-0x1000dfff as volatile, but regmap only honors that flag
-for a readable register and these ranges were missing from
- rt1320_readable_register(). They were therefore cached at probe and
-replayed over SoundWire on every runtime resume, delaying the
-first PCM open after autosuspend by about a second.
+The OSS argument must be non-NULL before reset_port_mode() writes its
+event_passing field. snd_emux_open_seq_oss() assigns p->oss_arg only
+after snd_emux_create_port() attaches the writable sequencer port, so
+this field is still NULL when the callback first becomes reachable.
 
-Make the ranges readable so the volatile flag takes effect and the SRAM
-is no longer cached. Exclude 0x1000d000-0x1000d7ff from both callbacks,
-since rt1320_rae_load() deliberately caches that tuning-tool window.
+With sequencer OSS and an EMUX provider enabled, another sequencer
+client can learn the new address from a PORT_START announcement and
+send a direct SNDRV_SEQ_EVENT_OSS channel-mode command, with marker
+0xfe and command byte 0x8a. The following ordering is possible:
 
-Signed-off-by: Jack Yu <jack.yu@realtek.com>
-Link: https://patch.msgid.link/20260924020510.3551163-1-jack.yu@realtek.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+  OSS opener                        Sequencer writer
+  snd_emux_create_port()
+    snd_seq_event_port_attach()
+      publish port, announce
+                                    receive PORT_START
+                                    snd_seq_write()
+                                      snd_emux_event_oss_input()
+                                        reset_port_mode()
+                                          write via NULL oss_arg
+  p->oss_arg = arg
+
+The callback's write precedes the opener's assignment. The core's port
+reference keeps the private data allocated but does not wait for its
+initialization. The write therefore dereferences NULL and can panic the
+kernel, as shown by the report below.
+
+Take a single READ_ONCE() snapshot of oss_arg and update event_passing
+only when that snapshot is non-NULL. Pair it with WRITE_ONCE() in the
+open path, so the check and write use the same pointer despite
+concurrent initialization. The open path still sets the initial mode
+after assigning the argument, and subsequent channel-mode events retain
+their existing handling.
+
+KASAN report as below:
+
+    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000003: 0000 [#1] SMP KASAN NOPTI
+    KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+    CPU: 2 UID: 0 PID: 495 Comm: fixture Tainted: G           O        7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
+    Tainted: [O]=OOT_MODULE
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+    RIP: 0010:snd_emux_event_oss_input+0xa76/0xdd0
+    Code: fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 e1 02 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5d 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <0f> b6 04 02 84 c0 74 08 3c 03 0f 8e 40 03 00 00 c7 43 18 00 00 00
+    RSP: 0018:ffff88810a937888 EFLAGS: 00010216
+    RAX: dffffc0000000000 RBX: 0000000000000000 RCX: ffffffff84f391b2
+    RDX: 0000000000000003 RSI: 0000000000000000 RDI: 0000000000000018
+    RBP: ffff8881179fc000 R08: 0000000000000001 R09: 0000000000000001
+    R10: ffffffff89444257 R11: ffff888107dd3a00 R12: 1ffff11021526f17
+    R13: 0000000000000000 R14: 0000000000000001 R15: ffff888112cda000
+    FS:  00007fdd13c9f780(0000) GS:ffff8881fd826000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 00007fdd13e2f943 CR3: 00000001057ba005 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Call Trace:
+     <TASK>
+     ? __pfx_snd_emux_event_oss_input+0x10/0x10
+     ? snd_seq_port_use_ptr+0x40/0x170
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? find_held_lock+0x2b/0x80
+     ? snd_seq_port_use_ptr+0x10c/0x170
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_release+0xc8/0x280
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_snd_emux_event_oss_input+0x10/0x10
+     __snd_seq_deliver_single_event+0x105/0x1a0
+     ? snd_seq_port_use_ptr+0x111/0x170
+     snd_seq_deliver_single_event+0x2fc/0x770
+     ? __pfx_snd_seq_deliver_single_event+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? add_lock_to_list+0x9d/0x1e0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? check_prev_add+0x34c/0xe80
+     snd_seq_deliver_event+0x45a/0x760
+     ? __pfx_snd_seq_deliver_event+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_acquire+0x17b/0x2f0
+     snd_seq_client_enqueue_event.constprop.0+0x278/0x430
+     ? __pfx_snd_seq_client_enqueue_event.constprop.0+0x10/0x10
+     ? __might_fault+0xdd/0x190
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __might_fault+0x14e/0x190
+     ? _raw_spin_unlock_irq+0x28/0x50
+     snd_seq_write+0x30a/0x5e0
+     ? __pfx_snd_seq_write+0x10/0x10
+     ? selinux_file_permission+0x122/0x570
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? security_file_permission+0x26/0x80
+     vfs_write+0x25a/0x1010
+     ? __pfx_snd_seq_write+0x10/0x10
+     ? __pfx_vfs_write+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? trace_hardirqs_on+0x18/0x160
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __call_rcu_common.constprop.0+0x5c1/0xbd0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __fput+0x5ba/0xa60
+     ksys_write+0x1b7/0x200
+     ? __pfx_ksys_write+0x10/0x10
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+    RIP: 0033:0x7fdd13d31687
+    Code: 48 89 fa 4c 89 df e8 58 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+    RSP: 002b:00007fff073e9f20 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+    RAX: ffffffffffffffda RBX: 00007fdd13c9f780 RCX: 00007fdd13d31687
+    RDX: 000000000000001c RSI: 00007fff073e9fc0 RDI: 0000000000000003
+    RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
+    R10: 0000000000000000 R11: 0000000000000202 R12: 0000561260c48082
+    R13: 0000561260c48011 R14: 0000561260c4809d R15: 0000000000000002
+     </TASK>
+    Modules linked in: snd_emux_validation(O)
+    ---[ end trace 0000000000000000 ]---
+    RIP: 0010:snd_emux_event_oss_input+0xa76/0xdd0
+    Code: fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 e1 02 00 00 48 b8 00 00 00 00 00 fc ff df 48 8b 5d 78 48 8d 7b 18 48 89 fa 48 c1 ea 03 <0f> b6 04 02 84 c0 74 08 3c 03 0f 8e 40 03 00 00 c7 43 18 00 00 00
+    RSP: 0018:ffff88810a937888 EFLAGS: 00010216
+    RAX: dffffc0000000000 RBX: 0000000000000000 RCX: ffffffff84f391b2
+    RDX: 0000000000000003 RSI: 0000000000000000 RDI: 0000000000000018
+    RBP: ffff8881179fc000 R08: 0000000000000001 R09: 0000000000000001
+    R10: ffffffff89444257 R11: ffff888107dd3a00 R12: 1ffff11021526f17
+    R13: 0000000000000000 R14: 0000000000000001 R15: ffff888112cda000
+    FS:  00007fdd13c9f780(0000) GS:ffff8881fd826000(0000) knlGS:0000000000000000
+    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+    CR2: 00007fdd13e2f943 CR3: 00000001057ba005 CR4: 0000000000770ef0
+    PKRU: 55555554
+    Kernel panic - not syncing: Fatal exception
+    Kernel Offset: disabled
+    Rebooting in 1 seconds..
+
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Link: https://patch.msgid.link/pm-pmb-f8d6ccb28f196910444f-v2-c253bf022b6e954a7bdc@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `eb169cc54b87` to the checked-out v7.3.6 tree.** Its RT1320
-driver caches firmware SRAM writes and can replay them over SoundWire
-while an application waits for audio to open. The author reports about
-one second of delay on the first PCM open after autosuspend. The patch
-applies cleanly, the patched driver object builds, and a local test
-confirmed that all 2,048 tuning-tool addresses retain their intended
-cache behavior. I verified the cache mechanism locally. The timing comes
-from the [original patch report](https://lore.kernel.org/alsa-
-devel/20260924020510.3551163-1-jack.yu@realtek.com/).
+Recommendation: **YES** for 7.3.6. This is upstream commit d6e4158d9293
+("ALSA: emux: Guard the OSS argument during port initialization"). It is
+in mainline from v7.4-rc1, and `git apply --check` shows it applies
+cleanly to this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: rt1320`. The action is “make SRAM registers
-readable” so regmap honors their volatile classification. |
-| 1.2 Tags | `Signed-off-by: Jack Yu <jack.yu@realtek.com>` · `Link:
-https://patch.msgid.link/20260924020510.3551163-1-jack.yu@realtek.com` ·
-`Signed-off-by: Mark Brown <broonie@kernel.org>`. These are the complete
-trailers. |
-| 1.3 Body | The author attributes the PCM-open delay to replay of SRAM
-writes cached during hardware initialization. The message identifies
-autosuspend as the trigger and the RAE tuning window as an intentional
-exception. It gives no affected kernel version or timing trace. |
-| 1.4 Hidden fix | The subject describes a register-table change. The
-underlying bug is a mismatch between the driver’s declared volatility
-and regmap’s effective cache policy, with a reported user-visible delay.
-|
+- **1.1 Subject.** Record: subsystem "ALSA: emux"; verb "Guard", which
+  is a hidden-fix verb; claimed intent is to stop a NULL `oss_arg`
+  dereference while the port is being set up.
+- **1.2 Tags.** Record: no Fixes:, no Reported-by:, no Cc: stable. The
+  tags are `Assisted-by: LLM`, the author's SoB (Cen Zhang), a Link: to
+  `pm-pmb-f8d6ccb28f196910444f-v2-c253bf022b6e954a7bdc@gmail.com`, and
+  the maintainer's SoB (Takashi Iwai). No Tested-by: or Reviewed-by:.
+- **1.3 Body.** Record:
+  - `snd_emux_open_seq_oss()` attaches a writable sequencer port before
+    it sets `p->oss_arg`.
+  - Another sequencer client can send an `SNDRV_SEQ_EVENT_OSS` channel-
+    mode command to that port during the gap. That command calls
+    `reset_port_mode()`, which writes `port->oss_arg->event_passing`
+    through a NULL pointer.
+  - A full KASAN null-ptr-deref oops with "Kernel panic - not syncing"
+    is included. It was hit through `snd_seq_write()` → `vfs_write()`,
+    so it starts from a write syscall.
+  - The reproducer used an out-of-tree fake EMUX provider module
+    (`snd_emux_validation(O)`) on 7.2-rc6.
+- **1.4 Hidden fix?** Record: not hidden. It is an explicit crash fix
+  for a race-driven NULL dereference.
 
-### Phase 2 — Diff analysis
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/rt1320-sdw.c`, with **5
-insertions and 3 deletions** across two existing callbacks. |
-| 2.2 Hunk behavior | `rt1320_readable_register()` replaces two narrow
-entries with `0x10000000–0x10008fff`, `0x1000c000–0x1000cfff`, and
-`0x1000d800–0x1000dfff`. All eight previously readable addresses remain
-covered. `rt1320_volatile_register()` splits its upper range around the
-tuning window at `0x1000d000–0x1000d7ff`. |
-| 2.3 Mechanism | On this map, `regmap_volatile()` returns false for an
-unreadable register before consulting the driver’s volatile callback.
-`regcache_write()` then caches the value. Making firmware SRAM readable
-lets its volatile classification take effect. The tuning window remains
-cacheable. [Regmap volatility check](/home/sasha/linux-
-cve/drivers/base/regmap/regmap.c:147) · [Cache write
-path](/home/sasha/linux-cve/drivers/base/regmap/regcache.c:326) |
-| 2.4 Quality and risk | The change is confined to address
-classification. The local test covered both ends of every range, the
-gaps, the old readable entries, and the entire tuning window. One
-concrete side effect is that a regmap debugfs dump can issue hardware
-reads for newly readable SRAM. I did not test such a dump on hardware.
-[Debugfs read path](/home/sasha/linux-cve/drivers/base/regmap/regmap-
-debugfs.c:257) |
+- **2.1 Inventory.** Record: one file, `sound/synth/emux/emux_oss.c`,
+  about +10/−3 lines. Functions touched: `snd_emux_open_seq_oss()` and
+  `reset_port_mode()`. A single-file surgical fix.
+- **2.2 Flow.** Record:
+  - Open path: `p->oss_arg = arg` becomes `WRITE_ONCE(p->oss_arg, arg)`.
+  - `reset_port_mode()`: before, both branches dereferenced
+    `port->oss_arg` with no check. After, it reads one `READ_ONCE()`
+    snapshot and writes `event_passing` only if that snapshot is non-
+    NULL.
+  - Everything else is unchanged: port_mode, drum_flags and volume_atten
+    are still set as before.
+- **2.3 Mechanism.** Record: a NULL pointer dereference caused by a
+  publish-before-init race. The port becomes reachable through
+  `snd_seq_event_port_attach()` before `oss_arg` is assigned.
+- **2.4 Quality.** Record:
+  - The fix is obviously correct and minimal.
+  - If an early event slips through, its `event_passing` update is
+    skipped. The open path then calls `reset_port_mode(p,
+    arg->seq_mode)` after assigning `oss_arg`, which sets the correct
+    final state anyway.
+  - No locking is added and no API changes. Regression risk is close to
+    zero.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame and the original driver source trace the mismatch
-to `bad0a07a7e61`, first released in v6.11. The original lower volatile
-range ended at `0x10007fff`. RT1321 support in `7bf9e646af9a` extended
-it to `0x10008fff`. Both commits are ancestors of local `HEAD`. |
-| 3.2 Fixes tag | There is no `Fixes:` trailer to follow. Inspection of
-the original driver independently confirmed the missing readable ranges,
-SRAM writes, and resume-time cache sync. |
-| 3.3 Related history | `22937af75abb` introduced RAE parameter loading
-and its deliberate tuning-window caching. `39dadd459c88` added sync-
-error handling. Local `598f4ba4f38a` changed when initialization presets
-run. All three leave the relevant cache classification intact. |
-| 3.4 Author | Jack Yu is a recurring Realtek codec contributor. His
-local RT1320 history includes base-clock support (`ef9c8eb30704`) and
-gain handling (`2603ea46ce5c`). `MAINTAINERS` lists Oder Chiou for
-Realtek codecs, and Liam Girdwood and Mark Brown for ASoC. |
-| 3.5 Prerequisites | The callbacks, RT1321 version-register
-definitions, RAE exception, and regmap behavior all exist locally. The
-candidate needs no companion change. |
+- **3.1 Blame.** Record: lines 124–154 come from `^1da177e4c3f41`
+  (2.6.12-rc2, 2005), except the `reset_port_mode` signature, which is
+  03da312ac080b4 (2005). The bug has existed since the start of git
+  history.
+- **3.2 Fixes: tag.** Record: none present. The buggy code is original,
+  so every stable tree has it.
+- **3.3 File history.** Record: recent changes to this file are cosmetic
+  (strscpy, print API, constify). There are no prerequisites and no
+  series. The fix is standalone.
+- **3.4 Author.** Record: Cen Zhang is a regular contributor of ALSA
+  race fixes, for example "ALSA: seq: oss: Serialize readq reset state
+  with q->lock" and "ALSA: seq: avoid stale FIFO cells during resize".
+  Not the maintainer. The maintainer applied the patch.
+- **3.5 Dependencies.** Record: none. `READ_ONCE`/`WRITE_ONCE` exist in
+  this tree, and the patch applies cleanly.
 
-### Phase 4 — Mailing-list research
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v2 by exact patch ID. It
-found v1 on September 21 and v2 on September 24, 2026. Mark Brown
-spotted that v1 would stop caching the RAE window. Jack Yu agreed and
-excluded it in v2. Brown accepted v2. Neither thread contains an
-outstanding objection or a stable nomination. [v1 review
-exchange](https://lore.kernel.org/alsa-
-devel/30dee5ebf4bc4594be6655f3f1587dd7@realtek.com/) · [v2
-acceptance](https://lore.kernel.org/alsa-
-devel/179027477362.149798.6244485054542986808.b4-ty@b4/) |
-| 4.2 Recipients | `b4 dig -w` confirmed Brown, Girdwood, Oder Chiou,
-`alsa-devel`, Lars-Peter Clausen, and Realtek developers were included.
-Brown’s reply establishes his technical review. The recipient list alone
-establishes only delivery. |
-| 4.3 Bug report | The author’s submission reports the one-second delay.
-I found no independent timing trace or affected-user count. A separate
-search hit describes a mute delay while a stream is already open and
-supplies no corroboration for SRAM replay. [Author’s
-report](https://lore.kernel.org/alsa-
-devel/20260924020510.3551163-1-jack.yu@realtek.com/) · [Separate mute
-report](https://lists.openwall.net/linux-kernel/2026/04/29/243) |
-| 4.4 Series | v1 and v2 are revisions of one patch. The maintainer’s
-reply identifies v2 as `[1/1]`. |
-| 4.5 Stable discussion | The stable-list mirror returned no exact-
-subject match. A broader symptom search returned release and review
-threads. I found no stable-specific nomination, objection, or technical
-reason to withhold this fix. [Stable archive search](https://lore-
-kernel.gnuweeb.org/stable/?q=s%3A%22make+SRAM+registers+readable%22) |
+- **4.1 Thread.** Record:
+  - `b4 dig` finds a single revision, posted 2026-10-14 to linux-sound
+    and LKML.
+  - The only reply is Takashi Iwai: "Applied to for-next branch.
+    Thanks."
+  - No NAKs, no concerns raised.
+- **4.2 Reviewers.** Record: sent to perex, tiwai, linux-sound and LKML.
+  The subsystem maintainer applied it.
+- **4.3 Bug report.** Record: no external report. The KASAN trace in the
+  commit message is the author's own reproduction.
+- **4.4 Related patches.** Record: standalone; not part of a series.
+- **4.5 Stable discussion.** Record: a lei search found no stable thread
+  with this subject and no objection to backporting.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The changed functions are `rt1320_readable_register()`
-and `rt1320_volatile_register()`. |
-| 5.2 Callers | Both are callbacks on the codec’s 8-bit SoundWire
-regmap. Regmap invokes them when determining read and cache eligibility.
-The 16-bit MBQ map has a separate configuration. [Driver regmap
-configurations](/home/sasha/linux-
-cve/sound/soc/codecs/rt1320-sdw.c:1044) |
-| 5.3 Callees and data flow | The callbacks only switch on the address
-and return a boolean. On SoundWire attachment, `rt1320_io_init()` can
-run a preset and `rt1320_load_mcu_patch()` writes firmware bytes through
-regmap. Separately, `rt1320_rae_load()` explicitly enables caching for
-tuning writes. [MCU loader](/home/sasha/linux-
-cve/sound/soc/codecs/rt1320-sdw.c:1786) · [Tuning-window
-handling](/home/sasha/linux-cve/sound/soc/codecs/rt1320-sdw.c:2025) |
-| 5.4 User reachability | A PCM device open reaches `__soc_pcm_open()`,
-which acquires runtime PM references for the participating components
-via `pm_runtime_get_sync()`. The codec’s resume callback calls
-`regcache_sync()`. **Replay requires a dirty cache**. A clean cache
-exits early, so the code establishes the trigger without implying that
-every resume incurs the delay. [ASoC open](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:966) · [Component PM](/home/sasha/linux-
-cve/sound/soc/soc-component.c:1224) · [Codec resume](/home/sasha/linux-
-cve/sound/soc/codecs/rt1320-sdw.c:3642) · [Cache
-sync](/home/sasha/linux-cve/drivers/base/regmap/regcache.c:415) |
-| 5.5 Similar patterns | A search of sibling Realtek SoundWire codec
-files found these exact SRAM ranges only in `rt1320-sdw.c`. The local
-example requiring different treatment is the RAE tuning window. |
+- **5.1 Functions.** Record: `snd_emux_open_seq_oss()` and
+  `reset_port_mode()`.
+- **5.2 Callers.** Record: `reset_port_mode()` is called from the open
+  path (line 129) and from `emuspec_control()` (line 384).
+  `emuspec_control()` is called from `snd_emux_event_oss_input()`, which
+  is the event_input callback of the OSS port.
+- **5.3 Callees.** Record: nothing beyond simple field writes on the
+  port and on `oss_arg`.
+- **5.4 Reachability.** Record:
+  - The OSS port is created with `SNDRV_SEQ_PORT_CAP_WRITE`
+    (`emux_seq.c:152`). `check_port_perm()` only checks capability bits,
+    so a direct write to the port works without a subscription.
+  - `SNDRV_SEQ_EVENT_OSS` is 51, and `snd_seq_ev_is_reserved()` only
+    rejects types ≥150, so userspace may send it.
+  - Path: `write(/dev/snd/seq)` → `snd_seq_write` → deliver →
+    `snd_emux_event_oss_input` → `emuspec_control` → `reset_port_mode`.
+  - Any user with sequencer access can trigger it, which normally means
+    the audio group or console user, not root. That user opens
+    `/dev/sequencer` in one thread and writes in another.
+- **5.5 Similar patterns.** Record: `oss_arg` is used only in
+  `reset_port_mode()`, so this patch covers every NULL-able access.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree (7.3.6)
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and bug presence | `git describe HEAD` returned **v7.3.6**,
-commit `1a0388846138`. The Makefile agrees. The local driver has the
-narrow readable entries and broad volatile ranges that cause the
-mismatch. [Readable entries](/home/sasha/linux-
-cve/sound/soc/codecs/rt1320-sdw.c:893) · [Volatile
-entries](/home/sasha/linux-cve/sound/soc/codecs/rt1320-sdw.c:998) |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
-local driver differs from the candidate’s parent by one unrelated
-comment spelling. The patched `rt1320-sdw.o` built successfully against
-the checkout. No adjustment is needed. |
-| 6.3 Other fixes | The local history and live callback behavior show
-that the mismatch persists. In particular, the advanced-mode
-initialization fix changes the condition for running presets and leaves
-both callbacks intact. |
+- **6.1 Buggy code present?** Record: yes. `git describe` gives v7.3.6,
+  and lines 127 and 142–154 are identical to the pre-image of the patch.
+- **6.2 Backport difficulty.** Record: clean apply.
+- **6.3 Related fixes already here?** Record: none.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the Realtek
-RT1320/RT1321 SoundWire audio driver. The common regmap layer explains
-the behavior, but the patch changes only the codec driver. |
-| 7.2 Activity | The last 20 local codec-subsystem commits include
-runtime-PM, audio routing, and hardware fixes. The affected driver also
-has recent initialization and sync-error changes. Blame establishes that
-this particular mismatch predates them. |
+- **7.1 Subsystem.** Record: ALSA synth, EMUX (emu10k1 SB Live/Audigy,
+  SB AWE). PERIPHERAL. Requires `CONFIG_SND_SEQUENCER_OSS` plus an EMUX
+  driver.
+- **7.2 Activity.** Record: mature, low churn.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_SND_SOC_RT1320_SDW` with a
-matching RT1320 or RT1321 SoundWire device. The driver supports both
-IDs. The timing report does not distinguish hardware revisions.
-[Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1826) · [Device
-IDs](/home/sasha/linux-cve/sound/soc/codecs/rt1320-sdw.c:3619) |
-| 8.2 Trigger | SRAM writes entered the cache during initialization, the
-codec autosuspended, and a subsequent resume synchronizes a dirty cache.
-An ordinary application with permission to open the PCM device can
-encounter this through normal audio use. The driver configures a 3,000
-ms autosuspend delay. [Autosuspend setup](/home/sasha/linux-
-cve/sound/soc/codecs/rt1320-sdw.c:3572) |
-| 8.3 Severity | **MEDIUM.** The documented failure is a perceptible
-delay at audio startup. The evidence establishes a synchronous I/O
-latency issue. The author reports its approximate duration. |
-| 8.4 Risk versus benefit | **Meaningful benefit for affected users, low
-backport risk.** The fix removes unnecessary SoundWire transfers from a
-path that can block PCM open. Its main compatibility constraint,
-preserving the tuning-tool cache, was identified in review and verified
-address by address. |
+- **8.1 Affected users.** Record: driver- and config-specific, meaning
+  emu10k1 or sbawe hardware with OSS sequencer emulation enabled.
+- **8.2 Trigger.** Record: a timing race, but a local unprivileged user
+  with audio access controls both sides and can loop until it hits. The
+  port number is also predictable, and the PORT_START announcement gives
+  it away.
+- **8.3 Severity.** Record: NULL dereference, then an oops or panic.
+  CRITICAL for a box that has this hardware.
+- **8.4 Risk vs benefit.** Record: benefit is medium-high (a user-
+  triggerable crash, even if the hardware is niche). Risk is very low (a
+  10-line NULL guard). The ratio is favorable.
 
-### Phase 9 — Decision
+## Phase 9: Synthesis
 
-**9.1 Record:** The evidence for backporting is the locally verified
-cache-policy error, its reachability from normal audio use, the author’s
-latency report, the reviewed tuning exception, and a clean application
-and build. The evidence weighing against it is limited to hardware-
-specific scope, broader eligibility for direct register reads, and the
-lack of an independent hardware timing test. The actual delay across
-device revisions and the number of affected users remain unverified.
+**9.1 Evidence.**
+- For: a real NULL-deref crash reachable from a write syscall by an
+  unprivileged local user; a KASAN oops in the changelog; the bug exists
+  in every tree; a tiny, obviously correct fix; applied by the
+  maintainer; clean apply here.
+- Against: niche hardware and config; no external user report; the
+  reproducer used a fake provider module.
+- Unresolved: not reproduced on real hardware.
 
-**9.2 Record:**
+**9.2 Stable rules.**
+1. Obviously correct and tested: PASS (author's KASAN reproducer;
+   correct by inspection)
+2. Real bug: PASS
+3. Important: PASS (kernel oops or panic)
+4. Small: PASS (about 13 lines, one file)
+5. No new features: PASS
+6. Applies: PASS (`git apply --check` succeeds on v7.3.6)
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The patched object builds. A
-compiled before-and-after test exercised the actual callbacks over all
-affected addresses and adjacent gaps. |
-| Fixes a real user-visible bug | **PASS** | Firmware writes can enter a
-cache that is replayed during synchronous PCM startup. The author
-reports the resulting delay. |
-| Important issue | **PASS** | A roughly one-second delay on an ordinary
-audio open is a material interactivity problem. The underlying register-
-classification error is independently verifiable. |
-| Small and contained | **PASS** | Five lines added and three removed in
-two address switches in one driver. |
-| No new feature or API | **PASS** | The diff corrects register metadata
-for existing hardware. |
-| Applies to this tree | **PASS** | Clean apply check and successful
-patched-object build on v7.3.6. |
+**9.3 Exception category.** Record: not needed; this is a plain crash
+fix.
 
-**9.3 Record:** No exception category is needed. This is an ordinary
-driver correctness fix.
+**9.4 Decision.** Record: YES.
 
-**9.4 Record:** The checked-out tree has the defect and all
-prerequisites. Backport the reviewed v2 change as written.
+## Summary
 
-### Verification
+- **What it fixes:** a NULL pointer dereference in EMUX OSS port setup.
+  Another sequencer client can reach the port before `oss_arg` is set
+  and crash the kernel. The code has been like this since 2005, so 7.3.6
+  has the bug.
+- **Stable rules:** obviously correct, fixes a real crash, about 13
+  lines in one file, no new features, applies cleanly. All six criteria
+  pass.
+- **Risk vs benefit:** the hardware is niche, but any local user with
+  sequencer access can trigger it, and the fix is a simple NULL guard
+  with almost no regression risk.
+- **Concerns:** none. There are no dependencies and no adjustments are
+  needed.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a path-limited subject search. `git show`
-confirmed the author, committer, body, and all three trailers. |
-| 2 | Inspected both hunks, `--numstat`, RT1321 register definitions,
-and the regmap read, write, volatility, and debugfs paths. The compiled
-callback test found **43,008** addresses in the three firmware ranges,
-**43,000** newly effectively volatile, and **2,048** tuning addresses
-still cacheable. These are address counts, not measured bus
-transactions. |
-| 3 | Used targeted `git blame`, original source and diffs, path-limited
-file and author history, and `git merge-base --is-ancestor`. Verified
-the original mismatch, its first release, the RT1321 extension, and the
-local RAE implementation. |
-| 4 | Ran `b4 dig -c eb169cc54b87`, `-a`, and `-w`. Read both revision
-threads and the separate mute report. Direct lore web queries returned
-HTTP 403, and the first standalone b4-library lookup lacked
-configuration. The initialized b4 client recovered both threads, and the
-public-inbox mirror supplied the archive search results. |
-| 5 | Semcode was unavailable. Source searches traced ALSA open,
-component runtime PM, SoundWire attachment, firmware writes, dirty-cache
-sync, Maple cache writeback, and SoundWire bus writes. A mistaken
-`drivers/soundwire/driver.c` lookup was corrected by searching the
-SoundWire directory and PM core. |
-| 6 | Checked Git identity and Makefile version, compared the
-candidate’s parent to `HEAD`, inspected related local fixes, dry-applied
-the candidate, and built a temporary patched copy. A final `git diff
---exit-code` confirmed the checkout’s driver source was untouched. |
-| 7 | Read `MAINTAINERS`, the driver ID table, Kconfig and Makefile
-entries, and the latest 20 path-limited codec commits. |
-| 8 | Verified autosuspend configuration, the PCM-open call path, and
-the dirty-cache guard. The host exposed no enumerated SoundWire device.
-**Unverified on hardware:** before-and-after latency, per-revision
-behavior, and actual tuning-tool operation. |
-| 9 | Checked the six criteria against the [local stable-kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). Verified mainline ancestry and local applicability
-separately. The initial sandbox launcher failed before running commands
-because `/tmp` had exhausted its inodes. The checkout and verification
-commands were rerun successfully. |
+## Verification
+
+- [Phase 1] Read the full commit message (`git show d6e4158d9293`):
+  KASAN null-ptr-deref plus panic, reached through `snd_seq_write`; no
+  Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Diff: about +10/−3 in `emux_oss.c`; the only dereference of
+  `oss_arg` (in `reset_port_mode`) is now guarded.
+- [Phase 3] `git blame` on lines 124–154: `^1da177e4c3f41` (2005),
+  present in this tree.
+- [Phase 3] `git log` on the file: no prerequisites; recent changes are
+  cosmetic.
+- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
+  through rc5.
+- [Phase 4] `b4 dig -a`: a single revision. `b4 dig -m`: Takashi Iwai
+  replied "Applied to for-next branch"; no objections.
+- [Phase 4] lei search: no stable thread with this subject.
+- [Phase 5] `emux_seq.c:152`: the OSS port has `CAP_WRITE`.
+  `check_port_perm()` only checks capability bits. `SNDRV_SEQ_EVENT_OSS`
+  = 51, and `snd_seq_ev_is_reserved` rejects ≥150, so userspace can send
+  it.
+- [Phase 5] `snd_seq_event_port_attach()` creates the port through the
+  `CREATE_PORT` kernel ioctl, which makes it visible before the open
+  path assigns `oss_arg`.
+- [Phase 5] grep: `oss_arg` is dereferenced only in `reset_port_mode()`.
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` on the
+  upstream diff succeeds.
+- UNVERIFIED: not reproduced on real EMUX hardware; no local build of
+  the patched file (it only uses `READ_ONCE`/`WRITE_ONCE`, which exist
+  in this tree).
 
 **YES**
 
- sound/soc/codecs/rt1320-sdw.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ sound/synth/emux/emux_oss.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/rt1320-sdw.c b/sound/soc/codecs/rt1320-sdw.c
-index 444a91755be98..0d96b0a2ae434 100644
---- a/sound/soc/codecs/rt1320-sdw.c
-+++ b/sound/soc/codecs/rt1320-sdw.c
-@@ -890,8 +890,9 @@ static bool rt1320_readable_register(struct device *dev, unsigned int reg)
- 	case 0xf01e:
- 	case 0xf717 ... 0xf719:
- 	case 0xf720 ... 0xf723:
--	case 0x1000cd91 ... 0x1000cd96:
--	case RT1321_PATCH_MAIN_VER ... RT1321_PATCH_BETA_VER:
-+	case 0x10000000 ... 0x10008fff:
-+	case 0x1000c000 ... 0x1000cfff:
-+	case 0x1000d800 ... 0x1000dfff:
- 	case 0x1000f008:
- 	case 0x1000f021:
- 	case 0x20003000 ... 0x2000300f:
-@@ -996,7 +997,8 @@ static bool rt1320_volatile_register(struct device *dev, unsigned int reg)
- 	case 0xf717 ... 0xf719:
- 	case 0xf720 ... 0xf723:
- 	case 0x10000000 ... 0x10008fff:
--	case 0x1000c000 ... 0x1000dfff:
-+	case 0x1000c000 ... 0x1000cfff:
-+	case 0x1000d800 ... 0x1000dfff:
- 	case 0x1000f008:
- 	case 0x1000f021:
- 	case 0x2000300e ... 0x2000300f:
+diff --git a/sound/synth/emux/emux_oss.c b/sound/synth/emux/emux_oss.c
+index 1145c7956afde..30e353e7323d1 100644
+--- a/sound/synth/emux/emux_oss.c
++++ b/sound/synth/emux/emux_oss.c
+@@ -124,7 +124,7 @@ snd_emux_open_seq_oss(struct snd_seq_oss_arg *arg, void *closure)
+ 	arg->private_data = p;
+ 	arg->addr.client = p->chset.client;
+ 	arg->addr.port = p->chset.port;
+-	p->oss_arg = arg;
++	WRITE_ONCE(p->oss_arg, arg);
+ 
+ 	reset_port_mode(p, arg->seq_mode);
+ 
+@@ -141,16 +141,24 @@ snd_emux_open_seq_oss(struct snd_seq_oss_arg *arg, void *closure)
+ static void
+ reset_port_mode(struct snd_emux_port *port, int midi_mode)
+ {
++	struct snd_seq_oss_arg *arg;
++
++	/* OSS events can arrive before the open path has set oss_arg. */
++	arg = READ_ONCE(port->oss_arg);
++
+ 	if (midi_mode) {
+ 		port->port_mode = SNDRV_EMUX_PORT_MODE_OSS_MIDI;
+ 		port->drum_flags = DEFAULT_DRUM_FLAGS;
+ 		port->volume_atten = 0;
+-		port->oss_arg->event_passing = SNDRV_SEQ_OSS_PROCESS_KEYPRESS;
++		if (arg)
++			arg->event_passing =
++				SNDRV_SEQ_OSS_PROCESS_KEYPRESS;
+ 	} else {
+ 		port->port_mode = SNDRV_EMUX_PORT_MODE_OSS_SYNTH;
+ 		port->drum_flags = 0;
+ 		port->volume_atten = 32;
+-		port->oss_arg->event_passing = SNDRV_SEQ_OSS_PROCESS_EVENTS;
++		if (arg)
++			arg->event_passing = SNDRV_SEQ_OSS_PROCESS_EVENTS;
+ 	}
+ }
+ 
 -- 
 2.53.0
 
