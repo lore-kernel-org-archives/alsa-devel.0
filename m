@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E0B61A5DBB
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DF56075AD7
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=mXrmiS5o;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBAQSM6h
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=vomnY4A6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pjjib/SB
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9E5D2605B3;
-	Mon, 21 Dec 2026 18:48:55 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9E5D2605B3
+	by alsa0.perex.cz (Postfix) with ESMTPS id 43B1F605C0;
+	Mon, 21 Dec 2026 18:49:10 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 43B1F605C0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875345;
-	bh=Nhaoz6JGmWLKEoX8fblrHSYYdItT4HlgrdOFYRq1CVg=;
+	s=default; t=1797875360;
+	bh=HLsDyfzL2evZwy4LOpM+fF5RFmp8SdjLx51ZSyjyHUs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=mXrmiS5oTWd1cxTIM4icZkQPln1Gy2IvukwEeXZLFB1rTRbJKATegG7Sfol5LqeXU
-	 Q21Ais/Mb4UNpIdWSpmJV71kBPAXLSBFvt34sXBiH4Rj1CACIyw0CmfTMf7RNM1xMe
-	 lLobisCPGyKfcZFHiHDK1bPepU7SYypN/7SIdJaE=
+	b=vomnY4A6SiRrZFeMj2I/EGDaLD9kR7tZ+tbCtWKHT9L0z9cDmI64mEyLTKE5ZkqRy
+	 6ShZrHHDaBE29+22fYBNwcmUEKj7XKkNkxYp1KCAfeIvWtxhG4t3XS2+/dxpziDCse
+	 NcVtHC82foKgvfSglKOG38frl/A7ngUxUxoZVPWs=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A25B3F896AA; Mon, 21 Dec 2026 18:38:02 +0100 (CET)
+	id C6308F896DE; Mon, 21 Dec 2026 18:38:14 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 67313F8962D;
-	Mon, 21 Dec 2026 18:38:02 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 9376AF896DD;
+	Mon, 21 Dec 2026 18:38:14 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 93C7BF89622; Mon, 21 Dec 2026 18:37:56 +0100 (CET)
+	id BBF7FF896B9; Mon, 21 Dec 2026 18:38:08 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,67 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874675;
-	b=Wp5ig3GlfOUrJiGVRuPfS243S7fu02Y/WVJ23Juu2syPrcejl+Kawl4Pzg0mDlnt/4H2
-	 rDZrtipe75dYirLoEmnApwpAz56DrwEKFq8AFI/6ZA1meNtu4X/kUpFh6aZmLmdXQ/KNv
-	 YovJ3lOVEYGznXxlzQpMQG+dX4L6fAU1SuJN563JR90KLm9z9vGmXCgaMdINBVbjvn4T8
-	 A8aAiBfMTZMnRMj+g7iAciiCaMEU9RYJ2yHLHSLXGgS1N7mrQ2gqhFZhix5wst3qYLVLN
-	 qnurkNFt4jblK5c66bzV9nSu8a9vz/EPbMR2dnN2T3xl4lHQX4IqpzGpBNEqkP/5Czg==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874687;
+	b=P1THqj9/9EU7idhAQwAWqUi3vrza+9ttQ+VPLAvBLzlSKRmhn+vl9oSJeY5GDgigQoZX
+	 ab3jrlL7BpGkI7Sc2vg+wk6YuJ/MIF6RGkd6iEQCkpoF0On3Bju8G8R+WNqY6ydTN5984
+	 IfsxkhYrGM/BVzMY+AsgCk7BMQPB4QMx3Xd+w3lsGBN2z13Xayeo0hIU8iqtgqks4qxCw
+	 nGIwNVhlfDXxGsD5PAe47gR6Q46cmJMar45elh6Wou2ryS+dhhakQ1XwQ9mjiwB14IJN7
+	 DcdfrbsvDg0eQzRuvf7PEGob4FdRjlFwbVs9iN3DiXnCGau+pBERUJ9XinhSfhAfkvQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874675;
+	c=relaxed/simple; t=1797874687;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Nhaoz6JGmWLKEoX8fblrHSYYdItT4HlgrdOFYRq1CVg=;
-	b=mNz1kZX9fcqSjzWrBlRiY4jbiyMJhyhRqsQXK3wtotJO/VWOvNoGth2LzCBUVDJgtIJL
-	 8RwF9So0375PMvCkhEQfqXnTXXE1aDtN7G4wi4gBAHn3zNLxagkfRKnOrR5PbSDuYhP28
-	 aAtGrCiXcROvkB3VCHScTMVvJcDr1EfIjJ7pQWU12w1RceT/WGGWU3mGDycmyMZAMcf/z
-	 2+TG0k23BPtbIQ1LG2u0YHEVPtwlFB5qmtGtXw3NuGgtK+Ctq87K2icO8RLMMCpma3z5z
-	 OA3qAAvGn6rdca01XNvkfPlU7h6BPte9IUdrlTDyqENLPPCFFacHBsckKDDS0sZDRRw==
+	bh=HLsDyfzL2evZwy4LOpM+fF5RFmp8SdjLx51ZSyjyHUs=;
+	b=gOBnW8XR5pARJ/Q8ZzoL5dBgj4U80jy478DbBYu4BKkNuVvpZRz5x6ae5mgPwNPA7Hs/
+	 L68HkhqKzURGDJbLFSNWh0wWGM8vfcbhWHgeun7Q8gUtgmHXbfJ75xItAwdhmo1nNkraN
+	 F1AuJ6e96Cp5GEOtPUr52JcpMPADITGoy/GlzOetB4ZpksaLodQTTl0EiTplCcRr3AFdR
+	 zu7WZHB4hHpavYyj7hvqU2verlFFh6WreViybLc8a4hFdvKRn3PnHmpnspKeSDeiJACAz
+	 LZEwluJO+d3zvX1AMhm0Xp3UKVh0uD0wyExhyHCins0keDSR3y58ekXsXTdHS/XTuBA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DBAQSM6h;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b="Pjjib/SB";
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 8D1E9F80C0B
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:37:54 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8D1E9F80C0B
+	by alsa1.perex.cz (Postfix) with ESMTPS id 05A29F806E1
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:38:06 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 05A29F806E1
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DBAQSM6h
+ header.s=k20260515 header.b=Pjjib/SB
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AC68E625B3;
-	Mon, 21 Dec 2026 17:37:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718721F000DD;
-	Mon, 21 Dec 2026 17:37:52 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CB23D4569E;
+	Mon, 21 Dec 2026 17:38:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31301F000D9;
+	Mon, 21 Dec 2026 17:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874673;
-	bh=MLsYFLUIj42ZfxEvBcEjpFirTeJu7cW0M4vXef0/5Lk=;
+	s=k20260515; t=1797874684;
+	bh=EI+CmSt1I1sqyHOJ1i8XP0Hj7ZtTW3xu6bfrmN6mYag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DBAQSM6huPs2nN+7+ndgCW+8VJ3rcBXCb3Er+USFQHB9GJItszN2VUo5ZPHfcoqH9
-	 zOIi+ZyHs4H+/KdstxEIVbJrJYMQq+sI9IvYWEvslUJWKlkY1BEUCXbX9Sso3BMuIz
-	 PWmjtfkHAN7UWhWXFfFN7kHcNv1vzEXVGNHcDFzUwT4iF9ymAFwQmXQ1mFX9jMJg9O
-	 juUc5QwwrXU2ib843KGxw7I/+SG6CaBd+iXZaSBrOACTNDiaznr+Cpqi/W6f0alXMu
-	 ozp6l3MhTOCrFKLrCddCpuuqBA4ktSlefQZs6nRxgzSVCO3LIgaX20sgqbb4zpLj9l
-	 ONlh1sU8tQiag==
+	b=Pjjib/SBKP6aArfVEuKWQhF3XfuXQtY5NDmBiM1XVSTBUQietxNPOfY8S2TgSb0cs
+	 rcCLssnJZo4ifmYdAv4T/uz0xD2bYteVQRFHPHxUAr8K2vNDtLnYneennK1nnOI2EN
+	 o9Nt6OtFBkMWp1ItRfQBDZyfH/SOX6O1LqA2qans2U8Y/d2+NFQo687dqWAGvmzoGB
+	 udojfGDaV7OgOe+rNXUzQPZKCI6EWeyhYMMTkhrvtKaP1hiYw7/IgXpn96wC/ifFMo
+	 4+g6PlmDMn0gYil/m8ZigZTFS0pX7H8B7evWBuArOCJB4aL9ib/AhXRQEtl7sUSUKk
+	 +9wXhtpm0m3ZQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Devajith Jijush <devajuice@zohomail.in>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: amd: yc: Add DMI quirk for MSI Alpha 17
- C7VF
-Date: Mon, 21 Dec 2026 12:01:54 -0500
-Message-ID: <20261221171316.1184659-799-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/conexant: Add quirk for Acer
+ TravelLite TL05-41M
+Date: Mon, 21 Dec 2026 12:02:00 -0500
+Message-ID: <20261221171316.1184659-805-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: FILUTVZ72SYPIS6TBH542LS36GFZBFBR
-X-Message-ID-Hash: FILUTVZ72SYPIS6TBH542LS36GFZBFBR
+Message-ID-Hash: SXW73B5A4O3F5OSDYPA7KA3AL2IMBTJR
+X-Message-ID-Hash: SXW73B5A4O3F5OSDYPA7KA3AL2IMBTJR
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FILUTVZ72SYPIS6TBH542LS36GFZBFBR/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/SXW73B5A4O3F5OSDYPA7KA3AL2IMBTJR/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,169 +129,340 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Devajith Jijush <devajuice@zohomail.in>
 
-[ Upstream commit fcea06d4598ed7072dc201bd659a2f253a514fb6 ]
+[ Upstream commit b84bc6835a6b9cfc21b364610734f47b6b4cb36d ]
 
-The DMIC does not work on the MSI Alpha 17 C7VF because the ACP6x
-machine driver lacks a matching DMI quirk. Add the DMI entry so the
-driver binds correctly and the DMIC is functional.
+The Acer TravelLite TL05-41M (subsystem 0x1558a600) uses a Conexant
+CX11880 codec whose analog output amplifier is enabled by codec GPIO
+bit 1.  The driver has no quirk for this machine, so the line is never
+raised and both the internal speakers and the 3.5 mm combo jack stay
+silent, while the microphone on the same jack, USB and Bluetooth audio
+work normally.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222112
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261016124030.664895-1-zhangheng@kylinos.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Add a CXT_FIXUP_GPIO2 fixup that raises GPIO bit 1 for this subsystem
+ID.  The verbs are registered as init verbs, so they are replayed after
+every codec resume, which matters because the codec loses the GPIO
+state on a power transition.
+
+Note that the existing CXT_FIXUP_GPIO1 fixup raises GPIO bit 0, which
+has no effect on this board.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222238
+Signed-off-by: Devajith Jijush <devajuice@zohomail.in>
+Link: https://patch.msgid.link/179397772915.270716.9671410898445846938@zohomail.in
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ASoC: amd: yc: Add DMI quirk for MSI Alpha 17 C7VF
-(upstream fcea06d4598ed)
+**Backport `b84bc6835a6b` to the checked-out tree,
+`v7.3-rc7-157-g6c59290d62e7d`.** This tree supports the CX11880 codec
+but omits the amplifier setup for the Acer TravelLite TL05-41M. The
+reporter restored both speakers and headphones by raising GPIO bit 1.
+The 12-line patch applies cleanly, and I compiled the patched driver
+object against this checkout. Playback and resume on a laptop running
+the patched kernel remain unverified. [Hardware
+report](https://bugzilla.kernel.org/show_bug.cgi?id=222238)
 
-### Phase 1: Commit message
-- **1.1** Subsystem `ASoC: amd: yc`. Verb "Add". The patch adds a DMI
-  quirk so the internal digital microphone (DMIC) works on the MSI Alpha
-  17 C7VF.
-- **1.2** Tags:
-  - `Closes:` bugzilla.kernel.org #222112, a user-filed report.
-  - Author Zhang Heng (Kylin), with a Signed-off-by.
-  - Applied by Mark Brown, the ASoC maintainer.
-  - `Link:` to patch.msgid.
-  - No Fixes:, Reported-by:, Tested-by: or Cc: stable tags (missing
-    Fixes:/Cc: stable is expected for these candidates).
-- **1.3** Bug: the laptop's internal microphone does not work, because
-  the ACP6x machine driver only binds through a DMI match on this
-  machine. Symptom: no internal mic.
-- **1.4** This is a hardware quirk addition, not a hidden fix.
+### Phase 1 — Commit message
 
-### Phase 2: Diff
-- **2.1** One file, +7/-0, one new entry in the `yc_acp_quirk_table[]`
-  initializer.
-- **2.2** Before: `dmi_first_match()` finds nothing for this machine. If
-  ACPI does not set the driver data either, `acp6x_probe()` returns
-  -ENODEV. After: the entry sets `acp6x_card` as driver data and the
-  card registers.
-- **2.3** Category (h): DMI quirk table entry.
-- **2.4** The change is obviously correct. It is the same shape as the
-  dozens of entries around it, and the same as the sibling "Bravo 15
-  C7VF" entry. It only takes effect when both the board vendor and the
-  product name match. Regression risk is close to zero.
+| Step | Record |
+|---|---|
+| 1.1 | Record: `ALSA: hda/conexant`, action `Add`. The stated intent is
+to enable the analog output amplifier on one laptop. |
+| 1.2 | Record: Four trailers, in order. `Link` to [Bugzilla
+222238](https://bugzilla.kernel.org/show_bug.cgi?id=222238), `Signed-
+off-by` Devajith Jijush `<devajuice@zohomail.in>`, `Link` to the [v2 sub
+mission](https://patch.msgid.link/179397772915.270716.967141089844584693
+8@zohomail.in), and `Signed-off-by` Takashi Iwai `<tiwai@suse.de>`.
+There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-
+by`, or stable `Cc` trailers. |
+| 1.3 | Record: The amplifier stays off at initialization and loses its
+GPIO state when the codec powers down. The internal speakers and 3.5 mm
+output are silent. The jack microphone, USB audio, and Bluetooth audio
+work. The commit names no affected kernel version. |
+| 1.4 | Record: The subject describes an addition, but the body
+identifies a concrete playback failure on hardware the driver already
+recognizes. |
 
-### Phase 3: Git history
-- **3.1** The quirk table and probe logic have been in the tree since
-  v5.x. The neighbouring MSI entries come from c6dce23ec993f (Bravo 15
-  C7VF, v6.8) and 0e60d96616640 (Bravo 15 C7VE, in this tree).
-- **3.2** No Fixes: tag. This is a quirk addition.
-- **3.3** The file sees steady quirk additions, and many are already in
-  7.3.y (b2249e3dd6050, d0cb7a7b2a490, d395e1b62d969, …). The patch is
-  standalone.
-- **3.4** The same author also wrote the sibling quirks 5195b34346115
-  (Crosshair A17), 9080b18ad561a and dfab155ecc7b2. None of them is a
-  prerequisite.
-- **3.5** No dependencies. `git apply --check` of the upstream patch on
-  v7.3.6 succeeds cleanly. The context in the shown diff includes the
-  Crosshair A17 entry, which this tree lacks, but that is outside the
-  3-line patch context.
+### Phase 2 — Diff
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a`: a single v1 posted on 2026-10-16. A b4-ty
-  "applied" reply from the maintainer was found. No NAKs were seen.
-- **4.2** Applied by Mark Brown, the ASoC maintainer.
-- **4.3** The bug is in bugzilla #222112. I did not fetch it
-  (UNVERIFIED), and the verdict does not depend on it.
-- **4.4/4.5** Standalone single patch. No stable-specific discussion was
-  checked.
+| Step | Record |
+|---|---|
+| 2.1 | Record: `sound/hda/codecs/conexant.c`, **+12/−0** across three
+hunks. All changes are driver-local declarations or table entries. No
+function body changes. |
+| 2.2 | Record: Hunk 1 adds the private `CXT_FIXUP_GPIO2` identifier.
+Hunk 2 adds a terminated verb table that writes `0x02` to the GPIO mask,
+direction, and data registers on node `0x01`. Hunk 3 maps subsystem
+`1558:a600` to that table. The affected paths are normal codec
+initialization and resume. |
+| 2.3 | Record: This is a missing board-specific hardware quirk. `0x02`
+enables bit 1, configures it as an output, and drives it high. The
+existing `CXT_FIXUP_GPIO1` uses `0x01` and drives bit 0. |
+| 2.4 | Record: The exact subsystem match and reuse of the existing verb
+mechanism keep regression risk low. The relevant qualification is that
+the three writes supply whole-register values. The report says `0x02`
+alone worked, while the attached working dump records `0x03`, with both
+bits high. The dump corroborates bit 1 being high but does not
+independently isolate it.
+[Report](https://bugzilla.kernel.org/show_bug.cgi?id=222238) · [Hardware
+dump](https://bugzilla.kernel.org/attachment.cgi?id=311384) |
 
-### Phase 5: Semantics
-- **5.1–5.4** `acp6x_probe()` calls
-  `dmi_first_match(yc_acp_quirk_table)` (line 979). If it gets a match,
-  it sets driver data and calls `devm_snd_soc_register_card()`. If not,
-  and ACPI did not provide a card, it returns -ENODEV. This runs once at
-  platform device probe.
-- **5.5** There is no existing "Alpha" entry, so no substring match
-  already covers this machine. The same pattern is used for many other
-  MSI Ryzen 7000-series laptops.
+### Phase 3 — Git history
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The table and probe code are present.
-- **6.2** The patch applies cleanly (verified).
-- **6.3** The quirk is not already here.
+| Step | Record |
+|---|---|
+| 3.1 | Record: Blame dates the neighboring GPIO1 implementation to
+`4a4370442c996` in 2013. Commit `3f8809499bf02` added codec ID
+`0x14f11f86` under its earlier CX8070 name, first present in `v5.3-rc2`.
+Commit `7f4c540e0859e` renamed it CX11880. These establish driver
+history. No commit introducing a TravelLite regression was identified,
+and the reporter says analog output had never worked on this machine
+under Linux. |
+| 3.2 | Record: No `Fixes` target to follow. An ancestry check
+independently confirmed that the codec-ID addition is in local `HEAD`. |
+| 3.3 | Record: Recent file history includes SN6140 resume handling
+(`7b9b202f15448`) and an HP mute-LED quirk (`191fe151eb85f`). The
+candidate uses neither change as a new interface. The submitted patch
+stands alone. |
+| 3.4 | Record: The path-limited author search through the candidate
+found this submission as Devajith Jijush’s only commit under
+`sound/hda/`. Jijush also filed the hardware report. The local
+`MAINTAINERS` file lists signatory Takashi Iwai as a SOUND maintainer. |
+| 3.5 | Record: All required elements exist locally, including the codec
+ID, fixup tables, `HDA_FIXUP_VERBS`, subsystem matcher, and resume
+replay. No prerequisite cherry-pick or source adjustment is needed. |
 
-### Phase 7: Subsystem
-The AMD ACP6x (Yellow Carp/Rembrandt) audio machine driver is a
-peripheral, laptop-specific driver. It is under active maintenance,
-mostly through quirk additions.
+### Phase 4 — Mailing lists and hardware report
 
-### Phase 8: Impact and risk
-- **Affected users:** owners of the MSI Alpha 17 C7VF.
-- **Trigger:** every boot on that laptop.
-- **Failure:** the internal mic does not work at all. That is a
-  functional hardware failure with medium severity.
-- **Benefit:** high for the affected users.
-- **Risk:** essentially zero. The change is a 7-line data-only table
-  entry matched on an exact vendor and product name.
+| Step | Record |
+|---|---|
+| 4.1 | Record: `b4 dig` matched the committed patch by patch ID. It
+found v1 and v2. Iwai asked the author to use the existing verb-table
+pattern and drop the new model string. V2 implements both requests, and
+Iwai accepted it. The retrieved thread contains no outstanding objection
+or stable nomination. [Review of v1](https://lore.kernel.org/linux-
+sound/87h5huowpv.wl-tiwai@suse.de/) · [V2
+reply](https://lore.kernel.org/linux-sound/87ik29yq07.wl-tiwai@suse.de/)
+|
+| 4.2 | Record: The submission went to `linux-sound@vger.kernel.org`,
+copying SOUND maintainers Jaroslav Kysela and Takashi Iwai. The thread
+documents technical feedback from Iwai. |
+| 4.3 | Record: One affected user reported the issue on
+`7.2.15-1-omarchy`. Jack detection and the DAC stream were active during
+silent playback. The reporter says the three `0x02` writes restored both
+outputs immediately and bit 0 alone had no effect. The attachment
+confirms the laptop, codec ID, and PCI subsystem ID. Bugzilla classifies
+the report as P3/normal. [Report and
+comments](https://bugzilla.kernel.org/show_bug.cgi?id=222238) ·
+[Attachment](https://bugzilla.kernel.org/attachment.cgi?id=311384) |
+| 4.4 | Record: V1 and v2 are revisions of one patch. No companion patch
+is required. V1’s author note explicitly distinguishes testing the
+hardware verbs from running a patched kernel. [V1
+submission](https://lore.kernel.org/linux-
+sound/179396062556.127350.15308705935335598574@zohomail.in/) |
+| 4.5 | Record: Stable-archive searches for the model in the subject and
+for the bug number with `conexant` returned no matches. I found no
+stable-specific nomination or objection in those searches. |
 
-### Phase 9: Synthesis
-- **For:** this is a standard hardware quirk (an exception category), it
-  has a user bug report, the maintainer applied it, it applies cleanly,
-  and similar entries are routinely backported to 7.3.y.
-- **Against:** none.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (bugzilla report).
-  3. Important: PASS, under the hardware-quirk exception (a broken mic).
-  4. Small: PASS (+7 lines).
-  5. No new API: PASS.
-  6. Applies: PASS.
+### Phase 5 — Code semantics
+
+| Step | Record |
+|---|---|
+| 5.1 | Record: No function is added or modified. The relevant consumers
+are `cx_probe()`, the HDA fixup parser, and `cx_init()`. |
+| 5.2 | Record: `hda_codec_driver_probe()` invokes the Conexant
+`cx_probe()` callback. For the CX11880, its default branch passes
+`cxt5066_fixups` to `snd_hda_pick_fixup()`. The hardware dump confirms
+that the controller’s PCI subsystem matches the new entry exactly.
+[Local probe](</home/sasha/linux-cve/sound/hda/codecs/conexant.c:1279>)
+|
+| 5.3 | Record: At `HDA_FIXUP_ACT_PROBE`, `__snd_hda_apply_fixup()`
+registers the list with `snd_hda_add_verbs()`. During initialization,
+`cx_init()` calls `snd_hda_gen_init()`, which calls
+`snd_hda_apply_verbs()`. `snd_hda_sequence_write()` sends the verbs in
+order. [Registration](</home/sasha/linux-
+cve/sound/hda/common/auto_parser.c:804>) · [Replay](</home/sasha/linux-
+cve/sound/hda/codecs/generic.c:6013>) |
+| 5.4 | Record: Initial control construction invokes codec
+initialization. On runtime resume, `hda_call_codec_resume()` invokes it
+again because the Conexant driver has no custom resume callback. An
+ordinary PCM open can power up the codec. Users with playback access
+therefore encounter the issue without performing any privileged GPIO
+operation. [Resume](</home/sasha/linux-
+cve/sound/hda/common/codec.c:2888>) · [PCM open](</home/sasha/linux-
+cve/sound/hda/common/controller.c:630>) |
+| 5.5 | Record: `CXT_FIXUP_GPIO1` is the direct local precedent for the
+same three writes. A separate Realtek driver also uses `1558:a600` for a
+Clevo machine. It has its own quirk table and does not consume this
+Conexant entry. [GPIO1 precedent](</home/sasha/linux-
+cve/sound/hda/codecs/conexant.c:925>) · [Realtek
+entry](</home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8250>) |
+
+### Phase 6 — Local applicability
+
+| Step | Record |
+|---|---|
+| 6.1 | Record: `git describe HEAD` returned
+`v7.3-rc7-157-g6c59290d62e7d`. This checkout contains the CX11880 ID and
+the operative quirk table. That table has no TravelLite, `1558:a600`, or
+GPIO2 entry. |
+| 6.2 | Record: `git apply --check --verbose` passed. Two hunks moved by
+line offset only. I applied the upstream diff to an isolated copy of the
+local `HEAD` file and compiled `conexant.o` with Kbuild. The checkout’s
+saved `.config` has this optional codec disabled, so I enabled the
+relevant codec definitions for the isolated object build. |
+| 6.3 | Record: Inspection of the local table and path-limited history
+found no equivalent Conexant fix. The separate Realtek match cannot
+initialize this codec. |
+
+### Phase 7 — Subsystem
+
+| Step | Record |
+|---|---|
+| 7.1 | Record: **PERIPHERAL** by impact scope. This is an ALSA HDA
+codec-driver change gated by a specific subsystem ID. |
+| 7.2 | Record: The latest 20 local `sound/hda/` commits show active
+maintenance, including speaker, microphone, and mute-LED quirks
+alongside HDA core fixes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record |
+|---|---|
+| 8.1 | Record: The demonstrated affected population is TravelLite
+TL05-41M users with the CX11880 and `CONFIG_SND_HDA_CODEC_CONEXANT`
+enabled or loaded. |
+| 8.2 | Record: The failure occurs during ordinary analog playback. The
+reporter also observed that codec power saving discarded a manually
+applied GPIO setting. There is no race or unusual workload prerequisite.
+|
+| 8.3 | Record: **HIGH functional impact on the affected laptop.** Both
+built-in analog playback paths are silent. Microphone capture and
+external USB/Bluetooth audio still work. |
+| 8.4 | Record: **High benefit on the matching hardware, low backport
+risk.** The patch restores a basic device function through an existing
+initialization mechanism. The remaining uncertainty concerns other GPIO
+state on the matching board and end-to-end resume testing. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting rests on the reported before-
+and-after hardware test, verified PCI and codec IDs, the local
+initialization and resume paths, clean application, and a successful
+object build. The limitations are one reporting machine, the `0x02`
+versus `0x03` distinction in its evidence, and no verified patched-
+kernel boot or resume test.
+
+**9.2 Record:** The local stable rules explicitly recognize hardware
+quirks as fixes for real bugs. [Stable kernel rules](</home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:18>)
+
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** The reporter tested the
+hardware operation, the local code confirms registration and replay, and
+the patched object compiles. End-to-end hardware testing remains
+unverified. |
+| Fixes a real user bug | **PASS.** One owner demonstrated loss and
+restoration of both analog outputs. |
+| Important issue | **PASS.** Complete loss of onboard analog playback
+qualifies under the hardware-quirk rule. |
+| Small and contained | **PASS.** Twelve additions in one codec driver.
+|
+| No new feature or API | **PASS.** Private fixup data and a subsystem
+match. V2 removed the proposed model string. |
+| Applies to this tree | **PASS.** The original diff applies and
+compiles without edits. |
+
+**9.3 Record:** The applicable exception is a **hardware workaround in
+an existing driver**.
+
+**9.4 Record:** The loss of both analog outputs and the verified local
+replay path justify carrying this exact patch in the checked-out tree.
 
 ### Verification
-- [Phase 1] Read the upstream commit fcea06d4598ed. Tags are Closes:
-  bugzilla 222112 and the SoBs of Zhang Heng and Mark Brown.
-- [Phase 2] The diff adds one DMI entry to `yc_acp_quirk_table`, +7
-  lines.
-- [Phase 3] `git blame` shows the adjacent MSI entries come from
-  c6dce23ec993f (v6.8) and 0e60d96616640 (in tree). `git log` shows
-  frequent quirk additions to this file in 7.3.y.
-- [Phase 3] 5195b34346115 and cadc502ad7ec4 are not in the tree, and
-  neither is needed.
-- [Phase 4] `b4 dig -c fcea06d4598ed -a` found a single v1 with a b4-ty
-  applied reply.
-- [Phase 5] Read `acp6x_probe()`. The DMI match decides whether the card
-  registers when ACPI does not provide it.
-- [Phase 5] `grep` finds no existing "Alpha" or matching entry in the
-  table.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
-  upstream patch: clean.
-- UNVERIFIED: the contents of bugzilla #222112 (not fetched).
 
-This is a trivial, data-only DMI quirk that makes the internal mic work
-on an existing laptop supported by an existing driver. It falls in the
-hardware-quirk exception and applies cleanly to this tree.
+- **Phase 1.** Located the exact subject with path-limited Git history
+  and read the commit body, author, committer, and all four trailers.
+- **Phase 2.** Checked the patch, `--numstat`, each hunk, and the
+  existing GPIO1 table. Compared the submitted values with both the
+  report and its raw attachment.
+- **Phase 3.** Blamed the enum, verb table, quirk-table neighbors, and
+  codec ID. Traced the ID across the old and new driver paths with `git
+  log -S`, inspected the addition and rename, and checked release and
+  `HEAD` ancestry. Reviewed file history, author history, and related
+  subjects.
+- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mailbox
+  modes. Direct archive fetches and an initial mailbox request failed
+  with HTTP 403/503. A retry retrieved all four submission and review
+  emails. Read the Bugzilla report, comments, and hardware attachment
+  directly. Corrected an initial archive-client configuration error and
+  verified the stable search with a positive control.
+- **Phase 5.** Traced driver binding, subsystem matching, verb
+  registration, initial control construction, generic initialization,
+  sequence writes, PCM power-up, and the PM callback in local source.
+  Checked neighboring GPIO uses and the separate Realtek match.
+- **Phase 6.** Verified `HEAD` and the Makefile version, inspected the
+  checked-out table, searched both driver paths for an equivalent fix,
+  dry-ran the exact patch, compiled the patched source in isolation, and
+  confirmed the resulting ELF object contains the Conexant probe and
+  fixup tables.
+- **Phase 7.** Checked SOUND ownership in `MAINTAINERS`, codec selection
+  in Kconfig and Kbuild, and the latest 20 local HDA commits.
+- **Phase 8.** Cross-checked the reported playback, capture, and power-
+  saving behavior against the attached IDs and local call paths.
+  **Unverified:** physical playback and suspend/resume with the patched
+  local kernel, independent confirmation of `0x02` alone, and behavior
+  on additional machines.
+- **Phase 9.** Compared the verified scope, hardware evidence, and local
+  applicability with `Documentation/process/stable-kernel-rules.rst`.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/hda/codecs/conexant.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 81124d0a0e5aa..4a5a05877ce67 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -535,6 +535,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Bravo 15 C7VF"),
- 		}
+diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
+index 88651a36dd337..5f2b0b55ab6ea 100644
+--- a/sound/hda/codecs/conexant.c
++++ b/sound/hda/codecs/conexant.c
+@@ -289,6 +289,7 @@ enum {
+ 	CXT_FIXUP_HEADPHONE_MIC_PIN,
+ 	CXT_FIXUP_HEADPHONE_MIC,
+ 	CXT_FIXUP_GPIO1,
++	CXT_FIXUP_GPIO2,
+ 	CXT_FIXUP_ASPIRE_DMIC,
+ 	CXT_FIXUP_THINKPAD_ACPI,
+ 	CXT_FIXUP_LENOVO_XPAD_ACPI,
+@@ -1001,6 +1002,15 @@ static const struct hda_fixup cxt_fixups[] = {
+ 			{ }
+ 		},
  	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "Micro-Star International Co., Ltd."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Alpha 17 C7VF"),
-+		}
++	[CXT_FIXUP_GPIO2] = {
++		.type = HDA_FIXUP_VERBS,
++		.v.verbs = (const struct hda_verb[]) {
++			{ 0x01, AC_VERB_SET_GPIO_MASK, 0x02 },
++			{ 0x01, AC_VERB_SET_GPIO_DIRECTION, 0x02 },
++			{ 0x01, AC_VERB_SET_GPIO_DATA, 0x02 },
++			{ }
++		},
 +	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+ 	[CXT_FIXUP_ASPIRE_DMIC] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cxt_fixup_stereo_dmic,
+@@ -1223,6 +1233,8 @@ static const struct hda_quirk cxt5066_fixups[] = {
+ 	SND_PCI_QUIRK(0x14f1, 0x0252, "MBX-Z60MR100", CXT_FIXUP_HP_A_U),
+ 	SND_PCI_QUIRK(0x14f1, 0x0265, "SWS JS201D", CXT_PINCFG_SWS_JS201D),
+ 	SND_PCI_QUIRK(0x152d, 0x0833, "OLPC XO-1.5", CXT_FIXUP_OLPC_XO),
++	SND_PCI_QUIRK(0x1558, 0xa600, "Acer TravelLite TL05-41M",
++		      CXT_FIXUP_GPIO2),
+ 	SND_PCI_QUIRK(0x17aa, 0x20f2, "Lenovo T400", CXT_PINCFG_LENOVO_TP410),
+ 	SND_PCI_QUIRK(0x17aa, 0x215e, "Lenovo T410", CXT_PINCFG_LENOVO_TP410),
+ 	SND_PCI_QUIRK(0x17aa, 0x215f, "Lenovo T510", CXT_PINCFG_LENOVO_TP410),
 -- 
 2.53.0
 
