@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C09606A6B9
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:57:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA18A606A692
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CFOrCVXa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hnn6zFkS
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=V6bEsf9V;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfh614Ds
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 366E76058E;
-	Mon, 21 Dec 2026 18:57:41 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 366E76058E
+	by alsa0.perex.cz (Postfix) with ESMTPS id F000360770;
+	Mon, 21 Dec 2026 18:57:58 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz F000360770
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875871;
-	bh=GzqOVCxKYYFmFUFrzS+AGnziSMsed6JRf8pHBw72p3c=;
+	s=default; t=1797875889;
+	bh=e9YK9OMd69/XCt4CVokqnpeaiDbLUnLA2asR29mpCbE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=CFOrCVXaZbmAOm7Cns/jGwrVvJk+WbNCZ9iKTPZxuF3NiGx5SYhOeZskB+F40NgfT
-	 aUz/H6alXFNi0+nXsQKhmf9nk3xCUQLD/KHYMf8AUKWvGiYko+CFCz7MLGJ2M/LKJs
-	 SNoM2rG9rmcpKix6brx7H8StzEsU2T/6MNTe/V30=
+	b=V6bEsf9VYYzHzqL/FBwD+nMYVsyft5IrfujiFgsEUsB8gfPIsDOTIhUrhFmtnsuql
+	 WSvQv0p2MbJ0u3aamC6Y1xyMkMS9N9Lr0SDty4HFYw2YsTqyOIUpEKwNL/b2jC1jux
+	 Pm3OYN5XKVcy4vXHKHuhroI+n3SgbuDc1SyZlT8Q=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DFE41F89C13; Mon, 21 Dec 2026 18:44:06 +0100 (CET)
+	id F0ED1F89C3C; Mon, 21 Dec 2026 18:44:14 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id BA4EBF89C1A;
-	Mon, 21 Dec 2026 18:44:06 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 5E884F89C3B;
+	Mon, 21 Dec 2026 18:44:14 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B0DE2F89C0F; Mon, 21 Dec 2026 18:44:01 +0100 (CET)
+	id 1F078F89C1F; Mon, 21 Dec 2026 18:44:08 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,67 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875040;
-	b=GZvJIFl7C1xUew4Y2BdhBsTfHgtDgt8UZR7TkXShfGrg4NXE0eVC6+7EgqsXQrVeTgZM
-	 HuvyQrAPTmNgbdxUU9w+c3b8EGpZ28FqxM9FIxmVZAKGFlEOpUqJ+akmgXeGeTu6dDth4
-	 eub+aWR5+7eWTTpXP0fjXuUAeHRleeA75VhOJNZH9kqzWdT8TfDCISlQiIJ9jnU0kv0gU
-	 yv/tBkaTpDswKOKsh22ElRx8FfPDM4xz+XtmICHGmIAai5CFYyL6b7RHbPgg0796KPGnY
-	 jm5EH38Psz+zWD1HUtHV80k+ab2N++YWoJR9IJmS/VE34FNO8ICUqR3Ip2bX67xDdCg==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875045;
+	b=MV7M2xyeGsXiVhzYXfZZCFtasBa0XwzqJn57XtepK/gXVzCmB0LVtRrsQyXNODNzObPl
+	 SZynA8ATmclanEp4aOPjdOstvmHqvPXY77VFSYPDU3hHqd/+hxapLNuIzJkhSsevJA4Cw
+	 8U6dFEaQnicYZmscCQvU+x/sXJdsuk8UlhR2WSror7UtaWpQ08MttcIDcihUgjBcUvjdH
+	 zpmNLxrTL/kmfUip4G+ivyEerDoOQhk0GGIsthbNh/iHeBZWLkRAUov3/OnbOcX0aGiW/
+	 ZohNwtUnkg1P8GpWmJDyvjjrj+j/UXTOSQVUMmNP9HvzAzR0S1XZmb2KMAHY7gJ8QmA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875040;
+	c=relaxed/simple; t=1797875045;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=GzqOVCxKYYFmFUFrzS+AGnziSMsed6JRf8pHBw72p3c=;
-	b=iyH8IfKPpN+EmD3Q+wVPD5DSEBk0t1RoLay1eUNSwQtRyDRH6dxKsCh5RrZzcGl1lUFM
-	 5tQmFVt/FQZbw+5hA/+vPIQuTLpSbu9mQrgZt416sSuUL4iA87+CNzzdKup9Q29LE3WsQ
-	 T9CAPq0Y6Xj7lHNKkeIAX8XhrR24ji4TcMLusGMao4glrp+87GVhnqvdh4OdUzWpZAGhQ
-	 Syoci564sZJ1t8yaEaXvldt1MjDrOngfZP4gjymdcFD1Edi1e4Ee0opa7ok2bw7z44yDs
-	 00CSZDcX1pFnOEgtlftwp39gfluA+uSWJ6b547qPps4O4fHXCiav2++tyuu6n03tQNg==
+	bh=e9YK9OMd69/XCt4CVokqnpeaiDbLUnLA2asR29mpCbE=;
+	b=jEOgLJ6vcXFFKZPEDEYaNQkpricGm0YOzvHtSNjty+nrywuZJT4Ll85r8LG3vDfzsPZI
+	 18hZO0Urr0IDnE+75ToC59MYrZZbI+pcAjPbvDCkM/5wDeOxYLR7H45TkS0MIHrvxzmLh
+	 R5bD91gYkADUXNc1Ix0kPQbGy43yvBA3iTe89lu3Zo5RY/Op6SYmiaL+Vedcn70VRfWbx
+	 9UXQ4K7eF1YEWGyetCQUqb4HjzGp2WBNw9ovA3Etvr4PhLoTtmDrUhpWexrTD4cZSeLUZ
+	 KOGQX0Jumne6wuH2fULYT9REpDM7mdgjr81HDtk+fRxTlEVmrDFwHmdVXA+cxTupdIg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Hnn6zFkS;
+ header.s=k20260515 header.b=Tfh614Ds;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 97F98F89BF6
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:43:58 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 97F98F89BF6
+	by alsa1.perex.cz (Postfix) with ESMTPS id 74347F806C6
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:44:04 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 74347F806C6
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Hnn6zFkS
+ header.s=k20260515 header.b=Tfh614Ds
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 16D1B45845;
-	Mon, 21 Dec 2026 17:43:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0565A1F00AC4;
-	Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4120742EAD;
+	Mon, 21 Dec 2026 17:44:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F09C51F000D9;
+	Mon, 21 Dec 2026 17:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875037;
-	bh=NUaf2fJSdrKBexyDSHqk4tUxStxD9MR8vlAEGLK2b2A=;
+	s=k20260515; t=1797875043;
+	bh=8Q4Mo8oLD1j3D/wdiFjh+HZ1gUyJ4PalopegyQWuPbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hnn6zFkSX18g565uoAEVOn7XxxcNdP8VOPraPmFMinBuny8JZFi4TFk0h0RMW75IQ
-	 vH33br+qlH+EnFeUGbSg0pJR94EOvtvfFQ0EoC/yGGIPp0SjjbQMEi2j8xxKJTHeSQ
-	 Oxi53KVAExdgyUeQXTZFFTYwd/w7zW7BSJv08qbQiAcg3RqpnRsDbvtnNFUfrWdRCZ
-	 CR5Rlia6MsEMk4HN9+4DSYpbGRZU6tNG09YiSWQXui3IodlH67FjkouUKUx8NOjwWA
-	 tgYRpzUMfdhmhaUqZoHR+scMXGuArU1iOgSieLDfRUJUZw+i12X+e+0xPaGkoVJP+O
-	 kk+KNcRtMlfuw==
+	b=Tfh614DsOUWTjBKT3kR3CVM/hQu6KZW7+NDejg9GtSyw1FrtUSZZFFDGt7M6PKVaX
+	 n1rXQ7C5LscmtZdMaKoZIca6+cDuqrGDnUdTkeeWvCgX0g7kyTOSCihGH8qG9rq160
+	 yDb40N49y4Q7zHLbnDyJYCP9WCxsqzSm2UXIcEY8RRuOuGWgRVku2SY5AJ7lkVFJB2
+	 96CpXS8LQpGxs+Plhjsm+tVCCAKI3INgooB9O2HlZDgiz6BISy9qVLUnNCNcnsCWyt
+	 A2KOHYJiybuLPiOx4wBRIy1BygxTdq9QBFimJtHQCGg+tRF3SzgpMet3QHuko5QwKF
+	 XoicHMJEZs7mQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for HP
- OmniBook 7 14-hg0xxx
-Date: Mon, 21 Dec 2026 12:05:20 -0500
-Message-ID: <20261221171316.1184659-1005-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: rt1011: Free the bq/drc
+ coefficient arrays on component remove
+Date: Mon, 21 Dec 2026 12:05:23 -0500
+Message-ID: <20261221171316.1184659-1008-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,9 +108,10 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: NPWU7IASXKLN3MXI3IJFMV2Q7IKVCTUN
-X-Message-ID-Hash: NPWU7IASXKLN3MXI3IJFMV2Q7IKVCTUN
+Message-ID-Hash: O4VNWMDUQCEZZHWKFWA6LLQDHZ6NKAOV
+X-Message-ID-Hash: O4VNWMDUQCEZZHWKFWA6LLQDHZ6NKAOV
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/NPWU7IASXKLN3MXI3IJFMV2Q7IKVCTUN/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/O4VNWMDUQCEZZHWKFWA6LLQDHZ6NKAOV/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,246 +131,374 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 85ef6509bfc1eb41743ea333bf6854b2eed2f9be ]
+[ Upstream commit 48f1dfbfe4e5f314ddc3e7cbe13f0bb60a1b4f7f ]
 
-The HP OmniBook 7 14-hg0xxx (SSID 103C8F07) uses two CS35L41
-amplifiers connected via I2C. The left speaker works, but the right
-speaker is silent because the cs35l41-hda driver fails to probe with
--EINVAL:
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. The
+bq_drc_params arrays allocated in the component probe with
+devm_kcalloc(component->dev, ...) therefore leak on every card
+bind/unbind cycle.
 
-  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: Failed property cirrus,dev-index: -22
-  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: error -EINVAL: Platform not supported
-  cs35l41-hda i2c-CSC3551:00-cs35l41-hda.0: probe with driver cs35l41-hda failed with error -22
+Allocate the arrays with kcalloc() and free them in the component
+remove callback.
 
-Add the missing SSID entry to the CS35L41 configuration and property
-tables, using the generic DSD configuration and the same parameters as
-other HP laptops (e.g. 103C8CDE). This allows both amplifiers to probe
-and restores the right speaker.
-
-Tested on HP OmniBook 7 14-hg0xxx (SSID 103C8F07).
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222124
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261016130219.690074-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-20-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Verdict for 7.3.6: YES
+**Backport `48f1dfbfe4e5` to the checked-out v7.3.6 tree.** Each
+completed RT1011 card bind/unbind cycle leaves six allocations attached
+to the codec’s I²C device. On a 64-bit build, that retains 5,160 bytes
+per codec per cycle, before allocator overhead. The patch applies
+cleanly, the patched driver object compiles, and an isolated test of the
+patched callbacks passed both normal teardown and every allocation-
+failure case. RT1011 hardware testing remains unverified.
 
-This adds a quirk-table entry so a specific laptop's second speaker
-amplifier can probe. That falls under the stable exception for hardware
-quirks and IDs. Two cautions for the backport: it does not apply cleanly
-here, and a later upstream commit corrects one value in the line it
-adds.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject.** Subsystem "ALSA: hda: cs35l41". Verb "Add support".
-  It enables a machine whose firmware lookup data (SSID) is missing from
-  the driver's tables. **Record:** quirk/ID addition for HP OmniBook 7
-  14-hg0xxx (SSID 103C8F07).
-- **1.2 Tags.**
-  - Closes: bugzilla.kernel.org #222124
-  - Signed-off-by: Zhang Heng (author) and Takashi Iwai (sound
-    maintainer)
-  - Link: patch.msgid.link/20261016130219.690074-1-zhangheng@kylinos.cn
-  - None of Fixes:, Reported-by:, Tested-by: tags, Reviewed-by: or Cc:
-    stable. The body does say "Tested on HP OmniBook 7 14-hg0xxx".
-  - **Record:** a user-filed bugzilla, author-tested on the real
-    hardware, applied by the maintainer.
-- **1.3 Body.** The right speaker is silent because cs35l41-hda fails to
-  probe. The log shows "Failed property cirrus,dev-index: -22", then
-  "Platform not supported", then "probe ... failed with error -22". The
-  fix adds the SSID to the config table and the property table using
-  `generic_dsd_config`, with the same parameters as 103C8CDE.
-  **Record:** the laptop's ACPI `_DSD` lacks usable CS35L41 properties,
-  so without an override entry one amplifier never probes and half the
-  speakers produce no sound.
-- **1.4 Hidden fix?** Not hidden. This is an explicit hardware-
-  enablement quirk for broken firmware. **Record:** hardware quirk /
-  workaround category.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `ASoC: codecs: rt1011`. Action verb `Free`. The stated
+intent is to release the BQ/DRC coefficient arrays when the component is
+removed. |
+| 1.2 | The complete trailers are `Signed-off-by: Chancel Liu
+<chancel.liu@nxp.com>`, the `Link:` to the submission, and `Signed-off-
+by: Mark Brown <broonie@kernel.org>`. There are no reporter, tester,
+reviewer, acknowledgment, `Fixes:`, or stable Cc trailers. [Patch submis
+sion](https://patch.msgid.link/20260923061305.4041197-20-
+chancel.liu@oss.nxp.com) |
+| 1.3 | The author describes a lifetime mismatch. The component
+allocates a fresh set on every card bind, while the I²C device owns the
+allocations and may remain bound across many card lifetimes. The
+reported symptom is accumulating kernel memory. The message gives no
+crash trace, affected version, or measured field impact. |
+| 1.4 | This is an explicit resource-leak fix. The diff also fixes
+partial-allocation cleanup when component probe fails. |
 
-### Phase 2: Diff
-- **2.1 Scope.** One file, +2 lines: one row in `cs35l41_config_table[]`
-  and one in `cs35l41_prop_model_table[]`. No code change. **Record:**
-  single-file data-only change.
-- **2.2 Flow.**
-  - Before: for SSID 103C8F07, `cs35l41_add_dsd_properties()` finds no
-    row and returns -ENOENT. The driver then falls back to
-    `cs35l41_hda_parse_acpi()`, which fails at "cirrus,dev-index"
-    (cs35l41_hda.c:1814/1906/1938).
-  - After: the lookup finds the row, `generic_dsd_config()` fills
-    `hw_cfg` from the table, and probe succeeds.
-  - The new row is only used when the SSID matches.
-  - **Record:** affects only probe on this one SSID.
-- **2.3 Mechanism.** **Record:** category h (hardware workaround / quirk
-  table entry).
-- **2.4 Quality.** The parameters are identical to existing HP 2-amp
-  INTERNAL-boost entries. No other machine can be affected because
-  matching is an exact `strcasecmp` on the SSID. **Record:** obviously
-  correct, essentially zero regression risk.
-  - One caveat: Cirrus later corrected this row's boost peak from 3900
-    to 4000 mA (mainline 2aa774d278af7, see 3.3).
+### Phase 2 — Diff
 
-### Phase 3: Git history
-- **3.1 Blame.** The `generic_dsd_config` / override infrastructure is
-  long established and present in this tree. The Realtek codec quirk for
-  this machine, `SND_PCI_QUIRK(0x103c, 0x8f07, "HP Agusta G7KX",
-  ALC287_FIXUP_CS35L41_I2C_2)` at
-  `sound/hda/codecs/realtek/alc269.c:7926`, came from 8dbbd39d0605b9
-  (2026-03-30) and is in 7.3.6. **Record:** 7.3.6 already routes this
-  laptop to cs35l41 but lacks the property override, so the bug is live
-  here.
-- **3.2 Fixes: tag.** Not applicable: there is none.
-- **3.3 Related history.** In mainline, before this commit, the file got
-  7cd9f9f4e1f5f, 12455e2b8c3ae and e72cc359a603d (which adds 103C8E60).
-  After it came fd86c06ad6147, e0f6c0c60adc7, and 2aa774d278af7
-  ("Correct Boost values for several laptops with overridden ACPI").
-  That last one changes 103C8F07's peak from 3900 to 4000 and also
-  touches 103C8CDD/8CDE/8E60. None of these are in 7.3.6. **Record:**
-  standalone; there is one follow-up correction worth noting.
-- **3.4 Author.** Zhang Heng (Kylin) is an occasional HDA quirk
-  contributor. The patch was applied by the subsystem maintainer.
-- **3.5 Dependencies.** Nothing is needed functionally. The diff context
-  includes the 103C8E60 line, which does not exist in 7.3.6. **Record:**
-  no functional prerequisites; context conflict only.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/soc/codecs/rt1011.c`, with 23 insertions and 7
+deletions. Only `rt1011_probe()` and `rt1011_remove()` change. |
+| 2.2 | **Probe success:** Both allocation levels move from
+`devm_kcalloc()` to `kcalloc()`, preserving dimensions, zero
+initialization, and `GFP_KERNEL`. **Probe failure:** Failure of the
+outer allocation still returns `-ENOMEM`. Failure at child `i` now frees
+children `0` through `i-1`, frees the outer array, clears the pointer,
+and returns `-ENOMEM`. **Remove:** After canceling calibration work and
+resetting the codec, the callback frees all five children and the outer
+array, then clears the pointer. |
+| 2.3 | ASoC invokes the codec’s probe during card binding. The old
+remove callback left the allocations in I²C devres, and the next probe
+overwrote the driver’s pointer. Device-driver detach eventually releases
+that devres. Physical unplug is therefore unnecessary to reclaim it, but
+card unbind alone does not reclaim it. [Local codec
+callbacks](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2046) ·
+[Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 2.4 | The unwind bounds match the number of successful allocations.
+ASoC requires the driver to unwind its own failed probe because it calls
+the component remove callback only after successful probe. On normal
+teardown, ASoC synchronously disconnects ALSA users before removing
+components. Those two ordering checks support the new free sites.
+[Component probe and unwind](/home/sasha/linux-cve/sound/soc/soc-
+core.c:1425) · [Card teardown](/home/sasha/linux-cve/sound/soc/soc-
+core.c:1944) |
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a`: one revision only (v1, 2026-10-16). Takashi Iwai
-  replied "Applied to for-next branch now." There were no objections,
-  NAKs or stable discussion.
-- **4.2** The patch went to linux-sound and was applied by the
-  maintainer.
-- **4.3** I did not fetch the bugzilla page; its contents are
-  UNVERIFIED. A lore search for 103C8F07 found linux-firmware 20260410
-  update mails that mention the SSID, so DSP firmware for this machine
-  appears to be distributed. Only the subject matched; I did not open
-  those mails.
-- **4.4** The boost-correction thread: Stefan Binding (Cirrus) posted it
-  and Takashi applied it, with no stable tag.
-- **4.5** No stable-list discussion found.
+### Phase 3 — Git history
 
-### Phase 5: Code semantics
-- **5.1** No functions change; two static tables are extended.
-- **5.2** Lookup happens in `cs35l41_add_dsd_properties()`, called from
-  the cs35l41 HDA probe path (cs35l41_hda.c:1938). It runs once per
-  amplifier at device probe.
-- **5.3** `generic_dsd_config()` matches the SSID, checks the ACPI
-  companion, adds GPIO mappings if `_DSD` is absent, and fills `hw_cfg`.
-- **5.4** Reached at boot or module load on this laptop. No userspace
-  trigger is needed: it is always hit on this machine.
-- **5.5** Dozens of identical HP and ASUS rows exist. This is the
-  standard pattern, and such rows have routinely gone to stable.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both managed allocations and the original
+remove callback to `d6e65bb7ff0d`, “ASoC: rt1011: Add RT1011 amplifier
+driver.” Ancestry checks place it first in the v5.3 release cycle and
+confirm it is an ancestor of local `HEAD`. |
+| 3.2 | There is no `Fixes:` target. Independently inspecting
+`d6e65bb7ff0d` confirmed that the original driver already had the
+lifetime mismatch. |
+| 3.3 | The last 20 local file changes include resume error handling,
+I²C IDs, DAPM changes, and mixer-control changes. The allocations and
+remove callback still blame to the original driver. The candidate
+belonged to a codec-wide series. |
+| 3.4 | Chancel Liu is an established ASoC contributor. The scoped
+author history includes FSL card, SAI, and codec work, as well as
+neighboring lifetime fixes. Local `MAINTAINERS` names Oder Chiou for
+Realtek audio codecs and Mark Brown and Liam Girdwood for ASoC. [Realtek
+entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
+entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 | No prerequisite was identified. The patch uses existing
+allocator APIs and driver fields. The neighboring series commits modify
+other codec drivers, and the RT1011 patch builds here by itself. |
 
-### Phase 6: This tree (v7.3.6)
-- **6.1** The file and infrastructure exist. 103C8F07 is absent from
-  both tables, and the Realtek-side quirk is present, so the bug is
-  present here.
-- **6.2** `git apply --check` fails on context. `patch -F3` succeeds but
-  drops the rows at arbitrary positions (after 104312AF and after
-  10431EE2). That works, because lookup is a linear search over the
-  whole table, but it is sloppy. **Record:** trivial manual backport:
-  insert both rows directly after 103C8CDE.
-- **6.3** No earlier fix for this SSID exists in the tree.
+### Phase 4 — Mailing list
 
-### Phase 7: Subsystem
-- **7.1** HDA side-codec driver for CS35L41 amplifiers on specific
-  laptops. **Record:** PERIPHERAL, limited to one hardware model.
-- **7.2** The tables are very actively extended, with frequent SSID
-  additions.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched v2, patch 19/21. `b4 dig -a` found v1 and v2.
+Both submissions and the commit have the same patch ID, `2d2def003c48`;
+the RT1011 subject gained the `codecs:` prefix. Mark Brown acknowledged
+applying the series upstream. I found no RT1011-specific objection,
+later revision, or stable nomination in the retrieved discussion. [v1](h
+ttps://patch.msgid.link/20260921104640.1941554-20-
+chancel.liu@oss.nxp.com) · [v2](https://patch.msgid.link/20260923061305.
+4041197-20-chancel.liu@oss.nxp.com) · [Maintainer
+reply](https://lore.kernel.org/linux-
+sound/179016644123.322763.10859857651424691180.b4-ty@b4/) |
+| 4.2 | `b4 dig -w` confirmed that Brown, Girdwood, Chiou, the Linux
+sound list, and LKML received the patch. Brown’s sign-off and reply
+establish maintainer handling. The record contains no individual
+`Reviewed-by:` for RT1011. |
+| 4.3 | The author explicitly says this series came from code
+inspection. Hardware confirmation concerned the related WM8962 rebind
+problem. I found no RT1011 hardware test, affected-user count, or
+independent RT1011 bug report. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.4 | The cover letter and diffs show per-codec fixes. For example,
+patches 18 and 20 address RT5677 SPI and RT5645 respectively. Neither
+supplies code used by patch 19. |
+| 4.5 | The stable-list-specific archive query returned no matching
+discussion. Direct web access was restricted, so a stable-specific
+nomination or objection elsewhere remains unverified. This did not
+affect the technical assessment. |
 
-### Phase 8: Impact and risk
-- **8.1** Affects owners of the HP OmniBook 7 14-hg0xxx only.
-- **8.2** Triggers on every boot on that machine.
-- **8.3** Failure mode: one internal speaker is permanently silent.
-  **Record:** MEDIUM; a functional hardware defect, not a crash.
-- **8.4** Benefit: restores audio on a shipping laptop. Risk: about
-  zero, since it is a data-only row matched by an exact SSID.
-  **Record:** favourable.
-  - The boost peak this patch sets (3900 mA) is lower than the 4000 mA
-    Cirrus later declared correct. I have not verified what practical
-    effect a 100 mA lower peak limit has.
+### Phase 5 — Code semantics
 
-### Phase 9: Synthesis
-- **For:**
-  - Standard hardware-quirk exception.
-  - Tested on the real hardware and applied by the maintainer.
-  - 2 data lines, and the bug is live in 7.3.6.
-- **Against:**
-  - Needs a trivial context adjustment.
-  - The boost value was later revised by 2aa774d278af7. If 2aa774d278af7
-    is also considered, its 103C8F07 hunk would need adapting for 7.3.y
-    (it also changes 103C8E60, which is absent here).
-- **Stable rules:**
+| Step | Record: |
+|---|---|
+| 5.1 | The changed functions are the component callbacks
+`rt1011_probe()` and `rt1011_remove()`. The I²C probe is a separate
+function. [Callback registration](/home/sasha/linux-
+cve/sound/soc/codecs/rt1011.c:2154) |
+| 5.2 | `snd_soc_component_probe()` and `snd_soc_component_remove()`
+dispatch the registered callbacks. ASoC reaches these through its link-
+component or auxiliary-component lifecycle. For RT1011, the local Intel
+SOF machine code provides a concrete DAI-link user. [Callback
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) · [RT1011
+DAI link](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_realtek_common.c:258) |
+| 5.3 | Probe gets the codec’s private data, schedules calibration, and
+allocates the arrays. Remove synchronously cancels that work and calls
+`rt1011_reset()`. The coefficient mixer get/put callbacks access the
+arrays. Inspection found no coefficient-array access in the calibration
+worker. [Mixer callbacks](/home/sasha/linux-
+cve/sound/soc/codecs/rt1011.c:1109) · [Calibration
+worker](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2366) |
+| 5.4 | The SOF machine driver registers the card against its platform
+device. Releasing that registration unbinds the card and removes its
+components. Separately, `rt1011_i2c_probe()` registers the codec against
+`&i2c->dev`. This establishes how an administrative machine-driver
+rebind can repeat component probe while the same codec device remains
+bound. [Machine card registration](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_rt5682.c:793) · [Card
+release](/home/sasha/linux-cve/sound/soc/soc-core.c:2203) · [Codec
+registration](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2457) |
+| 5.5 | The local RT5645 driver likewise allocates EQ data with
+`devm_kcalloc(component->dev, ...)`. The independent sibling fix is
+`6e7f4c5b30a3`. |
 
-| # | Criterion | Result |
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+Makefile agrees. Both managed allocations and the missing component
+cleanup are present in this checkout. [Local probe and
+remove](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2056) |
+| 6.2 | `git apply --check --index` passed for the upstream diff.
+Comparing its parent with local `HEAD` found differences in resume and
+DAI-format handling, outside the two callbacks. The patched local source
+compiled to `rt1011.o` without an adjustment. |
+| 6.3 | File history, a path-limited commit-message search, and
+inspection of current probe/remove found no equivalent local fix. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL.** This is the Realtek RT1011 ASoC amplifier
+driver. Its Kconfig entry depends on I²C. The impact is specific to
+cards using this codec. [Kconfig](/home/sasha/linux-
+cve/sound/soc/codecs/Kconfig:1775) |
+| 7.2 | The codec subsystem is active. The last 20 local
+`sound/soc/codecs` commits include power-management, control, and clock
+fixes. Blame establishes the much longer history of these particular
+RT1011 allocations. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems have an RT1011 component bound to an ASoC card.
+The leak scales per codec instance. |
+| 8.2 | Each completed card bind/unbind with the codec’s I²C driver
+still bound retains one allocation set. A failed probe can also retain a
+partial set. The verified manual driver bind/unbind interfaces are
+owner-write-only (`0200`). No ordinary unprivileged trigger or field
+frequency was established. [Driver-core attributes](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 | **MEDIUM.** The verified failure is cumulative kernel-memory
+retention. Five arrays × 128 entries × 8 bytes, plus five 8-byte
+pointers, gives **5,160 requested bytes per codec per completed cycle**
+on 64-bit. No crash, OOM, or corruption was reported for RT1011.
+[Coefficient layout and mode count](/home/sasha/linux-
+cve/sound/soc/codecs/rt1011.h:664) |
+| 8.4 | **Moderate benefit, low regression risk.** The fix eliminates
+repeatable memory growth and handles failed probes. Allocation sizes,
+control interfaces, and register-reset ordering are preserved. Both the
+successful and partial-allocation cleanup paths passed isolated testing.
+|
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** confirmed local leak, correct ownership boundary,
+complete unwind, clean application, successful object build, and passing
+callback tests. **Against:** modest loss per cycle and a hardware-
+specific trigger. **Unresolved:** RT1011 hardware validation, rebind
+frequency in deployed systems, and affected-user count. |
+| 9.2 | The six requested criteria are assessed below. |
+| 9.3 | No exception category is needed. This is a functional resource-
+leak fix. |
+| 9.4 | The deterministic leak and low-risk, independently applicable
+fix justify backporting to this checkout. |
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS (tested on the hardware) |
-| 2 | Real bug | PASS (bugzilla #222124, right speaker dead) |
-| 3 | Important | PASS (falls under the quirk exception: hardware non-
-functional) |
-| 4 | Small | PASS (+2 lines) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS with a trivial context fix |
-
-- **Exception category:** hardware quirk / workaround.
+| 1. Obviously correct and tested | PASS | Ownership and teardown order
+checked. Patched object compiled. Isolated callback tests covered
+success and all six allocation-failure positions. Hardware testing
+remains unverified. |
+| 2. Fixes a real bug | PASS | The old component remove leaves all six
+allocations owned by the still-bound I²C device. |
+| 3. Important issue | PASS | Repeated card lifecycles cumulatively
+retain kernel memory for the remaining I²C binding lifetime. |
+| 4. Small and contained | PASS | One file, two callbacks, +23/−7. |
+| 5. No new feature or API | PASS | Only allocation ownership, failure
+unwind, and teardown change. |
+| 6. Applies to the local tree | PASS | Exact upstream patch passed the
+indexed apply check and compiled against v7.3.6. |
 
 ### Verification
-- [Phase 6] `git describe HEAD` gives v7.3.6; Makefile is 7.3.6.
-- [Phase 6] `grep` found no 103C8F07 and no 103C8E60 in the local file;
-  103C8CDE is at lines 87 and 513.
-- [Phase 3] `git blame` on `alc269.c:7926`: the 0x8f07 CS35L41_I2C_2
-  quirk is from 8dbbd39d0605b9, an ancestor of HEAD.
-- [Phase 3] `git merge-base --is-ancestor`: none of 7cd9f9f4e1f5f,
-  12455e2b8c3ae, e72cc359a603d, fd86c06ad6147, e0f6c0c60adc7 or
-  2aa774d278af7 is in the tree.
-- [Phase 3] `git show 2aa774d278af7`: changes 103C8F07 from 3900 to 4000
-  mA. No stable tag. It is in next-20261119.
-- [Phase 3] Upstream commit 85ef6509bfc1e, first in next-20261019.
-- [Phase 2/5] Read `cs35l41_add_dsd_properties()` and
-  `generic_dsd_config()`: exact SSID `strcasecmp` match with a linear
-  scan, and the fallback to `cs35l41_hda_parse_acpi()` that gives the
-  "cirrus,dev-index" error.
-- [Phase 6] `git apply --check` fails at line 86. `patch -F3` dry run on
-  a copy succeeds, but the rows land in wrong positions.
-- [Phase 4] `b4 dig -a`: single v1. The thread mbox has only Takashi's
-  "Applied to for-next" reply.
-- [Phase 4] `b4 dig` on 2aa774d278af7: Cirrus author, applied by
-  Takashi, no stable discussion.
-- [Phase 4] `lei` search for 103C8F07: only these patches plus linux-
-  firmware 20260410 mails (subject match only, not opened).
-- UNVERIFIED: the bugzilla #222124 contents; the practical audio effect
-  of a 3900 vs 4000 mA boost peak.
+
+- **Phase 1.** Checked the repository root, local Makefile, and `git
+  describe HEAD`. The matching project directory had no memory index. A
+  file-scoped subject search located the upstream commit on
+  `origin/master`; `git show` verified the author, committer, body, and
+  complete trailers.
+- **Phase 2.** Inspected the full diff, `--numstat`, the coefficient
+  types and enum, and ASoC’s `probed` flag. Verified the allocation
+  counts, unwind bounds, callback ordering, and when component controls
+  become available.
+- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
+  and checked ancestry against `HEAD`, v5.2, v5.3-rc1, and v5.3.
+  Reviewed path-limited driver history, function/subject searches,
+  author history, neighboring commits, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the 28-message v2 mailbox, fetched v1 and the earlier related cover
+  letter, and compared v1, v2, and upstream patch IDs. Direct web
+  fetches failed and some `b4` thread lookups returned HTTP 503. The
+  matching patch, cover letter, recipient list, and maintainer reply
+  were recovered. A stable-specific `b4` query, retried after
+  initializing its configuration, returned HTTP 404. Archive
+  completeness remains unverified.
+- **Phase 5.** Traced the component registration, ASoC bind/unbind
+  dispatch, machine-driver registration, coefficient accesses,
+  calibration worker, and sibling allocation patterns. Confirmed that
+  `snd_card_disconnect_sync()` waits for open ALSA files before
+  component removal. [ALSA disconnect semantics](/home/sasha/linux-
+  cve/sound/core/init.c:580)
+- **Phase 6.** Compared the upstream parent with local `HEAD`, checked
+  ancestry and local history, and ran `git apply --check --index`.
+  Applied the diff to a temporary copy of the local source and built the
+  64-bit object against this checkout. `nm` confirmed both patched
+  callbacks were compiled. The tracked driver source remained unchanged.
+- **Phase 7.** Checked RT1011 Kconfig and Makefile selection, the SOF
+  board integration, and the 20 most recent local codec-subsystem
+  commits.
+- **Phase 8.** Checked driver-core bind/unbind permissions and devres
+  release. Ran the extracted patched callbacks in a userspace harness
+  with allocator, workqueue, and hardware operations stubbed. With
+  address and undefined-behavior sanitizers enabled, **32 normal cycles
+  and 192 injected allocation failures passed**. Each teardown or failed
+  probe left zero outstanding allocations and a cleared pointer. This
+  verifies allocation bookkeeping; physical codec behavior was outside
+  the test.
+- **Phase 9.** Compared the findings with the checkout’s stable rules
+  and verified that the candidate is in the Torvalds `origin/master`
+  history. The recommendation rests on the local code, applicability,
+  and tests. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
 **YES**
 
- sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/codecs/rt1011.c | 30 +++++++++++++++++++++++-------
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-index 5c390ffbe74c9..c50c7e6895336 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-@@ -86,6 +86,7 @@ static const struct cs35l41_config cs35l41_config_table[] = {
- 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
- 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
- 	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
-+	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
- 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
- 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
- 	{ "10431463", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
-@@ -543,6 +544,7 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
- 	{ "CSC3551", "103C8CDD", generic_dsd_config },
- 	{ "CSC3551", "103C8CDE", generic_dsd_config },
- 	{ "CSC3551", "103C8E60", generic_dsd_config },
-+	{ "CSC3551", "103C8F07", generic_dsd_config },
- 	{ "CSC3551", "104312AF", generic_dsd_config },
- 	{ "CSC3551", "10431433", generic_dsd_config },
- 	{ "CSC3551", "10431463", generic_dsd_config },
+diff --git a/sound/soc/codecs/rt1011.c b/sound/soc/codecs/rt1011.c
+index 6e783c3d14aec..fe284d4d9e8e8 100644
+--- a/sound/soc/codecs/rt1011.c
++++ b/sound/soc/codecs/rt1011.c
+@@ -2053,29 +2053,45 @@ static int rt1011_probe(struct snd_soc_component *component)
+ 	schedule_work(&rt1011->cali_work);
+ 
+ 	rt1011->i2s_ref = 0;
+-	rt1011->bq_drc_params = devm_kcalloc(component->dev,
+-		RT1011_ADVMODE_NUM, sizeof(struct rt1011_bq_drc_params *),
+-		GFP_KERNEL);
++	rt1011->bq_drc_params = kcalloc(RT1011_ADVMODE_NUM,
++					sizeof(struct rt1011_bq_drc_params *),
++					GFP_KERNEL);
+ 	if (!rt1011->bq_drc_params)
+ 		return -ENOMEM;
+ 
+ 	for (i = 0; i < RT1011_ADVMODE_NUM; i++) {
+-		rt1011->bq_drc_params[i] = devm_kcalloc(component->dev,
+-			RT1011_BQ_DRC_NUM, sizeof(struct rt1011_bq_drc_params),
+-			GFP_KERNEL);
++		rt1011->bq_drc_params[i] = kcalloc(RT1011_BQ_DRC_NUM,
++						   sizeof(struct rt1011_bq_drc_params),
++						   GFP_KERNEL);
+ 		if (!rt1011->bq_drc_params[i])
+-			return -ENOMEM;
++			goto err;
+ 	}
+ 
+ 	return 0;
++
++err:
++	while (i--)
++		kfree(rt1011->bq_drc_params[i]);
++	kfree(rt1011->bq_drc_params);
++	rt1011->bq_drc_params = NULL;
++
++	return -ENOMEM;
+ }
+ 
+ static void rt1011_remove(struct snd_soc_component *component)
+ {
+ 	struct rt1011_priv *rt1011 = snd_soc_component_get_drvdata(component);
++	int i;
+ 
+ 	cancel_work_sync(&rt1011->cali_work);
+ 	rt1011_reset(rt1011->regmap);
++
++	if (rt1011->bq_drc_params) {
++		for (i = 0; i < RT1011_ADVMODE_NUM; i++)
++			kfree(rt1011->bq_drc_params[i]);
++		kfree(rt1011->bq_drc_params);
++		rt1011->bq_drc_params = NULL;
++	}
+ }
+ 
+ #ifdef CONFIG_PM
 -- 
 2.53.0
 
