@@ -2,106 +2,109 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E292E60795A0
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEC76097302
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=m7x/3/wo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctTZXSkG
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=FgoXWtGc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH+rDSaS
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id D20A8603E2;
-	Mon, 21 Dec 2026 18:29:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D20A8603E2
+	by alsa0.perex.cz (Postfix) with ESMTPS id 9A49E603F1;
+	Mon, 21 Dec 2026 18:29:59 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9A49E603F1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874193;
-	bh=S5x1+n4fm2EsKf+rolg+hQd1lT3jjTtFY7JsBT/oz2c=;
+	s=default; t=1797874209;
+	bh=hl55rx1LMQB0hhh5FP9HeXqakDLVC//JHFWPesaiGys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=m7x/3/woWOp/b8tMhH43l3a/yX/jrGjxW3Ga9FtQILHc3HnUOui7vb3Njm19cTnl7
-	 PyJSpS6tOL9B/rgUif+rPogfgCeZOcLPFJhmwo1MWEW+SAbsdCDcc7MT8C2T12IdFo
-	 BDFeTBrwGGW3IoNZ/ieAoQdtV8Jm0MG4d/MZ53Zo=
+	b=FgoXWtGcl2At5vvLaY8PG15s2ONfq/bxutNgosEl6rpKLMnTz8wOFzajQEEVbJcdX
+	 TZWNU+++kiXDCG4AGcsxstM98CGZWyRwY/arwCp8yHfIghzkw0NqG4x8dqEvv8KIGn
+	 /M34PNBGW6UEkG7leOj3JkxSZJGhdFLLBFFTyhH8=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C9F01F80C7E; Mon, 21 Dec 2026 18:26:02 +0100 (CET)
+	id 92887F80C98; Mon, 21 Dec 2026 18:26:11 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 8D91AF80C87;
-	Mon, 21 Dec 2026 18:26:02 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 644E4F80CB6;
+	Mon, 21 Dec 2026 18:26:11 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 211E8F80674; Mon, 21 Dec 2026 18:25:57 +0100 (CET)
+	id 98995F80C06; Mon, 21 Dec 2026 18:26:05 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873952;
-	b=Si9Jq2nr77hd+pBStOMCENTJpJbp+nNaqxsPqjDxOnzbEecmVXchbmpKZjJcqvqZjC7W
-	 iY4fYGl2zRf6ZCbyn/AxlXVIMga6qKPMuCyhWUna4CwHgUjWrc142FOgA9SASavCajvIJ
-	 yBGGQJl0DmOj68amDWa2Tai4LDnL6Wy5/oYWQVLpe7TTRpj3+003ZSywvVLVNNB8ujKJK
-	 IzYsvlO6DbaucS6zLh6WTC+mBGhTAVnvPCuJA7ErZgMGCOwLDtefDTrx+6UvSsUcgBv18
-	 1AoLzNViGOMIUq2Q3KBvGdxgxc3DwrjotBCHyQTnyFRFm1sySWR0yIuw4vTaJXYfYOQ==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873963;
+	b=bnLgM7iTfisjgQc93rz0t9dVr1Vccakpm7IyfKyFkBt5OLX/t4qj1m/5qMaCy9k+CUwe
+	 wOotzEsvJaBci7T5ccWqNymDTwVrx3ZMVIlJuvW+B9cLSSDElcrqJCE+xh53PSNOat2WU
+	 gYn/WXYrUeX3VEwpUbOsyGPa9un476vpZ4AzGq1VOfHKlZtJpB5VPzcRA8cxm4hXC8XSC
+	 CzYsoFtSltJBFNHA0sWOTelL9DvAcLts4FV4SgNLdktV6KChP7VzwohdiqMQWFLCt13jS
+	 cmuKEL9KZLJIYozuGPXsV/awcAJS0joRmxTsfUoAicDdcA4XlCpnKLm4ucS8usLGd9A==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873952;
+	c=relaxed/simple; t=1797873963;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=S5x1+n4fm2EsKf+rolg+hQd1lT3jjTtFY7JsBT/oz2c=;
-	b=TlMTvYtqbalME0ShAp+lEHUkdZc+b8FTHf7c7068rMvg9rEN/x2oB1BFZfakbRvJQblt
-	 viylwiS9/Q6QzLQFsJ7fBLtYGzf/tPxPNpkJnVFL8yLNA9QMvcpQf0CqcBcggEVyeX8I/
-	 jRRrdHxPg6cd4Uu37Y8b02d/jRtTeob5yKykpGfat7OSTlDn+ftBgSIv16p13JNYTKi/m
-	 ftYUA+Uym7FYcwnxX+X94YgqyB0WAeJQqbA/8ZA2zPWsCxxej3EBRXQMNGvNDq4cFt5OC
-	 gMX5fVp+UhECJ1UlOJUUxgjos85VHRyppMmhthRQcr8Aw0CFL15uNZ0goFbuZaaROXA==
+	bh=hl55rx1LMQB0hhh5FP9HeXqakDLVC//JHFWPesaiGys=;
+	b=doI7vVxfswkkV2gm6o0xwfnPscj3ttLF/rdsota4vTVkmS2P6jJQ02BbnywjeGySGjxL
+	 wNGoPbG9v7iG7h3T7dZy6vECrOTibETVUBH9hXBEFiamTBLglzTnijcfrWWkKrJtHpnwI
+	 LC9XC4wgabSAuW3WrMCMZZC/F6Cyh3LzpeqikKuUTgYUIbjsnfQR1WEbNecNfgnDOYzi9
+	 Puk6OUKJArb6NAkwScRXDzOu4kIO3PydFiKHdfwBoncOidTY1uKsjJVBXhZmxYRTFoDLs
+	 28Zs909d2V/ebjD4GLEfSLsJBVZSbr5bpO1If5R2UxIKihI1uuhmHv7Fj55p53ZPWYA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ctTZXSkG;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=NH+rDSaS;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 828E3F805D2
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:25:51 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 828E3F805D2
+	by alsa1.perex.cz (Postfix) with ESMTPS id 4D387F80C7D
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4D387F80C7D
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ctTZXSkG
+ header.s=k20260515 header.b=NH+rDSaS
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0AEA8404F2;
-	Mon, 21 Dec 2026 17:25:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985AD1F00AE8;
-	Mon, 21 Dec 2026 17:25:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 50D7A623FE;
+	Mon, 21 Dec 2026 17:26:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 342A11F000D9;
+	Mon, 21 Dec 2026 17:25:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873949;
-	bh=A7rH7ukkm9M+HzrPLpPSf++/H2a0yLl8SZtbYSAju7k=;
+	s=k20260515; t=1797873961;
+	bh=uG2WiN1qQPgI7FFLF1XeDER+TE5OhldUFKEoXhl6lVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ctTZXSkG4Jh9vMD/4XnPxaeojgeAC7fLGAIs7L2cdcxsy9CQcG5cAjzfL6102at20
-	 UKaBZT4ZNd+cpHFYQ7XKIyWLWHN1p2Cb24EccK/Egs2RNFUnFhszuJ64jMus7v6D3S
-	 FLLB1qLfyS0pNkRKsQFvV+4ChZ4PN6/j6fHthRfltymIPX32uQJOHAATC46TXGDTGY
-	 wgtd/QFpgq31e83HvWwbTU+60H+dwI+HcS8vnS+IMXWtUpdhw7FygDOxLJXMdes84P
-	 i/a9oE0R+0cDBwoyrhq6gC9G9oCUO/jEN67BmTlnQTsoXJVIz2SZQEibkBbsG3V54F
-	 85sOUrjAjY/gw==
+	b=NH+rDSaSegyN56XXa/VKx6hNqzohbwbSVBKYNpLMODptxvvmn7AYXuY5OyZ6FfWq+
+	 UFX91K38XyXZ3faq7MO0Ooi0WRINBFp/EKSB/kCib14QITYefxK1khHoFs9xyIldp2
+	 Py9VIVOg+AtKBr9QPhwl2naVBwhmVP6scbRyCpu7A7EL3ekT+lcqmXrAW3dCUt5nUi
+	 NMmIIHPf34OiBJQzOYXnlSXfzM41xMPfCt1JYdUZpHOVBQ9oDVF3eWm+wsyyG4yAZb
+	 DxPwJ5xWvDWI7FU/WxT1hDBXraN8BauK8jBqj3zE1113GpXxbNB0NDn7WcY2Spqobz
+	 3AxeBgu3+xTYQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
-	Mukesh Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Stefan Binding <sbinding@opensource.cirrus.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	andersson@kernel.org,
-	srinivas.kandagatla@linaro.org,
-	linux-arm-msm@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	james.schulman@cirrus.com,
+	david.rhodes@cirrus.com,
+	tanureal@opensource.cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
 	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] slimbus: qcom-ngd-ctrl: Implement
- disable_stream callback
-Date: Mon, 21 Dec 2026 11:55:18 -0500
-Message-ID: <20261221171316.1184659-403-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	patches@opensource.cirrus.com
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add common wait_for_boot
+ api and reset_and_boot api
+Date: Mon, 21 Dec 2026 11:55:23 -0500
+Message-ID: <20261221171316.1184659-408-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -112,8 +115,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 6M5BRG7OZQT5RDRXJ3V6VBG6NKWOTB3A
-X-Message-ID-Hash: 6M5BRG7OZQT5RDRXJ3V6VBG6NKWOTB3A
+Message-ID-Hash: IDWWSSEEWBLAFZ36Z4ZY3TJJIMP4JRUT
+X-Message-ID-Hash: IDWWSSEEWBLAFZ36Z4ZY3TJJIMP4JRUT
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -125,7 +128,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6M5BRG7OZQT5RDRXJ3V6VBG6NKWOTB3A/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/IDWWSSEEWBLAFZ36Z4ZY3TJJIMP4JRUT/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -133,344 +136,501 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+From: Stefan Binding <sbinding@opensource.cirrus.com>
 
-[ Upstream commit 099460e42aa8c2ff941d2650a047937073ef9f7f ]
+[ Upstream commit 9bfbc1af07137f5d4792de282091d16ac36f6ea5 ]
 
-Switching a channel to a new frequency without first disabling the stream
-causes the channel to be re-enabled without a clean shutdown, leading to a
-crash on the DSP subsystem.
+Both the ASoC CS35L41 and HDA CS35L41 drivers currently use
+regmap_read_poll_timeout() calls to wait for the chip to boot.
+However, this macro will exit immediately if one of the regmap_read()
+calls fail. This could be cause by the hardware not being ready yet
+after a reset, which then breaks the loop early and leads to probe
+and resume calls failing.
 
-Implement qcom_slim_ngd_disable_stream() so clients can properly close a
-channel before switching to a new frequency.
+This patch replaces the existing code in the HDA driver with a
+function with a loop which does not break on regmap_read() failure.
+Since both drivers need to do this, make a common function in
+cs35l41-lib.c to be called from both drivers.
+This patch only updates the HDA driver, a separate patch will update
+the ASoC driver.
 
-Acked-by: Mukesh Savaliya <mukesh.savaliya@oss.qualcomm.com>
-Signed-off-by: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261002101506.1084743-5-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+In addition, before the call to wait to boot, the HDA driver also
+does a software reset to ensure the device is in a known state before
+probe or resume (for example, if there is no reset gpio). Since this
+write could fail for the same reason, add a common api to do this
+with a retry mechanism.
+
+Signed-off-by: Stefan Binding <sbinding@opensource.cirrus.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261030171045.469944-2-sbinding@opensource.cirrus.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES: this should go to 7.3.y. On the Qualcomm NGD SLIMbus
-controller, stopping an audio stream sends nothing to the DSP. Every
-message the stream core sends on stop is in the range NGD drops. The
-audio channels therefore stay scheduled in the DSP's SLIMbus master. The
-next stream start sets them up again without first removing them, and
-per the Qualcomm author and the v1 review this crashes the DSP when the
-frequency changes. The patch fills in the controller callback that the
-core already calls. It applies cleanly to v7.3.6. I did not compile it.
+**Backport the CS35L41 boot-retry fix to the checked-out v7.3.6 tree,
+with one polling adjustment.** A transient register-read error currently
+aborts amplifier probe or resume. An HP Spectre user reported that exact
+error and a right speaker that stayed silent until reboot. The upstream
+patch recovers from the error, but its polling loop can also time out
+using a stale register value. I reproduced both behaviors and verified a
+one-file HDA backport that preserves the final register read. [Hardware
+report and Cirrus maintainer reply](https://lore.kernel.org/r/4cab016c-
+bfec-40a5-9ed4-f80949e1dc8a@opensource.cirrus.com/) · [Verified v7.3.6
+backport](/tmp/cs35l41-review.EzZIFJXP/hda-stable.diff)
 
-## Phase 1: Commit message
-- **1.1 Subject.** `slimbus: qcom-ngd-ctrl:` "Implement disable_stream
-  callback". It reads like a feature, but the body describes a crash
-  fix.
-- **1.2 Tags.**
-  - Acked-by: Mukesh Savaliya (Qualcomm). Mukesh also suggested
-    retitling it "Prevent DSP crash during channel frequency switch".
-  - SoB: Viken Dadhaniya (author, Qualcomm), Srinivas Kandagatla
-    (SLIMbus maintainer), Greg KH.
-  - Link: patch.msgid.link/20261002101506.1084743-5-srini@kernel.org.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body.** Switching a channel to a new frequency without first
-  disabling the stream re-enables it without a clean shutdown, which
-  crashes the DSP.
-- **1.4 Hidden fix?** Yes. The core already calls `ctrl->disable_stream`
-  if it is set, and NGD never set it, so `slim_stream_disable()` did
-  nothing on NGD.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1 Scope.** +90/-0 in two files:
-  - `qcom-ngd-ctrl.c`: a new `qcom_slim_ngd_disable_stream()`, three
-    defines, the `<linux/bitfield.h>` include, and one line in probe
-    that sets the callback.
-  - `drivers/slimbus/slimbus.h`: a new internal `enum slim_ch_control`.
-- **2.2 Flow.** Before: `slim_stream_disable()` sends
-  `BEGIN_RECONFIGURATION` (0x40), `NEXT_DEACTIVATE_CHANNEL` (0x55),
-  `NEXT_REMOVE_CHANNEL` (0x58) and `RECONFIGURE_NOW` (0x5F).
-  `qcom_slim_ngd_xfer_msg()` returns 0 without sending anything for
-  MT_CORE messages in 0x40..0x5F (lines 800-803). After: the patch sends
-  the NGD user messages `SLIM_USR_MC_CHAN_CTRL` (with `SLIM_CH_REMOVE`
-  for each channel) and then `SLIM_USR_MC_RECONFIG_NOW` to the ADSP
-  manager. This mirrors `qcom_slim_ngd_enable_stream()`, which sends
-  `DEF_ACT_CHAN` and then `RECONFIG_NOW`.
-- **2.3 Bug class.** Logic fix: a missing controller operation leaves
-  channels stale in the DSP's schedule, and redefining them crashes the
-  remote processor.
-- **2.4 Quality.**
-  - The new function copies the existing enable function: same TID
-    allocate/free, same `xfer_msg_sync`, same GENERIC_ACK response path
-    that drops the runtime-PM vote in `slim_msg_response()`.
-  - `-EREMOTEIO` (controller restarting) is treated as success.
-  - The core ignores the callback's return value, so a failure only
-    logs.
-  - It runs in the same sleeping trigger context as enable, and the qcom
-    links are nonatomic.
-  - Each stream stop now costs two extra DSP round trips, bounded by the
-    existing 1 s (HZ) timeout.
+- **1.1 Record:** `ALSA: hda: cs35l41`, verb `Add`. Commit
+  `9bfbc1af07137` introduces common reset and boot-wait helpers and
+  switches HDA probe and system resume to them.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Stefan
+  Binding <sbinding@opensource.cirrus.com>`, `Signed-off-by: Takashi
+  Iwai <tiwai@suse.de>`, and `Link: https://patch.msgid.link/20261030171
+  045.469944-2-sbinding@opensource.cirrus.com`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+  trailers on this commit. [Original submission](https://patch.msgid.lin
+  k/20261030171045.469944-2-sbinding@opensource.cirrus.com)
+- **1.3 Record:** The author describes two operations that can fail
+  while the chip is coming out of reset. A failed status read ends the
+  boot wait immediately. A failed software-reset write is ignored. The
+  stated symptoms are probe and resume failure. The message gives no
+  affected version, stack trace, or reproduction procedure.
+- **1.4 Record:** The API-oriented subject understates the behavioral
+  fix. The local polling macro explicitly stops on `__ret || (cond)`, so
+  one bus error defeats the intended 100 ms wait. [Local regmap
+  macro](/home/sasha/linux-cve/include/linux/regmap.h:134)
 
-## Phase 3: Git history
-- **3.1 Blame.** `qcom_slim_ngd_enable_stream()` comes from
-  52490169cddf55 (2018). The `if (ctrl->disable_stream)` hook in
-  `stream.c` comes from abb9c9b8b51ba5, in v4.19. NGD has lacked the
-  callback since v4.19.
-- **3.2 Fixes: target.** None given.
-- **3.3 File history.** In linux-next the commit sits next to a typo
-  fix, a fwnode conversion and a `dev_err_probe` cleanup. All are
-  independent; it was a standalone 1/1 submission.
-- **3.4 Author.** Qualcomm engineer; the patch was applied by the
-  SLIMbus maintainer.
-- **3.5 Dependencies.**
-  - `slim_alloc_txn_tid`, `slim_free_txn_tid`,
-    `qcom_slim_ngd_xfer_msg_sync` and `SLIM_USR_MC_CHAN_CTRL` all exist
-    in v7.3.6.
-  - The new identifiers do not clash with anything in the tree.
-  - The commit is in v7.4-rc2 through rc4.
+### Phase 2 — Diff analysis
 
-## Phase 4: Mailing list
-- **4.1 Revisions.** `b4 dig -a` finds v1 (May 2024), v2 (Aug 2026) and
-  v3 (Sep 2026). v3 is the applied version.
-  - v1: Konrad Dybcio restated the problem as "re-enable the channel
-    without a clean shutdown ... leads to a crash on the ADSP" and asked
-    for style changes only.
-  - v2: Mukesh acked. Srini objected only to a copyright header change.
-  - v3: dropped the header change, added the `-EREMOTEIO` handling, and
-    Srini applied it.
-- **4.2 Reviewers.** The maintainer, a Linaro reviewer and Qualcomm
-  reviewers.
-- **4.3 Bug report.** No public report beyond the author's description.
-- **4.4 Series.** Standalone.
-- **4.5 Stable list.** A lei search of the stable list found nothing.
+- **2.1 Record:** `include/sound/cs35l41.h` changes by +2/−0,
+  `sound/hda/codecs/side-codecs/cs35l41_hda.c` by +2/−31, and
+  `sound/soc/codecs/cs35l41-lib.c` by +67/−0. Total **+71/−31**. The
+  change spans one amplifier driver and its shared library.
+- **2.2 Record:** The header adds two declarations. HDA drops its
+  private `cs35l41_wait_boot_done()` and replaces the open-coded reset
+  sequences in `cs35l41_hda_probe()` and `cs35l41_system_resume()`. The
+  library adds the timing constants and both helpers.
+  `cs35l41_wait_boot_done()` polls `IRQ1_STATUS4` with 1–2 ms sleeps
+  against a 100 ms deadline, then checks `IRQ1_STATUS3` for
+  `OTP_BOOT_ERR`. `cs35l41_reset_and_boot()` tries the reset write,
+  waits for boot and retries once if the write fails, then preserves the
+  existing 2–2.1 ms settling delay before checking boot completion.
+  [Upstream diff](https://git.kernel.org/linus/9bfbc1af07137f5d4792de282
+  091d16ac36f6ea5)
+- **2.3 Record:** This is a hardware-readiness and error-handling bug.
+  The affected I²C/SPI regmap read path updates the output value only
+  after a successful transfer, and the status registers are volatile.
+  The new loop can therefore tolerate a transient read error. Persistent
+  failure still times out, a failed second reset write returns its
+  error, and a chip-reported OTP error returns `-EIO`. [Regmap read
+  implementation](/home/sasha/linux-
+  cve/drivers/base/regmap/regmap.c:2807) · [CS35L41 volatile
+  registers](/home/sasha/linux-cve/sound/soc/codecs/cs35l41-lib.c:376)
+- **2.4 Record:** The upstream loop has a reproducible regression. If
+  the task is delayed **after a status sample and before its next
+  deadline check**, it can return `-ETIMEDOUT` without rereading the
+  chip. A delay during the sleep alone does not cause this, because a
+  read follows the sleep. Using the local `read_poll_timeout()` with
+  `!read_ret && (status & CS35L41_OTP_BOOT_DONE)` preserves both the
+  retry and the final sample. [Local polling
+  implementation](/home/sasha/linux-cve/include/linux/iopoll.h:35) ·
+  [Review that raised the issue](https://lore.kernel.org/r/sashiko-
+  outbox-191337@kernel.org/)
 
-## Phase 5: Code semantics
-- **5.1–5.3 Callers.** `slim_stream_disable()` is called from the
-  `TRIGGER_STOP`/`SUSPEND`/`PAUSE_PUSH` handlers in `wcd9335.c` and
-  `wcd934x.c`. The `START` handlers call prepare and then enable.
-- **5.4 Reachability.** Any audio stop/start cycle on a Qualcomm board
-  with NGD and a WCD codec triggers it. That is ordinary userspace audio
-  use.
-- **5.5 Pattern.** Same message layout as `enable_stream`.
+### Phase 3 — Git history
 
-## Phase 6: Local tree
-- **6.1 Bug present.** The tree is v7.3.6 and the bug is present: no
-  `disable_stream` is set, and the NGD message filter is unchanged.
-- **6.2 Applies.** `git apply --check` is clean on both files.
-- **6.3 Earlier fix?** No other fix for this is in the tree.
+- **3.1 Record:** Blame traces the probe poll to `7b2f3eb492da`, present
+  by v5.17-rc1. `881b7bce0c25` extended the boot check to system resume,
+  and `2ee06ff5d7cf` added the unconditional software reset. Both are
+  present by v6.7-rc1. All three are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `2ee06ff5d7cf` independently confirms why HDA performs the software
+  reset, including on systems without a dedicated reset GPIO.
+- **3.3 Record:** Recent local changes include an ACPI reference fix on
+  probe failure and register-default sorting. Neither changes boot
+  polling. The candidate is patch 1 of 2 and implements the complete HDA
+  change.
+- **3.4 Record:** Stefan Binding is a regular CS35L41 contributor and
+  authored both earlier reset/resume changes. `MAINTAINERS` lists David
+  Rhodes and Richard Fitzgerald for Cirrus audio codecs, and Takashi
+  Iwai and Jaroslav Kysela for sound. [Cirrus
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:6245) · [Sound
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** No missing prerequisite was found. The ASoC
+  conversion, `a04a1a820f373`, consumes the new helpers. HDA already
+  selects the shared library, and the candidate builds independently of
+  the ASoC conversion. [Local Kconfig](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/Kconfig:43)
 
-## Phase 7: Subsystem
-- **7.1** SLIMbus is a peripheral driver subsystem, used by Qualcomm SoC
-  audio (WCD9335/WCD934x codecs).
-- **7.2** The driver is maintained, with a steady flow of fixes in 2026.
+### Phase 4 — Mailing lists and hardware reports
 
-## Phase 8: Impact and risk
-- **8.1 Who.** Qualcomm platforms that use the NGD SLIMbus controller.
-- **8.2 Trigger.** Restarting a stream with different parameters.
-  Unprivileged audio playback is enough; it is not timing dependent.
-- **8.3 Severity.** HIGH: the ADSP firmware crashes and audio is lost
-  until the subsystem restarts.
-- **8.4 Benefit vs risk.** Benefit is medium-high for these platforms.
-  Risk is low-medium: the change is confined to one driver, matches
-  existing code, ignores errors, and treats a restarting controller as
-  success. The residual risk is ADSP firmware that does not answer
-  `CHAN_CTRL`, which would cost a 1 s timeout per stop (not verified).
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found v1 only. Takashi Iwai replied that he applied both
+  patches. The automated review raised the final-read concern verified
+  above. The six-message thread contained no human NAK or stable
+  nomination. [Submission](https://patch.msgid.link/20261030171045.46994
+  4-2-sbinding@opensource.cirrus.com) · [Maintainer
+  reply](https://lore.kernel.org/r/87mrrtrgsy.wl-tiwai@suse.de/)
+- **4.2 Record:** `b4 dig -w` identified Stefan Binding, Mark Brown,
+  Jaroslav Kysela, Takashi Iwai, `linux-sound`, `linux-kernel`, and the
+  Cirrus patches list. Mark Brown’s acknowledgment was specifically for
+  **patch 2**, the ASoC change. [Acknowledgment](https://lore.kernel.org
+  /r/a1813064-d449-4859-993d-6db89c452a34@sirena.org.uk/)
+- **4.3 Record:** The clearest matching report is from one HP Spectre
+  x360 owner. The second amplifier logged `-121` (`-EREMOTEIO`) during
+  three of 25 resumes on one boot. The user reported loss of the right
+  speaker until reboot. Cirrus maintainer David Rhodes agreed that a
+  read while shared reset was asserted could end the poll early and
+  proposed retrying it. A separate Lenovo report records probe error
+  `-11` and silent internal speakers, but recovery with this patch was
+  unverified. [HP report and maintainer diagnosis](https://lore.kernel.o
+  rg/r/4cab016c-bfec-40a5-9ed4-f80949e1dc8a@opensource.cirrus.com/) ·
+  [Lenovo probe report](https://lore.kernel.org/r/e93b780f-2989-4353-
+  9316-71df451f7da7@pm.me/)
+- **4.4 Record:** A later series addresses a distinct SPI problem: bus
+  activity during software reset can itself prevent boot. Its SPI patch
+  names this candidate in `Fixes`. An ASUS user confirmed recovery with
+  the candidate **plus six subsequent patches**. That verifies the
+  combination only. The local HDA driver already issues the SPI software
+  reset before this candidate. [SPI follow-up](https://lore.kernel.org/r
+  /20261125115124.9130-3-sbinding@opensource.cirrus.com/) · [Hardware
+  test, comment
+  30](https://bugzilla.kernel.org/show_bug.cgi?id=221161#c30)
+- **4.5 Record:** Stable-archive searches found an earlier proposal to
+  skip software reset when a hardware reset was available. Binding
+  objected because the software reset was intentional. The subject and
+  patch-ID searches found no stable-specific nomination or rejection of
+  this exact candidate. [Earlier proposal](https://lore.kernel.org/r/202
+  60302121106.66805-1-zhangheng@kylinos.cn/) · [Binding’s response](http
+  s://lore.kernel.org/r/fb78b03e-8b8d-41b2-999f-
+  3e7c327391d7@opensource.cirrus.com/)
 
-## Phase 9: Synthesis
-**For:**
-- Fixes a remote processor crash that ordinary audio use can trigger.
-- The core already expects this callback.
-- Self-contained, applies cleanly, three review rounds, maintainer
-  applied it.
-- The bug has existed since v4.19.
+### Phase 5 — Code semantics
 
-**Against:**
-- Framed as "implement", about 90 lines, no Fixes: or stable tag.
-- No independent reproducer or report.
+- **5.1 Record:** The affected functions are `cs35l41_hda_probe()`,
+  `cs35l41_system_resume()`, `cs35l41_wait_boot_done()`, and the new
+  `cs35l41_reset_and_boot()`.
+- **5.2 Record:** Both I²C and SPI probe callbacks call
+  `cs35l41_hda_probe()`. Both bus drivers register `cs35l41_hda_pm_ops`,
+  which selects `cs35l41_system_resume()` for system sleep. These are
+  sleepable device-management paths. [I²C driver](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c:31) · [SPI
+  driver](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda_spi.c:27) · [PM registration](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:2112)
+- **5.3 Record:** The reset helper calls `regmap_write()`, the boot-wait
+  helper, and `usleep_range()`. The wait helper reads the boot-done and
+  boot-error registers. Its normal callers already sleep and perform bus
+  I/O.
+- **5.4 Record:** A probe error branches to cleanup before
+  `component_add()`, so the amplifier cannot register as an HDA
+  component. A resume error returns before `pm_runtime_force_resume()`.
+  Both chains account for user-visible amplifier failure. [Probe
+  path](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda.c:2011) · [Resume path](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:1023)
+- **5.5 Record:** The local ASoC CS35L41 driver contains the same early-
+  exit boot poll. The sibling CS35L56 driver already uses the lower-
+  level `read_poll_timeout()` for firmware boot. [ASoC
+  CS35L41](/home/sasha/linux-cve/sound/soc/codecs/cs35l41.c:1254) ·
+  [CS35L56](/home/sasha/linux-cve/sound/soc/codecs/cs35l56-shared.c:438)
 
-**Stable rules:**
-1. Obviously correct and tested: PASS. It mirrors `enable_stream` and
-   was reviewed through three rounds.
-2. Fixes a real bug: PASS. `slim_stream_disable()` is a no-op on NGD.
-3. Important: PASS. DSP crash.
-4. Small and contained: PASS (borderline at 90 lines, but one driver
-   plus a private header).
-5. No new features or APIs: PASS. Nothing userspace-visible; it only
-   fills in an existing hook.
-6. Applies to this tree: PASS.
+### Phase 6 — Applicability to this checkout
 
-No exception category applies.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The Makefile confirms 7.3.6. Both affected HDA call
+  sites contain the unchecked write and early-exit wait.
+- **6.2 Record:** All three local blobs exactly match the candidate’s
+  preimages. `git apply --check` passed, and both changed objects
+  compiled with the CS35L41 I²C and SPI configurations enabled. The
+  polling adjustment is for correctness. Source divergence requires no
+  adaptation.
+- **6.3 Record:** Path-limited history and direct inspection found no
+  equivalent retry in this tree. The supplied one-file HDA backport also
+  applies cleanly and compiles against v7.3.6. It keeps the helpers
+  private, so a later patch written against the upstream shared-library
+  exports would need adjustment. The checkout was unchanged by testing.
 
-## Verification
-- [Phase 1] Read the commit message and tags from 099460e42aa8c in
-  linux-next (`next-20261005~49^2~2`).
-- [Phase 2] `qcom-ngd-ctrl.c:800-803` drops MT_CORE messages in
-  0x40..0x5F; the four opcodes `slim_stream_disable()` sends are 0x40,
-  0x55, 0x58 and 0x5F (`slimbus.h:55-62`).
-- [Phase 2] `stream.c:422` calls `ctrl->disable_stream` and ignores its
-  return; the NGD probe sets only `enable_stream`.
-- [Phase 2] `slim_msg_response()` releases the PM vote on the tid reply,
-  the same path enable uses.
-- [Phase 3] Blame: NGD enable from 2018 (52490169cddf55); disable hook
-  from abb9c9b8b51ba5 (v4.19).
-- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc2,
-  rc3 and rc4.
-- [Phase 4] `b4 dig -a` found v1–v3; read all threads. Only style
-  comments and the copyright objection; Srini's "Applied" on v3.
-- [Phase 4] lei search of the stable list: no hits.
-- [Phase 5] `git grep`: callers are only `wcd9335.c:1979` and
-  `wcd934x.c:1889`, in trigger STOP; the qcom links are nonatomic
-  (`common.c:314`).
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean. No
-  name clashes; the helpers exist (`messaging.c:63,87`).
-- UNVERIFIED: the DSP crash itself (no public reproducer; it rests on
-  the Qualcomm author's statement and Konrad's v1 summary).
-- UNVERIFIED: how often upstream machine drivers actually change rate
-  between streams (sdm845 fixes the back-end rate). The DSP crash is
-  claimed only for a frequency switch; same-rate restarts were not
-  established as harmful.
-- UNVERIFIED: older ADSP firmware's handling of `CHAN_CTRL` remove.
-- Not done: a build test.
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  impact is specific to systems using the Cirrus CS35L41 HDA speaker
+  amplifier.
+- **7.2 Record:** The HDA side-codec directory is actively maintained.
+  Its recent history includes ACPI lifetime, firmware, and device-
+  specific fixes. Blame establishes that the affected polling behavior
+  predates those changes.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users have a supported CS35L41 HDA system
+  with the I²C or SPI side-codec driver enabled. The strongest direct
+  evidence for transient read failure is on I²C.
+- **8.2 Record:** The trigger is a register access while the amplifier
+  is still coming out of reset during device enumeration or system
+  resume. It is intermittent on the reported HP. No direct unprivileged
+  trigger was established, and no fleet-wide incidence is known.
+- **8.3 Record:** **MEDIUM** severity overall, with a substantial
+  functional impact on affected machines. A speaker channel can remain
+  unusable until reboot. The evidence establishes amplifier failure,
+  with no demonstrated kernel crash, corruption, or security impact.
+- **8.4 Record:** The benefit is high for affected users. The upstream
+  change introduces a verified polling-boundary regression; the adjusted
+  backport removes it. Remaining risks are extra wait time on a
+  genuinely failed bus and the separate SPI reset issue. A failed first
+  write can lead to two nominal 100 ms waits if the first boot completes
+  and the reset retry succeeds.
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes a matching hardware
+  report, a maintainer-confirmed mechanism, longstanding affected code,
+  an exact preimage match, successful compilation, and a demonstrated
+  recovery from transient errors. Evidence against taking the upstream
+  diff verbatim includes the reproducible false timeout, its size, and
+  the two exported helpers. Standalone hardware validation and the
+  incidence of the deadline edge remain unverified.
+- **9.2 Record:** The six criteria below distinguish the submitted
+  commit from the verified HDA-only backport. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
+
+| Criterion | Upstream candidate | Verified HDA backport |
+|---|---|---|
+| Obviously correct and tested | **FAIL** — mock testing exposed a false
+timeout | **PASS** for verified control flow — object build and mock
+tests pass, including the deadline case. Physical hardware testing
+remains unverified. |
+| Fixes a real user bug | **PASS** — transient read error aborts
+amplifier initialization | **PASS** — recovers from the same error |
+| Important issue | **PASS** — documented loss of speaker output |
+**PASS** — same user impact |
+| Small and contained | **FAIL** on the local rules’ literal 100-line
+limit — 139 diff-body lines with standard context | **PASS** — one HDA
+file, +34/−12, 76 lines with context |
+| No new features or APIs | **FAIL** under a literal API criterion — two
+new GPL-exported kernel helpers, no userspace interface | **PASS** —
+private helpers only |
+| Applies to v7.3.6 | **PASS** — exact preimages, clean apply,
+successful build | **PASS** — clean apply and successful build |
+
+- **9.3 Record:** This is a hardware reset-timing workaround for an
+  existing amplifier. It also qualifies on the ordinary grounds of
+  restoring a user-visible function.
+- **9.4 Record:** Select the fix for v7.3.6 using the HDA backport that
+  retries transient reads and still samples hardware at expiry.
+  [Verified backport](/tmp/cs35l41-review.EzZIFJXP/hda-stable.diff)
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by subject in path-limited history. `git show`
+and trailer parsing confirmed the author, committer, message, and
+complete trailer list. |
+| 2 | Examined every hunk and `--numstat`. Read the local regmap poll,
+bus-read implementations, register configuration, and timeout macro.
+Confirmed the error handling and the difference in final-sample
+semantics. |
+| 3 | Ran line-range blame, inspected the introducing commits, and
+checked ancestry against `HEAD` and release boundaries. Reviewed path-
+limited file, author, and function history plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`, then read the saved thread. A
+combined `-w -m` invocation was rejected and both succeeded separately.
+Direct web views returned access errors; lore’s mbox endpoints and
+Bugzilla’s REST endpoint supplied the messages and test report. Searched
+the stable archive by subject, patch ID, and boot-error terms. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace both bus probes, PM registration, helper callees, error exits, and
+sibling polling implementations. |
+| 6 | Checked the tag, Makefile, ancestry, blob IDs, working diff, and
+clean applicability. Built both affected objects in isolation and
+confirmed the upstream HDA object references the reset helper exported
+by the library. Built the HDA-only variant separately. |
+| 7 | Inspected path-limited recent history for HDA side codecs and the
+shared CS35L41 library to establish maintenance activity and distinguish
+it from the origin of the bug. |
+| 8 | Cross-checked the reported errno and speaker symptoms against the
+local error paths. A compiled harness exercised successful boot,
+transient and persistent read errors, reset retry success and failure,
+OTP error, and status-read error. The candidate and adjusted backport
+passed all eight reset/boot scenarios. |
+| 9 | In a separate timing test, the simulated chip was ready at 50 ms
+and the task resumed after its first sample at 101 ms. Stock v7.3.6
+succeeded, the upstream candidate timed out, and the adjusted backport
+succeeded. Checked patch sizes with context and confirmed the working
+files still matched `HEAD`. |
+
+**Unverified:** No physical-hardware test of either patch in isolation
+was available. The ASUS hardware result covered a larger series. The
+verdict rests on the documented I²C failure, local code, and the tested
+retry behavior.
 
 **YES**
 
- drivers/slimbus/qcom-ngd-ctrl.c | 78 +++++++++++++++++++++++++++++++++
- drivers/slimbus/slimbus.h       | 12 +++++
- 2 files changed, 90 insertions(+)
+ include/sound/cs35l41.h                    |  2 +
+ sound/hda/codecs/side-codecs/cs35l41_hda.c | 33 +----------
+ sound/soc/codecs/cs35l41-lib.c             | 67 ++++++++++++++++++++++
+ 3 files changed, 71 insertions(+), 31 deletions(-)
 
-diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-ctrl.c
-index cb5be7d7486e3..f422b3bc328e7 100644
---- a/drivers/slimbus/qcom-ngd-ctrl.c
-+++ b/drivers/slimbus/qcom-ngd-ctrl.c
-@@ -2,6 +2,7 @@
- // Copyright (c) 2011-2017, The Linux Foundation. All rights reserved.
- // Copyright (c) 2018, Linaro Limited
+diff --git a/include/sound/cs35l41.h b/include/sound/cs35l41.h
+index 7542cabfa7266..b6b338c55ff0b 100644
+--- a/include/sound/cs35l41.h
++++ b/include/sound/cs35l41.h
+@@ -924,5 +924,7 @@ bool cs35l41_safe_reset(struct regmap *regmap, enum cs35l41_boost_type b_type);
+ int cs35l41_mdsync_up(struct regmap *regmap);
+ int cs35l41_global_enable(struct device *dev, struct regmap *regmap, enum cs35l41_boost_type b_type,
+ 			  int enable, struct cs_dsp *dsp);
++int cs35l41_wait_boot_done(struct device *dev, struct regmap *regmap);
++int cs35l41_reset_and_boot(struct device *dev, struct regmap *regmap);
  
-+#include <linux/bitfield.h>
- #include <linux/irq.h>
- #include <linux/kernel.h>
- #include <linux/init.h>
-@@ -87,6 +88,10 @@
- #define SLIM_ROOT_FREQ	24576000
- #define LADDR_RETRY	5
- 
-+#define SLIM_CHAN_CTRL_CMD		GENMASK(7, 6)
-+#define SLIM_CHAN_CTRL_LADDR		GENMASK(4, 0)
-+#define SLIM_MSG_HDR_LEN		4
-+
- /* Per spec.max 40 bytes per received message */
- #define SLIM_MSGQ_BUF_LEN	40
- #define QCOM_SLIM_NGD_DESC_NUM	32
-@@ -1090,6 +1095,78 @@ static int qcom_slim_ngd_enable_stream(struct slim_stream_runtime *rt)
+ #endif /* __CS35L41_H */
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda.c b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+index d50c3d8f5303c..6fbc194d33473 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda.c
+@@ -974,30 +974,6 @@ static int cs35l41_system_suspend(struct device *dev)
  	return ret;
  }
  
-+static int qcom_slim_ngd_disable_stream(struct slim_stream_runtime *rt)
-+{
-+	struct slim_device *sdev = rt->dev;
-+	struct slim_controller *ctrl = sdev->ctrl;
-+	struct slim_msg_txn txn = { 0 };
-+	struct slim_val_inf msg = { 0 };
-+	u8 wbuf[SLIM_MSGQ_BUF_LEN];
-+	u8 rbuf[SLIM_MSGQ_BUF_LEN];
-+	int i, ret;
-+
-+	txn.mt = SLIM_MSG_MT_DEST_REFERRED_USER;
-+	txn.dt = SLIM_MSG_DEST_LOGICALADDR;
-+	txn.la = SLIM_LA_MGR;
-+	txn.ec = 0;
-+	txn.msg = &msg;
-+	txn.msg->num_bytes = 0;
-+	txn.msg->wbuf = wbuf;
-+	txn.msg->rbuf = rbuf;
-+
-+	for (i = 0; i < rt->num_ports; i++) {
-+		struct slim_port *port = &rt->ports[i];
-+
-+		if (txn.msg->num_bytes == 0) {
-+			wbuf[txn.msg->num_bytes++] =
-+				FIELD_PREP(SLIM_CHAN_CTRL_CMD, SLIM_CH_REMOVE) |
-+				FIELD_PREP(SLIM_CHAN_CTRL_LADDR, sdev->laddr);
-+
-+			ret = slim_alloc_txn_tid(ctrl, &txn);
-+			if (ret) {
-+				dev_err(&sdev->dev, "Fail to allocate TID ret:%d\n", ret);
-+				return ret;
-+			}
-+			wbuf[txn.msg->num_bytes++] = txn.tid;
-+		}
-+		wbuf[txn.msg->num_bytes++] = port->ch.id;
-+	}
-+
-+	txn.mc = SLIM_USR_MC_CHAN_CTRL;
-+	txn.rl = txn.msg->num_bytes + SLIM_MSG_HDR_LEN;
-+	ret = qcom_slim_ngd_xfer_msg_sync(ctrl, &txn);
-+	if (ret) {
-+		slim_free_txn_tid(ctrl, &txn);
-+		/* Controller restarting, the channels are gone anyway */
-+		if (ret == -EREMOTEIO)
-+			return 0;
-+		dev_err(&sdev->dev, "TX timed out: MC: 0x%x, mt: 0x%x, laddr: 0x%x, ret: %d\n",
-+			txn.mc, txn.mt, sdev->laddr, ret);
-+		return ret;
-+	}
-+
-+	txn.mc = SLIM_USR_MC_RECONFIG_NOW;
-+	txn.msg->num_bytes = 2;
-+	wbuf[1] = sdev->laddr;
-+	txn.rl = txn.msg->num_bytes + SLIM_MSG_HDR_LEN;
-+
-+	ret = slim_alloc_txn_tid(ctrl, &txn);
-+	if (ret) {
-+		dev_err(&sdev->dev, "Fail to allocate TID ret:%d\n", ret);
-+		return ret;
-+	}
-+
-+	wbuf[0] = txn.tid;
-+	ret = qcom_slim_ngd_xfer_msg_sync(ctrl, &txn);
-+	if (ret) {
-+		slim_free_txn_tid(ctrl, &txn);
-+		dev_err(&sdev->dev, "TX timed out: MC: 0x%x, mt: 0x%x, laddr: 0x%x, ret: %d\n",
-+			txn.mc, txn.mt, sdev->laddr, ret);
-+	}
-+
-+	return ret;
-+}
-+
- static int qcom_slim_ngd_get_laddr(struct slim_controller *ctrl,
- 				   struct slim_eaddr *ea, u8 *laddr)
+-static int cs35l41_wait_boot_done(struct cs35l41_hda *cs35l41)
+-{
+-	unsigned int int_status;
+-	int ret;
+-
+-	ret = regmap_read_poll_timeout(cs35l41->regmap, CS35L41_IRQ1_STATUS4, int_status,
+-				       int_status & CS35L41_OTP_BOOT_DONE, 1000, 100000);
+-	if (ret) {
+-		dev_err(cs35l41->dev, "Failed waiting for OTP_BOOT_DONE\n");
+-		return ret;
+-	}
+-
+-	ret = regmap_read(cs35l41->regmap, CS35L41_IRQ1_STATUS3, &int_status);
+-	if (ret || (int_status & CS35L41_OTP_BOOT_ERR)) {
+-		dev_err(cs35l41->dev, "OTP Boot status %x error\n",
+-			int_status & CS35L41_OTP_BOOT_ERR);
+-		if (!ret)
+-			ret = -EIO;
+-		return ret;
+-	}
+-
+-	return 0;
+-}
+-
+ static int cs35l41_system_resume(struct device *dev)
  {
-@@ -1637,6 +1714,7 @@ static int qcom_slim_ngd_ctrl_probe(struct platform_device *pdev)
- 	ctrl->ctrl.clkgear = SLIM_MAX_CLK_GEAR;
- 	ctrl->ctrl.get_laddr = qcom_slim_ngd_get_laddr;
- 	ctrl->ctrl.enable_stream = qcom_slim_ngd_enable_stream;
-+	ctrl->ctrl.disable_stream = qcom_slim_ngd_disable_stream;
- 	ctrl->ctrl.xfer_msg = qcom_slim_ngd_xfer_msg;
- 	ctrl->ctrl.wakeup = NULL;
- 	ctrl->state = QCOM_SLIM_NGD_CTRL_DOWN;
-diff --git a/drivers/slimbus/slimbus.h b/drivers/slimbus/slimbus.h
-index 00a7f112574b5..30899a6ba9095 100644
---- a/drivers/slimbus/slimbus.h
-+++ b/drivers/slimbus/slimbus.h
-@@ -316,6 +316,18 @@ enum slim_transport_protocol {
- 	SLIM_PROTO_EXT_HALF_DUP,
- };
+ 	struct cs35l41_hda *cs35l41 = dev_get_drvdata(dev);
+@@ -1020,10 +996,7 @@ static int cs35l41_system_resume(struct device *dev)
  
-+/**
-+ * enum slim_ch_control: Channel control.
-+ * @SLIM_CH_ACTIVATE: Schedules channel or group of channels in the TDM frame.
-+ * @SLIM_CH_SUSPEND: Keeps the TDM schedule but halts data transfer.
-+ * @SLIM_CH_REMOVE: Drops the channel or group from the TDM frame.
-+ */
-+enum slim_ch_control {
-+	SLIM_CH_ACTIVATE,
-+	SLIM_CH_SUSPEND,
-+	SLIM_CH_REMOVE,
-+};
+ 	regcache_cache_only(cs35l41->regmap, false);
+ 
+-	regmap_write(cs35l41->regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
+-	usleep_range(2000, 2100);
+-
+-	ret = cs35l41_wait_boot_done(cs35l41);
++	ret = cs35l41_reset_and_boot(cs35l41->dev, cs35l41->regmap);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -2004,11 +1977,9 @@ int cs35l41_hda_probe(struct device *dev, const char *device_name, int id, int i
+ 		gpiod_set_value_cansleep(cs35l41->reset_gpio, 1);
+ 	}
+ 
+-	usleep_range(2000, 2100);
+-	regmap_write(cs35l41->regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
+ 	usleep_range(2000, 2100);
+ 
+-	ret = cs35l41_wait_boot_done(cs35l41);
++	ret = cs35l41_reset_and_boot(cs35l41->dev, cs35l41->regmap);
+ 	if (ret)
+ 		goto err;
+ 
+diff --git a/sound/soc/codecs/cs35l41-lib.c b/sound/soc/codecs/cs35l41-lib.c
+index b0fa80705be7d..973713626ebd4 100644
+--- a/sound/soc/codecs/cs35l41-lib.c
++++ b/sound/soc/codecs/cs35l41-lib.c
+@@ -17,6 +17,8 @@
+ #include <sound/cs35l41.h>
+ 
+ #define CS35L41_FIRMWARE_OLD_VERSION 0x001C00 /* v0.28.0 */
++#define CS35L41_GLOBAL_BOOT_DONE_TIMEOUT_US 100000
++#define CS35L41_GLOBAL_BOOT_DONE_SLEEP_US 2000
+ 
+ static const struct reg_default cs35l41_reg[] = {
+ 	{ CS35L41_PWR_CTRL1,			0x00000000 },
+@@ -1586,6 +1588,71 @@ int cs35l41_exit_hibernate(struct device *dev, struct regmap *regmap)
+ }
+ EXPORT_SYMBOL_GPL(cs35l41_exit_hibernate);
+ 
++int cs35l41_wait_boot_done(struct device *dev, struct regmap *regmap)
++{
++	ktime_t timeout;
++	unsigned int val = 0;
++	int ret = 0;
 +
- /**
-  * struct slim_stream_runtime  - SLIMbus stream runtime instance
-  *
++	/*
++	 * The chip could NAK a read request while it is booting so ignore
++	 * errors from regmap_read.
++	 */
++	timeout = ktime_add_us(ktime_get(), CS35L41_GLOBAL_BOOT_DONE_TIMEOUT_US);
++	regmap_read(regmap, CS35L41_IRQ1_STATUS4, &val);
++	while (!(val & CS35L41_OTP_BOOT_DONE) && !ktime_after(ktime_get(), timeout)) {
++		usleep_range(CS35L41_GLOBAL_BOOT_DONE_SLEEP_US / 2,
++			     CS35L41_GLOBAL_BOOT_DONE_SLEEP_US);
++		regmap_read(regmap, CS35L41_IRQ1_STATUS4, &val);
++	}
++
++	if (!(val & CS35L41_OTP_BOOT_DONE)) {
++		dev_err(dev, "Timeout waiting for OTP_BOOT_DONE\n");
++		return -ETIMEDOUT;
++	}
++
++	ret = regmap_read(regmap, CS35L41_IRQ1_STATUS3, &val);
++	if (ret || (val & CS35L41_OTP_BOOT_ERR)) {
++		dev_err(dev, "OTP Boot status %x error\n",
++			val & CS35L41_OTP_BOOT_ERR);
++		if (!ret)
++			ret = -EIO;
++		return ret;
++	}
++	return 0;
++}
++EXPORT_SYMBOL_GPL(cs35l41_wait_boot_done);
++
++int cs35l41_reset_and_boot(struct device *dev, struct regmap *regmap)
++{
++	int ret;
++
++	ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
++	if (ret) {
++		dev_warn(dev, "Failed to write software reset: %d\n", ret);
++
++		/*
++		 * If the write failed, it is likely because the chip is still booting after a
++		 * reset. Wait for boot, then retry the software reset. If the initial write failed
++		 * for another reason, then either waiting for boot, or the second write will fail,
++		 * So we can return the error then.
++		 */
++		ret = cs35l41_wait_boot_done(dev, regmap);
++		if (ret)
++			return ret;
++
++		ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
++		if (ret) {
++			dev_err(dev, "Failed to write software reset on retry: %d\n", ret);
++			return ret;
++		}
++	}
++	usleep_range(2000, 2100);
++
++	return cs35l41_wait_boot_done(dev, regmap);
++}
++EXPORT_SYMBOL_GPL(cs35l41_reset_and_boot);
++
+ MODULE_DESCRIPTION("CS35L41 library");
+ MODULE_AUTHOR("David Rhodes, Cirrus Logic Inc, <david.rhodes@cirrus.com>");
+ MODULE_AUTHOR("Lucas Tanure, Cirrus Logic Inc, <tanureal@opensource.cirrus.com>");
 -- 
 2.53.0
 
