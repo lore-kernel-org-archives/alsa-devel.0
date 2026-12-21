@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE72760B1398
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2613A60B505E
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=na1l3Eer;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMKdFEnF
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=IQBMFcBa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns6X8Slm
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id E4A5660227;
-	Mon, 21 Dec 2026 18:22:16 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz E4A5660227
+	by alsa0.perex.cz (Postfix) with ESMTPS id F1FED602E6;
+	Mon, 21 Dec 2026 18:22:34 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz F1FED602E6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873746;
-	bh=jCKs3rLAL10sTxXNw735UkIWq/27J58i4Np3MH3pQ/U=;
+	s=default; t=1797873765;
+	bh=c/euPvKnOWkRrs/v/bI6WyVYPO6y/jNNNU1CCt0fOk0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=na1l3Eerw0DkmoSc4YlZGKG0fESy7QdleA/kKhHAAIWalnh/95pwL+YWV9GJSOTvX
-	 DSjrTCFhcEofC2yC7mWOmp5jYL3g1m5P3XghwLxlsHnL2ByKfygh6yF/Iqvkt0b2U9
-	 xol4CCzwXARMt1P2UyrKFcPwBuEo2JS0mEnnPPpc=
+	b=IQBMFcBa+x3P0pHaY2n8P4Tg/b6GfW30a9xQ/3j27kEN0CQPx09zMy/v9QkHjL0VV
+	 sWx3lU4OrjITUiticZpxkW5siPUmmxZfs7ZPVwgfeAEAqBC+jPQy1seK33lFNztpqS
+	 cftU4vBUxb3W3BMbn8MlzEPRxlcnnBNq4s5jMmVc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7DE5DF808C9; Mon, 21 Dec 2026 18:19:59 +0100 (CET)
+	id F0A6DF806B0; Mon, 21 Dec 2026 18:20:20 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2E852F808CA;
-	Mon, 21 Dec 2026 18:19:59 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id BADE4F806BB;
+	Mon, 21 Dec 2026 18:20:20 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 2E391F80737; Mon, 21 Dec 2026 18:19:52 +0100 (CET)
+	id 2A1EBF80636; Mon, 21 Dec 2026 18:20:15 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,66 +39,67 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873587;
-	b=RkNFptdSYPVSryrlMjvRpiPJelFhHn20r60OKItrkV38brbFKT5zAAoohiOxux4yIRNT
-	 KxCk9b55SCzai91f4kA4V9dX6rJxITIvBzQnWzgi376EaUjNCLRBghhlNskXLANVYN6Nj
-	 h1wi7CSekotV3BjpRccAZ6dEBeFaikmWgxizkqIdZw1JNGoSHawViwLoXKble9C0oe7vj
-	 b2hadSiQbcSVm7soGI1/z/n8PqqcV/5QQaf9isr6UYv6YoQ2FXlM3rgeovPTHs9kmaDzO
-	 U67cKHqRbEWDvDfEj5AAp+kushpOfHW9QeXc4X2N1cQRhintZmceEhGrIL97zTmvbXg==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873613;
+	b=PQXajWjdUfzf8Xa5XYZ8CBejh/sydzAfoGfa6NBATNGKmwv1aXO0iE5OeJgFoUF6H9hn
+	 d5a1xnZe6oNLTrNYMuIa0W1oWlfDv5frf1jp3nZbj8KwUVEyX+mtSFiCd/ZlrdEb7u+y4
+	 oiXoAonFbPp57QW4Nf8vmrgjRi9fqogtlc7u8iUjH9mXejk/JM6cYT/itc8XhTIFg3/QU
+	 2G/lzEeXM2Ojrk6PrcqMUVRI+mIlVQ1glvqunIQ135jVdVBzqHIIK+FKtcRTSXM6JN3me
+	 JH7zBdm7zETAVRMGAOxl6OgFG0b5Qmh3/rR3yO9p3D2GfzX8wJ79vH+Im4JnCvltwZw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873587;
+	c=relaxed/simple; t=1797873613;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=jCKs3rLAL10sTxXNw735UkIWq/27J58i4Np3MH3pQ/U=;
-	b=TKAFoNR4iBjPdPHBMREdJ0/J4WISSGEZREFSvosBgWYMp+kUvkc9+R4o9iH1RZJvqQkf
-	 0mC0R6xkUpwWLqyCOs4iTmnm9jo+bsQHOltnwCbMUKfpi0A7VEmEcZYae6vVv+FYRAC8n
-	 yXc+XjOzf86M/HQe96wYNyyfaoB4RJtQJw3ztjPfnw9FuGPgu7I70KX8iZAPHsNftXXX4
-	 MJ6t7XtwO+rTzMJLc9lL9ug6FxkX2SNOLSmABVbqk+5LFOyyMgg3AvjNUvFQ77zodU5uW
-	 fYaP+bbjKqUJQABHt2IA0olEuGRIv0Ck3hy14hAlqV9W5FoTgdLjO7JgXIhKUrCA2TQ==
+	bh=c/euPvKnOWkRrs/v/bI6WyVYPO6y/jNNNU1CCt0fOk0=;
+	b=X72U2Jt63kOtwD6mqhqnjLPlWih1aAwHSJ4/OF0jiJ/h+SVG5+TUQ+8PZsYaKlb6SvuS
+	 dfbkdF2ZO3ifzW3lLc0YlFr/XSQ+y4Kq7ASqpnQtu/3gj5YiG9vPgGyHk0sBjoUexvF8T
+	 w1vbEkB8EfiCdIF/WR16FFTBBXNcZjFQD6SXeiu4j5g5hUC/6MNbeHs7tMKKnHRGEEZMY
+	 w9YQ2h+k0jJZkhdAZWEwmRAk3RVacTVb6hZRMe8v+ftLoguTFbJGKlHuYQOw1djvGMbn4
+	 xGU0FAzyMUnPuheQNQvd0e+X+Y2WK7CL0e+oWdzScvDk+R0Q2Gf/x7BI64g7Y0BwKxw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=aMKdFEnF;
+ header.s=k20260515 header.b=Ns6X8Slm;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id EF328F8073C
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:19:45 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz EF328F8073C
+	by alsa1.perex.cz (Postfix) with ESMTPS id 54F10F80636
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:12 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 54F10F80636
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=aMKdFEnF
+ header.s=k20260515 header.b=Ns6X8Slm
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 04FCE6229B;
-	Mon, 21 Dec 2026 17:19:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9085F1F000E8;
-	Mon, 21 Dec 2026 17:19:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 63FB762274;
+	Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5CC21F000D9;
+	Mon, 21 Dec 2026 17:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873584;
-	bh=tDLrDWknbc2aSg3BO2M4se9oMESKx9VkQstB6NbKvIM=;
+	s=k20260515; t=1797873611;
+	bh=FZZBV3KyrcUVBoLHZxhD3ZJpLxz/X5dW9WMGybL3pkc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aMKdFEnFt3WIpBpWF3eqr+4SaAgIw0xoQrVJXrJvM0dSTs3oGPAPL0T7q9b3aOqoZ
-	 YywVLEcazIHB9PR69oTKgMKwoN0eym4FfKIpGQJuW6GYZOJN2pjIo0TfMS010pTPf2
-	 a4iAI1bykQj1yX4JSlVwa4+pblj6skAwGsIW/pXskDgiqxstGWT987lzh0SxzD6HMb
-	 mBb4ZG8rPjPET3XDZK6oZYLijP0+Ox8Az3UzOhIAelZJGUwoKeAM0NEgNJVeO5mZod
-	 ovn6fhf02TXP0coMHvPBa31BIqUDUZBp6BMfcFzr7TcM42e4GOC9nPWV2J3Vf4iJXp
-	 GQougZFqCX/hQ==
+	b=Ns6X8SlmuXwNP4ZuQnZFQU1ET0Et5+26pU6DynU2kCA4aPE4J1Gr/xbdn6/7HvqVh
+	 pKx1VWnULFwSPDBAa4NNwv2r0cn9CZUZwdAdZqKY14/JiL/ulx5AVaQ3Sujgywu9Ut
+	 TXGMQUeIkEQyiIXTr81N2dQqTLW4XO241k9SE6I03sAFfmgwiZTLqRFHwKdVdiY+wD
+	 rPnoSg6UKhFx2JJ6gA0QlPBjNf92bdZEtiaZZ/cFixzStDuXKFvKM/lptedZD8AWfM
+	 7IzxFFT1WvLovgKEulDecFfhS16ThWqH9/H+0nY7ODqIO6cE2AiBAhYYsOtaCYkPcV
+	 szC0JQtsDmdZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Catalonia_State <alejandrolibre@disroot.org>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Liam Girdwood <liam.r.girdwood@intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	vkoul@kernel.org,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix pop noise on ASUS PRIME
- B650M-K
-Date: Mon, 21 Dec 2026 11:52:03 -0500
-Message-ID: <20261221171316.1184659-208-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: soc-compress: Stop running dpcm on free
+Date: Mon, 21 Dec 2026 11:52:19 -0500
+Message-ID: <20261221171316.1184659-224-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +110,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: SOIYVWH7KCHVUC7D572QE7HB4DIPABCX
-X-Message-ID-Hash: SOIYVWH7KCHVUC7D572QE7HB4DIPABCX
+Message-ID-Hash: AJF2PZRPJFVHWYGBFORAH4AR66YR7OLN
+X-Message-ID-Hash: AJF2PZRPJFVHWYGBFORAH4AR66YR7OLN
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/SOIYVWH7KCHVUC7D572QE7HB4DIPABCX/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/AJF2PZRPJFVHWYGBFORAH4AR66YR7OLN/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,360 +131,334 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 81c4b0e3545805f18334273d1d0f72ac50f633ef ]
+[ Upstream commit fc6b7cfdbcf01f5355ae0f870af78bbc72a73c82 ]
 
-The ASUS PRIME B650M-K motherboard with the ALC897 codec produces a
-loud "pop" noise from the audio outputs when the driver initializes
-the codec during boot.
+If the last trigger that the compr device received is a DRAIN then the
+DPCM is left in running state (no stop trigger is sent).
+Before we execute the free we need to send a STOP trigger to make sure that
+both BE and FE is in expected state and prepared for closing.
 
-Add a specific fixup to toggle the EAPD pin (disable, wait 200ms,
-then re-enable) during the initialization phase to eliminate the pop.
-
-Tested-by: Catalonia_State <alejandrolibre@disroot.org>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222096
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Reviewed-by: Liam Girdwood <liam.r.girdwood@intel.com>
+Link: https://patch.msgid.link/20261007084955.1256-8-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `81c4b0e35458` to the checked-out v7.3.6 tree.** The ASUS
-PRIME B650M-K owner reported a loud pop on every boot and a quiet boot
-with the corrected driver. The quirk matches the board’s exact subsystem
-ID. Two upstream hunks need a context adjustment, but all 21 added lines
-can be preserved unchanged. I verified that the adjusted patch applies
-and that the affected driver object builds. [Verified v7.3.6
-patch](/tmp/alc897-review.xx8809ht/asus-b650m-k-v7.3.6.patch) ·
-[Hardware test
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c15)
+Backport `fc6b7cfdbcf0` to the checked-out **Linux 7.3.6** tree. After a
+completed full drain, ALSA can close the compressed stream while Dynamic
+PCM (DPCM) still counts its frontend as running. On a shared backend,
+that stale count can cause DPCM to skip the hardware STOP even when the
+last active frontend stops. I reproduced both state transitions using
+the local kernel functions with mocked hardware callbacks. The patch
+corrected both and applied without modification.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Verb `Fix`. The stated
-intent is to suppress a loud pop during boot on the ASUS PRIME B650M-K.
-|
-| 1.2 Tags | `Tested-by: Catalonia_State <alejandrolibre@disroot.org>` ·
-`Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222096` · `Signed-
-off-by: Zhang Heng <zhangheng@kylinos.cn>` · `Signed-off-by: Takashi
-Iwai <tiwai@suse.de>` · `Link:
-https://patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn`.
-No `Fixes`, `Reported-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-trailer. |
-| 1.3 Body | The author identifies ALC897 initialization as the point
-where the audio outputs pop and describes an external-amplifier control
-sequence that suppresses it. The message gives no affected kernel
-version or electrical diagnosis. |
-| 1.4 Hidden fix | The fix is explicit. The symptom, board, codec, and
-workaround are all named. [Upstream commit](https://linux.googlesource.c
-om/linux/kernel/git/torvalds/linux/+/81c4b0e3545805f18334273d1d0f72ac50f
-633ef) |
+| 1.1 Subject | `ASoC: soc-compress`; action verb `Stop`. The intent is
+to stop a running DPCM stream before freeing its compressed frontend. |
+| 1.2 Tags | `Signed-off-by: Peter Ujfalusi
+<peter.ujfalusi@linux.intel.com>`; `Reviewed-by: Liam Girdwood
+<liam.r.girdwood@intel.com>`; `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. The fourth trailer is the [patch submission link]
+(https://patch.msgid.link/20261007084955.1256-8-
+peter.ujfalusi@linux.intel.com). |
+| 1.3 Body | The author identifies a missing STOP between DRAIN and
+free. The local code narrows the trigger to a **completed full drain**.
+Release already sends STOP while ALSA is still `DRAINING`. The message
+gives no affected version, crash trace, or user report. |
+| 1.4 Hidden fix | This is an explicit teardown fix. The less obvious
+consequence, verified below, is that a missing STOP also leaves the
+backend’s active-start count unbalanced. |
 
-## Phase 2 — Diff
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc662.c`, **21
-additions, 0 deletions**. The only new function is
-`alc897_fixup_asus_b650m_depop()`. |
-| 2.2 Four hunks | **1.** Add the callback. On `HDA_FIXUP_ACT_INIT`, it
-disables the usual EAPD outputs and explicitly disables node `0x1b`,
-sleeps 200 ms, then re-enables both. Other actions return immediately.
-**2.** Append a fixup ID. **3.** Map that ID to the callback. **4.**
-Select it for subsystem ID `1043:87fb`. |
-| 2.3 Mechanism | Board-specific amplifier sequencing. The local generic
-EAPD helper skips node `0x1b`. The reporter’s codec dump identifies
-`0x1b` as the front headphone output and confirms that it supports EAPD.
-[EAPD helper](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:343) · [Reporter’s codec
-dump](https://bugzilla.kernel.org/attachment.cgi?id=311007) |
-| 2.4 Quality and risk | The callback uses existing driver operations
-and an exact subsystem match. The material cost is the 200 ms sleep each
-time this board runs codec initialization, including reinitialization on
-resume. |
+| 2.1 Inventory | One hunk in `sound/soc/soc-compress.c`, **10
+additions, 0 removals**, all in `soc_compr_free_fe()`. Two lines are
+executable. |
+| 2.2 Before and after | Previously, free took the card mutex and
+proceeded to deactivate the frontend and free the backend. The patch
+first invokes the stream’s existing STOP callback if the frontend DPCM
+state is `START`. This changes the normal release path. |
+| 2.3 Mechanism | Full-drain notification sets the ALSA runtime to
+`SETUP`. The DPCM drain handler returns after triggering the component,
+leaving the frontend in `START`. Core release skips STOP in `SETUP`. The
+added call supplies the missing transition. [Drain
+notification](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
+· [Core release](/home/sasha/linux-
+cve/sound/core/compress_offload.c:145) · [DPCM
+trigger](/home/sasha/linux-cve/sound/soc/soc-compress.c:276) |
+| 2.4 Quality and risk | The callback takes the card mutex itself, so
+its placement before the free path acquires that mutex matters. An
+ordinary successful STOP changes the frontend state to `STOP`,
+suppressing a duplicate. The new call ignores a trigger error and
+continues teardown, as core release already does. |
 
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame traces the surrounding quirk table to the
-Realtek driver split, `aeeb85f26c3b`. Following the codec ID into the
-old driver identifies `e5782a5d5054` as introducing ALC897 support in
-v5.10. That establishes the age of codec support. The first kernel
-exhibiting the board-specific pop is unknown. |
-| 3.2 Introducing commit | There is no `Fixes:` target to follow. The
-bug report also marks the issue as non-regressive. |
-| 3.3 File history | Local history includes a timed amplifier quirk for
-the CSL Unity BF24B (`de65275fc94e`, simplified by `ef27d8ce0a3b`) and a
-Beelink amplifier quirk (`2ce1d17dcbb3`). The upstream parent also
-contains `159294c01a0d`, a DECENTA line-in gain fix absent from HEAD. |
-| 3.4 Author | Zhang Heng previously contributed the CSL amplifier quirk
-and other Realtek fixes. `MAINTAINERS` lists Takashi Iwai, the committer
-and second signatory, as a sound maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:25609) |
-| 3.5 Dependencies | The ASUS callback uses no symbol from the DECENTA
-change. The other two patches in the submission change Lenovo DAC
-routing in `alc269.c`. The ASUS fix stands alone. |
-
-## Phase 4 — Mailing list and hardware report
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch by patch ID as
-**v1, patch 3/3**. `b4 dig -a` found one revision. In the four-message
-thread, Iwai accepted all three patches upstream. The thread contains no
-objection, requested revision, or stable nomination. [Submission](https:
-//patch.msgid.link/20261104100427.474270-3-zhangheng@kylinos.cn) ·
-[Maintainer reply](https://lore.kernel.org/r/87zevou09a.wl-
-tiwai@suse.de) |
-| 4.2 Recipients | `b4 dig -w` identified both sound maintainers,
-Takashi Iwai and Jaroslav Kysela, as well as `kailang@realtek.com`,
-`linux-sound`, `linux-kernel`, Zhang Heng, and the hardware tester. The
-thread records Iwai’s acceptance. |
-| 4.3 Bug report | One board owner reported the pop on **every boot**
-with default parameters on Bazzite `7.2.7-ogc1.1.fc44.x86_64`. An
-initial test with module blacklisting still popped. After repeating the
-test without blacklisting, the owner reported a quiet boot and
-apparently normal audio. Other system functions failed during that test,
-and the owner could not repeat it. The attached codec patch contains the
-same hardware operations and subsystem match as the candidate. [Initial
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c0) ·
-[Corrected test](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c15)
-· [Final follow-
-up](https://bugzilla.kernel.org/show_bug.cgi?id=222096#c17) |
-| 4.4 Series | Patches 1 and 2 are `df6cc85923d9` and `994cd0af4dcd`.
-Neither changes the ASUS driver file or supplies a helper used by patch
-3. |
-| 4.5 Stable discussion | Searches of the stable archive for the board
-name and of the stable list index for the board name or bug number
-returned no matches. A control query returned results from the same
-archive. |
+| 3.1 Blame | `2a99ef0fdb35` introduced compressed DPCM, including the
+drain bypass and free path. Its original source already had the
+mismatch. Ancestry places it first in **v3.14**, and it is an ancestor
+of local `HEAD`. The current backend start-count decrement came later in
+`848aedfdc6ba`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. I followed
+blame to `2a99ef0fdb35` and checked the historical drain notification
+and release behavior directly. |
+| 3.3 Related history | In the submission series, `c6cf521a0db3`
+supplies a PCM runtime to compressed frontends and `39f013967e15`
+changes frontend/backend trigger ordering. The local file history also
+contains DPCM locking work, including `9a8b202f8cb7`. |
+| 3.4 Author and review | Peter Ujfalusi is listed as a Sound Open
+Firmware maintainer and has other local ASoC fixes. Liam Girdwood, who
+reviewed the patch and authored the original compressed-DPCM
+implementation, and Mark Brown are listed as ASoC maintainers.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | The local tree lacks the two adjacent ASoC
+commits, but its existing callback already triggers the frontend DAI,
+components, and backend. The separate `84aede82dd4e` fixes drain-
+notification timing. The candidate works on a successfully completed
+drain with the local callback and ordering. |
 
-## Phase 5 — Code semantics
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 Function | `alc897_fixup_asus_b650m_depop()` is the only added or
-modified function. |
-| 5.2 Callers | `alc662_probe()` selects the matching fixup.
-`alc_init()` requests `HDA_FIXUP_ACT_INIT`, and
-`__snd_hda_apply_fixup()` dispatches the registered function pointer.
-[Quirk selection](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc662.c:1047) ·
-[Dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784) |
-| 5.3 Callees | `alc_auto_setup_eapd()` handles EAPD-capable pins in its
-fixed list. `snd_hda_codec_write()` sends values `0` and `2` to node
-`0x1b`. `msleep(200)` separates disable from enable. |
-| 5.4 Reachability | At boot, HDA probe builds controls, which calls
-`snd_hda_codec_init()` and reaches `alc_init()`. `alc_resume()` also
-calls `snd_hda_codec_init()`. Opening an accessible PCM device can wake
-a runtime-suspended codec and take that resume path.
-[Probe](/home/sasha/linux-cve/sound/hda/common/bind.c:124) · [Control
-initialization](/home/sasha/linux-cve/sound/hda/common/codec.c:3097) ·
-[Realtek resume](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:818) · [PCM power-
-up](/home/sasha/linux-cve/sound/hda/common/controller.c:630) |
-| 5.5 Similar patterns | The adjacent CSL initialization quirk sleeps
-between amplifier GPIO writes. The shared Realtek shutdown helper
-already uses EAPD disable and a 200 ms delay for pop suppression. [CSL
-quirk](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc662.c:258) ·
-[Realtek shutdown helper](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:441) |
+| 4.1 Submission and revisions | `b4` matched the patch by patch ID. I
+recovered v1 through v5 and compared their diffs. All five have the
+committed patch ID, `3054aa2314432715d3095de59bf7f6678398c282`. The
+committed version was **v5 07/28**, the latest version located. None of
+the five retrieved threads has a direct reply to this individual patch.
+[Original submission](https://lore.kernel.org/linux-
+sound/20261007084955.1256-8-peter.ujfalusi@linux.intel.com/) |
+| 4.2 Review | `b4 dig -w` confirmed that recipients included Girdwood,
+Brown, Vinod Koul, Takashi Iwai, Srinivas Kandagatla, Daniel Baluta, and
+`linux-sound`. Girdwood supplied the recorded review. |
+| 4.3 Reports and testing | The `Link:` points to the patch submission.
+There is no separate bug report or affected-user count. The cover letter
+reports Arrow Lake IPC4 playback testing on speakers and headphones with
+MP3, AAC, and Vorbis. It explicitly says NXP’s IPC3 testing did **not**
+exercise STOP after DRAIN. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/) |
+| 4.4 Series context | The series adds SOF IPC4 compressed playback. The
+author specifically sought Qualcomm and NXP review because this patch
+changes existing compressed-DPCM behavior. In v2 he also explained that
+IPC4 motivated the combined submission. I found no patch-specific NAK or
+Qualcomm hardware result in the retrieved threads. [Author’s series
+discussion](https://lore.kernel.org/linux-
+sound/3a0e5da9-0971-4136-af9c-45e1bca48861@linux.intel.com/) |
+| 4.5 Stable discussion | I found no explicit stable nomination or
+objection in the recovered discussion. Direct stable-archive searches
+returned access or service errors, so a separate stable-list discussion
+remains **unverified** and carries no weight in the verdict. |
 
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. This tree binds codec ID `0x10ec0897` to the
-ALC662-family driver and lacks the ASUS sequence. The checkout’s
-existing `.config` disables Realtek codec support. The issue applies to
-builds of this tree that enable the driver. [Codec
-ID](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc662.c:1126) ·
-[Driver configuration](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/Kconfig:54) |
-| 6.2 Backport difficulty | **Minor context adjustment.** The unmodified
-patch failed `git apply --check` because it expects the DECENTA enum and
-table entry. I placed the ASUS entries after the local Beelink entries,
-preserving all 21 upstream additions exactly. The adjusted patch passed
-`git apply --check --whitespace=error` and `checkpatch.pl`. With Realtek
-and ALC662 enabled as modules in an isolated build configuration,
-`alc662.o` compiled and contained the new callback. [Verified
-patch](/tmp/alc897-review.xx8809ht/asus-b650m-k-v7.3.6.patch) |
-| 6.3 Equivalent fix | Board-name, subsystem-ID, and file-history
-searches found no equivalent local quirk. The generic initialization
-code enables EAPD but lacks the board-specific off/wait/on sequence.
-[Local initialization](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:765) |
-
-## Phase 7 — Subsystem and maintainer context
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects analog
-audio on matching hardware in the ALSA Realtek HDA driver. |
-| 7.2 Activity | The 20 most recent local Realtek driver commits include
-board-specific fixes for hiss, silent speakers, headset microphones, and
-LEDs. The ASUS change follows the driver’s established quirk mechanism.
-|
+| 5.1 Changed function | Only `soc_compr_free_fe()` changes. [Local
+implementation](/home/sasha/linux-cve/sound/soc/soc-compress.c:203) |
+| 5.2 Callers | `snd_soc_new_compress()` assigns `soc_compr_dyn_ops` to
+a dynamic link. Its `.free` callback is `soc_compr_free_fe()` and its
+`.trigger` callback is `soc_compr_trigger_fe()`. ALSA file release
+invokes `.free` in process context. [Operations
+table](/home/sasha/linux-cve/sound/soc/soc-compress.c:522) · [File
+operations](/home/sasha/linux-cve/sound/core/compress_offload.c:1418) |
+| 5.3 Callees | On successful STOP, the local trigger path reaches
+`dpcm_be_dai_trigger()`. It decrements `be_start` and checks the
+remaining active and paused users before issuing a hardware trigger.
+`dpcm_be_dai_hw_free()` skips a backend in `START`. Last-user shutdown
+can nevertheless free and close it, so the demonstrated defect is the
+missed STOP and count imbalance. [Backend STOP](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:2397) · [Hardware free](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:2135) · [Shutdown](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:1787) |
+| 5.4 Reachability | A process with access to a compressed playback
+device can start playback, issue `SNDRV_COMPRESS_DRAIN`, receive
+completion, and close the file. Qualcomm Q6ASM provides a concrete local
+implementation. Its end-of-stream callback calls
+`snd_compr_drain_notify()`, and the DB845c device tree declares a
+compressed frontend. [Q6ASM completion](/home/sasha/linux-
+cve/sound/soc/qcom/qdsp6/q6asm-dai.c:544) · [DB845c
+frontend](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/sdm845-db845c.dts:772) |
+| 5.5 Similar paths | `dpcm_run_update_shutdown()` already orders
+backend STOP before hardware free and shutdown. Core compressed release
+also sends STOP for `RUNNING`, `DRAINING`, and `PAUSED`. [DPCM route
+shutdown](/home/sasha/linux-cve/sound/soc/soc-pcm.c:2672) |
 
-## Phase 8 — Impact and risk
+### Phase 6 — Applicability to the checkout
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of the affected ASUS board with the ALC897
-codec and its Realtek driver enabled. The quirk uses the full 16-bit
-subdevice mask for `1043:87fb`. |
-| 8.2 Trigger | The documented failure occurs during normal boot without
-user action. An ordinary PCM user with device access can also cause
-codec reinitialization through runtime resume. The report establishes
-the audible symptom at boot only. |
-| 8.3 Severity | **MEDIUM.** A loud transient through connected analog
-outputs on every reported boot is a recurring hardware defect. The
-report documents an audible disturbance. |
-| 8.4 Trade-off | **High benefit on the affected board, low regression
-risk.** The principal cost is 200 ms on each matching initialization,
-potentially noticeable on a runtime wake. The exact match confines that
-cost, and the reporter verified relief in one corrected test. |
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile agrees. The checked-out source contains the
+drain bypass and the unguarded frontend free path. The workspace’s build
+configuration disables ASoC, but this kernel tree supports
+configurations and boards that enable it. |
+| 6.2 Backport difficulty | `git apply --check` succeeded against both
+the working tree and index at a **−104-line offset**. I applied the hunk
+to a temporary copy and compiled the patched `soc-compress.o` against
+the local kernel headers with compressed ASoC enabled for that object.
+No source adjustment was required. |
+| 6.3 Equivalent fix | Local file history and direct inspection found no
+equivalent STOP before free. The unpatched control-flow test confirmed
+the omission. |
 
-## Phase 9 — Synthesis
+### Phase 7 — Subsystem context
 
-**9.1 Record:** The case for inclusion rests on the reproducible boot
-symptom, matching codec dump, successful hardware test, narrow scope,
-and verified local build. The limitations are the single successful
-test, the reporter’s other system failures during that test, and the
-extra resume latency. The first affected release, independent hardware
-reproduction on v7.3.6, and the measured effect on resume remain
-unverified.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, configuration-specific.** This is
+shared ASoC compressed-DPCM infrastructure. The affected callback is
+selected for dynamic compressed links. [ASoC build
+rule](/home/sasha/linux-cve/sound/soc/Makefile:4) |
+| 7.2 Activity | The last 20 local `sound/soc/` commits include SOF,
+codec, power-management, and PCM fixes. The most recent local change to
+`soc-compress.c`, `07c774dd64ba`, changed symmetric-parameter cleanup. |
 
-**9.2 Record:** I applied the criteria against the [checked-out stable
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of ASoC compressed offload on a dynamic
+frontend whose driver supports full drain. The DB845c/Q6ASM path
+establishes applicability independently of the new IPC4 feature. |
+| 8.2 Trigger | Ordinary playback followed by full-drain completion and
+close while DPCM still records `START`. The ioctl path has no capability
+check for DRAIN. Device-node access is required. This sequence needs no
+timing race. |
+| 8.3 Severity | **MEDIUM functional teardown defect.** With one
+frontend, the unpatched test reached hardware free with zero STOP
+callbacks and `be_start == 1`. With two active frontends sharing a
+backend, the stale count also suppressed the backend STOP when the
+remaining user stopped. A field-observed audio symptom, crash, or data
+loss was not established. |
+| 8.4 Risk–benefit | **Meaningful benefit, low regression risk.** The
+patched single-user path issued one backend STOP and reached count zero.
+In the shared case it kept the backend running for the other frontend,
+then issued one STOP when that user stopped. The main uncertainty is
+driver-specific handling of the extra frontend STOP after drain. For
+example, local Q6ASM maps STOP to a firmware end-of-stream command.
+[Q6ASM trigger](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6asm-
+dai.c:1018) |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a reachable local defect, an independently
+demonstrated shared-backend consequence, maintainer review, clean
+application, successful compilation, and before/after control-flow
+tests. **Against:** the hardware evidence is series-level, the local
+trigger ordering differs from the series, and STOP errors are ignored
+during close. **Unresolved:** physical Qualcomm behavior after the
+additional STOP and the number of affected users. |
+| 9.2 Stable rules | See the six checks below. [Local stable
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
+rules.rst:9) |
+| 9.3 Exception | No device-ID, quirk, device-tree, build, or
+documentation exception applies. This qualifies as a functional fix. |
+| 9.4 Decision | Backport the individual commit to **7.3.6**. The local
+test demonstrates why the change matters even without the IPC4 series. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The dump confirms EAPD on the
-explicitly addressed pin. The board owner reported a quiet boot with the
-equivalent sequence. The adjusted object compiled. |
-| Fixes a real user bug | PASS | The reporter documented a loud pop on
-every default boot. |
-| Important enough for stable | PASS | A recurring audible hardware
-defect falls within the rules’ explicit hardware-quirk category. |
-| Small and contained | PASS | 21 additions in one codec file. |
-| No new feature or API | PASS | One internal callback, registered
-through existing tables. |
-| Applies to this tree | PASS | The context-adjusted backport applies
-and compiles on v7.3.6. |
-
-**9.3 Record:** The applicable exception is a hardware-specific audio
-quirk for an already-supported codec.
-
-**9.4 Record:** Include the context-adjusted ASUS fix by itself. The
-DECENTA gain change and the Lenovo series members are unnecessary.
-
-## Verification
-
-| Phase | Actions and results |
+| Stable criterion | Result |
 |---|---|
-| 1 | Checked the repository root, HEAD, Makefile version, and project-
-memory location. The matching project had no memory index. A path-
-limited subject search found the candidate on `origin/master`; `git
-show` verified its message and trailers. |
-| 2 | Read all four diff hunks and checked `git show --numstat`.
-Verified one file, 21 additions, and the exact verb and delay sequence.
-|
-| 3 | Used line-range blame, path-limited file and author histories, a
-codec-ID history search, `git show`, and `git merge-base --is-ancestor`.
-These established codec-support history, neighboring quirks, the missing
-DECENTA context, and the scope of the Lenovo commits. |
-| 4 | Ran `b4 dig` and its `-a`, `-w`, and `-m` modes and read the four-
-message mbox. Direct web views failed; the mbox, Bugzilla HTML and REST
-responses, and attachments provided the original evidence. Compared the
-attached test patch with the candidate and inspected the codec dump.
-Verified the stable search’s empty response and a successful control
-query. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection to trace quirk selection, dispatch, boot initialization, PCM
-power-up, and runtime resume. Checked neighboring amplifier sequences
-and the EAPD helper’s pin list. |
-| 6 | Verified the exact tag and kernel version, compared HEAD with the
-upstream parent, checked ancestry, and searched for an equivalent fix.
-Tested raw and adjusted patch application. The bare diff produced a
-missing-description warning; the formatted backport passed checkpatch.
-Built the object in isolation and verified the callback with `nm`. |
-| 7 | Read the sound entry in `MAINTAINERS`, the codec Kconfig and
-Makefile, and the 20 most recent path-limited Realtek commits. |
-| 8 | Cross-checked the reported frequency and test outcome against
-Bugzilla, the exact match against `SND_PCI_QUIRK`, and the latency
-exposure against the resume call chain. No local hardware or latency
-test was performed. |
-| 9 | Compared those results with the local stable rules, including
-their explicit provision for hardware quirks and adjusted upstream
-backports. |
+| Obviously correct and tested | **PASS.** The state transitions, lock
+placement, object build, and focused callback tests agree. Hardware
+testing coverage is limited as recorded above. |
+| Fixes a real bug affecting users | **PASS.** A supported playback
+operation reaches teardown with an unmatched backend start. |
+| Important issue | **PASS.** A stale count can suppress the last active
+user’s backend STOP. This is a functional hardware-control failure of
+medium severity. |
+| Small and contained | **PASS.** One function, one hunk, two executable
+lines. |
+| No new feature or API | **PASS.** The change reuses the existing STOP
+operation. |
+| Applies to this tree | **PASS.** Clean apply and successful object
+compilation. |
+
+### Verification
+
+| Phase | Verification action and result |
+|---|---|
+| 1 | Matched the subject and supplied blob IDs to
+`fc6b7cfdbcf01f5355ae0f870af78bbc72a73c82`. Read the full commit
+message, author, committer, and all four trailers. |
+| 2 | Inspected the complete diff, line counts, release switch, drain
+notification, frontend state transitions, and card-mutex acquisition.
+These establish the completed-drain distinction and the placement of
+STOP. |
+| 3 | Ran line-limited blame, inspected the introducing source and
+adjacent commits, checked ancestry, and searched path-limited file and
+author history. Confirmed the introducing commit is absent from v3.13,
+present in v3.14, and present at `HEAD`. Read the relevant maintainer
+entries. |
+| 4 | The initial `b4 dig` matched the patch ID but timed out amid
+archive errors. `b4 dig -w` recovered the submission and recipients.
+After `-a` timed out, `b4 mbox` recovered all five revision threads.
+Compared their patch IDs, checked direct replies, and read the cover
+letter, review discussion, and maintainer response. Direct web and
+stable-list lookups were incomplete. |
+| 5 | Traced the ioctl, completion, file-release, operations-table,
+frontend trigger, backend counter, hardware-free, and shutdown paths in
+the checkout. Cross-checked Q6ASM registration and drain handling
+against the DB845c device tree. |
+| 6 | Verified `HEAD`, Makefile version, local configuration, file
+history, and clean patch application. Built a temporary patched object
+with compressed ASoC enabled. The reviewed source files have no working-
+tree changes. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the ASoC Makefile, the last 20
+subsystem commits, and the local history of the affected file. |
+| 8 | Compiled and ran a temporary harness using the local drain-notify,
+core-release, frontend-trigger, frontend-free, and backend-trigger
+functions. Compared original and patched behavior for completed full
+drain, drain in progress, completed partial drain, running close,
+explicit STOP, never-started close, and shared-backend close. All
+assertions passed, including the remaining shared user’s final STOP.
+Hardware callbacks and surrounding kernel services were mocked. |
+| 9 | Compared the results with the checkout’s stable rules.
+**Unverified:** physical-device behavior on patched 7.3.6, field
+incidence, and any separate stable-list discussion. The verdict rests on
+the verified local state and callback behavior. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc662.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ sound/soc/soc-compress.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc662.c b/sound/hda/codecs/realtek/alc662.c
-index c1c7277b6754a..a0efd4596c880 100644
---- a/sound/hda/codecs/realtek/alc662.c
-+++ b/sound/hda/codecs/realtek/alc662.c
-@@ -284,6 +284,21 @@ static void alc662_fixup_csl_amp(struct hda_codec *codec,
- 	}
- }
+diff --git a/sound/soc/soc-compress.c b/sound/soc/soc-compress.c
+index b8402802ae784..e827c41b104e2 100644
+--- a/sound/soc/soc-compress.c
++++ b/sound/soc/soc-compress.c
+@@ -207,6 +207,16 @@ static int soc_compr_free_fe(struct snd_compr_stream *cstream)
+ 	struct snd_soc_dpcm *dpcm;
+ 	int stream = cstream->direction; /* SND_COMPRESS_xxx is same as SNDRV_PCM_STREAM_xxx */
  
-+static void alc897_fixup_asus_b650m_depop(struct hda_codec *codec,
-+					  const struct hda_fixup *fix, int action)
-+{
-+	if (action != HDA_FIXUP_ACT_INIT)
-+		return;
++	/*
++	 * The core will not send a STOP trigger on free if the device is in
++	 * DRAIN state, but we need to stop BE and FE before we can proceed to
++	 * free the stream.
++	 * Run the STOP trigger if the DPCM state is START (DRAIN is not
++	 * changing the DPCM state).
++	 */
++	if (fe->dpcm[stream].state == SND_SOC_DPCM_STATE_START)
++		cstream->ops->trigger(cstream, SNDRV_PCM_TRIGGER_STOP);
 +
-+	alc_auto_setup_eapd(codec, false);
-+	snd_hda_codec_write(codec, 0x1b, 0,
-+			    AC_VERB_SET_EAPD_BTLENABLE, 0);
-+	msleep(200);
-+	alc_auto_setup_eapd(codec, true);
-+	snd_hda_codec_write(codec, 0x1b, 0,
-+			    AC_VERB_SET_EAPD_BTLENABLE, 2);
-+}
-+
- enum {
- 	ALC662_FIXUP_ASPIRE,
- 	ALC662_FIXUP_LED_GPIO1,
-@@ -345,6 +360,7 @@ enum {
- 	ALC662_FIXUP_CSL_GPIO,
- 	ALC897_FIXUP_BEELINK_SER6_AMP,
- 	ALC897_FIXUP_LIMIT_LINEIN_BOOST,
-+	ALC897_FIXUP_ASUS_B650M_DEPOP,
- };
+ 	snd_soc_card_mutex_lock(fe->card);
  
- static const struct hda_fixup alc662_fixups[] = {
-@@ -810,6 +826,10 @@ static const struct hda_fixup alc662_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc897_fixup_limit_linein_boost,
- 	},
-+	[ALC897_FIXUP_ASUS_B650M_DEPOP] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc897_fixup_asus_b650m_depop,
-+	},
- };
- 
- static const struct hda_quirk alc662_fixup_tbl[] = {
-@@ -858,6 +878,7 @@ static const struct hda_quirk alc662_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x1b73, "ASUS N55SF", ALC662_FIXUP_BASS_16),
- 	SND_PCI_QUIRK(0x1043, 0x1bf3, "ASUS N76VZ", ALC662_FIXUP_BASS_MODE4_CHMAP),
- 	SND_PCI_QUIRK(0x1043, 0x8469, "ASUS mobo", ALC662_FIXUP_NO_JACK_DETECT),
-+	SND_PCI_QUIRK(0x1043, 0x87fb, "ASUS PRIME B650M-K", ALC897_FIXUP_ASUS_B650M_DEPOP),
- 	SND_PCI_QUIRK(0x105b, 0x0cd6, "Foxconn", ALC662_FIXUP_ASUS_MODE2),
- 	SND_PCI_QUIRK(0x144d, 0xc051, "Samsung R720", ALC662_FIXUP_IDEAPAD),
- 	SND_PCI_QUIRK(0x14cd, 0x5003, "USI", ALC662_FIXUP_USI_HEADSET_MODE),
+ 	snd_soc_dpcm_mutex_lock(fe);
 -- 
 2.53.0
 
