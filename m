@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78AA606A6BB
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6AB606A6B6
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:55:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=BeQf7UQr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSin3quF
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=TgdQAyLb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipq5DUUZ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 2A7D3606EF;
-	Mon, 21 Dec 2026 18:54:51 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2A7D3606EF
+	by alsa0.perex.cz (Postfix) with ESMTPS id 3F1F0606FD;
+	Mon, 21 Dec 2026 18:55:10 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 3F1F0606FD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875701;
-	bh=xH5QHSjZM1tMDM+hShJRwvfghXht5d5T6MP53t1Bhfs=;
+	s=default; t=1797875720;
+	bh=o1MEjn9ceri6JJdS/tIjKI6SZc022ZjtUrAaAvUaKV4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=BeQf7UQrlfD+FZIfjFELi2yPiUF2uhOR3DQJn5VY4cPi98L6ZxhI1gn6gKi9hDqn+
-	 vOIdXHqBw+K6gGUuNBWvrnP1Arq4VAN8nAcVQX8tGOmGpQnVJ3Bfkub9j3jzX0MLpU
-	 JCanhcau8raN1i+n9Y+1PUTEouBljGqKeBavslIs=
+	b=TgdQAyLbCxIlWVZH8wV6tmsa4lzjEn17znmZcmHcX5EIWmLW9SLEEUL7w7Huto4vp
+	 u7yspFbg5l+ZQrh9sAFyw/LPADchH6q8Fe7bewaMMguPzxfvcnb75nZycCqWOzDiDj
+	 Ql9VrjgaPfL6zbNb49PahXjV+YjMAWWYH0UqPxGo=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DFA3DF89B21; Mon, 21 Dec 2026 18:43:12 +0100 (CET)
+	id 5C071F89B2E; Mon, 21 Dec 2026 18:43:16 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 3314EF89B29;
-	Mon, 21 Dec 2026 18:43:12 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id D340CF89B35;
+	Mon, 21 Dec 2026 18:43:15 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 284F6F89842; Mon, 21 Dec 2026 18:43:03 +0100 (CET)
+	id 40012F89842; Mon, 21 Dec 2026 18:43:05 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874980;
-	b=FWRVaaiML9pgWP+H4ltkUj/EWvwP06OqfyAcOiZv6KFSm6FydCPSrPZWFWs5aLMhjkAW
-	 iHcN/lMU/xziBRE0oB7Lt5A9vWZ2UfntVm8Su35IBrrbT8cpSOyAIjnYpyEtjyPo6bb0J
-	 OQ0tifchB9jigeKsze4o/CHTanAv3YHHQEDT4+kMK05PzU7cFDNMv4g2Ci5obWXi6OSs0
-	 o3OwYAWKZLW3NXyq8H6V0E6bj+r9fnQ0nVrEnUOCoL9C9EhbqMei/VYn0fPRt+gmXeNbV
-	 cvTlglblAHCq4JHCItRVw//yu3k3xn9OM2cD22nzbK/kO50vHq/NDGC/ITrbXN5tXOA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874983;
+	b=dlKhjGVOxjUVMcaDTxaOpUTO+wl6N1hTWf5LIHwNsFIrqNWGCd3iq/mgkgLko94Pk31u
+	 0Gd/FhH89gU+xzrReh45aGI0tHgxTc72dVwiFleVsiEgiUZhgXThKLQ0NhW8DbcYwkNqW
+	 svCNCWsYiygirie5nVdgXPT2WZFaoJ8Yu6HLNYrjHJuUlGuxm2Ej5B+TMWwC8+Zs6CBPE
+	 ybKsWFFr2WVspPFaXZvI56WPhx8hF9eeCLZn+CS/memgs/d+S498/NdBkZw4jzsm0CelM
+	 00QmQtfqbD8HNjvVGsJgM/fsmgFY4e9f3jjqF6RcSV+j/K8GnQ1ZTBKXdEOm5MD4Iow==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874980;
+	c=relaxed/simple; t=1797874983;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xH5QHSjZM1tMDM+hShJRwvfghXht5d5T6MP53t1Bhfs=;
-	b=qa+y/vtPSMPtijpAHWu6XqsSdEDkNAqqhnFcKGtm7U/VAsUcLn71HcnOcOOGMuwsHCBn
-	 nN0kd4rC32YESk7mXltmhhypUqJGFUA1XQcfGndzjodGeIwSgOpE/o97by7Kj9710FvAi
-	 L5AREu4UZGeTTeGXrF7mh/jdu9DmehuvDTIp6XU2REPIh6+gHgwieLZS9ABb7/zS6ECB9
-	 Z47s3FW8yAbt3cjErEutIO5dH1XLehtDHk9KSZG1jQKYln1ZAxJGgYeU48o/E1sq/udgq
-	 qpfrsHHRm5zIysoqQeeTh8XOPxtm8HQzz0c0VqA9Ph7OOHoB+PfNUaAld66NPyMWk8Q==
+	bh=o1MEjn9ceri6JJdS/tIjKI6SZc022ZjtUrAaAvUaKV4=;
+	b=ne+EI8viO6lyrYRydK6/cqAjbZbjEgoerSbDu4f5xRMyAu0gXxCmQS0llhHJReT6crMj
+	 8yh6M4ZF4JiiULbEflG7G1GgXelISN8sr7bZNUQqlM+Cm34rh7VAwPDQbTAt02Y/nVP4A
+	 8ApR9KcvAjSl8d/jMtJCVTehqzIh0IXVHRwlVY2z1cKT5oWa45sr7ZeXlsHnS0il3wzIB
+	 YHFwT82j+zMBv2yRjgdFrrZmBGzYINbNlxddWYKplegBoJg8WBGGlNh46u54EwYTKkAnt
+	 ZYDNmY1wf3KO166J214SLkEh/OU/dQ9QHxSPJ+WuC13GQJv68CtZ+hsMxmZ3Vp0nQ7A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=YSin3quF;
+ header.s=k20260515 header.b=ipq5DUUZ;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 1C440F89AFB
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:42:58 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1C440F89AFB
+	by alsa1.perex.cz (Postfix) with ESMTPS id CA39CF8982C
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:43:01 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz CA39CF8982C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=YSin3quF
+ header.s=k20260515 header.b=ipq5DUUZ
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 95CC845829;
-	Mon, 21 Dec 2026 17:42:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87BF31F000DA;
-	Mon, 21 Dec 2026 17:42:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 934264582D;
+	Mon, 21 Dec 2026 17:43:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8809D1F000D9;
+	Mon, 21 Dec 2026 17:42:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874977;
-	bh=C+eaLfpq4g2yWgxxn16fedLnuxO59bfI31wfoKeOvp4=;
+	s=k20260515; t=1797874980;
+	bh=8qEZLZF4yK3Clpjc0TrIIwVYOQA0EBuBaqDm5yMZWqY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YSin3quFV/KQ32X20AuONJAc0A9TmpjrPRL6dioRjAzRGTDa2B5uAHmpaDaDkkQDN
-	 4SO9H5i2iiaoMTtDI6AcWMAAiGNRKkZidPRECZ5iHNb1wow7HHHUlcsRr7aQZFkSjz
-	 k9ctX/kCEoDNuNkx6+Snl1VTBtHXaE2zJd/pWVojVrfHjBdLP8QSs8eUt8EblxhvtP
-	 MlL0ywwDl/sxoP5AnFiz3QUGwr1s6q8QVO6RabnmDBU9jOInjh/0L14hiAvfqzjkeC
-	 9op8usl7ATuqIgXzylKJOeE60lApSaixYfQj+wNeOsYZSXP/dhWiNvmkxq7lqUvnqH
-	 PwYafP86e3DZg==
+	b=ipq5DUUZ0SvCg0VQH6wa5nHuLB+K1uUqU6QPD0fULwXEGpAYPDIcDI2Wl2juOq4n4
+	 L7XWgWRSuomnzGHGFYGBsaqYd8q1d5vzdA1oAAWBd4bD2SZpKTmsd/O38obVdGhqxp
+	 3syMq3RKINepvmXXEOvB6DHQoScVd9rj+keeMn1f538HiDom05nulhKoQXMX0Chnky
+	 rP4ojl//auxHnGp61AhFh7iaBDTMRoVuNnqzqeu9Qin7nqjNx8AXzOZ12sROeVYInx
+	 zEHcQ/xaNcaimAnaACyqTrfWf88i31I64TLxkrBCKK5hcp3FPOPLX6o9YpbKTLJdrx
+	 C8Dt7gQDBZEQg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+Cc: Shawn Rainey <rainey.shawn+kaudio@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: control: Clear user-provided numid
- before adding a control
-Date: Mon, 21 Dec 2026 12:04:46 -0500
-Message-ID: <20261221171316.1184659-971-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: add quirk for Novation
+ UltraNova (1235:0011)
+Date: Mon, 21 Dec 2026 12:04:48 -0500
+Message-ID: <20261221171316.1184659-973-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,10 +106,9 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: F2SO2AU3F7VLRJW4B6AOX6JIJRSJFV7G
-X-Message-ID-Hash: F2SO2AU3F7VLRJW4B6AOX6JIJRSJFV7G
+Message-ID-Hash: 4W4VPKCGKNWOSCWVTGGFVJ7JK3BBC3JW
+X-Message-ID-Hash: 4W4VPKCGKNWOSCWVTGGFVJ7JK3BBC3JW
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/F2SO2AU3F7VLRJW4B6AOX6JIJRSJFV7G/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/4W4VPKCGKNWOSCWVTGGFVJ7JK3BBC3JW/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,286 +128,284 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+From: Shawn Rainey <rainey.shawn+kaudio@gmail.com>
 
-[ Upstream commit 1b5e85fd6cd25825c39e4385df7fb55f64b4520f ]
+[ Upstream commit 31ce8c24dfc8210e80ff610b35e5465cf2066323 ]
 
-Clear the user-provided numid before checking for duplicate controls.
+The device reports vendor-specific class on all interfaces, so the
+standard parser rejects it and no card is created.  Add a composite
+quirk with fixed audio and raw-MIDI layouts.  The id table entry
+matches interface 0 only so that the vendor control interfaces (2/3)
+are left unbound for userspace access.
 
-A non-existing numid can cause the duplicate control ID check to be
-skipped, allowing a control with the same name and index to be added.
+The endpoints advertise no synchronization and the device provides no
+feedback; both streams are locked to the USB SOF.  The playback entry
+is marked USB_ENDPOINT_SYNC_SYNC so that generic sync-EP detection
+does not pair the capture data endpoint (0x82) as implicit feedback
+for the output stream; the capture entry needs no override, as its
+.ep_idx = 1 already keeps it out of sync-EP detection.
 
-Since the kernel assigns the numid when adding a control,
-ignore the value provided by userspace.
+Verified on hardware: audio duplex at both supported rates, raw MIDI
+in/out, and complete patch dumps as SysEx on the MIDI endpoints.
 
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Link: https://patch.msgid.link/20261102135034.2751-1-sreekuttan2156239@gmail.com
+Signed-off-by: Shawn Rainey <rainey.shawn+kaudio@gmail.com>
+Link: https://patch.msgid.link/20261023122513.1025684-1-rainey.shawn+kaudio@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `1b5e85fd6cd2` to the checked-out Linux v7.3.6 tree.**
-An ALSA control add can succeed when it should return `-EBUSY`, leaving
-two controls on the same card that an application cannot distinguish by
-name and index. Moving one assignment restores the existing duplicate
-check. The local file matches the upstream patch’s preimage byte for
-byte, the patched file compiled, and focused tests passed.
+# Should 31ce8c24dfc82 ("ALSA: usb-audio: add quirk for Novation
+UltraNova (1235:0011)") go to 7.3.y?
 
-### Phase 1 — Commit message
+Yes. It is a self-contained quirk-table entry for an existing driver.
+Without it the UltraNova gets no sound card on this tree, and the patch
+applies cleanly here.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: control` · `Clear` · Ignore the caller’s numeric
-control ID before adding a userspace control. |
-| 1.2 Tags | `Signed-off-by: Sreeraj S Kurup
-<sreekuttan2156239@gmail.com>` · `Link:` to the original submission ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
-trailers. [Original submission](https://patch.msgid.link/20261102135034.
-2751-1-sreekuttan2156239@gmail.com) |
-| 1.3 Body | The author describes a duplicate control being accepted
-because a nonexistent numeric ID directs lookup away from the name and
-index. The kernel assigns the numeric ID itself. The message gives no
-affected version, crash trace, or test result. |
-| 1.4 Hidden fix | This is an explicit correctness fix. The observable
-error is successful registration where the exclusive-add operation
-should report a conflict. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject:** `ALSA: usb-audio:`, verb "add quirk". It enables a
+  device that the generic parser cannot handle.
+- **1.2 Tags:** Author SoB (Shawn Rainey), `Link:` to the v2 posting,
+  maintainer SoB (Takashi Iwai). There is no Fixes:, Reported-by:,
+  Tested-by: or Cc: stable. The author states the hardware testing in
+  the body.
+- **1.3 Body:**
+  - All interfaces report vendor-specific class, so the standard parser
+    rejects the device and no ALSA card is created.
+  - The fix is a composite quirk with fixed audio formats on interface 0
+    and raw-byte MIDI on interface 1.
+  - The table entry matches only interface 0, so vendor interfaces 2 and
+    3 stay free for userspace.
+  - Playback is marked `SYNC_SYNC` so the generic sync-EP code does not
+    pair capture EP 0x82 as implicit feedback.
+  - The author reports testing on real hardware: duplex audio at 44.1
+    and 48 kHz, raw MIDI in and out, and SysEx dumps.
+- **1.4 Hidden fix?** It is not hidden. It is an explicit hardware-
+  enablement quirk, which is a stable exception category.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `snd_ctl_elem_add()` in
-`sound/core/control.c`, with two insertions and one deletion. One
-insertion is a blank line. |
-| 2.2 Before and after | Previously, only replacement cleared
-`info->id.numid`. The patch moves the assignment just after name
-validation, so both add and replace clear it before using the ID.
-[Changed function](/home/sasha/linux-cve/sound/core/control.c:1744) |
-| 2.3 Mechanism | `snd_ctl_find_id()` takes the numeric lookup path
-whenever `numid` is nonzero. A numeric miss returns directly. Clearing
-the field selects lookup by interface, device, subdevice, name, and
-index. `__snd_ctl_add_replace()` then returns `-EBUSY` on a match and
-assigns a fresh numeric ID on successful insertion. [ID
-lookup](/home/sasha/linux-cve/sound/core/control.c:843) · [Exclusive-add
-check](/home/sasha/linux-cve/sound/core/control.c:461) |
-| 2.4 Quality | The change restores the check at the point where
-userspace input enters control creation. Replacement already cleared the
-field before removal. The diff changes no locks, allocation, driver
-callbacks, or UAPI structures. |
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1** One file, `sound/usb/quirks-table.h`, with 63 lines added and
+  none removed. It is a single new entry in the `usb_audio_ids` table.
+- **2.2** Before, 1235:0011 had no entry, so `snd-usb-audio` did not
+  bind and the device was unusable. After, interface 0 matches and the
+  composite quirk sets up:
+  - a playback format: S16_LE, 4 channels, EP 0x01;
+  - a capture format: S24_3LE, 2 channels, EP 0x82, `ep_idx=1`;
+  - raw MIDI on interface 1.
+- **2.3** Category (h), a hardware quirk / device ID addition.
+- **2.4** It only matches this VID/PID, so no other device is affected.
+  The structure copies the neighbouring Twitch (1235:0018) and Saffire 6
+  (1235:0010) entries. The `SYNC_SYNC` and `ep_idx` choices are
+  explained, and they match what `snd_usb_audioformat_set_sync_ep()`
+  does in this tree (see Phase 5).
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `2225e79b9b03` moved the reset inside `if
-(replace)` during a stack-usage refactor. That refactor also omitted the
-ID copy. `e79d74ab2533` restored the copy, which let the uncleared
-numeric ID reach duplicate lookup on add. Both commits are ancestors of
-local `HEAD`. The combination first shipped in v4.1 and was present by
-v4.1-rc1. |
-| 3.2 `Fixes:` target | The candidate has no `Fixes:` trailer. Its
-origin was verified from blame, both historical diffs, and release
-ancestry. |
-| 3.3 File history | The recent local fix `aa7e5d71f90c` added a card-
-shutdown check in the same function. It addresses disconnect handling.
-Inspection of its diff and the current file confirms the duplicate-ID
-issue persists. |
-| 3.4 Author | Sreeraj S Kurup also authored ALSA compress and memory-
-allocation fixes, `8794e2454799` and `9a4a81718b05`. The `SOUND`
-maintainers listed locally are Jaroslav Kysela and Takashi Iwai. Iwai
-committed this patch. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 Dependencies | The patch uses an existing field, assignment, and
-lookup path. It applies standalone, and the original submission is a
-single patch. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists
+- **3.1 / 3.2** Not applicable. This is a new entry with no buggy commit
+  and no Fixes: tag.
+- **3.3** The recent history of the file is all quirk additions and
+  fixes. Mininova (1235:001e, b2e9d2cbbb71b) is a similar Novation
+  entry. No prerequisites.
+- **3.4** The author is an outside contributor. The patch was applied by
+  the ALSA maintainer, Takashi Iwai.
+- **3.5** No dependencies. Everything the entry uses already exists in
+  this tree:
+  - `USB_DEVICE_INTERFACE_NUMBER` (`include/linux/usb.h:1077`);
+  - the `QUIRK_DATA_COMPOSITE`, `QUIRK_DATA_AUDIOFORMAT` and
+    `QUIRK_DATA_RAW_BYTES` macros (quirks-table.h);
+  - the `ep_idx`, `ep_attr`, `maxpacksize` and `rate_table` fields of
+    `struct audioformat` (card.h).
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID. `-a` found
-one revision, v1. The three-message thread contains the submission,
-Iwai’s November 3 acceptance, and the author’s November 4
-acknowledgement. No objection, requested change, or stable nomination
-appeared in that thread. [Review thread](https://lore.kernel.org/linux-
-sound/20261102135034.2751-1-sreekuttan2156239@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` confirmed both sound maintainers, `linux-
-sound`, and `linux-kernel` were included. Iwai replied. The commit has
-no formal `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The commit link leads to the patch itself. The bug-
-description search found the same three messages. An independent report,
-affected-user count, and field frequency remain unverified. |
-| 4.4 Series | The author/subject search and the saved thread identified
-one patch. The November 4 message was a thank-you, not a revised
-submission. |
-| 4.5 Stable discussion | Stable-list searches for the subject and
-underlying duplicate-control issue returned no matches. This had no
-weight in the decision. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1** `b4 dig -a` found v1 (2026-10-22) and v2 (2026-10-23). The
+  committed version is v2, the latest.
+  - v2 changelog: `.ep_idx = 1` was set on capture, because leaving it
+    at 0 made the sync-EP code treat capture as playback. `SYNC_SYNC`
+    was dropped from capture. Both changes came from review feedback,
+    and the author re-tested on hardware.
+- **4.2** linux-sound and LKML were on Cc. Takashi Iwai replied "Applied
+  now. Thanks."
+- **4.3** No external bug report. The trigger is simply plugging the
+  device in.
+- **4.4** It is a standalone patch, not part of a series.
+- **4.5** No stable discussion found, and no NAKs.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `snd_ctl_elem_add()` is the only function
-changed. |
-| 5.2 Callers | The native ioctl handler calls it through
-`snd_ctl_elem_add_user()`. The 32-bit compat handler calls it through
-`snd_ctl_elem_add_compat()`. Both paths copy the caller’s control ID.
-[Native wrapper](/home/sasha/linux-cve/sound/core/control.c:1875) ·
-[Compat wrapper](/home/sasha/linux-cve/sound/core/control_compat.c:378)
-|
-| 5.3 Callees | After validation, `snd_ctl_new()` allocates the control,
-the caller’s ID is copied into it, and `__snd_ctl_add_replace(...,
-CTL_ADD_EXCLUSIVE)` checks and inserts it under `controls_rwsem`.
-Replacement first calls `snd_ctl_remove_user_ctl()`. |
-| 5.4 Reachability | The control-device file operations expose the add
-and replace ioctls. A process with access to the sound card’s control
-device can reach the affected path without a capability check in the
-handler. Both fast and ordinary lookup give a nonzero `numid`
-precedence. [Ioctl dispatch](/home/sasha/linux-
-cve/sound/core/control.c:2031) · [Lookup](/home/sasha/linux-
-cve/sound/core/control.c:843) |
-| 5.5 Similar patterns | The driver-side `snd_ctl_new1()` builds a
-control from identifying fields and leaves numeric-ID assignment to
-registration. The existing userspace replacement path also clears
-`numid`. Both support the proposed placement. [Driver-side
-constructor](/home/sasha/linux-cve/sound/core/control.c:263) |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1 / 5.2** No functions change; it is data only. The entry is used
+  by `usb_audio_probe()` through the USB core's id matching.
+  `create_composite_quirk()` (`sound/usb/quirks.c:36`) builds each sub-
+  quirk and claims interface 1 with `usb_driver_claim_interface`.
+- **5.3 / 5.4** In this tree, `snd_usb_audioformat_set_sync_ep()`
+  (`sound/usb/pcm.c:356-363`) returns early in both cases:
+  - when `fmt->ep_idx > 0`, which covers the capture entry;
+  - for playback with `attr == USB_ENDPOINT_SYNC_SYNC`, which covers the
+    playback entry.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local add path still copies the input ID with the
-reset confined to the replacement branch. |
-| 6.2 Backport difficulty | Clean application. The local `control.c`
-blob and the upstream parent blob are both `535ceba294acf`. `git apply
---check --verbose` passed. The exact patched file compiled against the
-checkout’s configured kernel headers. |
-| 6.3 Equivalent fix | The local source retains the faulty behavior. A
-path-limited history search found no equivalent correction, and the
-candidate is not an ancestor of local `HEAD`. |
+  So the behaviour described in the commit message holds here. The path
+is reached by USB enumeration of this one device.
+- **5.5** The Twitch and Saffire 6 entries for the same vendor use the
+  same composite pattern.
 
-### Phase 7 — Subsystem context
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is shared ALSA control code
-built into `snd` under `CONFIG_SND`. Its scope spans sound-card drivers
-that expose the control interface. [ALSA build rules](/home/sasha/linux-
-cve/sound/core/Makefile:7) |
-| 7.2 Activity | The latest 20 local `sound/core/` commits show active
-maintenance across PCM, jack, timer, and control code. The age of this
-particular defect is established separately by its history. |
+- **6.1** The tree is v7.3.6. There is no 1235:0011 entry today, and no
+  other driver in `drivers/` or `sound/` claims that ID. The usb-audio
+  fixed-endpoint quirk machinery is present.
+- **6.2** `git apply --check` on the upstream patch succeeds: "Hunk #1
+  succeeded at 2167 (offset -192 lines)". The context (end of the Twitch
+  entry, start of the Mininova entry) matches exactly.
+- **6.3** The upstream commit is not an ancestor of HEAD, and no other
+  UltraNova support exists in this tree.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Applications that create userspace ALSA controls,
-and applications that subsequently enumerate or look up controls on the
-affected card. |
-| 8.2 Trigger | An add supplies an unused nonzero numeric ID alongside a
-compound ID that already identifies a control. This is deterministic and
-requires access to the control device. Its frequency in deployed
-applications is unknown. |
-| 8.3 Severity | **MEDIUM.** Enumeration walks the registered controls,
-while lookup by compound ID returns one match. Applications can
-therefore see both entries yet cannot distinguish them by that ID. The
-evidence establishes a userspace-visible correctness failure. It does
-not establish a crash or security impact.
-[Enumeration](/home/sasha/linux-cve/sound/core/control.c:950) ·
-[Control-info lookup](/home/sasha/linux-cve/sound/core/control.c:1219) |
-| 8.4 Trade-off | **Moderate benefit, very low regression risk.** The
-fix restores control identity and the expected `-EBUSY` result. Adds
-with zero `numid` already follow this path, and replacement already
-clears it. |
+- **7.1** ALSA USB audio. The change is limited to one device
+  (peripheral), inside a widely used driver.
+- **7.2** `quirks-table.h` is very active, and quirk additions are
+  routinely backported.
 
-### Phase 9 — Synthesis
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence weighed | **For:** verified local defect, observable
-ioctl behavior, maintainer acceptance, exact preimage, successful
-compilation, and passing focused tests. **Limitations:** field frequency
-is unknown, and no live-device test was performed. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** Source trace,
-compilation, and focused tests support the change. **2. Real user-
-visible bug — PASS.** Exclusive add can admit a duplicate. **3.
-Important issue — PASS.** Ambiguous control identity is a concrete
-interface failure covered by the local rules’ broader correctness
-criterion. **4. Small and contained — PASS.** One assignment moves
-within one function. **5. No new feature or API — PASS.** **6. Applies
-to this tree — PASS.** [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as a functional bug fix.
-|
-| 9.4 Decision | Backport the upstream change as written to v7.3.6. |
+- **8.1** Only owners of a Novation UltraNova are affected.
+- **8.2** Plugging the device in. Today no card is created.
+- **8.3** The device is completely unusable as an audio or MIDI
+  interface on Linux. That is a hardware-enablement failure, not a
+  crash.
+- **8.4** The benefit is that a real device starts working. The risk is
+  very low: data only, matched to a single VID/PID, reviewed by the
+  maintainer through one revision, and tested on hardware.
 
-### Verification
+## Phase 9: Synthesis
 
-- **Phase 1.** Identified the checkout with `git describe HEAD`, `git
-  rev-parse`, and the Makefile. A path-limited subject search located
-  the upstream commit on `origin/master`. `git show` confirmed its body,
-  author, committer, and trailers. The matching local project directory
-  had no `memory/` index.
-- **Phase 2.** `git show --numstat`, the complete diff, and reads of the
-  local add, match, lookup, and insertion functions confirmed the line
-  count, control flow, duplicate error, and kernel ID assignment.
-- **Phase 3.** Targeted `git blame`, historical file reads, and `git
-  show` distinguished the refactor from the subsequent ID-copy fix. `git
-  merge-base --is-ancestor` checked both commits against v4.0, v4.1-rc1,
-  and local `HEAD`. Path-limited file, author, and function-history
-  searches and `MAINTAINERS` established the surrounding changes and
-  maintainer roles.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
-  read all three saved messages. Direct web and HTML archive requests
-  failed. The b4/public-inbox interface retrieved the thread and
-  completed the author, bug-description, and stable-list searches.
-- **Phase 5.** Semcode was unavailable. Local source searches traced
-  native and compat dispatch, device registration, both lookup
-  implementations, the exclusive-add guard, and the driver-side
-  constructor.
-- **Phase 6.** Compared the local and upstream-parent blob IDs, checked
-  candidate ancestry, searched local history, and ran `git apply
-  --check`. Built the patched `control.o` in a temporary directory. The
-  tracked ALSA source remained clean.
-- **Phase 7.** Read `sound/core/Makefile`, the `SOUND` maintainer entry,
-  and the latest 20 path-limited `sound/core/` commits.
-- **Phase 8.** Traced control enumeration and lookup. Focused tests
-  exercised the patched function’s opening block, the actual ID matcher,
-  and the exclusive-add guard with stubbed storage. Matching indices
-  returned `-EBUSY`, a distinct index passed the guard, and replacement
-  preserved removal errors. The first harness build used a raw UAPI
-  header and failed. Exporting the checkout’s header resolved it, and
-  the tests passed.
-- **Phase 9.** Compared these results with the checked-out stable rules.
-  End-to-end ioctl behavior on a running patched kernel remains
-  unverified. The environment had no `/dev/snd`.
+- **For backporting:** it is a classic quirk for an existing driver,
+  small, data-only and device-scoped. It was tested on hardware, applied
+  by the maintainer, applies cleanly, and needs nothing else.
+- **Against:** it adds a 63-line table entry rather than a one-line ID.
+  That size is normal for fixed-format USB audio quirks.
+- **Stable rules:**
+  1. Obviously correct and tested: PASS (hardware-verified, and the
+     sync-EP logic was checked in this tree).
+  2. Real bug: PASS (the device has no driver binding).
+  3. Important: PASS under the hardware-quirk exception.
+  4. Small and contained: PASS (63 lines, one table entry).
+  5. No new features or APIs: PASS (quirk exception, no userspace API
+     change).
+  6. Applies to this tree: PASS.
+- **Exception category:** hardware quirk / device-ID addition to an
+  existing driver.
+
+## Verification
+
+- [Phase 1] Read the full commit message of upstream 31ce8c24dfc82: two
+  SoBs and a Link:, no other tags.
+- [Phase 2] Diff: +63 lines in `sound/usb/quirks-table.h`, one new
+  composite entry.
+- [Phase 3] `git merge-base --is-ancestor 31ce8c24dfc82 HEAD`: not in
+  this tree. `git describe --contains` gives next-20261027.
+- [Phase 3] Grepped this tree: `USB_DEVICE_INTERFACE_NUMBER`, the quirk
+  macros and all `struct audioformat` fields used are present.
+- [Phase 4] `b4 dig -a`: v1 and v2 found, and v2 is the committed
+  version. The v2 changelog explains the `ep_idx` and `SYNC_SYNC`
+  changes made after review.
+- [Phase 4] `b4 dig -m`: the thread holds Takashi Iwai's "Applied now",
+  with no objections.
+- [Phase 5] `sound/usb/pcm.c:356-363`: confirmed the early returns for
+  `ep_idx > 0` and for playback with `SYNC_SYNC`.
+- [Phase 5] `sound/usb/quirks.c:36-70`: confirmed the composite quirk
+  creates each sub-quirk and claims the other listed interfaces.
+- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check`: applies
+  cleanly at offset -192.
+- [Phase 6] No existing 1235:0011 binding anywhere under `drivers/` or
+  `sound/`.
+- **UNVERIFIED:** I did not run a build on this tree. Every field and
+  macro the entry uses is already used by other entries in the same
+  file. I also did not test with the hardware myself; the testing claim
+  is the author's.
 
 **YES**
 
- sound/core/control.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/usb/quirks-table.h | 63 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
 
-diff --git a/sound/core/control.c b/sound/core/control.c
-index 535ceba294acf..42f16d2d0e798 100644
---- a/sound/core/control.c
-+++ b/sound/core/control.c
-@@ -1759,9 +1759,10 @@ static int snd_ctl_elem_add(struct snd_ctl_file *file,
- 	if (strnlen(info->id.name, sizeof(info->id.name)) >= sizeof(info->id.name))
- 		return -EINVAL;
- 
-+	info->id.numid = 0;
-+
- 	/* Delete a control to replace them if needed. */
- 	if (replace) {
--		info->id.numid = 0;
- 		err = snd_ctl_remove_user_ctl(file, &info->id);
- 		if (err)
- 			return err;
+diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
+index 6fa49f87ff39d..9f5b06ebdfc8e 100644
+--- a/sound/usb/quirks-table.h
++++ b/sound/usb/quirks-table.h
+@@ -2167,6 +2167,69 @@ YAMAHA_DEVICE(0x7010, "UB99"),
+ 		}
+ 	}
+ },
++{
++	/*
++	 * Novation UltraNova: vendor-specific class descriptors, fixed
++	 * audio and MIDI layouts.  Only the audio and MIDI interfaces
++	 * (0 and 1) are grabbed; the vendor control interfaces (2/3)
++	 * are left unbound for userspace access.
++	 */
++	USB_DEVICE_INTERFACE_NUMBER(0x1235, 0x0011, 0),
++	QUIRK_DRIVER_INFO {
++		.vendor_name = "Novation",
++		.product_name = "UltraNova",
++		QUIRK_DATA_COMPOSITE {
++			{
++				QUIRK_DATA_AUDIOFORMAT(0) {
++					/* playback */
++					.formats = SNDRV_PCM_FMTBIT_S16_LE,
++					.channels = 4,
++					.iface = 0,
++					.altsetting = 1,
++					.altset_idx = 1,
++					.attributes = UAC_EP_CS_ATTR_SAMPLE_RATE,
++					.endpoint = 0x01,
++					.ep_attr = USB_ENDPOINT_XFER_ISOC |
++						   USB_ENDPOINT_SYNC_SYNC,
++					.maxpacksize = 392,
++					.rates = SNDRV_PCM_RATE_44100 |
++						 SNDRV_PCM_RATE_48000,
++					.rate_min = 44100,
++					.rate_max = 48000,
++					.nr_rates = 2,
++					.rate_table = (unsigned int[]) {
++						44100, 48000
++					}
++				}
++			},
++			{
++				QUIRK_DATA_AUDIOFORMAT(0) {
++					/* capture */
++					.formats = SNDRV_PCM_FMTBIT_S24_3LE,
++					.channels = 2,
++					.iface = 0,
++					.altsetting = 1,
++					.altset_idx = 1,
++					.attributes = UAC_EP_CS_ATTR_SAMPLE_RATE,
++					.endpoint = 0x82,
++					.ep_idx = 1,
++					.ep_attr = USB_ENDPOINT_XFER_ISOC,
++					.maxpacksize = 294,
++					.rates = SNDRV_PCM_RATE_44100 |
++						 SNDRV_PCM_RATE_48000,
++					.rate_min = 44100,
++					.rate_max = 48000,
++					.nr_rates = 2,
++					.rate_table = (unsigned int[]) {
++						44100, 48000
++					}
++				}
++			},
++			{ QUIRK_DATA_RAW_BYTES(1) },
++			QUIRK_COMPOSITE_END
++		}
++	}
++},
+ {
+ 	USB_DEVICE(0x1235, 0x001e),
+ 	QUIRK_DRIVER_INFO {
 -- 
 2.53.0
 
