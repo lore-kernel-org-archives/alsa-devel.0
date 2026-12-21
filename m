@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F39606A69C
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2474B606CBBB
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:57:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=pFgI7EUE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSS/upB
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Fuv1zYmH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZU8vc11v
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id C4EF160748;
-	Mon, 21 Dec 2026 18:57:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C4EF160748
+	by alsa0.perex.cz (Postfix) with ESMTPS id 7A88A60746;
+	Mon, 21 Dec 2026 18:57:26 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7A88A60746
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875836;
-	bh=XfW9DSu3Aeo2fpsN3GcaF/B/AABW4cpb/pUeUW1mw4Y=;
+	s=default; t=1797875856;
+	bh=1u9AH0+RUW1Hor+7GZdyIm36QwcfUte93QqPyWDxIy8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=pFgI7EUE0PSjh8Njyykig2mi7LzdNGH+Tb2D7k3etPMXUJ0Y1sVk0cU12gEoaKFFp
-	 0kyO9n4EQDdLEppw8v7thEaWGfGwgFwhaOw9SZST3/DcClfb0+AEvWLiVPWNXqMCPf
-	 4/7tzY6dXlx6LTTUC7Vn7v8dfkjbZrezUIGhOUr0=
+	b=Fuv1zYmHZzz8RF8j+hhlACFDPFQGUimGCrJ+bw9Uq3fmbqLWBl57MZe1WL8K0AorV
+	 4p4bJL5plEGkEflfLqgxnbcvOGedc50bxw33eSl0Ko7s/zBo36p1V3lWhhxQkISZEM
+	 K8VSry55IBP+0V+OCq2TneFTpT2XbmqpNvaogfnk=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F31BFF89BE9; Mon, 21 Dec 2026 18:43:49 +0100 (CET)
+	id C19A3F89C02; Mon, 21 Dec 2026 18:44:00 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 8E3E9F89BF3;
-	Mon, 21 Dec 2026 18:43:49 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 485EEF89C0B;
+	Mon, 21 Dec 2026 18:44:00 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DC9C6F89878; Mon, 21 Dec 2026 18:43:42 +0100 (CET)
+	id 6F9B4F89BF2; Mon, 21 Dec 2026 18:43:55 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,70 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875020;
-	b=R8gBKI3AcYxXRhx5vOJYkR7j89dbkER+IQWt+lB6yEsnUi1ZQwIJkMB3iwtNR5jCZrtN
-	 TazL5NW+tB9lVOiCVrk3SZqLk/xWzGuueok1bKRaBEN/Husc9rvo/eXFtIvjcHll63+Wu
-	 +Kg77Gho3YMabArZYWoeC24h+XnAIT13tpjRrJujnctT1ikMYU3jezJYaetbbRYSpgCLq
-	 4rXErYxaftddms3yd6GaiTlrZ3xzulsExbCFnM1uoCGW0zr4+o/YNR+BpkpebvobbmZyQ
-	 gKGIcGE/hvpZcq5qWhP9GmwxzAdSfSXzzx7nY98hWDLnWr00V7iwy0A07hP9ZyrU2nw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875034;
+	b=dQ9jlrao58eeJU7TleSF3pBiBWW0emlzWdzp+RC9BqM1TvKQzn5Cs+Nw4ILbLN7rZzwf
+	 A7FbhavD2jvwT22iS4Xbvfgog1irKkcztvRZtv2jUkr8nMDcxFCju3ywmG7KpDWCAwtoO
+	 mpXwTnXdnG3ucmVGrySKcsLQvoqKiM75+yywqLaZ3d1F+DWWjwqy5eptbx1yF04kS49ZR
+	 BhAzNSsPU4MCGQU0GWWkQ8mOPJIpdZsNGhtCOnTERc6JUL4YdGCYR8IoJIs66DFeGpkOy
+	 jpXjezZDYU+nXo2h0R8ietZNkW4zKUjxvzdMjRLzUMqoZ5wlHJ7+3t1dEs+UwEDpg5Q==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875020;
+	c=relaxed/simple; t=1797875034;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=XfW9DSu3Aeo2fpsN3GcaF/B/AABW4cpb/pUeUW1mw4Y=;
-	b=RdwSbuSBeiVt2xkPaQIimHILRtdizWuBX+JsuqiIchE4+dlRvb0JTkx9TiwxxUe4byq/
-	 oSLWbZPc7xV7TBBTljMf67rrQiD9aGBWenLDhcpOEGzxsq4cZP7KNX61VlJyGs81SY05Q
-	 kboXeMvW6eMrYy1rBF+k2VdKtx9BptObGAMz01yldBLYPZ9ADfiTFitqQvfUdEN+6/97X
-	 xbNpU0Cnaz9/sVMe2OOBt8ZpaCuOElOFcR949a4W/PuCg1AIbK33eB4bx57ZcWTIAM1Ce
-	 sU7IEm81GNSWfuQjP5ChaRjzGrsTsOLw5K0FMVKoKlvvxPrk2GkbusgBzWY8saWdCNg==
+	bh=1u9AH0+RUW1Hor+7GZdyIm36QwcfUte93QqPyWDxIy8=;
+	b=P1vvdUs4/7IkFS7NtC8DyW2HSELXc2PBVV5I8gdtj1haWscAqiIlWyMzoSsCbG3v+wcW
+	 Qzuro9qWaYoVb5p3X49kk3orTeDlSPGTyOSu53GdYJWjX5x1gBV1gzk2GODGR46onavKL
+	 4Qbhf+/KNjI+zO76w8k+NK0jk+XSLJiFF9OrMOyYvYNr+RpETVJWocqfKUH+chLLOLDwX
+	 rEURB1uuq6J9mn1Gzr5HOrZYGUjHQGB8coS5gLG62jhs4TI3xkJ+RyS5ZsI+UUC4hIJD6
+	 1OvvnA9kp6bF4gOVXzdsFVB7ocgj2y+MnWJzIv6RMEICO8yRPO9iocG/7B+LWEexsow==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="RbSS/upB";
+ header.s=k20260515 header.b=ZU8vc11v;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id D3930F805E3
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:43:38 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D3930F805E3
+	by alsa1.perex.cz (Postfix) with ESMTPS id 2BF9DF80C6E
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:43:53 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 2BF9DF80C6E
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=RbSS/upB
+ header.s=k20260515 header.b=ZU8vc11v
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 32615626E2;
-	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1683A1F000E7;
-	Mon, 21 Dec 2026 17:43:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 30471626FA;
+	Mon, 21 Dec 2026 17:43:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C4E1F000D9;
+	Mon, 21 Dec 2026 17:43:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875016;
-	bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=;
+	s=k20260515; t=1797875031;
+	bh=bw/POxRpEDRUpVKm7ji8PL96P3Y5rUwgIVY8EJOxYrA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RbSS/upBWHjfr7arDOtC8aBm2SxOZuzpl1TPkv4BDSCxW3sCJE4poPpvdP8M7gXo9
-	 ul+3I90FCow5GJuQaeD0ccJ3OGnVYu4P0FNWhwdA0F15ISvdR1u+NjTWrJjWU3r5qh
-	 DV44AGRnXGGKV7jvYleIMgOj4rlFNRAWeuIbg8VsSKFAm4acceKfe2DTSIMvIdelOK
-	 afOG5fX3r6AfI3MNMh5sNLJRXgxX1gUy2fRTLKHZuAYCvb8RXV3MAHpT5gXq/JtCvC
-	 AFhv4T708jJ6esuWk+yKihOHrFBXCRA53RLyB4L9C/nfVamnyIAalRXIN8dFdgkOeY
-	 LhPj3XZqvruCg==
+	b=ZU8vc11vcMuD0bAql4GsNfTl3a/ULjK/4GQUo+5aOjsMqzES7SZksnfUUPEMyQD7+
+	 RXqMp20ymuSd1GYA5CVQcPfGXmMHte3X3gGSXMJMhLmxVE9ThCPAmDm6uydP+ft+Z2
+	 ZY1YRfBUoBOIjQMHMwPCsZlJ4vly2R8S51BDSTZy6IhghChEWrgQmp6pqwJ9FvwYlF
+	 +65AxH5javP5Md8M8TWqQIwuUayAWn9hkCvolQGZ6PWdG/9+2s67ULcTQ+fmC43d+L
+	 XGhTe/CsU17oLkJrd7qVBxQLhvn58cBL+LcEJTWJMhBse7cDW7xwXIXpaEaTSMO79/
+	 MH0NZLRjHlemQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Nazmi Maizan <nazmi.maizan1@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8173: Use
- devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:05:09 -0500
-Message-ID: <20261221171316.1184659-994-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Fix speakers on COLORFUL
+ L1 Plus
+Date: Mon, 21 Dec 2026 12:05:17 -0500
+Message-ID: <20261221171316.1184659-1002-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -113,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: PRKZNCIQMY6K353R6N7FSRJKJILCPT7C
-X-Message-ID-Hash: PRKZNCIQMY6K353R6N7FSRJKJILCPT7C
+Message-ID-Hash: KQJSAEWR34GEEVREMVWLZMQDP4RRGXHD
+X-Message-ID-Hash: KQJSAEWR34GEEVREMVWLZMQDP4RRGXHD
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -126,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/PRKZNCIQMY6K353R6N7FSRJKJILCPT7C/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/KQJSAEWR34GEEVREMVWLZMQDP4RRGXHD/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -134,293 +129,188 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Nazmi Maizan <nazmi.maizan1@gmail.com>
 
-[ Upstream commit f33929d53089f03b1c879466b451bd0e21778de2 ]
+[ Upstream commit ecefaa2dc097e07c51231e6831c406d1fdb17557 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+The COLORFUL L1 Plus (Rimbook L1 Plus) with an ALC233 codec has silent
+built-in speakers. Its firmware marks pin 0x1b as unused (0x411111f0),
+although it is connected to the speakers.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Retasking pin 0x1b to an internal speaker (0x90170110) restores audible
+output. I tested this pin-only correction with the early HDA firmware
+patch loader on Fedora and confirmed that it still worked after reboot.
+
+Add the subsystem ID 2782:a248 to the quirk table and reuse
+ALC233_FIXUP_MEDION_MTL_SPK, which applies the same pin correction.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222155
+Signed-off-by: Nazmi Maizan <nazmi.maizan1@gmail.com>
+Link: https://patch.msgid.link/20261020162323.23202-1-nazmi.maizan1@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f33929d53089` to the checked-out v7.3.6 tree.** MT8173 probe
-attaches the device to its reserved DMA pool, but removal and later
-probe failures leave that assignment in place. On a subsequent probe of
-the same device, the coherent DMA allocator returns `-EBUSY`, and the
-audio driver incorrectly selects its buffer-preallocation fallback. The
-one-line fix applies cleanly, uses a helper already present in v7.3.6,
-and passed a targeted ARM64 cross-build.
+I recommend backporting this to 7.3.y. It is a one-line hardware quirk:
+it adds the COLORFUL L1 Plus (subsystem ID 2782:a248) to the Realtek
+quirk table and reuses an existing fixup. That fixup is already in this
+tree, and the patch applies cleanly.
+
+## Phase 1: Commit message
+- **1.1** Record: subsystem is `ALSA: hda/realtek`; the verb is "Fix";
+  the intent is to make the built-in speakers work on the COLORFUL L1
+  Plus (ALC233 codec).
+- **1.2** Record: the tags are a `Link:` to bugzilla.kernel.org #222155
+  (user bug report), the author's `Signed-off-by:` (Nazmi Maizan), a
+  `Link:` to the patch msgid, and a `Signed-off-by:` from Takashi Iwai,
+  the ALSA maintainer. There is no `Fixes:` tag and no `Cc: stable`,
+  which is expected for these candidates.
+- **1.3** Record: the built-in speakers make no sound because the
+  firmware marks pin 0x1b as unused (0x411111f0) even though the
+  speakers are wired to it. Retasking the pin to 0x90170110 (internal
+  speaker) restores sound. The author tested this pin-only change with
+  the early HDA firmware patch loader on Fedora, and it kept working
+  after reboot.
+- **1.4** Record: nothing is hidden. This is an explicit hardware quirk
+  for a laptop whose speakers are silent.
+
+## Phase 2: Diff analysis
+- **2.1** Record: one file, `sound/hda/codecs/realtek/alc269.c`, +1/-0.
+  The only change is a new entry in `alc269_fixup_tbl[]`. Surgical.
+- **2.2** Record: before the change, a codec with SSID 2782:a248 matched
+  no quirk and pin 0x1b stayed unused, so there was no speaker output.
+  After it, the table matches and `ALC233_FIXUP_MEDION_MTL_SPK` sets pin
+  0x1b to 0x90170110.
+- **2.3** Record: category (h), hardware workaround. It is a quirk table
+  entry and a BIOS pin-config override.
+- **2.4** Record: obviously correct. It only fires for this exact
+  subsystem ID. The reused fixup is a pure `HDA_FIXUP_PINS` with no
+  chain, and other machines already use it. Regression risk is close to
+  zero.
+
+## Phase 3: Git history
+- **3.1** Record: the fixup body comes from fe6900bd8156 (2022, in the
+  old `patch_realtek.c`). It moved to `alc269.c` in aeeb85f26c3b ("ALSA:
+  hda: Split Realtek HD-audio codec driver"). The neighbouring `0x2782,
+  0x4900 "MEDION E15443"` entry uses the same fixup.
+- **3.2** Record: there is no `Fixes:` tag. This adds hardware support;
+  it does not fix a regression.
+- **3.3** Record: recent history on the file is all independent one-line
+  quirk additions. There are no prerequisites and this is not part of a
+  series.
+- **3.4** Record: the author appears to be a first-time or occasional
+  contributor. The maintainer (Takashi Iwai) applied the patch.
+- **3.5** Record: the only dependency is the
+  `ALC233_FIXUP_MEDION_MTL_SPK` enum and its fixup, both present here
+  (`alc269.c:4415`, `alc269.c:7099`). The patch stands alone.
+
+## Phase 4: Mailing list
+- **4.1** Record: `b4 dig -a` found a single revision, v1 at https://pat
+  ch.msgid.link/20261020162323.23202-1-nazmi.maizan1@gmail.com. The
+  thread has 2 messages: the patch, and Takashi's "Applied now. Thanks."
+  There were no objections or NAKs.
+- **4.2** Record: the patch went to linux-sound@vger.kernel.org and
+  tiwai@suse.com, and the maintainer applied it directly.
+- **4.3** Record: I did not fetch bugzilla #222155. The user report and
+  the author's own test are described in the commit message.
+- **4.4** Record: there is no related series.
+- **4.5** Record: no stable-specific discussion found. I did not search
+  the stable list in depth.
+
+## Phase 5: Code semantics
+- **5.1** Record: no functions change, only quirk table data.
+- **5.2–5.4** Record: the table is matched at codec probe through the
+  standard fixup-pick path, so it only affects machines whose codec
+  reports SSID 2782:a248.
+- **5.5** Record: the same fixup already serves two other machines
+  ("MEDION NM14LNL" 1e39:ca14 and "MEDION E15443" 2782:4900). This is
+  the normal way the subsystem handles BIOSes with broken pin configs.
+
+## Phase 6: Local tree (v7.3.6)
+- **6.1** Record: the file, the fixup and the table all exist in this
+  tree. The 2782:a248 entry is missing; grepping `sound/` for `0x2782,
+  0xa248` found nothing, so nothing in the tree already claims that ID.
+- **6.2** Record: `git apply --check` of upstream ecefaa2dc097e succeeds
+  ("Hunk #1 succeeded at 8561 (offset -165 lines)"). It applies cleanly.
+- **6.3** Record: ecefaa2dc097e is not an ancestor of HEAD, and no other
+  fix for this machine is present.
+
+## Phase 7: Subsystem
+- **7.1** Record: HDA Realtek codec driver. It is a widely used driver,
+  but this change only affects one laptop model.
+- **7.2** Record: the file is very active, and almost every change is a
+  quirk addition, which stable routinely takes.
+
+## Phase 8: Impact and risk
+- **8.1** Record: only COLORFUL L1 Plus (Rimbook L1 Plus) owners are
+  affected.
+- **8.2** Record: it triggers on every boot of that machine. Without the
+  quirk the speakers never work.
+- **8.3** Record: the failure is complete loss of built-in speaker
+  output. That is a real functional failure for the user, though not a
+  crash (MEDIUM–HIGH for affected users).
+- **8.4** Record: the benefit is high for affected users and the risk is
+  minimal (one line, matched by exact SSID). The trade-off is strongly
+  favourable.
+
+## Phase 9: Synthesis
+- **9.1** For: this is a stable exception category (hardware quirk); it
+  fixes speakers that produce no sound on real hardware; the author
+  tested it; the maintainer applied it; it is one line; it reuses an
+  existing fixup and applies cleanly to 7.3.6. Against: nothing found.
+  Unresolved: I did not read the bugzilla report itself.
+- **9.2** Stable rules:
+  1. Obviously correct and tested: PASS.
+  2. Fixes a real bug: PASS (speakers produce no sound).
+  3. Important issue: PASS (hardware is unusable; quirks are an accepted
+     exception).
+  4. Small and contained: PASS (+1 line).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS (verified clean apply).
+- **9.3** Record: exception category is "hardware quirk / workaround",
+  specifically a Realtek codec quirk.
+- **9.4** Decision: YES.
 
 ## Verification
-
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: mediatek: mt8173`. The verb is **Use**. The
-stated intent is to give device-managed resources responsibility for
-releasing the reserved-memory assignment. |
-| 1.2 Tags | `git show` found `Signed-off-by: Mukesh Ojha
-<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailer. [Commit’s message link](https://patc
-h.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com) |
-| 1.3 Body | The author identifies missing cleanup on removal. The
-message gives no affected version, user report, crash trace, or test
-result. Local code inspection also establishes the probe-failure case. |
-| 1.4 Hidden fix | The subject reads like an API conversion. The body
-and diff identify a concrete lifetime bug: successful acquisition has no
-matching release in the original driver. |
-
-### Phase 2 — Diff and fix quality
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the blob diff confirmed one
-file, one hunk, **+1/−1**, entirely within `mt8173_afe_pcm_dev_probe()`.
-[MT8173 probe](​/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) |
-| 2.2 Before and after | Both helpers initialize reserved-memory index
-zero. The new helper also registers a devres callback on success. If
-initialization fails, probe still sets `afe->preallocate_buffers` and
-continues. [OF helper implementation](/home/sasha/linux-
-cve/drivers/of/of_reserved_mem.c:804) |
-| 2.3 Mechanism | Successful pool attachment allocates an
-`rmem_assigned_device` and links it into the OF assignment list. The
-missing release leaves that record and the coherent pool’s
-`dev->dma_mem` pointer in place. Release removes and frees the record
-and invokes the pool callback, which clears the pointer. The 1 MiB
-device-tree reservation itself persists by design. [OF assignment and
-release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
-[Coherent pool release](/home/sasha/linux-cve/kernel/dma/coherent.c:358)
-|
-| 2.4 Quality and risk | Devres unwinds in reverse registration order.
-The driver registers the memory action before its managed audio
-component and IRQ, so those later resources unwind first. The additional
-devres allocation can fail with `-ENOMEM` before attachment, which takes
-the driver’s existing fallback. [Devres release
-order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
-
-### Phase 3 — Git history and prerequisites
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the current spelling to
-`b2c090c9f6aa`, a local `dev` pointer conversion. Inspecting the
-preceding change identifies **`ec4a10ca4a68`** as the commit that added
-the unmanaged acquisition. Ancestry checks placed it after v6.16, in
-v6.17-rc1 and v6.17, and in local `HEAD`. |
-| 3.2 Introducing commit | The candidate has no `Fixes` trailer. `git
-show ec4a10ca4a68` independently confirmed that it added reserved-memory
-initialization and the fallback without adding teardown. Its report of
-playback failures concerned the earlier buffer-allocation problem and
-supplies no field report for this cleanup bug. |
-| 3.3 File history | The path-limited history from the introduction to
-local `HEAD` contains the pointer conversion and a debugfs-prefix
-change. Neither supplies cleanup. The upstream submission was part of a
-series of driver conversions. |
-| 3.4 Author | Author-filtered ASoC history shows Mukesh Ojha submitted
-corresponding MT8183, MT8186, MT8188, and MT8195 changes. `MAINTAINERS`
-lists Liam Girdwood and Mark Brown for ASoC. Brown is the candidate’s
-committer. [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Dependencies | Blame and `git merge-base --is-ancestor` confirmed
-that **`b71ace1a003e`**, which introduced and exported the managed
-helper, is in local `HEAD`. Its declaration and disabled-configuration
-stub are present. No sibling conversion is required. [Helper declaration
-and stub](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:43) |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig -c f33929d53089` matched **v2
-6/12**. `-a` found the July v1 and September v2. The v2 cover letter
-records a rebase and carried review credit. The posted hunk matches the
-commit. I found no later MT8173 revision or objection to this hunk in
-the retrieved discussion. [Posted
-patch](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112569.html) · [v2 cover
-letter](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112563.html) |
-| 4.2 Review | `b4 dig -w` and the saved message headers confirmed that
-both ASoC maintainers, both MediaTek SoC maintainers, and the sound and
-MediaTek lists received the patch. **Dudau’s public review explicitly
-covered the HDLCD, Komeda, and Mali-DP drivers.** I could not verify a
-separate MT8173 review from him, so his commit trailer carries no
-independent weight in this decision. [Reviewer’s original
-reply](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-July/109417.html) |
-| 4.3 Bug report | The commit link leads to the patch submission.
-Neither the submission nor the retrieved thread supplies an MT8173
-teardown incident, reporter count, or hardware test. |
-| 4.4 Series | The cover letter and `b4 dig -m` thread show independent
-conversions in separate drivers. Brown’s requests about an error message
-and subject wording concerned other patches. His series reply identifies
-patch 6 by its upstream hash. [Maintainer’s
-reply](https://lists.openwall.net/linux-kernel/2026/09/18/3129) |
-| 4.5 Stable discussion | The stable-list mirror returned no results for
-`mt8173 devm_of_reserved_mem_device_init`. Direct lore searches returned
-HTTP 403, some `b4` requests returned 503, and another mirror timed out.
-A separate stable nomination or objection remains unverified. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | The hunk changes only
-`mt8173_afe_pcm_dev_probe()`. Semcode was unavailable, so I used the
-diff, `git grep`, and the local function bodies. |
-| 5.2 Callers | `git grep` found one callback registration:
-`mt8173_afe_pcm_driver.probe`. The platform bus invokes it during driver
-binding. [Callback registration](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1196) · [Platform probe
-dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481) |
-| 5.3 Callees | The managed helper allocates devres bookkeeping, calls
-`of_reserved_mem_device_init_by_idx()`, and registers the release
-callback after success. Later IRQ lookup, MMIO mapping, clock
-initialization, and component registration can each fail after
-attachment. [Managed helper](/home/sasha/linux-
-cve/drivers/of/of_reserved_mem.c:804) · [Probe error
-paths](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
-pcm.c:1081) |
-| 5.4 Call chain | `really_probe()` dispatches to platform probe. Both
-failed-probe unwind and driver detach reach `device_unbind_cleanup()`
-and `devres_release_all()`. Administrative sysfs unbind also reaches
-detach. The bind and unbind attributes have mode `0200`. I found no
-direct unprivileged PCM operation that invokes this path. [Driver-core
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) · [Sysfs bind and
-unbind](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 5.5 Sibling pattern | Local MT8183 code already pairs successful
-reserved-memory initialization with `devm_add_action_or_reset()` and a
-release callback. This independently confirms the intended lifetime in a
-sibling AFE driver. [MT8183 probe](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798) |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile agrees. The local probe still uses the
-unmanaged helper, and its remove callback only unregisters components
-and handles runtime PM. [Probe](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) ·
-[Remove](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
-pcm.c:1174) |
-| 6.2 Application and build | `git apply --check --verbose` passed
-against the checkout. I applied the exact hunk to an isolated copy of
-`HEAD` and cross-compiled the MT8173, OF reserved-memory, and coherent
-DMA objects with the relevant ARM64 config options enabled. `nm`
-confirmed the driver references the symbol defined by the OF object.
-Initial scratch builds omitted build-support files. The completed build
-included them and passed. Hardware runtime behavior was not tested. |
-| 6.3 Equivalent fixes | Path-limited history searches and inspection of
-the MT8173 remove, probe-unwind, and platform DMA cleanup paths found no
-equivalent release. [Platform DMA cleanup](/home/sasha/linux-
-cve/drivers/base/platform.c:1564) |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the MediaTek MT8173 ASoC
-audio front end. Kconfig gates the driver on `ARCH_MEDIATEK`, and its
-Makefile builds it under `CONFIG_SND_SOC_MT8173`.
-[Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:89) |
-| 7.2 Activity | The last 20 path-limited MediaTek ASoC commits include
-multiple clock, probe, and stream error-handling fixes. The MT8173
-file’s own history shows only two subsequent local changes after
-reserved-memory support arrived. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | MT8173 systems whose AFE successfully attaches a
-reserved pool. The local SoC device tree explicitly defines a 1 MiB
-`shared-dma-pool` with `no-map` and points the audio controller’s
-`memory-region` at it. [Pool definition](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:322) · [AFE pool
-reference](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:898) |
-| 8.2 Trigger | Successful pool attachment followed by driver detach or
-a later probe error. Reprobing the same device exposes the stale
-pointer. This follows directly from the bind lifecycle and requires no
-timing race. Field frequency is unverified. |
-| 8.3 Severity | **MEDIUM.** The OF bookkeeping entry survives teardown.
-`dma_assign_coherent_memory()` then returns `-EBUSY` if the device still
-has `dma_mem` set. MT8173 treats that failure as an unavailable pool and
-requests buffer preallocation. A crash, loss of playback, or fresh 1 MiB
-leak per rebind was not established. [Busy check](/home/sasha/linux-
-cve/kernel/dma/coherent.c:88) · [PCM fallback
-consumer](/home/sasha/linux-cve/sound/soc/mediatek/common/mtk-afe-
-platform-driver.c:145) |
-| 8.4 Risk and benefit | **Moderate benefit for affected systems, low
-regression risk.** One call restores a valid assignment on reprobe and
-covers both removal and probe failure. The added allocation and its
-fallback are the identifiable behavior change under memory pressure. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is the reachable cleanup
-omission, the stale state’s concrete effect on reprobe, the existing
-local helper, the clean application, and the ARM64 build. The limits are
-the platform-specific trigger, the extra devres allocation, and the
-absence of a hardware test or field report.
-
-**9.2 Record:** I checked the six requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
-
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — acquisition and release
-match in the inspected code. The patched objects passed an ARM64 compile
-test. Runtime testing remains unverified. |
-| Fixes a real bug | **PASS** — the old path retains both an OF record
-and a device pool pointer across teardown. |
-| Important issue | **PASS** — a repeatable driver-lifecycle error
-changes buffer policy on reprobe. Severity is medium. |
-| Small and contained | **PASS** — one replacement in one driver
-function. |
-| No new feature or API | **PASS** — the driver consumes an existing
-exported helper. |
-| Applies to this tree | **PASS** — the exact patch applies and compiles
-without adjustment. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-resource-lifetime fix.
-
-**9.4 Record:** The technical benefit justifies the one-line change on
-v7.3.6.
+- [Phase 1] Read the full upstream commit ecefaa2dc097e: one bugzilla
+  `Link:`, the maintainer's SoB, and a described user test.
+- [Phase 2] Diff: one `SND_PCI_QUIRK(0x2782, 0xa248, ...)` line added to
+  `alc269_fixup_tbl[]`.
+- [Phase 3] `git blame`: the `ALC233_FIXUP_MEDION_MTL_SPK` body (pin
+  0x1b → 0x90170110, no chain) is from fe6900bd8156 and was moved by
+  aeeb85f26c3b. It is present at `alc269.c:7099`.
+- [Phase 3] `git log -S`: the fixup is also used by "MEDION NM14LNL"
+  (e64826e5e367a) and "MEDION E15443".
+- [Phase 4] `b4 dig -a`: single v1 submission. The mbox has 2 messages,
+  the patch and Takashi Iwai's "Applied now. Thanks."
+- [Phase 6] `git describe HEAD`: v7.3.6. `git merge-base --is-ancestor`:
+  the commit is not in the tree. `git apply --check`: applies cleanly at
+  offset -165.
+- [Phase 6] grep `sound/` for 2782:a248: no existing entry.
+- UNVERIFIED: the contents of bugzilla #222155 (not fetched), and
+  whether any other machine ships with SSID 2782:a248 (0x2782 is a
+  vendor ID shared by many machines, but this exact SSID is not in the
+  tree). Neither affects the decision.
 
 **YES**
 
- sound/soc/mediatek/mt8173/mt8173-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-index b4c6ef6f0845a..cd09e2909024a 100644
---- a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-@@ -1072,7 +1072,7 @@ static int mt8173_afe_pcm_dev_probe(struct platform_device *pdev)
- 
- 	afe->dev = dev;
- 
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
- 		afe->preallocate_buffers = true;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2bafd01b29d9b..91b7071006d2a 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8732,6 +8732,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x2782, 0x4900, "MEDION E15443", ALC233_FIXUP_MEDION_MTL_SPK),
+ 	SND_PCI_QUIRK(0x2782, 0xa128, "Positivo N15RPE-S", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+ 	SND_PCI_QUIRK(0x2782, 0xa212, "Lunnen Ground 14", ALC269VC_FIXUP_LUNNEN_GROUND_14),
++	SND_PCI_QUIRK(0x2782, 0xa248, "COLORFUL L1 Plus", ALC233_FIXUP_MEDION_MTL_SPK),
+ 	SND_PCI_QUIRK(0x7017, 0x2014, "Star Labs StarFighter", ALC233_FIXUP_STARLABS_STARFIGHTER),
+ 	SND_PCI_QUIRK(0x8086, 0x2073, "Intel NUC 8 Hades Canyon",
+ 		      ALC700_FIXUP_INTEL_HADES_CANYON),
 -- 
 2.53.0
 
