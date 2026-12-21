@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9D860DEEC6
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:51:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC17606C8AC
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=QdZ11Bau;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+P20dV1
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=VdHvVfm2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAuGVW81
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id C0FB8605FD;
-	Mon, 21 Dec 2026 18:51:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C0FB8605FD
+	by alsa0.perex.cz (Postfix) with ESMTPS id 201FE60637;
+	Mon, 21 Dec 2026 18:51:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 201FE60637
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875494;
-	bh=a2oWROlVEBYIzn/p5t/gHzcORtpKdfRQ7+2qvsvxEN0=;
+	s=default; t=1797875515;
+	bh=OQ4XWIRPGcKqrHhFcWRhHxyWBUEBGvntX6ebobAsXrM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=QdZ11BauQuY2TrloO7yNcllLs+criuCWjau1K3ZnfIcbj7JltvEQHG89so9vcZZ66
-	 xWB3clyV5CvgofkV+spW+btjdon1lP5+f9jcaIWLwaIWSdvYpAf25MYVseo0PxZwsY
-	 YLUZEHfuyNdmS/U1+DSpioU8jEQC3HrBjbeVo+HI=
+	b=VdHvVfm20gT3qsZF9xdYqxmOwkAOEqVCM1cmgwVBMK5RS3kzZ1/6MeRwn/Rf8bwCS
+	 jQNkXMq9nV7qGajjqeS3TMHXu2MJDtheMrT8OJGZracmjKI3/CM/gSBqqw0WxHMk7y
+	 rmKcoWo0SkavhJvESiWOdH6xtpGsYriJLt7qp3SA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C9F77F89757; Mon, 21 Dec 2026 18:41:14 +0100 (CET)
+	id 069AAF897AE; Mon, 21 Dec 2026 18:41:19 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 678CDF89757;
-	Mon, 21 Dec 2026 18:41:14 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id D9F67F897AF;
+	Mon, 21 Dec 2026 18:41:18 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7E750F8071C; Mon, 21 Dec 2026 18:41:08 +0100 (CET)
+	id 4716FF89757; Mon, 21 Dec 2026 18:41:13 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,68 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874867;
-	b=U97dg4SQCjryLuxhQtpnIIehUL3Tz89pFKpouWWjrw5yM5/xTMWCBiprZNm2Ntd53P4j
-	 PmCP+EqqZh4v0QbIfSE5h2rMwWQUWtHgISWZ6bUFwnrXqRmEtyPI/aNM7YzXNJWeECT8e
-	 jvlGxgq0avHXcJE80B+7DbmZsRk2zwUQy4E8XgK0+kTMaVAnebv7q64pMPD4f8nzh8dFN
-	 KPiuhxtuhGeZfaxXtRy3oviKx0rhKMFgytipDAiy2VwvWDIHo0a9CJlje4wOQd5yUoJrS
-	 2BQEIUY2ovAGcjZFsCzLzEfqUu2TxLEf2uqr3sXz1um8FU4jCu9NmAyckhs/BGTH6VA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874871;
+	b=kDWGlV21DTF+3u24PZyebE8X8EhKxiu9L2ghjWKAwr4+RyoGJEajN9piB9Xoh1kDWEMt
+	 O3UbbDkIdWjHsV846/Bk1B7Na9PWPVctI0R7EJnUB9RyLDzWXIc0uuMs+5RaqyOVJyThu
+	 Uash5xzZ/U2SHVLyztBLM6ywoW6cG3bq/K8/xuHqL9Q91OALYm5YGML8AuYo5zIHN7Vh6
+	 waxnzPsGCpU/R/+FxZBbV5qR4IKkBJnHaJAJya3FK70he/L1LA9ffRm8NTogDo/tKsRtU
+	 9EwlptxLNyfza/b1PMKjZHtEBjN00y1IulpqEO/+a4FdLnguLdubJhu87K+HmBCpeSw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874867;
+	c=relaxed/simple; t=1797874871;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=a2oWROlVEBYIzn/p5t/gHzcORtpKdfRQ7+2qvsvxEN0=;
-	b=Izefao9MbJ8FqrT0St+5llpwm+AK4SUMVZ8+xRdl4wB6B1Lxzem7gGYRwNan4U+2DSpj
-	 wYatUeQh4K65dqMIoF6eeX7HoSyVY1K/jEM1NjPgtIsz109jv4wIHb/Zjw/6KntxJzGjN
-	 tEJL1b0d/5MkHz9NO7tQM5iUHz+bgPUv5Qtn9B+d8dBsDths79p3CQMLdu1Gvof4AhqEi
-	 4wcaQTwN20S/2dzFcxDVY/5ZxktPJXKjNEC8/ggfJ0WBZFpLd5ghYvE6si8ZI02frZrlU
-	 p+FTZ8Pr/SZYd+8w8c59ezr0VKYK202CVNCZjFJH/aDMlbkgtYOvSs/lCwNo+7aXZIQ==
+	bh=OQ4XWIRPGcKqrHhFcWRhHxyWBUEBGvntX6ebobAsXrM=;
+	b=fMEPepbpeJtqo6my5xdWhbeInj8zumLqCO7G09EwQ0Vqd7E0fhQ33moCJxMpNpR5mSg+
+	 wqD5TOEfX87qFkzzdGn8z66V2xJWZuhmX1rWYiKEUGutZl5/wMLJf4CqE5VqSBtcr+Xzm
+	 RqW8KUZdmt/Rt+iyToKl+o9CB2Wiluky6DXiZJPJF01xrIcWVoKTexM+ySJdJIr1Sf9ro
+	 7Vm1002p0gbEc0DHau/e6X0WrZAVekGvXIHPvYT47rRMTKw9YzAhY8QZuJzwnIyGe0pHO
+	 hUDXTIo6zVIGVLoDkArdFO2e3eBXsgvtR7vrjXBw3TagOOVTalkOl+ffuNeDbCLmDCA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=D+P20dV1;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=FAuGVW81;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id B91DEF80710
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:41:05 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B91DEF80710
+	by alsa1.perex.cz (Postfix) with ESMTPS id 13E7FF8071C
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:41:10 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 13E7FF8071C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=D+P20dV1
+ header.s=k20260515 header.b=FAuGVW81
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9A2A762369;
-	Mon, 21 Dec 2026 17:41:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427151F000D9;
-	Mon, 21 Dec 2026 17:41:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C2F540380;
+	Mon, 21 Dec 2026 17:41:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AE31F000DA;
+	Mon, 21 Dec 2026 17:41:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874864;
-	bh=PR8VZzLhmdJKypRqAdbr9ieizeSU5t3i24bW7WIZUiM=;
+	s=k20260515; t=1797874867;
+	bh=0pAAhDci4bXr2aC6qB04QkgJJeht6O31tWsuJhgQuq0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D+P20dV173HTuFGM+Vn1V4OCPXAxVcfRkjeOI94QxEbaAL1CV5PO7fGhbENvIRaUj
-	 cTw1xJoDmjq5Cb+6jqo/+THgrX4Q1NCegXYZuC0LhvB1wW0r1op0YmqLOkjy4u+j4e
-	 dCLTpamq4EUOy+RHAkzjYNMntfteHZzLjs0BxUZE5NtCynLuCKolhzvt3/11ykiXrx
-	 6Ve6U9DH+VMwfK7B+Hv786lM3cErfrE/j15Y344fS9EUThntHtuaCpHzJUbkRiBYpR
-	 n6gjReac0HwBUAPUQEIw7DfqI72BwpJj78dFGCRaVG9pRy4241jknncBLhxniqO+Tc
-	 GUygaDQFVF4xw==
+	b=FAuGVW81sUPeop+G7q0xQOSDQFaMzy3C7HcwBNtRsdYtiQXzYBD57GZLfOo9HyqBn
+	 JSmiOjR9KOkyzXY3AjsiZFECRUtVsge7P7lGReG+EQMuUugy7jFkGnN83c8c50sPpC
+	 Kq5b7bUUcoYhPEQGA9su5S9jLwRG/D/1HF1RTQw7rR5tIx10Lbf27pcCxJBbL4GpyA
+	 yPduFzlxQclxvIEWFOXZ/PHWbOWbpGGVg1jTu3/Jz4vGkzgD1SewdqsBrB8sydzn3h
+	 v61PlixMKIVUSI9hnihUKFbVMU+BAxHqHybGMsXRBeprbutXB9W+xnGqxbZHo6bs8N
+	 S+xRRkmGC2D8A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: David Cemin <dcemin@nvidia.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Khanh Le <khanh.le.xr@renesas.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/acpi: add runtime PM
- suspend/resume to the ACPI controller
-Date: Mon, 21 Dec 2026 12:03:40 -0500
-Message-ID: <20261221171316.1184659-905-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: ak4619: Add suspend and resume
+ callbacks
+Date: Mon, 21 Dec 2026 12:03:42 -0500
+Message-ID: <20261221171316.1184659-907-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +110,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: M6Z47PLORTNRDXYV7CNRFZGMCQIV3MOV
-X-Message-ID-Hash: M6Z47PLORTNRDXYV7CNRFZGMCQIV3MOV
+Message-ID-Hash: M5KAKENV46S2LS3BYVAOTBZUWVW22JJ3
+X-Message-ID-Hash: M5KAKENV46S2LS3BYVAOTBZUWVW22JJ3
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/M6Z47PLORTNRDXYV7CNRFZGMCQIV3MOV/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/M5KAKENV46S2LS3BYVAOTBZUWVW22JJ3/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,383 +131,326 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: David Cemin <dcemin@nvidia.com>
+From: Khanh Le <khanh.le.xr@renesas.com>
 
-[ Upstream commit a41da0bb086e7c170755c4d2bbb0520e82a2a738 ]
+[ Upstream commit d5212d2d50f36a132568534ca637b56ae50f3f02 ]
 
-The hda-acpi platform driver never enables runtime PM, so
-pm_runtime_force_suspend() in hda_acpi_suspend() skips the runtime
-callbacks. On resume the controller is therefore never re-initialised:
-azx_init_chip() is called only at probe time, so after S3 the codec
-verbs time out and audio is dead until the driver is rebound.
+After resuming from S2R, the register cache is out of sync with
+the hardware.
+Implement suspend and resume callbacks to properly restore
+the configuration of the codec on resume.
 
-Add explicit runtime_suspend/runtime_resume callbacks and invoke them
-from the system-sleep paths, mirroring the pattern used by snd-hda-intel.
-Tested on an arm64 platform with the NVDA2014 controller: resume latency
-drops from 81.5 s to 3.6 s and audio is live immediately after wake.
-
-Signed-off-by: David Cemin <dcemin@nvidia.com>
-Link: https://patch.msgid.link/20260912182120.1156356-1-dcemin@nvidia.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Khanh Le <khanh.le.xr@renesas.com>
+Signed-off-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Link: https://patch.msgid.link/87a4pgzijx.wl-kuninori.morimoto.gx@renesas.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a41da0bb086e` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138e`). Its ACPI HDA driver can mark the sound card awake
-without restarting the controller that carries codec commands. The
-author tested the fix on arm64 `NVDA2014` hardware and reported working
-audio immediately after S3, with resume time falling from **81.5 seconds
-to 3.6 seconds**. The patch applies cleanly to this checkout. [Local
-resume path](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:282) ·
-[Hardware test report](https://lore.kernel.org/linux-
-sound/20260912182120.1156356-1-dcemin@nvidia.com/)
+**Backport `d5212d2d50f3` to the checked-out v7.3.6 tree.** ASoC already
+marks the AK4619 register cache dirty on suspend, but the driver has no
+resume callback to write the saved settings back to the codec. The patch
+supplies that missing operation. It applies cleanly, compiles against
+this checkout, and restored a non-default DAC volume in a mocked
+suspend/resume test. Physical AK4619 testing remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `ALSA: hda/acpi`; the verb is `add`.
-  The stated intent is to stop the controller on system suspend and
-  reinitialize it on resume.
-- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
-  David Cemin <dcemin@nvidia.com>`, `Link:
-  https://patch.msgid.link/20260912182120.1156356-1-dcemin@nvidia.com`,
-  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. The hardware test
-  is in the body. There is no separate reporter, tester, reviewer,
-  acknowledgment, `Fixes:`, or stable trailer.
-- **1.3 Record:** The author reports codec-command timeouts after S3 and
-  loss of audio until driver rebind. The diagnosis is that the system-
-  sleep path relies on runtime-PM callbacks while the driver never
-  enables runtime PM. The message identifies the tested controller and
-  architecture, gives before-and-after measurements, and specifies no
-  affected kernel version.
-- **1.4 Record:** Despite the verb `add`, this repairs an existing
-  operation. The driver already implements system suspend and resume,
-  and the author demonstrated a failure of that operation on supported
-  hardware. [Original submission](https://lore.kernel.org/linux-
-  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
+- **1.1 Record:** Subsystem `ASoC: ak4619`. Action `Add`. The stated
+  intent is to restore the codec configuration after suspend-to-RAM.
+- **1.2 Record:** `Signed-off-by` entries are Khanh Le
+  `<khanh.le.xr@renesas.com>`, Kuninori Morimoto
+  `<kuninori.morimoto.gx@renesas.com>`, and Mark Brown
+  `<broonie@kernel.org>`. The sole other trailer is `Link`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailers. [Commit’s Link
+  trailer](https://patch.msgid.link/87a4pgzijx.wl-
+  kuninori.morimoto.gx@renesas.com)
+- **1.3 Record:** The author reports that the register cache and
+  hardware disagree after resume. The message identifies the missing
+  configuration restore. It gives no affected kernel version, board
+  name, register dump, crash trace, or specific audible symptom.
+- **1.4 Record:** This is a bug fix under an additive subject. The codec
+  already exposes volume and other controls. The callbacks preserve the
+  settings those controls programmed across a system sleep cycle.
+  [AK4619 controls](/home/sasha/linux-cve/sound/soc/codecs/ak4619.c:299)
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file changes, `sound/hda/controllers/acpi.c`, with
-  **41 additions and zero deletions**. The patch adds
-  `hda_acpi_runtime_suspend()` and `hda_acpi_runtime_resume()`, modifies
-  `hda_acpi_suspend()` and `hda_acpi_resume()`, and registers the
-  callbacks in `hda_acpi_pm`.
-- **2.2 Record:** The first hunk adds two helpers guarded by `chip &&
-  chip->running`. Suspend sets the codec wake bits in `WAKEEN`, stops
-  the chip, and enters link reset. Resume requests full chip
-  initialization and clears those wake bits. The second and third hunks
-  call the respective helper after the existing force-PM call succeeds
-  and before publishing ALSA state D3hot or D0. The fourth hunk installs
-  the runtime callbacks. The existing force-PM error returns still take
-  effect.
-- **2.3 Record:** This is a hardware-state restoration bug. The PM core
-  initializes runtime status to `RPM_SUSPENDED`, and force-suspend
-  checks that **status** to decide whether it can skip the callback. The
-  driver never marks the controller runtime-active. Stopping the chip
-  also clears `bus->chip_init`, which matters because the shared init
-  routine otherwise returns early. On wake, full initialization resets
-  the link, restores codec command and response I/O, and enables
-  interrupts. [PM core](/home/sasha/linux-
-  cve/drivers/base/power/runtime.c:2014) · [HDA chip initialization and
-  stop](/home/sasha/linux-cve/sound/hda/core/controller.c:615)
-- **2.4 Record:** The fix is contained and the ordering is correct for
-  this driver. The explicit calls deliver both hardware transitions even
-  when the PM core skips dispatch. The main regression consideration is
-  that the same system-sleep callbacks also serve hibernation. The
-  reported hardware test covers S3. [PM callback
-  mappings](/home/sasha/linux-cve/include/linux/pm.h:314)
+- **2.1 Record:** One file, `sound/soc/codecs/ak4619.c`, with 19
+  insertions and zero deletions. One hunk adds `ak4619_suspend()` and
+  `ak4619_resume()` and registers them in `soc_component_dev_ak4619`.
+- **2.2 Record:** Before the patch, component suspend could mark the map
+  dirty, but component resume had no AK4619 callback. After the patch,
+  suspend switches the map to cache-only mode and marks it dirty. Resume
+  enables hardware access before calling `regcache_sync()`. This
+  ordering matters because `regcache_sync()` rejects a map still in
+  cache-only mode. [ASoC suspend dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-core.c:733) · [Regcache sync](/home/sasha/linux-
+  cve/drivers/base/regmap/regcache.c:415)
+- **2.3 Record:** The bug is failure to restore hardware state. When a
+  register returns to its reset default, the cache can still hold its
+  previous, non-default value. Marking the map dirty records the need to
+  restore it. Syncing the maple cache performs the writes for eligible
+  registers. [Register selection](/home/sasha/linux-
+  cve/drivers/base/regmap/regcache.c:340) · [Maple
+  sync](/home/sasha/linux-cve/drivers/base/regmap/regcache-maple.c:238)
+- **2.4 Record:** The fix is narrow. Probe successfully creates the
+  device regmap before registering the component, and the driver uses
+  existing callback signatures. The repeated dirty mark sets the same
+  flags. One limitation matters on I²C failure: the new callback returns
+  the sync error, but the local ASoC wrapper discards it and clears the
+  component’s suspended flag. [AK4619 probe](/home/sasha/linux-
+  cve/sound/soc/codecs/ak4619.c:866) · [Dirty
+  marking](/home/sasha/linux-cve/drivers/base/regmap/regcache.c:634) ·
+  [ASoC resume wrapper](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:316)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces both force-PM calls and the probe-time
-  `azx_init_chip()` to `4b214c9bbe26b`, Daniel Dadap’s original ACPI HDA
-  driver. Ancestry checks place it in v6.16-rc1 and v6.16, outside
-  v6.15, and in the checked-out HEAD. Its first mainline release was
-  v6.16.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of the blame-
-  identified introduction independently confirmed the original sleep
-  handlers and probe-only initialization.
-- **3.3 Record:** The intervening file history changes the sleep-PM
-  macro (`ebaa3bf415e7f`), makes match data static and const
-  (`aca89f1be6bd3`), and moves the driver (`2d9223d2d64cb`). None
-  supplies controller restoration on resume. The candidate is
-  standalone.
-- **3.4 Record:** The bounded HDA author history identified this patch
-  as David Cemin’s contribution in the searched range. `MAINTAINERS`
-  lists Jaroslav Kysela and Takashi Iwai for sound. Iwai signed off and
-  committed the change. [Sound maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25610)
-- **3.5 Record:** No prerequisite surfaced. The register mask, register-
-  access macros, and stop, reset, and init helpers all exist locally.
-  The subsequent upstream change to this file through the inspected
-  `origin/master` only converts allocations in probe.
+- **3.1 Record:** Blame traces the component registration and maple-
+  cache configuration to `ca73d314363d`, “ASoC: Add ak4619 codec
+  support.” The callback omission dates to that driver introduction.
+  Ancestry checks place it after v6.10 and in v6.11-rc1, as well as in
+  local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. I checked the
+  introducing commit identified by blame directly.
+- **3.3 Record:** The local file history contains six commits. The most
+  recent, `23ad6257cea2d`, changes automatic DAI format selection. None
+  supplies a resume restore. Upstream’s later optional powerdown-GPIO
+  change, `f38638f5181ab`, concerns probe and is not a prerequisite.
+- **3.4 Record:** Khanh Le authored both the original driver and this
+  fix and is named in `MODULE_AUTHOR`. Those were the two matching
+  commits in the scoped ASoC author history through the candidate.
+- **3.5 Record:** No prerequisite emerged from the file history or
+  callback-name searches. The exact source file the candidate was
+  written against is present locally, and the required ASoC and regmap
+  interfaces compile here.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search returned a single standalone v1. The retrieved two-message
-  thread contains the submission and Iwai’s reply accepting it for his
-  `for-next` branch. The reply raises no objection, requests no
-  revision, and makes no stable nomination. [Maintainer
-  reply](https://lore.kernel.org/linux-sound/87jyopwrsw.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** The submission went to Iwai, with Kysela, `linux-
-  sound`, and `linux-tegra` copied. Iwai’s reply establishes maintainer
-  involvement. Recipient status alone supplies no independent testing
-  evidence. [Submission and recipients](https://lore.kernel.org/linux-
-  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
-- **4.3 Record:** The linked submission is the firsthand bug report and
-  test result. It documents one `NVDA2014` platform. The thread provides
-  no affected-user count or independent hardware reproduction.
-- **4.4 Record:** The revision and author/subject searches found the
-  patch and its reply. There is no numbered series or companion patch
-  identified by either source.
-- **4.5 Record:** Stable-list-filtered searches found no matching
-  discussion by exact subject or by `NVDA2014` plus `resume`. Some
-  direct archive requests failed, so archive-wide absence is unverified.
-  The verdict does not depend on nomination history.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It found one
+  revision, v1. Morimoto suggested using `snd_soc_component_to_regmap()`
+  and mentioned a v2, then withdrew the suggestion after checking that
+  the accessor did not exist. Brown acknowledged applying v1 upstream.
+  The four-message thread contains no NAK, outstanding change request,
+  or stable nomination. [Original discussion](https://lore-
+  kernel.gnuweeb.org/linux-sound/87a4pgzijx.wl-
+  kuninori.morimoto.gx@renesas.com/T/)
+- **4.2 Record:** Morimoto sent the patch to Brown and Le and copied
+  `linux-sound@vger.kernel.org`. `MAINTAINERS` lists Brown as an ASoC
+  maintainer. His reply confirms maintainer handling. The thread
+  contains no independent test report. [ASoC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **4.3 Record:** The commit links to the submission itself. Searching
+  the archive for the codec and cache-mismatch description found the
+  submission and replies, with no separate corroborating AK4619 bug
+  report identified. The number of affected users is unknown.
+- **4.4 Record:** The submission was a standalone patch. `b4 dig -a`,
+  the original subject, and Brown’s `1/1` acknowledgment agree. [Patch
+  thread](https://patch.msgid.link/87a4pgzijx.wl-
+  kuninori.morimoto.gx@renesas.com)
+- **4.5 Record:** Searches of the stable-list mirror by codec subject
+  and cache description found no matching discussion. Direct lore access
+  was intermittently unavailable. This search result carries no weight
+  in the verdict. [Stable-list subject search](https://lore-
+  kernel.gnuweeb.org/stable/?q=s%3Aak4619)
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The four affected functions are the two existing
-  system-sleep handlers and the two new runtime handlers listed in 2.1.
-- **5.2 Record:** The platform driver exposes the system handlers
-  through `hda_acpi_pm`. Each system handler directly calls its
-  corresponding new helper. `RUNTIME_PM_OPS` also exposes the helpers to
-  runtime-PM dispatch. Probe work sets `chip->running` after successful
-  card registration. [Driver registration and PM
-  table](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:295) ·
-  [Probe work](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:151)
-- **5.3 Record:** The relevant callees are `azx_stop_chip()`,
-  `azx_enter_link_reset()`, and `azx_init_chip(chip, 1)`. These reach
-  shared HDA controller operations. By comparison,
-  `snd_power_change_state()` updates the ALSA software state and wakes
-  waiters. Calling it alone cannot restore codec I/O. [HDA controller
-  wrappers](/home/sasha/linux-cve/sound/hda/common/controller.c:1020) ·
-  [ALSA power-state helper](/home/sasha/linux-
-  cve/include/sound/core.h:184)
-- **5.4 Record:** A system suspend request reaches `pm_suspend()`,
-  `suspend_devices_and_enter()`, and device-PM dispatch. The ACPI PM
-  domain can forward suspend and resume through the generic driver
-  callbacks. This places the failure on an ordinary system-sleep path.
-  The direct `/sys/power/state` interface has mode `0644`, with root
-  ownership by default. [Suspend entry](/home/sasha/linux-
-  cve/kernel/power/main.c:799) · [Device suspend and
-  resume](/home/sasha/linux-cve/kernel/power/suspend.c:508) · [ACPI
-  forwarding](/home/sasha/linux-cve/drivers/acpi/device_pm.c:1192)
-- **5.5 Record:** The local Tegra HDA driver uses the same wake-bit,
-  stop, link-reset, and reinit sequence. Intel HDA also explicitly shuts
-  down and restores the controller across system sleep. Tegra enables
-  runtime PM in its probe path, a relevant difference when comparing its
-  system-sleep wrappers. [Tegra callbacks](/home/sasha/linux-
-  cve/sound/hda/controllers/tegra.c:157) · [Intel
-  callbacks](/home/sasha/linux-cve/sound/hda/controllers/intel.c:1056)
+- **5.1 Record:** The two new functions are `ak4619_suspend()` and
+  `ak4619_resume()`. The component driver table is the only existing
+  object changed.
+- **5.2 Record:** `snd_soc_suspend()` dispatches through
+  `snd_soc_component_suspend()` for eligible components. The AK4619 sets
+  `idle_bias_on = 1`, so standby qualifies, as does bias-off. Links
+  marked `ignore_suspend` are skipped. On wake, `snd_soc_resume()`
+  schedules `soc_resume_deferred()`, which calls
+  `snd_soc_component_resume()` for suspended components before resuming
+  DAPM streams and unmuting playback. [Suspend
+  eligibility](/home/sasha/linux-cve/sound/soc/soc-core.c:704) · [Resume
+  ordering](/home/sasha/linux-cve/sound/soc/soc-core.c:775)
+- **5.3 Record:** Both callbacks obtain the device’s regmap with
+  `dev_get_regmap()`. Suspend calls `regcache_cache_only(true)` and
+  `regcache_mark_dirty()`. Resume calls `regcache_cache_only(false)` and
+  `regcache_sync()`. The existing AK4619 bias callback writes only
+  `PWR_MGMT`, so it cannot restore a DAC volume register. [Bias
+  callback](/home/sasha/linux-cve/sound/soc/codecs/ak4619.c:509)
+- **5.4 Record:** System suspend is reachable through
+  `/sys/power/state`, the kernel PM core, and the sound card’s PM
+  operations. The local Geist and Gray Hawk Single device trees wire
+  this codec to audio-graph cards, whose drivers use `snd_soc_pm_ops`.
+  These are concrete configurations for the call path. Physical
+  reproduction on either board is unverified. [Geist
+  codec](/home/sasha/linux-cve/arch/arm64/boot/dts/renesas/r8a779md-
+  geist.dts:317) · [Gray Hawk Single codec](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/renesas/gray-hawk-single.dtsi:534)
+- **5.5 Record:** The local AK4613 and AK4642 drivers use the same
+  regmap lookup and the same sequence in both callbacks.
+  [AK4613](/home/sasha/linux-cve/sound/soc/codecs/ak4613.c:793) ·
+  [AK4642](/home/sasha/linux-cve/sound/soc/codecs/ak4642.c:522)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** The bug is present in v7.3.6. Its driver calls
-  `azx_init_chip()` during probe work. Its resume handler calls
-  `pm_runtime_force_resume()` and then announces D0, with no controller-
-  init call and no driver runtime-resume callback. [Local
-  driver](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:282)
-- **6.2 Record:** The local file and the candidate’s parent have the
-  identical Git blob `505cc97e0ee9a7dbf0452488dae3ceed2d5443d5`. `git
-  apply --check --index` succeeded. The patched driver object also
-  compiled against this checkout’s configured x86-64 headers. No
-  backport adaptation is needed.
-- **6.3 Record:** Inspection of the actual PM table and both sleep
-  handlers, together with history searches across the current and
-  previous filenames, found no equivalent local fix.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. Its AK4619 component has the affected registration and
+  cache configuration. [Local component driver](/home/sasha/linux-
+  cve/sound/soc/codecs/ak4619.c:802)
+- **6.2 Record:** The working file, the `HEAD` blob, and the candidate’s
+  parent blob all hash to `d9c9f6b200284a97b14d7d5faf44283ffeda52d8`.
+  `git apply --check` passed on the upstream diff. No adaptation is
+  needed.
+- **6.3 Record:** The local driver contains no `regcache_sync()` or
+  equivalent resume callback. The scoped history search found no
+  alternative fix, and the generic component resume wrapper provides no
+  fallback sync.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** by affected scope. This is the ALSA HDA
-  ACPI platform-controller driver. The patch changes neither shared HDA
-  core code nor generic PM code.
-- **7.2 Record:** The 20-entry controller-directory history shows active
-  Intel, Tegra, and other controller work. The ACPI driver’s own history
-  is sparse, and its original sleep behavior survived the directory
-  move.
+- **7.1 Record:** **PERIPHERAL** in the requested reach classification.
+  The change affects one I²C audio codec under `CONFIG_SND_SOC_AK4619`.
+  It changes no common ASoC or regmap code. [Codec
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:619)
+- **7.2 Record:** The latest 20 local commits under `sound/soc/codecs/`
+  show active work across several drivers. The six commits in the AK4619
+  file’s local history show comparatively little churn there.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is hardware- and configuration-specific. The
-  driver requires ACPI and `CONFIG_SND_HDA_ACPI`; its match table
-  contains `NVDA2014` and `NVDA2015`. Hardware confirmation is for
-  `NVDA2014`. The workspace’s x86-64 `.config` leaves this driver
-  disabled, so the local build check explicitly compiled its object.
-  [Kconfig](/home/sasha/linux-cve/sound/hda/controllers/Kconfig:48) ·
-  [ACPI match table](/home/sasha/linux-
-  cve/sound/hda/controllers/acpi.c:305)
-- **8.2 Record:** The demonstrated trigger is S3 followed by wake with
-  the controller running. It needs no reported race or exceptional error
-  condition. Ordinary audio clients experience the outcome after the
-  system wakes. The default sysfs permissions restrict who can directly
-  request system sleep.
-- **8.3 Record:** **HIGH functional severity on the tested platform.**
-  Wake took 81.5 seconds and audio remained unusable until rebind. The
-  author measured 3.6 seconds and immediate audio after the fix.
-  [Hardware results](https://lore.kernel.org/linux-
-  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The fix restores a lost device function using existing HDA
-  operations, and the local source is an exact match. The limits of the
-  hardware evidence are `NVDA2015` and hibernation.
+- **8.1 Record:** Affected users are those running an AK4619 on a system
+  that suspends the codec and loses its programmed register state. The
+  driver exposes DAC and ADC volume, input selection, and other settings
+  backed by those registers.
+- **8.2 Record:** The trigger is a qualifying system sleep/resume with a
+  hardware register returning to a different value from the cached
+  setting. Its frequency on deployed boards is unknown. The direct
+  `/sys/power/state` interface is mode `0644`, writable by its owner.
+  Ordinary audio I/O is not the trigger identified in the report.
+  [Power-state handler](/home/sasha/linux-cve/kernel/power/main.c:799) ·
+  [Attribute permissions](/home/sasha/linux-cve/kernel/power/power.h:89)
+- **8.3 Record:** **MEDIUM** severity. The established failure is
+  incorrect codec configuration after wake. In the mocked test, the
+  original path left the DAC volume register at `0x18` while its cache
+  held `0x28`. The patched path restored `0x28` on two successive
+  cycles. No physical audio measurement, system crash, security impact,
+  or persistent data loss was established.
+- **8.4 Record:** **Meaningful benefit for affected systems, low
+  regression risk.** Restoring user-programmed state fixes a functional
+  PM defect. The change is confined to the codec’s sleep callbacks, uses
+  a sequence already present in sibling drivers, and applies verbatim.
+  The principal remaining uncertainty is physical-board validation.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable criteria and synthesis
 
-- **9.1 Record:** Evidence for inclusion is the measured device failure
-  and recovery, the missing local resume operation, the matching HDA
-  helper semantics, maintainer acceptance, clean application, and
-  successful object build. Evidence tempering confidence is the single
-  tested hardware ID and sleep mode. I did not independently run a
-  hardware suspend cycle.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+- **9.1 Record:** Evidence for backporting includes the author’s failure
+  report, the missing restore in local code, the exact preimage match,
+  sibling-driver precedent, a successful object build, and the callback
+  test. Limitations are the absence of a physical S2R result, unknown
+  field incidence, and the core wrapper’s handling of sync errors.
+- **9.2 Record:** The six requested checks are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10).
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Stop clears `chip_init`,
-  resume restores command I/O, and the author verified the result on
-  hardware. |
-  | Fixes a real user-visible bug | PASS | Audio remained dead after
-  wake until driver rebind. |
-  | Important issue | PASS | Loss of the sound device’s function and a
-  measured 81.5-second resume. |
-  | Small and contained | PASS | 41 additions in one driver, 73 lines
-  for the standard diff including headers and context. |
-  | No new feature or public API | PASS | Restores the existing system-
-  sleep behavior using internal callbacks. |
-  | Applies to this tree | PASS | Identical preimage, successful indexed
-  apply check, successful object compilation. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Verified regcache ordering,
+compiled the patched object, and exercised the callbacks with a mocked
+regmap. Hardware validation remains open. |
+| Fixes a real user-affecting bug | PASS | The author reports lost
+synchronization. Local code confirms that programmed mixer state lacks a
+resume restore. |
+| Important issue | PASS | An existing hardware function loses its
+configuration across suspend. This is a functional audio defect of
+medium severity. |
+| Small and contained | PASS | One codec file, 19 insertions, zero
+deletions. |
+| No new feature or API | PASS | Two private callbacks use existing
+interfaces to preserve existing settings. |
+| Applies to this tree | PASS | Identical preimage and successful `git
+apply --check` on v7.3.6. |
 
-- **9.3 Record:** No exception is needed. This is an ordinary
-  correctness fix for an existing driver.
-- **9.4 Record:** The demonstrated recovery of audio after S3 justifies
-  backporting the commit as written to v7.3.6.
+- **9.3 Record:** No special exception is needed. This qualifies as an
+  ordinary hardware-specific suspend/resume correctness fix.
+- **9.4 Record:** The demonstrated restore gap and low-risk, directly
+  applicable fix warrant backporting to this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked `git describe HEAD`, the Makefile version, and the HEAD
-SHA. Located the candidate by path-scoped subject search and read its
-full message, authorship, and trailers. |
-| 2 | Read the patch, `--numstat`, both sleep handlers, PM force-helper
-predicates, and HDA stop/init implementations. Confirmed four hunks, 41
-insertions, the `chip_init` guard, and restoration of command I/O and
-interrupts. |
-| 3 | Ran line-range blame, followed the rename, read the introducing
-commit, and used `merge-base --is-ancestor` for the release boundary and
-local HEAD. Checked path-limited file, function, and author history,
-maintainer entries, and the later upstream file diff. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both messages from the
-retrieved mbox. Direct web fetches were inaccessible, direct archive
-GETs returned HTTP 403, and some broader queries returned 503. List-
-filtered `liblore` searches returned no match; the exact-subject search
-returned the submission and reply. |
-| 5 | Used source searches and function-body inspection for driver
-callers, PM registration and dispatch, ACPI forwarding, `WAKEEN`,
-`chip->running`, ALSA state updates, sysfs permissions, and sibling HDA
-drivers. Initial controller-header and PM-source path guesses missed;
-the definitions were located in `sound/hda/common/` and
-`drivers/base/power/common.c`. |
-| 6 | Compared both blob IDs, inspected the local driver, searched both
-filenames for related fixes, ran `git apply --check --index` and `git
-diff --check`, and compiled the patched source as a temporary Kbuild
-object. `file` confirmed x86-64, and `nm` confirmed all four PM
-functions. The tracked driver remained clean. |
-| 7 | Read the `SOUND` maintainer entry, controller Kconfig and
-Makefile, and the last 20 path-limited controller commits. |
-| 8 | Cross-checked the supported IDs, configuration, system-sleep entry
-and permissions against the author’s test report. **Unverified:**
-independent hardware reproduction, `NVDA2015` behavior, hibernation
-behavior, and total affected users. |
-| 9 | Read the checkout’s stable rules, verified the candidate is in the
-inspected upstream history, measured the standard diff, and checked each
-criterion against the findings above. |
+| 1 | Matched the supplied subject and blobs to upstream `d5212d2d50f3`.
+Read the full Git message and trailers and compared them with the
+supplied candidate. |
+| 2 | Inspected the parent-to-candidate diff, numstat, probe, bias
+callback, regcache implementation, and maple backend. Confirmed one
+hunk, `+19/-0`, the map lifetime, and the required operation order. |
+| 3 | Ran line-limited `git blame`, inspected `ca73d314363d`, checked
+release and `HEAD` ancestry with `git merge-base --is-ancestor`, and ran
+path-limited file, author, and function-history searches. Inspected the
+later powerdown-GPIO change for dependency direction. |
+| 4 | Initial `b4 dig` returned HTTP 503. The retry and `-a`, `-w`, and
+`-m` succeeded. Read all four messages, checked `MAINTAINERS`, and
+searched the lore mirror for revisions, bug reports, and stable
+discussion after direct archive requests failed. |
+| 5 | Semcode was unavailable. Traced callers and callees in the local
+PM, ASoC, codec, and regmap sources. Checked audio-graph PM
+registration, both board descriptions, and both sibling drivers. |
+| 6 | Checked `git describe HEAD`, Makefile version fields, blob
+identities, local history, and the absence of a generic resume sync. The
+exact upstream patch passed `git apply --check` and `git diff --check`.
+|
+| 7 | Inspected codec Kconfig and Kbuild entries and compared the latest
+20 codec-subsystem changes with the local AK4619 history. |
+| 8 | Built the patched driver as an isolated x86 object with `W=1`
+against v7.3.6 headers. The workspace configuration disables ASoC, so
+this was a targeted compile. Exercised the candidate callback bodies and
+local ASoC wrappers with a mocked regmap, including two restore cycles
+and an injected `-EIO`. The callback returned the error and the wrapper
+cleared its suspended flag. [Test
+harness](/tmp/ak4619-review.in7DZ1IV/exercise.c) |
+| 9 | Read the checkout’s stable rules and applied them to the verified
+scope, failure, test coverage, and applicability. Physical AK4619
+operation, the precise audible symptom, and field incidence remain
+**unverified**. |
 
 **YES**
 
- sound/hda/controllers/acpi.c | 41 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ sound/soc/codecs/ak4619.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/sound/hda/controllers/acpi.c b/sound/hda/controllers/acpi.c
-index 505cc97e0ee9a..04b261dde22ea 100644
---- a/sound/hda/controllers/acpi.c
-+++ b/sound/hda/controllers/acpi.c
-@@ -266,6 +266,38 @@ static void hda_acpi_shutdown(struct platform_device *pdev)
- 		azx_stop_chip(chip);
- }
- 
-+static int hda_acpi_runtime_suspend(struct device *dev)
-+{
-+	struct snd_card *card = dev_get_drvdata(dev);
-+	struct azx *chip = card->private_data;
-+
-+	if (chip && chip->running) {
-+		/* enable controller wake up event */
-+		azx_writew(chip, WAKEEN, azx_readw(chip, WAKEEN) |
-+			   STATESTS_INT_MASK);
-+
-+		azx_stop_chip(chip);
-+		azx_enter_link_reset(chip);
-+	}
-+
-+	return 0;
-+}
-+
-+static int hda_acpi_runtime_resume(struct device *dev)
-+{
-+	struct snd_card *card = dev_get_drvdata(dev);
-+	struct azx *chip = card->private_data;
-+
-+	if (chip && chip->running) {
-+		azx_init_chip(chip, 1);
-+		/* disable controller wake up event */
-+		azx_writew(chip, WAKEEN, azx_readw(chip, WAKEEN) &
-+			   ~STATESTS_INT_MASK);
-+	}
-+
-+	return 0;
-+}
-+
- static int hda_acpi_suspend(struct device *dev)
- {
- 	struct snd_card *card = dev_get_drvdata(dev);
-@@ -274,6 +306,12 @@ static int hda_acpi_suspend(struct device *dev)
- 	rc = pm_runtime_force_suspend(dev);
- 	if (rc < 0)
- 		return rc;
-+	/*
-+	 * Runtime PM is never enabled for this device, so the force_suspend
-+	 * above does not reach the runtime callback; stop the controller
-+	 * explicitly.
-+	 */
-+	hda_acpi_runtime_suspend(dev);
- 	snd_power_change_state(card, SNDRV_CTL_POWER_D3hot);
- 
- 	return 0;
-@@ -287,6 +325,8 @@ static int hda_acpi_resume(struct device *dev)
- 	rc = pm_runtime_force_resume(dev);
- 	if (rc < 0)
- 		return rc;
-+	/* See hda_acpi_suspend(): re-init the controller explicitly. */
-+	hda_acpi_runtime_resume(dev);
- 	snd_power_change_state(card, SNDRV_CTL_POWER_D0);
- 
- 	return 0;
-@@ -294,6 +334,7 @@ static int hda_acpi_resume(struct device *dev)
- 
- static const struct dev_pm_ops hda_acpi_pm = {
- 	SYSTEM_SLEEP_PM_OPS(hda_acpi_suspend, hda_acpi_resume)
-+	RUNTIME_PM_OPS(hda_acpi_runtime_suspend, hda_acpi_runtime_resume, NULL)
+diff --git a/sound/soc/codecs/ak4619.c b/sound/soc/codecs/ak4619.c
+index d9c9f6b200284..5252b30669d48 100644
+--- a/sound/soc/codecs/ak4619.c
++++ b/sound/soc/codecs/ak4619.c
+@@ -799,7 +799,26 @@ static const struct snd_soc_dai_ops ak4619_dai_ops = {
+ 	.num_auto_selectable_formats	= ARRAY_SIZE(ak4619_dai_formats),
  };
  
- static const struct hda_data nvidia_hda_data = {
++static int ak4619_suspend(struct snd_soc_component *component)
++{
++	struct regmap *regmap = dev_get_regmap(component->dev, NULL);
++
++	regcache_cache_only(regmap, true);
++	regcache_mark_dirty(regmap);
++	return 0;
++}
++
++static int ak4619_resume(struct snd_soc_component *component)
++{
++	struct regmap *regmap = dev_get_regmap(component->dev, NULL);
++
++	regcache_cache_only(regmap, false);
++	return regcache_sync(regmap);
++}
++
+ static const struct snd_soc_component_driver soc_component_dev_ak4619 = {
++	.suspend		= ak4619_suspend,
++	.resume			= ak4619_resume,
+ 	.set_bias_level		= ak4619_set_bias_level,
+ 	.controls		= ak4619_snd_controls,
+ 	.num_controls		= ARRAY_SIZE(ak4619_snd_controls),
 -- 
 2.53.0
 
