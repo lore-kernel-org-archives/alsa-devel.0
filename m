@@ -2,102 +2,103 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC3160CF5FF
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11749608B3CB
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=mqn6ZddT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3YmufT5
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CDZisEre;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THTQonES
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 2E1986052F;
-	Mon, 21 Dec 2026 18:46:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2E1986052F
+	by alsa0.perex.cz (Postfix) with ESMTPS id 31CBB602E8;
+	Mon, 21 Dec 2026 18:46:17 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 31CBB602E8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875172;
-	bh=JjSTWOCVwLnAXTyzvHp1PHa1s/5Kcl4IfXerHKVRMBc=;
+	s=default; t=1797875187;
+	bh=3mRMAGWy294GcbagP1W+jGhqQN9jwn95R+pxIhCozQc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=mqn6ZddTi3zjPKhNuziOGGuCb7jKlHKOnq6Q9ZzRAOPO93lMaF9ElF7ETwMqbJUWq
-	 TKTzDuc+e6+Slt2q9MbX4WEGexmANY7wLtXhnnGsTmWm28+6Fji+dhJQJwWq9Idr4u
-	 p07waRj4u/7KtrhPDSaXaoJD99H4UH5yhb8r8kxM=
+	b=CDZisEre1suQ8OOIsmWympiI9FEfiwSH00ebvB1/Friuf8dgeS5j5WoO27yKGDUXD
+	 FbZ5ciyYfM3LKX6qhLQo5kI3vUARjk0jkLqms0tq4FvIZ/G+RmkWa8UX5DdmCdnizx
+	 Bu1zsSrfDKZsrexfhjqCMzuOUybuviVD7zHX7ffE=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8E533F807B5; Mon, 21 Dec 2026 18:36:30 +0100 (CET)
+	id DD843F898C0; Mon, 21 Dec 2026 18:36:35 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 27EE8F807B5;
-	Mon, 21 Dec 2026 18:36:30 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 94816F89A3D;
+	Mon, 21 Dec 2026 18:36:35 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 1532EF806EF; Mon, 21 Dec 2026 18:36:24 +0100 (CET)
+	id 9179BF806AC; Mon, 21 Dec 2026 18:36:30 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874582;
-	b=V30IV9YjDbY+629HaQOANgeBc7ax5k8NhWYl5ZHxe4pqTEgKjXgK5dd0CF2ZZNmJDCLS
-	 H1BDNpDz99/E3bvzlIm/JIu9aW1p1WntMe+d//F2vY1Y2soAaQ4p1vewLZ1s37UMg+hol
-	 5alAaqPVhyuldEJafhaYfT6RvjXdHW5TvSRcurFDSLD3vq/QIPtEOVQESiDHUV1HCywyF
-	 DvbDhMQfCMQZfZkb/MXd8+mLvNqD7e0aIe1aS7aSMvz2KC13t2OUOryazevm2a6wfPW1e
-	 Fn18M1h6xVi02aVoST+UKE62N+Ceh2zaulG6s9JnPfiqfHvl3BtnBbgwSjb49jGu3yQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874586;
+	b=iXGZYgTTTenUiQkwRmvRgZ6APQPmVLXnEAKbHcM3vvf8rxgRfQV1DBgUiQJTSsGk+SQe
+	 P1AQW06gwc18jDhzdfF0+9i8vOhOlVSQEU/9eg2lfMA7WHeQ4T8apXCsysSrHVh9cW5mq
+	 bgqWD5qdtvvnhO0jKqKPBVxGXCMHSbkAN9cgj+K1WaJ63KKBhqIw+nnlkhdRxoncz5fXC
+	 iLv6P06LdfibcCK83sZn5MAFMZWfQzXx3xwhGyYSuOaEhMMUY55CWB3AODyzrOUEOFpGV
+	 m598bO0ZdVFP9UCArVytPtfcpvSVk+M9311aj9CYuCFDts+gnyzQML4SkNdCWpGeCHg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874582;
+	c=relaxed/simple; t=1797874586;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=JjSTWOCVwLnAXTyzvHp1PHa1s/5Kcl4IfXerHKVRMBc=;
-	b=CroMnQV5jjksxeoKP7ZBzewbHfbD22xTLRyso3xo+l1f3o3ZaHOS4sp4KCANfFX0J0xY
-	 QOD8iBFtia2TQDb6Y8dM47doOalnwufUlp/WSOsJGpDu5/Pqn4Ln/+ASs0MAdhDtdJZhH
-	 otgfK04zJBuEkWNPfhes1wuXbZ0A9EMgckNkC3iAYGf/P0GA31VUdCs4HuLlj6v+9Kh4D
-	 mFBnm4M7tlUOGVujeudCbieLmQP10a1Kfq6UhfWqcsxDYxBNy6NsKX1s7ZdALdNvzQpgf
-	 Gt+voHB5GDyyIIIbjf1xtAwi4MhYcZD3qvPihEFSeZ1UBHDFhvWT2qVewhB16Qz6jMQ==
+	bh=3mRMAGWy294GcbagP1W+jGhqQN9jwn95R+pxIhCozQc=;
+	b=OQR9HtPZS6fhuk2m2NVUA9Tt99Yo6yEDbIliJ+cC2mAtXk1VkXaQITyLRipSfwpkqEsN
+	 wRIe4Ckz7GwJBWmhU0JxJa/ZJN1ycC8M8rz7I9NEmwjcnmUAxjfAxQarREalqXDvkpnZm
+	 p6PaKNvmL5TvC/KGznu+B8P03WAGdIkZg3rVNvTPvauLMVm37EMeL8hmfx8md0soexkA1
+	 OcsKkQMlLnAUQz81bwDnYrY5sNJdHY2AVzQd7vmsa8gRx9OddEekXQF775ph9SOtgTclC
+	 +aewjYvjuwPWEAJSKHwhnjP3116c+UWmELvqWl93NKUx4c0QZfMwCQzPyxJSC+P7QIA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=C3YmufT5;
+ header.s=k20260515 header.b=THTQonES;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id A44FCF806B6
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:36:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A44FCF806B6
+	by alsa1.perex.cz (Postfix) with ESMTPS id 698EEF806AC
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:36:25 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 698EEF806AC
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=C3YmufT5
+ header.s=k20260515 header.b=THTQonES
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 803AB6225D;
-	Mon, 21 Dec 2026 17:36:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F191F000E7;
-	Mon, 21 Dec 2026 17:36:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7753C6225D;
+	Mon, 21 Dec 2026 17:36:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCC51F000DA;
+	Mon, 21 Dec 2026 17:36:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874580;
-	bh=9zrRmwMAnRyZ8amXYUmmOS8oKmhR+kEyS9YfytOfKuQ=;
+	s=k20260515; t=1797874584;
+	bh=cmEP1/AH4cRuofSpzJo2AlfqrjkE2aje5mIggyyMBDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C3YmufT5olAvA84+8bCXM25ubmzWjsEKve6+RYt7y6yqeu/KZpBeJXEihqUMu+4VS
-	 HBpjeVbzJvEk6CBaklygjxSR3JRHCI5Jk0EIfQejKc3Xtyv9x3/SRZl1kShKg1CzpC
-	 LuVupRqM48gZHZ+ZhSfOa0WaCC/CrJREdsGA/1cxNVKldwUuePDC6BTTwNUeCcclrX
-	 W1m12WvnnkPSX0bIMiSvS5P/24fK3DYMxb1tqJtH5GMH/O8//3jcqSuKHAycXovEQb
-	 aQmtmoNZJjZmGeQz/Wbxk2NjnZC7Dze2dLQ3+MbLvD6Vd4/EQdFwDECVvqOlUoG2E6
-	 3vFDKCrCf0LXQ==
+	b=THTQonESqZGg3BSPzcVDpkbQyTE73KjgDmkJlg8D+aVe2oDF/r/Wi3/+0B95slTF1
+	 0pHMi8G1VQNrY1X5CnioWTyh4MZ0Ce2tiwhuIrD/+3C+yB0hsWl5HAsv9cmtWoWz2G
+	 lAve2XiWPwzHi9bGSckotlVUVgK98iYYdJKgXRePUKkj37sbY4d2Bn6WRL+p6fwkkV
+	 ZYfMxR7GvD8s0Jrj2WVKWwcoy8Lw3x57pXGnCmeTGGVgCYRWACmmK4uMZRUPyPzvQ9
+	 ifA19EYHYG8gcFTufe6P9d+8lvvTc2+pYllWQfbeOUzCO94ppA/1PS08QOZ9WwAdKV
+	 x8WqjaK5Wjiag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dirk Su <dirk.su@canonical.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Zhang Yi <zhangyi@everest-semi.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda/realtek: Add LED fixup for HP
- ZBook Ultra G1a Laptops
-Date: Mon, 21 Dec 2026 12:01:02 -0500
-Message-ID: <20261221171316.1184659-747-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: codecs: ES8326: Adjust the delay during
+ calibration
+Date: Mon, 21 Dec 2026 12:01:04 -0500
+Message-ID: <20261221171316.1184659-749-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 2KWKW3XFY5OGGAC4XUAGKVW2ZWBOOXVS
-X-Message-ID-Hash: 2KWKW3XFY5OGGAC4XUAGKVW2ZWBOOXVS
+Message-ID-Hash: P4ZGNBYLQMXDYZPK5RLXR2LABQVTYPQG
+X-Message-ID-Hash: P4ZGNBYLQMXDYZPK5RLXR2LABQVTYPQG
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/2KWKW3XFY5OGGAC4XUAGKVW2ZWBOOXVS/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/P4ZGNBYLQMXDYZPK5RLXR2LABQVTYPQG/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,274 +130,290 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Dirk Su <dirk.su@canonical.com>
+From: Zhang Yi <zhangyi@everest-semi.com>
 
-[ Upstream commit 029266e696205a85ec0de3ed823ada03055d0f99 ]
+[ Upstream commit fd1cdd8a069919eeff44773b8d88c808b170a26c ]
 
-The HP ZBook Ultra G1a laptops requires specific LED control method
-ALC285_FIXUP_HP_GPIO_LED to work
+During calibration, it is necessary to wait until the CSM reaches 'normal'
+before continuing with the calibration; otherwise, pop noise will occur.
+However, 50 ms is not enough for the CSM to reach 'normal'.
+testing has shown that 200 ms is required.
 
-Signed-off-by: Dirk Su <dirk.su@canonical.com>
-Link: https://patch.msgid.link/20261119060604.31205-1-dirk.su@canonical.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
+Link: https://patch.msgid.link/20261119112647.6728-5-zhangyi@everest-semi.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `029266e696205` to **Linux v7.3.6**. The HP
-ZBook Ultra G1a 14 needs a GPIO fixup for its mute indicators. This tree
-already implements that fixup but lacks the model’s subsystem ID,
-`103c:900c`. The one-line patch applies cleanly. A compiled before-and-
-after test confirmed that the new ID selects the intended fixup and that
-every existing table ID retains its previous result. Physical LED
-operation remains unverified. [Original
-submission](https://lore.kernel.org/linux-
-sound/20261119060604.31205-1-dirk.su@canonical.com/)
+Backport `fd1cdd8a0699` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). Its ES8326 driver still waits only 50 ms when the
+codec reports that it has not reached the normal state. The author
+traced an audible headphone pop to that interval and reports testing 200
+ms. The upstream patch applies cleanly. Its cost is 150 ms of additional
+requested sleep only when calibration takes that branch. [Local
+calibration code](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1021)
+· [Original submission](https://lore.kernel.org/all/20261119112647.6728-
+5-zhangyi@everest-semi.com/)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **Subsystem** `ALSA: hda/realtek`. **Verb** `Add`. The subject
-proposes an LED fixup for HP ZBook Ultra G1a laptops. |
-| 1.2 | The complete trailers are `Signed-off-by: Dirk Su
-<dirk.su@canonical.com>`, `Link:
-https://patch.msgid.link/20261119060604.31205-1-dirk.su@canonical.com`,
-and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
-reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
-trailers. |
-| 1.3 | Dirk Su reports that the laptop requires
-`ALC285_FIXUP_HP_GPIO_LED` for LED operation. The body gives no affected
-release, reproduction procedure, or hardware test result. The driver
-identifies the two indicators as playback mute and microphone mute. |
-| 1.4 | This is a hardware correction expressed as an addition. The
-missing piece is the board-to-fixup mapping. |
+| 1.1 Subject | `ASoC: codecs: ES8326`. The verb is “Adjust.” The stated
+intent is to give the codec enough time to settle during calibration. |
+| 1.2 Tags | `Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>`,
+`Link:` to the [patch submission](https://patch.msgid.link/2026111911264
+7.6728-5-zhangyi@everest-semi.com), and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete trailers. Testing is
+described in the body. |
+| 1.3 Body | The author says that continuing calibration before the CSM
+reaches normal causes a pop and that testing showed 50 ms was
+insufficient and 200 ms was required. The message gives no affected
+kernel version, board model, failure rate, or independent test result. |
+| 1.4 Hidden fix | The neutral subject understates a functional fix. The
+author identifies both an audible symptom and the hardware timing
+condition that causes it. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | `sound/hda/codecs/realtek/alc269.c` changes by **+1/−0**. The
-sole hunk adds a row to `alc269_fixup_tbl[]`. No function changes. |
-| 2.2 | Before the patch, `103c:900c` has no exact entry in this table.
-Probe can proceed to pin-based and vendor fallbacks. After the patch,
-normal subsystem-ID matching selects `ALC285_FIXUP_HP_GPIO_LED` before
-those fallbacks. |
-| 2.3 | The bug is missing hardware identification. The existing GPIO
-callback uses mask `0x04` for playback mute and `0x01` for microphone
-mute. |
-| 2.4 | The row appears between two ASUS entries. The driver scans
-linearly and checks the vendor and masked device ID, so that placement
-works. `SND_PCI_QUIRK` supplies the full `0xffff` device mask. The
-lookup test confirmed the new match and preserved existing results. |
+| 2.1 Inventory | One file, `sound/soc/codecs/es8326.c`. One hunk in
+`es8326_calibrate()`, with one insertion and one deletion. |
+| 2.2 Before and after | The driver reads `ES8326_CSM_MUTE_STA`. If
+`(reg & 0xf0) != 0x40`, it requests a 200 ms sleep in place of 50 ms
+before writing `0xd4` to `ES8326_HP_CAL`. A status nibble of `0x40`
+skips this sleep entirely. |
+| 2.3 Mechanism | Hardware settling time during headphone offset
+calibration. The two existing 200 ms delays occur *after* calibration
+register writes. They cannot supply the missing wait before the first
+write. |
+| 2.4 Quality and risk | The patch changes one timing constant in an
+existing sleepable path. The trade-off is extra probe or
+reinitialization latency when the status check takes the delay. The
+driver samples status once, so the case for 200 ms rests on the author’s
+hardware test. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame attributes the adjacent ASUS rows to `aeeb85f26c3bb`, the
-Realtek driver split. A missing board ID has no line to blame. The
-underlying HP callback dates to `f5a88b0accc24` in v5.7, and
-`3e0650ab26e20` added the microphone mask in v5.8. Both are ancestors of
-the target. The first release used on this ZBook is unknown. |
-| 3.2 | There is no `Fixes:` target to follow. Neither helper commit
-identifies a regression on this model. |
-| 3.3 | The target file’s recent history includes HP ENVY LED fixes
-`40ce3ee67f232` and `8eb707581c179`. They address other subsystem IDs.
-The candidate stands alone. |
-| 3.4 | Dirk Su has authored several HP Realtek LED fixes in this tree,
-including `6efb1897209ab` and `7ba81e4c3aa0c`. `MAINTAINERS` lists
-Takashi Iwai, the final signatory, as a sound maintainer. |
-| 3.5 | The enum value, callback, GPIO helper, LED registration
-functions, and quirk lookup all exist in v7.3.6. No prerequisite
-backport was identified. |
+| 3.1 Blame | `0663286e58e6` introduced the status check and
+`msleep(50)` together when adding version-B headset offset calibration.
+Ancestry checks place it in v6.6-rc1 and v6.6, after v6.5, and confirm
+it is an ancestor of the local checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. Inspection of
+the blame-identified commit independently confirms the origin of the
+exact lines. |
+| 3.3 File history | Recent local changes include `4cb4aead9838` for
+capture pop and `1969ee5fe262` for resume error handling. Their diffs
+affect other paths. The 50 ms calibration wait survived both. |
+| 3.4 Author | Path-limited history shows Zhang Yi regularly contributes
+Everest codec changes, including the local capture-pop fix. Mark Brown,
+the second signatory, is listed as an ASoC maintainer. |
+| 3.5 Prerequisites | The candidate was submitted as patch 4/4. Its
+three siblings modify clock coefficients, capture mute timing, and ADC
+high-pass-filter configuration. None supplies code needed by this hunk.
+The entire local `es8326_calibrate()` body matches the upstream parent.
+|
 
 ### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the original patch by patch ID. `-a` found one
-revision, v1, dated November 19, 2026. The retrieved thread contains the
-submission and Iwai’s reply, “Applied now. Thanks.” It contains no
-objection, change request, test report, or stable nomination.
-[Submission](https://lore.kernel.org/linux-
-sound/20261119060604.31205-1-dirk.su@canonical.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87wlq9uhtz.wl-tiwai@suse.de/)
-|
-| 4.2 | `b4 dig -w` confirmed that sound maintainers Jaroslav Kysela and
-Takashi Iwai, Realtek’s Kailang Yang, `linux-sound`, and `linux-kernel`
-were recipients. Iwai is the only respondent in the retrieved thread. |
-| 4.3 | The commit link leads to the submission. The archive search
-found no independent LED failure report or affected-user count for this
-ID. |
-| 4.4 | The original mail is a single, unnumbered patch. The author-and-
-model search found that submission alone. |
-| 4.5 | The stable archive returned no match for the patch subject or
-exact ID. Its model-name hit concerned a camera-driver deadlock.
-[Stable-list message](https://lore.kernel.org/stable/b32202c1-b377-40f0-
-8cfb-5b51ec461f38@gmx.de/) |
+| 4.1 Submission and revisions | `b4 dig` matched the November 19 patch
+by patch ID. The same one-line edit appeared standalone on October 16,
+was resent October 28, and became patch 4/4 on November 19. The
+retrieved threads contain Mark Brown’s upstream acceptance and no
+technical objection, requested revision, or stable nomination. November
+19 was the latest matching submission found. [October original](https://
+lore.kernel.org/all/20261016110339.17028-1-zhangyi@everest-semi.com/) ·
+[Resend](https://lore.kernel.org/all/20261028031203.24245-1-
+zhangyi@everest-semi.com/) · [Maintainer reply](https://lore.kernel.org/
+all/179511021913.116416.5542166973790534976.b4-ty@b4/) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify `linux-
+sound` and Mark Brown as direct recipients, with Takashi Iwai and Zhang
+Yi copied. Brown confirmed upstream application. The thread contains no
+independent `Reviewed-by` or `Tested-by`. |
+| 4.3 Bug report | The commit link resolves to the patch itself. The
+October and November posts describe the same author-tested symptom. The
+number of affected users and boards is unknown. |
+| 4.4 Series | The original standalone posting and the November sibling
+diffs independently support taking patch 4 by itself. [Series cover lett
+er](https://lore.kernel.org/all/20261119112647.6728-1-zhangyi@everest-
+semi.com/) |
+| 4.5 Stable archive | Targeted searches found older calibration-support
+and other pop-noise patches. I found no stable-specific request,
+objection, or deferral concerning this 50-to-200 ms change. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | The changed object is `alc269_fixup_tbl[]`. Its consumer is
-`alc269_probe()`, and the selected callback is
-`alc285_fixup_hp_gpio_led()`. |
-| 5.2 | The HDA driver’s probe operation calls `alc269_probe()`. That
-function passes the table to `snd_hda_pick_fixup()` during codec
-initialization. |
-| 5.3 | At `HDA_FIXUP_ACT_PRE_PROBE`, `alc_fixup_hp_gpio_led()`
-configures the GPIO masks and registers both LED callbacks. When
-brightness changes, those callbacks update the codec GPIO data. |
-| 5.4 | The quirk selection happens at probe. A user with write access
-to the relevant ALSA mixer control can exercise the indicator through an
-ordinary mute change. The control-write and LED-notification paths are
-present in the target. |
-| 5.5 | The target already selects this same fixup for the HP ZBook
-Power 14 G12 (`103c:8d01`) and HP EliteBook 840 G6 (`103c:854d`), among
-others. |
+| 5.1 Function | `es8326_calibrate()` is the only modified function. |
+| 5.2 Callers | Its only direct caller is `es8326_init()`. Component
+probe calls initialization. Component resume also calls it when a
+successful read of `ES8326_CLK_RESAMPLE` returns a value other than
+`0x05`. [Probe](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1215) ·
+[Resume decision](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1137)
+|
+| 5.3 Callees and state | The function reads the chip version, programs
+codec registers, waits, reads the left and right headphone offsets,
+writes them back, and marks the codec calibrated. The changed block
+requires `version >= ES8326_VERSION_B` and `calibrated == false`.
+[Function and guards](/home/sasha/linux-
+cve/sound/soc/codecs/es8326.c:993) |
+| 5.4 Reachability | The verified paths are ASoC card probe → component
+probe → codec initialization → calibration, and deferred system resume →
+component resume → conditional initialization → calibration. Suspend
+clears `calibrated`. I found no direct PCM or unprivileged userspace
+entry point to this helper. [ASoC probe dispatch](/home/sasha/linux-
+cve/sound/soc/soc-component.c:328) · [Resume
+dispatch](/home/sasha/linux-cve/sound/soc/soc-core.c:778) · [Suspend
+reset](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1167) |
+| 5.5 Similar code | A search of the nearby Everest codec drivers found
+this CSM test only in `es8326_calibrate()`. The ES8326 unmute callback
+has a separate 30 ms forced-calibration sequence with no such status
+test. [Unmute path](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:641)
+|
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | At the start, `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile confirmed `7.3.6`. The shared checkout
-moved during review, so I pinned verification to that initial commit.
-Its sound tree contains the driver and helper and has no `0x900c` board
-entry. |
-| 6.2 | `git apply --check --verbose` succeeded against the pinned
-source at line 7945, with a −222-line offset. No patch adjustment is
-needed. |
-| 6.3 | The target has a generic HP fallback,
-`ALC269_FIXUP_HP_MUTE_LED`, which looks for a DMI string and configures
-a VREF mute LED. It is a different mechanism from the two-GPIO fixup
-requested for this board. I found no equivalent model-specific fix. |
+| 6.1 Presence | `git describe --exact-match HEAD` identified `v7.3.6`,
+consistent with the Makefile. The committed driver contains `msleep(50)`
+at line 1023. |
+| 6.2 Application | `git apply --check --verbose` succeeded against the
+exact driver blob from `1a0388846138`. The hunk moved by 135 lines
+relative to upstream and required no edit. |
+| 6.3 Equivalent fix | The local history contains other pop-noise fixes.
+Direct comparison shows that the affected function is byte-for-byte
+identical to the upstream pre-fix function, including its status check,
+wait, and next register write. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** for this change. It affects board-specific
-behavior in the ALSA Realtek HDA codec driver. |
-| 7.2 | The last 20 changes to the target’s Realtek codec directory show
-active maintenance, including model-specific fixes for mute LEDs,
-microphones, and speakers. |
+| 7.1 Criticality | **Peripheral** by impact scope. This is the Everest
+ES8326 ASoC codec driver. Kconfig ties it to `CONFIG_SND_SOC_ES8326` and
+I²C. [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1293) |
+| 7.2 Activity | The last 20 commits under `sound/soc/codecs/` show
+active codec maintenance. Blame dates this particular calibration delay
+to July 2023. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The affected population is users of the matching HP board with
-`CONFIG_SND_HDA_CODEC_ALC269` enabled. Its selected Realtek library
-enables generic HDA LED support. |
-| 8.2 | The driver makes the selection on normal probe. Mute changes
-then exercise the indicators. This requires ordinary access to the
-relevant audio control and has no timing-dependent trigger. |
-| 8.3 | **LOW severity.** The reported failure concerns the physical
-mute-state indicators. The available evidence establishes no failure of
-audio muting itself. |
-| 8.4 | **Direct benefit for the affected model, very low regression
-risk.** The patch supplies the board’s missing mapping, reuses an
-established callback, and passed an exact-ID lookup test. The remaining
-uncertainty is whether both physical LEDs follow their mute states on
-this laptop. |
+| 8.1 Population | Users of ES8326 hardware that enters the version-B-
+or-later calibration branch. |
+| 8.2 Trigger | On probe or a resume requiring full reinitialization,
+calibration must be pending and the CSM status must still differ from
+normal. The author reports a pop when calibration proceeds too early.
+Its frequency in deployed systems is unknown. |
+| 8.3 Severity | **Medium** for affected hardware. The documented
+failure is an audible headphone pop during calibration. The report
+describes no crash, data loss, or security impact. |
+| 8.4 Trade-off | **Moderate benefit, low risk.** The patch addresses a
+directly observable audio defect. The nominal 150 ms increase is
+confined to the hardware state that needs settling, outside the PCM
+streaming path. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Stable decision
 
-**9.1 Record:** The author identifies a concrete hardware requirement,
-the maintainer accepted the patch, the required code exists locally, and
-the exact mapping passes a before-and-after test. The limitations are
-the narrow affected population and lack of independent on-device
-confirmation.
+**9.1 Record:** The evidence for backporting is the reported hardware
+test, the exact pre-fix function in v7.3.6, and clean standalone
+application. The cost is conditional initialization latency. Independent
+hardware confirmation, the tested board model, and the field failure
+rate remain unverified.
 
-**9.2 Record:**
+**9.2 Record:** The checkout’s stable rules explicitly include hardware
+quirks among qualifying real bugs. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** for the table change |
-Compiled lookup tests passed with verbose quirk names both enabled and
-disabled. On-device behavior is unverified. |
-| Fixes a real user-facing bug | **PASS** | The author identifies this
-board’s LED requirement, and v7.3.6 lacks its mapping. |
-| Important issue under the stable rules | **PASS** | The local rules
-explicitly include hardware quirks and device IDs. The operational
-severity is low. |
-| Small and contained | **PASS** | One initializer, one file, +1/−0. |
-| No new feature or API | **PASS** | The row selects an existing fixup
-through an existing driver interface. |
-| Applies to the local tree | **PASS** | The original patch applied
-cleanly to a copy of the pinned source. |
+| Obviously correct and tested | PASS | The wait precedes the
+calibration write identified by the author, who reports testing the
+required interval. |
+| Fixes a real user-visible bug | PASS | The author reports audible pop
+noise during calibration. |
+| Important enough for stable | PASS | A concrete audio defect qualifies
+under the hardware-quirk criterion. |
+| Small and contained | PASS | One constant in one codec function,
+`+1/−1`. |
+| No new feature or API | PASS | The diff changes only the argument to
+an existing `msleep()`. |
+| Applies to this tree | PASS | Dry-run application succeeded against
+the exact v7.3.6 source. |
 
-**9.3 Record:** This qualifies under the model-specific hardware quirk
-and device-ID exceptions. [Stable rules at v7.3.6](https://git.kernel.or
-g/pub/scm/linux/kernel/git/stable/linux.git/tree/Documentation/process/s
-table-kernel-rules.rst?h=v7.3.6)
+**9.3 Record:** Hardware-specific timing workaround in an existing
+driver.
 
-**9.4 Record:** Backport the original one-line change to the reviewed
-tree.
+**9.4 Record:** Backport the single commit to v7.3.6. The other three
+patches in the submission are unnecessary for this fix.
 
 ### Verification
 
-- **Phase 1:** Located the subject with a path-limited `git log`. `git
-  show` confirmed the author, body, complete trailers, and commit
-  `029266e696205`.
-- **Phase 2:** `git show --numstat --patch` confirmed the single
-  initializer. Read `_SND_PCI_QUIRK_ID`, `hda_quirk_match()`, and both
-  lookup loops to verify the exact mask and scan order.
-- **Phase 3:** Used line-limited `git blame`, path-limited file and
-  author logs, historical diffs, and `git merge-base --is-ancestor`. The
-  initial historical path lookup missed the intermediate filename. The
-  split diff identified `sound/hda/codecs/realtek.c`, and the older
-  `sound/pci/hda/patch_realtek.c` history confirmed the callback
-  lineage.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both
-  messages. Direct web and HTML requests failed. The lore mailbox
-  interface returned the thread and the model, author, and stable
-  searches. A separate Launchpad search was blocked, so independent bug-
-  tracker coverage is unverified.
-- **Phase 5:** Semcode was unavailable. Used source searches and
-  function bodies to trace codec binding, fixup selection, GPIO setup,
-  mixer notifications, and LED writes. Corrected an initial generic-code
-  path lookup to `sound/hda/codecs/generic.c`. Checked existing HP
-  entries using the identical callback.
-- **Phase 6:** Checked the initial tag, SHA, and Makefile. Rechecked the
-  target by immutable SHA after the checkout moved. Searched its sound
-  tree and file history for the ID and model. Dry-ran and applied the
-  original diff to a temporary copy of that revision.
-- **Phase 7:** Read the `SOUND` entry in `MAINTAINERS`, the Realtek
-  Kconfig and Makefile, and the last 20 path-limited subsystem commits.
-- **Phase 8:** Compiled the target’s original and patched tables with
-  its quirk macros and lookup code. Both test configurations confirmed
-  that `103c:900c` gains the intended fixup, every existing table ID
-  keeps its previous lookup value, and `103c:900d` and `1043:900c` do
-  not match. Physical wiring, LED polarity on this unit, and affected-
-  user count remain unverified.
-- **Phase 9:** Checked the target’s `Documentation/process/stable-
-  kernel-rules.rst` and confirmed the candidate is reachable from the
-  local mainline ref. The recommendation rests on the identified
-  hardware requirement, existing implementation, and verified
-  applicability.
+- **Phase 1.** A path-limited subject search and `git show` identified
+  `fd1cdd8a0699`, its author, the full message, and all three trailers.
+  An ancestry check confirmed the commit is in the locally available
+  Torvalds `origin/master`.
+- **Phase 2.** `git show --numstat` and the full hunk confirmed the one-
+  line replacement. Reading the enclosing function verified the status
+  test and the order of all three waits.
+- **Phase 3.** Line-limited blame, `git show 0663286e58e6`, and `git
+  merge-base --is-ancestor` established origin and release ancestry.
+  File-, function-name-, and author-limited history, sibling diffs, and
+  `MAINTAINERS` established the related changes and maintainer role.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` recovered the patch
+  match, submissions, recipients, and thread. The combined options were
+  rejected, so I ran them separately. Direct web opens and some archive
+  queries failed. Lore mbox downloads and narrower `lei` searches
+  succeeded, including the stable-list search. I read the October posts,
+  November series, and maintainer reply.
+- **Phase 5.** Semcode was unavailable. Source searches and callback-
+  body inspection verified the callers, register operations, calibration
+  guards, suspend reset, and separate unmute sequence.
+- **Phase 6.** The exact tag, Makefile, and committed driver established
+  the target. I compared the function with the upstream parent and
+  repeated the apply check on an isolated copy of the target commit’s
+  driver blob.
+- **Phase 7.** The codec Kconfig, Makefile, `MAINTAINERS`, and path-
+  limited 20-commit history verified build scope, ownership, and
+  subsystem activity.
+- **Phase 8.** The callback paths and register guard establish when the
+  extra delay can run. The author’s posts establish the reported symptom
+  and test result. I did not independently measure audio output or wall-
+  clock latency.
+- **Phase 9.** I checked the local stable rules against the verified
+  diff, mainline ancestry, reported hardware test, and successful
+  application check. No local kernel build or hardware test was
+  performed.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/es8326.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 2c92b235d609a..3d2238bf83f4e 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8160,6 +8160,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x1024, "ASUS Zephyrus G14 2025", ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1032, "ASUS VivoBook X513EA", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1043, 0x1034, "ASUS GU605C", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
-+	SND_PCI_QUIRK(0x103c, 0x900c, "HP ZBook Ultra G1a 14", ALC285_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x1043, 0x103e, "ASUS X540SA", ALC256_FIXUP_ASUS_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x103f, "ASUS TX300", ALC282_FIXUP_ASUS_TX300),
- 	SND_PCI_QUIRK(0x1043, 0x1044, "ASUS GA403UM", ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC),
+diff --git a/sound/soc/codecs/es8326.c b/sound/soc/codecs/es8326.c
+index 61396671cf9f3..78330b6799981 100644
+--- a/sound/soc/codecs/es8326.c
++++ b/sound/soc/codecs/es8326.c
+@@ -1020,7 +1020,7 @@ static int es8326_calibrate(struct snd_soc_component *component)
+ 		regmap_write(es8326->regmap, ES8326_HP_OFFSET_CAL, ES8326_HP_OFF);
+ 		regmap_read(es8326->regmap, ES8326_CSM_MUTE_STA, &reg);
+ 		if ((reg & 0xf0) != 0x40)
+-			msleep(50);
++			msleep(200);
+ 
+ 		regmap_write(es8326->regmap, ES8326_HP_CAL, 0xd4);
+ 		msleep(200);
 -- 
 2.53.0
 
