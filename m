@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF74A60777A2
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26DE6078420
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=EBlm6Ugz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DajSzKIe
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fyqBNOZ5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wj61HQ38
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B6AE160372;
-	Mon, 21 Dec 2026 18:28:48 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B6AE160372
+	by alsa0.perex.cz (Postfix) with ESMTPS id BECA5603CF;
+	Mon, 21 Dec 2026 18:29:10 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BECA5603CF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874138;
-	bh=lR4U+gRZUlzWx/Hl5rHuVHRzhBpVtjEGW/D+Rp4Ucrc=;
+	s=default; t=1797874160;
+	bh=V0xRJD4d9UEeQGrJMDPKfv3aClVKg8MD2s1GZ5jT1VI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=EBlm6Ugz7TpICpkKbpriujX+xrmAcZ3ihVreVAV6UDdNynrjD3lTj+eRUFfP6TS+u
-	 oHfa6ZQz2Ds+3SL2mxU5SfYqSnWnPC1nAQgBIqWDNrL3AK8v3Uuhl4ZohDgCq55ZTA
-	 uD7SheHsEQQZvmz/wQMgwkvX8JPwgSM0i6l8zURg=
+	b=fyqBNOZ5qNy2q9bfgZWNMZBxX9NVpBXhP662rvlMsnW1KyID+24ZdwvpONHzpsUFA
+	 U9FnPYy8QuDtBbg4pN5otHhA0X7vvAtN3ogWs6uoGgA6UBmuRcerTbnUdPcKXOzwv0
+	 ezjmKGiXRsMmhdY8qRcf5fvVFT6cGnSv/6F03G38=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A87C3F80768; Mon, 21 Dec 2026 18:25:13 +0100 (CET)
+	id 05FC4F807C3; Mon, 21 Dec 2026 18:25:31 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id E1C41F80772;
-	Mon, 21 Dec 2026 18:25:12 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 4B1FFF807DC;
+	Mon, 21 Dec 2026 18:25:31 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 61979F80687; Mon, 21 Dec 2026 18:25:06 +0100 (CET)
+	id 497ECF8076D; Mon, 21 Dec 2026 18:25:27 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,66 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873904;
-	b=a9njrXkQJxYN6uSVlWyqJtKXKv0pgYEp4QEPSO40wMYpWzMR+XC1gvB2ORdYFxOzKvmD
-	 9vhmrsQHiO1BisFHxnlDIyWdOet+s9GL6YlG3TpNOwmvnSMe7IunkqCxel3w+NVIMizYC
-	 yO3qVtHpvUNB2Vk0a//k8uYR+HqJOURVgiVL4MiZkDk5lCuaMoBjIBMp0ecBWIrc7tKQZ
-	 v7BmrJGC0Va63ruPzOATjsboUrsG2P8+AuXintjgTdqnVYhTClt+4Fds9afUeSJUZkjez
-	 UwfqrOc9GoR6Kkx6weaEFzTX1WTgyQWf2OdlCMWsQ5Ljb/ehQWcIl7M+z0hg3+4gLRQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873926;
+	b=LwDvhwMg/LlFyhmULwNVn61UcSmsZFb+vXocpQgjzibrCJInII6WU29P6sfy9dCEJpFw
+	 80oefzelXj+mY5zBy20r00UJJd9oeuQb6RbC51q4HuR/h7Z25s52b3py/JfNHaNA/RsFQ
+	 g3mpiIcSKHqCvlwoCeZ1an5dlr6u8Ub4+6Pjc/RL9B4vciB8ijbL6jtuAt452wYEnA4EF
+	 OjrzNgtz5XVbeJWrdz9cv0T5/Ox+UOJV86ymDRa/9ivZCLkzHYxTZRHZ69/y75rrfB0iu
+	 bvBImXW9VvgfiKf+x0DW+dsZJYW4AEFJiCzawPPyQGwEJ+xTLd/UKZPqjNf642350Uw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873904;
+	c=relaxed/simple; t=1797873926;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=lR4U+gRZUlzWx/Hl5rHuVHRzhBpVtjEGW/D+Rp4Ucrc=;
-	b=ZeQTXjzP+XqQBKI6ULjqBIbug3u9i1Wo6O0t90z4SlS81Qvl0tfY81dblbEgdPgO/r9N
-	 Jq0Pc0rNZHZ6qISo7tLgEV2A9U1n7+SFHeIXdZvu3ur3pEWd2ZodIg+ALrdEusNdRFHnF
-	 k7bFQf44Affd5KSzZ/H9McC2ad/RETohzfjydQVePMnutTMmuNHTwDHBGgafzgZss8aFV
-	 DHeXfoQsxn6n1xbT1RssIn+2o05PaNIoedZEU65R2Xl7+K/mFSPab4QtcFgXS4WRl1t/j
-	 wYHaMm4FoAY1yGRRfxeIyFHSsLsrwFWD5f/gbCy5PYCnp922s13JOp2tMW0KcTrFJ3w==
+	bh=V0xRJD4d9UEeQGrJMDPKfv3aClVKg8MD2s1GZ5jT1VI=;
+	b=VY8zGVWUipuwoUS21xqgVHn2D9uQYxUUfA084yNUMBuFPONXjyZpLKGjSmmA9kAN9VJq
+	 abJtsQjisTrzug/bBwhLlcFXrJ41SOZCS1brYWB8mUyR/4Vi3zV57cI1FAC4ljVGmOwTr
+	 h1Noaur/PltbR1wwOsy5bPCDAIXQzbyMpOoiXTRXtPIZPtlRL9SHKGDsxdUbm6QL6pnnR
+	 L3a9fdkQmzhOJek9TAq0mjGZux/Mwo4aXkpa/CDUJRVH8MPZFC0bfHJZ8UXlCwOOl0CaC
+	 cRqpU8kEUCx6XN67Yn9G0sQJ9lG6Pjk6k09Rb69QfXi4uDo9fEn/HhufZ9oV91tAFQQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DajSzKIe;
+ header.s=k20260515 header.b=Wj61HQ38;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id D6E1FF8064F
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:25:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D6E1FF8064F
+	by alsa1.perex.cz (Postfix) with ESMTPS id EBD4CF8076B
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:25:24 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz EBD4CF8076B
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DajSzKIe
+ header.s=k20260515 header.b=Wj61HQ38
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EA3B9623A3;
-	Mon, 21 Dec 2026 17:25:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756341F008B5;
-	Mon, 21 Dec 2026 17:25:00 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DA342623A3;
+	Mon, 21 Dec 2026 17:25:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18391F000DA;
+	Mon, 21 Dec 2026 17:25:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873901;
-	bh=eJiLy3epsCbsxcYiB1heUNlnZEtDEyqQKdy0TLPFDoo=;
+	s=k20260515; t=1797873923;
+	bh=TB6sHULKE2fP3uNCGrsdhp9q1BAeCCD9iyurxxlpdHo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DajSzKIeZrHzXD/x22FLs1t8UHGR9+5X0iPj+xbeEmYtj1YghYKLIV2co5ZlRFvnO
-	 pEUUYSBF6lzezvHlovtpCLlJq7ip8hNzsuW+wQgrl+lzCEtiKq7vS8EHIbkN9lg2Ym
-	 v0ErPb34/kPBwHpcWOJcR1Q9/rQSC5xuuUqzC94m4Iq7ZHkbnL+yvd039er2CIXnuz
-	 MD/S8cUi7szmLdCN9xXMt7kwaV9RjpA9AOjgfk0ogAkEeBzBH3RJIKEut/ktcho/uq
-	 CkvVVlodLZPFUPHtbyCKMMNr5PRgWKawucemOLt0fYCgsCHMQK4nFAnVYmgOhSum0b
-	 ylO9OEjpxi6OQ==
+	b=Wj61HQ382eJ8DqZM3q7fGe5iMD4/r7333MYCXSodnFibXEqTSelZ+dU6+BOkT51Vl
+	 UQCndDSV9mzWkkKPE0y70LRoYoCDiMwUbyzGDdqcr7Yj0tGKQ4ohbFuJTSEIvlsfAm
+	 g6HYQkabm1kuVhBAmu4P8WS7W3ur/bu1AkRBJd9eoxCVcqrtyV71ostA+48pTXis2b
+	 0Mp9BykMA6XyGk7/ukTa9RP2Mv+XiDFsR04TkzEQxZbkhgvIjHM+Q4fJuUoTr11Jja
+	 f4nbWI6hrasru1nHhW67FFwuDtYSkpu2qRUwWOQdaWDqTurKbRhQv55JvOr1kfSwm/
+	 LcqZepgqfORuA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shuming Fan <shumingf@realtek.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Moroz Tymofii <moroztymofii@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: rt722: enable mono speaker on Dell SKU 0EBA
-Date: Mon, 21 Dec 2026 11:54:56 -0500
-Message-ID: <20261221171316.1184659-381-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Enable mute LED on HP
+ Pavilion 15-eg2xxx
+Date: Mon, 21 Dec 2026 11:55:06 -0500
+Message-ID: <20261221171316.1184659-391-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: CBH2WQBCMRK5N5P6RYAPSTATCTT2U3FY
-X-Message-ID-Hash: CBH2WQBCMRK5N5P6RYAPSTATCTT2U3FY
+Message-ID-Hash: WX2QVKE4PB3ENA4FMME3F6RHPKHM2SKS
+X-Message-ID-Hash: WX2QVKE4PB3ENA4FMME3F6RHPKHM2SKS
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/CBH2WQBCMRK5N5P6RYAPSTATCTT2U3FY/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WX2QVKE4PB3ENA4FMME3F6RHPKHM2SKS/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,257 +129,198 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Shuming Fan <shumingf@realtek.com>
+From: Moroz Tymofii <moroztymofii@gmail.com>
 
-[ Upstream commit ad45d5369c566d1ae332fb52e8d9ffabe85465fc ]
+[ Upstream commit a4ef328ce3b3ab1bf63c6350e890f13b9b25e3f1 ]
 
-Dell SKU 0EBA uses only the left audio channel and a single speaker.
-Add the corresponding settings to support this configuration.
+The HP Pavilion 15-eg2xxx (103c:89f6) uses GPIO bit 4
+for its speaker mute LED.
 
-Signed-off-by: Shuming Fan <shumingf@realtek.com>
-Link: https://patch.msgid.link/20261021090929.2135891-1-shumingf@realtek.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Enable the existing ALC287 GPIO LED fixup for this system.
+
+Tested on Linux 7.3-rc7 without an hda_model override.
+The F5 LED follows speaker mute/unmute correctly, and
+audio playback works normally.
+
+Signed-off-by: Moroz Tymofii <moroztymofii@gmail.com>
+Link: https://patch.msgid.link/20261019164725.10666-1-moroztymofii@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ASoC: rt722: enable mono speaker on Dell SKU 0EBA" go to
-7.3.6?
-
-Yes. It is a board quirk matched on DMI (the firmware's machine-identity
-table) for one shipping Dell machine. The driver it changes has been in
-the tree since v6.5. It applies cleanly to this tree and cannot affect
-any other system.
+Verdict: YES. This adds one line to the Realtek quirk table in this
+v7.3.6 tree, so the speaker-mute LED works on the HP Pavilion 15-eg2xxx.
+The fixup it uses already exists here, and the patch applies cleanly.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** `ASoC: rt722:`, verb "enable". It turns on the
-  correct speaker configuration for one Dell SKU.
+- **1.1 Subject.** Subsystem `ALSA: hda/realtek`. The verb is "Enable".
+  It turns on the speaker-mute LED on the HP Pavilion 15-eg2xxx (PCI
+  subsystem ID 103c:89f6).
 - **1.2 Tags.**
-  - Author: Shuming Fan (Realtek, who maintains the rt7xx codec
-    drivers).
-  - Link: patch.msgid.link/20261021090929.2135891-1-shumingf@realtek.com
-  - Applied by Mark Brown (ASoC maintainer).
-  - There are no Reported-by, Tested-by, Reviewed-by, Fixes or Cc:
-    stable tags.
-- **1.3 Body.** Dell SKU 0EBA wires only the left channel to a single
-  speaker, and the codec needs matching amp settings.
-  - Without them the codec drives the class-D amp as a normal stereo
-    pair while only the left output has a speaker.
-  - The exact audible symptom (right-channel content lost, or wrong amp
-    mode) is not stated.
-- **1.4 Hidden fix?** This is a hardware workaround for one board's
-  wiring, the same kind of change as HDA Realtek laptop speaker fixups.
-  It is not a feature.
+  - Signed-off-by: Moroz Tymofii (author).
+  - Link:
+    patch.msgid.link/20261019164725.10666-1-moroztymofii@gmail.com.
+  - Signed-off-by: Takashi Iwai (the ALSA maintainer).
+  - There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag. That
+    is expected for these candidates.
+- **1.3 Body.** The machine drives its speaker-mute LED from codec GPIO
+  bit 4. The patch reuses the existing ALC287 GPIO LED fixup. The author
+  tested it on 7.3-rc7 without an `hda_model` override: the F5 LED
+  follows mute and unmute, and playback still works. Without the patch,
+  the mute LED on this laptop never lights.
+- **1.4 Hidden bug fix?** No. It is a plain hardware quirk entry, which
+  is an accepted stable category.
 
-## Phase 2: The diff
+## Phase 2: Diff
 
-- **2.1 Scope.** 20 lines added, none removed, in two files:
-  - `rt722-sdca.c` (+18): a new `dmi_dell_mono_spk_quirk_table` and a
-    conditional block in `rt722_sdca_amp_preset()`.
-  - `rt722-sdca.h` (+2): register defines `RT722_MISC_CTRL2` (0x0d) and
-    `RT722_CLSD_CTRL2` (0x38).
-- **2.2 Behaviour change.** Before the patch, amp preset ran the same
-  way on every machine. After it, on a machine matching `DMI_SYS_VENDOR
-  "Dell Inc"` and an exact `DMI_PRODUCT_SKU "0EBA"`, the codec also
-  writes CLSD_CTRL2=0x391a and sets bit 0x10 of MISC_CTRL2. This happens
-  inside the existing `FUNCTION_NEEDS_INITIALIZATION || !first_hw_init`
-  block.
-- **2.3 Category.** (h) hardware workaround via a DMI quirk table.
-- **2.4 Quality.** The change is minimal and uses existing helpers:
-  - `rt722_sdca_index_write`
-  - `rt722_sdca_index_update_bits` (rt722-sdca.c:66)
-  - `<linux/dmi.h>`, already included (line 12)
-
-  Any other machine sees one `dmi_check_system()` call that fails.
-Regression risk is close to zero.
+- **2.1 Inventory.** One file, `sound/hda/codecs/realtek/alc269.c`,
+  gains one line (+1/-0) in the `alc269_fixup_tbl[]` data table. No
+  function changes.
+- **2.2 Flow.** Before: 103c:89f6 matches no entry, so no LED fixup is
+  applied. After: it matches `ALC287_FIXUP_HP_GPIO_LED`.
+- **2.3 Category.** Hardware quirk (h). The fixup calls
+  `alc287_fixup_hp_gpio_led()`, which is `alc_fixup_hp_gpio_led(codec,
+  action, 0x10, 0)`. Mask 0x10 is GPIO bit 4, with no mic-mute LED. That
+  matches the commit message exactly.
+- **2.4 Quality.** Obviously correct. Only the device whose subsystem ID
+  is 103c:89f6 is affected.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Most of `rt722_sdca_amp_preset()` comes from
-  91f4ca732495e (v6.16 cycle). The driver itself is 7f5d6036ca005
-  (v6.5-rc1). The `hw_vid == RT722_VB` context line comes from
-  a27539810e1e6 (v6.18-rc1). All of these are in this tree.
-- **3.2 Fixes: tag.** None, so not applicable.
-- **3.3 Related commits.** On the upstream side, only 4dd10fbbeb9c3 (a
-  treewide devm_kmalloc_obj conversion) has touched these files since.
-  Nothing has reverted or fixed this commit. It is standalone, v1 only,
-  with no series.
-- **3.4 Author.** Shuming Fan wrote most of the rt722 tuning code in
-  this file.
-- **3.5 Dependencies.** None. All symbols it uses already exist in
-  7.3.6.
+- **3.1 Blame.** The neighbouring entry 103c:898a ("HP Pavilion
+  15-eg100") uses the same fixup and comes from aeeb85f26c3bbe (2025-07,
+  the codec directory reorganisation). The table and the fixup have been
+  in this tree for many releases.
+- **3.2 Fixes: tag.** None, so there is nothing to follow.
+- **3.3 File history.** Recent changes to the file are all similar quirk
+  additions, for example 40ce3ee67f232 and 8eb707581c179. The patch has
+  no prerequisites and is standalone.
+- **3.4 Author.** An occasional contributor. The maintainer, Takashi
+  Iwai, applied the patch.
+- **3.5 Dependencies.** None. `ALC287_FIXUP_HP_GPIO_LED` is defined at
+  `alc269.c:6440` and the helper at `alc269.c:1440`.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` found a single revision (v1, 2026-10-21). The only
-  reply is Mark Brown's "Applied to … for-7.4" b4-ty. There was no
-  review discussion, no objection and no stable nomination.
-- **4.2** `b4 dig -w` lists the Realtek codec team, Mark Brown, Liam
-  Girdwood, linux-sound, and two Dell engineers (Meenali.Gupta@dell.com,
-  Deep.Harsora@Dell.com). That points to a Dell product-enablement
-  request for a shipping machine.
-- **4.3** There is no public bug report.
-- **4.4** No series. Mainline has no other reference to `0EBA` under
-  `sound/`, so no companion machine-driver change is needed.
-- **4.5** Not checked against the stable list. It was applied to for-7.4
-  (merge window, `v7.4-rc1~7^2^2~22`), not to the fixes branch.
+- **4.1 Thread.** `lei q` on the message-id found two messages: the
+  [PATCH] (v1 only) and Takashi Iwai's reply "Applied now. Thanks."
+  There were no objections and no further revisions.
+- **4.2 Reviewer.** Applied by the subsystem maintainer.
+- **4.3 Bug report.** None beyond the author's own testing on the
+  hardware.
+- **4.4 Series.** It is a single patch, not part of a series.
+- **4.5 Stable discussion.** None found.
 
-## Phase 5: Code paths
+## Phase 5: Code semantics
 
-- **5.1** Functions touched: `rt722_sdca_amp_preset()` plus the new
-  static DMI table.
-- **5.2 Callers.** `rt722_sdca_amp_preset()` is called from
-  `rt722_sdca_io_init()` (rt722-sdca.c:1897). That is called from the
-  SoundWire `update_status` path (rt722-sdca-sdw.c:278) on enumeration
-  and re-attach.
-- **5.3 Callees.** Codec vendor-register index writes over SoundWire
-  regmap.
-- **5.4 Reachability.** It runs at every codec init and resume re-init,
-  but only matters on the quirked SKU.
-- **5.5 Similar patterns.** This is the first DMI quirk in rt722. It
-  matches the common ASoC/HDA pattern of laptop-specific quirks.
+- **5.1–5.3** No function changes. The table is used by the realtek
+  codec probe (`snd_hda_pick_fixup`) when it matches the PCI subsystem
+  ID.
+- **5.4** The entry only takes effect on hardware with subsystem ID
+  103c:89f6.
+- **5.5** At least 14 other machines in this tree use
+  `ALC287_FIXUP_HP_GPIO_LED`, including HP Pavilion siblings 0x8987,
+  0x898a, 0x8a0e and 0x8a0f.
 
-## Phase 6: This tree (7.3.6)
+## Phase 6: Local tree
 
-- **6.1** `git describe` gives v7.3.6. The rt722 driver and the exact
-  `amp_preset` block exist here. The Intel ACPI match tables for MTL,
-  LNL, ARL and PTL all carry rt722 entries, so recent Dell platforms
-  with this codec probe on 7.3.
-- **6.2** `git apply --check` of the upstream patch succeeds cleanly on
-  HEAD.
-- **6.3** No earlier or alternative fix for this SKU exists here (no
-  `0EBA` anywhere in `sound/`).
+- **6.1** The tree is v7.3.6. 0x89f6 is not in the table yet, and the
+  fixup exists.
+- **6.2** The context lines (0x898a through 0x8a36) match the tree
+  exactly at lines 7668–7688. It will apply cleanly.
+- **6.3** No other fix for this machine is in the tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** ASoC codec driver: peripheral, specific to SoundWire laptops
-  and desktops with the rt722.
-- **7.2** Actively maintained by Realtek, with steady tuning and fix
-  commits.
+- **7.1** HDA Realtek codec driver. It is a widely used laptop audio
+  driver, but this change is peripheral and touches a single machine.
+- **7.2** Very active, with a steady flow of quirk additions that
+  routinely go to stable.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Only owners of the Dell Pro 5 Micro P5M1270
-  (SKU 0EBA).
-- **8.2 Trigger.** Every boot and resume on that machine.
-- **8.3 Severity.** Without the quirk the internal speaker runs in the
-  wrong channel mode for its wiring. That is a functional audio problem
-  on that machine: MEDIUM, not a crash or data issue. The exact symptom
-  is unverified.
-- **8.4 Balance.** The benefit is moderate for that machine's users. The
-  risk is close to zero: an exact DMI match, 20 lines, no change for any
-  other system.
+- **8.1 Who is affected.** Owners of the HP Pavilion 15-eg2xxx.
+- **8.2 Trigger.** Every boot on that machine.
+- **8.3 Severity.** LOW to MEDIUM. The hardware mute indicator doesn't
+  work, which is a functional hardware-enablement problem.
+- **8.4 Risk–benefit.** The risk is essentially zero (one data-table
+  line limited to one subsystem ID, tested on real hardware). The
+  benefit is a working mute LED for that model. The trade-off clearly
+  favours backporting.
 
-## Phase 9: Decision
+## Phase 9: Synthesis
 
-- **9.1 Evidence.**
-  - For: a hardware-specific quirk with an exact DMI match; a tiny
-    patch; written by the codec vendor at the OEM's request; a long-
-    standing driver that is in this tree; applies cleanly.
-  - Against: not marked as a fix; merged through the merge window;
-    symptom not described in detail.
-  - Unresolved: what the two register writes mean, the exact pre-patch
-    symptom, and which CPU platform the machine uses.
-- **9.2 Stable rules checklist.**
-  1. Obviously correct and tested: PASS. Trivial, vendor-written, in
-     mainline since v7.4-rc1 with no follow-up fixes.
-  2. Fixes a real bug for users: PASS. Wrong speaker configuration on a
-     shipping Dell SKU.
-  3. Important issue: PASS under the quirk exception (hardware-
-     enablement quirk).
-  4. Small and contained: PASS (+20 lines, one driver).
-  5. No new features or APIs: PASS. No user-visible API change.
-  6. Applies to this tree: PASS (clean `git apply --check`).
-- **9.3 Exception category.** Hardware quirk or workaround with a DMI
-  match.
+- **Evidence for:** a standard hardware quirk entry, tested on the
+  actual machine, applied by the maintainer, a one-liner that applies
+  cleanly, and the fixup already exists here.
+- **Evidence against:** the problem is cosmetic or functional rather
+  than a crash.
+- **Unresolved questions:** none that matter.
+
+**Stable rules checklist:**
+
+| Rule | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Author tested on the hardware
+|
+| 2. Fixes a real bug | PASS | Mute LED does not work on this model |
+| 3. Important issue | PASS | Falls under the hardware-quirk exception |
+| 4. Small and contained | PASS | One line |
+| 5. No new features or APIs | PASS | Reuses an existing fixup |
+| 6. Applies to the local tree | PASS | Context matches exactly |
+
+**Exception category:** hardware quirk (HDA codec quirk table entry).
 
 ## Verification
 
-- [Phase 1] Read the commit message and tags of ad45d5369c566 with `git
-  show`; no Fixes, Reported-by or Cc: stable.
-- [Phase 2] Diff: a DMI table plus a conditional block of two register
-  writes, and two new defines that do not collide with any existing
-  index define in `rt722-sdca.h`.
-- [Phase 3] `git describe --contains`: driver 7f5d6036ca005 is v6.5-rc1,
-  a27539810e1e6 is v6.18-rc1, and the patch itself is v7.4-rc1~7^2^2~22.
-- [Phase 3] `git log ad45d5369c566..origin/master` on the files shows
-  only the treewide devm conversion; no follow-up fix.
-- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -w`: the Dell engineers were
-  Cc'd. The saved mbox has 2 messages, and the only reply is Mark
-  Brown's applied-to-for-7.4 note.
-- [Phase 5] Call path: `rt722_sdca_update_status` (rt722-sdca-sdw.c:278)
-  → `rt722_sdca_io_init` (:1856) → `rt722_sdca_amp_preset` (:1897).
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` is
-  clean. `git grep 0EBA` under `sound/` finds nothing locally, and only
-  this commit in mainline.
-- [Phase 6] rt722 is present in the arl, lnl, mtl and ptl match tables
-  in 7.3.6.
-- UNVERIFIED: the meaning of CLSD_CTRL2=0x391a and MISC_CTRL2 bit 4, the
-  exact symptom without the quirk, and which Intel platform the P5M1270
-  uses.
-- NOT DONE: a compile test. All helpers and headers it uses are
-  confirmed present, so a build risk is unlikely.
+- [Phase 1] Read all tags: author SoB, Link, maintainer (Takashi Iwai)
+  SoB. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Read `alc287_fixup_hp_gpio_led()` at `alc269.c:1440`: it
+  calls `alc_fixup_hp_gpio_led(codec, action, 0x10, 0)`. 0x10 is GPIO
+  bit 4, matching the commit message.
+- [Phase 2] Confirmed `[ALC287_FIXUP_HP_GPIO_LED]` is defined at
+  `alc269.c:6440`.
+- [Phase 3] `git blame` on line 7668 (0x898a): aeeb85f26c3bbe (2025-07),
+  the same fixup on a sibling Pavilion.
+- [Phase 3] `git log` on the file: recent history is all quirk
+  additions, so no prerequisites.
+- [Phase 4] `lei q` on the message-id: two messages, the v1 patch and
+  Takashi's "Applied now". No objections and no other revisions.
+- [Phase 5] `grep -c` found 14 lines using `ALC287_FIXUP_HP_GPIO_LED)`
+  in this tree.
+- [Phase 6] `git describe HEAD`: v7.3.6.
+- [Phase 6] `grep 0x89f6`: not present.
+- [Phase 6] Context lines 7665–7692 match the diff context exactly, so
+  it applies cleanly.
+- [Phase 6] `git log master --grep=15-eg2xxx -- alc269.c`: no result, so
+  this commit is not on the local master branch.
+- UNVERIFIED: whether other 15-eg2xxx variants use different subsystem
+  IDs. It doesn't matter for this decision.
+
+The patch is a one-line quirk-table entry: it reuses an existing fixup,
+the author tested it on real hardware, it applies cleanly to this tree,
+and quirks like this are standard stable material.
 
 **YES**
 
- sound/soc/codecs/rt722-sdca.c | 18 ++++++++++++++++++
- sound/soc/codecs/rt722-sdca.h |  2 ++
- 2 files changed, 20 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/codecs/rt722-sdca.c b/sound/soc/codecs/rt722-sdca.c
-index 149cb6617126f..1dad8012d904e 100644
---- a/sound/soc/codecs/rt722-sdca.c
-+++ b/sound/soc/codecs/rt722-sdca.c
-@@ -1652,6 +1652,17 @@ int rt722_sdca_init(struct device *dev, struct regmap *regmap, struct sdw_slave
- 			&soc_sdca_dev_rt722, rt722_sdca_dai, ARRAY_SIZE(rt722_sdca_dai));
- }
- 
-+static const struct dmi_system_id dmi_dell_mono_spk_quirk_table[] = {
-+	{
-+		.ident = "Dell Pro 5 Micro P5M1270",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "0EBA"),
-+		}
-+	},
-+	{}
-+};
-+
- static void rt722_sdca_dmic_preset(struct rt722_sdca_priv *rt722)
- {
- 	unsigned int mic_func_status;
-@@ -1741,6 +1752,13 @@ static void rt722_sdca_amp_preset(struct rt722_sdca_priv *rt722)
- 		if (rt722->hw_vid == RT722_VB)
- 			regmap_write(rt722->regmap, 0x2f54, 0x00);
- 
-+		/* This Dell machine only uses the mono speaker */
-+		if (dmi_check_system(dmi_dell_mono_spk_quirk_table)) {
-+			rt722_sdca_index_write(rt722, RT722_VENDOR_REG, RT722_CLSD_CTRL2, 0x391a);
-+			rt722_sdca_index_update_bits(rt722, RT722_VENDOR_REG,
-+				RT722_MISC_CTRL2, 0x0010, 0x0010);
-+		}
-+
- 		/* clear flag */
- 		regmap_write(rt722->regmap,
- 			SDW_SDCA_CTL(FUNC_NUM_AMP, RT722_SDCA_ENT0, RT722_SDCA_CTL_FUNC_STATUS, 0),
-diff --git a/sound/soc/codecs/rt722-sdca.h b/sound/soc/codecs/rt722-sdca.h
-index b654b14334d43..dd245ae9bd445 100644
---- a/sound/soc/codecs/rt722-sdca.h
-+++ b/sound/soc/codecs/rt722-sdca.h
-@@ -68,9 +68,11 @@ struct rt722_sdca_dmic_kctrl_priv {
- #define RT722_ANALOG_BIAS_CTL3			0x04
- #define RT722_MISC_CTRL1			0x07
- #define RT722_JD_CTRL1				0x09
-+#define RT722_MISC_CTRL2			0x0d
- #define RT722_LDO2_3_CTL1			0x0e
- #define RT722_LDO1_CTL				0x1a
- #define RT722_HP_JD_CTRL			0x24
-+#define RT722_CLSD_CTRL2			0x38
- #define RT722_CLSD_CTRL6			0x3c
- #define RT722_COMBO_JACK_AUTO_CTL1		0x45
- #define RT722_COMBO_JACK_AUTO_CTL2		0x46
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 8c53c523fac98..f5a7114675405 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7831,6 +7831,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x89d3, "HP EliteBook 645 G9 (MB 89D2)", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+ 	SND_PCI_QUIRK(0x103c, 0x89da, "HP Spectre x360 14t-ea100", ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX),
+ 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
 -- 
 2.53.0
 
