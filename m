@@ -2,102 +2,100 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ABB7606DA7D
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF9D606A688
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:00:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=QgeP8NFW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkfZ8WI6
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=P3UyVWsc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tcozs6p1
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id EE9F4606EA;
-	Mon, 21 Dec 2026 19:00:03 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz EE9F4606EA
+	by alsa0.perex.cz (Postfix) with ESMTPS id 36E5460803;
+	Mon, 21 Dec 2026 19:00:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 36E5460803
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876014;
-	bh=UlHK+4y1nnV5ox8+SLsa8ookPevq+v0k9dKDtvoiuRg=;
+	s=default; t=1797876031;
+	bh=xI0gRjLerfwSitXZtT4By2FKjXL0oMwX2BMJF7uvCS4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=QgeP8NFWFc9aaOUmppMn+1TY1u5Bf0GO09SW5CQMu6KRYFavABlUbggvVrChV+43v
-	 cCceirKxCuPAZYbDoCBEscvuFNk9wwYRRM2jryx0b5m7EZDf9JZTR6ABnc+rSngnfW
-	 2UoSIIokkXVoZKhJSggdQppqrNXXLu8fq5jc1Is8=
+	b=P3UyVWschNFGdatcX0DNcEJpZCzrCjLyhY1i/Do4JCDWzAqf27eWWS5a+cppw56JQ
+	 A9y1Oka6a1am07VBUkW634dn+FlrKFY4NoJRsXAXH7hoYCczKnIceB+ne1rwOkLe39
+	 axSKkagcsz6v60L8pv3Cq6AMDOFHMVhyfw4F97e4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 34942F89A25; Mon, 21 Dec 2026 18:46:32 +0100 (CET)
+	id 8F77EF89A3F; Mon, 21 Dec 2026 18:46:38 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1CB12F89A24;
-	Mon, 21 Dec 2026 18:46:32 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 6159DF89A35;
+	Mon, 21 Dec 2026 18:46:38 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B0B75F8087D; Mon, 21 Dec 2026 18:46:26 +0100 (CET)
+	id 4F4FCF89A28; Mon, 21 Dec 2026 18:46:33 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-19.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	LONGWORDS,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875183;
-	b=qGzKobV2/Cvr5TUwdFlQj5LBRE8wXk/5vmx1kozoLYmuNS2QRV5YJ/Yk//SMM0wWGjci
-	 zTjTJLYEOm2Q4axUtLzoHfj5P1asWElDQfPGmipHstldd2AL46H6jC6nPojxyomdlMH0I
-	 u3qEmr8UZ5jx3I1k9hHxi3sd09gnAtwNbWC/9bzLfKl2sAUSoiAYsznZG0aS9KWPmdL52
-	 Lr8sDMBfWPHNNisvwdELVShEqSi7Cn+CGXjKSB6fszK9G6l/fJsm5FOI2Sp3OwsNWxLFw
-	 +fe08Zjmx73YT1pm/p26SI7kOKVrI1EvFdUTD0hJHoVS7hDAyC+j6zjLCrFqi7LOgCA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875191;
+	b=S1mpcwALq0lGv/LbiqRDS1LP0SuFYKLCr5Ef22/P/zyGovGi9kvgPYX516FVxIYl4hOJ
+	 qaNx00uA0hfZycvyewKFfrMgEvS61wu3ehwjUtUTe1VTM6j44GZsZ1u6u6idjM0omsTq4
+	 HhK6SeVqt60fYtDBOhX+nGygcm/I/qxiCDuDFq4H/2Qjp//kfHEe3DxKflPoMSvIZPiRF
+	 cJEv+qsVFLcZ0eWQKvOw56hA9DvR7iVdK5E0M01IPY5Ip+UQuFCEN1xMcHhtf7fMAeqcD
+	 KFhXLO6F2PEGhMsuooxjFMzKIdYmfC0I/J3GGS6v1BNDnT8UUuY3XPjdPhM6dq1XGSg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875183;
+	c=relaxed/simple; t=1797875191;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=UlHK+4y1nnV5ox8+SLsa8ookPevq+v0k9dKDtvoiuRg=;
-	b=U5QOmFK1vf3tAbXmV74MPXSuNPE5FkFJeUzNI/7DNnsFQoPSN9VCe6pu5CfjbS5Jbt2r
-	 hmUCzt/4fy3SNZQ4/5Mj6vKZiYrNZdCAh+IetEIX78m8E+r7TrvUeFUR5DEmsVHHRKF4g
-	 UYsclFay5nIvLKi8DJN9OYlecAcN0jO8BGaQZiH30m2f7WOiWUHCBNkYnp0QfSw+lOnaK
-	 Dye1uOB6xRzz1X71lDK4eYoEnYUeYGDlUkyVj3lZ0Al9imt30mLx1E8JsW61DZO7J9NEw
-	 YtBMhxhwF8C8IbENiNUlLOkvU3njMp0+cNlCpsYGEKaStz/iLQW9dMIJ1JQ88Nb5E/g==
+	bh=xI0gRjLerfwSitXZtT4By2FKjXL0oMwX2BMJF7uvCS4=;
+	b=aNtAquN4c6amitlkpLlgOmMJbDoA9gG5xMDWcVXcQ5znizdNfPiN9yUEc09/HJYTC0n+
+	 rIktglWV+ayJ3uwH6S5YL+rGNxE1Jxq9Em/1np/ZxS7VfxaE2aCsBgeboyLx6qJhrlmOR
+	 ufOHh/en0G7SichM+z3BvkzNwmQ5yNx7Y6rbH1KkqbtGxHNdB/EBaOoTMZIeVreEa51jG
+	 C8DFh1bOC7j+SLFIOl+A6uAg0paMuApmm4p25SJVgxkp4ljhtS4D5WYleY6IQKuFHfg2i
+	 cSIR4tcXXc7l46I+WldWrWMAbeoucNHeSjnxPE6z5oUYOOnacDIePfU3cwPtLMhrRFg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=KkfZ8WI6;
+ header.s=k20260515 header.b=Tcozs6p1;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 5BE2EF80897
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:46:22 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5BE2EF80897
+	by alsa1.perex.cz (Postfix) with ESMTPS id D4859F80897
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:46:29 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D4859F80897
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=KkfZ8WI6
+ header.s=k20260515 header.b=Tcozs6p1
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 69C4362260;
-	Mon, 21 Dec 2026 17:46:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17DAD1F000DB;
-	Mon, 21 Dec 2026 17:46:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D888762260;
+	Mon, 21 Dec 2026 17:46:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77461F000DC;
+	Mon, 21 Dec 2026 17:46:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875181;
-	bh=oZJyNrDM9BX+QzGYTEEe8KqrAv/hyo/VZcrkclv1svI=;
+	s=k20260515; t=1797875188;
+	bh=UmukmQP14bnwR7bgibAL3rHmM3jK3Rhxxi9KE7ypJxM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KkfZ8WI6/0clZhFmAqdeflNDpaxoY7AcovUWC9elOCpLcuA2dwtTgXMmQU9eDbyK/
-	 BkJ3lzrKQ0UgtrJMrh49D97kKKjSe+GpKlgvDih2STyv26bNmTjiLMnWZO/K1rpcDn
-	 dGBWLzJWisFa4Mj2uAzDMh2BQH2U8eR26y6FdyQGHZJHKxq5pfrm62mN3FSpRfvI+a
-	 47dtaZ0Kjq5mxPaeAUhjc9y3YPxJhZufRMVYd6SPfob8ma9PSITslBJVcCVL8RMoBu
-	 Al6gkISuhLyE2wn00wY8idwf5mRjrC6mEmRE/WcFM4B9+54/xTkWh0oY82bCznuFwg
-	 Ola2d1j0gHEbA==
+	b=Tcozs6p1POSaS20n98KnEg5vozgdxVihr3EI8F6IzdgWtcIVZUaQPqdDu81Ke86Uv
+	 RKUKUGkSyeP8gT1zVNFyaWJbtS+PtGI1s0xKX9Ygcn9xnSOKhGNaUE5fn/JWEMVRrI
+	 xlaNWqvitO1WZw5BuLVTiBfVHQtvVyljBHzPJ3eKyflGrO4Z6XvwW15GiOc/kmavyW
+	 Sf9i1miaQR52Gc/l+VJy0C3/MH4ynj1RDmlt5BebBtXNb+6RXXSoMr0ExZVl4xoDRD
+	 YDYQWHTdPPeiPm5wVbjUYgTSoZsh8lm1ODPyMSSpih+JtPDLs6nsnPVXARclI4h6mE
+	 4xqItb5TPRTGw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: seq: oss: Prevent duplicate MIDI
- device teardown
-Date: Mon, 21 Dec 2026 12:06:41 -0500
-Message-ID: <20261221171316.1184659-1086-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: mips: n64: Handle card removal properly
+Date: Mon, 21 Dec 2026 12:06:45 -0500
+Message-ID: <20261221171316.1184659-1090-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,9 +104,10 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: LIRIG4ZPCADSQIGCKAT2NDBWJYDAOMY7
-X-Message-ID-Hash: LIRIG4ZPCADSQIGCKAT2NDBWJYDAOMY7
+Message-ID-Hash: WAGS36NHHZ3LXI6LFBCPWESWBTJRYDWT
+X-Message-ID-Hash: WAGS36NHHZ3LXI6LFBCPWESWBTJRYDWT
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +119,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/LIRIG4ZPCADSQIGCKAT2NDBWJYDAOMY7/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WAGS36NHHZ3LXI6LFBCPWESWBTJRYDWT/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,479 +127,409 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit ab669ac2bc418a3ef1a1541ea6e1ef5dc8c87a3f ]
+[ Upstream commit e81f85fd3ca663eb005fba7ce34080180e94ae53 ]
 
-Each OSS MIDI alias and its coder must have one final-release owner.
-find_slot() pins the alias under register_lock, but
-snd_seq_oss_midi_check_exit_port() clears its slot in a separate critical
-section without checking whether another callback already removed it.
-The use counter protects active users, but draining it does not elect a
-single remover.
+The remove callback for snd-n64 is completely missing by some reason,
+so let's add it for consistency.  Along with it, clean up the error
+handling at probe by replacing as well by the devres-managed card
+object and auto-cleanup.
 
-This requires overlapping raw kernel-client port controls for the same
-client. snd_seq_kernel_client_ctl() does not take ioctl_mutex, and
-snd_seq_delete_port() releases ports_mutex before returning to the
-DELETE_PORT handler's PORT_EXIT broadcast. If the old deletion is delayed
-before that broadcast, a new port can reuse the vacant address. Its
-PORT_START finds and keeps the old alias. Deleting the replacement then
-produces a second PORT_EXIT for the same address. Non-atomic subscriber
-delivery holds a read rwsem, so the two receive_announce() callbacks can
-run concurrently:
-
-  Old-port deletion                 Replacement-port controls
-  -----------------                 -------------------------
-  Unlink and drain old port
-  Delay before PORT_EXIT            Create port at the same address
-                                    PORT_START keeps existing alias
-                                    Delete port; PORT_EXIT pins mdev
-  PORT_EXIT pins the same mdev
-  Clear slot; drop pin              Clear slot; drop pin
-  Wait for users to drain           Wait for users to drain
-                                    Free coder; pause before kfree(mdev)
-  Free coder again: read
-  freed coder->buf
-
-Both callbacks can select the same alias before either clears its slot.
-After both drop their pins, both waits can return. The second call to
-snd_midi_event_free() can then read the freed coder's buffer pointer,
-as in the report below, and attempt to release the same objects twice.
-
-Check that the pinned alias still occupies its slot under register_lock
-before clearing it. A callback that finds it already removed drops its
-pin and returns. Only the callback that removes the alias drains users
-and frees the coder and record. The pin keeps the record alive through
-this check, and the wait remains outside the spinlock.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in snd_midi_event_free+0x53/0x60
-    Read of size 8 at addr ffff888107074518 by task alsa-seq-fixtur/492
-
-    CPU: 3 UID: 0 PID: 492 Comm: alsa-seq-fixtur Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? snd_midi_event_free+0x53/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? snd_midi_event_free+0x53/0x60
-     kasan_report+0xe0/0x110
-     ? snd_midi_event_free+0x53/0x60
-     snd_midi_event_free+0x53/0x60
-     snd_seq_oss_midi_check_exit_port+0x1d8/0x370
-     receive_announce+0x1b8/0x370
-     ? __pfx_receive_announce+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __lock_acquire+0x466/0x2260
-     ? snd_seq_port_use_ptr+0x40/0x170
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? find_held_lock+0x2b/0x80
-     ? snd_seq_port_use_ptr+0x10c/0x170
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_receive_announce+0x10/0x10
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     ? snd_seq_port_use_ptr+0x111/0x170
-     snd_seq_deliver_single_event+0x2fc/0x770
-     ? __pfx_snd_seq_deliver_single_event+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_down_read_nested+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? do_raw_read_unlock+0x49/0xe0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _raw_read_unlock+0x23/0x40
-     snd_seq_deliver_event+0x351/0x760
-     ? __pfx_snd_seq_deliver_event+0x10/0x10
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     ? __pfx_snd_seq_system_broadcast+0x10/0x10
-     ? mark_held_locks+0x40/0x70
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     snd_seq_ioctl_delete_port+0x179/0x4b0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_delete_port+0xa6/0xf0
-     ? __pfx_pmbd_case_delete_port+0x10/0x10
-     ? __might_fault+0xdd/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __might_fault+0x14e/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? strim+0x19c/0x200
-     pmbd_case_control_write+0x2c5/0x470
-     ? __pfx_pmbd_case_control_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __debugfs_file_get+0x1bd/0x7f0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_acquire+0x17b/0x2f0
-     ? ksys_write+0x111/0x200
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ? __pfx_full_proxy_write+0x10/0x10
-     ? __pfx___mutex_lock+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_acquire+0x17b/0x2f0
-     ? __pfx_vfs_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __fget_files+0x1e1/0x370
-     ksys_write+0x111/0x200
-     ? __pfx_ksys_write+0x10/0x10
-     ? rseq_register.isra.0+0x1f3/0x2e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? exit_to_user_mode_loop+0x3a5/0x570
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    RIP: 0033:0x7f3532e4e9ee
-    Code: 08 0f 85 f5 4b ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 80 00 00 00 00 48 83 ec 08
-    RSP: 002b:00007f3532dafe08 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-    RAX: ffffffffffffffda RBX: 00007f3532db06c0 RCX: 00007f3532e4e9ee
-    RDX: 000000000000000a RSI: 000055efbd747156 RDI: 0000000000000003
-    RBP: 000055efbd747156 R08: 0000000000000000 R09: 0000000000000000
-    R10: 0000000000000000 R11: 0000000000000246 R12: 000000000000000a
-    R13: 0000000000000000 R14: 00007ffe7894e7f0 R15: 00007f35325b0000
-     </TASK>
-
-    Allocated by task 490:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x251/0x610
-     snd_midi_event_new+0x74/0x210
-     snd_seq_oss_midi_check_new_port+0x329/0x610
-     receive_announce+0x277/0x370
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     snd_seq_deliver_single_event+0x2fc/0x770
-     snd_seq_deliver_event+0x351/0x760
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     snd_seq_ioctl_create_port+0x39a/0x9d0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_create_port+0xcc/0x160
-     pmbd_case_control_write+0x21d/0x470
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ksys_write+0x111/0x200
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 493:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     snd_midi_event_free+0x48/0x60
-     snd_seq_oss_midi_check_exit_port+0x1d8/0x370
-     receive_announce+0x1b8/0x370
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     snd_seq_deliver_single_event+0x2fc/0x770
-     snd_seq_deliver_event+0x351/0x760
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     snd_seq_ioctl_delete_port+0x179/0x4b0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_delete_port+0xa6/0xf0
-     pmbd_case_control_write+0x398/0x470
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ksys_write+0x111/0x200
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    The buggy address belongs to the object at ffff888107074500
-     which belongs to the cache kmalloc-96 of size 96
-    The buggy address is located 24 bytes inside of
-     freed 96-byte region [ffff888107074500, ffff888107074560)
-
-    The buggy address belongs to the physical page:
-    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x107074
-    flags: 0x200000000000000(node=0|zone=2)
-    page_type: f5(slab)
-    raw: 0200000000000000 ffff888100042280 dead000000000122 0000000000000000
-    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff888107074400: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-     ffff888107074480: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-    >ffff888107074500: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-                                ^
-     ffff888107074580: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-     ffff888107074600: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-    ==================================================================
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Link: https://patch.msgid.link/pm-pmb-7c5128efe2110a87b872-v2-c718183fd693e73d8e95@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261003105719.1070427-4-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: backport this to 7.3.y. It fixes a use-after-free and
-double free in OSS sequencer MIDI teardown, and the 5-line patch applies
-cleanly here.
+Backport `e81f85fd3ca6` to the checked-out **Linux v7.3.6** tree. The
+strongest reason is a use-after-free on failed probe. Once the N64
+driver has requested its shared IRQ, a card-registration error frees the
+memory containing the IRQ handler’s private data. The driver core
+releases the IRQ afterward. With `CONFIG_DEBUG_SHIRQ=y`, IRQ teardown
+itself calls the handler, which immediately reads that freed data. The
+patch keeps the allocation alive through IRQ release. I verified the
+ordering in source and cross-compiled the patched driver. [N64
+probe](/home/sasha/linux-cve/sound/mips/snd-n64.c:333) · [IRQ
+teardown](/home/sasha/linux-cve/kernel/irq/manage.c:1951) · [ALSA card
+destruction](/home/sasha/linux-cve/sound/core/init.c:601)
 
-I could not delete my scratch directory `/tmp/abl-seqoss` (lore search
-results and the thread mbox). The safety check blocked it because it had
-become the working directory. Remove it whenever you like.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-
-**1.1 Subject.** Subsystem is `ALSA: seq: oss:`. The verb is "Prevent",
-which marks a bug fix. It stops the same OSS MIDI alias from being torn
-down twice.
-
-**1.2 Tags.**
-- `Signed-off-by: Cen Zhang` (author) and `Signed-off-by: Takashi Iwai`
-  (ALSA maintainer).
-- `Link:` to patch.msgid.link.
-- `Assisted-by: LLM`.
-- No Reported-by, Tested-by, Fixes: or Cc: stable.
-- The message embeds a full KASAN report.
-
-**1.3 Body.** `snd_seq_oss_midi_check_exit_port()` pins the alias with
-`find_slot()`, then clears the slot in a separate critical section. It
-never checks whether another callback already removed the alias.
-- Two concurrent PORT_EXIT callbacks for the same address can both pin
-  the same `mdev`.
-- Both then clear the slot and wait for users to drain.
-- Both call `snd_midi_event_free()` and `kfree()`.
-- KASAN reports a slab-use-after-free in `snd_midi_event_free`
-  (kmalloc-96), freed by the other task.
-- The author says the race needs overlapping raw kernel-client port
-  controls on the same client.
-
-**1.4 Hidden fix?** No. It is an openly stated UAF and double-free fix.
-
-## Phase 2: Diff
-
-**2.1** One file, `sound/core/seq/oss/seq_oss_midi.c`, +5/-0, in
-`snd_seq_oss_midi_check_exit_port()` only. Surgical.
-
-**2.2** Before: every caller that pinned `mdev` set its slot to NULL,
-dropped its pin, synced, and freed the coder and `mdev`. After: under
-`register_lock` the caller checks `midi_devs[mdev->seq_device] == mdev`.
-A caller that lost the race drops its pin and returns. Only the caller
-that actually removes the alias drains users and frees.
-
-**2.3** Category: race leading to double free and use-after-free. The
-fix elects a single owner under the existing spinlock.
-
-**2.4** Quality is obviously correct. The loser still holds its use-lock
-pin while it checks, so the winner's `snd_use_lock_sync()` cannot free
-`mdev` under it. No new locks, no lock-order change. Regression risk is
-very low.
-
-## Phase 3: Git history
-
-**3.1 Blame (v7.3.6).**
-- The free sequence (`snd_use_lock_free/sync`, `kfree`) dates from
-  `^1da177e4c3f41` (2.6.12).
-- `find_slot` usage is from f9a6bb841f737 (2021).
-- The clear inside `scoped_guard` is from 895a46e034f9a (2025, guard
-  conversion).
-- The race itself predates that conversion: the slot clear and the free
-  were always separate steps.
-
-**3.2** No Fixes: tag to follow.
-
-**3.3 Related commits.**
-- Upstream commit is ab669ac2bc418, merged for v7.4-rc1.
-- Same-period siblings: 5618f6837ef33 ("Ignore sync echoes without a
-  write queue") and 68d4a6ea6cc60 ("Skip events until fully
-  initialized"). They touch other files and fix other bugs. The second
-  is already in 7.3.y as fe221b7537a7b. This patch is standalone.
-
-**3.4 Author.** Cen Zhang, an outside contributor submitting
-fuzzing/LLM-assisted fixes. The ALSA maintainer applied it.
-
-**3.5 Dependencies.** None. `git diff v7.3.6 ab669ac2bc418~1` on this
-file is empty, so the patch applies as-is.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig -c ab669ac2bc418` found a single revision. The subject
-  says v1 but the msgid says v2. Takashi replied "Applied to for-next
-  branch now. Thanks." There were no objections or NAKs, and no stable
-  request.
-- **4.2** Sent to perex, tiwai and kees, Cc linux-sound and LKML.
-  Applied by the subsystem maintainer.
-- **4.3** No external bug report. The KASAN trace comes from the
-  author's harness, the `pmbd_case_*` debugfs module that calls
-  `snd_seq_kernel_client_ctl()` directly.
-- **4.4** No series dependencies.
-- **4.5** `lei` search: no stable-list discussion of this patch. It is
-  not in the 7.3.7 release diff.
-
-## Phase 5: Code semantics and reachability
-
-**5.1** Function: `snd_seq_oss_midi_check_exit_port()`.
-
-**5.2 Caller.** Only `receive_announce()` in `seq_oss_init.c`, on
-SNDRV_SEQ_EVENT_PORT_EXIT.
-
-**5.3 Callees.** `find_slot`, `snd_use_lock_*`, `snd_midi_event_free`,
-`kfree`.
-
-**5.4 Reachability.** This is where I went past the commit message.
-- **Userspace ioctls:** all serialized per client. `snd_seq_ioctl` and
-  the compat path both take `client->ioctl_mutex`. A user client cannot
-  overlap its own create and delete.
-- **In-tree kernel clients:**
-  - `seq_midi` probe and remove both hold `register_mutex`.
-  - emux and OPL3 OSS ports are created and deleted under the OSS
-    `register_mutex`.
-  - ump, virmidi and dummy only delete ports via client deletion.
-  - So the author's exact scenario needs an out-of-tree caller.
-- **Direct user writes (my own analysis, verified by reading the code; I
-  did not build a reproducer):**
-  - The OSS announce receiver port (client 15, port 0) is created with
-    `SNDRV_SEQ_PORT_CAP_WRITE`.
-  - `snd_seq_ev_is_reserved()` only rejects event types >= 150.
-    PORT_EXIT is 64, so a user write is accepted.
-  - A direct-queue user write reaches `snd_seq_deliver_event()` with
-    atomic=0, through `deliver_single_event`. That passes
-    `check_port_perm(..., CAP_WRITE)` and calls `receive_announce()`.
-  - `receive_announce()` has no check on the event's source.
-  - So two userspace seq clients can write forged PORT_EXIT events for
-    the same alias at the same time. They hold different
-    `ioctl_mutex`es, so the writes run concurrently, and each runs
-    `check_exit_port` on the same `mdev`. That is the same double-free
-    path.
-  - Preconditions: access to `/dev/snd/seq` and the snd-seq-oss module
-    loaded. The race window is narrow but can be retried.
-
-**5.5** `snd_seq_oss_midi_clear_all()` frees without pinning, but it
-only runs at module exit, after client deletion. Not relevant here.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1** The buggy code is present, identical to the upstream parent.
-- **6.2** Clean apply.
-- **6.3** No earlier fix for this race exists in v7.3..v7.3.6. Other seq
-  fixes are there (95ab3754b3f1f, c2c2489fb5dc4, fe221b7537a7b), but
-  none touch this function.
-
-## Phase 7: Subsystem
-
-- **7.1** ALSA sequencer OSS emulation. Peripheral to important: it is
-  deprecated upstream (a5af82f2077dd) but still built as a module by
-  distros.
-- **7.2** Actively receiving hardening fixes right now.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** systems with snd-seq-oss loaded.
-- **8.2 Trigger:** concurrent PORT_EXIT handling for one alias, via
-  concurrent kernel-client port control or forged announce events from
-  local users with seq access.
-- **8.3 Failure mode:** slab double free and use-after-free. Severity
-  HIGH (memory corruption).
-- **8.4 Benefit vs risk:** medium-high benefit against very low risk (5
-  lines, single function, existing lock).
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- KASAN-confirmed double free and UAF.
-- Tiny and obviously correct.
-- Applied by the maintainer.
-- Bug dates back to 2.6.12.
-- Clean apply here.
-- My code reading finds a path from unprivileged userspace (seq-device
-  access) through forged announce events.
-
-**Against:**
-- The author's stated trigger needs a non-in-tree kernel caller.
-- Merged via for-next rather than as an urgent fix.
-- No real-world report.
-
-**Unresolved:** I have not proved the forged-event path with a running
-reproducer.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS (KASAN repro, trivially
-verifiable) |
-| 2. Fixes a real bug | PASS |
-| 3. Important issue | PASS (double free / UAF) |
-| 4. Small and contained | PASS (+5 lines) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS |
+| 1.1 | **ALSA: mips: n64**. The verb is **Handle**. The stated intent
+is to give the N64 sound card a removal path. |
+| 1.2 | The complete trailers are `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>` and `Link:
+https://patch.msgid.link/20261003105719.1070427-4-tiwai@suse.de`. There
+are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
+trailers. |
+| 1.3 | Iwai identifies missing removal handling and proposes managed
+card allocation plus automatic probe-error cleanup. The message gives no
+affected version, user symptom, crash trace, or test result. [Original s
+ubmission](https://patch.msgid.link/20261003105719.1070427-4-
+tiwai@suse.de) |
+| 1.4 | There is a hidden fix. Changing how the card is allocated
+changes when its embedded IRQ data can be freed. The commit message does
+not discuss that lifetime. |
 
-**Exception category:** none applies.
+### Phase 2 — Diff analysis
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/mips/snd-n64.c`, **28 insertions and 33
+deletions**. The patch adds `n64audio_free()` and changes
+`n64audio_probe()`. |
+| 2.2 | **Hunk 1** adds a destructor that frees the 32 KiB coherent DMA
+ring if allocated. **Hunk 2** switches to `snd_devm_card_new()` and
+gives the local card pointer an `snd_card_free` scope cleanup. **Hunk
+3** installs the destructor and converts DMA, mapping, and PCM creation
+errors to direct returns. **Hunk 4** converts IRQ and card-registration
+errors to direct returns, clears the local pointer on success, and
+removes the old cleanup labels. The error codes are preserved. |
+| 2.3 | **Memory lifetime.** In v7.3.6, `priv` resides inside the
+unmanaged card allocation. On registration failure, `snd_card_free()`
+ultimately frees that allocation while the managed IRQ still retains
+`priv`. With a managed card, ALSA still disconnects and destroys card
+resources on the error return, but leaves the backing allocation to
+devres. The IRQ was acquired later, so devres releases it first. [Card
+allocation](/home/sasha/linux-cve/sound/core/init.c:243) · [Private
+data](/home/sasha/linux-cve/sound/core/init.c:300) · [Reverse devres
+release](/home/sasha/linux-cve/drivers/base/devres.c:540) |
+| 2.4 | The destructor uses the same device, size, CPU address, and DMA
+address as the allocation. The null guard covers allocation failure.
+Clearing the local pointer preserves successful probe, and ALSA’s
+`releasing` guard handles subsequent cleanup calls. The change is
+confined to initialization and teardown. [ALSA release
+guard](/home/sasha/linux-cve/sound/core/init.c:665) |
 
-- [Phase 1] Parsed tags: author SoB, maintainer SoB, Link, Assisted-by.
-  No Reported-by or Fixes.
-- [Phase 2] Diff: +5 lines in `snd_seq_oss_midi_check_exit_port()`,
-  adding an ownership check under `register_lock`.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Upstream commit is
-  ab669ac2bc418, merged for v7.4-rc1. `git diff v7.3.6 ab669ac2bc418~1`
-  on the file is empty.
-- [Phase 3] Blame: the free sequence is from 2.6.12; the `scoped_guard`
-  is from 895a46e034f9a.
-- [Phase 3] No follow-up commit references ab669ac2bc41. The sibling
-  fe221b7537a7b is already in 7.3.y.
-- [Phase 4] `b4 dig`: single revision. Takashi applied it to for-next
-  with no objections.
-- [Phase 4] `lei` search: no stable discussion. The fix is not in the
-  7.3.7 diff.
-- [Phase 5] `snd_seq_ioctl` and compat both take `ioctl_mutex`.
-  `snd_seq_kernel_client_ctl` does not.
-- [Phase 5] In-tree port create/delete users (seq_midi, emux_oss,
-  opl3_oss) are serialized by their own mutexes.
-- [Phase 5] OSS announce port has CAP_WRITE. `snd_seq_ev_is_reserved` is
-  `type >= 150`. PORT_EXIT is 64. `receive_announce` has no source
-  check. Direct user writes deliver with atomic=0.
-- [Phase 6] Buggy code is present in this tree; clean apply.
-- UNVERIFIED: no runtime reproduction of the forged-event path. The
-  verdict rests mainly on the KASAN-confirmed race, the fix's minimal
-  risk, and the code-level reachability analysis.
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the original source identify `1448f8acf4cc6` (`sound:
+Add n64 driver`). It already requested a managed shared IRQ before card
+registration and freed the unmanaged card on error. The commit is an
+ancestor of local `HEAD` and v5.12-rc1, and is absent from v5.11. The
+first mainline release was v5.12. |
+| 3.2 | No `Fixes:` target was supplied. I inspected the introducing
+commit directly and checked the intervening file history. |
+| 3.3 | `c88fb897c1fb5` corrected MMIO error checks, `be471fe332f7f`
+checked IRQ resource lookup, and `a544684b790f3` switched to
+`platform_get_irq()`. Later changes addressed strings and locking. All
+retain the card/IRQ release order under review. |
+| 3.4 | `MAINTAINERS` lists Takashi Iwai as a sound maintainer. His
+local MIPS audio history includes `b10b93d1930b1`, an N64 locking
+conversion. He also reviewed the original N64 driver. [SOUND
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 | The relevant cleanup-helper commit, `f1d565dc92955`, is an
+ancestor of `HEAD`. Both `snd_devm_card_new()` and
+`DEFINE_FREE(snd_card_free, ...)` are present. The N64 patch builds
+independently of the other driver conversions. [Local ALSA
+declarations](/home/sasha/linux-cve/include/sound/core.h:311) |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v1, patch 3/9**, posted
+October 3, 2026. The retrieved thread contained the cover letter and
+nine patches. It contained no review reply, objection, test report, or
+stable nomination. `b4 dig -a` found only v1.
+[Patch](https://patch.msgid.link/20261003105719.1070427-4-tiwai@suse.de)
+· [Cover
+letter](https://patch.msgid.link/20261003105719.1070427-1-tiwai@suse.de)
+|
+| 4.2 | `b4 dig -w` identified Takashi Iwai and `linux-
+sound@vger.kernel.org`. The mail headers confirm submission to the sound
+list. Independent review was unverified. |
+| 4.3 | The `Link:` points to the patch submission. The archive search
+for N64 card removal or use-after-free returned the patch itself. I
+found no separate incident report or affected-user count. |
+| 4.4 | The cover letter describes a cleanup series. Its other eight
+patches convert other sound drivers, including HAL2 and SGI O2. None
+changes the shared helper or the N64 file. |
+| 4.5 | Searches of the stable archive and a stable-list-filtered
+archive query returned “No results found” for the N64 removal/UAF terms.
+I found no stable-specific technical objection. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | The affected functions are `n64audio_probe()` and the new
+`n64audio_free()`. The existing `n64audio_isr()` establishes why the
+lifetime matters. |
+| 5.2 | `n64audio_init()` passes the probe to `platform_driver_probe()`
+for synchronous binding. ALSA calls the new destructor through
+`card->private_free` during `snd_card_do_free()`. The IRQ subsystem
+calls `n64audio_isr()` with the `priv` pointer supplied by probe. |
+| 5.3 | Probe creates the card, DMA ring, MMIO mappings, and PCM, then
+requests the shared IRQ and calls `snd_card_register()`. Registration
+can fail in `device_add()`, including on allocation failure. The ISR
+accesses `priv->mi_reg_base` before it can decide whether the interrupt
+belongs to the audio device. [Registration](/home/sasha/linux-
+cve/sound/core/init.c:899) · [Device allocation](/home/sasha/linux-
+cve/drivers/base/core.c:3606) · [ISR](/home/sasha/linux-
+cve/sound/mips/snd-n64.c:108) |
+| 5.4 | A failed probe reaches `device_unbind_cleanup()`, then
+`devres_release_all()`, then the IRQ resource’s `free_irq()`. With
+shared-IRQ debugging enabled and ordinary unthreaded handling,
+`__free_irq()` invokes the registered handler. For an early card-
+registration failure this establishes a read through the stale pointer
+without requiring active playback, a hardware interrupt at a particular
+instant, or a userspace removal operation. [Driver-core
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) · [Managed IRQ
+release](/home/sasha/linux-cve/kernel/irq/devres.c:19) · [Handler
+invocation](/home/sasha/linux-cve/kernel/irq/manage.c:1951) |
+| 5.5 | The local HAL2 and SGI O2 drivers explicitly free their cards at
+removal. Within `sound/mips`, N64 is the driver that combines the
+managed IRQ request with this unmanaged card-error path. |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+Its N64 source blob is `f17e63f2ff5a6`, the exact patch preimage. The
+affected cleanup is present. |
+| 6.2 | `git apply --check --verbose` passed without adjustment. In an
+isolated build, the exact patched source compiled into a big-endian
+MIPS-III object with `CONFIG_MACH_NINTENDO64=y`, `CONFIG_SND_N64=y`, and
+`CONFIG_DEBUG_SHIRQ=y`. |
+| 6.3 | The local source and path-limited history show no equivalent
+lifetime fix. The probe still frees the card before returning the
+registration error. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** — the ALSA driver for the Nintendo 64. `SND_N64`
+is a boolean requiring `MACH_NINTENDO64` and built-in ALSA.
+[Kconfig](/home/sasha/linux-cve/sound/mips/Kconfig:27) |
+| 7.2 | The N64 file has six commits in local history, including its
+introduction. The wider MIPS audio directory continued to receive
+maintenance, including `3d481c056453f`, an SGI O2 IRQ cleanup fix. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is limited to kernels built with N64 audio support. The
+board registers the audio device during initialization. [Board
+registration](/home/sasha/linux-cve/arch/mips/n64/init.c:105) |
+| 8.2 | The verified trigger is a card-registration failure after IRQ
+acquisition. Its field frequency is unknown. Ordinary removal has little
+weight here: the driver is built in, the platform helper suppresses
+sysfs bind/unbind, and the driver core excludes such drivers from its
+debug remove/reprobe test. No unprivileged trigger was verified.
+[Platform probe policy](/home/sasha/linux-
+cve/drivers/base/platform.c:1062) · [Remove-test
+condition](/home/sasha/linux-cve/drivers/base/dd.c:653) |
+| 8.3 | **HIGH** for the affected error path. The verified failure is a
+kernel read through freed memory. No observed panic, corruption, or
+exploit is claimed. |
+| 8.4 | The benefit is narrow but concrete. Regression risk is low: the
+patch uses existing ALSA lifetime machinery, preserves error returns,
+and leaves PCM operations unchanged. The cross-build reduces integration
+uncertainty. Runtime behavior on an N64 remains untested here. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** Evidence for backporting is the verified stale IRQ
+pointer, a kernel configuration that invokes the handler during
+teardown, correct release ordering after the change, an exact source
+match, and a successful target build. Evidence against is the limited
+platform and error-path exposure, the cover letter’s cleanup-only
+rationale, and the lack of an independently reported runtime test. Field
+incidence and actual crash outcomes remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS at source-review and cross-build
+level.** The managed allocation outlives the IRQ. Hardware runtime
+testing is unverified. |
+| Fixes a real bug affecting users | **PASS.** Failed initialization can
+leave IRQ teardown accessing a freed card allocation. |
+| Important issue | **PASS.** Kernel use-after-free, with a concrete
+call path in this tree. |
+| Small and contained | **PASS.** One driver, 61 changed lines. The
+default three-context diff has 105 hunk-body lines. The identical edits
+with one line of context produce a 96-line complete diff that also
+passes `git apply --check`. |
+| No new feature or API | **PASS.** The patch uses existing ALSA and
+devres interfaces and adds one driver-private destructor. |
+| Applies to the local tree | **PASS.** Exact preimage, clean
+applicability check, and successful N64 object build. |
+
+**9.3 Record:** No device-ID, quirk, DT, build-fix, or documentation
+exception applies.
+
+**9.4 Record:** The failed-probe use-after-free warrants the backport to
+v7.3.6 independently of the stated removal rationale.
+
+### Verification
+
+- **Phase 1:** Located the exact subject in path-limited upstream
+  history and read the complete commit body and trailers.
+- **Phase 2:** Inspected all four diff hunks and `--numstat`. Traced
+  private storage, managed allocation, the destructor, and the repeat-
+  release guard in local ALSA core.
+- **Phase 3:** Ran line-limited blame, inspected the original driver and
+  intervening fixes, checked release and prerequisite ancestry with
+  `merge-base --is-ancestor`, and searched file, author, and function
+  history with path limits.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the ten-
+  message mbox. The installed `b4` required separate revision and
+  recipient queries. Direct archive-page requests failed, and two
+  intermediate `b4` requests returned HTTP 503. The mbox retrieval
+  succeeded. Public-inbox searches returned the original patch for the
+  general query and no matches for the stable queries.
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace platform probe, ALSA registration and
+  destruction, failed-bind cleanup, reverse devres release, IRQ callback
+  invocation, and sibling drivers.
+- **Phase 6:** Checked `HEAD`, Makefile version, source blob IDs, local
+  history, and patch applicability. Verified the compiled source hash
+  equals the candidate’s postimage, `8cc001c58d5e6`. `file` identified
+  the MIPS-III object, and `llvm-nm` confirmed `n64audio_free` and the
+  reference to `snd_devm_card_new`.
+- **Phase 7:** Checked `MAINTAINERS`, N64 Kconfig and Makefile
+  selection, and the last 20 MIPS audio history entries.
+- **Phase 8:** Checked board registration, bind-attribute suppression,
+  the driver-core remove-test condition, and shared-IRQ teardown. The
+  isolated build configuration confirmed that N64 audio and shared-IRQ
+  debugging can be enabled together.
+- **Phase 9:** Compared the candidate with the local stable rules,
+  counted the context-inclusive diff, and checked the shorter-context
+  form. **Unverified:** runtime behavior on hardware, field frequency,
+  independent testing, and any unprivileged trigger. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
 **YES**
 
- sound/core/seq/oss/seq_oss_midi.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ sound/mips/snd-n64.c | 61 ++++++++++++++++++++------------------------
+ 1 file changed, 28 insertions(+), 33 deletions(-)
 
-diff --git a/sound/core/seq/oss/seq_oss_midi.c b/sound/core/seq/oss/seq_oss_midi.c
-index 70f94df651446..b456bd37d87bc 100644
---- a/sound/core/seq/oss/seq_oss_midi.c
-+++ b/sound/core/seq/oss/seq_oss_midi.c
-@@ -211,6 +211,11 @@ snd_seq_oss_midi_check_exit_port(int client, int port)
- 	mdev = find_slot(client, port);
- 	if (mdev) {
- 		scoped_guard(spinlock_irqsave, &register_lock) {
-+			/* Only one callback may release the device. */
-+			if (midi_devs[mdev->seq_device] != mdev) {
-+				snd_use_lock_free(&mdev->use_lock);
-+				return 0;
-+			}
- 			midi_devs[mdev->seq_device] = NULL;
- 		}
- 		snd_use_lock_free(&mdev->use_lock);
+diff --git a/sound/mips/snd-n64.c b/sound/mips/snd-n64.c
+index f17e63f2ff5a6..8cc001c58d5e6 100644
+--- a/sound/mips/snd-n64.c
++++ b/sound/mips/snd-n64.c
+@@ -273,6 +273,15 @@ static const struct snd_pcm_ops n64audio_pcm_ops = {
+ 	.close =	n64audio_pcm_close,
+ };
+ 
++static void n64audio_free(struct snd_card *card)
++{
++	struct n64audio *priv = card->private_data;
++
++	if (priv->ring_base)
++		dma_free_coherent(card->dev, 32 * 1024, priv->ring_base,
++				  priv->ring_base_dma);
++}
++
+ /*
+  * The target device is embedded and RAM-constrained. We save RAM
+  * by initializing in __init code that gets dropped late in boot.
+@@ -280,14 +289,14 @@ static const struct snd_pcm_ops n64audio_pcm_ops = {
+  */
+ static int __init n64audio_probe(struct platform_device *pdev)
+ {
+-	struct snd_card *card;
++	struct snd_card *card __free(snd_card_free) = NULL;
+ 	struct snd_pcm *pcm;
+ 	struct n64audio *priv;
+ 	int err, irq;
+ 
+-	err = snd_card_new(&pdev->dev, SNDRV_DEFAULT_IDX1,
+-			   SNDRV_DEFAULT_STR1,
+-			   THIS_MODULE, sizeof(*priv), &card);
++	err = snd_devm_card_new(&pdev->dev, SNDRV_DEFAULT_IDX1,
++				SNDRV_DEFAULT_STR1,
++				THIS_MODULE, sizeof(*priv), &card);
+ 	if (err < 0)
+ 		return err;
+ 
+@@ -296,29 +305,24 @@ static int __init n64audio_probe(struct platform_device *pdev)
+ 	spin_lock_init(&priv->chan.lock);
+ 
+ 	priv->card = card;
++	card->private_free = n64audio_free;
+ 
+ 	priv->ring_base = dma_alloc_coherent(card->dev, 32 * 1024, &priv->ring_base_dma,
+ 					     GFP_DMA|GFP_KERNEL);
+-	if (!priv->ring_base) {
+-		err = -ENOMEM;
+-		goto fail_card;
+-	}
++	if (!priv->ring_base)
++		return -ENOMEM;
+ 
+ 	priv->mi_reg_base = devm_platform_ioremap_resource(pdev, 0);
+-	if (IS_ERR(priv->mi_reg_base)) {
+-		err = PTR_ERR(priv->mi_reg_base);
+-		goto fail_dma_alloc;
+-	}
++	if (IS_ERR(priv->mi_reg_base))
++		return PTR_ERR(priv->mi_reg_base);
+ 
+ 	priv->ai_reg_base = devm_platform_ioremap_resource(pdev, 1);
+-	if (IS_ERR(priv->ai_reg_base)) {
+-		err = PTR_ERR(priv->ai_reg_base);
+-		goto fail_dma_alloc;
+-	}
++	if (IS_ERR(priv->ai_reg_base))
++		return PTR_ERR(priv->ai_reg_base);
+ 
+ 	err = snd_pcm_new(card, "N64 Audio", 0, 1, 0, &pcm);
+ 	if (err < 0)
+-		goto fail_dma_alloc;
++		return err;
+ 
+ 	pcm->private_data = priv;
+ 	strscpy(pcm->name, "N64 Audio");
+@@ -331,28 +335,19 @@ static int __init n64audio_probe(struct platform_device *pdev)
+ 	strscpy(card->longname, "N64 Audio");
+ 
+ 	irq = platform_get_irq(pdev, 0);
+-	if (irq < 0) {
+-		err = -EINVAL;
+-		goto fail_dma_alloc;
+-	}
++	if (irq < 0)
++		return -EINVAL;
++
+ 	if (devm_request_irq(&pdev->dev, irq, n64audio_isr,
+-				IRQF_SHARED, "N64 Audio", priv)) {
+-		err = -EBUSY;
+-		goto fail_dma_alloc;
+-	}
++				IRQF_SHARED, "N64 Audio", priv))
++		return -EBUSY;
+ 
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+-		goto fail_dma_alloc;
++		return err;
+ 
++	card = NULL; /* probe succeeded, don't release as error */
+ 	return 0;
+-
+-fail_dma_alloc:
+-	dma_free_coherent(card->dev, 32 * 1024, priv->ring_base, priv->ring_base_dma);
+-
+-fail_card:
+-	snd_card_free(card);
+-	return err;
+ }
+ 
+ static struct platform_driver n64audio_driver = {
 -- 
 2.53.0
 
