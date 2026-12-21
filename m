@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27295606E10E
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0629A6108EF6
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=NnViY/Ka;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bswsny7L
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=EEzTPlNn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHhp13ub
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 54F83603FB;
-	Mon, 21 Dec 2026 18:31:10 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 54F83603FB
+	by alsa0.perex.cz (Postfix) with ESMTPS id 9496460257;
+	Mon, 21 Dec 2026 18:31:31 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9496460257
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874280;
-	bh=wWRlYAsu4/pBXh3hwPdzFeOhgkYDOla3g7LU1l/Jd5c=;
+	s=default; t=1797874301;
+	bh=dA8k0xfN9nxDUz+hcby8WLiNDSZMo0jrQ9AlRkVqVeU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=NnViY/Ka7Qr8w4hRTwdOHA1XVmYgVdrRix3TR0rFyqMd+PjPAadOcRCySyl5Jv9mb
-	 vif5gHshgjNq2sPrwupB/A3jo3cOQ1rYEn9lRdCzh1+oG2saK9xviWwV2Zw6uya+x7
-	 Hk89kKH0xgkQelBjT4xWUK851RwAfguJ+qd9Us28=
+	b=EEzTPlNnVco8tt8k836xBobnNHU94muGjg8rFF58cegWvnz4KpyaEIPlmbWTLo+VB
+	 56p/AwXQhVqh7mZCpjU+HiX3ohC6xdBZc1OrlGXeqNeyL+vCGQ5KSw3L93Z8sJyGkF
+	 3RUvaqpXSEZ28Iq5idVGeb6yKS6Qf8F102bEoL1Y=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 04177F89784; Mon, 21 Dec 2026 18:26:45 +0100 (CET)
+	id 91B47F89797; Mon, 21 Dec 2026 18:26:55 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 93CDBF89720;
-	Mon, 21 Dec 2026 18:26:45 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2F526F89795;
+	Mon, 21 Dec 2026 18:26:55 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 454BDF89704; Mon, 21 Dec 2026 18:26:40 +0100 (CET)
+	id AA62FF89721; Mon, 21 Dec 2026 18:26:50 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,67 +39,64 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873995;
-	b=GfTKL0Lei+gXsHhppX58VPmSt4P9+qzLBO8gHniNBHwEb06Uw1RebiuUT8ueYBSpailC
-	 e9Q+9rtQ7INfzRFwI9QGIpCNMxTD+eMnhkOhgRTzRDhTfj2nAsQKcWlK0KGN5WGsHYibU
-	 ttUztTSpbYdLdq/1GyBUMaeOvI+muUpByh4EFFJo3v71ELyD86wmu+JreXLwxXv220Z8s
-	 SAAGpCAaBLLnh0tOHJ3e0t0vl1b154AN4BOdKAiRoh2vE74yJUi/uXpdJwjmvX1+3nQcY
-	 cOb4xM14bvJQSvdZfrsEVE7TMdJl9ujCXzR3vo+7XNiiSI9gH2E1L7QyHd3pbQZwANA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874009;
+	b=YdVSWwluHQ+S+MKXMHWkuIQ/YahS7FLsxnKDDs9HdFUwMF05DvysIA6LYwsTrvn2zu69
+	 MsbJrNOjXH4cEEl8aoWJVY5+V8EBhioGycWTX8o8wXsb2faQHVOYaagCDKehhZSlcqRFV
+	 wvMBw+9tk1c+VSKjNABZrRvktX7AxHvh1kFW7GToGJt4uYNYdjQnxwdUnkTJU60Rc/UVB
+	 x3cCD1FPRJ7X4P/uGDnwW5kEWzWqd5UxWEqlG+KAeszfq5wgeAEiunpc6G+CZ2S/dxtk7
+	 2LnIm7aYlxv2wRqbs+MRQNsFPkLTh1Jijqwc5mYYoT/f4ONoMbwbfCTzYwOVHHdUbnA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873995;
+	c=relaxed/simple; t=1797874009;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=wWRlYAsu4/pBXh3hwPdzFeOhgkYDOla3g7LU1l/Jd5c=;
-	b=ggrE6yE6cbvZFmw08Qw4RM5otStGb6hTiQydmyHhEMpc7X6lus3bPAy0hj2nURLM86Ur
-	 WWxhbu6Qkfhl9CzwOcF4MRAOXHINftrIBiGLzUYeWGGYSgLJF2lQ+AzlRlEqsWjh4k7ZC
-	 QVeLdrZ5kD1CRkonYg2jqPnp9eAh2HwxYstWTDZhHrUqma+yKZHE1pwzbUyAu+gdCfSPL
-	 DIxb/qcbd3k5t1M95v3fYzRF3KTwCOZWAomVDKGYIhrO/cJ3ucy5VGkiX0UVElqcUAARq
-	 IV2XmtRrVFAftJs1DZkvHg5YWChWSWKW/yU+qjaPFCvdyjLSs5S1CmwXRehxzosPS3A==
+	bh=dA8k0xfN9nxDUz+hcby8WLiNDSZMo0jrQ9AlRkVqVeU=;
+	b=NyyqSHoQuDifPQOsf6mMefC/QwvJN791PaKg7Tx6yl60UEqab9dWXzsjpKSMPeQTCTGN
+	 7TLMAceLiWPx3yGgSWXTkFM9a/mlRZtObI8+VWvc4dDBy1fi4De+r+WQLgCfbS+PeSy1t
+	 MLY2k29Hsxgft3klTuPR5axuj2Kc9bEzl1RDOGchOz7PbvaKI+8fSQbaNyQntepW9lD37
+	 5XV6jJgZYa2UnvIM94Ncp+lgd2FA2SwOQ9D8fG5lGXC+7y3MoJ0aCKbjB0ghfZ+tBp7zE
+	 HESEs3SXMTluxfquCidGb6CVEEEH0nm9ebh1+9h6qkly7Z2EDPZ2hN7Go84Mzn/qLHA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=bswsny7L;
+ header.s=k20260515 header.b=DHhp13ub;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 7A8B1F896F0
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:34 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7A8B1F896F0
+	by alsa1.perex.cz (Postfix) with ESMTPS id ABB47F89727
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:47 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz ABB47F89727
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=bswsny7L
+ header.s=k20260515 header.b=DHhp13ub
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1EF6B4045B;
-	Mon, 21 Dec 2026 17:26:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BB91F000DC;
-	Mon, 21 Dec 2026 17:26:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 79B154308A;
+	Mon, 21 Dec 2026 17:26:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64AD81F000DA;
+	Mon, 21 Dec 2026 17:26:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873993;
-	bh=DJzIs8bTBgDVdABiVTH50FXaxs6zo6vMgycCIOJQ7g8=;
+	s=k20260515; t=1797874006;
+	bh=okXTwv7cBo4v1VMN0ZWDQ0q2ssEvVAv7n89TiuHpn9s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bswsny7LPnamd3VcT1ARXnSSyflTz1Wrlt/U2L860YEyQZYxHlu5mEUbZP+5hYlhr
-	 LZraUwth7GXlBDMHUgo9lEJNvz/5saiROecT4g3/3i2QqjR7Tz1UsSAloL1h+z4Dqs
-	 0bwGc/8ogjv0REsS+bUtU+UsiKeQ2UVOA32bPldvnvRfLOUaJZJ6vNe96205D0Eb5K
-	 x4ORF4Q0vDiX1oCIbaiINANrcP1/Gl6zGOm+6rfjFSi7zKkEJMs5tGARnQN0vzHSQm
-	 kQOgYn0riJ0oWchGnhN4WrDItMNOMyoTm90cywDyykLtcGhzsI0sQbMrZpzZeUhxuh
-	 9p3H1JzHYAP+A==
+	b=DHhp13ubpmrHItlV/YsoqJtrLBcRqGEo6Sj6z8e0ArzfSn5PPwUfzw3RJ7YXUIzMD
+	 IUy1ercjkvBkpMe8HNsNDLXVZb2IQxY1k6XTfCmL84CwY0qdmENL78UcYhSwpyCBdh
+	 WMTROdLIsA/GzeEADDTd2mo3lGF58r/L1pUiE1Wp4XTEeim4+/edAy2RhG79UxpqPj
+	 W7iQjHN+Ndvg0G0pppILJ3++DpfG22cg56rne58aRPbCmRNI6RNNKI6CRHp4n5mTmc
+	 NtedBavxB6a4O2X90QCj3LMpUgbXl9mDttxnpjpgFPp55TlNXaPE6DJ1hDo+utrkTZ
+	 +Ebqxz70FZCMg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Ilya Pavlukhin <i.pavluhin@ya.ru>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: wm8962: Fix regulator notifier and beep
- leaks on card re-bind
-Date: Mon, 21 Dec 2026 11:55:38 -0500
-Message-ID: <20261221171316.1184659-423-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for CLSA0102
+Date: Mon, 21 Dec 2026 11:55:44 -0500
+Message-ID: <20261221171316.1184659-429-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +107,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: Y4Q2UK3SUMTUBAJILY6JYJGC6K6NO6LW
-X-Message-ID-Hash: Y4Q2UK3SUMTUBAJILY6JYJGC6K6NO6LW
+Message-ID-Hash: G5PKVZ3PEWEQY57CT7M4GHTGQS2LI6WH
+X-Message-ID-Hash: G5PKVZ3PEWEQY57CT7M4GHTGQS2LI6WH
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/Y4Q2UK3SUMTUBAJILY6JYJGC6K6NO6LW/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/G5PKVZ3PEWEQY57CT7M4GHTGQS2LI6WH/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,445 +128,339 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Ilya Pavlukhin <i.pavluhin@ya.ru>
 
-[ Upstream commit b9e5343ba72a07a12d364e8ba6874e2a8fb617c6 ]
+[ Upstream commit 7cd9f9f4e1f5fdf22720e1dd13050c6de67cde9e ]
 
-wm8962 registers its regulator disable notifiers and allocates its beep
-input device from the ASoC component probe, but the associated devres
-cleanup is tied to the underlying I2C device.
+The Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0) drives its bass speakers
+with two CS35L41 amplifiers, described by ACPI HID CLSA0102 without a
+_DSD. The node has the same layout as CLSA0100/CLSA0101: both amps in
+one node, reset on GPIO index 0 and the interrupt on a GpioInt. Unlike
+the Legion 7 there is no speaker ID GPIO, index 2 is the interrupt line.
 
-These resources are only leaked when the sound card is unregistered and
-re-registered while the I2C device stays bound. On that path the
-component probe runs again and:
+The Windows driver runs the amps from an external VSPK supply
+(ExternalVspkControl, boost converter disabled), so use
+CS35L41_EXT_BOOST with the VSPK switch on GPIO1. With the internal
+boost converter enabled the amps report "Amp short error" during
+playback.
 
-- re-registers the same notifier_block on the still-registered
-  regulator notifier chain, which triggers
+There is no _SUB in the ACPI node, so the firmware files are looked up
+by the codec SSID, 17aa3856.
 
-    notifier callback wm8962_regulator_event_N already registered
-    WARNING: ... at kernel/notifier.c:23 notifier_chain_register
-
-  and corrupts the chain.
-
-- allocates and registers a new beep input device every time while
-  wm8962_free_beep() only clears the pointer, leaking the previous
-  input device and its sysfs/input node.
-
-Fix both:
-- Move the regulator notifier registration to wm8962_i2c_probe() so it
-  runs once per I2C device bind.
-
-- Allocate the beep device with input_allocate_device() and pair it
-  with the component lifecycle: input_free_device() on registration
-  failure and input_unregister_device() in wm8962_free_beep().
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-2-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=215632
+Assisted-by: Claude Opus 5
+Signed-off-by: Ilya Pavlukhin <i.pavluhin@ya.ru>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260920092808.17234-4-i.pavluhin@ya.ru
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `b9e5343ba72a` to the checked-out **v7.3.6** tree
-(`1a0388846138`). Each successful WM8962 card re-bind can leave another
-beep input device registered until the I²C codec detaches. The next
-component probe also attempts to register the same regulator notifiers
-again. The local driver matches the patch preimage byte for byte, the
-patch applies cleanly, and the patched driver object compiles.
+I've finished checking. The series is self-contained and applies cleanly
+to 7.3.6. Here is the write-up.
 
-One claim in the commit message overstates the impact on this tree. The
-notifier core detects the duplicate, warns, and returns `-EEXIST` before
-modifying the chain. The input-device leak and repeated kernel warning
-justify the backport on their own. [Local notifier duplicate
-check](/home/sasha/linux-cve/kernel/notifier.c:22)
+## Phase 1: Commit message
 
-### Phase 1 — Commit message
+**1.1** Record: `ALSA: hda: cs35l41:`, verb "Add support for". It
+enables a new ACPI HID (CLSA0102) for the bass-speaker amplifiers of the
+Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0).
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: wm8962` · `Fix` · Align regulator-notifier and
-beep-device ownership with their respective lifetimes across card re-
-bind. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
-https://patch.msgid.link/20260913101531.2787654-2-
-chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete commit trailers. The
-mailing-list review is recorded separately in phase 4. |
-| 1.3 Body | The author describes a sound card being unregistered and
-registered again while the codec stays bound to I²C. The symptoms are a
-duplicate-notifier warning and an additional registered input device.
-The message supplies the warning site and identifies the device-lifetime
-mismatch. It gives no affected version. |
-| 1.4 Hidden fix | The two lifetime fixes are explicit. The diff also
-fixes an error path omitted from the message: failed input registration
-previously cleared `wm8962->beep` and continued to create the writable
-`beep` attribute. Its store method passes that pointer to
-`input_event()`. [Beep registration and sysfs
-handler](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3336) |
+**1.2** Record: tags:
+- `Link:` bugzilla 215632
+- `Assisted-by: Claude Opus 5`
+- SoB from Ilya Pavlukhin (author) and Takashi Iwai (maintainer)
+- `Link:` patch.msgid `20260920092808.17234-4`, which makes it patch 3/4
+- No Reported-by, Tested-by, Fixes or Cc: stable tags.
 
-### Phase 2 — Diff and fix quality
+**1.3** Record: the symptom is that on Linux only the two tweeters work
+and the two bass speakers stay silent. The ACPI node has no `_DSD`, and
+its layout matches CLSA0100/0101 except that index 2 is the interrupt
+line, not a speaker ID GPIO. Windows runs the amps with an external VSPK
+supply. With the internal boost the amps report "Amp short error". There
+is no `_SUB`, so firmware lookup uses the codec SSID 17aa3856.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/wm8962.c`, with **28
-additions and 24 deletions** across four existing functions. Most of the
-notifier change moves the existing eight callback assignments and
-registration loop. |
-| 2.2 Hunk behavior | **1.** `wm8962_init_beep()` switches from I²C-
-device-managed allocation to explicit input allocation. **2.** On
-registration failure it frees the device, clears the pointer, and
-returns before creating the attribute. **3.** `wm8962_free_beep()`
-unregisters a successfully registered input device on component removal.
-**4.** `wm8962_probe()` drops notifier registration. **5.**
-`wm8962_i2c_probe()` performs it after regmap setup and device
-identification. A registration error now takes the supply-disable unwind
-path. |
-| 2.3 Mechanism | The regulator callbacks use the codec-private regmap,
-which already exists at the new registration site. Their lifetime can
-therefore follow the I²C bind. The beep input device carries component
-state and is created on each component probe, so its registration needs
-to end at component removal. [Notifier callback](/home/sasha/linux-
-cve/sound/soc/codecs/wm8962.c:98) · [Input ownership
-rules](/home/sasha/linux-cve/drivers/input/input.c:2363) |
-| 2.4 Quality and risk | The allocation, registration-failure, and
-removal paths follow the input API. Two details matter for review.
-First, a notifier registration failure, including `-ENOMEM`, now fails
-codec probe where the old code logged and continued. Second, beep
-teardown still cancels work before disconnecting the input device. The
-event callback can queue work, so cancellation alone does not guarantee
-a final drain while the input device remains registered. That ordering
-concern predates the patch. [Regulator registration](/home/sasha/linux-
-cve/drivers/regulator/devres.c:646) · [Beep event
-callback](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3312) · [Work
-cancellation contract](/home/sasha/linux-cve/kernel/workqueue.c:4586) |
+**1.4** Record: this is hardware enablement (a new ID plus a board
+config), not a hidden bug fix. It belongs to the device-ID/quirk class.
 
-### Phase 3 — Git history
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `a2ce64750e07` converted beep allocation to
-devres and removed explicit unregister, first released in **v3.9**.
-`0bb423f2eaaf` converted notifier registration to devres and removed the
-component-remove unregister loop, first released in **v5.1**. Both
-commits are ancestors of local `HEAD`. Blame also identifies
-`f4ee271709f0`, the later component-API conversion on the beep
-allocation line. |
-| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. The two
-origins above were identified by blame and path-limited history, then
-verified by inspecting their diffs. |
-| 3.3 File history | The recent local WM8962 history includes mutex-
-guard conversion, regcache error propagation, and DAI changes. The local
-file still contains both lifetime mismatches. The candidate is patch 1
-of 6. The five subsequent patches modify other codec files. |
-| 3.4 Author | Chancel Liu has prior WM8962 work, including
-`3ca507bf9961` on clock-register updates, and other ASoC card-lifecycle
-work including `de27e0cadcce`. The local `MAINTAINERS` entry lists Liam
-Girdwood and signatory Mark Brown for ASoC. [ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Prerequisites | No prerequisite was identified. All called APIs
-exist locally, the complete driver preimage matches, and the individual
-patch compiles against this tree. |
+**2.1** Record: 2 files, +31/-0.
+- `cs35l41_hda_i2c.c` +3: a new `strstr` branch in
+  `cs35l41_hda_i2c_probe()` and an ACPI match entry.
+- `cs35l41_hda_property.c` +28: a new static
+  `lenovo_yoga_slim7_carbon_no_acpi()` and one table entry.
 
-### Phase 4 — Mailing-list evidence
+It is a surgical, driver-local change.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-Its revision search found v1, posted September 13, 2026, as patch 1/6.
-The retrieved thread contains Charles Keepax’s `Reviewed-by` and Mark
-Brown’s maintainer response. It contains no objection, requested
-revision, or stable nomination for this patch. [Original submission](htt
-ps://patch.msgid.link/20260913101531.2787654-2-chancel.liu@oss.nxp.com)
-· [Keepax
-review](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/15384.html) |
-| 4.2 Recipients | `b4 dig -w` confirmed Girdwood, Brown, Jaroslav
-Kysela, Takashi Iwai, Cirrus recipients, `linux-sound`, and `linux-
-kernel`. Keepax explicitly reviewed the WM8962 patch. [Original
-recipients](https://lists.openwall.net/linux-kernel/2026/09/13/381) |
-| 4.3 Bug report and testing | The author’s cover letter explicitly
-reports verification on **WM8962**. The commit link leads to the patch
-submission. The archive search found the series and its replies, with no
-separate incident report or affected-user count. [Author’s cover
-letter](https://lkml.iu.edu/2609.1/13343.html) |
-| 4.4 Series dependencies | The siblings address notifier ownership in
-WM8995, TLV320AIC31xx, and TLV320AIC3x, and beep ownership in CS42L52
-and CS42L56. Their diffs are independent of WM8962. [Series
-contents](https://lkml.iu.edu/2609.1/13343.html) |
-| 4.5 Stable discussion | Searches scoped to the stable list ID and to
-stable recipients found no matching discussion. Direct lore web access
-failed, but `b4` retrieved the original thread and the mailing-list
-mirrors corroborated it. Separate stable-list commentary remains
-unverified. |
+**2.2** Record: before the patch, CLSA0102 does not match and the probe
+returns `-ENODEV`. After it, the probe binds, and
+`cs35l41_add_dsd_properties()` sends HID CLSA0102 (ssid NULL, so any
+SSID matches) to the new function. That function sets:
+- the index from the I2C address
+- the reset GPIO at index 0
+- `speaker_id = -ENOENT`
+- `CS35L41_EXT_BOOST`
+- GPIO1 as the VSPK switch and GPIO2 as the interrupt
 
-### Phase 5 — Code semantics and reachability
+**2.3** Record: category (h), hardware enablement. It copies
+`lenovo_legion_no_acpi()`'s CLSA0101 branch, minus the speaker-ID GPIO
+lookup.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `wm8962_init_beep()`, `wm8962_free_beep()`,
-`wm8962_probe()`, and `wm8962_i2c_probe()`. |
-| 5.2 Callers | `wm8962_probe()` calls beep initialization.
-`wm8962_remove()` calls beep cleanup. Both are ASoC component callbacks.
-The I²C core separately invokes `wm8962_i2c_probe()` through the
-registered I²C driver. These are probe/remove paths. [Component
-callbacks](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3587) · [I²C
-driver](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:4013) |
-| 5.3 Callees | The regulator helper registers on a blocking notifier
-chain and attaches successful cleanup to the consumer device. The input
-core publishes each successfully registered device and unregisters a
-managed device when its owner detaches. Clearing the driver’s pointer
-releases neither registration. [Regulator devres](/home/sasha/linux-
-cve/drivers/regulator/devres.c:646) · [Input
-registration](/home/sasha/linux-cve/drivers/input/input.c:2436) |
-| 5.4 Reachability | The local Freescale machine driver supports
-`fsl,imx-audio-wm8962` and registers its card against the platform
-device. ASoC card unbind removes the component from the card. A
-subsequent card bind probes it again. The codec’s I²C device can stay
-bound throughout. The driver-core manual bind/unbind attributes have
-mode `0200`. [Machine driver](/home/sasha/linux-cve/sound/soc/fsl/fsl-
-asoc-card.c:1374) · [ASoC card teardown](/home/sasha/linux-
-cve/sound/soc/soc-core.c:1944) · [Driver-core
-permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 5.5 Similar patterns | Local source searches confirmed the same
-managed beep-allocation pattern in CS42L52 and CS42L56 and managed
-notifier calls in the three sibling regulator drivers. |
+**2.4** Record: obviously correct by comparison with the existing Legion
+handler. Code paths run only for HID CLSA0102, so the regression risk
+for other systems is nil.
 
-### Phase 6 — Local-tree applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, confirmed by
-the Makefile. Local WM8962 still allocates the managed beep device at
-line 3358, clears its pointer at line 3396, and registers managed
-notifiers from component probe at line 3546. [Beep
-allocation](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3358) ·
-[Beep removal](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3396) ·
-[Notifier registration](/home/sasha/linux-
-cve/sound/soc/codecs/wm8962.c:3546) |
-| 6.2 Backport difficulty | **Clean apply.** The local blob and
-candidate preimage are both `8a9598161b357`. `git apply --check
---verbose` succeeded. An isolated build of the patched `wm8962.o`
-succeeded with ASoC, WM8962, input, I²C, and regulator support enabled.
-|
-| 6.3 Equivalent fix | Path-limited history and direct source inspection
-found no equivalent local fix. The checkout’s default `.config` disables
-ASoC, so the compile check explicitly enabled the affected configuration
-in a temporary build directory. |
+**3.1** Record: the code it extends (`lenovo_legion_no_acpi`, the prop-
+model table, the i2c probe matching) is present in 7.3.6
+(`cs35l41_hda_property.c:416-439`, `:464-465`;
+`cs35l41_hda_i2c.c:22-47`).
 
-### Phase 7 — Subsystem context
+**3.2** Record: no Fixes: tag, which is expected for enablement.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the WM8962 ASoC codec
-driver. The patch changes no ASoC, regulator, or input core code. [Codec
-configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2679) |
-| 7.2 Activity | The last 20 local `sound/soc/codecs` commits include
-October 2026 fixes for powerdown GPIOs, runtime-PM unbind, clocking, and
-timer removal. This driver’s two ownership conversions date back
-substantially further, as established in phase 3. |
+**3.3** Record: this is patch 3/4 of a series. Mainline commits:
+- 1/4 `e4f960371ffdc` ACPI: scan: Add CLSA0102 to the serial bus ignore
+  list (Rafael ack)
+- 2/4 `5a0f971766c27` platform/x86: serial-multi-instantiate: Add
+  CLSA0102
+- 3/4 `7cd9f9f4e1f5f` (this patch)
+- 4/4 `2afb053cf1e92` ALSA: hda/realtek: Add quirk for Lenovo Yoga Slim
+  7 Carbon 14ACN6
 
-### Phase 8 — Impact and risk
+All four are in v7.4-rc1 and none are in HEAD. This patch does nothing
+useful on its own:
+- Without 1/4 and 2/4 the I2C clients for both amps are never created.
+- Without 4/4 the codec never binds the amps and never clocks I2S, so
+  the amps fail with `Enable(1) failed: -110`.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Systems using a WM8962 codec. Its driver depends
-on I²C and input. The duplicate-notifier warning additionally requires
-regulator support. With regulator support disabled, the notifier helper
-is a successful stub. [Codec Kconfig](/home/sasha/linux-
-cve/sound/soc/codecs/Kconfig:2679) · [Regulator stub](/home/sasha/linux-
-cve/include/linux/regulator/consumer.h:608) |
-| 8.2 Trigger | Card unbind/re-bind while the I²C device stays attached.
-Each additional successful beep registration leaves another device
-behind in the old code. This requires a lifecycle transition beyond
-ordinary playback. I verified an administrator-accessible route.
-Unprivileged reachability and field frequency are unverified. |
-| 8.3 Severity | **MEDIUM for the demonstrated re-bind failure:**
-persistent extra input devices and a repeatable kernel warning. The
-separate registration-error path can expose a sysfs handler with a null
-input pointer, a higher-consequence defect established by inspection. I
-found no corresponding crash report. The duplicate-notifier branch
-returns before changing chain links. [Input pointer
-use](/home/sasha/linux-cve/drivers/input/input.c:391) · [Notifier
-guard](/home/sasha/linux-cve/kernel/notifier.c:22) |
-| 8.4 Risk–benefit | **Moderate benefit, low regression risk.** The fix
-removes a recurring device leak and warning on affected hardware. The
-main behavior change to weigh is failure of I²C probe if notifier setup
-fails. The driver already has the supply-disable unwind, and devres
-releases previously registered notifiers. [Probe
-unwind](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3885) · [Driver-
-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+**3.4** Record: the author is a first-time contributor. Takashi Iwai
+(maintainer) applied the series after Stefan Binding (Cirrus) confirmed
+it.
 
-### Phase 9 — Synthesis and stable rules
+**3.5** Record: prerequisites in this tree:
+- `CS35l41_VSPK_SWITCH` and `CS35L41_EXT_BOOST` handling exist
+  (`cs35l41_hda.c:697,1716`).
+- The codec-SSID fallback for a missing `_SUB` exists
+  (`cs35l41_hda.c:1489-1491`).
+- For 4/4, `comp_generic_fixup` exists (`alc269.c:3292`) and
+  HDA_CODEC_QUIRK is used in the local table.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified local lifetime mismatch, accumulating
-registered devices, duplicate warning, additional error-path correction,
-author-reported WM8962 verification, independent review, exact preimage,
-clean application, and successful object build. **Against:** hardware-
-specific scope, a card-lifecycle trigger, and stricter notifier-error
-handling. **Unresolved:** field frequency, separate stable discussion,
-and runtime behavior under concurrent beep activity during teardown. I
-did not perform a local hardware test. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS** for the
-targeted lifetime fixes, supported by the API contracts, author’s WM8962
-verification, and local build. **2. Real user-visible bug — PASS**,
-stale input registrations and kernel warnings. **3. Important issue —
-PASS**, a repeatable resource leak and a separate unsafe error path.
-**4. Small and contained — PASS**, one file and 52 changed lines, much
-of it moved code. **5. No new features or APIs — PASS. 6. Applies to the
-local tree — PASS**, exact preimage and clean apply. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6) |
-| 9.3 Exceptions | None needed. This qualifies as a driver bug fix under
-the ordinary stable rules. |
-| 9.4 Decision | Backport the standalone WM8962 change to v7.3.6. The
-local evidence supports that decision without relying on notifier-chain
-corruption or a security claim. |
+## Phase 4: Mailing list
 
-### Verification
+**4.1** Record: b4 dig finds only v1 (4 patches plus cover). In the
+thread:
+- Takashi asked for Cirrus confirmation.
+- Stefan Binding replied "Looks all OK to me" and said he will send
+  firmware to linux-firmware.
+- Takashi then applied the series to sound for-next.
+- Rafael acked 1/4 and objected only to the Assisted-by tag ("Come
+  on."), not to the code.
+- Nobody NAKed it or nominated it for stable.
 
-- **Phase 1.** Located the exact candidate by a path-limited subject
-  search, read its full message and trailers, and compared its claims
-  with the driver and notifier core.
-- **Phase 2.** Read the complete diff and `--numstat`, the affected
-  driver functions, the regulator callback and unwind, input
-  registration/free contracts, and the workqueue cancellation contract.
-  These establish the five hunk effects and both teardown and probe-
-  error considerations.
-- **Phase 3.** Ran targeted `git blame`, path-limited pickaxe, file
-  history, function-name and author searches. Inspected both conversion
-  diffs. `git merge-base --is-ancestor` confirmed both origins in `HEAD`
-  and established the first-release boundaries using the adjacent
-  release tags.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the
-  12-message thread, including the cover letter, Keepax review, and
-  Brown response. Direct web fetches failed. The original submission and
-  review were independently readable in the mailing-list mirror.
-  Separate stable-list queries returned no match.
-- **Phase 5.** Semcode was unavailable. Searched the local sources and
-  read the machine-driver, ASoC, I²C, regulator, input, sysfs, and
-  workqueue call paths. Checked the five sibling drivers and compared
-  their series diffs.
-- **Phase 6.** Checked the tag, Makefile, `HEAD`, file history, preimage
-  hash, and `git apply --check`. Built the candidate source in
-  isolation, verified its postimage hash `ea984b81297ac`, confirmed the
-  x86-64 object and its input/regulator symbol references, and checked
-  that the tracked driver remained clean.
-- **Phase 7.** Read codec Kconfig, Kbuild, and `MAINTAINERS`, and
-  inspected the 20 most recent path-limited codec commits.
-- **Phase 8.** Checked bind/unbind permissions, actual notifier and stub
-  behavior, input publication and removal, the sysfs pointer use, and
-  probe-failure cleanup. **Unverified:** local hardware reproduction, an
-  unprivileged re-bind route, affected-user count, and a runtime crash.
-- **Phase 9.** Compared the verified scope, behavior, test evidence, and
-  applicability with the checked-out `Documentation/process/stable-
-  kernel-rules.rst`.
+**4.2** Record: the maintainers who reviewed it are Takashi Iwai (ALSA),
+Rafael Wysocki (ACPI) and Stefan Binding (Cirrus).
+
+**4.3** Record: the cover letter says it was tested on the 14ACN6 (BIOS
+H5CN42WW) with all four speakers working. Tuned firmware
+(`cs35l41-dsp1-spk-prot-17aa3856*`) is not in linux-firmware yet, so the
+driver falls back to the default spk-prot firmware. I did not fetch the
+bugzilla page.
+
+**4.4** Record: all four patches are needed together (see 3.3).
+
+**4.5** Record: no stable-list discussion found. Precedent: the similar
+per-laptop CS35L41 enablement "ALSA: hda: Add Lenovo Legion 7i 16IAX7
+17AA3874 quirk" went into both 6.12.y (`2e2a77d9fe9d1`) and 6.18.y
+(`6b3d24620ed7a`).
+
+## Phase 5: Code semantics
+
+**5.1** Record: functions touched are `cs35l41_hda_i2c_probe()` and the
+new `lenovo_yoga_slim7_carbon_no_acpi()`. The latter is reached through
+`cs35l41_add_dsd_properties()` (`property.c:576-590`).
+
+**5.2–5.4** Record: called during I2C probe of the amp clients. That
+happens at boot on this laptop only.
+
+**5.5** Record: the pattern is the same as CLSA0100/0101 at every layer
+(scan.c, SMI, cs35l41, realtek).
+
+## Phase 6: Local tree
+
+**6.1** Record: the tree is v7.3.6. The driver and all surrounding
+infrastructure exist here. CLSA0102 is absent from every layer.
+
+**6.2** Record: all four series patches pass `git apply --check` on
+7.3.6. 1/4 to 3/4 apply exactly; 4/4 applies with line offsets only.
+
+**6.3** Record: no earlier CLSA0102 support exists, and no other table
+entry for SSID 0x3856 exists in `alc269.c`.
+
+## Phase 7: Subsystem
+
+**7.1** Record: ALSA HDA side-codec driver. Peripheral criticality: one
+laptop model.
+
+**7.2** Record: actively maintained. Per-model CS35L41 entries are
+routinely backported.
+
+## Phase 8: Impact and risk
+
+**8.1** Record: affects owners of the Yoga Slim 7 Carbon 14ACN6, a 2021
+Ryzen 5000 laptop. The bugzilla report dates from 2022.
+
+**8.2** Record: no trigger is involved. On every boot of that laptop,
+half the speakers don't work.
+
+**8.3** Record: failure mode is non-working hardware (bass speakers
+silent). Severity: medium for the affected users. No crash.
+
+**8.4** Record: benefit is moderate for a real user population. Risk is
+very low: the code only matches HID CLSA0102, and the realtek quirk only
+matches codec SSID 17aa:3856.
+
+## Phase 9: Synthesis
+
+**9.1** Evidence:
+- **For:**
+  - device-ID/quirk-class enablement for existing drivers
+  - tiny and isolated, cannot affect other machines
+  - tested on the hardware and confirmed by the Cirrus maintainer
+  - the whole series applies cleanly to 7.3.6
+  - same-type precedent shipped in 6.12.y and 6.18.y
+- **Against:**
+  - useless without its three siblings
+  - adds a new (small) board-config function, not just a table line
+  - tuned firmware not yet in linux-firmware (default firmware fallback
+    works)
+
+**9.2** Stable rules checklist:
+1. Obviously correct and tested: PASS (hardware-tested, Cirrus OK,
+   mirrors the CLSA0101 path)
+2. Fixes a real bug that affects users: PASS (silent bass speakers,
+   bugzilla 215632)
+3. Important issue: FAIL on its own (no crash or corruption), but
+   covered by the hardware-enablement exception
+4. Small and contained: PASS (+31 lines; series is +61)
+5. No new features or APIs: PASS (new HID for an existing driver, no
+   user API)
+6. Applies to the local tree: PASS (all four apply)
+
+**9.3** Exception category: new device ID plus hardware quirk for an
+existing driver.
+
+**9.4** Decision: backport as part of the full 4-patch series. 1/4
+(`e4f960371ffdc`), 2/4 (`5a0f971766c27`) and 4/4 (`2afb053cf1e92`) must
+go with it. Taking this patch alone would add a match that never
+produces working audio.
+
+## Verification
+
+- [Phase 1] Read the full commit message. It is patch -4 of msgid
+  `20260920092808.17234`, with no Reported-by or Tested-by.
+- [Phase 2] Read the diff: +3 lines in i2c.c, +28 in property.c, all
+  keyed on "CLSA0102".
+- [Phase 3] `git log --grep CLSA0102 origin/master`: found the 4-commit
+  series. `merge-base --is-ancestor`: all four are in v7.4-rc1 and none
+  are in HEAD.
+- [Phase 3] grep in 7.3.6: CLSA0100/0101 exist in scan.c:1765, serial-
+  multi-instantiate.c:427 and the cs35l41 files. CLSA0102 is absent
+  everywhere.
+- [Phase 3] `cs35l41_hda.c:1489-1491`: the codec-SSID fallback for a
+  missing `_SUB` is present. `CS35l41_VSPK_SWITCH` and EXT_BOOST
+  handling are present.
+- [Phase 4] `b4 dig -a`: only v1 exists. I saved the thread mbox and
+  read the cover letter, Rafael's ack, Takashi's request, Stefan
+  Binding's OK, and Takashi's "applied to for-next".
+- [Phase 4] Precedent: `git log stable/linux-6.12.y` and
+  `stable/linux-6.18.y` contain the Legion 7i 17AA3874 quirk backport.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds for all
+  four series patches; 4/4 needs only offsets.
+- [Phase 6] grep `alc269.c` for 0x3856: no existing entry, so no
+  collision.
+- UNVERIFIED: I did not open the bugzilla 215632 page, so I can't say
+  how many users are affected.
+- UNVERIFIED: no build or boot test of the series on 7.3.6.
+
+This is per-laptop hardware enablement in the device-ID/quirk class,
+with no effect on other systems. It is worth taking for 7.3.y only
+together with the other three CLSA0102 patches.
 
 **YES**
 
- sound/soc/codecs/wm8962.c | 52 +++++++++++++++++++++------------------
- 1 file changed, 28 insertions(+), 24 deletions(-)
+ .../hda/codecs/side-codecs/cs35l41_hda_i2c.c  |  3 ++
+ .../codecs/side-codecs/cs35l41_hda_property.c | 28 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
-diff --git a/sound/soc/codecs/wm8962.c b/sound/soc/codecs/wm8962.c
-index 4cfafb5e43a58..5e718eb7ccb75 100644
---- a/sound/soc/codecs/wm8962.c
-+++ b/sound/soc/codecs/wm8962.c
-@@ -3355,7 +3355,7 @@ static void wm8962_init_beep(struct snd_soc_component *component)
- 	struct wm8962_priv *wm8962 = snd_soc_component_get_drvdata(component);
- 	int ret;
- 
--	wm8962->beep = devm_input_allocate_device(component->dev);
-+	wm8962->beep = input_allocate_device();
- 	if (!wm8962->beep) {
- 		dev_err(component->dev, "Failed to allocate beep device\n");
- 		return;
-@@ -3376,8 +3376,10 @@ static void wm8962_init_beep(struct snd_soc_component *component)
- 
- 	ret = input_register_device(wm8962->beep);
- 	if (ret != 0) {
-+		input_free_device(wm8962->beep);
- 		wm8962->beep = NULL;
- 		dev_err(component->dev, "Failed to register beep device\n");
-+		return;
- 	}
- 
- 	ret = device_create_file(component->dev, &dev_attr_beep);
-@@ -3393,7 +3395,10 @@ static void wm8962_free_beep(struct snd_soc_component *component)
- 
- 	device_remove_file(component->dev, &dev_attr_beep);
- 	cancel_work_sync(&wm8962->beep_work);
--	wm8962->beep = NULL;
-+	if (wm8962->beep) {
-+		input_unregister_device(wm8962->beep);
-+		wm8962->beep = NULL;
-+	}
- 
- 	snd_soc_component_update_bits(component, WM8962_BEEP_GENERATOR_1, WM8962_BEEP_ENA,0);
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c b/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
+index fdf406e92fca4..59b82238f2b8b 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c
+@@ -23,6 +23,8 @@ static int cs35l41_hda_i2c_probe(struct i2c_client *clt)
+ 		device_name = "CLSA0100";
+ 	else if (strstr(dev_name(&clt->dev), "CLSA0101"))
+ 		device_name = "CLSA0101";
++	else if (strstr(dev_name(&clt->dev), "CLSA0102"))
++		device_name = "CLSA0102";
+ 	else if (strstr(dev_name(&clt->dev), "CSC3551"))
+ 		device_name = "CSC3551";
+ 	else
+@@ -45,6 +47,7 @@ static const struct i2c_device_id cs35l41_hda_i2c_id[] = {
+ static const struct acpi_device_id cs35l41_acpi_hda_match[] = {
+ 	{"CLSA0100", 0 },
+ 	{"CLSA0101", 0 },
++	{"CLSA0102", 0 },
+ 	{"CSC3551", 0 },
+ 	{}
+ };
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index 416d7bf3e289c..c4f2bbed07480 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -439,6 +439,33 @@ static int lenovo_legion_no_acpi(struct cs35l41_hda *cs35l41, struct device *phy
+ 	return 0;
  }
-@@ -3525,34 +3530,12 @@ static void wm8962_free_gpio(struct snd_soc_component *component)
- static int wm8962_probe(struct snd_soc_component *component)
+ 
++/*
++ * Device CLSA0102 (Lenovo Yoga Slim 7 Carbon 14ACN6) has the same ACPI layout as CLSA010(0/1):
++ * no _DSD, both amps in one node, reset on GPIO index 0. It has no speaker ID GPIO, the
++ * interrupt GPIO sits at index 2. The speakers use an external VSPK supply switched by GPIO1
++ * (the Windows driver sets ExternalVspkControl and keeps the boost converter off).
++ */
++static int lenovo_yoga_slim7_carbon_no_acpi(struct cs35l41_hda *cs35l41, struct device *physdev,
++					    int id, const char *hid)
++{
++	struct cs35l41_hw_cfg *hw_cfg = &cs35l41->hw_cfg;
++
++	/* check I2C address to assign the index */
++	cs35l41->index = id == 0x40 ? 0 : 1;
++	cs35l41->channel_index = 0;
++	cs35l41->reset_gpio = gpiod_get_index(physdev, NULL, 0, GPIOD_OUT_HIGH);
++	cs35l41->speaker_id = -ENOENT;
++	hw_cfg->spk_pos = cs35l41->index;
++	hw_cfg->bst_type = CS35L41_EXT_BOOST;
++	hw_cfg->gpio1.func = CS35l41_VSPK_SWITCH;
++	hw_cfg->gpio1.valid = true;
++	hw_cfg->gpio2.func = CS35L41_INTERRUPT;
++	hw_cfg->gpio2.valid = true;
++	hw_cfg->valid = true;
++
++	return 0;
++}
++
+ static int missing_speaker_id_gpio2(struct cs35l41_hda *cs35l41, struct device *physdev, int id,
+ 				    const char *hid)
  {
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
--	int ret;
- 	struct wm8962_priv *wm8962 = snd_soc_component_get_drvdata(component);
- 	int i;
- 	bool dmicclk, dmicdat;
- 
- 	wm8962->component = component;
- 
--	wm8962->disable_nb[0].notifier_call = wm8962_regulator_event_0;
--	wm8962->disable_nb[1].notifier_call = wm8962_regulator_event_1;
--	wm8962->disable_nb[2].notifier_call = wm8962_regulator_event_2;
--	wm8962->disable_nb[3].notifier_call = wm8962_regulator_event_3;
--	wm8962->disable_nb[4].notifier_call = wm8962_regulator_event_4;
--	wm8962->disable_nb[5].notifier_call = wm8962_regulator_event_5;
--	wm8962->disable_nb[6].notifier_call = wm8962_regulator_event_6;
--	wm8962->disable_nb[7].notifier_call = wm8962_regulator_event_7;
--
--	/* This should really be moved into the regulator core */
--	for (i = 0; i < ARRAY_SIZE(wm8962->supplies); i++) {
--		ret = devm_regulator_register_notifier(
--						wm8962->supplies[i].consumer,
--						&wm8962->disable_nb[i]);
--		if (ret != 0) {
--			dev_err(component->dev,
--				"Failed to register regulator notifier: %d\n",
--				ret);
--		}
--	}
--
- 	wm8962_add_widgets(component);
- 
- 	/* Save boards having to disable DMIC when not in use */
-@@ -3742,6 +3725,27 @@ static int wm8962_i2c_probe(struct i2c_client *i2c)
- 
- 	regcache_cache_bypass(wm8962->regmap, false);
- 
-+	wm8962->disable_nb[0].notifier_call = wm8962_regulator_event_0;
-+	wm8962->disable_nb[1].notifier_call = wm8962_regulator_event_1;
-+	wm8962->disable_nb[2].notifier_call = wm8962_regulator_event_2;
-+	wm8962->disable_nb[3].notifier_call = wm8962_regulator_event_3;
-+	wm8962->disable_nb[4].notifier_call = wm8962_regulator_event_4;
-+	wm8962->disable_nb[5].notifier_call = wm8962_regulator_event_5;
-+	wm8962->disable_nb[6].notifier_call = wm8962_regulator_event_6;
-+	wm8962->disable_nb[7].notifier_call = wm8962_regulator_event_7;
-+
-+	/* This should really be moved into the regulator core */
-+	for (i = 0; i < ARRAY_SIZE(wm8962->supplies); i++) {
-+		ret = devm_regulator_register_notifier(wm8962->supplies[i].consumer,
-+						       &wm8962->disable_nb[i]);
-+		if (ret != 0) {
-+			dev_err(&i2c->dev,
-+				"Failed to register regulator notifier: %d\n",
-+				ret);
-+			goto err_enable;
-+		}
-+	}
-+
- 	ret = wm8962_reset(wm8962);
- 	if (ret < 0) {
- 		dev_err(&i2c->dev, "Failed to issue reset\n");
+@@ -463,6 +490,7 @@ struct cs35l41_prop_model {
+ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
+ 	{ "CLSA0100", NULL, lenovo_legion_no_acpi },
+ 	{ "CLSA0101", NULL, lenovo_legion_no_acpi },
++	{ "CLSA0102", NULL, lenovo_yoga_slim7_carbon_no_acpi },
+ 	{ "CSC3551", "10251826", generic_dsd_config },
+ 	{ "CSC3551", "1025182C", generic_dsd_config },
+ 	{ "CSC3551", "10251844", generic_dsd_config },
 -- 
 2.53.0
 
