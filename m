@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4621D607104F
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659286135D2E
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=KSpihjxU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h407QMNt
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=K7TBZH9q;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nes8dT0b
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 259D16035A;
-	Mon, 21 Dec 2026 18:36:40 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 259D16035A
+	by alsa0.perex.cz (Postfix) with ESMTPS id 5E021603E3;
+	Mon, 21 Dec 2026 18:37:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 5E021603E3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874610;
-	bh=jst5gOkprI8c1ia299XZVWnVzfpsjr72dtomGB9xyRc=;
+	s=default; t=1797874632;
+	bh=fJgblRvHTroFtJ+l+/F/gx2P0V4S1L180qaumJoqIoY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=KSpihjxUgiD48poIw2NDoNU8fyApzX/bDe1g2YCkz1/DweXUU8cLFNB8xDpBB6cLY
-	 hgeUqnoBIrri8n57uA1kM4XtTpzRqy5YGNcTSMt+aKSkZcpLCs9OrwZyWqs8+1H5Bb
-	 WRBT+lB1z/LWjXF8JjVp8bWyD+0kKbYihxsRHR08=
+	b=K7TBZH9qlHtayWTInC0H5A/gUlqY34kMLOTxLiabif7PUV6owJaA+Y17ODVOdX/0z
+	 En7E+0NBEI0PIirsmXRpLvwSrDgWgYiPeDcsOj0kKJY/l2QXk4Adzs70zKNinm6XZh
+	 5ewcOyVAXCdjjvWgGm8E7olAoZRK0sj4fwNIwFMA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 44592F80807; Mon, 21 Dec 2026 18:29:49 +0100 (CET)
+	id 19B0EF80CAB; Mon, 21 Dec 2026 18:30:03 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 17B4CF806BC;
-	Mon, 21 Dec 2026 18:29:49 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id C69C3F898C9;
+	Mon, 21 Dec 2026 18:30:03 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id AD601F80674; Mon, 21 Dec 2026 18:29:43 +0100 (CET)
+	id 4AAC1F806D5; Mon, 21 Dec 2026 18:29:58 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,87 +38,81 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874179;
-	b=ppG1qgPt4joynf/LLJFW5rtBR9J9oAB8pKm4AtoflJY9T+BhvdtFBOAdt0OsVuMPugTa
-	 hTYHbRmRMPUibdOmXka1qrNLDsgi+jbGkwsJmn4FBTjmsbUaqBpV+NgRZr07zX29uc1SE
-	 /7fX/QdgwcssKkNa3pAfBoQRG9aAcwB/9UIqctpBzFh6cswN9Ig8EE5nlnw0L50JreKjj
-	 cIUewhwSWXENjYCa0UkKw41dig+lLp36GRgCBytIS6zUudR7gLSzgqR85G0YB4smd2+I6
-	 xk0juC5WeDY9Bez/WFHV5NCypN8PIWLwefiKOh7/mxcf6wWnZOi/8YLv/CvMdrHLHeQ==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874196;
+	b=CEzwlAxCdRewgafi/qtgGs/G1mJSkmp8XKrpOtyrLhCWWVxoOI2fHFBMLN3oMUJe10z6
+	 ij6V7jZ4EC1B2T+8gHjT9Xta1/yJx9r6wlx9eWB3PWYwTa3ISUZisDZ54VS+1KM6Og7Ql
+	 1CceS+DUGO88XhdSwwM3kRFZPOg9ICkx0lZkSPRB6jMhVChmYPxnnNfLLCkvsF5Isxrf3
+	 1jNIN+U7oVjqg/YN6vmTLdioSNjHNCHVRlB/AM/05pQoVFQJMx/GVX526xR9QMk4pWwrX
+	 t/H4QuSUyXy8TuI1Cc8gCoNZHg3X6FAr/cH2TTuKxumStV/lps5ygB59L1ZifZ0TBJA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874179;
+	c=relaxed/simple; t=1797874196;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=jst5gOkprI8c1ia299XZVWnVzfpsjr72dtomGB9xyRc=;
-	b=RCTBtxnFN01frDRrmf9CAOOzXajN4er8pc/lv8bEbAHCUzh3OyQo6k0ZNM+aC6Q4Ep14
-	 /pEvMAJ9q9rQup++xgq8PzcXL7LBRIh/BFXmnvnUKUXQMjptQg6y5NtMIYmmX6qMY70AW
-	 n70aymmVhIwSf5mlU1UiQJnUfCP2F9dcOEcj80Yhy1fYeE9CSFL62das/I0F3S3ob5j+Y
-	 UogHKUjIlLnOa1rziZcYn85UxyNtmN32E7ZCUjWMMFkX+jdYKsOlrOgs1ZnGzaagvDwGa
-	 Yvs11BOvoEwI+zzPihPKbxarb/D3+SQbrJGKELwGFLnA9g5cTEyjA2aGp+tZYAMPbjA==
+	bh=fJgblRvHTroFtJ+l+/F/gx2P0V4S1L180qaumJoqIoY=;
+	b=GNuLPUvSO8RgcbCxl3qnQdCTYBIEUVTr+LCEQQVHJmM/UZZK1og49/zJcdJD/oWwRqu3
+	 JXX8jOqv6El/9iQtyh8WuyLdByyfmxuJQKRUjdNeZQP6vNpNv12wSK93xQ4Uq2gg11U20
+	 R2jamQKJJQq5Qpzvd+ASr4fLwHgX8alYoL/PMrU0gw7zWGlcdSZNa01OatS1r+WWcDtVt
+	 h8GDaYN294rsswH6xZ6xZ1+X0hY/MDAKSXCcjCTRa617rVC5op443tHD4dEWfo4O06mu+
+	 RuzfSykX053JCNc0oRR6vp7yPq1Y9/EeOkCLGc90bqbMtUYG5wlI0iT77Eo0SU3xNFA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=h407QMNt;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=Nes8dT0b;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 1300EF80656;
-	Mon, 21 Dec 2026 18:29:37 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1300EF80656
+	by alsa1.perex.cz (Postfix) with ESMTPS id 7CDFDF806B8
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:29:55 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7CDFDF806B8
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=h407QMNt
+ header.s=k20260515 header.b=Nes8dT0b
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AA41743418;
-	Mon, 21 Dec 2026 17:29:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2C01F000D9;
-	Mon, 21 Dec 2026 17:29:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8453462476;
+	Mon, 21 Dec 2026 17:29:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D726F1F000DD;
+	Mon, 21 Dec 2026 17:29:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874175;
-	bh=tKKFn21k1R9kPg8BP0epKFsA0sBesU3A44vC4N7NcdM=;
+	s=k20260515; t=1797874194;
+	bh=WVFlA9sUEgn4r1JMYGhV742cTFY/DUfOxvztchrZXRM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h407QMNtDIyTTvhOg9KEZB0tDarbgtVDPrSwjzRqKG2EMojlTYTu7M2DxrJPNCnb7
-	 PBe0Oo9c1UV1gqKWAD8F05fsn7T2J7W4XDiHHMU/orFCvDPcJKLqdUza0RD0FRhQU5
-	 xC0BuLXFYw9HBo/SwwFU6yBdSr7URYSJoiLD2Ftr6vauSzdYwIZlxNW3JCGxF6dssh
-	 a/KmCFHlkTvMDe3u8fJRD980Re4RMP4v7V+SEXh4IeudHvS/1Hhjn0w0Beil5eyKGh
-	 sgdYip/E/q1Igy/HrmOZkqOxzpstlbvI9exusi5GLMtovWtUTjp0tqI3RrsoCxM5kE
-	 5WU33APv8Webw==
+	b=Nes8dT0biDEbm8uY82nsmwVsJIBh42su9RQQmo+YOcow7gkrxv74McmqScJDE1GZO
+	 AMNdmZjGunD8Y+IqWU+64qVgFa1+4OtYK506fbVbiUuOEj4/UYTprttueeF9d5t+TX
+	 styUMSsz/fiy1g57Qs3uh3d16R0M9cePTTawXX2lbbtdxE1H+woaSch8e5zDig6o+F
+	 JB2Jgxb8L5DQ6Ue1YaVYn4XCqP6hQP9X0EFD9XlOXgYQ1UHWtBHJMnF6oLF9V1a11C
+	 tVOcFTCOMwiO34Bjp2BPNYZohR5zc3hiXXE872FqX5QwSC2Q5FgKT6b/x80mybvyzE
+	 5frbly5ix906w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefanghetu9@gmail.com>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Liam Girdwood <liam.r.girdwood@intel.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	lgirdwood@gmail.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
+	vkoul@kernel.org,
 	perex@perex.cz,
 	tiwai@suse.com,
-	shawnguo@kernel.org,
-	sound-open-firmware@alsa-project.org,
 	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: SOF: imx8: check imx_sc_pm_cpu_start()
- return value
-Date: Mon, 21 Dec 2026 11:57:15 -0500
-Message-ID: <20261221171316.1184659-520-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: compress: pin card module while stream
+ is open
+Date: Mon, 21 Dec 2026 11:57:25 -0500
+Message-ID: <20261221171316.1184659-530-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: WQ3YDTY5WL2SX65I4LMKG2GVM5WKWAFM
-X-Message-ID-Hash: WQ3YDTY5WL2SX65I4LMKG2GVM5WKWAFM
+Message-ID-Hash: SUC7AL23KLMECX47WUPDSCTVT5YJJ4AS
+X-Message-ID-Hash: SUC7AL23KLMECX47WUPDSCTVT5YJJ4AS
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -130,7 +124,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WQ3YDTY5WL2SX65I4LMKG2GVM5WKWAFM/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/SUC7AL23KLMECX47WUPDSCTVT5YJJ4AS/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -138,386 +132,391 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Ștefan Ghețu <stefanghetu9@gmail.com>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 88be49b2f8482a438068243e36b50debc56c4d4a ]
+[ Upstream commit 59b7978580c70aa0934e9b1968f77e9f876cd658 ]
 
-imx8_run(), imx8x_run() and imx8_shutdown() check the return value of
-every imx_sc_misc_set_control() call but ignore the one from
-imx_sc_pm_cpu_start(), which propagates errors from imx_scu_call_rpc()
-and can fail with -ETIMEDOUT, -EINVAL or -EPERM.
+Take a module reference in snd_compr_open() and release it in
+snd_compr_free(). This pins the card driver module for the
+lifetime of an open compress stream and prevents card removal
+while the stream file is still in use.
 
-Reporting success after a failed start leaves the caller loading
-firmware onto a core that is not running, and a failed shutdown is
-similarly hidden from imx_chip_core_shutdown() callers, which do act on
-the return value.
+Adjust the open() cleanup paths to drop the added module
+reference only when it was acquired, and keep release ordering
+safe by dropping the module reference before freeing stream
+data.
 
-Propagate the error, matching imx95_core_shutdown() in imx9.c.
-
-Signed-off-by: Ștefan Ghețu <stefanghetu9@gmail.com>
-Link: https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Reviewed-by: Liam Girdwood <liam.r.girdwood@intel.com>
+Reviewed-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261007084955.1256-2-peter.ujfalusi@linux.intel.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The ignored `imx_sc_pm_cpu_start()` result is a real bug in this 7.3.6
-tree. On i.MX8 and i.MX8X, a failed DSP stall is reported as success, so
-suspend continues and the stall that protects the firmware image is
-skipped.
+**Backport `59b7978580c7` to the checked-out v7.3.6 tree.** An open ALSA
+compress file can outlive the card driver module whose callbacks it
+still uses. The patch closes that lifetime gap, applies cleanly, and
+compiles against this checkout. Its protection covers ordinary module
+unload. Device disconnect while the module stays loaded is a separate
+issue addressed by later patches in the series.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [ASoC: SOF: imx8] [check] [propagate
-`imx_sc_pm_cpu_start()` failures from `imx8_run()`, `imx8x_run()`, and
-`imx8_shutdown()`].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: compress`. Action `pin`. Keep the card
+driver module loaded for the lifetime of an open compressed stream. |
+| 1.2 Tags | `Signed-off-by` Peter Ujfalusi
+`<peter.ujfalusi@linux.intel.com>` and Mark Brown
+`<broonie@kernel.org>`. `Reviewed-by` Liam Girdwood
+`<liam.r.girdwood@intel.com>` and Takashi Iwai `<tiwai@suse.de>`. The
+message has one `Link` and no `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or `Cc` trailer. [Linked submission](https://patch.msgid.lin
+k/20261007084955.1256-2-peter.ujfalusi@linux.intel.com) |
+| 1.3 Body | The author identifies a missing module reference, describes
+its acquisition and release, and explains the error-path changes. The
+message gives no affected version, observed crash, stack trace, or
+reproduction report. |
+| 1.4 Hidden fix | This is an explicit lifetime fix. The cleanup changes
+ensure each failed open drops exactly the references it acquired. |
 
-**Step 1.2.** Record: Tags present are `Signed-off-by: Ștefan Ghețu
-<stefanghetu9@gmail.com>`, `Link: https://patch.msgid.link/2026090217551
-7.209406-1-stefanghetu9@gmail.com`, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. There is no `Fixes:`, `Reported-by:`, `Tested-
-by:`, `Reviewed-by:`, `Acked-by:`, or `Cc: stable`. Upstream object
-`88be49b2f848` matches that message. Absence of a stable tag is expected
-for this review.
+### Phase 2 — Diff analysis
 
-**Step 1.3.** Record: The three helpers already check every
-`imx_sc_misc_set_control()` call and ignore `imx_sc_pm_cpu_start()`,
-which returns errors from `imx_scu_call_rpc()`. The stated failures are
-`-ETIMEDOUT`, `-EINVAL`, and `-EPERM`. A failed start is reported as
-success; a failed shutdown is hidden from `imx_chip_core_shutdown()`
-callers that already use the return value. The patch propagates the
-error, as `imx95_core_shutdown()` does. No stack trace, reproducer, or
-version range is given.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/core/compress_offload.c`, with **18
+insertions and 10 deletions** across `snd_compr_open()` and
+`snd_compr_free()`. |
+| 2.2 Before and after | **Open initialization** sets `data` and
+`runtime` to `NULL` and `ret` to zero so partial allocation can use one
+cleanup path. **After minor lookup**, open takes `compr->card->module`.
+If that fails, it drops the lookup reference and returns `-EFAULT`.
+Wrong direction, either allocation failure, and driver-open failure all
+release the acquired module reference. Successful open retains it.
+**Final release** drops it after work cancellation, any STOP callback,
+task cleanup, the driver’s `free` callback, and buffer cleanup, while
+the stream data is still available. |
+| 2.3 Mechanism | `snd_lookup_minor_data()` takes a device reference on
+`card_dev`. The local open path drops it before returning. Separately,
+the compress file operations name the compress core as their owner.
+Neither supplies the missing open-to-close reference on the card driver.
+[Minor lookup](/home/sasha/linux-cve/sound/core/sound.c:99) · [Compress
+file operations](/home/sasha/linux-
+cve/sound/core/compress_offload.c:1417) |
+| 2.4 Quality | The get/put balance is correct on every changed exit.
+Existing direction and allocation errors retain their return values. The
+new `-EFAULT` applies when the module reference cannot be obtained. The
+patch adds no lock, changes no structure layout, and leaves stream I/O
+untouched. |
 
-The `-EPERM` claim does not match this tree. `imx_sc_to_linux_errno()`
-maps `IMX_SC_ERR_NOACCESS` and `IMX_SC_ERR_LOCKED` to `-EACCES`.
-Verified failures are `-ETIMEDOUT` (RPC wait), `-EINVAL` (bad arguments
-or SCU version/config/parm), and the rest of that map (`-EACCES`,
-`-EIO`, `-EBUSY`, and others).
+### Phase 3 — Git history
 
-The “loading firmware onto a core that is not running” sentence does not
-match this tree’s order. `sof_probe_continue()` and
-`snd_sof_boot_dsp_firmware()` call `snd_sof_load_firmware()` before
-`snd_sof_run_firmware()`.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `b21c60a4edd22` introduced compress open, saved the driver
+operations, and invoked the driver’s `free` callback without a module
+pin. It first appeared in **v3.3**, verified against the v3.2 and v3.3
+tags. It is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
+Inspection of `b21c60a4edd22` confirms the omission in the original
+code. Later commit `a0830dbd4e42b` added the temporary card-instance
+reference and its open-time release. |
+| 3.3 Related history | Recent local changes cover `SET_PARAMS` buffer
+cleanup, gapless buffer geometry, metadata state, and accelerator task
+state. Upstream `fd7f98db9c285` subsequently registers open files with
+the card, and `b04c9229ee31b` stops active streams on disconnect. Both
+follow this candidate. |
+| 3.4 Author | Peter Ujfalusi is a listed SOF maintainer and a repeat
+contributor to the compress core. His local history includes the
+`SET_PARAMS` buffer-leak fix and compress state checks. Vinod Koul is
+the listed compressed-audio maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25631) |
+| 3.5 Dependencies | The candidate uses existing module APIs and fields
+already present in v7.3.6. It implements module pinning independently of
+the later disconnect changes. The clean application and object builds
+confirm this at source and compile time. |
 
-**Step 1.4.** Record: This is an explicit error-propagation fix, not a
-cleanup disguised as one.
+### Phase 4 — Mailing-list investigation
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched **v5 01/28** by patch
+ID. Archived messages establish v1 through v5. V2–v5 have the committed
+patch ID. V1 has the same added and removed code, with older allocator
+calls in the surrounding context. V5 was the latest matching submission
+found. [Original review thread](https://lore.kernel.org/linux-
+sound/20261007084955.1256-2-peter.ujfalusi@linux.intel.com/) |
+| 4.2 Review | `b4 dig -w` confirms the submission included Vinod Koul,
+Jaroslav Kysela, Takashi Iwai, Liam Girdwood, Mark Brown, and `linux-
+sound`. Iwai reviewed the pin and separately suggested card-file
+registration to guard operations after disconnect. The author agreed. No
+NAK of the pin appeared in the retrieved replies. [Iwai’s
+review](https://lore.kernel.org/linux-sound/87a4px78vb.wl-
+tiwai@suse.de/) |
+| 4.3 Report and testing | The linked message is a patch submission. No
+individual crash report or affected-user count was identified. The v5
+cover reports compressed playback testing on Arrow Lake with IPC4 and
+IPC3 testing by NXP. It does not document a dedicated module-unload
+test. [Series test report](https://lore.kernel.org/linux-
+sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/) |
+| 4.4 Series | The broader series adds SOF IPC4 compressed audio. Patch
+1 corrects an existing ALSA core path. Patch 2 registers files with the
+card for disconnect handling. Patch 3 stops active streams and wakes
+waiters on disconnect. The new SOF feature is unnecessary for patch 1.
+[Series and patch order](https://lore.kernel.org/linux-
+sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/) |
+| 4.5 Stable discussion | No stable nomination or objection appeared in
+the retrieved patch discussion. Direct stable-inbox searches returned
+access or server errors. An archive-wide subject search found the
+submissions and replies on `linux-sound`. An exhaustive stable-list
+result remains unverified and carries no weight in the verdict. |
 
-**Step 2.1.** Record: `sound/soc/sof/imx/imx8.c`, +19/−6. Functions
-modified: `imx8_shutdown()`, `imx8x_run()`, `imx8_run()`. Single-file,
-three identical checks. `imx8m_run()` and `imx8ulp_run()` are untouched;
-they do not call this API.
+### Phase 5 — Code semantics
 
-**Step 2.2.** Record:
-- `imx8_shutdown()`: called `imx_sc_pm_cpu_start(..., false, ...)` and
-  always returned 0. Now returns the negative error after
-  `dev_err("Error stalling DSP core %d")`.
-- `imx8x_run()` and `imx8_run()`: same change on the `enable=true` call,
-  message `"Error starting DSP %d"`. Success still returns 0.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The candidate modifies `snd_compr_open()` and
+`snd_compr_free()`. |
+| 5.2 Callers | `snd_compress_dev_register()` registers
+`snd_compr_file_ops`. ALSA’s `snd_open()` dispatches the file’s `.open`
+to `snd_compr_open()`. VFS final file release dispatches `.release` to
+`snd_compr_free()`. These are file-lifetime paths. [ALSA
+dispatch](/home/sasha/linux-cve/sound/core/sound.c:143) · [VFS
+release](/home/sasha/linux-cve/fs/file_table.c:512) |
+| 5.3 Callees | Open looks up the minor, allocates stream state, and
+calls `compr->ops->open()` under `compr->lock`. Release synchronizes
+delayed work and calls the saved driver operations, including
+`ops->free()` on every final release. [Local open and
+release](/home/sasha/linux-cve/sound/core/compress_offload.c:75) |
+| 5.4 Reachability | The local Freescale ASRC M2M driver provides a
+concrete example. It creates its card with `THIS_MODULE`, installs its
+own compress operations, and registers the device. Its registered
+`.free` callback resides in that driver. An open file therefore has a
+real driver-code dependency through final release. [ASRC
+registration](/home/sasha/linux-cve/sound/soc/fsl/fsl_asrc_m2m.c:684) ·
+[Driver operations](/home/sasha/linux-
+cve/sound/soc/fsl/fsl_asrc_m2m.c:627) |
+| 5.5 Sibling implementations | PCM, control, rawmidi, and hwdep already
+acquire card-module references. PCM also illustrates the separate
+lifetimes explicitly by both registering the file with the card and
+acquiring the module. [PCM open](/home/sasha/linux-
+cve/sound/core/pcm_native.c:2903) · [Control open](/home/sasha/linux-
+cve/sound/core/control.c:68) |
 
-**Step 2.3.** Record: [logic / ignored-error] The SCU start/stall result
-was discarded. Callers that already branch on `< 0` never saw a stall or
-start failure. The new checks match the `imx_sc_misc_set_control()`
-checks in the same functions. `imx_sc_pm_cpu_start()` returns
-`imx_scu_call_rpc()`, which returns 0 or a negative errno, so `ret < 0`
-is the right test.
+### Phase 6 — Local-tree applicability
 
-**Step 2.4.** Record: Obviously correct and limited to the failure path.
-No new lock, API, or structure change. Regression risk is low: the
-success path is unchanged; system suspend now fails instead of
-continuing after a failed stall.
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. Local open saves `compr->ops` and
+drops the lookup reference. Local release still calls
+`data->stream.ops->free()` without a card-module pin.
+[Open](/home/sasha/linux-cve/sound/core/compress_offload.c:118) ·
+[Release](/home/sasha/linux-cve/sound/core/compress_offload.c:164) |
+| 6.2 Backport difficulty | **Clean apply.** Both worktree and index
+`git apply --check` passed. A patched copy of the local source compiled
+as an x86-64 kernel object with the accelerator code disabled and
+enabled. No source adjustment was needed. |
+| 6.3 Equivalent fix | The local function bodies and path-limited
+history show no equivalent module pin. The recent compress fixes change
+other paths. |
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Step 3.1.** Record: `imx8_run()` / `imx8x_run()` ignoring the return
-value come from `acfa52027bb64b` (2020-02-11, i.MX8QM ops) and
-`202acc565a1f05` (2019-08-22, original i.MX8 SOF support), with the call
-updated by `645753d01356f` (2025-02-07, common chip interface).
-`imx8_shutdown()` was added by `b081d8564e4a3` (2025-06-16) and has
-ignored the return since then. That shutdown commit is in this tree. Its
-message says an unstalled i.MX8QM/QXP DSP can modify the firmware image
-while it is being loaded, and the stall during suspend exists to prevent
-that.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, ALSA compressed-offload core. The
+changed functions are shared by registered compress devices. Kbuild
+gates the implementation on `CONFIG_SND_COMPRESS_OFFLOAD`.
+[Kbuild](/home/sasha/linux-cve/sound/core/Makefile:57) |
+| 7.2 Activity | The last 20 local `sound/core` commits include PCM,
+rawmidi, timer, and jack lifetime fixes. The compress file also has
+recent fixes, while blame dates this specific omission to its
+introduction. |
 
-**Step 3.2.** Record: No `Fixes:` tag. The ignored start return dates to
-the original driver; the ignored stall return dates to `b081d8564e4a3`,
-which is an ancestor of HEAD.
+### Phase 8 — Impact and risk
 
-**Step 3.3.** Record: Recent `imx8.c` history in this tree includes the
-shutdown op, reset-controller conversion, and the imx8/imx8m/imx8ulp
-merge. Not a numbered series. Upstream commit `a95505795efe9` (“remove
-unused regmap field from imx8m_chip_data”) sits before `88be49b2f848`
-and is not in HEAD. `git diff HEAD 88be49b2f848^ --
-sound/soc/sof/imx/imx8.c` is only that unused `struct regmap *regmap`
-line. The field has no readers in this file. It is not a functional
-prerequisite.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of compress devices backed by unloadable card
+drivers. The local Freescale ASRC driver is a tristate example that
+selects compress support. [ASRC configuration](/home/sasha/linux-
+cve/sound/soc/fsl/Kconfig:6) |
+| 8.2 Trigger | A compress file remains open when ordinary card-module
+unload would otherwise succeed. A user with device access can hold the
+file open. Module removal requires `CAP_SYS_MODULE`. The exposure lasts
+for the file’s lifetime and does not require two instructions to race.
+Trigger frequency is unverified. [Module removal
+checks](/home/sasha/linux-cve/kernel/module/main.c:804) |
+| 8.3 Severity | **HIGH.** The file retains callable driver operations
+after successful open. If their owning module unloads, later use can
+reach unavailable driver code and cause a kernel fault. This consequence
+follows from the local callback and unload paths. No particular crash or
+security exploit was verified. |
+| 8.4 Trade-off | High benefit for affected configurations, low
+regression risk. One reference per successful open makes ordinary unload
+refuse a busy module. The principal limitation is independent device
+unbind or disconnect, which can occur while a module remains loaded.
+[Module stop logic](/home/sasha/linux-cve/kernel/module/main.c:772) ·
+[Disconnect review](https://lore.kernel.org/linux-sound/87a4px78vb.wl-
+tiwai@suse.de/) |
 
-**Step 3.4.** Record: Ștefan Ghețu is a SOF i.MX contributor. This tree
-already contains his later fix `7e79f0a2da50e` (“Prevent stack OOB read
-in DSP panic dump”). Daniel Baluta is the NXP SOF maintainer and was on
-the original recipients; he did not send a public reply on this patch.
-Mark Brown, the ASoC maintainer, applied it.
+### Phase 9 — Synthesis
 
-**Step 3.5.** Record: No dependency on another functional commit. `git
-apply --check` of `88be49b2f848` against this tree succeeded (three
-hunks, offset 1). Standalone.
+**9.1 Record:** The local tree contains the missing reference and a
+driver that depends on it. The fix balances acquisition and release,
+follows established ALSA practice, received subsystem review, applies
+directly, and builds. The narrower trigger and separate disconnect issue
+limit its coverage. A dedicated unload test, an observed crash, incident
+frequency, and exhaustive stable-list history remain unverified.
 
-## Phase 4: Mailing list
+**9.2 Record:** Assessment against the requested stable criteria. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
-**Step 4.1.** Record: `b4 dig -c 88be49b2f848` found one revision, v1,
-at
-https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
-(2026-09-02). The thread has two messages: the patch, and Mark Brown
-applying it to `broonie/sound.git for-7.4` as `88be49b2f848`
-(2026-09-07). No NAK, no change request, no stable nomination.
-lore.kernel.org itself returned 403 to direct fetch; the mbox from `b4
-dig -m` is the discussion.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Balanced paths, two reviewer
+endorsements, reported series testing, and two local object builds.
+Dedicated unload testing remains unverified. |
+| Fixes a real user-affecting bug | PASS | A registered compress file
+can retain driver callbacks without holding the owning card module. |
+| Important issue | PASS | A stale driver callback can fault in kernel
+context. |
+| Small and contained | PASS | One file, two functions, +18/−10. The
+default-context diff is 78 lines including headers. |
+| No new feature or API | PASS | Uses existing module-reference APIs
+within open and release. |
+| Applies to the local tree | PASS | Patch checks and compilation
+succeeded against v7.3.6. |
 
-**Step 4.2.** Record: Original recipients include the SOF maintainers
-(Liam Girdwood, Peter Ujfalusi, Bard Liao, Daniel Baluta), reviewers Kai
-Vehmanen and Pierre-Louis Bossart, Mark Brown, and the `sound-open-
-firmware`, `linux-sound`, and `linux-kernel` lists.
+**9.3 Record:** No exception category is needed. This is a driver-module
+lifetime correction.
 
-**Step 4.3.** Record: No `Reported-by` and no bug-tracker link. This was
-found by reading the driver, not from a user or syzbot report.
+**9.4 Record:** The ordinary-unload defect is independently sufficient
+to warrant the backport to this checkout.
 
-**Step 4.4.** Record: Single patch, not part of a multi-patch functional
-series. The regmap-field removal is a separate cleanup and is not
-required here.
+### Verification
 
-**Step 4.5.** Record: No stable-list discussion found. The maintainer
-queued it for 7.4 rather than a 7.3 fix branch. `git merge-base --is-
-ancestor 88be49b2f848 HEAD` is false, so 7.3.6 does not contain it.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: `imx8_shutdown`, `imx8_run`, `imx8x_run`.
-
-**Step 5.2.** Record:
-- `imx8_chip_ops` uses `imx8_run` / `imx8_shutdown`. `imx8x_chip_ops`
-  uses `imx8x_run` / `imx8_shutdown`. i.MX8M and i.MX8ULP use other ops.
-- `imx_chip_core_kick()` is `sof_imx_ops.run`, invoked by
-  `snd_sof_dsp_run()` from `snd_sof_run_firmware()`. That runs from
-  `sof_probe_continue()` and from `snd_sof_boot_dsp_firmware()` on
-  resume.
-- `imx_chip_core_shutdown()` is called from `imx_common_suspend()`
-  (system and runtime suspend) and from `imx_remove()`.
-
-**Step 5.3.** Record: Both paths call `imx_sc_pm_cpu_start()` →
-`imx_scu_call_rpc()` (mailbox RPC, completion timeout). The run helpers
-also call `imx_sc_misc_set_control()` first and already abort on those
-errors.
-
-**Step 5.4.** Record: Reachable on DSP probe/boot and on suspend/remove
-for `fsl,imx8qm-dsp` and `fsl,imx8qxp-dsp`. Not a direct unprivileged
-syscall. If the SCU call fails, every boot or suspend of that DSP hits
-it. `snd_sof_run_firmware()` treats `run()` `< 0` as immediate failure.
-A return of 0 is treated as success and then waits `sdev->boot_timeout`
-(`TIMEOUT_DEFAULT_BOOT_MS` is 2000) before returning `-EIO`. A failed
-start is therefore a false success followed by a boot timeout, not a
-completed boot. A failed shutdown returned as 0 makes
-`imx_common_suspend()` free the MU channels and disable clocks, and
-`imx_suspend()` does not abort. That skips the stall `b081d8564e4a3`
-added so the DSP cannot modify the image during the next load.
-
-**Step 5.5.** Record: `drivers/remoteproc/imx_dsp_rproc.c` already
-returns `imx_sc_pm_cpu_start()` from both start and stop.
-`imx95_core_shutdown()` returns its SCMI result directly. The SOF
-i.MX8/i.MX8X helpers are the inconsistent callers.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The three call sites
-still ignore the return value (`sound/soc/sof/imx/imx8.c` lines 50–53,
-92–95, 109–112). The bug is in this tree. The start-path half has been
-there since 2019/2020; the shutdown half since June 2025.
-
-**Step 6.2.** Record: Clean apply. `git apply --check` of `88be49b2f848`
-succeeded with a one-line offset. The only nearby upstream delta is the
-unused `regmap` member, and the hunks do not depend on deleting it.
-
-**Step 6.3.** Record: `git log --grep='imx_sc_pm_cpu_start' --
-sound/soc/sof/imx/` is empty. No other fix for this bug is in this tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: [ASoC SOF, i.MX8/i.MX8X DSP] [PERIPHERAL]. It
-matters for those SoCs’ audio DSP, not for every kernel user. i.MX8M and
-i.MX8ULP are unaffected.
-
-**Step 7.2.** Record: `sound/soc/sof/imx/` is active (common-ops merge,
-shutdown op, reset-controller conversion, panic-dump fix through 2026).
-The buggy calls are old relative to 7.3 and are not code that appeared
-after this branch.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Platform-specific. Boards using the i.MX8QM/QXP
-SOF DSP (`fsl,imx8qm-dsp`, `fsl,imx8qxp-dsp`).
-
-**Step 8.2.** Record: Trigger is `imx_sc_pm_cpu_start()` failing: SCU
-timeout, bad parameter, no access, no power, and the other
-`imx_scu_call_rpc()` errors. That is the error path, not every boot. It
-runs on DSP boot and on suspend/remove. A user who can suspend the
-system can hit the stall path; a failed RPC at probe needs no extra
-privilege.
-
-**Step 8.3.** Record: [wrong DSP power state treated as success] [HIGH].
-System suspend proceeds, clocks are gated, and IPC channels are freed
-after a stall that did not happen. The in-tree reason for that stall is
-to stop the DSP changing the firmware image during the following load. A
-failed start becomes a 2-second boot timeout and `-EIO` instead of the
-real errno. This is not, by itself, a host oops or a privilege
-escalation.
-
-**Step 8.4.** Record: Benefit is high for i.MX8/8X SOF users on the
-suspend/boot failure path, and none elsewhere. Risk is very low: about
-13 lines, failure path only, same pattern as the checks already in these
-functions, applies cleanly. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: the bug is present and longstanding; callers of
-shutdown already abort on error, so dropping the stall error defeats
-them; the stall exists to protect the firmware image; the fix is tiny,
-obvious, and applies cleanly; the ASoC maintainer applied it; sibling
-drivers already propagate this return value.
-
-Against: no user or syzbot report; the start-path wording in the commit
-message does not match load-then-run order; `-EPERM` is not what this
-tree returns; runtime suspend in `imx_runtime_suspend()` still logs a
-shutdown error and returns the power-state result, so only system
-suspend newly aborts; the failure is conditional on an SCU error.
-
-Unresolved: no public test report beyond the maintainer applying the
-patch. Direct lore fetch was 403; the thread contents come from `b4`.
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. The checks match the adjacent
-   code and the function’s documented negative errnos. Mark Brown
-   applied it. There is no separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Failed DSP start/stall on
-   i.MX8 and i.MX8X is reported as success.
-3. Important issue? PASS. A hidden stall failure lets suspend tear down
-   around a DSP that is still allowed to run, which is the firmware-
-   image corruption case `b081d8564e4a3` describes. Severity is high for
-   that path, not a universal crash.
-4. Small and contained? PASS. One file, +19/−6.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. `git apply --check` of `88be49b2f848`
-   succeeded on v7.3.6.
-
-**Step 9.3.** Record: No device-ID, quirk, DT, build, or documentation
-exception. It qualifies as a bug fix.
-
-**Step 9.4.** Backport it to this 7.3.6 tree. The success path does not
-change. On SCU failure, DSP start fails immediately with the real errno,
-and system suspend stops instead of continuing after a stall that did
-not occur.
-
-Verification:
-- [Phase 1] Parsed `88be49b2f848`: SOB Ștefan Ghețu and Mark Brown,
-  msgid link; no Fixes/Reported-by/Cc stable.
-- [Phase 1] `imx_sc_to_linux_errno()` in `drivers/firmware/imx/imx-
-  scu.c` maps permission errors to `-EACCES`, not `-EPERM`; timeout is
-  `-ETIMEDOUT` at line 244.
-- [Phase 2] Diff is three `ret < 0` returns in `imx8_shutdown`,
-  `imx8x_run`, `imx8_run` only.
-- [Phase 3] `git blame`: run-path ignore from 2019/2020
-  (`202acc565a1f05`, `acfa52027bb64b`); shutdown from `b081d8564e4a3`
-  (2025-06-16), whose message describes firmware-image modification if
-  the DSP is not stalled.
-- [Phase 3] `git diff HEAD 88be49b2f848^ -- sound/soc/sof/imx/imx8.c` is
-  only the unused `regmap` field. `a95505795efe9` is not in HEAD and is
-  not required.
-- [Phase 4] `b4 dig -c 88be49b2f848`: v1 only, https://patch.msgid.link/
-  20260902175517.209406-1-stefanghetu9@gmail.com
-- [Phase 4] `b4 dig -w`: SOF and ASoC maintainers, including Daniel
-  Baluta and Mark Brown, were addressed.
-- [Phase 4] Thread mbox: author plus Mark Brown “Applied to … for-7.4”.
-  No NAK and no stable nomination.
-- [Phase 5] `imx_chip_core_shutdown()` callers: `imx_common_suspend()`
-  (returns before clock gating on error) and `imx_remove()`.
-  `imx_suspend()` returns that error. `.run` goes through
-  `snd_sof_dsp_run()`; `ret >= 0` waits `boot_timeout` (default 2000
-  ms).
-- [Phase 5] remoteproc `imx_dsp_rproc_scu_api_start/stop` already return
-  this call’s result.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy calls still present.
-  `git merge-base --is-ancestor 88be49b2f848 HEAD` exit 1.
-- [Phase 6] `git apply --check` of `88be49b2f848` succeeded (offset 1).
-  Worktree file left unmodified.
-- [Phase 8] Failure mode: stall/start failure treated as success; system
-  suspend continues and the firmware-stall guarantee is skipped.
-  Severity HIGH on that path.
-- UNVERIFIED: No user report that an SCU failure has corrupted a
-  firmware image in the field. The consequence is the one documented by
-  `b081d8564e4a3` plus the caller logic in this tree.
+- **Phase 1.** Matched the subject and both supplied blob IDs to
+  `59b7978580c7`. Read the full commit body and trailers with `git
+  show`.
+- **Phase 2.** Inspected the complete diff, `--numstat`, both local
+  function bodies, and each return path. `git diff --check` passed.
+- **Phase 3.** Blamed lines 75–169, inspected `b21c60a4edd22` and
+  `a0830dbd4e42b`, and checked release ancestry with `git merge-base
+  --is-ancestor`. Reviewed path-limited file, author, and function
+  history plus both follow-up diffs.
+- **Phase 4.** `b4 dig -c` succeeded on retry after an initial timeout.
+  `b4 dig -w` returned the recipients. `b4 dig -a` timed out, so I
+  compared the five archived submissions and their patch IDs directly.
+  Read the v1 and v5 thread mailboxes, Iwai’s reply, the author’s
+  response, and the cover’s testing notes. Browser and stable-inbox
+  requests encountered access errors. Archive-wide search recovered the
+  sound-list discussion.
+- **Phase 5.** Semcode was unavailable. Traced registration, file-
+  operation dispatch, final release, ASRC callbacks, card-device
+  references, and sibling ALSA module pins in local source.
+- **Phase 6.** Verified the tag, Makefile version, affected source, and
+  absence of an equivalent fix. Ran worktree and index patch checks.
+  Compiled the patched object twice in a temporary directory. The
+  checkout’s source file remained unchanged.
+- **Phase 7.** Read `MAINTAINERS`, Kconfig, Kbuild, and the 20 most
+  recent local `sound/core` commits.
+- **Phase 8.** Inspected module acquisition, release, ordinary unload
+  refusal, capability checks, and the driver’s callback registration.
+  Severity is a code-based assessment. Hardware unload behavior was not
+  exercised locally.
+- **Phase 9.** Compared those findings with the checkout’s stable rules.
+  The recommendation rests on the verified lifetime defect and local
+  applicability.
 
 **YES**
 
- sound/soc/sof/imx/imx8.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ sound/core/compress_offload.c | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/sound/soc/sof/imx/imx8.c b/sound/soc/sof/imx/imx8.c
-index 7e9eab2e30347..f2ce65e6d0350 100644
---- a/sound/soc/sof/imx/imx8.c
-+++ b/sound/soc/sof/imx/imx8.c
-@@ -42,13 +42,18 @@ struct imx8m_chip_data {
- 
- static int imx8_shutdown(struct snd_sof_dev *sdev)
+diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
+index 20eb4e95c2006..54f143f9496ea 100644
+--- a/sound/core/compress_offload.c
++++ b/sound/core/compress_offload.c
+@@ -75,11 +75,11 @@ static inline void snd_compr_task_free_all(struct snd_compr_stream *stream) { }
+ static int snd_compr_open(struct inode *inode, struct file *f)
  {
-+	int ret;
- 	/*
- 	 * Force the DSP to stall. After the firmware image is loaded,
- 	 * the stall will be removed during run() by a matching
- 	 * imx_sc_pm_cpu_start() call.
- 	 */
--	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
--			    RESET_VECTOR_VADDR);
-+	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
-+				  RESET_VECTOR_VADDR);
-+	if (ret < 0) {
-+		dev_err(sdev->dev, "Error stalling DSP core %d\n", ret);
-+		return ret;
-+	}
+ 	struct snd_compr *compr;
+-	struct snd_compr_file *data;
+-	struct snd_compr_runtime *runtime;
++	struct snd_compr_file *data = NULL;
++	struct snd_compr_runtime *runtime = NULL;
+ 	enum snd_compr_direction dirn;
+ 	int maj = imajor(inode);
+-	int ret;
++	int ret = 0;
  
- 	return 0;
- }
-@@ -89,8 +94,12 @@ static int imx8x_run(struct snd_sof_dev *sdev)
- 		return ret;
+ 	if ((f->f_flags & O_ACCMODE) == O_WRONLY)
+ 		dirn = SND_COMPRESS_PLAYBACK;
+@@ -101,16 +101,21 @@ static int snd_compr_open(struct inode *inode, struct file *f)
+ 		return -ENODEV;
  	}
  
--	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
--			    RESET_VECTOR_VADDR);
-+	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
-+				  RESET_VECTOR_VADDR);
-+	if (ret < 0) {
-+		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
-+		return ret;
++	if (!try_module_get(compr->card->module)) {
++		snd_card_unref(compr->card);
++		return -EFAULT;
 +	}
- 
- 	return 0;
- }
-@@ -106,8 +115,12 @@ static int imx8_run(struct snd_sof_dev *sdev)
- 		return ret;
++
+ 	if (dirn != compr->direction) {
+ 		pr_err("this device doesn't support this direction\n");
+-		snd_card_unref(compr->card);
+-		return -EINVAL;
++		ret = -EINVAL;
++		goto __error;
  	}
  
--	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
--			    RESET_VECTOR_VADDR);
-+	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
-+				  RESET_VECTOR_VADDR);
-+	if (ret < 0) {
-+		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
-+		return ret;
-+	}
+ 	data = kzalloc_obj(*data);
+ 	if (!data) {
+-		snd_card_unref(compr->card);
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto __error;
+ 	}
  
+ 	INIT_DELAYED_WORK(&data->stream.error_work, error_delayed_work);
+@@ -121,9 +126,8 @@ static int snd_compr_open(struct inode *inode, struct file *f)
+ 	data->stream.device = compr;
+ 	runtime = kzalloc_obj(*runtime);
+ 	if (!runtime) {
+-		kfree(data);
+-		snd_card_unref(compr->card);
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto __error;
+ 	}
+ 	runtime->state = SNDRV_PCM_STATE_OPEN;
+ 	init_waitqueue_head(&runtime->sleep);
+@@ -134,9 +138,12 @@ static int snd_compr_open(struct inode *inode, struct file *f)
+ 	f->private_data = (void *)data;
+ 	scoped_guard(mutex, &compr->lock)
+ 		ret = compr->ops->open(&data->stream);
++
++__error:
+ 	if (ret) {
+ 		kfree(runtime);
+ 		kfree(data);
++		module_put(compr->card->module);
+ 	}
+ 	snd_card_unref(compr->card);
+ 	return ret;
+@@ -164,6 +171,7 @@ static int snd_compr_free(struct inode *inode, struct file *f)
+ 	data->stream.ops->free(&data->stream);
+ 	if (!data->stream.runtime->dma_buffer_p)
+ 		kfree(data->stream.runtime->buffer);
++	module_put(data->stream.device->card->module);
+ 	kfree(data->stream.runtime);
+ 	kfree(data);
  	return 0;
- }
 -- 
 2.53.0
 
