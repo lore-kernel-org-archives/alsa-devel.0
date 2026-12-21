@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2883D606B9A8
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EB0606CB69
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=sXmQaEf2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Laeh9d4O
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=sR0aQygI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1bl+0Xu
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 5C51D60306;
-	Mon, 21 Dec 2026 18:22:50 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 5C51D60306
+	by alsa0.perex.cz (Postfix) with ESMTPS id B93EC6031B;
+	Mon, 21 Dec 2026 18:23:12 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B93EC6031B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873780;
-	bh=aS+NGOF6E95CP8lM0CrpSc48TGeffHrVB0vMrg6y8GA=;
+	s=default; t=1797873802;
+	bh=V4vxccUlAS83TaPwlNJBvzZW4ZGqsx1suNAJO9LoxwY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=sXmQaEf2+m7jDyE6EPSRZJEoZZY7xqLDfoW7hzvgNw/PtnGuNlNEU0fk4h8HMricl
-	 8zGQEjNhwZFGZ13anmNz4ID9KlBHCQGKpo8sPR5VkVufzysC7vhISdbwnUVvSxFTAb
-	 P7An2BVIN5rVw29OGWJ6KNlNo3moMBHJsuKFIHPc=
+	b=sR0aQygIi1A2E+Jy6yeOw/RwWaq3DnYawIQbUOJ1bwzEKmdGlRRgK+2SBxjJvOo24
+	 aYTmJGRyKqWQ7XiqAXmvwQRlhEh7qKRQkYQhi51qSQ/OTItaPqWCIJ76BV6LLqQGGJ
+	 HLX0oS542tB3mbaNAS2IdgUpXTS2hrn7QeCg2EnI=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 6118FF806F5; Mon, 21 Dec 2026 18:20:39 +0100 (CET)
+	id E27B7F80845; Mon, 21 Dec 2026 18:20:54 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2B685F806F8;
-	Mon, 21 Dec 2026 18:20:39 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id AE8B5F80847;
+	Mon, 21 Dec 2026 18:20:54 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A6F6AF806B8; Mon, 21 Dec 2026 18:20:33 +0100 (CET)
+	id 1C4A1F806F9; Mon, 21 Dec 2026 18:20:50 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873631;
-	b=aIw48E00Qj4t5rnE20uYF4PzOB2CrZB+TNS8OE0IGwlSNXuecdO5DRy6lIUTpNsP8uDW
-	 yf4s/bYSsEPYXKT8VOkuSyR3djfoXmKIpV78QoGB34X6naxttiYyNFWjt8YNTw9aUdLyq
-	 BV/YE3zpilZiYrXQzwYuJitqj9xcBA2WtVbV5E7HlbnTauYIevCerxdomKQ2OSaYVF0aH
-	 4ULnuMn+Zq9qcjuLdVc/fsqY8EsanyUkmvnDBEx0R9kDQoZwokSVXIFTqiWVVjiSy1hvX
-	 GatbhvyPuWchJ4r7EJr/JY7wdo2Ol12Qy71+iM0tjoyUi8aOk/1N8c99bitqjW6KEtA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873648;
+	b=bt+g7T7iraMPHiOfPFA2SIfRXR8O3gaMX8OuaAgGSsQeV2Zq5gzEgum7o+nX4Uz9H9ld
+	 Edk7In8jfAk2hbpUmbOKq1niwrCq1ftyWTaOn5zh9kVzcsyw+IiZFKDH5ggf54JyPN1dT
+	 v9jblmtUnG3e4+k5p0tQmqgbiwLdEccUBn2Me7H/uZlKnxkyivi5PsK7F8Hpnb4f+xQEM
+	 mqbNEo7sRok7AxXCp0gElRhrKJKTrEC9SYsoo6z1PPNZR5kYGG57XvPK885zvnYUl0Bij
+	 rNUk81sVc9Nsc+/7LSrJIU7LO1bmHPAW9bD3IjAWN4fL0ms+sF03vRz1wss6HqBv9gg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873631;
+	c=relaxed/simple; t=1797873648;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=aS+NGOF6E95CP8lM0CrpSc48TGeffHrVB0vMrg6y8GA=;
-	b=Cdc/UxYa3+e4F3jfRFM5UypG9lJUQdhPgG7bkTSczoX96NfOCdTwkiwEtZsVoWJpEtpY
-	 10weOkhFAGawhQooAPr6EZGIl49mVEbStl40i7Das4dmyCfKYImAkiSj+a7wu9lt39r4V
-	 F5eN7ONHLvpiyWNeHVRqzqmk5V59j3swLesBU13dZgXsktOPIX607XEw6TMYyuZ+XPXgN
-	 dXPOMIT52ErB7vX4dRdbW45dilAwZ8hpeGNZxKsRvd7phCuNWeRP20mkvGjNidmt2LMb/
-	 sB088I+aUAKaFkG5rZMQxizDWcEY323nEwnJ9sYIbq8+LHMqdO8qdGQ9qUvnc3ZvFkg==
+	bh=V4vxccUlAS83TaPwlNJBvzZW4ZGqsx1suNAJO9LoxwY=;
+	b=VwYeBBy1vJVH3OsYD2RUgIXkFRoVPJe6WsHA7YwLDYNNFgThayOM+mmYx31mt17CKPj4
+	 y8cuEYQqEHhv1xDbmnZPfKwW4L5Vjt6MtEMYuHdmBVTtGcIQv9J7a936WCeLEK6TZDFEF
+	 azYIXB9wFa02Gwu1A1GXdMPQC1V+R1prSLJb9PvpbEyc1xxjXllTpDFgJWrhA1nEz5LKi
+	 DDfPZFQLiughdvhtrANzq1LVylO9DU4GD417x4pyLh0yVVgkftD8dfyf4YAMFQfo6DIAO
+	 2ZZOFPCP9O9dNl5zJi0gUF+HAuPv05H7oUtgBEogib7D0Bfeg+MCb5+kw3kd29T7hng==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Laeh9d4O;
+ header.s=k20260515 header.b=Z1bl+0Xu;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 2C2FAF805D2
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 2C2FAF805D2
+	by alsa1.perex.cz (Postfix) with ESMTPS id 59848F806D0
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:47 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 59848F806D0
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Laeh9d4O
+ header.s=k20260515 header.b=Z1bl+0Xu
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2B6FB622A9;
-	Mon, 21 Dec 2026 17:20:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C99E41F00AC4;
-	Mon, 21 Dec 2026 17:20:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2C535622D5;
+	Mon, 21 Dec 2026 17:20:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39321F000E8;
+	Mon, 21 Dec 2026 17:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873628;
-	bh=foe1M4Dgk0bAGO+UVNG7Em0ncCTzlm9NItcJESSGrrQ=;
+	s=k20260515; t=1797873645;
+	bh=X/PPZ7B2i/GFj47ABYhNy9RP29xtQ4wznxw2dA+96DE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Laeh9d4O2Uo+UsZxH4xPMmRztfi+OXlw5WTYVvpIJ37V5ISFIuxLDc24gJ2QcbtVB
-	 eUK3XU+ZU2saYDZGKB5RSvoO2GdX9F+BDnfuJfptN2NC7GiYuhnwN7JxUc3g61v4Ci
-	 ZOa1PCjzkYuo9zR6l5CiHJqfmd2iVbOenBW/1/JWXBs8zHv+Ug5o3ERI7l6t4UPc0i
-	 PjU3ov4ab75UbZBlKHfjC1rq8T46L9P4NbvGu1PzrDTyFU7gpVt9w8htmYHiwOXTA8
-	 Unx6T5YVmgmLagpXc7dBWrOE/ljS0CPZX2GuAolGfA2EtDSR2i/6lO1WTpGzLqYBgE
-	 zdzIQ/fSxkIJg==
+	b=Z1bl+0XuJvGBi/D32LFULT3iLgR8fGL6RpQcfmMmhv7Q4pU9ENdY7Jgb2BNv1rNk2
+	 SoHizkUnHhwtZ2ZAmUmZJICondU2wjkpRCTcL3vr+wgDhyRcITygxPzqM4vDE+PDJB
+	 he4kyA+hbtDOCaCZk2609o1e2/NTyjfTsTym7ghQ4GrNBGP3lZHkYUECrDzkraVtKO
+	 orsUZKmqRyw6aff8PUyB/RwMa7YBi6mrQdUnwRAD7Y95EUwlYk3zOFXHmabLRYBcLW
+	 z6qabqJO/Lujwinn9vGi/2W9Om8ZmZEaW+Ojpzcb3MSYgWMXMK7DLnyOFA8zuJ4GYN
+	 quyxTfc4zXKEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Razvan Dinculescu <razvandinculescu@gmail.com>,
+Cc: Cian Ruane <cian.ruane1@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/hdmi: Don't share an assigned
- converter on NVIDIA codecs
-Date: Mon, 21 Dec 2026 11:52:29 -0500
-Message-ID: <20261221171316.1184659-234-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add quirk for Huawei MateBook
+ X Pro 2020
+Date: Mon, 21 Dec 2026 11:52:39 -0500
+Message-ID: <20261221171316.1184659-244-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: AG4HPPR37BMZUEXPQPTM6YOPSFV7ML4G
-X-Message-ID-Hash: AG4HPPR37BMZUEXPQPTM6YOPSFV7ML4G
+Message-ID-Hash: 3INFTVJE4YUUHOHOPUU5TH22YA6RRO4Q
+X-Message-ID-Hash: 3INFTVJE4YUUHOHOPUU5TH22YA6RRO4Q
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/AG4HPPR37BMZUEXPQPTM6YOPSFV7ML4G/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3INFTVJE4YUUHOHOPUU5TH22YA6RRO4Q/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,458 +129,336 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Razvan Dinculescu <razvandinculescu@gmail.com>
+From: Cian Ruane <cian.ruane1@gmail.com>
 
-[ Upstream commit 459e02b74c51cd24ca437da2fa4668806150af1b ]
+[ Upstream commit f82a447ceebd1012d4dcbc48a4404c7e85d55109 ]
 
-All pins of the NVIDIA HDMI/DP codecs share one connection list, so a
-converter can be selected by several pins at once. Unlike the Intel
-codecs (intel_not_share_assigned_cvt()), the NVIDIA ones never move an
-idle pin off the converter that another pin streams on, and the display
-that should play stays silent.
+The Huawei MateBook X Pro 2020 (MACHC-WAX9) has a combined headphone and
+microphone jack, but the BIOS marks pin 0x19 as unconnected (0x411111f0).
+As a result the headset microphone is missing and only the internal
+microphone is available.
 
-Seen on an RTX 5090 (codec 0x10de00aa) with a DP monitor on pin 0x04
-and an HDMI TV on pin 0x05. PipeWire probes every PCM at start-up: the
-monitor's PCM got converter 0x08 and kept it selected after closing,
-then the TV's PCM got 0x08 as well when it was opened. With both pins
-on 0x08 the TV played nothing, although its PCM was running and its
-ELD was valid. Opening the monitor's PCM while the TV's was running
-moved the monitor to 0x09 and the TV played at once. Restarting
-PipeWire put both pins back on 0x08.
+The mic mute LED on the F7 key does not follow the capture mute state
+either. The machine uses the PCI subsystem vendor ID 0x1e83 (Huaqin)
+rather than 0x19e5, so the Huawei vendor-wide quirk that sets up the LED
+does not match.
 
-Implement pin_cvt_fixup for the generic NVIDIA model as Intel does:
-restore the pin's own converter selection, which
-snd_hda_hdmi_generic_pcm_prepare() relies on after the hardware drops
-it, then move every other connected pin that selects the assigned
-converter to an unassigned one. Look the converter up in each pin's
-own connection list instead of assuming the same order on every pin.
+Add a fixup that configures pin 0x19 as a headset microphone without its
+own jack detection and chains to ALC269_FIXUP_HEADSET_MODE, which enables
+headset mode and the mic mute LED. This is the MACHR-WX9 fixup without
+its other pin overrides. The remaining BIOS pin defaults work, and pin
+0x14, which the MACHR-WX9 uses for a second speaker pair, produces no
+sound on this machine. Configuring pin 0x19 with presence detection
+(0x04a11040) does not work either: the jack state drops to unplugged
+while the headset is still connected.
 
-Tested on that system with the TV's PCM on 0x08 and the monitor's on
-0x09, both pins then forced onto 0x08 with hda-verb: a prepare on the
-TV's PCM moved the monitor off 0x08, and a prepare on the monitor's
-PCM put it back on 0x09.
+Tested on: HUAWEI MACHC-WAX9 (MateBook X Pro 2020), BIOS 1.26,
+Ubuntu 26.04 (kernel 7.0.0-38-generic, with this patch backported).
 
-Signed-off-by: Razvan Dinculescu <razvandinculescu@gmail.com>
-Link: https://patch.msgid.link/20261102190417.2661176-1-razvandinculescu@gmail.com
+Signed-off-by: Cian Ruane <cian.ruane1@gmail.com>
+Link: https://patch.msgid.link/20261027234732.6893-1-cian.ruane1@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `459e02b74c51` to the checked-out v7.3.6 tree.** A
-normal PipeWire startup can leave the selected HDMI TV silent on an RTX
-5090 even though ALSA reports a running stream. This tree supports the
-exact codec, has the routing behavior that explains the failure, and
-accepts the upstream diff cleanly. The author verified both parts of the
-fix on the affected hardware. [Hardware report and v2
-test](https://lore.kernel.org/linux-
-sound/20261102190417.2661176-1-razvandinculescu@gmail.com/)
-
-There is one backport adjustment worth making. The upstream diff is 109
-lines with context, nine over the limit in this checkout’s stable rules.
-I verified that shortening one explanatory comment brings it to 99 lines
-with context, preserves every executable line, and still applies
-cleanly. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) · [Verified 99-line
-diff](/tmp/nvhdmi-review.lR2N9lqn/short-comment.patch)
+**Backport `f82a447ceebd` to the checked-out Linux v7.3.6 tree.** The
+Huawei MateBook X Pro 2020 loses a physical headset input because its
+BIOS marks the microphone pin as disconnected. Its F7 microphone-mute
+indicator also misses the existing Huawei LED quirk. The fix selects one
+subsystem ID, overrides one pin, and uses headset and LED handling
+already present in v7.3.6. The upstream diff needs a context adjustment.
+I verified that the adjusted patch applies and compiled the affected
+driver object. [Verified v7.3.6 backport](/tmp/machc-
+review.FohiYmyg/machc-v7.3.6.patch)
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ALSA: hda/hdmi`. The action is “Don't share”:
-prevent another NVIDIA display pin from retaining the converter assigned
-to the requested output. |
-| 1.2 Tags | `Signed-off-by: Razvan Dinculescu
-<razvandinculescu@gmail.com>` · `Link: https://patch.msgid.link/20261102
-190417.2661176-1-razvandinculescu@gmail.com` · `Signed-off-by: Takashi
-Iwai <tiwai@suse.de>`. These are all the trailers. The test is described
-in the body. |
-| 1.3 Failure and cause | On codec `0x10de00aa`, the DP monitor on pin
-`0x04` retained converter `0x08` after its PCM closed. The HDMI TV on
-pin `0x05` then received `0x08` and stayed silent despite valid display
-audio capabilities (ELD) and a running PCM. Opening the monitor PCM
-moved it to `0x09` and immediately restored TV audio. Restarting
-PipeWire recreated the conflict. The author gave no kernel release or
-crash trace. |
-| 1.4 Hidden fix | The message explicitly describes a playback failure.
-The second part of the fix is important in its own right: a pin whose
-hardware selection has changed must recover its assigned converter on
-its next prepare. |
+| 1.1 Subject | `ALSA: hda/realtek:` · `Add` · Apply a model-specific
+audio quirk for the Huawei MACHC-WAX9. |
+| 1.2 Tags | `Signed-off-by: Cian Ruane <cian.ruane1@gmail.com>` ·
+`Link:
+https://patch.msgid.link/20261027234732.6893-1-cian.ruane1@gmail.com` ·
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are all the
+trailers. The author’s hardware test is recorded in the body. |
+| 1.3 Failure and cause | The author reports that BIOS 1.26 sets pin
+`0x19` to `0x411111f0`, leaving only the internal microphone available.
+The machine’s PCI subsystem vendor is `0x1e83`, while the Huawei LED
+fallback matches `0x19e5`. The author tested the patch on the physical
+laptop with Ubuntu 26.04 kernel `7.0.0-38-generic`. |
+| 1.4 Hidden fix | The subject says “Add quirk,” but the body identifies
+two observable failures. It also records why the precise pin value
+matters. Enabling independent presence detection made a connected
+headset appear unplugged. [Original submission](https://patch.msgid.link
+/20261027234732.6893-1-cian.ruane1@gmail.com) |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/hda/codecs/hdmi/nvhdmi.c`,
-**+97/−0**. Three new static helpers and one callback assignment in
-`probe_generic()`. |
-| 2.2 Before and after | The first upstream diff hunk adds the routing
-helpers. With a target pin, the callback selects its device entry,
-checks its hardware mux against the saved `mux_idx`, and restores it if
-needed. It then scans other PCM-attached pins for the same converter.
-With no target pin, it scans for the supplied converter ID. The second
-hunk installs the callback in the generic NVIDIA probe. |
-| 2.3 Mechanism | This is a hardware-routing logic bug. Closing a PCM
-releases the software converter assignment while the pin can retain its
-hardware selection. The fix reads each peer’s actual selector, bounds-
-checks it, and looks up a free replacement in **that peer’s** connection
-list. It saves and restores the peer’s device selection around the
-operation. |
-| 2.4 Quality and risk | The scan skips the target pin/device pair,
-invalid device entries, and assigned replacement converters. If no
-reachable free converter exists, it leaves the peer’s route alone. The
-change is confined to one driver, but the callback runs for the generic
-NVIDIA model class, which is broader than the one tested GPU. |
+| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **11 additions, 0
+deletions**. Three data declarations change. No function is added or
+modified. |
+| 2.2 Hunk behavior | The first hunk adds the private fixup ID. The
+second gives it a one-pin override, `0x19 = 0x04a11140`, and chains it
+to `ALC269_FIXUP_HEADSET_MODE`. The third selects it for subsystem ID
+`1e83:3e21` during normal codec probe. |
+| 2.3 Mechanism | The local HDA parser skips pins marked
+`AC_JACK_PORT_NONE`. The replacement value describes an external
+microphone and sets `AC_DEFCFG_MISC_NO_PRESENCE`, so the driver can use
+the input without relying on that pin’s faulty jack detection. [Pin
+parser](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:209) ·
+[Jack detection](/home/sasha/linux-cve/sound/hda/common/jack.c:29) |
+| 2.4 Quality and risk | The exact subsystem match and single-pin
+override keep regression risk low. The author tested the alternative
+with presence detection and found it unreliable. The patch also avoids
+overriding speaker pin `0x14`, which the author found produced no sound
+on this model. |
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame and age | `384a48d71520` introduced dynamic converter
-assignment and release, first present in v3.1. `e0a911ac8685` added
-explicit support for the reported codec ID in v6.16; that release’s
-NVIDIA path already lacked the fixup. Blame on today’s probe points to
-the later driver split `73cd0490819d` and probe rewrite `ad781b550f9a`.
-The first release on which a user actually observed this failure is
-unverified. |
-| 3.2 Introducing tag | The candidate has no `Fixes:` trailer to follow.
-The history above establishes the allocator’s origin and the reported
-device’s support independently. |
-| 3.3 File history | The local file history contains the vendor split,
-the probe rewrite and `1148bb0c5827`, which restored missing codec IDs
-including `0x10de00aa`. The candidate is a standalone change. |
-| 3.4 Author | The scoped `origin/master` history for `sound/hda`
-returned this candidate as Razvan Dinculescu’s only match. The local
-`SOUND` entry names Jaroslav Kysela and Takashi Iwai as maintainers.
-Iwai is the candidate’s committer and final signatory. |
-| 3.5 Prerequisites | `4846a67eb5a1` introduced `pin_cvt_fixup` and is
-an ancestor of local `HEAD`. The callback signature, per-pin routing
-lists, converter assignment state and HDA selector helpers are all
-present. No prerequisite backport was identified. |
-
-### Phase 4 — Mailing lists and testing
-
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the commit to v2 by patch
-ID. It found v1 and v2, both submitted November 2. Sashiko’s automated
-v1 review identified missing verification of the active pin’s own mux.
-V2 added that check and a targeted hardware test. Iwai replied that he
-had applied v2 upstream. Neither retrieved thread contained a NAK or
-stable nomination. [V1 review](https://lore.kernel.org/linux-
-sound/sashiko-outbox-193962@kernel.org/) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87wlquvuka.wl-tiwai@suse.de/)
+| 3.1 Blame | Local blame traces the neighboring Huawei entries and
+headset-to-LED chain to `aeeb85f26c3b`, the Realtek driver split.
+Upstream-parent blame traces the neighboring 2019 MACHR-WX9 entry to
+`11bdeb33df05`. Neither establishes when the 2020 laptop first exhibited
+the firmware problem. Its first affected kernel release is unverified. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. The
+reported cause is a firmware pin default and a missing machine match. |
+| 3.3 File history | Recent local changes include a headset-microphone
+fix for ASUS (`7c0b34f98b0a`) and mute-LED support for HP
+(`40ce3ee67f23`). The 2019 Huawei quirk and the neighboring HONOR entry
+are absent from local ancestry. They explain the diff context mismatch.
 |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify Takashi
-Iwai and Jaroslav Kysela as recipients, with `linux-sound` and `linux-
-kernel` copied. Iwai replied. Kysela’s inclusion establishes receipt
-only. |
-| 4.3 Bug report and test | One reporter and one RTX 5090 system are
-documented. V1 survived three successive PipeWire restarts. For v2, the
-author forced both pins onto `0x08`, then verified that preparing the TV
-moved the monitor away and preparing the monitor restored its own
-`0x09`. The author explicitly said the restart test was not repeated on
-v2. [V1 test](https://lore.kernel.org/linux-
-sound/20261102182213.2154560-1-razvandinculescu@gmail.com/) · [V2 test
-and revision notes](https://lore.kernel.org/linux-
-sound/20261102190417.2661176-1-razvandinculescu@gmail.com/) |
-| 4.4 Series | The archive returned two revisions of one patch and their
-replies. V2 is the latest revision found and matches the committed diff.
-There is no companion patch in either submission. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by RTX 5090/converter terms returned no matches. A control query against
-the same archive returned results. I found no stable-specific request,
-objection or technical reason to exclude the fix. |
+| 3.4 Author | The path-limited HDA history search from January 2025
+found this submission as Cian Ruane’s only match. The author supplied
+the hardware test. Takashi Iwai, listed as a SOUND maintainer, committed
+the patch. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The new entry refers directly to
+`ALC269_FIXUP_HEADSET_MODE`. That fixup already chains to
+`ALC255_FIXUP_MIC_MUTE_LED` locally. The 2019 Huawei quirk is an example
+cited by the author, with no reference to its ID in the added code.
+[Local fixup chain](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:4897) |
 
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing-list research
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Functions | `probe_generic()` changes. The new functions are
-`nvhdmi_pin_cvt_fixup()`, `nvhdmi_verify_pin_cvt_connect()` and
-`nvhdmi_not_share_assigned_cvt()`. |
-| 5.2 Callers | `nvhdmi_probe()` dispatches to `probe_generic()`, which
-installs the callback. The generic HDMI wrapper calls it on PCM open and
-prepare, including their no-pin paths, and when valid ELD returns for an
-already configured pin. The other wrapper call is in silent-stream
-setup, which only Intel enables in this checkout. The two new worker
-helpers are private to the NVIDIA callback. |
-| 5.3 Callees | The callback uses existing HDA device-select helpers,
-`AC_VERB_GET_CONNECT_SEL` and cached `AC_VERB_SET_CONNECT_SEL`.
-`get_pin()` and `get_cvt()` access the driver’s existing arrays. The
-patch adds no allocation or lock. The local PCM open and prepare paths
-hold `spec->pcm_lock`. |
-| 5.4 User reachability | `SNDRV_PCM_IOCTL_PREPARE` reaches
-`snd_pcm_prepare()`, the HDA controller’s `azx_pcm_prepare()`,
-`snd_hda_codec_prepare()`, and `snd_hda_hdmi_generic_pcm_prepare()`,
-which invokes the fixup. A process with playback-device access can take
-this path during ordinary audio use. The raw HDA verbs in the report
-were used to validate v2. |
-| 5.5 Sibling implementation | Intel’s `i915_pin_cvt_fixup()` already
-restores the active route and moves peers off the assigned converter.
-The NVIDIA implementation resolves converter IDs against each peer’s own
-mux list, avoiding Intel’s assumption about identical selector ordering.
-[Intel implementation](/home/sasha/linux-
-cve/sound/hda/codecs/hdmi/intelhdmi.c:329) |
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
+`-a` found one revision, v1. The retrieved thread contains the
+submission and Iwai’s reply accepting it. The reply contains no change
+request, objection, or stable nomination. [Submission](https://patch.msg
+id.link/20261027234732.6893-1-cian.ruane1@gmail.com) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87cxspswtr.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | `b4 dig -w` and the mail headers identify Takashi
+Iwai as the addressee, with Jaroslav Kysela, `linux-sound`, and `linux-
+kernel` copied. Iwai replied. There is no independent `Reviewed-by:` or
+`Tested-by:` trailer. |
+| 4.3 Bug report | The original submission is the firsthand report and
+hardware test. The model-and-symptom archive search returned that
+thread. One tested machine is documented. |
+| 4.4 Series | The submission is a standalone `[PATCH]`. The revision
+and author/subject searches found no companion patch. |
+| 4.5 Stable discussion | Searches of the stable archive by `MACHC-WAX9`
+and by exact subject both returned “No results found.” The decision
+rests on the hardware failure and local code. |
 
-### Phase 6 — Applicability to the checkout
+### Phase 5 — Code semantics
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The ID table maps `0x10de00aa` to `MODEL_GENERIC`. Its
-probe inherits a default ops table with no converter fixup. Local PCM
-close frees the converter and can disable pin output, but leaves the
-connection selector intact. [Codec ID](/home/sasha/linux-
-cve/sound/hda/codecs/hdmi/nvhdmi.c:215) · [PCM close](/home/sasha/linux-
-cve/sound/hda/codecs/hdmi/hdmi.c:1730) |
-| 6.2 Backport difficulty | **Clean apply.** The local NVIDIA file is
-byte-identical to the upstream preimage, blob `94671ad24b5eb`. `git
-apply --check --index` passed. The patched NVIDIA object compiled
-against this checkout’s prepared headers. |
-| 6.3 Equivalent fixes | The local default ops, NVIDIA probe and path-
-limited history show no equivalent correction. The nearby converter-
-count clamp bounds a connection-list copy. It does not reprogram a peer
-that still selects an assigned converter. |
+| 5.1 Changed functions | None. The affected objects are the fixup enum,
+`alc269_fixups[]`, and `alc269_fixup_tbl[]`. |
+| 5.2 Callers | The HDA driver core calls the codec’s probe callback.
+The registered ALC256 codec uses `alc269_probe()`, which passes both
+tables to `snd_hda_pick_fixup()`. [Driver binding](/home/sasha/linux-
+cve/sound/hda/common/bind.c:124) · [Quirk selection](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9458) |
+| 5.3 Callees | `snd_hda_apply_fixup()` applies the pin override at
+`PRE_PROBE`, before `alc269_parse_auto_config()`. The headset callback
+sets the parser flags and later installs the headset hooks. The chained
+LED callback enables generic capture-mute LED handling. [Fixup
+dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784) ·
+[Headset callback](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:2130) · [LED
+callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:165)
+|
+| 5.4 Reachability | The omission takes effect automatically at device
+probe. A user encounters it through ordinary headset capture and
+capture-mute controls. The ALSA control-write path is available to a
+process with permission to use the sound device. [ALSA control
+write](/home/sasha/linux-cve/sound/core/control.c:1394) |
+| 5.5 Similar patterns | The local Acer Aspire headset quirk already
+uses a one-pin `0x19` override with independent detection disabled and
+the same headset-mode chain. The Dell four-pole headset fixup also uses
+that chain. [Local examples](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:4887) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local exposure | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138`. The ALC256 driver, disconnected-pin parser behavior, and
+`0x19e5` Huawei fallback are present. The sound tree contains no MACHC-
+WAX9 or `1e83:3e21` entry. The author’s firmware report therefore
+matches a concrete omission in this checkout. [Huawei vendor
+fallback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8637)
+|
+| 6.2 Backport difficulty | **Minor context adjustment, verified.**
+Plain `git apply --check` rejected the upstream diff at the absent
+MACHR-WX9 context. I relocated the three insertions using local
+neighbors, preserving all 11 upstream additions verbatim. The result
+passed `git apply --check`, applied to a fresh copy of the `HEAD` file,
+and compiled as `alc269.o` with the driver enabled. [Adjusted
+patch](/tmp/machc-review.FohiYmyg/machc-v7.3.6.patch) |
+| 6.3 Alternative fix | Searches by model, subsystem ID, and subject
+found no equivalent local change. The existing `MACH-WX9` entry matches
+`19e5:3204` and uses a different pin configuration. [Existing model
+entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496) |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL, driver-specific.** The affected
-subsystem is ALSA HDA display audio on the generic NVIDIA codec path.
-The local configuration symbol is `CONFIG_SND_HDA_CODEC_HDMI_NVIDIA`. |
-| 7.2 Activity | The HDMI codec directory has recent work on ELD,
-converter counts, keep-alive and device quirks. The specific NVIDIA file
-has only the three historical changes identified in step 3.3 on local
-`HEAD`. |
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects one
+subsystem ID in the ALSA Realtek HDA codec driver. Losing the headset
+microphone is a functional failure for users of that machine. |
+| 7.2 Activity | The latest 20 local Realtek commits include microphone,
+speaker, and LED corrections for individual machines. The candidate
+follows an established local driver pattern. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Confirmed on an RTX 5090 with a DP monitor and HDMI
-TV. The patch covers generic-model NVIDIA HDMI/DP codecs. The legacy
-model follows a separate probe. The number of other affected models is
-unknown. |
-| 8.2 Trigger | Opening and closing the monitor PCM before opening the
-TV PCM lets the allocator reuse a converter that the monitor pin still
-selects. The author reproduced this through PipeWire startup. The
-trigger depends on device access and routing order; it requires no
-privileged operation or timing race. |
-| 8.3 Severity | **MEDIUM, functional failure.** The selected TV loses
-playback entirely while its PCM appears healthy. The report establishes
-loss of audio on that output. It supplies no evidence of a kernel crash,
-corruption or security impact. |
-| 8.4 Trade-off | **High benefit on affected systems, low-to-moderate
-regression risk.** Restoring a silent output during normal operation is
-material. The conditional hardware writes, per-pin lookup and existing
-Intel precedent limit the risk. The main residual uncertainty is
-hardware coverage across the generic NVIDIA model class. |
+| 8.1 Affected population | Users of the MACHC-WAX9 with subsystem ID
+`1e83:3e21` and the ALC269-family codec driver enabled. The hardware
+evidence covers BIOS 1.26. |
+| 8.2 Trigger | Normal codec initialization reads the BIOS pin default.
+Plugging in a headset exposes the missing input, and changing capture
+mute exposes the indicator problem. No special timing or privileged
+operation is required to encounter either symptom during ordinary
+permitted audio use. |
+| 8.3 Severity | **MEDIUM.** The external microphone is unavailable, and
+the F7 indicator fails to track capture mute. The documented impact is
+loss of audio functionality on the affected machine. |
+| 8.4 Benefit and risk | **High benefit for affected users, low
+regression risk.** The patch restores a physical input and its mute
+indication through an exact-ID match, one pin override, and existing
+callbacks. The remaining uncertainty is runtime behavior on v7.3.6
+hardware. The local test covered compilation. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is the repeatable loss of
-playback, the exact local codec match, the verified routing mechanism,
-the v2 hardware test, the existing callback and the clean applicability
-check. The evidence against taking the upstream diff verbatim is its
-contextual line count. The principal testing limit is one documented
-hardware configuration.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Correct and tested | PASS | Code inspection confirms both routing
-corrections. The author exercised each on hardware, and the patched
-object compiled locally. |
-| Fixes a real user bug | PASS | An ordinary PipeWire startup left the
-selected TV silent. Changing the conflicting route restored playback
-immediately. |
-| Important issue | PASS | Complete loss of a supported audio output
-qualifies as a user-visible hardware failure. |
-| Small and contained | FAIL as submitted | One driver, +97/−0, but
-**109 lines with context** against a limit of 100. The verified comment-
-only adjustment brings the backport to **99**. |
-| No new feature or API | PASS | Three static helpers implement an
-existing internal callback. |
-| Applies to the local tree | PASS | Both the upstream diff and the
-shortened-comment diff passed the indexed apply check on v7.3.6. |
-
-**9.3 Record:** This qualifies as a hardware routing workaround for an
-already-supported codec.
-
-**9.4 Record:** Backport the tested routing logic to v7.3.6 using the
-comment-only size adjustment. It addresses the sole failed checklist
-item without changing behavior.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** firsthand hardware report and test, a
+failure explained by local code, exact subsystem match, and a verified
+backport. **Against:** the original diff needs context adjustment, which
+the supplied patch resolves. **Unresolved:** physical testing of v7.3.6,
+behavior on other BIOS revisions, and the first affected release. |
+| 9.2 Stable criteria | **1 PASS** — the pin encoding and chain agree
+with local code, and the author tested the machine. **2 PASS** — a
+physical input and mute indication fail. **3 PASS** — losing headset
+capture is a user-visible hardware failure covered by the stable rules.
+**4 PASS** — 11 additions in one driver file. **5 PASS** — the diff adds
+only private quirk data. **6 PASS** — the adjusted patch applies and the
+object compiles. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10) |
+| 9.3 Exception | Model-specific hardware quirk in an existing driver. |
+| 9.4 Decision basis | The exact hardware match and verified local fixup
+chain make this suitable for v7.3.6. The adjusted patch carries only the
+changes needed for this laptop. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the upstream commit by exact subject and path on
-`origin/master`. Read its full message, author, committer and trailers,
-and compared them with the supplied candidate. |
-| 2 | Inspected the upstream commit diff and both named Git blobs. `git
-diff --numstat` confirmed +97/−0. Counting default-context hunk bodies
-and running `checkpatch.pl` independently produced 109 lines. |
-| 3 | Ran line-limited blame on the NVIDIA probe, codec ID, allocator,
-open, prepare and close paths. Inspected the originating diffs, checked
-release ancestry with `git merge-base --is-ancestor`, and searched path-
-limited file, function and author history. Read the local `SOUND`
-maintainer entry. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read both archived threads,
-including the v1 review and v2 maintainer reply. Direct web and initial
-archive-search requests failed. The thread mboxes and correctly formed
-`liblore` queries supplied the results, including a successful stable-
-archive control search. |
-| 5 | Traced the ALSA prepare ioctl through the HDA controller and codec
-ops. Enumerated the generic fixup call sites, read the ELD and silent-
-stream guards, and compared the NVIDIA diff with the Intel
-implementation and local selector helpers. [Generic HDMI
-callback](/home/sasha/linux-cve/sound/hda/codecs/hdmi/hdmi.c:823) · [PCM
-prepare](/home/sasha/linux-cve/sound/hda/codecs/hdmi/hdmi.c:1643) |
-| 6 | Verified the release using `git describe HEAD` and the Makefile.
-Compared the driver and private header to the candidate’s parent,
-checked the indexed apply, and searched local history for equivalent
-fixes. Built the patched `nvhdmi.o` in a temporary directory and
-verified its new fixup symbol with `nm`. This was an object build
-against prepared headers; the workspace `.config` has HDMI codec support
-disabled. |
-| 7 | Inspected the local codec Kconfig, Kbuild, probe dispatch, ID
-table, `MAINTAINERS`, and the most recent 20 HDMI-directory history
-entries. |
-| 8 | Cross-checked the author’s observations against local converter
-allocation, close, prepare and device-access paths. **Unverified:**
-prevalence on other GPUs, the first affected runtime release, and
-independent hardware reproduction on v7.3.6. |
-| 9 | Read the checkout’s stable rules. Compared the shortened diff’s
-source after stripping comments, ran `git apply --check --index`, and
-obtained **0 errors, 0 warnings, 99 lines checked** from
-`checkpatch.pl`. The tracked driver file remained clean. |
+| 1 | Used `git show` and `git interpret-trailers --parse` on
+`f82a447ceebd`. Verified the subject, author, committer, three trailers,
+firmware values, and reported hardware test. |
+| 2 | Checked the upstream parent and result blob IDs against the
+supplied diff. `git show --numstat` and hunk inspection confirmed
+`+11/−0`, three declarations, one pin, one ID, and one chain. Decoded
+both pin values against the local HDA definitions. |
+| 3 | Ran range-limited `git blame` on `HEAD` and the upstream parent,
+path-limited file and author logs, and `git merge-base --is-ancestor`
+for the neighboring commits. Checked `MAINTAINERS` and the older Huawei
+LED history. The driver split is in local ancestry. The MACHR-WX9 and
+neighboring HONOR commits are absent. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
+messages. Direct web opens failed and ordinary archive GETs returned
+HTTP 403. The b4 mailbox and public-inbox POST searches supplied the
+thread and search results. Both stable-specific POST queries explicitly
+returned “No results found.” |
+| 5 | Semcode was unavailable. Traced the codec binding, exact-ID
+lookup, pin parser, fixup dispatcher, headset hooks, capture controls,
+and LED trigger in local source. Compared the Acer and Dell entries. |
+| 6 | Checked `git describe HEAD`, the Makefile version, local source,
+and path-limited history. Tested both the rejected upstream diff and the
+successful adjustment. Applied the adjustment to a fresh `HEAD` snapshot
+and verified it matched the compiled source byte-for-byte. Kbuild
+produced an x86-64 `alc269.o` in an isolated build with
+`CONFIG_SND_HDA_CODEC_ALC269=y`. |
+| 7 | Checked the driver’s Kconfig and Makefile and the latest 20 local
+commits under `sound/hda/codecs/realtek/`. |
+| 8 | Cross-checked the reported symptoms against pin parsing, PCI
+matching, ALSA control access, and mic-mute LED handling. Severity and
+risk are assessments based on the documented failure and the scope of
+the diff. |
+| 9 | Checked the six criteria against the local stable rules, the
+author’s test, and the local apply and compile results. **Unverified:**
+runtime behavior on a physical MACHC-WAX9 running this exact build,
+other BIOS revisions, and the first affected kernel release. |
 
 **YES**
 
- sound/hda/codecs/hdmi/nvhdmi.c | 97 ++++++++++++++++++++++++++++++++++
- 1 file changed, 97 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/sound/hda/codecs/hdmi/nvhdmi.c b/sound/hda/codecs/hdmi/nvhdmi.c
-index 94671ad24b5eb..e61ad1624dfba 100644
---- a/sound/hda/codecs/hdmi/nvhdmi.c
-+++ b/sound/hda/codecs/hdmi/nvhdmi.c
-@@ -66,6 +66,102 @@ static const struct drm_audio_component_audio_ops nvhdmi_audio_ops = {
- 	.master_unbind = snd_hda_hdmi_acomp_master_unbind,
- };
- 
-+/*
-+ * All pins of these codecs share one connection list, as on Intel.  An idle
-+ * pin left selecting the converter that another pin streams on takes that
-+ * stream: the display that plays stays silent and the audio goes to the
-+ * other display instead.  Seen on GB202 (0x10de00aa) with an HDMI TV and a
-+ * DP monitor: whenever the monitor's PCM was opened first (PipeWire probes
-+ * every PCM at start-up), its pin kept the converter the TV got next.
-+ *
-+ * Move every other connected pin off the converter just assigned, to a
-+ * converter nobody uses.
-+ */
-+static void nvhdmi_not_share_assigned_cvt(struct hda_codec *codec,
-+					  hda_nid_t pin_nid, int dev_id,
-+					  hda_nid_t cvt_nid)
-+{
-+	struct hdmi_spec *spec = codec->spec;
-+	struct hdmi_spec_per_pin *per_pin;
-+	struct hdmi_spec_per_cvt *per_cvt;
-+	int pin_idx, cvt_idx, mux_idx, curr, dev_id_saved;
-+
-+	if (!cvt_nid)
-+		return;
-+
-+	for (pin_idx = 0; pin_idx < spec->num_pins; pin_idx++) {
-+		per_pin = get_pin(spec, pin_idx);
-+		/* no display on this pin */
-+		if (!per_pin->pcm)
-+			continue;
-+		if (per_pin->pin_nid == pin_nid && per_pin->dev_id == dev_id)
-+			continue;
-+		if (per_pin->dev_id >=
-+		    snd_hda_get_num_devices(codec, per_pin->pin_nid) + 1)
-+			continue;
-+
-+		dev_id_saved = snd_hda_get_dev_select(codec, per_pin->pin_nid);
-+		snd_hda_set_dev_select(codec, per_pin->pin_nid, per_pin->dev_id);
-+		curr = snd_hda_codec_read(codec, per_pin->pin_nid, 0,
-+					  AC_VERB_GET_CONNECT_SEL, 0);
-+		if (curr < 0 || curr >= per_pin->num_mux_nids ||
-+		    per_pin->mux_nids[curr] != cvt_nid)
-+			goto restore;
-+
-+		for (cvt_idx = 0; cvt_idx < spec->num_cvts; cvt_idx++) {
-+			per_cvt = get_cvt(spec, cvt_idx);
-+			if (per_cvt->assigned || per_cvt->cvt_nid == cvt_nid)
-+				continue;
-+			for (mux_idx = 0; mux_idx < per_pin->num_mux_nids; mux_idx++)
-+				if (per_pin->mux_nids[mux_idx] == per_cvt->cvt_nid)
-+					break;
-+			if (mux_idx == per_pin->num_mux_nids)
-+				continue;
-+			codec_dbg(codec,
-+				  "hdmi: move pin 0x%x off cvt 0x%x to cvt 0x%x\n",
-+				  per_pin->pin_nid, cvt_nid, per_cvt->cvt_nid);
-+			snd_hda_codec_write_cache(codec, per_pin->pin_nid, 0,
-+						  AC_VERB_SET_CONNECT_SEL,
-+						  mux_idx);
-+			break;
-+		}
-+restore:
-+		snd_hda_set_dev_select(codec, per_pin->pin_nid, dev_id_saved);
-+	}
-+}
-+
-+/*
-+ * The hardware can drop a pin's converter selection, e.g. on a display
-+ * reset.  snd_hda_hdmi_generic_pcm_prepare() relies on pin_cvt_fixup() to
-+ * restore it, as i915_pin_cvt_fixup() does on Intel.
-+ */
-+static void nvhdmi_verify_pin_cvt_connect(struct hda_codec *codec,
-+					  struct hdmi_spec_per_pin *per_pin)
-+{
-+	int curr;
-+
-+	curr = snd_hda_codec_read(codec, per_pin->pin_nid, 0,
-+				  AC_VERB_GET_CONNECT_SEL, 0);
-+	if (curr != per_pin->mux_idx)
-+		snd_hda_codec_write_cache(codec, per_pin->pin_nid, 0,
-+					  AC_VERB_SET_CONNECT_SEL,
-+					  per_pin->mux_idx);
-+}
-+
-+static void nvhdmi_pin_cvt_fixup(struct hda_codec *codec,
-+				 struct hdmi_spec_per_pin *per_pin,
-+				 hda_nid_t cvt_nid)
-+{
-+	if (per_pin) {
-+		snd_hda_set_dev_select(codec, per_pin->pin_nid, per_pin->dev_id);
-+		nvhdmi_verify_pin_cvt_connect(codec, per_pin);
-+		nvhdmi_not_share_assigned_cvt(codec, per_pin->pin_nid,
-+					      per_pin->dev_id, per_pin->cvt_nid);
-+	} else {
-+		nvhdmi_not_share_assigned_cvt(codec, 0, 0, cvt_nid);
-+	}
-+}
-+
- static int probe_generic(struct hda_codec *codec)
- {
- 	struct hdmi_spec *spec;
-@@ -77,6 +173,7 @@ static int probe_generic(struct hda_codec *codec)
- 	codec->dp_mst = true;
- 
- 	spec = codec->spec;
-+	spec->ops.pin_cvt_fixup = nvhdmi_pin_cvt_fixup;
- 
- 	err = snd_hda_hdmi_parse_codec(codec);
- 	if (err < 0) {
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 1f028f628b369..d78d166aeeab8 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4324,6 +4324,7 @@ enum {
+ 	ALC255_FIXUP_DELL_HEADSET_MIC,
+ 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
+ 	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
++	ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS,
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
+@@ -5055,6 +5056,15 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC269_FIXUP_HEADSET_MODE
+ 	},
++	[ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{ 0x19, 0x04a11140 }, /* use as headset mic, without its own jack detect */
++			{ }
++		},
++		.chained = true,
++		.chain_id = ALC269_FIXUP_HEADSET_MODE
++	},
+ 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_huawei_mbx_stereo,
+@@ -8718,6 +8728,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1e50, 0x7007, "Positivo DN50E", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+ 	SND_PCI_QUIRK(0x1e50, 0x7036, "Acer Gadget E10 ETBook", ALC233_FIXUP_WUJIE_SPEAKERS),
+ 	SND_PCI_QUIRK(0x1e50, 0x7038, "Positivo DN140", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
++	SND_PCI_QUIRK(0x1e83, 0x3e21, "Huawei MACHC-WAX9", ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS),
+ 	SND_PCI_QUIRK(0x1ee7, 0x204e, "HONOR DRA-XX M1020", ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS),
+ 	SND_PCI_QUIRK(0x1ee7, 0x2078, "HONOR BRB-X M1010", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1ee7, 0x2081, "HONOR MRB-XXX M1020", ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO),
 -- 
 2.53.0
 
