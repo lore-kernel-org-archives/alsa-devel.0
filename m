@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929FE606EB0E
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:15:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DD5606F9EA
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=L7RVf3s8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNMJ2nH7
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fnEgc2S8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjJpd04J
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id AE82E6021A;
-	Mon, 21 Dec 2026 18:15:04 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz AE82E6021A
+	by alsa0.perex.cz (Postfix) with ESMTPS id 3384C60256;
+	Mon, 21 Dec 2026 18:15:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 3384C60256
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873314;
-	bh=8b3b789SXlfSYOunp/57vCHOboNatnth8jF3HpU6B5s=;
+	s=default; t=1797873331;
+	bh=x98XCp1maM+ZDFRw7jseJ7nzY9qKZvlsNvwy4orxp7A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=L7RVf3s8YM4PxC5+w/q5G18W86VN86BYP+4hDY48Ka8FZrBRN92cK++7Qf1RjdTzl
-	 boZlItr1jSEKp1qHMLywSzt15aCRDZznZMmvrKGK6HIrZGpfF1Wz1ecsyNfx/EWLvC
-	 Uj/5v1AT9k1lyF1J3D9lOahkm7RTe1/5ryOZ5Who=
+	b=fnEgc2S8Uc2Tgw2UufuBGnoZoov0kj26vf9+P4ImTMyZ/fN+sybGGm1At0Skms4hM
+	 VmTMWZh8CmAcrfUrMA/n1guV81kb7DlGKj12YPtNzowYIGKn5EeIzoj7rqZU3wIQHx
+	 Cnku8UmafQ57Lv7Xef4k6TYT/Lm5VEFzL+fMLpvE=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C7975F806BF; Mon, 21 Dec 2026 18:14:23 +0100 (CET)
+	id C8FF7F806C8; Mon, 21 Dec 2026 18:14:35 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 8F189F8063B;
-	Mon, 21 Dec 2026 18:14:23 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 5BD99F806BE;
+	Mon, 21 Dec 2026 18:14:35 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B7FCFF80637; Mon, 21 Dec 2026 18:14:17 +0100 (CET)
+	id 77C75F8064C; Mon, 21 Dec 2026 18:14:30 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,78 +39,77 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873256;
-	b=Gc1Ra5TBuJ6Sl6i/L7K3bI8z2NXYR/YCIWUl0XiWeXffuBZ6GYFRTuEbWvTIm41V+cYA
-	 lCPC55IXEmzlVudgWf0Z6ioRjoA+/CpjjtQv0jeaIon5iYOtOImzVyy9yslHSjcelR4Bm
-	 7AgR4KPj7+z4MXWHQf+BVgOkxcMsf3xzfO/mOKQj+u9y9TF9C1OMYH4Yrfn0yfikXWLgO
-	 n6P7AEw56Srm+LzApjCF7QCe0vwe1Sww92SYvkeIQoWCzfCWqY044ibUkIb8R1xAY/LN8
-	 fW9ifAFsT5uCAQp07XxSSw+RPNTkw1aTa115EwEvI9Haq49M/ee1gcHLd04dmoDhnnw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873269;
+	b=SORxTZvcsiBLdWlq3IgVWLcs/0Fj62wEEgZXU3T96br+pL7UQLa3lmMIwEXIbCvR+w7d
+	 5+9h3v3tFYw06800U/o9qTkOBtzrKUgSPh1LDZ7CcpsYiK9roiOMTuqde83ShGNHOrnnR
+	 I/Z7+Uf/6znraHdTn29QJK3+OYk6a0TA+n7jAjeyznFPSAA1ZijEvV9l+YJeIJzJv3QlY
+	 gLxh0Vtiavuj4bO1bS++LY7IRkzyOEtjEzL5pEvp0j5utjXZZjX5dttJrs7ktgOboO3eO
+	 YmJAD0KJIWuMMTsCfLAsF1HN8bbsjUwcY50yv/IoXNkfouIhdt1Ue7XGO289ZTaau5A==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873256;
+	c=relaxed/simple; t=1797873269;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8b3b789SXlfSYOunp/57vCHOboNatnth8jF3HpU6B5s=;
-	b=inekN2zuO4zecRA1i8/K/p3lQ0FVAeYUhiNypQD1DFnobHeTMwwHGK6MJdv5jd/q5zMS
-	 Adfpv8btgmh+MqvMaB1/9z3Jmb7hthGWaGoOEc3N+htCBCLew2J9EvFPZvxQwVxfHYNJR
-	 UMj/Yyen+ll3B3KcrNqzUteasCnsgx8/7Rx7OhihyBZr4D0bfTMJJjT7rtd2ssduroQJA
-	 w+UFppQljMxc2cBho2tyQMbqM3P6wN+CucONwo03qMnbTLSgBnUphc6jp2pSD8Fj2jQX1
-	 +OiQrQQeiyHYuGVmh+TervMA88KppIYToFqtRxRy/QcBW2wlF7OqrWjbvKLXMsRYysw==
+	bh=x98XCp1maM+ZDFRw7jseJ7nzY9qKZvlsNvwy4orxp7A=;
+	b=gNtuZhuctQBpoKGBAhkkb29Dv3U4SuFyB5IwYk5aUe61gfFfulZDrvkOc2L4EaJAAOsJ
+	 nrX2JA2lIx7uouglXGBFeZhP6uQKXDqn0DmJLCp3+PCnXysl0iAae7eM3ibPeh1DDgrfR
+	 eEM5N7AeKQ6cytuLDzlhd4TbYNTvZ298NNaxD9130d0LbrpiUOUql+Lctim/qdowY6/8z
+	 e8UchPQuDhta0fPHR+0d6dzh19uQu1SFPhY0InVBVRp1y46Lm4fTzxta385nONes3nWqf
+	 dsrQViCwPw8vt+NAis7FpTV3sFyDfqq8z4CMBYl0zQQub0lMcqxcteaC/m4lEFxOd4w==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=NNMJ2nH7;
+ header.s=k20260515 header.b=EjJpd04J;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 1DEEEF8068E
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:14:15 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1DEEEF8068E
+	by alsa1.perex.cz (Postfix) with ESMTPS id B92FAF80649
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:14:27 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B92FAF80649
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=NNMJ2nH7
+ header.s=k20260515 header.b=EjJpd04J
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D8A8A621CC;
-	Mon, 21 Dec 2026 17:14:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B4C1F000DB;
-	Mon, 21 Dec 2026 17:14:12 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D3226600BC;
+	Mon, 21 Dec 2026 17:14:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8679A1F000E8;
+	Mon, 21 Dec 2026 17:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873253;
-	bh=wRQYWxcLEqlWkAYVYLRWoLhUSrOUYZsx/nNBXQqpLOg=;
+	s=k20260515; t=1797873266;
+	bh=xt3QLr3eJKHq4WjkutDgAziibMGq+1RvXBo2mjUoC7o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NNMJ2nH7FT5+lHV5FZnLGJlwtyHvaiJJM85Ketu2HrMakG6GYB8q1tsQ/LV+ZLCn6
-	 Z09UQnUrShzJwdr72leki81nH//1pTWP1g3g8tU0HFE9HZ2YtW59LfC5MzkBr2JuYY
-	 +9s0bJneg9+UMss8n7ei6V495meozNq4pevhtgUfgFjhGB0JpiT5Z3xH6Jh813xuox
-	 Qn4yte1+tkusqEwqJflLrJaFrTAf8FSjuKtasEwv2V01OjThsdBhCIhsjRJno3I1Ur
-	 ysVmUPpi6iQq3sutx/7/zj9ogGeEgf4uI308XLFgiZ9hjyZwiagALD+oOhO4BBqKqJ
-	 m1f5ajuNqyUOg==
+	b=EjJpd04JpyemveoM4FdJpdTe5Fr5WBYAHX2/bAt7FYFBnkr43p+sGRtsVeCnoBlSx
+	 kmeL2YdrN/sRI0fw7Iily1JflhFQzQwr+695qEI2XaLdsNIElfdh27x022MWt7zTOz
+	 55z1Gw7wJopxvRiRK6fBQqHh6g4S5u7hKVIjBeC81cwEqjTS/3pD1bv/jHUuDneAn1
+	 uSPC3Zgml6YfnC2lXI101ngpUPnzosWkm6eDYi0d6QxKxnr3apbnw1zdXPoqq+k9NJ
+	 DpFTUawIiE3Apc7w8UFJ9Evek8xjTKDqhaEl9G10eaqk9rlU56IJ2wKS1qPc0TsdNr
+	 sJAYiZYgIAtTQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: =?UTF-8?q?Gon=C3=A7alo=20Miranda?= <me@goncalom.dev>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: wsa885x: Reset registers on
- teardown for B2B playback
-Date: Mon, 21 Dec 2026 11:49:06 -0500
-Message-ID: <20261221171316.1184659-31-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/conexant: Add quirk for Acer Aspire
+ Go 16 mic mute LED
+Date: Mon, 21 Dec 2026 11:49:12 -0500
+Message-ID: <20261221171316.1184659-37-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: NNKYTPPLXQ2KAQWJODFU3P7TU4LO262S
-X-Message-ID-Hash: NNKYTPPLXQ2KAQWJODFU3P7TU4LO262S
+Message-ID-Hash: 2RJHQJ6KRDLBIWAG7WNJH7D5BTC3OGNY
+X-Message-ID-Hash: 2RJHQJ6KRDLBIWAG7WNJH7D5BTC3OGNY
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/NNKYTPPLXQ2KAQWJODFU3P7TU4LO262S/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/2RJHQJ6KRDLBIWAG7WNJH7D5BTC3OGNY/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,338 +129,225 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+From: Gonçalo Miranda <me@goncalom.dev>
 
-[ Upstream commit a17b02fa1d670d68952d3ffc1e82a6a4c73ac57f ]
+[ Upstream commit dbfd3fb74ce4adb7a87da975ba0250b8aa6c571e ]
 
-During back-to-back speaker playback the PA sometimes fails to enable
-because a few I2S/TDM and clock source registers retain their previous
-state and are not reprogrammed on the next stream.
+The Acer Aspire Go 16 (AG16-71P) uses a Conexant SN6180 codec
+(subsystem ID 0x1025:0x1937) with the microphone mute LED wired
+to GPIO4. Add a quirk entry so the kernel drives the LED in sync
+with the microphone mute state.
 
-Reset the relevant I2S/TDM, clock source and bandgap override registers
-in hw_free() so the codec is torn down cleanly and the speaker amplifier
-comes up reliably on back-to-back use cases. Move the bandgap override
-reset out of set_sysclk() into the teardown path where it belongs.
+The fixup reuses the existing cxt_setup_mute_led() helper with
+mask 0x10, matching the behavior verified on the hardware.
 
-Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261006053717.3455143-2-prasad.kumpatla@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Gonçalo Miranda <me@goncalom.dev>
+Link: https://patch.msgid.link/20261012110024.25310-1-me@goncalom.dev
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: ASoC: codecs: wsa885x: Reset registers on teardown
-for B2B playback
+The commit should be backported to this tree (v7.3.6). It is a standard
+hardware quirk: one subsystem-ID entry that reuses a helper the tree
+already has, and it applies cleanly.
 
-**Tree:** v7.3.6 (`git describe HEAD`; Makefile has 7.3.6). **Upstream
-commit:** a17b02fa1d670, first in v7.4-rc1.
-
-## Phase 1: Commit message forensics
-
-**Step 1.1 (subject)**
-- Subsystem is `ASoC: codecs: wsa885x`. The verb is "Reset", plus "for
-  B2B playback".
-- Record: the claimed intent is to restore codec registers on teardown
-  so back-to-back playback works.
-
-**Step 1.2 (tags)**
-- Signed-off-by: Prasad Kumpatla (the author, who also wrote the
-  driver).
-- Signed-off-by: Mark Brown (ASoC maintainer).
-- Link: patch.msgid.link/20261006053717.3455143-2-…
-- There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- Record: one author SoB and the maintainer's SoB. No syzbot report and
-  no reporter.
-
-**Step 1.3 (body)**
-- During back-to-back speaker playback, "the PA sometimes fails to
-  enable" because the I2S/TDM and clock-source registers keep their old
-  state and are not reprogrammed.
-- The fix resets them in `hw_free()` and moves the bandgap override
-  clear from `set_sysclk()` into teardown.
-- Record: the symptom is intermittent loss of speaker output on the
-  second and later streams. The root cause is stale register state plus
-  a wrong ordering of the bandgap override clear.
-
-**Step 1.4 (hidden fix?)**
-- Record: this is not hidden. It is an explicit functional fix for a
-  hardware sequencing bug.
+## Phase 1: Commit message
+- **Step 1.1 Record:** subsystem `ALSA: hda/conexant`; verb "Add quirk";
+  it makes the mic-mute LED on the Acer Aspire Go 16 (AG16-71P) follow
+  the microphone mute state.
+- **Step 1.2 Record:** Author SoB from Gonçalo Miranda; `Link:` to
+  patch.msgid.link/20261012110024.25310-1-me@goncalom.dev; maintainer
+  SoB from Takashi Iwai. There is no Reported-by, Tested-by, Fixes or
+  Cc: stable. The author says the 0x10 mask was "verified on the
+  hardware".
+- **Step 1.3 Record:** The machine has an SN6180 codec, subsystem ID
+  0x1025:0x1937, with the mic-mute LED wired to GPIO4. Without a quirk
+  the driver never drives that GPIO, so the LED never shows the mute
+  state.
+- **Step 1.4 Record:** This is not a disguised fix. It is a plain
+  hardware quirk, which is an explicit stable exception category.
 
 ## Phase 2: Diff analysis
-
-**Step 2.1 (scope)**
-- Record: one file (`sound/soc/codecs/wsa885x.c`), +10/−1, in
-  `wsa885x_codec_set_sysclk()` and `wsa885x_codec_hw_free()`. It is a
-  single-file surgical change.
-
-**Step 2.2 (hunks)**
-- `set_sysclk`: the `BG_TVP_OVRD_CTL = 0x00` write after PLL lock is
-  removed. The PLL-lock-failure cleanup path still clears it.
-- `hw_free` (playback only, under `state_lock`): before this change it
-  only cleared `PA_FSM_CTL`. After it, it also writes 10 registers back
-  to reset values (I2S reset/CFG/TDM/CH_RX/CH_TX/CTL0,
-  CLK_SOURCE_ENABLE, BG_TVP_OVRD_CTL).
-- Record: only the normal teardown path and the sysclk setup path
-  change.
-
-**Step 2.3 (mechanism)**
-- The regmap uses `REGCACHE_MAPLE` (line 1142). There is no runtime PM
-  and no `regcache_sync`.
-- `hw_params()` and `set_tdm_slot()` program the enable bits with
-  `regmap_update_bits()`: I2S_CTL0 ENABLE, TDM_CTL0 TDM_EN, CH_TX bits,
-  and the I2S_RESET pulse. On a cached map, `regmap_update_bits()` skips
-  the bus write when the value is unchanged.
-- So on a second stream those registers are not rewritten, which matches
-  "retain their previous state and are not reprogrammed".
-- The author's reply on the list adds that `BG_TVP_OVRD_CTL` must be
-  cleared only after the PLL is off and the device is in PS3. Clearing
-  it in `set_sysclk()` breaks that sequence and causes the failure.
-- Record: a logic/hardware-sequencing bug. The PA fails to start on
-  back-to-back streams.
-
-**Step 2.4 (quality)**
-- Every value written in `hw_free` equals the driver's own
-  `reg_defaults` entry: I2S_CTL0 0x06, TDM_CTL1 0x05, TDM_CH_RX 0x08
-  (CH3_EN), the others 0.
-- The one risk is that clearing CLK_SOURCE_ENABLE and the TDM config
-  would break the next stream unless they are reprogrammed. I checked:
-  in v7.3 the Hawi/Maili card (`hawi_priv_data`, `codec_sysclk_set =
-  true`) calls the codec's `set_sysclk` and `set_tdm_slot` from per-
-  stream `hw_params` (sc8280xp.c:162/291 and common.c:154). `set_sysclk`
-  always writes CLK_SOURCE_ENABLE=0x02.
-- Record: obviously correct relative to the driver's defaults and per-
-  stream programming. Regression risk is confined to this driver.
+- **Step 2.1 Record:** One file, +13/−0. It adds one enum value, one
+  5-line fixup function, one `cxt_fixups[]` entry and one
+  `SND_PCI_QUIRK` line. Scope: a single-file, surgical change.
+- **Step 2.2 Record:** Before, 0x1025:0x1937 matched no quirk and the
+  GPIO4 LED was never driven. After, at PRE_PROBE the fixup calls
+  `cxt_setup_mute_led(codec, 0, 0x10)`. That registers only the mic-mute
+  LED classdev and sets `gpio_mic_led_mask = 0x10`.
+  `cxt_init_gpio_led()` (line 152) then configures the GPIO mask and
+  direction.
+- **Step 2.3 Record:** Category (h), hardware workaround: a quirk table
+  entry.
+- **Step 2.4 Record:** The fix is obviously correct. It copies the
+  pattern of `cxt_fixup_mute_led_gpio` and
+  `cxt_fixup_hp_zbook_mute_led`, and only this one SSID is affected.
+  Regression risk is close to zero.
 
 ## Phase 3: Git history
-
-**Step 3.1 (blame)**
-- Record: all touched code comes from 1d0368c9873cd ("ASoC: codecs: add
-  Qualcomm WSA885X codec driver"). That commit is in v7.3 and not in
-  v7.2.
-
-**Step 3.2 (Fixes:)**
-- Record: there is no Fixes: tag. The implicit target is 1d0368c9873cd,
-  which is present in this tree.
-
-**Step 3.3 (file history)**
-- Record: v7.3..origin/master touches this file only with this commit
-  and a treewide devm_kmalloc_obj conversion. Nothing else is needed;
-  this is standalone.
-
-**Step 3.4 (author)**
-- Record: Prasad Kumpatla wrote the driver itself and many Qualcomm ASoC
-  sc8280xp/common patches.
-
-**Step 3.5 (dependencies)**
-- Record: none. Every register macro is already defined in v7.3, and
-  `git apply --check` on v7.3.6 succeeds cleanly.
+- **Step 3.1 Record:** `cxt_setup_mute_led()` came from 56b26497bb4b7
+  ("Add quirk for mute LED control on HP ZBook G5", v5.12-rc3), so the
+  helper has been in place for a long time.
+- **Step 3.2 Record:** There is no Fixes: tag. This is a new-hardware
+  quirk, so no single commit introduced a bug.
+- **Step 3.3 Record:** Upstream, the patch sits on top of b57f5571a3e88
+  (Huawei MateBook 14 SN6140). That commit is not in this tree, but it
+  only shows up in the 20-line display context of the diff above. The
+  patch's real 3-line context does not depend on it. The patch is
+  standalone, not part of a series.
+- **Step 3.4 Record:** The author is a first-time contributor with no
+  other `sound/` commits. The patch was applied by the subsystem
+  maintainer.
+- **Step 3.5 Record:** No prerequisites. `cxt_setup_mute_led`,
+  `cxt5066_fixups` and the `cxt_fixups[]` infrastructure all exist
+  locally.
 
 ## Phase 4: Mailing list
+- **Step 4.1 Record:** `b4 dig -a` shows only v2, which is the applied
+  version. v2 only moved the quirk line into correct PCI SSID sort
+  order, as Takashi asked. Takashi replied "Applied to for-next branch
+  now. Thanks." There were no objections and no NAKs.
+- **Step 4.2 Record:** Recipients were linux-sound@vger.kernel.org,
+  Takashi Iwai and Jaroslav Kysela (the maintainers).
+- **Step 4.3 Record:** No external bug report. The author is the
+  hardware owner.
+- **Step 4.4 Record:** Single patch, no series.
+- **Step 4.5 Record:** Could not check. `lei` timed out and lore's
+  search returned 403.
 
-**Step 4.1 (`b4 dig -a`)**
-- v1 1/8 (2026-09-23) was part of a Hawi/Maili audio enablement series.
-  Mark Brown dropped the series because its dependencies were not
-  merged.
-- It was reposted as 1/3 (2026-10-06) in a "self-contained" split
-  series. That version was applied.
-- Reviewer Ajay Kumar Nandam asked whether leaving BG_TVP_OVRD at 0x03
-  during the active stream was intentional. The author said yes, and
-  that the early clear "violates that sequence and causes the back-to-
-  back playback issue".
-- There were no NAKs and no stable nomination.
-- Record: the applied version is the latest. The review concern was
-  answered by the author.
-
-**Step 4.2 (`b4 dig -w`)**
-- Record: Srinivas Kandagatla, Liam Girdwood, Mark Brown, Jaroslav
-  Kysela, Takashi Iwai, linux-sound and linux-arm-msm were on Cc. Mark
-  applied it.
-
-**Step 4.3 (bug report)**
-- Record: there is no external report. The bug was found by the vendor
-  on MTP reference boards.
-
-**Step 4.4 (series)**
-- Record: patches 2/3 (Maili card config) and 3/3 (defconfig) are
-  independent. 1/3 stands alone.
-
-**Step 4.5 (stable list)**
-- Record: a lei search for wsa885x on stable@ found 0 matches.
-
-## Phase 5: Semantic analysis
-
-**Step 5.1**
-- Record: `wsa885x_codec_set_sysclk()` and `wsa885x_codec_hw_free()`,
-  both DAI ops.
-
-**Step 5.2 (callers)**
-- `set_sysclk` is called from `sc8280xp_tdm_hw_params` /
-  `sc8280xp_snd_hw_params` on every stream.
-- `hw_free` is called by the ASoC core on every stream close/stop.
-- Record: both run on every playback stream for this codec.
-
-**Step 5.3 (callees)**
-- Record: `regmap_multi_reg_write` / `regmap_write` only.
-
-**Step 5.4 (reachability)**
-- Record: an ordinary userspace audio open → play → close → play
-  sequence reaches this.
-
-**Step 5.5 (similar patterns)**
-- Record: not applicable. This is device-specific register sequencing.
+## Phase 5: Code semantics
+- **Step 5.1 Record:** Adds `cxt_fixup_acer_aspire_go_mute_led()`.
+- **Step 5.2 Record:** It is called through `snd_hda_pick_fixup(...,
+  cxt5066_fixups, cxt_fixups)` in the probe `default:` branch. The
+  SN6180 codec (`HDA_CODEC_ID(0x14f120d1)`) reaches that branch,
+  confirmed in the local file.
+- **Step 5.3 Record:** It calls `snd_hda_gen_add_micmute_led_cdev()`
+  with `cxt_gpio_micmute_update`, and that writes GPIO_DATA on NID 0x01.
+- **Step 5.4 Record:** Reached only at codec probe on a machine with
+  SSID 1025:1937.
+- **Step 5.5 Record:** There are many sibling GPIO mute-LED quirks in
+  the same table, all HP machines.
 
 ## Phase 6: Local tree
-
-**Step 6.1**
-- Record: the driver and the exact buggy code are present in v7.3.6
-  (`git diff v7.3 HEAD` on the file is empty). The bug dates from v7.3,
-  when the driver was introduced.
-
-**Step 6.2**
-- Record: it applies cleanly.
-
-**Step 6.3**
-- Record: no alternative fix is present.
+- **Step 6.1 Record:** The tree is v7.3.6. `sound/hda/codecs/conexant.c`
+  exists with every symbol the patch uses. 1025:1937 is not already
+  present.
+- **Step 6.2 Record:** `git apply --check` succeeds; all four hunks
+  apply, at offsets of −1, −62 and −66 lines.
+- **Step 6.3 Record:** No conexant changes between v7.3 and v7.3.6. No
+  existing quirk for this SSID.
 
 ## Phase 7: Subsystem
-
-**Step 7.1**
-- Record: ASoC codec driver, peripheral criticality. It only affects
-  Qualcomm Hawi/Maili platforms with WSA8855 amplifiers.
-- In v7.3 the Hawi/Maili sound-card compatibles and clock drivers exist,
-  but no in-tree DTS instantiates `qcom,wsa8855`.
-- hawi.dtsi only arrives in 7.4, and its audio nodes are not upstream
-  even in 7.4-rc5. Users therefore need vendor DTs.
-
-**Step 7.2**
-- Record: a very active area, with lots of new Qualcomm audio
-  enablement.
+- **Step 7.1 Record:** HDA audio codec driver; PERIPHERAL, affecting
+  only this laptop model.
+- **Step 7.2 Record:** The file is active and gets regular quirk
+  additions (for example 191fe151eb85f, and b84bc6835a6b9 /
+  84f01b7c17d32 in mainline).
 
 ## Phase 8: Impact and risk
-
-**Step 8.1**
-- Record: driver-specific, Hawi/Maili WSA8855 users.
-
-**Step 8.2**
-- Record: triggered by any back-to-back speaker playback, which is a
-  common use pattern on affected devices. It is intermittent.
-
-**Step 8.3**
-- Record: the speaker PA fails to enable, so there is no audio output.
-  That is a functional failure, MEDIUM severity. It is not a crash or
-  corruption.
-
-**Step 8.4**
-- Record: benefit is moderate for affected hardware users (speakers
-  working reliably). Risk is very low: 11 lines, no new API, the values
-  written are the driver's own defaults, and per-stream reprogramming is
-  verified.
+- **Step 8.1 Record:** Only owners of the Acer Aspire Go 16 (AG16-71P).
+- **Step 8.2 Record:** Every boot on that machine. Unprivileged users
+  cannot trigger anything harmful.
+- **Step 8.3 Record:** Without the quirk, the mic-mute LED does not show
+  mic mute status. That is a broken privacy indicator, not a crash.
+  Severity is LOW to MEDIUM.
+- **Step 8.4 Record:** Benefit is moderate, because the hardware works
+  correctly for these users. Risk is very low: 13 lines, gated on a
+  single SSID, using a helper with five years of history. The trade-off
+  favours backporting.
 
 ## Phase 9: Synthesis
-
-**For:**
-- A real, user-visible hardware failure (no speaker output) in a driver
-  that exists in this tree since v7.3.
-- A tiny, self-contained fix by the driver's author with hardware
-  knowledge, applied by the ASoC maintainer.
-- It applies cleanly, has no dependencies and no follow-up fixes
-  upstream, and the code analysis supports the mechanism.
-
-**Against:**
-- No Tested-by or Reviewed-by on the final patch.
-- A small user base: no in-tree DT uses the codec in v7.3.
-- It changes active-stream bandgap override behavior, which the author
-  confirmed is intentional per the hardware sequence.
-
-**Unresolved:**
-- The hardware sequencing requirement (BG_TVP_OVRD clear only after PS3)
-  can't be checked without the datasheet. I am taking the vendor
-  author's word for it.
-
-**Stable rules checklist:**
-1. Obviously correct: PASS (defaults match, per-stream reprogramming
-   verified).
-2. Real bug: PASS (PA fails to enable on back-to-back playback).
-3. Important: PASS, moderate severity (audio output loss on affected
-   hardware).
-4. Small: PASS (+10/−1, one file).
-5. No new features: PASS.
-6. Applies: PASS (clean).
-
-**Exception category:** effectively a hardware workaround/sequencing fix
-for an existing driver.
-
-**Decision:** a small, low-risk fix for a functional failure in a driver
-present in v7.3, with no dependencies. The benefit for affected users
-outweighs the minimal risk.
+- **Step 9.1 Record:**
+  - **For:** a standard hardware quirk; tested on the hardware; applied
+    by the maintainer; trivial and self-contained; applies cleanly here.
+  - **Against:** only LED behaviour is affected, and Takashi queued it
+    for for-next rather than for-linus.
+  - **Unresolved:** whether the stable list ever discussed it.
+- **Step 9.2 Record:**
+  1. Obviously correct and tested: PASS (copies the existing pattern;
+     verified on the hardware).
+  2. Fixes a real issue: PASS (the LED does not work on shipping
+     hardware).
+  3. Important issue: FAIL in the strict sense, since it is not a crash,
+     security bug or corruption. The quirk exception covers this.
+  4. Small and contained: PASS (+13 lines).
+  5. No new features or APIs: PASS (a quirk entry only).
+  6. Applies to the local tree: PASS.
+- **Step 9.3 Record:** Exception category: hardware quirk for an
+  existing driver.
+- **Step 9.4 Record:** YES.
 
 ## Verification
-- [Phase 1] Read the upstream commit a17b02fa1d670 message: it has only
-  the author SoB, the maintainer SoB and a Link: tag.
-- [Phase 2] Read the diff and the current v7.3.6 code: `hw_free`
-  previously reset only `PA_FSM_CTL`, and `set_sysclk` cleared
-  `BG_TVP_OVRD_CTL` after PLL lock.
-- [Phase 2] Grepped register uses: the `hw_free` values match the
-  `wsa885x_codec_reg_defaults` entries at lines 349, 380 and 391-398.
-  `hw_params` and `set_tdm_slot` use `regmap_update_bits`. The cache is
-  `REGCACHE_MAPLE` and there is no regcache_sync or runtime PM.
-- [Phase 3] `git log v7.3..origin/master -- wsa885x.c`: only this commit
-  and a treewide conversion. The driver commit 1d0368c9873cd is an
-  ancestor of v7.3 and not of v7.2.
-- [Phase 3] `git describe --contains`: the fix is first in v7.4-rc1.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeded.
-- [Phase 4] `b4 dig -a`: v1 1/8 (09-23, the series Mark dropped) and v1
-  1/3 (10-06, applied).
-- [Phase 4] Read the thread mbox: one reviewer question on BG_TVP_OVRD
-  and the author's answer that it is intentional and is the cause of the
-  bug. No NAKs. Krzysztof objected only to the defconfig patch 3/3.
-- [Phase 4] `b4 dig -w`: the ASoC maintainers and lists were on Cc.
-- [Phase 4] Stable-list lei search for wsa885x: 0 hits. No commit
-  referencing a17b02fa1d67 exists upstream.
-- [Phase 5] In v7.3 sc8280xp.c, `hawi_priv_data` has `codec_sysclk_set =
-  true`, and codec `set_sysclk` is called from per-stream `hw_params`
-  (lines 162 and 291). common.c:154 calls codec `set_tdm_slot`.
-- [Phase 6] `git ls-tree` for v7.3 dts/qcom: no hawi or maili DTS. `git
-  grep qcom,wsa8855` in origin/master `arch/`: none, only the binding.
-- UNVERIFIED: the hardware requirement that BG_TVP_OVRD is cleared only
-  after PLL-off/PS3. This rests on the author's statement because the
-  datasheet is not available.
+- [Phase 1] Read the upstream commit dbfd3fb74ce4a and its tags: author
+  and maintainer SoBs and a Link only.
+- [Phase 2] Read `cxt_setup_mute_led()` and `cxt_init_gpio_led()` in the
+  local file: a mic-mute-only setup works with `mute == 0`.
+- [Phase 3] `git blame`: the helper is from 56b26497bb4b7 (v5.12-rc3).
+  `git log v7.3..HEAD -- conexant.c` is empty. b57f5571a3e88 (MateBook
+  14) is the upstream predecessor and is not in this tree.
+- [Phase 4] `b4 dig -a`: only v2. `b4 dig -w`: the maintainers and
+  linux-sound were recipients. Read the saved mbox: Takashi applied it
+  to for-next with no objections.
+- [Phase 5] Probe code: SN6180 (0x14f120d1) goes through `default:` to
+  `cxt5066_fixups`.
+- [Phase 6] `git describe`: v7.3.6. `git format-patch -1 dbfd3fb74ce4a |
+  git apply --check`: all four hunks apply cleanly with offsets.
+- **Unverified:** stable-list discussion (`lei` timed out, lore search
+  returned 403). Whether the LED misbehaves in practice on the AG16-71P
+  beyond the author's own report.
 
 **YES**
 
- sound/soc/codecs/wsa885x.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ sound/hda/codecs/conexant.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/sound/soc/codecs/wsa885x.c b/sound/soc/codecs/wsa885x.c
-index 1faa8541a872e..5ffbf9e89fd93 100644
---- a/sound/soc/codecs/wsa885x.c
-+++ b/sound/soc/codecs/wsa885x.c
-@@ -896,7 +896,6 @@ static int wsa885x_codec_set_sysclk(struct snd_soc_dai *dai, int clk_id,
- 
- 	regmap_write(wsa885x->regmap, WSA885X_DIG_CTRL0_SYS_CLK_SEL, 0x00);
- 	regmap_write(wsa885x->regmap, WSA885X_DIG_CTRL0_POWER_FSM_CTL1, 0x01);
--	regmap_write(wsa885x->regmap, WSA885X_ANA_TOP_BG_TVP_OVRD_CTL, 0x00);
- 
- 	return 0;
+diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
+index 91cbd728372f1..a141c94eee13b 100644
+--- a/sound/hda/codecs/conexant.c
++++ b/sound/hda/codecs/conexant.c
+@@ -302,6 +302,7 @@ enum {
+ 	CXT_FIXUP_HP_SPECTRE,
+ 	CXT_FIXUP_HP_GATE_MIC,
+ 	CXT_FIXUP_MUTE_LED_GPIO,
++	CXT_FIXUP_ACER_ASPIRE_GO_MUTE_LED,
+ 	CXT_FIXUP_HP_ELITEONE_OUT_DIS,
+ 	CXT_FIXUP_HP_ZBOOK_MUTE_LED,
+ 	CXT_FIXUP_HEADSET_MIC,
+@@ -809,6 +810,13 @@ static void cxt_fixup_hp_zbook_mute_led(struct hda_codec *codec,
+ 		cxt_setup_mute_led(codec, 0x10, 0x20);
  }
-@@ -1006,6 +1005,16 @@ static int wsa885x_codec_hw_free(struct snd_pcm_substream *substream,
- 				 struct snd_soc_dai *dai)
+ 
++static void cxt_fixup_acer_aspire_go_mute_led(struct hda_codec *codec,
++					      const struct hda_fixup *fix, int action)
++{
++	if (action == HDA_FIXUP_ACT_PRE_PROBE)
++		cxt_setup_mute_led(codec, 0, 0x10);
++}
++
+ static void cxt_fixup_hp_a_u(struct hda_codec *codec,
+ 			     const struct hda_fixup *fix, int action)
  {
- 	static const struct reg_sequence regs[] = {
-+		{ WSA885X_DIG_CTRL1_I2S_RESET_CTL, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_CFG0_TDM_TX, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_CFG1_TDM_TX, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_TDM_CTL1, 0x05 },
-+		{ WSA885X_DIG_CTRL1_I2S_TDM_CTL0, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_TDM_CH_TX, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_CTL0, 0x06 },
-+		{ WSA885X_DIG_CTRL1_I2S_TDM_CH_RX, 0x08 },
-+		{ WSA885X_DIG_CTRL0_CLK_SOURCE_ENABLE, 0x00 },
-+		{ WSA885X_ANA_TOP_BG_TVP_OVRD_CTL, 0x00 },
- 		{ WSA885X_DIG_CTRL0_PA_FSM_CTL, 0x00 },
- 	};
- 	struct wsa885x_priv *wsa885x;
+@@ -1069,6 +1077,10 @@ static const struct hda_fixup cxt_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cxt_fixup_mute_led_gpio,
+ 	},
++	[CXT_FIXUP_ACER_ASPIRE_GO_MUTE_LED] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = cxt_fixup_acer_aspire_go_mute_led,
++	},
+ 	[CXT_FIXUP_HP_ELITEONE_OUT_DIS] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cxt_fixup_update_pinctl,
+@@ -1178,6 +1190,7 @@ static const struct hda_quirk cxt5066_fixups[] = {
+ 	SND_PCI_QUIRK(0x1025, 0x054c, "Acer Aspire 3830TG", CXT_FIXUP_ASPIRE_DMIC),
+ 	SND_PCI_QUIRK(0x1025, 0x054f, "Acer Aspire 4830T", CXT_FIXUP_ASPIRE_DMIC),
+ 	SND_PCI_QUIRK(0x1025, 0x136d, "Acer Swift SF314", CXT_FIXUP_ACER_SWIFT_HP),
++	SND_PCI_QUIRK(0x1025, 0x1937, "Acer Aspire Go 16", CXT_FIXUP_ACER_ASPIRE_GO_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8079, "HP EliteBook 840 G3", CXT_FIXUP_HP_DOCK),
+ 	SND_PCI_QUIRK(0x103c, 0x807C, "HP EliteBook 820 G3", CXT_FIXUP_HP_DOCK),
+ 	SND_PCI_QUIRK(0x103c, 0x80FD, "HP ProBook 640 G2", CXT_FIXUP_HP_DOCK),
 -- 
 2.53.0
 
