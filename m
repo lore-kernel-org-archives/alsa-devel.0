@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA241606A642
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:04:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E134606A660
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Nu3OSyRK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZZMZIfj
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ENmrx/sZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaJZIaqa
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id F2A2C608EB;
-	Mon, 21 Dec 2026 19:03:55 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz F2A2C608EB
+	by alsa0.perex.cz (Postfix) with ESMTPS id D8D7C60922;
+	Mon, 21 Dec 2026 19:04:11 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D8D7C60922
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876246;
-	bh=9ayNdMAOGS3z6ZpT9PTKPdlO3GdG1qM6SapGVROGcsg=;
+	s=default; t=1797876261;
+	bh=oGgrLo3AG60WuAAlfNL5S4mMfHS1rmuJhkpZ8LDwbIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=Nu3OSyRK/PibPGQoGHmpnGDZGSbozc9A0YrfRikq880oQqPGTlzqcDVDomz9a88VI
-	 DT6ttPg0y320JZHTMxU9YwpW9UW5Fus0sf5VjsLG0xxCie/gLQ9Pp1+rBL1HEZW0VZ
-	 QejvhHnKPN61JXejSN3UE42onwWONtqFueNtkRZQ=
+	b=ENmrx/sZ667CFF/Yzb4gA4BSki60FHt2OAz6ME3620zBGSH2PNJDwc0CQLpAYeYQD
+	 y4mnfGob6Zh7AV5gftitqb6/nHhgPiVzbhBV5K9p3Xre6Bg/7hRhLyC8qj1M3vALrP
+	 VoK5MUEvudT7pVTEyIYdkheWkeKke+UiJv0h7nNA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F369CF896B7; Mon, 21 Dec 2026 18:49:08 +0100 (CET)
+	id 8D5B6F89CE8; Mon, 21 Dec 2026 18:49:18 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 74CDDF89CDA;
-	Mon, 21 Dec 2026 18:49:08 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 62420F89ACC;
+	Mon, 21 Dec 2026 18:49:18 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7BA84F89CA6; Mon, 21 Dec 2026 18:49:02 +0100 (CET)
+	id 16CF7F899DC; Mon, 21 Dec 2026 18:49:13 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875340;
-	b=jHpDqvdUZpATVeJAlb2hEX7ht71KMfEdr/+aP9ivInndBV+/5/P+jSARCJOVCIndUkGO
-	 rBtBGzOOr9IoWR7uy1ujNI+MHOTBvBWmUCuP7P5Tq6bRMGti+HcBLTrrJBkthlgudeifX
-	 Qd22/4gqI3t5EnRxjoZ13KeEXD+eRcAFk7qj4Up1wpLGGgz7FZzOMnwv3JBgIXFfLo64T
-	 AVoO/uPCs1M9a6TPkNG5TcY773yAlVJfEf0VqGtLPfZCk1GUtocQXFohgTU8s/203c5Xf
-	 SGRcB3V+hTeoAIeK3aJJgN6s6QXtf0LCFfLVpfZukg3LhJMIKxxZKVnbeK6wpic+4mA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875350;
+	b=PeU0RzrqgGRqJ1eOBh/fpc6lcIVTmSmfGwnuOfqzEc+CxvxrqXLw6ZWje46u3UMlzSRZ
+	 BmOXxnh92jlIhWbm5hdBMBkYlnB2EtE6heEut5j5lmOTDzjXakxDthb21RYj6UPWsyVeg
+	 gg7VZ6an8tZQUnFMdxBT58s7xNt2dqCW905bn11C3RBMwWufhrwv/CmYtl+TxjofmtEkU
+	 68ybIGWT5OUIO4rOOIh3NXlIuMxb4LLg+D0Th3F+M7wCWqIGElrR063xcrgZI9R9RW539
+	 KRxIlhR6YFJq92+htlq6eIWHbTZz20vJwAzqugjuMb92RssJ6XKidn1FpczrKh0FCHw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875340;
+	c=relaxed/simple; t=1797875350;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=9ayNdMAOGS3z6ZpT9PTKPdlO3GdG1qM6SapGVROGcsg=;
-	b=SrJHkNAE8X0EQWK0U66VtgBbjY2FFsX1u837uNldE0MtenCFtn1BI1OvaX3u7Jkt2HRM
-	 +GevX2fE/ziHXF4oU0w2Wo2/odeRDnjbA2PPeEas5u7HEp4h4ppIKi8VNbww//mpkMX1g
-	 aovbtEKQ2gPgdf5CnyZjhQ9eFWPoO+J1t+TVZE3WW1LLDpLvWliw+JhX+qOcThHXqNhQP
-	 vWhcLxe0FFe55mavYek4f5GLcfE4uh7DFcq5+bBFhm2oPg8kgIGXXt891WkcUzbOlH2P+
-	 9xR/r/vDpy3tLgpk4DM6JG7u3ozXe//KlSPpBFq8d8dPRMJIN1OZS1FBjwZ4FaZkyZA==
+	bh=oGgrLo3AG60WuAAlfNL5S4mMfHS1rmuJhkpZ8LDwbIQ=;
+	b=OOSrTCO96UVQfq0DK7H2Zdul0O7n8sXGGy+m1YE2zks9jJpaSZgP7ubLkyHL9afqNXwe
+	 fEh+cspaLBua4WzJ8fHJNXi9QZD+3lOTlP+GHbMH0YiKibIRrKjUG3SAEqyZbYadktxPd
+	 giHpjdggjG4QfGrN+6erOl3zjrsbxt9ei41ZuV3RMolEew5kOIUjS5CuxOt2FOqdDAsjB
+	 QZQuNK+od7h4PhAUb17P5BaBr63r3rd0g0rjH89QSDpWqxdwi7kP/nMjfs5vv0VAg1U/o
+	 kbGO1gydJrJ1RZ/HSEYtbgzjOZFyDkk5fAo7W8V7oZO0YiWzeOIBhJSMHZr14EKT62g==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=IZZMZIfj;
+ header.s=k20260515 header.b=LaJZIaqa;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 4740FF89630
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:48:59 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4740FF89630
+	by alsa1.perex.cz (Postfix) with ESMTPS id 62806F806E1
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:49:09 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 62806F806E1
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=IZZMZIfj
+ header.s=k20260515 header.b=LaJZIaqa
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4FFD3627E7;
-	Mon, 21 Dec 2026 17:48:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB431F000D9;
-	Mon, 21 Dec 2026 17:48:56 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3BA3862793;
+	Mon, 21 Dec 2026 17:49:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6EB61F00ACA;
+	Mon, 21 Dec 2026 17:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875338;
-	bh=GREPZteq8zzUIBteG3SIoiMKZHQG/jyKJc/NaYchQ+k=;
+	s=k20260515; t=1797875347;
+	bh=3vsBgKJOJdXKWoQuQi8nom6x/RIeMnkRtCeS8qv53Gw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IZZMZIfjWV+tRo4wXNQmaTvDd92qWTWyd+7/qbLDsF4YZhofKo9o/ZSG021e7o5tJ
-	 TlipU5pTQYZCgrVogApUl96Qao6/11/eVRxYVsqVPJKV07kVdotuMdwq5EvurZcyc0
-	 4wccBTsE9JcH4VYFnQREeq/yzlf8K24xgvWyM2OeZ6evQCTc5yTeEzzaRohSWbcq0C
-	 DxQNO/O2wBmKObUrMmY2TdxgiSXus7wkoY8j64X6L0nU6rUFYkejsH6UVzqqeWH03a
-	 uI3zGjuG8Wm9LeNsQH92gDikShIdZVvfwkEgIMNhxuSPK/yI6I2ZGs1I+YriEyt3cj
-	 QJIiqD/LQlGOw==
+	b=LaJZIaqai2baOTRRUTCiBdQp3uydCXNRThXAnnX2EnG+nZ+zOz/7Y+AUxKADPjMib
+	 7S16PMIhnk6JYcH4ncw3jRkUby0/HwF1KT+1OFSEiqFdZdgbEYVxxEesAM2aSo8fIq
+	 jriiTIAFtXtXuUpIX5kARIBkhg/5tF+zzsrOuBniYooJ2ZNnh/mQOJ2jp8rw4s4jjP
+	 BdpVl7Kk788YMNw5bnYpOl/TvlAKFWZDpkxkExv8W2sN1ioXaOFwhnr+uo8LyLSmGU
+	 qdB/9qi6XOMgWF91qUtFOvbFsbCZ50zDp2S8iRG61eMnP7H1GObEXik4iafPX3xZKe
+	 wOn6x+Av2VwfQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Derin Eryilmaz <derineryilmaz0@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Clark Wallace <clark.wallace@me.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable mic-mute LED on HP
- OmniBook X 16-bg0xxx
-Date: Mon, 21 Dec 2026 12:08:00 -0500
-Message-ID: <20261221171316.1184659-1165-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Acer Aspire
+ AG14-21P
+Date: Mon, 21 Dec 2026 12:08:06 -0500
+Message-ID: <20261221171316.1184659-1171-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: ZBOIJW5HQT5MLJXJLPADIVE24FBNJRMF
-X-Message-ID-Hash: ZBOIJW5HQT5MLJXJLPADIVE24FBNJRMF
+Message-ID-Hash: VZTRXWGORUC55TFML4B37Z6IINJ5BV5V
+X-Message-ID-Hash: VZTRXWGORUC55TFML4B37Z6IINJ5BV5V
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ZBOIJW5HQT5MLJXJLPADIVE24FBNJRMF/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VZTRXWGORUC55TFML4B37Z6IINJ5BV5V/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,315 +130,313 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Derin Eryilmaz <derineryilmaz0@gmail.com>
+From: Clark Wallace <clark.wallace@me.com>
 
-[ Upstream commit 44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4 ]
+[ Upstream commit 13ad872349939d516e1ffd3d7d81ff7fb6b9b91e ]
 
-The HP OmniBook X Laptop 16-bg0xxx has an ALC245 codec and reports PCI
-SSID 103c:8e60. That SSID is already listed for the HP OmniBook 7
-Laptop 16-bh0xxx. The current entry sets up the speaker mute LED
-through COEF 0x0b, but it does not configure the microphone mute LED.
-There is no micmute entry in /sys/class/leds and the LED never lights.
+The Acer Aspire Go 14 AG14-21P has its internal microphone connected to
+the ACP as a digital microphone, but the BIOS does not advertise it via
+the AcpDmicConnected ACPI property, so the acp6x machine driver does not
+register a card and the internal microphone is missing.
 
-This fix makes the microphone LED work properly, confirmed on my device.
-The same SSID is shared with the 16-bh0xxx, which I do not have.
+Add a DMI quirk for it, like the existing entry for the Aspire AG14-22P.
 
-Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
-Link: https://patch.msgid.link/20261210174324.153032-1-derineryilmaz0@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Tested on an AG14-21P (board Dove_MDU, BIOS V1.04) with the v7.3.4
+driver plus this entry: the acp6x card registers and the internal
+microphone records speech on both channels.
+
+The quirk entry and this changelog were prepared with an AI coding
+assistant (Claude). I reviewed the change and tested it on the hardware.
+
+Signed-off-by: Clark Wallace <clark.wallace@me.com>
+Link: https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The mic-mute LED on HP machines with PCI SSID `103c:8e60` stays dark on
-this 7.3.6 tree because the existing quirk only programs the speaker
-mute LED. The one-line switch to the already-present mic-mute fixup is a
-hardware quirk that belongs in this tree.
+The Acer Aspire AG14-21P internal microphone stays disabled on this
+7.3.6 tree because the ACP6x machine driver never registers a card when
+the BIOS omits `AcpDmicConnected`. Adding the existing-style DMI quirk
+fixes that, and the same seven-line change applies cleanly here.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [ALSA hda/realtek] [Enable] [mic-mute LED on HP
-OmniBook X 16-bg0xxx (SSID 103c:8e60)].
+**Step 1.1.** Record: [ASoC: amd: yc] [Add] [DMI quirk so the Acer
+Aspire AG14-21P internal digital mic is registered by the existing acp6x
+machine driver].
 
-**Step 1.2.** Tags on upstream
-`44a441dbb431a9a15f5ed4e6ed6f6269d66b59b4`:
-- Signed-off-by: Derin Eryilmaz <derineryilmaz0@gmail.com>
-- Link: https://patch.msgid.link/20261210174324.153032-1-
-  derineryilmaz0@gmail.com
-- Signed-off-by: Takashi Iwai <tiwai@suse.de> (ALSA maintainer, who
-  applied it)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-  stable. Absence of those tags is expected for this review.
+**Step 1.2.** Record: No `Fixes:` tag (expected for this review). No
+`Reported-by:`, `Tested-by`, `Reviewed-by`, or `Acked-by`. `Link:
+https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com`.
+`Signed-off-by: Clark Wallace <clark.wallace@me.com>` and `Signed-off-
+by: Mark Brown <broonie@kernel.org>`. No `Cc: stable`. The author states
+they tested the entry on the hardware. The pipeline `Signed-off-by:
+Sasha Levin` and `[ Upstream commit
+13ad872349939d516e1ffd3d7d81ff7fb6b9b91e ]` markers were ignored as
+selection evidence. The upstream object itself is real: committed by
+Mark Brown on 2026-12-15.
 
-**Step 1.3.** Record: The OmniBook X 16-bg0xxx (ALC245, PCI SSID
-`103c:8e60`) shares the quirk already listed for the OmniBook 7
-16-bh0xxx. That entry programs the speaker mute LED through coefficient
-`0x0b` and does not create a mic-mute LED. Symptom: no `micmute` entry
-under `/sys/class/leds`, and the LED never lights. The author confirmed
-the LED works after the change on their machine, and noted they do not
-have the 16-bh0xxx that shares the SSID. No kernel version range is
-stated.
+**Step 1.3.** Record: On the Aspire Go 14 AG14-21P the internal mic is
+wired to the ACP as a DMIC, but the BIOS does not publish
+`AcpDmicConnected`, so `acp6x` does not register a card and the mic is
+absent. The fix copies the existing Aspire AG14-22P quirk. Tested on
+board Dove_MDU, BIOS V1.04, with the v7.3.4 driver plus this entry: the
+acp6x card registers and both channels record speech. Root cause given
+by the author is a missing DMI match for a BIOS that does not advertise
+the mic.
 
-**Step 1.4.** Record: This is an explicit hardware-quirk fix, not a
-cleanup disguised as one.
+**Step 1.4.** Record: This is a hardware quirk, not a disguised cleanup.
+The subject and body both describe a missing microphone and add one DMI
+match.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, one line in
-`alc269_fixup_tbl[]`. Scope: single-file quirk substitution.
+**Step 2.1.** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
+element in `yc_acp_quirk_table`. Single-file, surgical.
 
-**Step 2.2.** Record: Before, SSID `103c:8e60` selects
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`. After, it selects
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED`. The path is codec probe
-on that PCI ID.
+**Step 2.2.** Record: Before, the table matched Acer `Aspire AG14-22P`
+and then other products, with no AG14-21P entry. After, an entry for
+vendor `Acer` and product `Aspire AG14-21P` sets `driver_data` to the
+existing `acp6x_card`. Affected path is `acp6x_probe()` on that machine
+only.
 
-**Step 2.3.** Record: Hardware quirk. In this tree both fixups chain to
-`ALC287_FIXUP_CS35L41_I2C_2` (`cs35l41_fixup_i2c_two()`, which only
-binds the two CS35L41 amps). The new function
-`alc245_fixup_cs35l41_mute_micmute()` calls
-`alc245_fixup_hp_mute_led_coefbit()` (same COEF `0x0b` speaker mute LED
-as before) and then `alc245_fixup_hp_gpio_led()`, which sets mic-mute
-polarity and registers a GPIO `0x04` mic-mute LED through
-`alc_fixup_hp_gpio_led(codec, action, 0, 0x04)`. Speaker mute behavior
-is kept; the mic-mute classdev is added. `cs35l41_fixup_i2c_two()` does
-not touch GPIO.
+**Step 2.3.** Record: Hardware workaround. `acp6x_probe()` sets the card
+from `AcpDmicConnected` and otherwise uses
+`dmi_first_match(yc_acp_quirk_table)`. With no match and no ACPI
+property, `platform_get_drvdata()` is NULL and probe returns `-ENODEV`,
+so no sound card is registered. The new entry makes that match return
+`&acp6x_card`. `DMI_MATCH` is a substring match (`strstr` in
+`dmi_matches()`); `Aspire AG14-21P` does not match `Aspire AG14-22P`.
 
-**Step 2.4.** Record: The change is one identifier, and the destination
-fixup is already used in this file for HP Envy 16 (`103c:8be5`).
-Regression surface is the shared SSID: GPIO bit `0x04` becomes an output
-and toggles with mic mute on the untested 16-bh0xxx as well. That is the
-usual HP ALC245 mic-mute wiring, and the speaker-mute path is unchanged.
-No new API, no locking, no cross-subsystem edit. After the switch,
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` has no remaining quirk user in
-this file; leaving that table entry in place is harmless.
+**Step 2.4.** Record: Obviously correct and minimal. It uses the same
+`driver_data` and match style as the AG14-22P entry already in this
+tree. Regression risk is limited to machines whose DMI vendor is Acer
+and whose product string contains `Aspire AG14-21P`. A wrong string
+would leave the mic missing; it would not change other machines. No new
+API, lock, or card structure.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` on the quirk line names the candidate
-change itself. The buggy assignment was introduced by `73ff3916d803f`
-(Zhang Heng, 2026-03-27, “change quirk for HP OmniBook 7 Laptop
-16-bh0xxx”), which replaced `ALC287_FIXUP_CS35L41_I2C_2` with
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` so the speaker mute LED would work
-(bugzilla 221214). That commit is an ancestor of tag `v7.3.6`. The SSID
-itself first appeared in `29951021367f3` (Stefan Binding, 2025-03-22) as
-an “HP Trekker” CS35L41 entry, also an ancestor of `v7.3.6`.
+**Step 3.1.** Record: `yc_acp_quirk_table` was introduced by
+`fa991481b8b22a` (2021-10-18, "ASoC: amd: add YC machine driver using
+dmic"), which is an ancestor of `v7.3.6`. The AG14-22P entry was added
+by `a9df7939a2c5e3` (2026-07-23) and is also an ancestor of `v7.3.6`.
+The missing AG14-21P match is a hole in that long-standing table.
 
-**Step 3.2.** Record: No Fixes: tag. The incomplete LED setup comes from
-`73ff3916d803f`, which is in this tree. `git log -S '0x8e60'` on this
-file shows only that change and this mic-mute change afterward. No
-intermediate fix for the mic LED.
+**Step 3.2.** Record: No `Fixes:` tag. The analogous bug is the BIOS not
+advertising the mic; the mechanism the quirk plugs into has been in this
+driver since 2021.
 
-**Step 3.3.** Record: `ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED` and
-`alc245_fixup_cs35l41_mute_micmute()` were added by `40ce3ee67f232`
-(2026-11-23, HP ENVY 16 `103c:8be5`). That commit is an ancestor of
-`v7.3.6`, so the fixup this patch points at is already in the 7.3.6
-baseline. Standalone; not a numbered series.
+**Step 3.3.** Record: Recent history of this file is a long series of
+independent DMI entries (HP, MSI, Lenovo, Xiaomi, Acer Extensa,
+AG14-22P). This commit is standalone, not "patch X/Y". The Extensa
+215-23 entry sits next to it only in later context; it is not a
+prerequisite. `patch --dry-run` of upstream `13ad87234993` applies
+cleanly onto the `v7.3.6` file.
 
-**Step 3.4.** Record: Derin Eryilmaz has this one change under
-`sound/hda`. Takashi Iwai applied it. Zhang Heng wrote the earlier mute-
-only quirk for the same SSID.
+**Step 3.4.** Record: Clark Wallace has this one change under
+`sound/soc/amd/`. Mark Brown, the ASoC maintainer, committed it
+upstream. Vijendar Mukunda is the driver author and was on the original
+patch.
 
-**Step 3.5.** Record: No prerequisite commit beyond symbols already in
-`v7.3.6`. Upstream `44a441dbb431` is not an ancestor of `v7.3.6`
-(`merge-base --is-ancestor` exit 1). The `v7.3.6` line is still
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`.
+**Step 3.5.** Record: No prerequisite commit. `acp6x_card`,
+`yc_acp_quirk_table`, and the DMI check in `acp6x_probe()` are in
+`v7.3.6`. On `v7.3.6`, a successful `_WOV` evaluation that returns 0
+still returns `-ENODEV` before the DMI table (`c1418abd81f5a`, the `_WOV
+== 0` fallback, is not in `v7.3.6`). The author tested this exact entry
+on the v7.3.4 driver and the card registered, so this laptop reaches the
+DMI table with the 7.3.y probe. The later `_WOV` fallback is not
+required for this machine.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig -c 44a441dbb431` found https://patch.msgid
-.link/20261210174324.153032-1-derineryilmaz0@gmail.com. `b4 dig -a`
-lists v2 as the matched series. Lore search also shows v1
-(`20261209162558.858772-1-derineryilmaz0@gmail.com`, subject without
-“16-bg0xxx”). Takashi’s v1 reply (`87qzfp8q5k.wl-tiwai@suse.de`) says
-only that the mailer broke the diff and asks for a resend. The diff text
-is the same one-line quirk swap. v2 was applied (`87wlph6lvu.wl-
-tiwai@suse.de`: “Applied now. Thanks.”). No NAK and no technical
-objection. An automated review note asked whether the now-unused
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` entry should be deleted; the
-applied patch leaves it.
+**Step 4.1.** Record: `b4 dig` found a single revision:
+https://patch.msgid.link/20261214234318.9483-1-clark.wallace@me.com
+(2026-12-14). The saved thread has two messages: the submission, and
+Mark Brown's apply reply (2026-12-15) to `for-7.4` as commit
+`13ad87234993`. No NAK, no requested changes, no reviewer `Cc: stable`.
 
-**Step 4.2.** Record: To Takashi Iwai; Cc Jaroslav Kysela, linux-sound,
-linux-kernel. The subsystem maintainer applied it.
+**Step 4.2.** Record: Recipients were Clark Wallace, Mark Brown,
+Vijendar Mukunda, Liam Girdwood, Venkata Prasad Potturu, Jaroslav
+Kysela, Takashi Iwai, and linux-sound.
 
-**Step 4.3.** Record: No separate bug tracker link. The report is the
-author’s device: missing sysfs LED, LED never lights, confirmed fixed on
-that laptop. The earlier speaker-mute bug for the shared SSID is
-bugzilla 221214, fixed by `73ff3916d803f` (that commit carried `Cc:
-stable` and `Tested-by: Artem S. Tashkinov`).
+**Step 4.3.** Record: No separate bugzilla or syzbot report. The report
+is the patch itself, with a named board and BIOS and a positive
+microphone test.
 
-**Step 4.4.** Record: v1 and v2 are the same functional change. No
-companion patches.
+**Step 4.4.** Record: One-patch series. No companion patches.
 
-**Step 4.5.** Record: A lore.kernel.org/stable search for this subject
-finds no thread. No stable nomination and no recorded rejection.
+**Step 4.5.** Record: lore.kernel.org returned 403 to both WebFetch and
+curl, so the stable-list archive was not readable. The submission thread
+itself contains no stable discussion. UNVERIFIED whether anyone later
+asked stable@ for this commit.
 
-## Phase 5: Code semantics
+Upstream `13ad87234993` is an ancestor of `v7.4` (released 2026-12-20)
+and of `origin/master`. It is not an ancestor of `v7.4-rc7`, `v7.3`, or
+`v7.3.6`.
 
-**Step 5.1.** Record: No function body is edited. The changed data is
-`alc269_fixup_tbl[]`. The selected callback becomes
-`alc245_fixup_cs35l41_mute_micmute()`.
+## Phase 5: Call chain
 
-**Step 5.2.** Record: `alc269_fixup_tbl` is passed to
-`snd_hda_pick_fixup()` from the ALC269 codec probe path in `alc269.c`
-(around the call at line 9733). That runs when the HDA codec is probed,
-which is every boot of a machine with this PCI SSID. It is not a syscall
-hot path.
+**Step 5.1.** Record: The diff adds a table entry only. The consumer is
+`acp6x_probe()`.
 
-**Step 5.3.** Record: `alc245_fixup_cs35l41_mute_micmute()` calls
-`alc245_fixup_hp_mute_led_coefbit()` and `alc245_fixup_hp_gpio_led()`.
-The fixup entry chains to `cs35l41_fixup_i2c_two()` →
-`comp_generic_fixup()` for the amps. GPIO setup goes through
-`alc_fixup_hp_gpio_led()` → `alc_setup_gpio()` and
-`snd_hda_gen_add_micmute_led_cdev()`.
+**Step 5.2.** Record: `acp6x_probe()` is the probe of platform driver
+`acp_yc_mach` (`module_platform_driver`). `snd_acp6x_probe()` in
+`sound/soc/amd/yc/pci-acp6x.c` registers that platform device when the
+ACP pin config selects PDM mode. Same registration is present at
+`v7.3.6` (`pci-acp6x.c:250`). This runs at PCI probe on Yellow Carp /
+Rembrandt / Raphael ACP6x hardware, not from a general syscall.
 
-**Step 5.4.** Record: Reachable on boot for PCI `103c:8e60`. Users of
-the OmniBook X 16-bg0xxx (and the 16-bh0xxx that shares the ID) hit it.
-An unprivileged user does not trigger it separately from plugging in or
-booting that hardware.
+**Step 5.3.** Record: `acp6x_probe()` reads ACPI `AcpDmicConnected` and
+`_WOV`, calls `dmi_first_match()`, then `devm_snd_soc_register_card()`.
 
-**Step 5.5.** Record: The same
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED` entry is already bound to
-HP Envy 16 `103c:8be5` in `v7.3.6`. No second copy of the `8e60` bug
-remains in this file.
+**Step 5.4.** Record: Reachable on every boot of an AG14-21P whose ACP
+comes up in PDM mode and whose `SND_SOC_AMD_YC_MACH` module is loaded
+(`depends on SND_SOC_AMD_ACP6x && ACPI`, which depends on `X86 && PCI`).
+An unprivileged user does not trigger it through a syscall. The owner of
+this laptop hits it at boot.
+
+**Step 5.5.** Record: The file is a large table of the same pattern.
+`AG14-21P` appears only in this new entry. `v7.3.6` has no `AG14-21P`
+string under `sound/` or `drivers/`.
 
 ## Phase 6: This tree
 
-Local tree: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-Makefile is `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Tag
-`v7.3.6` is “Linux 7.3.6” (2026-11-23).
+**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`
+(`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`, branch `autosel`). `v7.3.6`
+has `sound/soc/amd/yc/acp6x-mach.c`, `yc_acp_quirk_table`, the AG14-22P
+entry, and the probe path that returns `-ENODEV` when neither ACPI nor
+DMI supplies a card. `v7.3.6` has no `Aspire AG14-21P` match. The bug
+has been present for every 7.3.y kernel that has this driver.
 
-**Step 6.1.** Record: The bug is in this tree. At
-`v7.3.6:sound/hda/codecs/realtek/alc269.c:7901` the quirk is still
-`ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED`.
-`alc245_fixup_cs35l41_mute_micmute()` in that tag is the same two-call
-function as HEAD. The mute-only behavior has been in the 7.3 baseline
-since `73ff3916d803f`.
+**Step 6.2.** Record: Clean apply. `patch --dry-run` of `13ad87234993`
+onto `v7.3.6:sound/soc/amd/yc/acp6x-mach.c` succeeded. The three lines
+of trailing context are the start of the next `acp6x_card` entry, which
+is the same shape in `v7.3.6`.
 
-**Step 6.2.** Record: Minor context fuzz against the upstream diff. In
-`v7.3.6` the neighbors are “HP Agusta” for `8e3b` and there is no
-`HDA_CODEC_QUIRK(0x103c, 0x84ee)` immediately above `8e60`. The replaced
-line is byte-for-byte the old side of the patch, and the new fixup name
-exists, so the backport is a one-line substitution.
-
-**Step 6.3.** Record: `git log --grep=8e60 --
-sound/hda/codecs/realtek/alc269.c` shows only `73ff3916d803f` and this
-mic-mute change. No other fix for the missing mic LED is in the 7.3.6
-baseline.
+**Step 6.3.** Record: No other AG14-21P fix in `v7.3.6`. The AG14-22P
+quirk is the sibling pattern and is already in this tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: Sound subsystem, Realtek HDA codec quirks.
-Criticality: PERIPHERAL (one PCI subsystem ID), but it is a user-visible
-hardware defect on shipping HP laptops.
+**Step 7.1.** Record: ASoC AMD Yellow Carp machine driver
+(`sound/soc/amd/yc/`). Important to owners of these laptops, peripheral
+relative to the whole kernel. The stable rules list a hardware quirk as
+a backportable bug class.
 
-**Step 7.2.** Record: `alc269.c` is actively receiving quirk updates
-(many 2026 HP/ASUS/Lenovo LED and model quirks on this file). The quirk
-mechanism itself is long-standing.
+**Step 7.2.** Record: The quirk table is actively extended; the driver
+core dates to 2021 and is stable. This change does not alter that core.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific. Machines whose HDA codec reports
-PCI SSID `103c:8e60`: HP OmniBook X 16-bg0xxx and HP OmniBook 7
-16-bh0xxx.
+**Step 8.1.** Record: Driver-specific and platform-specific. Users of
+the Acer Aspire Go 14 AG14-21P with `CONFIG_SND_SOC_AMD_YC_MACH`.
 
-**Step 8.2.** Record: Every boot/probe of that SSID. Common for owners
-of these laptops, absent for everyone else. Not an unprivileged-user
-security trigger.
+**Step 8.2.** Record: Every boot on that hardware when the ACP is in PDM
+mode. Not an unprivileged-user security trigger. The author reproduced
+the missing mic and the fix on v7.3.4, which is this same series.
 
-**Step 8.3.** Record: Failure mode is a dead microphone mute LED and no
-LED class device. Severity MEDIUM: real, confirmed, user-visible
-hardware bug. It does not oops, corrupt data, or hang.
-`Documentation/process/stable-kernel-rules.rst` in this tree lists a
-hardware quirk as a problem stable accepts.
+**Step 8.3.** Record: The internal microphone is missing because probe
+returns `-ENODEV` and no card is registered. Severity is a real device
+failure on that laptop (hardware quirk), not a panic or data corruption.
 
-**Step 8.4.** Record: Benefit is high for owners of this SSID (the LED
-starts working; speaker mute LED programming stays). Risk is low: one
-line, existing fixup, speaker-mute path preserved. Residual risk is GPIO
-`0x04` on the untested 16-bh0xxx that shares the SSID; the maintainer
-applied the patch with that caveat in the message.
+**Step 8.4.** Record: Benefit is high for owners of this laptop and zero
+for everyone else. Risk is very low: seven lines, one specific DMI
+match, existing card object, hardware-tested, maintainer-applied,
+already in mainline v7.4. Benefit outweighs risk.
 
-## Phase 9: Synthesis
+## Phase 9: Decision
 
-**Step 9.1.** For: confirmed missing mic-mute LED; one-line switch to a
-fixup already in `v7.3.6`; speaker mute COEF setup and CS35L41 amp chain
-preserved; same pattern already used for another HP machine in this
-file; ALSA maintainer applied v2; the bug-introducing quirk is in this
-tree and was itself a stable-tagged LED fix. Against: shared SSID was
-not retested on the 16-bh0xxx; the defect is an LED, not a crash; the
-old fixup enum becomes unused. Unresolved: no stable-list thread; no
-second-machine test of GPIO `0x04`.
+Evidence for backporting: real missing microphone; the failure path is
+in this tree; the change matches a quirk already shipped in `v7.3.6`;
+author tested speech capture on v7.3.4; Mark Brown applied it; it is in
+mainline v7.4; it applies cleanly to `v7.3.6`; stable rules explicitly
+accept hardware quirks; size is far under 100 lines; no new feature or
+API.
 
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Author verified the LED on the
-   OmniBook X; the new callback is a superset of the old one; Takashi
-   Iwai applied it.
-2. Fixes a real bug that affects users? PASS. Mic-mute LED never lights
-   on this SSID.
-3. Important issue? PASS as a hardware quirk (the category named in this
-   tree’s stable rules). Severity of the symptom itself is MEDIUM.
-4. Small and contained? PASS. One line, one table entry.
-5. No new features or APIs? PASS. Reuses an existing fixup id.
-6. Can apply to the local tree? PASS. The old line and the new fixup
-   both exist in `v7.3.6`; only surrounding context differs from the
-   upstream diff.
+Evidence against: the user population is one laptop model; there is no
+separate bug tracker entry and no explicit stable nomination. Those do
+not outweigh a tested, contained hardware quirk.
 
-**Step 9.3.** Record: Audio codec hardware quirk for an existing driver.
-That is an accepted stable exception.
+Unresolved: the stable-list archive could not be fetched (HTTP 403).
 
-**Step 9.4.** The 7.3.6 baseline has the incomplete quirk, the
-replacement fixup, and the same amp chain. Backporting turns on the mic-
-mute LED without changing speaker mute or amplifier setup.
+Stable checklist:
+
+1. Obviously correct and tested: PASS. One table entry, same shape as
+   AG14-22P, tested on Dove_MDU BIOS V1.04, applied by the ASoC
+   maintainer.
+2. Fixes a real bug that affects users: PASS. Internal mic does not
+   exist until the card is registered.
+3. Important issue: PASS. `Documentation/process/stable-kernel-
+   rules.rst` lists a hardware quirk alongside oops, hang, corruption,
+   and build errors.
+4. Small and contained: PASS. +7 lines, one file, one table slot.
+5. No new features or APIs: PASS. Reuses `acp6x_card`.
+6. Applies to this tree: PASS. Dry-run against the `v7.3.6` file
+   succeeded, and that file already has the quirk table and the probe
+   path this entry uses.
+
+Exception category: hardware quirk for an existing driver.
 
 Verification:
-- [Phase 1] Parsed upstream `44a441dbb431`: author Derin Eryilmaz,
-  applier Takashi Iwai, Link to the v2 msgid; no Fixes/Reported-by/Cc
-  stable.
-- [Phase 2] Diff is one `SND_PCI_QUIRK` line for `103c:8e60`. Read
-  `alc245_fixup_cs35l41_mute_micmute()` (calls coef mute then GPIO mic-
-  mute), both fixup table entries (same `chain_id`
-  `ALC287_FIXUP_CS35L41_I2C_2`), `alc245_fixup_hp_gpio_led()` (mask `0`,
-  micmute `0x04`), and `cs35l41_fixup_i2c_two()` (amp bind only).
-- [Phase 3] `73ff3916d803f` introduced `MUTE_LED` for this SSID and is
-  an ancestor of `v7.3.6`. `40ce3ee67f232` added `MUTE_MICMUTE_LED` and
-  is an ancestor of `v7.3.6`. `29951021367f3` added the SSID and is an
-  ancestor of `v7.3.6`.
-- [Phase 3] `git merge-base --is-ancestor 44a441dbb431 HEAD` exit 1.
-  `v7.3.6` still has `ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED` at line 7901.
-- [Phase 4] `b4 dig -c 44a441dbb431` → v2 lore thread. `b4 dig -a` shows
-  v2. `b4 dig -w`: Iwai, Kysela, linux-sound, linux-kernel. Mbox:
-  Takashi applied v2; v1 reply was a mailer reject only.
-- [Phase 4] Stable search for the subject: no matching thread. WebFetch
-  to lore returned 403; curl and `b4` were used instead.
-- [Phase 5] `snd_hda_pick_fixup(codec, alc269_fixup_models,
-  alc269_fixup_tbl, alc269_fixups)` in the ALC269 probe function.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  7.3.6. `v7.3.6` function body matches HEAD. Neighboring quirk lines
-  differ from the upstream diff context.
-- [Phase 8] Failure mode from the commit message and the code: missing
-  mic-mute LED classdev, LED stays off. Severity MEDIUM, category
-  hardware quirk.
-- UNVERIFIED: Behavior of GPIO `0x04` on the 16-bh0xxx was not tested by
-  the author and cannot be checked from this tree.
+
+- [Phase 1] Parsed the upstream message of `13ad87234993`: Link, two
+  Signed-off-by lines, hardware test on AG14-21P / Dove_MDU / BIOS V1.04
+  / v7.3.4, no Fixes or Cc stable.
+- [Phase 2] Diff is +7 lines in `yc_acp_quirk_table` only. Probe at
+  lines 1018–1073 returns `-ENODEV` when `dmi_first_match()` fails and
+  ACPI did not set a card.
+- [Phase 2] `include/linux/device-id/dmi.h` defines `DMI_MATCH` as a
+  substring; `drivers/firmware/dmi_scan.c` uses `strstr`.
+- [Phase 3] `git blame` shows the table from `fa991481b8b22a`
+  (2021-10-18) and AG14-22P from `a9df7939a2c5e3`. Both are ancestors of
+  `v7.3.6`.
+- [Phase 3] `c1418abd81f5a` (`_WOV == 0` fallback) is not an ancestor of
+  `v7.3.6`. Author's v7.3.4 test shows this laptop still reaches the DMI
+  table without it.
+- [Phase 3] `git log --oneline --author='Clark Wallace' --
+  sound/soc/amd/` shows only this change.
+- [Phase 4] `b4 dig -c 13ad87234993`, `-a`, and `-w`: single v1,
+  maintainer and linux-sound included. Mbox has Mark Brown's "Applied to
+  for-7.4" reply and no NAK.
+- [Phase 4] `git merge-base --is-ancestor 13ad87234993 v7.4` succeeded.
+  It failed for `v7.4-rc7` and `v7.3.6`.
+- [Phase 4] WebFetch and curl against lore.kernel.org returned 403.
+  Stable-list discussion UNVERIFIED.
+- [Phase 5] `snd_acp6x_probe()` registers `acp_yc_mach`; `acp6x_probe()`
+  consumes the table. `SND_SOC_AMD_YC_MACH` depends on
+  `SND_SOC_AMD_ACP6x && ACPI`.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. `git grep AG14-21P v7.3.6` found nothing. `patch
+  --dry-run` of the upstream diff onto the v7.3.6 file exited 0.
+- [Phase 8] Failure mode is `acp6x_probe()` returning `-ENODEV`, so the
+  internal microphone never appears.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 9f42aa1361071..3c691304bc9fe 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8119,7 +8119,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e43, "HP Laptop 15-fd2xxx", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
- 	HDA_CODEC_QUIRK(0x103c, 0x84ee, "HP Pavilion AiO 24", ALC225_FIXUP_HP_AIO_SPK),
--	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED),
-+	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8e61, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8e62, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8e75, "HP Trekker G7JC", ALC287_FIXUP_CS35L41_I2C_2),
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index d2faa67c472b6..51dfc554dc035 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-21P"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
