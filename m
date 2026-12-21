@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FE7606A671
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD65606EB08
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=SF61DWJz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IweEUeXJ
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=t25CQ0Hh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMJ+awSZ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7854860220;
-	Mon, 21 Dec 2026 18:16:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7854860220
+	by alsa0.perex.cz (Postfix) with ESMTPS id A628060258;
+	Mon, 21 Dec 2026 18:16:48 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A628060258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873400;
-	bh=SWlnHvgLQOZEWylmlfUMNa5cLlgn22qJxSRt9st2VU0=;
+	s=default; t=1797873418;
+	bh=6tqJYcEycT3Zmx1r0P/2/3nst6a6SHLp7afqu1FuTI0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=SF61DWJzbiH9eL6eklKetgpB6h4Y/6GZKokF9SZajMIWgoKf8a3Z6SLe6K6CoRO8S
-	 cDcE4eal7SJF6opBYy9iEtGAQ0r9H1Sp60107BTeD4Rxjo3aMlBWh9k/FeU/3uwpYQ
-	 dE6hpIwKPJG9odFk3onHCUGTMxODQqbcW76y8yPI=
+	b=t25CQ0Hh1FFg4fKgBK3APxGtpp0neWlEZIuo7VdSqKZ6xjQ8teE5zMjP4DYQtowJf
+	 dF6qBV1A5Wwy24rIUMjitO17wWF4+UZUOC1nLYtQMCogDV2odMeWElK2JFNhc7fvoW
+	 WWhHBufCbwBDlh/oNU0Y/qjY8xdPwvrKYr4wVniQ=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DBAF8F806CB; Mon, 21 Dec 2026 18:15:27 +0100 (CET)
+	id 637B4F80737; Mon, 21 Dec 2026 18:15:31 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 8C454F806CB;
-	Mon, 21 Dec 2026 18:15:27 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 28FCCF8072C;
+	Mon, 21 Dec 2026 18:15:31 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 02261F80654; Mon, 21 Dec 2026 18:15:22 +0100 (CET)
+	id 40633F80654; Mon, 21 Dec 2026 18:15:25 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,65 +38,68 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873320;
-	b=XcH4d6Q83kTsDsr1gT5kG/6+JyybcXnyI761bZ/rZ9nKS4i8baa4q2k1R+YNodM1EULd
-	 pkOZtihPoLt1vZrv9x1ezPZNNGoP9oh/1ZomhLKJ/bCb5/nwWperS7E5g5BBEtqWNKQzb
-	 vVGyZqHWIkNBSjqcGKbNIpQ6GwLNVhvdEDr+8ZtErt/+jPysKvshIVFUA0aZtqJDctS50
-	 2dovxlk3CMGRnxrsFzk84pOl75ZkWh/kjN0Zr4frCUv+dd6ip5axLurGXVB9A+s1eGvOz
-	 V5Rt0uWKq2VPg271hrumFNMQjydbvc408GNrqOhO9MXb/7Zzll+9fP0/E60TlNWsOEA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873323;
+	b=mQQM30j26pO/DJopqZ6m8Qe0X71zad90FJvkPJcJcJi7LviYYCYlBZq4Hnqzyr2JQ4MK
+	 0Y0t+DgrisFHrMmsce2/Ic4WW+p0CBOOKfWtElXJViOFCsJHXP9fROetQgh5Oc90DtHjM
+	 bjM9lLGVa4a1VqiSm540KJ/jUuZAMpIiONsIRpcuCnStmmJlWDLR9nT8GasCRHsqoIziR
+	 yQKxW7rjEcjS4aAeeV0D9pPthvgvjQ9u/mhgUP/TmAKCiJaulGtbopM4kntcQNx2nZ+Fx
+	 EMdr+s9GZzGvgqfd7CNptPCsZ95UuWNq6H56ej8wR2hGIjQp8fUSUnV6SZvEgx5fIrw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873320;
+	c=relaxed/simple; t=1797873323;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=SWlnHvgLQOZEWylmlfUMNa5cLlgn22qJxSRt9st2VU0=;
-	b=qZCxxEeuAV4Fl4Rl0DvJnOr3kRYdUACIE7Tr8b59Rt/cdkRrXmggBJpH1+SdbKckENie
-	 pIgSPpxuLv9zoMWTjOfnmRHmP4inWVLv4IdA5vn/V6rPrEnCJtXtZCTmv1xDt9IrZBilC
-	 +a1afemS+67EuFz70SG+XoUfe6xZgBYm9OzuHvKTx70hOWyxiL59l8Ybk7Qrk/E7RmaMW
-	 W5/ZMGHxg4IIHcXNoH/fQ5Jki9lLVX02BGR9kPMgJ8YzMZVotvKF8vO6SpMfkowBccSL/
-	 3NS8hN2wmCruj18t/cGI4SeuaYWhP/RrZng+9uk2l+SsFRAAhmssRrJ8NObDCQURk9A==
+	bh=6tqJYcEycT3Zmx1r0P/2/3nst6a6SHLp7afqu1FuTI0=;
+	b=C1yqHblaOuA+UFjr57uyCG/Hlo1qwSgEIu5q+JTm2fNJ485WKMLkvapo9vdcooXuayjk
+	 ain3LHe79Xr9rtfzBC88xH0NjoPeOP22KL+PgKx3ly0pq6fEhoIK4bBu8hRjNEKdCWNwz
+	 5Eg+4Wv32lRHuG3umTF/FOnBmeNyyjAfdC/hDd1G7rQLZC40478Nkrc96gMom5RqOipAn
+	 f1u7mQpM8ZorwEzMWL0+ll/bnsRMwIyyrtG8heQB82FvlMFt2mxtw9JgtLV48ifq0R+6J
+	 S2/RJXgIaJIFtF6vhuLbj30/4B6BwD3GarNYTTsCz2L9RDLpzQOnPZMv13F9Z2gWFMA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=IweEUeXJ;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=CMJ+awSZ;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 01107F8068E
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:15:18 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 01107F8068E
+	by alsa1.perex.cz (Postfix) with ESMTPS id 52FA4F80621
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:15:22 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 52FA4F80621
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=IweEUeXJ
+ header.s=k20260515 header.b=CMJ+awSZ
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C9B1A621F5;
-	Mon, 21 Dec 2026 17:15:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91CD91F000DA;
-	Mon, 21 Dec 2026 17:15:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2936845210;
+	Mon, 21 Dec 2026 17:15:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D90201F000DC;
+	Mon, 21 Dec 2026 17:15:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873317;
-	bh=JfKLeX4SlkOonVRiOXOKLri7LLkxW/V4ggEe7p6kb/o=;
+	s=k20260515; t=1797873321;
+	bh=wnG/+pL85x3Axy6V0xcMLTkTSfG9PqwcWrhmyj23jWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IweEUeXJAhwVmsA3yJE1Xe4HkO6geN3V2Znr7XcAGJdpwHWxkkGA3WikRMpBY3WHf
-	 dbHkezZYsBqPJJXt/ZOXWDUbcJb410CWm04g34QDBaiRWUnW+J4BYgZg0TmVlQfapt
-	 lYscY5a4Ty78zE2k17bb7wOH0iesXClsdyNqJQigk+D/M+UeYzcz28bBQcOjscYxxx
-	 Q3ZbNN4x3TW3JdvdigbUs/dsoflOJfVI/HiYbAI/jFIC9M/s0SzL2J8CdKH1mMEITS
-	 dfhtycL6BoJOKhoBQZmcj6I8pPZFP8iKsrdnjxD1hhfVhy2MW4wER7xW/2bbyoqrXi
-	 X3k05opPjCjZw==
+	b=CMJ+awSZKnmFzquK5gzgVQdbPvkEHjvLFPNg+VAEQed3LUpWNffTrU2/bbaiet13t
+	 rqnFdUznp70Glr83iEKY7uuwHhE+0XllGJUBNAPzpwpq7W7G8IHO82n90d0TLhtWA9
+	 tYNyxmK127VTuO/SWOgeaiBRlSP1jPISdDe60/DtT0Ab3tis35M69tw3pIf/jPjhzN
+	 hLg6NMiwpHQqgvopyRFLdxJCqJOFnZCD5STsgJo+jdCA19yyWZ8WT6j4LLt1lXFLuP
+	 niLKAkIWNCZFmw6QjNh6hM4hRUI1hTIjfTlj0WlClrw1qEaZG+vcG2GOd2zad4/d1t
+	 I1nk4yXsEWkCA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: Darren Chang <darrenchangjr01@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
+	corbet@lwn.net,
 	alsa-devel@alsa-project.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: rawmidi: Add a proper disconnect
- handling
-Date: Mon, 21 Dec 2026 11:49:40 -0500
-Message-ID: <20261221171316.1184659-65-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add quirk for inverted sample
+ rates on NUX NAI-24
+Date: Mon, 21 Dec 2026 11:49:42 -0500
+Message-ID: <20261221171316.1184659-67-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,8 +110,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: XKV7WISRFLMPVCM45RMGB5LVSQCVO4PS
-X-Message-ID-Hash: XKV7WISRFLMPVCM45RMGB5LVSQCVO4PS
+Message-ID-Hash: IGMIU4LB4PKTULP2G5CI5G5BBEP3NKHG
+X-Message-ID-Hash: IGMIU4LB4PKTULP2G5CI5G5BBEP3NKHG
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/XKV7WISRFLMPVCM45RMGB5LVSQCVO4PS/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/IGMIU4LB4PKTULP2G5CI5G5BBEP3NKHG/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,461 +131,380 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Darren Chang <darrenchangjr01@gmail.com>
 
-[ Upstream commit 4c4e4be4edd5dbf5f7f6a3ef4fc0c243f2d01b3c ]
+[ Upstream commit d842c03f89aef141874149f8dc8a28c104455f32 ]
 
-The rawmidi core detaches only exposed devices at disconnection, but
-it doesn't deal with the pending bytes or gate the further unexpected
-accesses, leaving naively to each driver dealing with such situations.
+The NUX NAI-24 (USB 3703:2000) has a UAC2 clock source that reports
+bmAttributes = 0x01 (internal fixed clock) and bmControls = 0x07, so the
+driver treats its sample rate as programmable.  When the driver sends
+SET_CUR(SAMPLING_FREQ_CONTROL), the firmware acknowledges the request and
+then runs the clock on the opposite base-rate family: asking for 44100 Hz
+makes the device run at 48000 Hz, and asking for 48000 Hz makes it run at
+44100 Hz.
 
-Let's try to restrict it in the core side for more safety: introduce
-the disconnected flag to each substream, set it at disconnection call,
-then trigger down & cancel the pending event work.
+The result is playback that is about 8.8% fast, or 8.4% slow with heavy
+static on the 48000 Hz family.  macOS and Windows ignore bmControls, treat
+the clock as fixed and resample, so they are unaffected.
 
-Link: https://patch.msgid.link/20260903150816.1917831-1-tiwai@suse.de
+Work around it by sending the partner rate in SET_CUR for this device, so
+the device runs at the requested rate.  A new QUIRK_FLAG_SWAP_RATES flag
+controls this, applied through the quirk flags table.
+
+Only the 44.1/48 kHz pair has been verified on hardware; the 88.2/96 kHz
+and 176.4/192 kHz pairs are untested but follow the same pattern.
+
+Testing: the equivalent change ran on the device as a locally built
+module (44100 Hz PCM, device clock 44100 Hz, no xruns, correct tempo, no
+static).  This upstream form compiles for sound/usb without warnings and
+passes checkpatch, but has not been built in a full kernel tree or
+load-tested.
+
+Assisted-by: LLM
+Signed-off-by: Darren Chang <darrenchangjr01@gmail.com>
+Link: https://patch.msgid.link/20260920122653.41993-1-darrenchangjr01@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The rawmidi disconnect change belongs in this tree. v7.3.6 still has the
-old disconnect path, and the patch stops an open MIDI stream before the
-driver tears the device down.
+I recommend backporting this to 7.3.y. It's a quirk that only affects
+one device (USB ID 3703:2000), it applies cleanly to v7.3.6, and
+mainline has carried it since v7.4-rc1 with no fixes or reverts. The
+weak spots are testing (only 44.1 kHz was checked on hardware) and one
+edge case I couldn't settle; both are covered below.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1.** Record: [ALSA rawmidi] [Add] [core disconnect handling: a
-per-substream `disconnected` flag, trigger-down, and cancellation of
-pending input event work].
+**Step 1.1 – Subject.** Subsystem `ALSA: usb-audio:`. Verb "Add quirk".
+It works around a device that runs at the wrong sample rate.
+Record: [ALSA usb-audio] [add quirk] [the NUX NAI-24 applies a requested
+rate to the other rate family, so playback runs at the wrong speed]
 
-**Step 1.2.** Tags present:
-- `Link:
-  https://patch.msgid.link/20260903150816.1917831-1-tiwai@suse.de`
-- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (author; ALSA
+**Step 1.2 – Tags.**
+- Assisted-by: LLM
+- Signed-off-by: Darren Chang (author), and Takashi Iwai (ALSA
   maintainer)
+- Link:
+  patch.msgid.link/20260920122653.41993-1-darrenchangjr01@gmail.com
+- None of these: Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Cc:
+  stable
+Record: the maintainer applied it; there is no outside tester.
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-or `Cc: stable`. Absence of those tags is expected for this review.
+**Step 1.3 – Body.** The device's UAC2 clock source says its sample rate
+is programmable (bmControls = 0x07). When the driver sends SET_CUR for
+44100 Hz, the firmware runs at 48000 Hz, and the other way round.
+Playback comes out about 8.8% fast, or about 8.4% slow with heavy
+static. macOS and Windows treat the clock as fixed, so they don't hit
+this.
+- The author tested only the 44.1/48 kHz pair on hardware, and says so.
+- The upstream form "has not been built in a full kernel tree or load-
+  tested".
+Record: the device plays at the wrong speed and pitch, with static on
+the 48 kHz family. One real device, firmware bug, no version information
+given.
 
-**Step 1.3.** Record: On card disconnect the core only detaches the
-device node and wakes sleepers. It does not stop an active trigger, does
-not drop pending input work, and does not block later trigger, receive,
-or drain calls. Each driver is left to survive that window on its own.
-Symptom is post-unplug access to a stream that is still logically
-running, including close-time drain and active-sensing output. No kernel
-version or stack trace is named. Root cause, as stated by the author, is
-that disconnect handling lives only in drivers.
-
-**Step 1.4.** Record: This is a bug fix written as a safety change.
-"Gate further unexpected accesses" and "trigger down and cancel the
-pending event work" are missing shutdown steps on a path that already
-runs for every sound-card removal.
+**Step 1.4 – Hidden fix?** It isn't hidden. This is an open hardware
+workaround.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: `include/sound/rawmidi.h` (+1),
-`sound/core/rawmidi.c` (+12/−6 in the submitted diff). Functions
-touched: `snd_rawmidi_output_trigger`, `snd_rawmidi_input_trigger`,
-`snd_rawmidi_drain_output`, `close_substream`, `snd_rawmidi_receive`,
-`snd_rawmidi_dev_disconnect`. Scope: single-subsystem, surgical.
+**Step 2.1 – Changes.** 4 files, +42 lines, nothing removed:
+- `Documentation/sound/alsa-configuration.rst`: +6
+- `sound/usb/clock.c`: +27, a new `swap_base_rate()` and 3 lines in
+  `snd_usb_set_sample_rate_v2v3()`
+- `sound/usb/quirks.c`: +3, one table entry and one flag name
+- `sound/usb/usbaudio.h`: +6, `QUIRK_TYPE_SWAP_RATES = 33` and its flag
 
-**Step 2.2.** Before → after:
-- Output and input trigger return immediately when `disconnected` is
-  set, so they no longer call `ops->trigger`.
-- `snd_rawmidi_drain_output` returns `-EINVAL` if the substream is
-  already disconnected, before taking a buffer reference or sleeping.
-- `close_substream` skips trigger-down, active-sensing
-  `snd_rawmidi_kernel_write()`, and drain when `disconnected` is set. It
-  still clears `opened`, calls `ops->close`, and frees the runtime.
-- `snd_rawmidi_receive` returns `-EBADFD` once disconnected, under
-  `substream->lock`, so it cannot enqueue `event_work` after the flag is
-  visible.
-- `snd_rawmidi_dev_disconnect` sets `disconnected` under the substream
-  lock, then, if a runtime exists, calls `ops->trigger(substream, 0)`
-  directly, `cancel_work_sync()` on `event_work`, and wakes
-  `runtime->sleep`. The direct `ops->trigger` call is required because
-  the helpers would now return without touching the driver.
+Record: small change, one driver.
 
-**Step 2.3.** Record: Logic and lifecycle fix on the card-disconnect
-path. The flag is the gate. Trigger-down runs while the driver is still
-inside `snd_card_disconnect()` and has not freed its URBs or chip data.
-Cancelling `event_work` drops a sequencer callback
-(`snd_midi_input_event`) that would otherwise run after the port is
-dead. Receive is the only site that schedules that work, and it does so
-under the same lock that publishes the flag.
+**Step 2.2 – Code flow.**
+- Before: SET_CUR always carries the requested rate.
+- After: if `QUIRK_FLAG_SWAP_RATES` is set, 44100↔48000, 88200↔96000 and
+  176400↔192000 are swapped before SET_CUR. Every other rate passes
+  through unchanged.
+- The flag is set only for 3703:2000. It can also be set by hand through
+  the `quirk_flags` module parameter.
 
-**Step 2.4.** Record: The change is small and matches the existing
-close-time trigger-down. `trigger(0)` and `cancel_work_sync()` under
-`open_mutex` are already what `close_substream()` does. `runtime` cannot
-be freed concurrently because both disconnect and close hold
-`rmidi->open_mutex`, and `opened` and `runtime` stay paired under that
-mutex. The new `bool` is kernel-internal (`include/sound/rawmidi.h`),
-not a userspace ABI. Residual risk: an in-flight `ops->trigger(1)` can
-still overlap `ops->trigger(0)`; drivers that already race there still
-need their own lock. `ops->close` still runs at file release, which may
-be after the driver has freed hardware.
+**Step 2.3 – Category.** (h) hardware workaround: a new quirk flag plus
+a device-table entry.
+
+**Step 2.4 – Quality.**
+- For every other device the code path is unchanged; the flag test is
+  false.
+- Edge case I could not settle: `set_sample_rate_v2v3()` skips SET_CUR
+  when the rate read back with GET_CUR already equals the requested one.
+  If the firmware echoes back whatever it was last sent, then playing 48
+  kHz after a 44.1 kHz stream would skip SET_CUR and stay at the wrong
+  speed. Even then, this device is never worse off than without the
+  patch: before it, every SET_CUR left it at the wrong rate. If GET_CUR
+  reports the real running rate, the quirk is correct in every case.
+- The 88.2/96 and 176.4/192 kHz swaps are speculative.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `snd_rawmidi_dev_disconnect` has only woken
-`runtime->sleep` since `0914f7961bab` (Takashi Iwai, 2012-10-16). The
-`opened` checks in the trigger helpers date to `219df32faec9` (2008).
-`event_work` cancellation on input trigger-down dates to `b3c705aa9e91`
-(2011). The gap is long-standing and is present in this checkout.
-
-**Step 3.2.** No `Fixes:` tag. Not applicable.
-
-**Step 3.3.** Record: Recent history on these files in this tree
-includes `b8824d0fb9e51` ("ALSA: rawmidi: Drain input work before
-freeing the runtime"), which adds a second `cancel_work_sync()` in
-`close_substream()` after `opened` is cleared. That commit is already
-applied here. It fixes a different race (receive re-queues work during
-close and the work then uses a freed runtime). It does not set a
-disconnect flag or stop the stream at `dev_disconnect`. This patch is
-standalone. v1→v2 on the list only added the `snd_rawmidi_receive()`
-check.
-
-**Step 3.4.** Record: Takashi Iwai is the rawmidi and ALSA maintainer.
-Nearby commits of his in this tree are the lockdep workarounds
-`9c04742e73b32` and `58c1c30074a8d`, plus the state checks in
-`463a20fd3481d`.
-
-**Step 3.5.** Record: No prerequisite commit. The helpers,
-`guard()`/`scoped_guard()` locking, and `event_work` all exist here. The
-patch applies as a unit.
+- **3.1 Blame:** `snd_usb_set_sample_rate_v2v3()` dates back to
+  v5.11–v5.16 (93db51d06b3222, 9ec730052fa262) plus 6aa8700150f7dc from
+  2024. The driver has always sent this device the requested rate, so
+  the bug is old.
+- **3.2 Fixes: tag:** none. It's a firmware bug, not a code regression.
+- **3.3 File history:** none of the later mainline commits touching
+  `clock.c`, `quirks.c` or `usbaudio.h` changes the SWAP_RATES code.
+  They are other device quirks. In 7.3.y, no stable commits have touched
+  `usbaudio.h` or `clock.c` since v7.3.
+- **3.4 Author:** a one-time contributor; this is their only commit
+  under `sound/`.
+- **3.5 Prerequisites:** u64 quirk flags (e6fc0af9dd9db) and bit 32
+  `ALWAYS_SET_RATE` are already in this tree, so bit 33 is the next free
+  slot. `git apply --check` succeeds; the `quirks.c` hunks apply at an
+  offset of about 205 lines.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: Lore thread is
-https://lore.kernel.org/all/20260903150816.1917831-1-tiwai@suse.de/ (v2,
-3 Sep 2026). v1 is https://lore.kernel.org/linux-
-sound/20260903103728.1807281-1-tiwai@suse.de/. The only revision note is
-"v1→v2: cover the forgotten `snd_rawmidi_receive()`, too". No replies,
-NAKs, or stable nomination on the thread. The 7.4 sound pull
-(https://lore.kernel.org/linux-sound/87ecdgc246.wl-tiwai@suse.de/, 23
-Oct 2026) lists "ALSA: rawmidi: Add a proper disconnect handling" and
-summarizes it as "RawMIDI: proper disconnect handling". v7.3 was
-released 18 Oct 2026, so this missed 7.3 and went into 7.4.
+- **4.1** `b4 dig`: there was only v1. Takashi Iwai replied "Applied to
+  for-next branch now." He gave no review comments and no stable
+  request, and it went to for-next, not for-linus.
+- **4.2** Cc list: Jaroslav Kysela (perex), Takashi Iwai, linux-sound,
+  linux-doc and LKML. The right maintainers saw it.
+- **4.3** A lei search found a separate report on 2026-09-01 from Lucas
+  Fuentes: "[BUG] snd-usb-audio: distorted/"robotic" playback on NUX
+  NAI-24", on kernel 7.1.8. That reporter blamed packet sizing, but it
+  independently shows that real users have broken playback on this
+  device. Nobody replied in that thread.
+- **4.4** It's a standalone patch, not part of a series.
+- **4.5** Nothing was found on the stable list. Precedent from git:
+  other commits that added a new quirk flag did reach stable.
+  `ad2c7d2c42af9` ("Add QUIRK_FLAG_MIXER_GET_CUR_BROKEN", 77 lines, no
+  Cc: stable) is in 7.1.y as e3668bb2d152c. `38c322068a26a`
+  (SKIP_IFACE_SETUP) is in 6.18.y.
 
-**Step 4.2.** Record: Sent to `linux-sound@vger.kernel.org` and `linux-
-kernel@vger.kernel.org`. Author is the subsystem maintainer. No separate
-reviewer Ack is on the thread.
+## Phase 5: Code semantics
 
-**Step 4.3.** Record: No `Reported-by` and no syzbot link on this patch.
-The concrete failure mode is the disconnect ordering in drivers such as
-`bcd2000_disconnect()`: `snd_card_disconnect()` then
-`bcd2000_free_usb_related_resources()` then
-`snd_card_free_when_closed()`. File release still runs
-`close_substream()` after the URBs are freed. With `active_sensing` set
-by the params ioctl, that close issues `snd_rawmidi_kernel_write()` of
-`0xfe` (which triggers output up) and `snd_rawmidi_drain_output()` (up
-to 10 seconds, then `ops->drain`). A related driver-local race, "ALSA:
-bcd2000: Fix race between rawmidi and disconnect", was assigned
-CVE-2026-98316. That CVE fix is separate and does not add this core
-gate.
+- **5.1** The functions involved are `snd_usb_set_sample_rate_v2v3()`
+  and the new `swap_base_rate()`.
+- **5.2** Callers: `set_sample_rate_v2v3()`, which is reached through
+  `snd_usb_init_sample_rate()` from PCM hw_params/prepare (opening a
+  playback stream). The other caller is `format.c:590`, which validates
+  rates only for devices with `QUIRK_FLAG_VALIDATE_RATES`; the NUX does
+  not have that flag.
+- **5.3** Callees: `snd_usb_ctl_msg()` SET_CUR, then
+  `get_sample_rate_v2v3()`.
+- **5.4** Any user who plays audio through this device reaches the path.
+- **5.5** No other device has the same swap behaviour in the tree.
 
-**Step 4.4.** Record: Single patch, not a series. Later rawmidi commits
-in the 7.4 pull ("give up draining output when the device stops
-draining", "Drain input work before freeing the runtime") are
-independent. The drain-work UAF fix is already in this tree. Nothing in
-the later discussion reverts or amends the disconnect patch.
+## Phase 6: Local tree (v7.3.6)
 
-**Step 4.5.** Record: No stable-list objection turned up for this
-subject. It was not in 7.3.6.
-
-## Phase 5: Code paths
-
-**Step 5.1.** Record: `snd_rawmidi_output_trigger`,
-`snd_rawmidi_input_trigger`, `snd_rawmidi_drain_output`,
-`close_substream`, `snd_rawmidi_receive`, `snd_rawmidi_dev_disconnect`.
-The new field is `snd_rawmidi_substream.disconnected`.
-
-**Step 5.2.** Record:
-- `snd_rawmidi_dev_disconnect` is the `dev_disconnect` callback invoked
-  from `snd_device_disconnect_all()` inside `snd_card_disconnect()`.
-- `snd_rawmidi_receive` is called from USB MIDI completions and from
-  many PCI, ISA, and Firewire MIDI drivers, often in completion or
-  interrupt context.
-- Trigger helpers are internal. Callers include `close_substream`,
-  `snd_rawmidi_drop_output`, `snd_rawmidi_drain_output`,
-  `snd_rawmidi_kernel_read` (which forces input trigger up), and the
-  read/write file operations.
-- `close_substream` runs from `snd_rawmidi_release` and from
-  `snd_rawmidi_kernel_release_nested` (sequencer unsubscribe). After
-  `snd_card_disconnect()` swaps `file->f_op` to `snd_shutdown_f_ops`,
-  release still reaches `close_substream`.
-- `event_work` runs `snd_rawmidi_input_event_work` → `runtime->event`,
-  which the sequencer sets to `snd_midi_input_event`.
-
-**Step 5.3.** Record: Disconnect's new callees are
-`ops->trigger(substream, 0)` and
-`cancel_work_sync(&runtime->event_work)`. The work callback calls
-`snd_rawmidi_kernel_read` → `snd_rawmidi_input_trigger(substream, 1)`
-and `snd_seq_kernel_client_dispatch`. `snd_rawmidi_kernel_read` does not
-take `open_mutex` or rawmidi's `register_mutex`. Once `disconnected` is
-set, that trigger-up returns before `ops->trigger`. `register_mutex` in
-`sound/core/rawmidi.c` is only taken by lookup, register, and
-disconnect.
-
-**Step 5.4.** Record: Reachable from userspace by opening
-`/dev/snd/midi*` (or the OSS MIDI node), and from the sequencer via
-`midisynth_subscribe` / `midisynth_use`. The failing window is card
-removal while that open is still held: USB unplug, or any other
-`snd_card_disconnect()`. `snd_card_file_add()` fails new opens once
-`card->shutdown` is set. Existing opens still release afterwards.
-Sequencer devices are disconnected before rawmidi (`SNDRV_DEV_SEQUENCER`
-is higher than `SNDRV_DEV_RAWMIDI`, and disconnect walks the device list
-in reverse), so a sequencer subscription is closed while the driver is
-still alive. A direct rawmidi fd is not.
-
-**Step 5.5.** Record: PCM already forces `SNDRV_PCM_STATE_DISCONNECTED`
-in `snd_pcm_dev_disconnect`. USB MIDI (`sound/usb/midi.c`) has its own
-`umidi->disconnected` checks in the output trigger and drain. Drivers
-without that check rely on the core. `snd_rawmidi_transmit` is
-intentionally left ungated; it only moves bytes in the ring buffer. The
-hardware stop is `ops->trigger(0)`.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is v7.3.6 (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`, `git describe HEAD` → `v7.3.6`).
-`sound/core/rawmidi.c` `snd_rawmidi_dev_disconnect()` only calls
-`wake_up(&s->runtime->sleep)`. There is no `disconnected` field in
-`include/sound/rawmidi.h`. The bug is present.
-
-**Step 6.2.** Record: `git apply --check` of the v2 diff exits 0. The
-receive and disconnect hunks land 3 lines lower because `b8824d0fb9e51`
-added a `cancel_work_sync()` in `close_substream()`. The `if (cleanup)`
-hunk matches the current function. Clean apply. The extra close-time
-cancel stays in place and still runs when cleanup is skipped, so a work
-item queued before the flag was set is still drained before `ops->close`
-and `snd_rawmidi_runtime_free()`.
-
-**Step 6.3.** Record: No `disconnected` flag and no other rawmidi
-disconnect rewrite in this tree. `b8824d0fb9e51` is a close-path UAF
-fix, not this disconnect fix.
+- **6.1** The buggy behaviour is present: the driver sends this device
+  the requested rate as-is.
+- **6.2** The patch applies cleanly (verified).
+- **6.3** No other fix for this device is in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: ALSA core rawmidi (`sound/core/rawmidi.c`).
-Criticality: IMPORTANT. It sits under every kernel MIDI driver (USB
-audio, bcd2000, mpu401, Firewire, PCI, ISA).
-
-**Step 7.2.** Record: The file is still actively fixed (drain UAF,
-lockdep, params error return all landed in this series). The disconnect
-gap itself dates from 2012.
+USB audio. It matters to many users, but this change reaches only owners
+of one device. The subsystem gets a steady flow of quirk additions.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Users who have a rawmidi port open across card
-removal. The common case is unplugging a USB MIDI device, or hot-
-removing any card that registered a rawmidi device. Config:
-`CONFIG_SND_RAWMIDI`, which USB-audio MIDI and the sequencer MIDI port
-use.
-
-**Step 8.2.** Record: Trigger is device removal while the substream is
-open (`runtime != NULL`). Not every boot. Unprivileged users who can
-open the MIDI device node can hold that fd. The window is ordinary
-unplug-while-open, not a tight theoretical race only.
-
-**Step 8.3.** Record: After `snd_card_disconnect()` returns, drivers
-free URBs and chip state, then file release runs `close_substream()`.
-That close still triggers the stream, writes an active-sensing byte when
-params enabled it, and drains output for up to 10 seconds, calling
-`ops->drain` / `ops->trigger` on hardware that is already gone. Failure
-mode is a hang in close and a use-after-free in the driver trigger or
-URB submit. Severity: HIGH (UAF or multi-second blocked close on
-unplug). Input `event_work` can also still be queued from
-`snd_rawmidi_receive()` and run `snd_midi_input_event` after the port is
-dead.
-
-**Step 8.4.** Record: Benefit is high for that unplug path: the stream
-is stopped while driver resources still exist, pending input work is
-cancelled, and the later close does not drain or trigger the dead
-device. Risk is low: about 19 lines, no userspace API, same lock context
-close already uses, and the patch has been in mainline since the 7.4
-merge with no revert on the list. It does not replace driver-level
-locking for a trigger callback that is already running.
+- **8.1 Who is affected:** owners of the NUX NAI-24 (3703:2000).
+- **8.2 Trigger:** any playback that causes a rate SET_CUR.
+- **8.3 Severity:** MEDIUM for the system, high for the user. Nothing
+  crashes, but the device plays at the wrong pitch and speed, with
+  static at 48 kHz, so it is effectively unusable on Linux.
+- **8.4 Risk vs. benefit:** risk is very low, because only one device ID
+  is touched and it can't end up worse than it is today at the verified
+  rates. One theoretical regression: if the device supports 96 kHz or
+  above and doesn't swap there, the untested higher pairs could break.
+  Benefit: the device works at 44.1 kHz.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: real unplug UAF/hang in a core ALSA path; maintainer-
-written; v2 fixed a hole the author found (receive); merged for 7.4;
-tiny; the buggy disconnect code is in this tree; applies cleanly on top
-of the close-path work cancel that 7.3.6 already has. Against: no
-dedicated bug report on this patch, `ops->close` can still run after the
-driver frees hardware, and an in-flight trigger callback can still race
-the new trigger-down. Those limits are the same class of gap PCM's
-disconnect state does not fully close either, and they do not erase the
-window this patch does close.
+**For backporting:**
+- It's a hardware quirk for a broken device, restricted to one VID:PID.
+- It fixes clearly user-visible breakage, and a second, independent user
+  report exists.
+- It's small, applies cleanly, and the 64-bit flag infrastructure it
+  needs is present.
+- The maintainer applied it, and mainline has carried it since v7.4-rc1
+  with no follow-ups or reverts.
+- Earlier commits that added a new quirk flag reached stable.
 
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. The flag, trigger-down, and work
-   cancel follow the existing close path. v2 added the missing receive
-   gate. In mainline since the 7.4 pull. No separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Open MIDI across
-   `snd_card_disconnect()` still drains and triggers after the driver
-   has freed its resources.
-3. Important issue? PASS. Use-after-free or a blocked close on device
-   unplug. Severity HIGH.
-4. Small and contained? PASS. Two files, one internal `bool`, the
-   disconnect and the gates that make it effective.
-5. No new features or APIs? PASS. Internal structure field only.
-6. Can apply to the local tree? PASS. `git apply --check` succeeded,
-   with a 3-line offset from the already-backported close-path cancel.
+**Against:**
+- It adds a new flag name, `swap_rates`, to the `quirk_flags` module
+  parameter. That's a minor addition, in line with how these quirks are
+  always done.
+- It was LLM-assisted, and the author says the upstream form was not
+  load-tested.
+- Only the 44.1 kHz path was checked on hardware.
 
-**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bug fix.
+**Open questions:**
+- What GET_CUR returns on this device. That decides whether a 48 kHz
+  stream after a 44.1 kHz one is right.
+- Whether the device supports rates above 48 kHz.
 
-**Step 9.4.** Backport it to this 7.3.6 tree. The core leaves a running
-rawmidi stream up across card disconnect, and the following close still
-talks to hardware the driver is freeing. The fix is the same shape as
-PCM's disconnect state, it is small, and it applies here.
+**Stable rules (9.2):**
+1. Obviously correct and tested: PASS, weakly. The logic is easy to
+   check, and 44.1 kHz was tested on hardware.
+2. Real bug: PASS.
+3. Important: PASS as a hardware quirk. The device is unusable without
+   it.
+4. Small: PASS, 42 lines.
+5. No new feature: PASS. It's a quirk flag, the normal way these
+   workarounds are added.
+6. Applies: PASS, verified.
 
-Verification:
-- [Phase 1] Parsed the supplied message: only Link and Iwai's Signed-
-  off-by. No Fixes, Reported-by, Cc stable, or syzbot tag.
-- [Phase 1] Body describes missing trigger-down, pending work
-  cancellation, and access gating at disconnect.
-- [Phase 2] Diff inventory matches the lore v2 patch: +1 field,
-  trigger/drain/close/receive gates, disconnect sets the flag then
-  `ops->trigger(0)`, `cancel_work_sync`, `wake_up`.
-- [Phase 2] Read `close_substream`, `snd_rawmidi_receive`,
-  `snd_rawmidi_drain_output`, and `snd_rawmidi_input_event_work` in this
-  tree. Receive schedules `event_work` only while holding
-  `substream->lock`.
-- [Phase 3] `git blame` on `snd_rawmidi_dev_disconnect`: wake-only loop
-  is `0914f7961bab` (2012). Trigger `opened` checks are `219df32faec9`
-  (2008).
-- [Phase 3] `git log --oneline -30 -- sound/core/rawmidi.c
-  include/sound/rawmidi.h`: no disconnect-flag commit. `b8824d0fb9e51`
-  is the separate close-path UAF fix and is already applied.
-- [Phase 3] `git log -1 --format=%B 463a20fd3481d`: opened and runtime
-  are paired under `substream->lock`.
-- [Phase 4] Fetched v2 from lore
-  (`20260903150816.1917831-1-tiwai@suse.de`). v1 note is the added
-  receive check. Thread has no replies.
-- [Phase 4] 7.4 pull `87ecdgc246.wl-tiwai@suse.de` lists this commit.
-  `git log -1 --format='%ci' v7.3` is 2026-10-18, before that pull
-  (2026-10-23).
-- [Phase 4] Read `bcd2000_disconnect`: `snd_card_disconnect` then free
-  USB resources then `snd_card_free_when_closed`. CVE-2026-98316 mail is
-  the separate bcd2000 locking fix.
-- [Phase 4] "give up draining output" (2026-09-20) is an independent
-  syzbot drain-timeout fix, not a fixup of this patch.
-- [Phase 5] `snd_card_disconnect` calls `snd_device_disconnect_all`
-  after swapping file ops. `snd_device_disconnect_all` walks devices in
-  reverse. `SNDRV_DEV_SEQUENCER` is disconnected before
-  `SNDRV_DEV_RAWMIDI`.
-- [Phase 5] `snd_midi_input_event` calls `snd_rawmidi_kernel_read`,
-  which calls `snd_rawmidi_input_trigger(1)` and does not take
-  `open_mutex`. `register_mutex` in `rawmidi.c` is only used by
-  lookup/register/disconnect.
-- [Phase 5] `active_sensing` is cleared in `open_substream` and set in
-  `snd_rawmidi_output_params` when `no_active_sensing` is clear. Close
-  then writes `0xfe` through `snd_rawmidi_kernel_write`.
-- [Phase 5] `snd_card_file_add` returns `-ENODEV` when `card->shutdown`
-  is set. Read and write loops also bail out on `card->shutdown`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `SUBLEVEL = 6`.
-  Grep found no `disconnected` in `rawmidi.c` or `rawmidi.h`.
-- [Phase 6] `git apply --check` on the v2 diff: exit 0. Hunks for
-  receive and disconnect applied at offset 3.
-- [Phase 8] Failure mode verified from `close_substream` plus
-  `bcd2000_disconnect` ordering: drain/trigger/active sensing run at
-  release after URBs are freed. UNVERIFIED: no public stack trace
-  attached to this specific core patch; the UAF is inferred from that
-  ordering and from the driver-level CVE, not from a KASAN report naming
-  `snd_rawmidi_dev_disconnect`.
-- [Phase 8] UNVERIFIED: did not trace every sequencer subscriber
-  callback that `snd_seq_kernel_client_dispatch` can invoke while
-  `cancel_work_sync` runs under `open_mutex`. The direct event-work
-  callees do not take that mutex, and close already cancels this work
-  under the same mutex.
+**Exception category (9.3):** hardware quirk/workaround.
+
+**Decision (9.4):** a device-specific quirk with no effect on other
+hardware, a large benefit for owners of the device, and no outcome worse
+than today at the tested rates.
+
+## Verification
+- [Phase 1] `git show d842c03f89aef`: tags as listed above; no Fixes:,
+  Reported-by: or Tested-by:.
+- [Phase 2] Read `clock.c` lines 520–700 in the local tree: the swap
+  goes before SET_CUR, and the GET_CUR shortcut in
+  `set_sample_rate_v2v3()` is unchanged.
+- [Phase 3] `git blame`: the function comes from v5.11–v5.16-era
+  commits. The author has one commit under `sound/`. `git log
+  d842c03f89aef..origin/master -- sound/usb/clock.c` is empty: no
+  follow-ups.
+- [Phase 3] `git describe --contains`: first in v7.4-rc1.
+- [Phase 4] `b4 dig -a`: v1 only. The saved thread holds only Iwai's
+  "Applied to for-next".
+- [Phase 4] lei search found the separate NUX NAI-24 bug report from
+  2026-09-01 (kernel 7.1.8).
+- [Phase 4] Stable precedent: e3668bb2d152c in 7.1.y and ddbbdebeeea80
+  in 6.18.y.
+- [Phase 5] `grep snd_usb_set_sample_rate_v2v3`: only `clock.c:635` and
+  `format.c:590`, the latter gated on VALIDATE_RATES.
+- [Phase 6] `git describe HEAD`: v7.3.6. `QUIRK_TYPE_ALWAYS_SET_RATE =
+  32` is present. `git apply --check` succeeds.
+- UNVERIFIED: what GET_CUR returns on this device; whether it supports
+  rates above 48 kHz; I did not build or test the patch locally.
 
 **YES**
 
- include/sound/rawmidi.h |  1 +
- sound/core/rawmidi.c    | 18 ++++++++++++------
- 2 files changed, 13 insertions(+), 6 deletions(-)
+ Documentation/sound/alsa-configuration.rst |  6 +++++
+ sound/usb/clock.c                          | 27 ++++++++++++++++++++++
+ sound/usb/quirks.c                         |  3 +++
+ sound/usb/usbaudio.h                       |  6 +++++
+ 4 files changed, 42 insertions(+)
 
-diff --git a/include/sound/rawmidi.h b/include/sound/rawmidi.h
-index 4154035af4142..d812f70725bdd 100644
---- a/include/sound/rawmidi.h
-+++ b/include/sound/rawmidi.h
-@@ -86,6 +86,7 @@ struct snd_rawmidi_substream {
- 	bool opened;			/* open flag */
- 	bool append;			/* append flag (merge more streams) */
- 	bool active_sensing;		/* send active sensing when close */
-+	bool disconnected;		/* already disconnected */
- 	unsigned int framing;		/* whether to frame input data */
- 	unsigned int clock_type;	/* clock source to use for input framing */
- 	int use_count;			/* use counter (for output) */
-diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
-index 9ef2c0e95b673..3124a272abf06 100644
---- a/sound/core/rawmidi.c
-+++ b/sound/core/rawmidi.c
-@@ -208,14 +208,14 @@ static int snd_rawmidi_runtime_free(struct snd_rawmidi_substream *substream)
+diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
+index e500ec84e3ef7..689eccf6a5921 100644
+--- a/Documentation/sound/alsa-configuration.rst
++++ b/Documentation/sound/alsa-configuration.rst
+@@ -2407,6 +2407,12 @@ quirk_flags
+           the requested rate.  A device advertising a single rate is otherwise
+           never sent the request at all, and some require it before streaming
+           will start.
++        * bit 33: ``swap_rates``
++          The clock source applies a requested rate to the other base-rate
++          family, i.e. asking for 44100 makes the device run at 48000 and vice
++          versa (same for 88200 <-> 96000 and 176400 <-> 192000).  The driver
++          sends the partner rate in SET_CUR so the device ends up running at the
++          requested one.
  
- static inline void snd_rawmidi_output_trigger(struct snd_rawmidi_substream *substream, int up)
- {
--	if (!substream->opened)
-+	if (!substream->opened || substream->disconnected)
- 		return;
- 	substream->ops->trigger(substream, up);
+ This module supports multiple devices, autoprobe and hotplugging.
+ 
+diff --git a/sound/usb/clock.c b/sound/usb/clock.c
+index 34832183a1f0b..cc77eace7b592 100644
+--- a/sound/usb/clock.c
++++ b/sound/usb/clock.c
+@@ -549,6 +549,30 @@ static int get_sample_rate_v2v3(struct snd_usb_audio *chip, int iface,
+ 	return le32_to_cpu(data);
  }
  
- static void snd_rawmidi_input_trigger(struct snd_rawmidi_substream *substream, int up)
- {
--	if (!substream->opened)
-+	if (!substream->opened || substream->disconnected)
- 		return;
- 	substream->ops->trigger(substream, up);
- 	if (!up)
-@@ -254,7 +254,8 @@ int snd_rawmidi_drain_output(struct snd_rawmidi_substream *substream)
++/*
++ * Return the partner rate in the other base-rate family.
++ * See QUIRK_FLAG_SWAP_RATES.
++ */
++static unsigned int swap_base_rate(unsigned int rate)
++{
++	switch (rate) {
++	case 44100:
++		return 48000;
++	case 48000:
++		return 44100;
++	case 88200:
++		return 96000;
++	case 96000:
++		return 88200;
++	case 176400:
++		return 192000;
++	case 192000:
++		return 176400;
++	default:
++		return rate;
++	}
++}
++
+ /*
+  * Try to set the given sample rate:
+  *
+@@ -585,6 +609,9 @@ int snd_usb_set_sample_rate_v2v3(struct snd_usb_audio *chip,
+ 	if (!writeable)
+ 		return 0;
  
- 	scoped_guard(spinlock_irq, &substream->lock) {
- 		runtime = substream->runtime;
--		if (!substream->opened || !runtime || !runtime->buffer)
-+		if (!substream->opened || !runtime || !runtime->buffer ||
-+		    substream->disconnected)
- 			return -EINVAL;
- 		snd_rawmidi_buffer_ref(runtime);
- 		runtime->drain = 1;
-@@ -537,7 +538,7 @@ static void close_substream(struct snd_rawmidi *rmidi,
- 	if (--substream->use_count)
- 		return;
++	if (chip->quirk_flags & QUIRK_FLAG_SWAP_RATES)
++		rate = swap_base_rate(rate);
++
+ 	data = cpu_to_le32(rate);
+ 	err = snd_usb_ctl_msg(chip->dev, usb_sndctrlpipe(chip->dev, 0), UAC2_CS_CUR,
+ 			      USB_TYPE_CLASS | USB_RECIP_INTERFACE | USB_DIR_OUT,
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 7efb642609b99..b9e441778c1ef 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2711,6 +2711,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
+ 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
++	DEVICE_FLG(0x3703, 0x2000, /* NUX NAI-24 */
++		   QUIRK_FLAG_SWAP_RATES),
+ 	DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x413c, 0xa506, /* Dell AE515 sound bar */
+@@ -2838,6 +2840,7 @@ static const char *const snd_usb_audio_quirk_flag_names[] = {
+ 	QUIRK_STRING_ENTRY(MIXER_GET_CUR_OK),
+ 	QUIRK_STRING_ENTRY(PLAYBACK_URB_FIXUP),
+ 	QUIRK_STRING_ENTRY(ALWAYS_SET_RATE),
++	QUIRK_STRING_ENTRY(SWAP_RATES),
+ 	NULL
+ };
  
--	if (cleanup) {
-+	if (cleanup && !substream->disconnected) {
- 		if (substream->stream == SNDRV_RAWMIDI_STREAM_INPUT)
- 			snd_rawmidi_input_trigger(substream, 0);
- 		else {
-@@ -1154,7 +1155,7 @@ int snd_rawmidi_receive(struct snd_rawmidi_substream *substream,
- 	struct snd_rawmidi_runtime *runtime;
+diff --git a/sound/usb/usbaudio.h b/sound/usb/usbaudio.h
+index 24436473931da..c6d59218d35f7 100644
+--- a/sound/usb/usbaudio.h
++++ b/sound/usb/usbaudio.h
+@@ -258,6 +258,10 @@ extern bool snd_usb_skip_validation;
+  *  Issue SET_CUR for the sample rate even when the clock already reports the
+  *  requested rate.  A device advertising a single rate is otherwise never sent
+  *  the request at all, and some require it before streaming will start.
++ * QUIRK_FLAG_SWAP_RATES
++ *  The device applies a requested sample rate to the other base-rate family
++ *  (44100 <-> 48000, 88200 <-> 96000, 176400 <-> 192000).  Send the partner
++ *  rate in SET_CUR so that the device runs at the requested rate.
+  */
  
- 	guard(spinlock_irqsave)(&substream->lock);
--	if (!substream->opened)
-+	if (!substream->opened || substream->disconnected)
- 		return -EBADFD;
- 	runtime = substream->runtime;
- 	if (!runtime || !runtime->buffer) {
-@@ -2066,8 +2067,13 @@ static int snd_rawmidi_dev_disconnect(struct snd_device *device)
- 		struct snd_rawmidi_substream *s;
+ enum {
+@@ -294,6 +298,7 @@ enum {
+ 	QUIRK_TYPE_MIXER_GET_CUR_OK		= 30,
+ 	QUIRK_TYPE_PLAYBACK_URB_FIXUP		= 31,
+ 	QUIRK_TYPE_ALWAYS_SET_RATE		= 32,
++	QUIRK_TYPE_SWAP_RATES			= 33,
+ /* Please also edit snd_usb_audio_quirk_flag_names and alsa-configuration.rst */
+ };
  
- 		list_for_each_entry(s, &rmidi->streams[dir].substreams, list) {
--			if (s->runtime)
-+			scoped_guard(spinlock_irq, &s->lock)
-+				s->disconnected = true;
-+			if (s->runtime) {
-+				s->ops->trigger(s, 0);
-+				cancel_work_sync(&s->runtime->event_work);
- 				wake_up(&s->runtime->sleep);
-+			}
- 		}
- 	}
+@@ -332,5 +337,6 @@ enum {
+ #define QUIRK_FLAG_MIXER_GET_CUR_OK		QUIRK_FLAG(MIXER_GET_CUR_OK)
+ #define QUIRK_FLAG_PLAYBACK_URB_FIXUP		QUIRK_FLAG(PLAYBACK_URB_FIXUP)
+ #define QUIRK_FLAG_ALWAYS_SET_RATE		QUIRK_FLAG(ALWAYS_SET_RATE)
++#define QUIRK_FLAG_SWAP_RATES			QUIRK_FLAG(SWAP_RATES)
  
+ #endif /* __USBAUDIO_H */
 -- 
 2.53.0
 
