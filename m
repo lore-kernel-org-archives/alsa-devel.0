@@ -2,105 +2,102 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036596077237
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8064B6091279
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=gwrM33aG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezMrStWs
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=dV43HLyZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcdPKCJL
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7925B602BD;
-	Mon, 21 Dec 2026 18:27:42 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7925B602BD
+	by alsa0.perex.cz (Postfix) with ESMTPS id D026A60329;
+	Mon, 21 Dec 2026 18:27:56 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D026A60329
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874072;
-	bh=8j/f7g7nLWe1+w8kt9Ga1njDrXETiM3tlTtK9rVqPj8=;
+	s=default; t=1797874086;
+	bh=J+wH6bofxLNNuuMSbi8wyIV1UAAV5BEibW+SjWxaX94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=gwrM33aGd1IkXhz5dy5B87OujCsG+rvb+/kMsHLx3nb3/fugdPUl41NSb7QMF53F7
-	 rX46/hy4H3pyPDQfiG+7ByDM8JYODLdLmnM+NERc1rduVfCq+lpt8mMr/aZM4MKxlE
-	 rszfF/oszA1lfS1Fko5pLRokeYQ7x9HVeKDu2zoU=
+	b=dV43HLyZzvU4ZzeABHo2EiQw+l/fbfrvHf80mLvvi0yV5qiZmb7D7zAfJ24nEk5rF
+	 huF+8y4PZogc3FJiAld0n0PH6HntjNYmOb/LfJ5coZbPl0YPzFo1/H7KQj0gB9YI3z
+	 D7kHbk8j1VHYeX45AJDy+gxz6Q8xJHrrjML3NBjo=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id EF921F8071D; Mon, 21 Dec 2026 18:23:26 +0100 (CET)
+	id 30609F80C1E; Mon, 21 Dec 2026 18:23:37 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2F0B8F80834;
-	Mon, 21 Dec 2026 18:23:26 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id E1563F8977F;
+	Mon, 21 Dec 2026 18:23:36 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C511EF806D3; Mon, 21 Dec 2026 18:23:19 +0100 (CET)
+	id 97CCEF8976F; Mon, 21 Dec 2026 18:23:32 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873798;
-	b=Kv0z0gySHdXlg1vjtCFSZSiz4A8qiygm6sidwa3PeX1jnkhPJlAUxFCo0wx9YFkQw/Gp
-	 LXESZDK27SdqtamPmcjAjs0wmPX2PUM43IvtxC1/8zZA7MQonibwPr7uMsoXL5HsF+GfD
-	 KCetDkFDqCspu2qS6yJiE8ba004tzL35lBgrhzgvva3tfQS8B26flNlcm3gNBiIwFN58q
-	 fH/LI3P/YJZmIJDRlNSh9Ypa9bJK0HcyaKG76ObbX51gG3DAkAiRxBVnS2vhq+JwIa4ND
-	 e+jXPVAcAdNcFog24oYCfhdwYRboB2n+1UlGT9uUnPm36/oVUlGGeknOHB51AI55BFA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873809;
+	b=lnamaSPMbYnLfFuODWLFZuhKim628yqUXcfbWV3PucOXh4jqVWpvW/gLGodQScGHAJvK
+	 2GCZju3wlzRmvwJBjmCno020UUCdNuzehZ/4OOGGlp3UCTvKiSHl+/jSVhrAYCPS7Lw6N
+	 Yy9FHzezQS/qhq0Ebd326wg0npWFJG1lFvuevmp+msbo1SVnyL5WtDBmZYsfx+uel9pJL
+	 tzaYDL89NnHK4dM+k2VTew1i7vrGhX7zRGZ7/jjxKDNHcO4K8v+HTWznZnU8GaLi/Ygzn
+	 RdfIffEEiJ5C6c/ghg/v/w+US63IGi+o0u8nq8QPJEc7IEl8OK6GMoi8kv0AM3V/C3g==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873798;
+	c=relaxed/simple; t=1797873809;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8j/f7g7nLWe1+w8kt9Ga1njDrXETiM3tlTtK9rVqPj8=;
-	b=Gk3yruaiXZXz3YLZZI46q7Jg7YK7flU60Wz1qMeBpMUFx8tOCvlJdjEytSsOJbnUgXKP
-	 HkB7JKx/dGyhAG+IMdwqyJhe56jdgMa8S3DYu2zJiWGUVPXWUuJcnA310S6Gtaxxr82tK
-	 W5F53bTUOd5X5LywlbxVZDQhhcu4GnhiObZwQzFzDyiQ4ep4YpBvR4Gvkke/RoYoIIyOx
-	 aUBUGsDbmKxRsm0dhQnh2KtP/DL79eR6Yer4VJ45nIkV/wNNd0j5jAOEJgbQMhZiRZolx
-	 TkPM/MJjO8Ln7k/S0Dl4LS1ZuQceQ4XEyfjDNw3YwDa4MgHGNV2ujgJS0FaX67ysakQ==
+	bh=J+wH6bofxLNNuuMSbi8wyIV1UAAV5BEibW+SjWxaX94=;
+	b=jNdalZUwOL5dwSg931VPl4n8gFvGNrN+Y8Og1Cxt8X25nvakiS+Bxd59aQiOpC31gwx/
+	 qSB17Ixk7RmWhSet622F6V0tOYjPh2uIduEwsgx2toE2QKLk2TYFuo/5LovacvXy5tN1u
+	 wUpSm2kvRgCi5R2olcN45FFCtSYUM0Ubu4dPZGF1f1YxrwpXZIrE01+Tg29/un4cCUues
+	 G6xJR9skg9LgSODCdVrhr8gCIVUqClpKIOtmaltKUy+t5MBNtR8XG/OR0a6C2IBTNQS50
+	 4l7npbNxOqYseJCVAbTdN9YRxmn+fi2fZDRXkWSdtCawiITWs9z5zhkw6aYgpTpjBKw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ezMrStWs;
+ header.s=k20260515 header.b=DcdPKCJL;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id A051BF806C5
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:23:16 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A051BF806C5
+	by alsa1.perex.cz (Postfix) with ESMTPS id 8FC28F8085E
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:23:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8FC28F8085E
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ezMrStWs
+ header.s=k20260515 header.b=DcdPKCJL
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7478B4534F;
-	Mon, 21 Dec 2026 17:23:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9F41F000D9;
-	Mon, 21 Dec 2026 17:23:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4B80142A77;
+	Mon, 21 Dec 2026 17:23:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D48C1F000DC;
+	Mon, 21 Dec 2026 17:23:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873795;
-	bh=UD1AQVvfBUnKXgN5CBwIF0PrIgl3/Se7QcbSv27eHsw=;
+	s=k20260515; t=1797873807;
+	bh=PxI8voKRYlQjfllv9KWTSMsPKy83Mr45E0cIFuoeemQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ezMrStWsOc1m6PwpLwpaG+eW/LCtOmrr2mtUe0ptR2V8P7EOqepO9g/GGDeK9HsDx
-	 1UDkZVL7xIKDBkEi5wqxY1o0M79iCp1/3jR0nM9VnzOZ62NW4O1796pP8cmItMbY7u
-	 xtQvpZJfg/5EQ+5+gSFYJsMD7DBiXPXgWZAYqaR1G8qMZ8de5eeBDpumgahqv/jtiU
-	 V0DgpVEGqQ+mh/MEwK36cxNDleUwu0mKNFb21WdD+fd854gv5Ldc7Q+BPWDbRRxbUO
-	 XBRqnUY7Q0Wbr/iWAoyEGN7nIO2XHPMZ7IwKJJweiAretesy65/Irute+GK4VPXRy9
-	 9pT6RgP/IEqwg==
+	b=DcdPKCJLgqsuv2NClqoFl7ExS6gT1qscJL9qBPWI0wXgso+cgHROeIrd/emtznf77
+	 xtywQCkL+QpfRGuCeGKF+K8kfcnMxflj4fvvEZgvxZa+6TEi6wPWXaykZ+G/UlbQY0
+	 7DZqcZTBcrSzs9yEAm3p8JZ8nzhleZNxvfejACaiqMWwKMg9lOHzoQ1TDI1qJ/iZbV
+	 UsHustgGElqU1nP6uZjsGIRGNaEfDwdir0IBlDpn+3xqZn/mRRNwU379tRIAg3e/5Y
+	 gjNeRGmFnxVhCIbZ+rVO5oacZScQ8RmrM0dzh8fdn93+HiiJ4lgl6to5FVZKDTo5qM
+	 qCvKH3DjIjsWg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Shengyu Qu <wiagn@4d2.org>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8985: Move regulator
- acquisition to the bus probe
-Date: Mon, 21 Dec 2026 11:54:01 -0500
-Message-ID: <20261221171316.1184659-326-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add native DSD support for
+ NiceHCK Octave
+Date: Mon, 21 Dec 2026 11:54:07 -0500
+Message-ID: <20261221171316.1184659-332-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -111,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: OZFK7PQPDXUV6NKZNCSOUKVSD7TTELXP
-X-Message-ID-Hash: OZFK7PQPDXUV6NKZNCSOUKVSD7TTELXP
+Message-ID-Hash: W7DKWECOXGT2QTRVYORU3JFOHKGYFKRL
+X-Message-ID-Hash: W7DKWECOXGT2QTRVYORU3JFOHKGYFKRL
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -124,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/OZFK7PQPDXUV6NKZNCSOUKVSD7TTELXP/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/W7DKWECOXGT2QTRVYORU3JFOHKGYFKRL/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -132,378 +129,317 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Shengyu Qu <wiagn@4d2.org>
 
-[ Upstream commit fe15e876d9ee7a205aeafa3dbadd358954ffc901 ]
+[ Upstream commit d2636407bf8c056619e0d975f49bd27778e0dca6 ]
 
-component->dev is the underlying i2c/spi device whose devres is only
-released on physical device removal, not on ASoC card unbind.  Getting
-the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
-in the component probe therefore leaks the regulator references on every
-card bind/unbind cycle.
+NiceHCK Octave is an OEM of TTGK TT39039F01-PROMAX[1] and supports DSD64/
+DSD128/DSD256/DSD512[2].
 
-Move the devm_regulator_bulk_get() into a helper called from the i2c and
-spi probes so the supplies are tied to the physical device lifetime.
+It advertises the UAC2 RAW_DATA format on altsetting 4 of its playback
+interface, but without the DSD_RAW quirk flag the driver exposes it only as
+a SPECIAL format that cannot be used.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Link: https://patch.msgid.link/20260923061305.4041197-16-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Add QUIRK_FLAG_DSD_RAW for the device (USB ID 3302:39c3), so the altsetting
+is exposed as DSD_U32_BE, enabling native DSD playback.
+
+[1] https://www.audiosciencereview.com/forum/index.php?threads/nicehck-octave-dongle-dac.65535/post-2390027
+[2] https://szttgk.com/product/HIFIAUDIOMODULE/846.html
+
+Signed-off-by: Shengyu Qu <wiagn@4d2.org>
+Link: https://patch.msgid.link/20261112173131.86655-1-wiagn@4d2.org
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fe15e876d9ee` to the checked-out v7.3.6 tree.** Each
-successful card rebind can lose the previous four regulator consumer
-handles while the codec stays bound to I²C or SPI. The patch acquires
-those handles once per bus probe. It applies cleanly, builds with both
-transports enabled, and passed a focused test of the patched callbacks.
-WM8985/WM8758 hardware testing remains unverified.
+**Backport `d2636407bf8c` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** The driver already knows how to expose native DSD.
+It is missing the NiceHCK Octave’s USB ID. I tested the reported
+descriptor against the local parser before and after applying the two-
+line change. The Octave’s format changed from `SPECIAL` to `DSD_U32_BE`,
+and all three control cases passed. The patched kernel object also
+compiled. Physical playback remains unverified.
 
-### Phase 1 — Commit message
+### Phase 1 — Commit message forensics
 
-- **1.1 Record:** Subsystem `ASoC: codecs: wm8985`. Action verb `Move`.
-  The stated intent is to give regulator acquisition the same lifetime
-  as the codec bus device.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, `Reviewed-by: Charles Keepax
-  <ckeepax@opensource.cirrus.com>`, the linked submission, and `Signed-
-  off-by: Mark Brown <broonie@kernel.org>`. There is no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
-  [Submission recorded by the Link trailer](https://patch.msgid.link/202
-  60923061305.4041197-16-chancel.liu@oss.nxp.com)
-- **1.3 Record:** The author describes regulator references accumulating
-  across card bind/unbind cycles because `component->dev` is the bus
-  device. The message gives no affected version, crash trace, or WM8985
-  field report.
-- **1.4 Record:** The subject describes code movement, but the body
-  identifies a resource leak. The local regulator implementation
-  confirms that moving the lookup changes how many consumer handles the
-  driver acquires.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Add`. The stated
+intent is to enable native DSD playback on the NiceHCK Octave. |
+| 1.2 Tags | `Signed-off-by: Shengyu Qu <wiagn@4d2.org>` · `Link:
+https://patch.msgid.link/20261112173131.86655-1-wiagn@4d2.org` ·
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are the complete
+trailers. |
+| 1.3 Body | The author reports that playback altsetting 4 advertises
+UAC2 `RAW_DATA`. Without the device quirk, ALSA exposes only `SPECIAL`
+for that setting, so an application cannot select native DSD. The
+message gives the USB ID `3302:39c3`, identifies the OEM module, and
+cites its supported rates. It gives no affected kernel version or crash
+report. [Original submission](https://patch.msgid.link/20261112173131.86
+655-1-wiagn@4d2.org) |
+| 1.4 Hidden fix | The word *Add* describes the table edit. The user-
+visible problem is a missing format on an already-supported USB DAC. The
+local before-and-after test reproduced that distinction. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `sound/soc/codecs/wm8985.c`, with 25
-  insertions and 10 deletions. The patch adds `wm8985_get_regulators()`
-  and changes `wm8985_probe()`, `wm8985_spi_probe()`, and
-  `wm8985_i2c_probe()`.
-- **2.2 Record:** The first hunk moves supply-name initialization and
-  the managed bulk lookup out of the component probe. That probe still
-  enables the supplies, resets the codec, and disables the supplies on
-  reset failure. The second and third hunks call the helper after SPI or
-  I²C regmap initialization and return any lookup error before
-  registering the component.
-- **2.3 Record:** This is a consumer-reference leak. Each successful
-  bulk get creates four consumers. The managed cleanup record stores a
-  pointer to the driver's supply array. A subsequent get overwrites that
-  same array, so even eventual bus teardown cannot recover the earlier
-  handles through those records. [Managed bulk
-  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:248) ·
-  [Array overwrite](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
-  · [Bulk release](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
-- **2.4 Record:** The fix is narrow. Supply names, consumer device,
-  power sequencing, and reset handling are preserved. The material
-  behavior change is probe ordering. A supply error, including
-  `-EPROBE_DEFER`, now reaches the bus driver before component
-  registration. On bus teardown, reverse devres order unregisters the
-  component before releasing its supplies. [Component
-  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
-  [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `sound/usb/quirks.c`, **+2/−0**, one hunk in the
+static `quirk_flags_table[]` initializer. No function body changes.
+[Upstream commit](https://linux.googlesource.com/linux/kernel/git/torval
+ds/linux/+/d2636407bf8c056619e0d975f49bd27778e0dca6) |
+| 2.2 Behavior | Before the change, the default table lookup supplies no
+DSD flag for `3302:39c3`. Afterward, that exact ID receives
+`QUIRK_FLAG_DSD_RAW`. During format discovery, the existing helper
+returns `DSD_U32_BE` when the parsed altsetting also has `fp->dsd_raw`.
+|
+| 2.3 Mechanism | Device identification and format classification. The
+parser already recognizes `RAW_DATA` and records it as potentially DSD-
+capable. The missing table entry prevents the second half of that check
+from succeeding. [UAC2 parser](/home/sasha/linux-
+cve/sound/usb/format.c:60) · [DSD quirk check](/home/sasha/linux-
+cve/sound/usb/quirks.c:2113) |
+| 2.4 Quality | The patch follows an existing exact-ID pattern. The flag
+applies to raw-marked settings on that device. It adds no rate, transfer
+operation, lock, or allocation. Regression risk is very low. The
+physical device’s interpretation of the selected wire format is the
+remaining hardware assumption. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame points to `cbc23b7424643`, the codec-to-
-  component conversion, for the current spelling. Following the line
-  through that conversion identifies `a0b148b423247` as the origin. It
-  switched to `devm_regulator_bulk_get()` and removed the explicit
-  `regulator_bulk_free()` from codec removal and probe error cleanup.
-  The change first shipped in v3.16 and is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. I inspected the
-  introducing commit directly. The subsequent `7eced3ec080d7` removed an
-  unused pointer from the remove callback and did not restore the
-  release.
-- **3.3 Record:** The most recent local WM8985 change, `b4ef733e0886d`,
-  fixes an ADC control bit. Recent file history also includes DAI and
-  I²C changes. None supplies a prerequisite for moving regulator
-  acquisition.
-- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
-  history includes `d091132889c13` in FSL SAI and `3158f585f4f25` in
-  CS42xx8. The neighboring upstream commits address analogous lifetime
-  issues in other codecs.
-- **3.5 Record:** The helper is private to WM8985 and calls an API the
-  local driver already uses. The individual patch applies and builds
-  without any other series member.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `3a572d94bcff` introduced the UAC2 raw-DSD marker, first
+present in v4.18. `68e851ee4cfd` moved recognition into
+`QUIRK_FLAG_DSD_RAW`, first present in v5.15. Both are ancestors of
+local HEAD. These date the mechanism. An omitted device ID has no
+identifiable introducing line or first affected release. |
+| 3.2 Fixes target | No `Fixes:` trailer, so there is no claimed
+regression commit to follow. Blame and ancestry independently establish
+that the necessary code is local. |
+| 3.3 File history | Local commit `d24b03248ac6` added the adjacent HiBy
+FC4 DSD quirk. `2149c011510c` added reset and delay flags for the
+different TTGK product `3302:17c2`. Neither supplies a DSD match for the
+Octave. |
+| 3.4 Author | The path-limited author search found this submission in
+its upstream history and no earlier `sound/usb` commit by Shengyu Qu in
+local HEAD. `MAINTAINERS` lists Jaroslav Kysela and Takashi Iwai for
+sound. Iwai signed off and replied to the submission. |
+| 3.5 Prerequisites | The device-entry macro, flag, parser, and format-
+mask replacement are all present locally. The commit references no
+prerequisite patch. Applying and compiling it standalone confirmed that
+no accompanying table edits are needed. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and hardware evidence
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to v2, patch 15 of
-  21. It found v1 on September 21 and v2 on September 23, 2026. Charles
-  Keepax asked that the duplicate bus-probe error message move into the
-  helper. V2 implements that request and received his `Reviewed-by`. No
-  later revision, WM8985 objection, or stable nomination appeared in the
-  retrieved discussion. [V1 feedback](https://lore.kernel.org/linux-
-  sound/arEalD61KwxqRt1g@opensource.cirrus.com/) · [V2
-  review](https://lore.kernel.org/linux-
-  sound/arOUInKl4Nax1IGm@opensource.cirrus.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that ASoC maintainers Mark Brown
-  and Liam Girdwood, reviewer Charles Keepax, `linux-sound`, `linux-
-  kernel`, and the Cirrus patches list received the submission. Brown
-  was the upstream committer. [Submission](https://patch.msgid.link/2026
-  0923061305.4041197-16-chancel.liu@oss.nxp.com)
-- **4.3 Record:** The author explicitly described this series as a code
-  audit. Hardware testing on WM8962 had established the broader card-
-  rebind lifetime problem with notifier and input-device resources. The
-  author had no hardware test for this WM8985 regulator fix. No
-  affected-user count was reported. [V2 cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
-  WM8962 report](https://lore.kernel.org/linux-
-  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
-- **4.4 Record:** The adjacent patches address MAX98095 clocks and
-  WM8955 regulators in their respective drivers. Patch 15 contains the
-  complete WM8985 change. [Series cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
-- **4.5 Record:** Targeted stable-archive searches found no matching
-  discussion of this fix or a reason to withhold it. That finding is
-  limited to the accessible archive and carries no weight in the
-  verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the submission by patch ID. Its
+revision search found only **v1**. The complete thread contains the
+patch and Iwai’s acceptance. Neither message raises an objection,
+requests a revision, nominates it for stable, or reports a playback
+test. [Submission](https://patch.msgid.link/20261112173131.86655-1-
+wiagn@4d2.org) · [Maintainer reply](https://lore.kernel.org/linux-
+sound/87h5hlrj16.wl-tiwai@suse.de/) |
+| 4.2 Review coverage | `b4 dig -w` and the message headers confirm both
+sound maintainers were addressed and `linux-sound` and `linux-kernel`
+were copied. Iwai is the maintainer who replied. |
+| 4.3 Report and specifications | The author documents the Linux
+symptom. An owner identifies the OEM module, and an independent device
+table corroborates the exact USB ID. NiceHCK lists **DSD64, DSD128, and
+DSD256** for the retail Octave. TTGK also lists **DSD512** for its
+module. DSD512 on the retail unit is unverified. The patch adds no
+sample rates, so that discrepancy does not affect applicability. No
+affected-user count was established. [Owner’s post](https://www.audiosci
+encereview.com/forum/index.php?threads/nicehck-octave-dongle-
+dac.65535/post-2390027) · [Device ID
+table](https://github.com/Mooling0602/nicehck-linux) · [NiceHCK
+specifications](https://www.nicehck.cn/en/store/octave) · [TTGK
+specifications](https://szttgk.com/product/HIFIAUDIOMODULE/846.html) |
+| 4.4 Series | The archive and `b4` identify one standalone patch. The
+author-and-DSD search on `linux-sound` returned that submission alone. |
+| 4.5 Stable discussion | Targeted stable-list searches for the product
+name and `3302:39c3` returned no matches. The technical assessment rests
+on the local code and tests. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The four functions under review are the new regulator
-  helper, the component probe, and the two bus probes.
-- **5.2 Record:** The I²C and SPI cores dispatch their respective driver
-  `.probe` callbacks. Those callbacks are the helper's only callers.
-  ASoC invokes `wm8985_probe()` through the component driver's `.probe`
-  callback during card binding. [I²C dispatch](/home/sasha/linux-
-  cve/drivers/i2c/i2c-core-base.c:592) · [SPI
-  dispatch](/home/sasha/linux-cve/drivers/spi/spi.c:621) · [WM8985
-  component driver](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8985.c:1107)
-- **5.3 Record:** `devm_regulator_bulk_get()` obtains the consumers.
-  `regulator_bulk_enable()` controls power using those handles. The
-  component probe also calls `wm8985_reset()`, updates registers, and
-  adds widgets. Disabling supplies on power-down or reset failure does
-  not release consumer references. [Component probe](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8985.c:1027) · [Bias-off
-  path](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1003)
-- **5.4 Record:** The bind path is `snd_soc_bind_card()` →
-  `soc_probe_link_components()` → `soc_probe_component()` →
-  `snd_soc_component_probe()` → `wm8985_probe()`. Card cleanup removes
-  the component from the card and clears `component->card`, permitting
-  another probe while the bus device persists. The machine driver's
-  owner-writable sysfs bind/unbind controls provide an administrative
-  route. [Bind path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) ·
-  [Component removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) ·
-  [Sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **5.5 Record:** Local WM8993 already acquires bulk supplies from its
-  I²C probe. Local WM8955 has the analogous component-probe lookup
-  addressed separately by series patch 16. [WM8993](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8993.c:1655) · [WM8955](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8955.c:878)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Only table data changes. The relevant functions are
+`snd_usb_init_quirk_flags_table()`, `parse_audio_format_i_type()`, and
+`snd_usb_interface_dsd_format_quirks()`. |
+| 5.2 Callers | During USB probe, `snd_usb_audio_create()` calls
+`snd_usb_init_quirk_flags()`, which reads the built-in table on the
+default path. USB stream discovery later reaches the type-I parser,
+which calls the DSD helper. [Card initialization](/home/sasha/linux-
+cve/sound/usb/card.c:724) · [Format parser](/home/sasha/linux-
+cve/sound/usb/format.c:158) |
+| 5.3 Callees and results | The table lookup ORs the matching flags into
+`chip->quirk_flags`. The parser sets `fp->dsd_raw` from the descriptor.
+For this combination, the helper returns `SNDRV_PCM_FMTBIT_DSD_U32_BE`,
+and the parser uses it as the setting’s format mask. A separate function
+discovers supported rates. [Table lookup](/home/sasha/linux-
+cve/sound/usb/quirks.c:2739) · [Rate discovery](/home/sasha/linux-
+cve/sound/usb/format.c:790) |
+| 5.4 Userspace reachability | Probe creates the streams, the UAC2 path
+reads `bmFormats`, and `snd_usb_add_audio_stream()` accumulates the
+format bits. On PCM open, `setup_hw_info()` exposes that mask to
+applications. Local ALSA defines a 32-bit physical width for
+`DSD_U32_BE`. `SPECIAL` has no defined physical width. [Stream
+registration](/home/sasha/linux-cve/sound/usb/stream.c:520) · [PCM
+hardware capabilities](/home/sasha/linux-cve/sound/usb/pcm.c:1119) ·
+[ALSA format definitions](/home/sasha/linux-
+cve/sound/core/pcm_misc.c:149) |
+| 5.5 Similar patterns | The local HiBy FC4 entry uses the same single
+flag. It served as a positive control. The neighboring TTGK product
+served as a same-vendor negative control. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the local tree
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile independently reports 7.3.6. The managed
-  lookup remains inside the local component probe. [Local
-  lookup](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
-- **6.2 Record:** `git apply --check --verbose` passed. The two bus
-  hunks applied with an 18-line offset from unrelated DAI-format code.
-  No edits were required. I applied and built the patch in an isolated
-  checkout of the same commit.
-- **6.3 Record:** The path-limited history search and direct inspection
-  found no equivalent fix. The local component driver has no remove
-  callback that releases these consumers. [Component
-  callbacks](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1107)
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, consistent
+with the Makefile. The local driver has the reported default behavior.
+Searches found neither `3302:39c3` nor a vendor-wide `0x3302` DSD match.
+|
+| 6.2 Application | The upstream commit’s ordinary diff passes `git
+apply --check` at a line offset of −272 and applies cleanly to a copy of
+the local file. The expanded 20-line-context diff in the question fails
+strict matching because surrounding entries differ. It passes with
+`-C3`. **Use the upstream commit as-is.** |
+| 6.3 Equivalent fixes | Local ID, product-name, and path-history
+searches found no equivalent built-in fix. The unpatched test returned
+exactly `SPECIAL` for the reported raw descriptor. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in the requested impact classification.
-  This change affects the Wolfson WM8985/WM8758 ASoC codec driver.
-  [Driver Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2699)
-- **7.2 Record:** The codec subsystem is active. Its latest 20 local
-  changes include power-down GPIO handling, runtime PM on unbind, clock
-  fixes, and control corrections. WM8985 file history independently
-  establishes the age of this particular defect.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this decision. The code belongs
+to the maintained ALSA USB-audio driver, while the changed behavior is
+scoped to one DAC ID. |
+| 7.2 Activity | The last 20 local `sound/usb` changes include ongoing
+device quirks, descriptor handling, and mixer fixes. The local quirk-
+file history includes comparable native-DSD additions. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_WM8985`, a
-  supported codec on I²C or SPI, and `CONFIG_REGULATOR`. The I²C table
-  covers WM8985 and WM8758. The SPI probe selects WM8985. With regulator
-  support disabled, the bulk-get stub returns success without allocating
-  consumers. [Bus support](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8985.c:1134) · [Regulator
-  stub](/home/sasha/linux-cve/include/linux/regulator/consumer.h:446)
-- **8.2 Record:** The trigger is another card bind while the codec bus
-  driver remains bound. Ordinary audio playback does not invoke the
-  component probe. Field frequency and an unprivileged trigger are
-  unverified.
-- **8.3 Record:** **MEDIUM severity.** Each additional successful lookup
-  loses the prior four handles and leaves regulator open counts
-  elevated. The regulator core allocates a consumer and increments
-  `open_count` on get, then frees it and decrements the count on put. A
-  crash, audio outage, or memory exhaustion on this codec was not
-  established. [Consumer allocation](/home/sasha/linux-
-  cve/drivers/regulator/core.c:2042) · [Open count
-  increment](/home/sasha/linux-cve/drivers/regulator/core.c:2520) ·
-  [Release](/home/sasha/linux-cve/drivers/regulator/core.c:2657)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  prevents cumulative loss on affected machines. Its principal
-  compatibility consideration is earlier supply lookup. Both transports
-  passed a test that checked successful handle reuse and propagation of
-  deferred probe before component registration.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Owners of USB device `3302:39c3` using
+`CONFIG_SND_USB_AUDIO` and native DSD playback. |
+| 8.2 Trigger | With default quirks, enumeration classifies the reported
+raw setting as `SPECIAL`. An application with access to the playback PCM
+encounters the missing format when requesting native DSD. The tested
+result is deterministic and requires no timing race. |
+| 8.3 Severity | **MEDIUM**, a complete loss of a documented playback
+mode for affected users. The reported symptom is confined to that
+function. |
+| 8.4 Risk–benefit | **High benefit for affected owners, very low
+regression risk.** In the test, the two-line entry corrected the Octave
+raw setting. Ordinary PCM on the Octave, raw data on the other TTGK
+product, and native DSD on the HiBy all retained their expected results.
+|
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the demonstrable
-  leak in this checkout, a private single-driver fix, review by a
-  Wolfson codec contributor, clean application, compilation, and focused
-  callback testing. The counterweights are the narrower rebind trigger,
-  earlier supply lookup, and lack of a physical codec test. Field
-  incidence remains unknown.
-- **9.2 Record:** The six requested stable criteria are assessed below.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.1 Record:** Evidence for backporting includes a documented hardware
+capability, a confirmed local format mismatch, an exact-ID fix, an
+existing driver precedent, a successful object build, and a passing
+behavioral test. The main limitation is the absence of end-to-end
+playback evidence. The retail DSD512 claim and the first affected
+release remain unresolved. Neither is required for this format fix.
+
+**9.2 Record:** The local stable rules expressly include device IDs and
+hardware quirks. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Ownership and teardown order
-verified in source. Patched object built and callback tests passed with
-mocked services. Hardware coverage remains unverified. |
-| Fixes a real bug | PASS | Rebinding overwrites four outstanding
-consumer handles. |
-| Important issue | PASS | Repeatable, cumulative kernel resource loss
-on a supported driver lifecycle path. |
-| Small and contained | PASS | One driver, +25/−10, 67 lines in the
-standard diff including context and headers. |
-| No new feature or API | PASS | One private helper using the existing
-regulator API. |
-| Applies to this tree | PASS | Exact upstream patch applied to v7.3.6
-and compiled. |
+| 1. Obviously correct and tested | **PASS** | Patched `quirks.o`
+compiled. Before-and-after parser tests passed for the target and three
+controls. Test coverage ends at format selection. |
+| 2. Real user-visible bug | **PASS** | The local parser lacks the
+native DSD format bit for the author-reported descriptor on a DAC sold
+with DSD support. |
+| 3. Important issue | **PASS** | Device-specific loss of native DSD
+qualifies under the documented hardware-quirk rule. |
+| 4. Small and contained | **PASS** | Two added lines in one existing
+table. |
+| 5. No new feature or API | **PASS** | The driver flag, native DSD
+implementation, and userspace format already exist. |
+| 6. Applies to this tree | **PASS** | The upstream commit applies
+directly to v7.3.6 and the patched object builds. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-leak fix.
-- **9.4 Record:** The verified lifetime defect and low-risk correction
-  justify backporting to this checkout.
+**9.3 Record:** The applicable exception is an exact device ID enabling
+an existing hardware quirk.
+
+**9.4 Record:** Backport the upstream commit without modification to
+this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the commit with a subject- and path-limited `git log`.
-Read the full message and trailers with `git show`. |
-| 2 | Read all three diff hunks, checked `--numstat`, counted the
-standard diff, and inspected regulator allocation, overwrite, release,
-and devres ordering. |
-| 3 | Blamed the component and bus probes, followed blame through the
-component conversion, used path-limited history and pickaxe searches,
-and inspected the introducing diff. `git merge-base --is-ancestor`
-confirmed the introduction is in local `HEAD` and v3.16-rc1, and absent
-from v3.15. Checked the author's subsystem history and the neighboring
-upstream commits. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` found the exact submission,
-revisions, recipients, and discussion. Read the v1 and v2 mailboxes and
-the earlier WM8962 report. Direct browser fetches failed and direct
-archive queries returned HTTP 403. The `b4` archive backend retrieved
-the threads and returned no match for the targeted stable queries. |
-| 5 | Semcode was unavailable. Used source searches to trace both bus
-dispatchers, component allocation and dispatch, card registration and
-teardown, regulator get/put, sysfs permissions, and sibling drivers. The
-inspected lifecycle and driver files matched `HEAD`. |
-| 6 | Checked `git describe`, the Makefile, the local file history, the
-diff from the upstream parent, and `git apply --check`. Applied the
-patch to a temporary checkout at the verified SHA. `git diff --check`
-passed. |
-| 7 | Read the local Kconfig and `MAINTAINERS` entries and inspected the
-20 most recent codec-subsystem commits. |
-| 8 | Built `wm8985.o` with WM8985 as a module and I²C, SPI master, and
-regulators enabled. An initial sparse build lacked a SELinux host-tool
-header. The build passed after including that source directory. `nm`
-confirmed both bus probes and the real regulator API references. A
-temporary harness using the patched callback bodies passed supply-name,
-single-acquisition, repeated component-probe, reset-error cleanup, and
-deferred-probe checks on both transports. |
-| 9 | Compared the evidence with the local stable rules. Physical
-WM8985/WM8758 behavior, field frequency, and an unprivileged trigger
-remain unverified and were excluded from the decision. |
+| 1 | Identified the repository and version with `git rev-parse`, `git
+describe HEAD`, and the Makefile. Located the candidate with a path-
+limited subject search on `origin/master`. Read its full message and
+trailers with `git show`. |
+| 2 | Inspected the complete diff, stat, table initializer, flag lookup,
+and parser branches. Confirmed one file, one hunk, +2/−0. `git diff
+--check` passed. |
+| 3 | Ran targeted blame on the table neighbors, raw marker, flag
+predicate, and mask replacement. Rechecked against the pinned checkout
+SHA. Compared release-tag source for the historical first appearances,
+checked ancestry with `git merge-base --is-ancestor`, and searched file,
+author, and function history with paths restricted to USB audio. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages.
+Initial web and Atom archive requests did not return the thread or
+search results. The `b4` mailbox and archive mailbox searches succeeded.
+Retrieved the cited owner post and OEM page directly, and checked the
+retail specifications and independent USB ID listing. |
+| 5 | Semcode was unavailable. Used `git grep` and pinned source reads
+to trace probe, descriptor parsing, stream registration, PCM open,
+hardware-parameter handling, physical widths, and separate rate
+discovery. |
+| 6 | Compared the working file’s blob hash to pinned HEAD. Checked the
+ordinary and expanded diffs, applied the ordinary diff to a temporary
+copy, and searched local code and history for the ID or an equivalent
+match. The checkout’s source file remained clean. |
+| 7 | Read the sound entry in `MAINTAINERS`, USB-audio `Kconfig`, and
+the last 20 path-limited subsystem and quirk-file commits. |
+| 8 | Built the patched `quirks.o` with Kbuild. Compiled and ran an
+isolated host test using the local quirk table, lookup, and parser
+function bodies with synthetic descriptors. The Octave raw mask changed
+from `0x80000000` (`SPECIAL`) to `0x10000000000000` (`DSD_U32_BE`). All
+three controls passed before and after. |
+| 9 | Checked the six criteria against the local stable rules.
+**Unverified:** physical USB descriptors, audible playback, retail
+DSD512 operation, and affected-user count. No Octave was attached to the
+test host. |
 
 **YES**
 
- sound/soc/codecs/wm8985.c | 35 +++++++++++++++++++++++++----------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/soc/codecs/wm8985.c b/sound/soc/codecs/wm8985.c
-index f400f528321db..4d628e03418aa 100644
---- a/sound/soc/codecs/wm8985.c
-+++ b/sound/soc/codecs/wm8985.c
-@@ -1024,23 +1024,30 @@ static int wm8985_set_bias_level(struct snd_soc_component *component,
- 	return 0;
- }
- 
--static int wm8985_probe(struct snd_soc_component *component)
-+static int wm8985_get_regulators(struct device *dev,
-+				 struct wm8985_priv *wm8985)
- {
- 	size_t i;
--	struct wm8985_priv *wm8985;
- 	int ret;
- 
--	wm8985 = snd_soc_component_get_drvdata(component);
--
- 	for (i = 0; i < ARRAY_SIZE(wm8985->supplies); i++)
- 		wm8985->supplies[i].supply = wm8985_supply_names[i];
- 
--	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8985->supplies),
--				 wm8985->supplies);
--	if (ret) {
--		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
--		return ret;
--	}
-+	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(wm8985->supplies),
-+				      wm8985->supplies);
-+	if (ret)
-+		dev_err(dev, "Failed to request supplies: %d\n", ret);
-+
-+	return ret;
-+}
-+
-+static int wm8985_probe(struct snd_soc_component *component)
-+{
-+	size_t i;
-+	struct wm8985_priv *wm8985;
-+	int ret;
-+
-+	wm8985 = snd_soc_component_get_drvdata(component);
- 
- 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8985->supplies),
- 				    wm8985->supplies);
-@@ -1153,6 +1160,10 @@ static int wm8985_spi_probe(struct spi_device *spi)
- 		return ret;
- 	}
- 
-+	ret = wm8985_get_regulators(&spi->dev, wm8985);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_snd_soc_register_component(&spi->dev,
- 				     &soc_component_dev_wm8985, &wm8985_dai, 1);
- 	return ret;
-@@ -1189,6 +1200,10 @@ static int wm8985_i2c_probe(struct i2c_client *i2c)
- 		return ret;
- 	}
- 
-+	ret = wm8985_get_regulators(&i2c->dev, wm8985);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_snd_soc_register_component(&i2c->dev,
- 				     &soc_component_dev_wm8985, &wm8985_dai, 1);
- 	return ret;
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index d94422e1b424f..1ed7e84ae7474 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2751,6 +2751,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
++	DEVICE_FLG(0x3302, 0x39c3, /* NiceHCK Octave */
++		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x339b, 0x3a07, /* Synaptics HONOR USB-C HEADSET */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x3443, 0x930d, /* NexiGo N930W 60fps Webcam */
 -- 
 2.53.0
 
