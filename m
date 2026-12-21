@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40042606BA62
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929FE606EB0E
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qYyzP9kw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I59Qccco
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=L7RVf3s8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNMJ2nH7
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9A5796021A;
-	Mon, 21 Dec 2026 18:14:44 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9A5796021A
+	by alsa0.perex.cz (Postfix) with ESMTPS id AE82E6021A;
+	Mon, 21 Dec 2026 18:15:04 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz AE82E6021A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873294;
-	bh=eASk+9IV1lx5K0p4zMhsa5nMlIPqSJYdZORgacdHYpg=;
+	s=default; t=1797873314;
+	bh=8b3b789SXlfSYOunp/57vCHOboNatnth8jF3HpU6B5s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=qYyzP9kwylx4j3uPh8fJiEDK9ks05GBNRnxFXmXCDmixnBU/kaDI7/DIPRZSUE4SL
-	 H2xc4n3od/t3p0u7isrQtSi7PM5gem+cUlHtT2K3l+dp+YFSvQ0ygM1c8mzGYMS7Hi
-	 AHp4FxYcVOjsNMAtgx4QSWQc1dNSgIDR3ReH+SQQ=
+	b=L7RVf3s8YM4PxC5+w/q5G18W86VN86BYP+4hDY48Ka8FZrBRN92cK++7Qf1RjdTzl
+	 boZlItr1jSEKp1qHMLywSzt15aCRDZznZMmvrKGK6HIrZGpfF1Wz1ecsyNfx/EWLvC
+	 Uj/5v1AT9k1lyF1J3D9lOahkm7RTe1/5ryOZ5Who=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A1D9AF80694; Mon, 21 Dec 2026 18:14:12 +0100 (CET)
+	id C7975F806BF; Mon, 21 Dec 2026 18:14:23 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4BCB5F80696;
-	Mon, 21 Dec 2026 18:14:12 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 8F189F8063B;
+	Mon, 21 Dec 2026 18:14:23 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8ACF4F80589; Mon, 21 Dec 2026 18:14:06 +0100 (CET)
+	id B7FCFF80637; Mon, 21 Dec 2026 18:14:17 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,69 +38,67 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873245;
-	b=LIaQ3o2w6pprJ5IewhbA5Kdu9YFq+KIJPKbu2YzczkN8Bxl0bhyEtfcq7E+XFrl0eBkg
-	 zm6z8lix0PyWweThTvLzLPBru1NxMWy134Jl2u76txxz3zEqrJX/b5x+uZziiL/jnnLG4
-	 Z7bn2MiAefZio0idEgp4/CwSmU/kxOjOvYOf5l1FHIn6pNJyG+q6vd0/FCqDsBbxRKduV
-	 CMDIEUpJuYxmeZK0ucaj/xEviNiiAzIvzUATQyxrgArJ1HEwF7m25ss1XkC/ClAwsAuhQ
-	 L7AhXOoxrRtl/9cTwGBkMRIv3r0mZLmeW0GzCHKJg9owfNNq+jjz1/wHJZUYvDElKNw==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873256;
+	b=Gc1Ra5TBuJ6Sl6i/L7K3bI8z2NXYR/YCIWUl0XiWeXffuBZ6GYFRTuEbWvTIm41V+cYA
+	 lCPC55IXEmzlVudgWf0Z6ioRjoA+/CpjjtQv0jeaIon5iYOtOImzVyy9yslHSjcelR4Bm
+	 7AgR4KPj7+z4MXWHQf+BVgOkxcMsf3xzfO/mOKQj+u9y9TF9C1OMYH4Yrfn0yfikXWLgO
+	 n6P7AEw56Srm+LzApjCF7QCe0vwe1Sww92SYvkeIQoWCzfCWqY044ibUkIb8R1xAY/LN8
+	 fW9ifAFsT5uCAQp07XxSSw+RPNTkw1aTa115EwEvI9Haq49M/ee1gcHLd04dmoDhnnw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873245;
+	c=relaxed/simple; t=1797873256;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=eASk+9IV1lx5K0p4zMhsa5nMlIPqSJYdZORgacdHYpg=;
-	b=b81LrDwx8NQyA45Hzecm/MrYeLQVKAO1+azx6b7ya/8Ergzy8EhjptVu86j1jG7uRBa6
-	 R3A5ruFghRtlClkAd+2r8M6Iba9arZjmDoYYzCMa7sZkTXVjTyBEjpxS+lDr3yauMk2dX
-	 ppYJS/t+PJE6MpK3oFkQiBVHU3dyA5ZRHY+8HpTzX0gqRsxsMCDqc5JbaszpgPm2XYUMO
-	 hYujo9mfHXHBrpo+3h2IZbnK0WfIy4ApruczNdrAqqLCguulLlbic7XPYcGeCHRG+x11I
-	 NVIxYHOU9qGmQdq5pf6CxHvZn3B4mqYMfTZQa+x2Y3zo2+zn5E3DxDkD9YEk6uOU67w==
+	bh=8b3b789SXlfSYOunp/57vCHOboNatnth8jF3HpU6B5s=;
+	b=inekN2zuO4zecRA1i8/K/p3lQ0FVAeYUhiNypQD1DFnobHeTMwwHGK6MJdv5jd/q5zMS
+	 Adfpv8btgmh+MqvMaB1/9z3Jmb7hthGWaGoOEc3N+htCBCLew2J9EvFPZvxQwVxfHYNJR
+	 UMj/Yyen+ll3B3KcrNqzUteasCnsgx8/7Rx7OhihyBZr4D0bfTMJJjT7rtd2ssduroQJA
+	 w+UFppQljMxc2cBho2tyQMbqM3P6wN+CucONwo03qMnbTLSgBnUphc6jp2pSD8Fj2jQX1
+	 +OiQrQQeiyHYuGVmh+TervMA88KppIYToFqtRxRy/QcBW2wlF7OqrWjbvKLXMsRYysw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=I59Qccco;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=NNMJ2nH7;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id B5594F80149
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:14:03 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B5594F80149
+	by alsa1.perex.cz (Postfix) with ESMTPS id 1DEEEF8068E
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:14:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1DEEEF8068E
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=I59Qccco
+ header.s=k20260515 header.b=NNMJ2nH7
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3A34241FB8;
-	Mon, 21 Dec 2026 17:14:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06D91F000D9;
-	Mon, 21 Dec 2026 17:14:00 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D8A8A621CC;
+	Mon, 21 Dec 2026 17:14:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B4C1F000DB;
+	Mon, 21 Dec 2026 17:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873242;
-	bh=em/s7n8YPOScsH/Cj5vRuo/h1xQ5Qxtt4sYrvyzLmdQ=;
+	s=k20260515; t=1797873253;
+	bh=wRQYWxcLEqlWkAYVYLRWoLhUSrOUYZsx/nNBXQqpLOg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I59Qccco23T5jlqgpUxIHSWnQFGA9SoOMAB9IlBQIeyI4GtXlAesbJftZOntFfBK/
-	 pXOAHwNa6xcBqXnkD85Go6VTUdT0pquImxoraF6zBt3vSUgsPpNyLcC7C2wqcCoZPt
-	 OEIBGVK6pVY4GFIMB9ZlWsffmzoieMCfaEIzgEYZ3wVZrjd6KjN6FaR0MTZA4ghW3i
-	 H2xxSczFAhS6hVxxBXo+BZU8f5hNarJvBHqdPFNDPtnFvOo4ZcZHLGR5b3IZrJOenv
-	 NIzI0zDdSXm0TL0Nqt5+RLpPKe5wQX02u8qN8W360L2IysTsgaoFqYyamSBF65JSrZ
-	 Lmu0LIG9iINew==
+	b=NNMJ2nH7FT5+lHV5FZnLGJlwtyHvaiJJM85Ketu2HrMakG6GYB8q1tsQ/LV+ZLCn6
+	 Z09UQnUrShzJwdr72leki81nH//1pTWP1g3g8tU0HFE9HZ2YtW59LfC5MzkBr2JuYY
+	 +9s0bJneg9+UMss8n7ei6V495meozNq4pevhtgUfgFjhGB0JpiT5Z3xH6Jh813xuox
+	 Qn4yte1+tkusqEwqJflLrJaFrTAf8FSjuKtasEwv2V01OjThsdBhCIhsjRJno3I1Ur
+	 ysVmUPpi6iQq3sutx/7/zj9ogGeEgf4uI308XLFgiZ9hjyZwiagALD+oOhO4BBqKqJ
+	 m1f5ajuNqyUOg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
+Cc: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8955: Move regulator
- acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 11:49:00 -0500
-Message-ID: <20261221171316.1184659-25-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: wsa885x: Reset registers on
+ teardown for B2B playback
+Date: Mon, 21 Dec 2026 11:49:06 -0500
+Message-ID: <20261221171316.1184659-31-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -111,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: NIOQWZIYLZMXKYIOO2NZXTDYSUESMQRB
-X-Message-ID-Hash: NIOQWZIYLZMXKYIOO2NZXTDYSUESMQRB
+Message-ID-Hash: NNKYTPPLXQ2KAQWJODFU3P7TU4LO262S
+X-Message-ID-Hash: NNKYTPPLXQ2KAQWJODFU3P7TU4LO262S
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -124,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/NIOQWZIYLZMXKYIOO2NZXTDYSUESMQRB/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/NNKYTPPLXQ2KAQWJODFU3P7TU4LO262S/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -132,353 +130,338 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
 
-[ Upstream commit 07bcfafa4719046cca821917aa01e74ed7afef4b ]
+[ Upstream commit a17b02fa1d670d68952d3ffc1e82a6a4c73ac57f ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind.  Getting
-the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
-in the component probe therefore leaks the regulator references on every
-card bind/unbind cycle.
+During back-to-back speaker playback the PA sometimes fails to enable
+because a few I2S/TDM and clock source registers retain their previous
+state and are not reprogrammed on the next stream.
 
-Move the devm_regulator_bulk_get() to the i2c probe so the supplies are
-tied to the physical device lifetime.
+Reset the relevant I2S/TDM, clock source and bandgap override registers
+in hw_free() so the codec is torn down cleanly and the speaker amplifier
+comes up reliably on back-to-back use cases. Move the bandgap override
+reset out of set_sysclk() into the teardown path where it belongs.
 
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com
+Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261006053717.3455143-2-prasad.kumpatla@oss.qualcomm.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `07bcfafa4719` to the checked-out v7.3.6 tree.** Each
-successful WM8955 card rebind overwrites four regulator consumer handles
-while the I²C driver still owns their cleanup records. The old handles
-can no longer be released through those records. Acquiring the supplies
-once in I²C probe fixes that mismatch. The patch applies cleanly,
-compiles against this checkout, and passed a mocked probe test. WM8955
-hardware testing remains unverified.
+# Backport review: ASoC: codecs: wsa885x: Reset registers on teardown
+for B2B playback
 
-### Phase 1 — Commit message
+**Tree:** v7.3.6 (`git describe HEAD`; Makefile has 7.3.6). **Upstream
+commit:** a17b02fa1d670, first in v7.4-rc1.
 
-- **1.1 Record:** Subsystem `ASoC: codecs: wm8955`. Action `Move`. The
-  stated intent is to acquire regulators once per I²C driver bind.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Charles Keepax
-  <ckeepax@opensource.cirrus.com>`, `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, the submission `Link`, and `Signed-off-by:
-  Mark Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission](https://
-  patch.msgid.link/20260923061305.4041197-17-chancel.liu@oss.nxp.com)
-- **1.3 Record:** The author describes regulator references accumulating
-  when the card unbinds and rebinds while its I²C codec stays bound. The
-  message identifies the lifetime mismatch and gives no affected
-  version, crash trace, or count of affected users.
-- **1.4 Record:** The subject describes code movement. The body
-  explicitly identifies a resource leak, and the local regulator
-  implementation confirms it.
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff and fix quality
+**Step 1.1 (subject)**
+- Subsystem is `ASoC: codecs: wsa885x`. The verb is "Reset", plus "for
+  B2B playback".
+- Record: the claimed intent is to restore codec registers on teardown
+  so back-to-back playback works.
 
-- **2.1 Record:** One file, `sound/soc/codecs/wm8955.c`, with 12
-  insertions and 12 deletions. Two existing functions change. [WM8955
-  driver](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
-- **2.2 Record:** The first upstream hunk removes supply-name
-  initialization, bulk acquisition, and acquisition-error handling from
-  `wm8955_probe()`. The second adds the loop variable to
-  `wm8955_i2c_probe()`. The third initializes and acquires the supplies
-  before component registration and propagates any acquisition error.
-  The component probe still enables the supplies before resetting the
-  codec.
-- **2.3 Record:** The managed bulk-get records a pointer to
-  `wm8955->supplies`. On the next get, `_regulator_bulk_get()` clears
-  and repopulates the same array. Old and new cleanup records therefore
-  point at the same four slots. At I²C detach, `regulator_bulk_free()`
-  puts the current handles and clears the slots. Subsequent cleanup
-  records cannot recover earlier handles. [Managed regulator
-  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:241) ·
-  [Bulk get](/home/sasha/linux-cve/drivers/regulator/core.c:5330) ·
-  [Bulk free](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
-- **2.4 Record:** The ordering is sound in both directions. The supplies
-  exist before ASoC can probe the component. On I²C detach, reverse
-  devres order unregisters the component before releasing the supplies.
-  The material behavior change is that a supplier error, including probe
-  deferral, now surfaces at I²C probe. [Component
-  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
-  [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540)
+**Step 1.2 (tags)**
+- Signed-off-by: Prasad Kumpatla (the author, who also wrote the
+  driver).
+- Signed-off-by: Mark Brown (ASoC maintainer).
+- Link: patch.msgid.link/20261006053717.3455143-2-…
+- There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- Record: one author SoB and the maintainer's SoB. No syzbot report and
+  no reporter.
 
-### Phase 3 — Git history
+**Step 1.3 (body)**
+- During back-to-back speaker playback, "the PA sometimes fails to
+  enable" because the I2S/TDM and clock-source registers keep their old
+  state and are not reprogrammed.
+- The fix resets them in `hw_free()` and moves the bandgap override
+  clear from `set_sysclk()` into teardown.
+- Record: the symptom is intermittent loss of speaker output on the
+  second and later streams. The root cause is stale register state plus
+  a wrong ordering of the bandgap override clear.
 
-- **3.1 Record:** Blame attributes the current call spelling to
-  `69b626e68207c`, the 2018 codec-to-component conversion. The lifetime
-  bug originated in `e90c7b456b58a`, which adopted managed acquisition
-  and removed explicit bulk frees from error and removal paths. The
-  first mainline release containing that change was v3.16.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `e90c7b456b58a` and its ancestry independently establishes that the
-  introducing change is in local `HEAD`.
-- **3.3 Record:** Recent local file history includes the Treble Cutoff
-  control fix, I²C ID initializer changes, and DAPM changes. None
-  supplies a prerequisite for this move.
-- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
-  history includes `de27e0cadcce0`, which moved FSL card setup to
-  `late_probe`, and `d091132889c13`, a resume fix. `MAINTAINERS` lists
-  Mark Brown and Liam Girdwood for ASoC. [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** The candidate introduces no helper, field, or external
-  symbol. Its neighboring series commits change WM8985 and ES8389
-  independently. The WM8955 patch builds on its own.
+**Step 1.4 (hidden fix?)**
+- Record: this is not hidden. It is an explicit functional fix for a
+  hardware sequencing bug.
 
-### Phase 4 — Mailing-list investigation
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` matched patch 16/21 by patch ID. It found v1
-  on September 21 and v2 on September 23, 2026. Both WM8955 diffs have
-  patch ID `d7e2522eb5bdcf4178ef7a2ce244bb8ebfb58692`. Charles Keepax
-  reviewed v1 and v2 carries his review. I found no WM8955 objection,
-  later revision, or reviewer request for stable in the retrieved
-  discussion. [Keepax review](https://lore.kernel.org/linux-
-  sound/arEN3gmxqxc3G0oA@opensource.cirrus.com/) · [v2
-  submission](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-17-chancel.liu@oss.nxp.com/)
-- **4.2 Record:** `b4 dig -w` identified Mark Brown, Liam Girdwood,
-  Charles Keepax, Jaroslav Kysela, Takashi Iwai, the Linux sound list,
-  and the Cirrus patches list among the recipients. Keepax provided the
-  explicit review. Brown signed the commit.
-- **4.3 Record:** The author says the WM8955 finding came from code
-  inspection and that these individual fixes lacked hardware testing.
-  The earlier WM8962 hardware exercise demonstrated the broader card-
-  rebind lifetime problem with different resources. No WM8955 field
-  report or affected-user count was found. [Series cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
-  hardware report](https://lore.kernel.org/linux-
-  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
-- **4.4 Record:** The 21-patch series fixes resource lifetimes in
-  individual codecs. The v2 cover letter attributes the common subject-
-  prefix change to review. The identical WM8955 patch IDs and standalone
-  build confirm that the other patches are unnecessary here.
-- **4.5 Record:** A stable-list search for `s:wm8955 AND regulator`
-  returned no matches. A broader search found release and review
-  traffic. I found no separate stable-specific technical objection or
-  nomination for this change.
+**Step 2.1 (scope)**
+- Record: one file (`sound/soc/codecs/wsa885x.c`), +10/−1, in
+  `wsa885x_codec_set_sysclk()` and `wsa885x_codec_hw_free()`. It is a
+  single-file surgical change.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.2 (hunks)**
+- `set_sysclk`: the `BG_TVP_OVRD_CTL = 0x00` write after PLL lock is
+  removed. The PLL-lock-failure cleanup path still clears it.
+- `hw_free` (playback only, under `state_lock`): before this change it
+  only cleared `PA_FSM_CTL`. After it, it also writes 10 registers back
+  to reset values (I2S reset/CFG/TDM/CH_RX/CH_TX/CTL0,
+  CLK_SOURCE_ENABLE, BG_TVP_OVRD_CTL).
+- Record: only the normal teardown path and the sysclk setup path
+  change.
 
-- **5.1 Record:** The modified functions are `wm8955_probe()` and
-  `wm8955_i2c_probe()`.
-- **5.2 Record:** Each has one callback registration in this driver.
-  ASoC invokes `wm8955_probe()` through
-  `soc_component_dev_wm8955.probe`. The I²C core invokes
-  `wm8955_i2c_probe()` through `wm8955_i2c_driver.probe`. These are card
-  and device initialization paths. [Callback
-  registrations](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:944) ·
-  [I²C dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:593)
-- **5.3 Record:** I²C probe allocates driver state, sets up regmap, and
-  registers the component. The patch places bulk-get immediately before
-  registration. Component probe enables supplies, resets and configures
-  the codec, sets standby bias, and disables the extra enable. Its
-  reset-error path also disables the supplies. [Component
-  probe](/home/sasha/linux-cve/sound/soc/codecs/wm8955.c:868)
-- **5.4 Record:** `snd_soc_bind_card()` → `soc_probe_link_components()`
-  → `soc_probe_component()` → `snd_soc_component_probe()` →
-  `wm8955_probe()`. Card cleanup removes the component from the card and
-  clears `component->card`, allowing the next bind to probe it again.
-  The I²C device remains the devres owner throughout. [Card
-  bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2006) · [Component
-  removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Component
-  device assignment](/home/sasha/linux-cve/sound/soc/soc-component.c:32)
-- **5.5 Record:** Local WM8904, WM8962, and WM8993 drivers already
-  acquire supplies in I²C probe. Local WM8985 has the analogous
-  component-probe pattern and received its own series patch.
-  [WM8904](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2510) ·
-  [WM8985](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
+**Step 2.3 (mechanism)**
+- The regmap uses `REGCACHE_MAPLE` (line 1142). There is no runtime PM
+  and no `regcache_sync`.
+- `hw_params()` and `set_tdm_slot()` program the enable bits with
+  `regmap_update_bits()`: I2S_CTL0 ENABLE, TDM_CTL0 TDM_EN, CH_TX bits,
+  and the I2S_RESET pulse. On a cached map, `regmap_update_bits()` skips
+  the bus write when the value is unchanged.
+- So on a second stream those registers are not rewritten, which matches
+  "retain their previous state and are not reprogrammed".
+- The author's reply on the list adds that `BG_TVP_OVRD_CTL` must be
+  cleared only after the PLL is off and the device is in PS3. Clearing
+  it in `set_sysclk()` breaks that sequence and causes the failure.
+- Record: a logic/hardware-sequencing bug. The PA fails to start on
+  back-to-back streams.
 
-### Phase 6 — Applicability to this checkout
+**Step 2.4 (quality)**
+- Every value written in `hw_free` equals the driver's own
+  `reg_defaults` entry: I2S_CTL0 0x06, TDM_CTL1 0x05, TDM_CH_RX 0x08
+  (CH3_EN), the others 0.
+- The one risk is that clearing CLK_SOURCE_ENABLE and the TDM config
+  would break the next stream unless they are reprogrammed. I checked:
+  in v7.3 the Hawi/Maili card (`hawi_priv_data`, `codec_sysclk_set =
+  true`) calls the codec's `set_sysclk` and `set_tdm_slot` from per-
+  stream `hw_params` (sc8280xp.c:162/291 and common.c:154). `set_sysclk`
+  always writes CLK_SOURCE_ENABLE=0x02.
+- Record: obviously correct relative to the driver's defaults and per-
+  stream programming. Regression risk is confined to this driver.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The affected managed get is present in the component
-  probe at line 878. [Local acquisition](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8955.c:878)
-- **6.2 Record:** `git apply --check --index --verbose` accepted all
-  three upstream hunks at an offset of −18 lines. No edits or
-  prerequisite cherry-picks were needed. The differences from the
-  upstream parent concern DAI formats and the Treble Cutoff control,
-  outside the changed probes.
-- **6.3 Record:** The local component still reacquires the supplies, its
-  driver has no component removal callback to free them, and the card
-  core does not release the I²C device’s devres on card unbind. The
-  local code and path-limited history establish that no equivalent fix
-  covers this case.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1 (blame)**
+- Record: all touched code comes from 1d0368c9873cd ("ASoC: codecs: add
+  Qualcomm WSA885X codec driver"). That commit is in v7.3 and not in
+  v7.2.
 
-- **7.1 Record:** **PERIPHERAL**, an individual Wolfson ASoC codec
-  driver. The patch changes one driver and leaves the shared ASoC and
-  regulator implementations untouched.
-- **7.2 Record:** The last 20 local codec commits show active
-  maintenance, including power-down, runtime-PM, clocking, and control
-  fixes. The WM8955 acquisition lifetime itself dates to 2014.
+**Step 3.2 (Fixes:)**
+- Record: there is no Fixes: tag. The implicit target is 1d0368c9873cd,
+  which is present in this tree.
 
-### Phase 8 — Impact and risk
+**Step 3.3 (file history)**
+- Record: v7.3..origin/master touches this file only with this commit
+  and a treewide devm_kmalloc_obj conversion. Nothing else is needed;
+  this is standalone.
 
-- **8.1 Record:** Exposure is limited to systems using this I²C codec
-  with `CONFIG_SND_SOC_WM8955` and regulator support. When
-  `CONFIG_REGULATOR` is disabled, the bulk-get stub returns success
-  without allocating consumer handles. [Codec
-  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2667) ·
-  [Regulator stub](/home/sasha/linux-
-  cve/include/linux/regulator/consumer.h:446)
-- **8.2 Record:** The trigger is a card rebind while the codec’s I²C
-  driver stays bound. Each successful reacquisition replaces the
-  previous handles. The administrative driver bind/unbind attributes
-  have mode `0200`. No direct unprivileged playback trigger was
-  verified, and real-world rebind frequency is unknown. [Driver
-  attributes](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **8.3 Record:** **MEDIUM severity.** Each successful rebind strands
-  four consumer objects and their provider references. This is a
-  cumulative resource leak on a device-lifecycle path. A WM8955 crash,
-  system hang, or security impact was not established. [Consumer
-  allocation](/home/sasha/linux-cve/drivers/regulator/core.c:2024) ·
-  [Provider reference accounting](/home/sasha/linux-
-  cve/drivers/regulator/core.c:2509)
-- **8.4 Record:** **Moderate benefit, low regression risk.** Affected
-  systems avoid a deterministic leak. The principal trade-off is earlier
-  supply lookup, which can defer I²C registration even before a card
-  requests the codec. The patched probe returned the supplier error
-  before registration in the mocked test.
+**Step 3.4 (author)**
+- Record: Prasad Kumpatla wrote the driver itself and many Qualcomm ASoC
+  sc8280xp/common patches.
 
-### Phase 9 — Stable decision
+**Step 3.5 (dependencies)**
+- Record: none. Every register macro is already defined in v7.3, and
+  `git apply --check` on v7.3.6 succeeds cleanly.
 
-- **9.1 Record:** Evidence for backporting includes the demonstrated
-  local ownership bug, cumulative loss of four handles per successful
-  rebind, independent review, clean application, successful object
-  build, and passing callback tests. The limits are narrow hardware
-  exposure, earlier supplier lookup, and the absence of WM8955 hardware
-  validation or field-frequency data.
-- **9.2 Record:** The six requested criteria are assessed against the
-  local stable rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+## Phase 4: Mailing list
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Ownership and teardown order
-  verified in source. Patched object compiled, and mocked success and
-  error paths passed. |
-  | Fixes a real user-affecting bug | PASS | Card rebind overwrites live
-  regulator handles on affected configurations. |
-  | Important issue | PASS | Repeated, permanent consumer-reference
-  loss, assessed as medium severity. |
-  | Small and contained | PASS | One driver, two probes, 12 lines added
-  and 12 removed. |
-  | No new feature or API | PASS | Reuses the existing regulator call,
-  supply names, and private array. |
-  | Applies to this tree | PASS | Exact upstream diff applies and the
-  patched local source compiles. |
+**Step 4.1 (`b4 dig -a`)**
+- v1 1/8 (2026-09-23) was part of a Hawi/Maili audio enablement series.
+  Mark Brown dropped the series because its dependencies were not
+  merged.
+- It was reposted as 1/3 (2026-10-06) in a "self-contained" split
+  series. That version was applied.
+- Reviewer Ajay Kumar Nandam asked whether leaving BG_TVP_OVRD at 0x03
+  during the active stream was intentional. The author said yes, and
+  that the early clear "violates that sequence and causes the back-to-
+  back playback issue".
+- There were no NAKs and no stable nomination.
+- Record: the applied version is the latest. The review concern was
+  answered by the author.
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary resource-leak fix.
-- **9.4 Record:** The demonstrated leak and low-risk correction justify
-  backporting to v7.3.6.
+**Step 4.2 (`b4 dig -w`)**
+- Record: Srinivas Kandagatla, Liam Girdwood, Mark Brown, Jaroslav
+  Kysela, Takashi Iwai, linux-sound and linux-arm-msm were on Cc. Mark
+  applied it.
 
-### Verification
+**Step 4.3 (bug report)**
+- Record: there is no external report. The bug was found by the vendor
+  on MTP reference boards.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show --format=fuller` confirmed the commit identity, author, committer,
-message, trailers, and blob IDs. |
-| 2 | Compared the supplied blobs and inspected the complete upstream
-patch, both local probes, regulator get/free, component registration,
-and reverse devres teardown. Confirmed the line counts, shared-array
-overwrite, and cleanup ordering. |
-| 3 | Ran bounded `git blame`, file-limited `git log -S`, subject
-searches, recent file history, and author history. Inspected
-`e90c7b456b58a` and `69b626e68207c`. Ancestry checks and tagged source
-confirmed explicit frees in v3.15, managed acquisition in v3.16, and the
-introducing commit in local `HEAD`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
-Direct web fetches failed, and `b4 -m` encountered HTTP 503. Recovered
-the 61-message archive discussion with `lei`, read the cover letters and
-Keepax reply, and calculated identical patch IDs from both submissions.
-Searched the stable archive separately. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace both callback registrations, card bind/unbind, I²C dispatch,
-and sibling drivers. |
-| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
-and upstream-parent diff. Checked the patch against the local index and
-applied it only to a temporary source copy. The tracked checkout
-remained clean. |
-| 7 | Read `MAINTAINERS`, codec Kconfig and Makefile entries, and the
-last 20 path-limited codec commits. |
-| 8 | Checked regulator stubs, consumer allocation, provider reference
-accounting, and sysfs permissions. Built the patched `wm8955.o` against
-this checkout with regulator support enabled for the compile. `nm`
-confirmed references to the real regulator APIs. A host harness using
-both patched probe bodies and mocked kernel calls passed supplier
-deferral, registration ordering, three component probes sharing one
-acquisition, enable failure, and reset-error unwind. |
-| 9 | Compared the results with the checked-out stable rules.
-**Unverified:** physical WM8955 operation after the change, deployment
-frequency of card rebinds, and affected-user count. The decision rests
-on the verified local leak. |
+**Step 4.4 (series)**
+- Record: patches 2/3 (Maili card config) and 3/3 (defconfig) are
+  independent. 1/3 stands alone.
+
+**Step 4.5 (stable list)**
+- Record: a lei search for wsa885x on stable@ found 0 matches.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1**
+- Record: `wsa885x_codec_set_sysclk()` and `wsa885x_codec_hw_free()`,
+  both DAI ops.
+
+**Step 5.2 (callers)**
+- `set_sysclk` is called from `sc8280xp_tdm_hw_params` /
+  `sc8280xp_snd_hw_params` on every stream.
+- `hw_free` is called by the ASoC core on every stream close/stop.
+- Record: both run on every playback stream for this codec.
+
+**Step 5.3 (callees)**
+- Record: `regmap_multi_reg_write` / `regmap_write` only.
+
+**Step 5.4 (reachability)**
+- Record: an ordinary userspace audio open → play → close → play
+  sequence reaches this.
+
+**Step 5.5 (similar patterns)**
+- Record: not applicable. This is device-specific register sequencing.
+
+## Phase 6: Local tree
+
+**Step 6.1**
+- Record: the driver and the exact buggy code are present in v7.3.6
+  (`git diff v7.3 HEAD` on the file is empty). The bug dates from v7.3,
+  when the driver was introduced.
+
+**Step 6.2**
+- Record: it applies cleanly.
+
+**Step 6.3**
+- Record: no alternative fix is present.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+- Record: ASoC codec driver, peripheral criticality. It only affects
+  Qualcomm Hawi/Maili platforms with WSA8855 amplifiers.
+- In v7.3 the Hawi/Maili sound-card compatibles and clock drivers exist,
+  but no in-tree DTS instantiates `qcom,wsa8855`.
+- hawi.dtsi only arrives in 7.4, and its audio nodes are not upstream
+  even in 7.4-rc5. Users therefore need vendor DTs.
+
+**Step 7.2**
+- Record: a very active area, with lots of new Qualcomm audio
+  enablement.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+- Record: driver-specific, Hawi/Maili WSA8855 users.
+
+**Step 8.2**
+- Record: triggered by any back-to-back speaker playback, which is a
+  common use pattern on affected devices. It is intermittent.
+
+**Step 8.3**
+- Record: the speaker PA fails to enable, so there is no audio output.
+  That is a functional failure, MEDIUM severity. It is not a crash or
+  corruption.
+
+**Step 8.4**
+- Record: benefit is moderate for affected hardware users (speakers
+  working reliably). Risk is very low: 11 lines, no new API, the values
+  written are the driver's own defaults, and per-stream reprogramming is
+  verified.
+
+## Phase 9: Synthesis
+
+**For:**
+- A real, user-visible hardware failure (no speaker output) in a driver
+  that exists in this tree since v7.3.
+- A tiny, self-contained fix by the driver's author with hardware
+  knowledge, applied by the ASoC maintainer.
+- It applies cleanly, has no dependencies and no follow-up fixes
+  upstream, and the code analysis supports the mechanism.
+
+**Against:**
+- No Tested-by or Reviewed-by on the final patch.
+- A small user base: no in-tree DT uses the codec in v7.3.
+- It changes active-stream bandgap override behavior, which the author
+  confirmed is intentional per the hardware sequence.
+
+**Unresolved:**
+- The hardware sequencing requirement (BG_TVP_OVRD clear only after PS3)
+  can't be checked without the datasheet. I am taking the vendor
+  author's word for it.
+
+**Stable rules checklist:**
+1. Obviously correct: PASS (defaults match, per-stream reprogramming
+   verified).
+2. Real bug: PASS (PA fails to enable on back-to-back playback).
+3. Important: PASS, moderate severity (audio output loss on affected
+   hardware).
+4. Small: PASS (+10/−1, one file).
+5. No new features: PASS.
+6. Applies: PASS (clean).
+
+**Exception category:** effectively a hardware workaround/sequencing fix
+for an existing driver.
+
+**Decision:** a small, low-risk fix for a functional failure in a driver
+present in v7.3, with no dependencies. The benefit for affected users
+outweighs the minimal risk.
+
+## Verification
+- [Phase 1] Read the upstream commit a17b02fa1d670 message: it has only
+  the author SoB, the maintainer SoB and a Link: tag.
+- [Phase 2] Read the diff and the current v7.3.6 code: `hw_free`
+  previously reset only `PA_FSM_CTL`, and `set_sysclk` cleared
+  `BG_TVP_OVRD_CTL` after PLL lock.
+- [Phase 2] Grepped register uses: the `hw_free` values match the
+  `wsa885x_codec_reg_defaults` entries at lines 349, 380 and 391-398.
+  `hw_params` and `set_tdm_slot` use `regmap_update_bits`. The cache is
+  `REGCACHE_MAPLE` and there is no regcache_sync or runtime PM.
+- [Phase 3] `git log v7.3..origin/master -- wsa885x.c`: only this commit
+  and a treewide conversion. The driver commit 1d0368c9873cd is an
+  ancestor of v7.3 and not of v7.2.
+- [Phase 3] `git describe --contains`: the fix is first in v7.4-rc1.
+- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeded.
+- [Phase 4] `b4 dig -a`: v1 1/8 (09-23, the series Mark dropped) and v1
+  1/3 (10-06, applied).
+- [Phase 4] Read the thread mbox: one reviewer question on BG_TVP_OVRD
+  and the author's answer that it is intentional and is the cause of the
+  bug. No NAKs. Krzysztof objected only to the defconfig patch 3/3.
+- [Phase 4] `b4 dig -w`: the ASoC maintainers and lists were on Cc.
+- [Phase 4] Stable-list lei search for wsa885x: 0 hits. No commit
+  referencing a17b02fa1d67 exists upstream.
+- [Phase 5] In v7.3 sc8280xp.c, `hawi_priv_data` has `codec_sysclk_set =
+  true`, and codec `set_sysclk` is called from per-stream `hw_params`
+  (lines 162 and 291). common.c:154 calls codec `set_tdm_slot`.
+- [Phase 6] `git ls-tree` for v7.3 dts/qcom: no hawi or maili DTS. `git
+  grep qcom,wsa8855` in origin/master `arch/`: none, only the binding.
+- UNVERIFIED: the hardware requirement that BG_TVP_OVRD is cleared only
+  after PLL-off/PS3. This rests on the author's statement because the
+  datasheet is not available.
 
 **YES**
 
- sound/soc/codecs/wm8955.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ sound/soc/codecs/wsa885x.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/wm8955.c b/sound/soc/codecs/wm8955.c
-index d872d4e00529e..e973c79ae1475 100644
---- a/sound/soc/codecs/wm8955.c
-+++ b/sound/soc/codecs/wm8955.c
-@@ -870,17 +870,7 @@ static int wm8955_probe(struct snd_soc_component *component)
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	struct wm8955_priv *wm8955 = snd_soc_component_get_drvdata(component);
- 	struct wm8955_pdata *pdata = dev_get_platdata(component->dev);
--	int ret, i;
--
--	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
--		wm8955->supplies[i].supply = wm8955_supply_names[i];
--
--	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8955->supplies),
--				 wm8955->supplies);
--	if (ret != 0) {
--		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
--		return ret;
--	}
-+	int ret;
+diff --git a/sound/soc/codecs/wsa885x.c b/sound/soc/codecs/wsa885x.c
+index 1faa8541a872e..5ffbf9e89fd93 100644
+--- a/sound/soc/codecs/wsa885x.c
++++ b/sound/soc/codecs/wsa885x.c
+@@ -896,7 +896,6 @@ static int wsa885x_codec_set_sysclk(struct snd_soc_dai *dai, int clk_id,
  
- 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8955->supplies),
- 				    wm8955->supplies);
-@@ -972,7 +962,7 @@ static const struct regmap_config wm8955_regmap = {
- static int wm8955_i2c_probe(struct i2c_client *i2c)
+ 	regmap_write(wsa885x->regmap, WSA885X_DIG_CTRL0_SYS_CLK_SEL, 0x00);
+ 	regmap_write(wsa885x->regmap, WSA885X_DIG_CTRL0_POWER_FSM_CTL1, 0x01);
+-	regmap_write(wsa885x->regmap, WSA885X_ANA_TOP_BG_TVP_OVRD_CTL, 0x00);
+ 
+ 	return 0;
+ }
+@@ -1006,6 +1005,16 @@ static int wsa885x_codec_hw_free(struct snd_pcm_substream *substream,
+ 				 struct snd_soc_dai *dai)
  {
- 	struct wm8955_priv *wm8955;
--	int ret;
-+	int i, ret;
- 
- 	wm8955 = devm_kzalloc(&i2c->dev, sizeof(struct wm8955_priv),
- 			      GFP_KERNEL);
-@@ -989,6 +979,16 @@ static int wm8955_i2c_probe(struct i2c_client *i2c)
- 
- 	i2c_set_clientdata(i2c, wm8955);
- 
-+	for (i = 0; i < ARRAY_SIZE(wm8955->supplies); i++)
-+		wm8955->supplies[i].supply = wm8955_supply_names[i];
-+
-+	ret = devm_regulator_bulk_get(&i2c->dev, ARRAY_SIZE(wm8955->supplies),
-+				      wm8955->supplies);
-+	if (ret != 0) {
-+		dev_err(&i2c->dev, "Failed to request supplies: %d\n", ret);
-+		return ret;
-+	}
-+
- 	ret = devm_snd_soc_register_component(&i2c->dev,
- 			&soc_component_dev_wm8955, &wm8955_dai, 1);
- 
+ 	static const struct reg_sequence regs[] = {
++		{ WSA885X_DIG_CTRL1_I2S_RESET_CTL, 0x00 },
++		{ WSA885X_DIG_CTRL1_I2S_CFG0_TDM_TX, 0x00 },
++		{ WSA885X_DIG_CTRL1_I2S_CFG1_TDM_TX, 0x00 },
++		{ WSA885X_DIG_CTRL1_I2S_TDM_CTL1, 0x05 },
++		{ WSA885X_DIG_CTRL1_I2S_TDM_CTL0, 0x00 },
++		{ WSA885X_DIG_CTRL1_I2S_TDM_CH_TX, 0x00 },
++		{ WSA885X_DIG_CTRL1_I2S_CTL0, 0x06 },
++		{ WSA885X_DIG_CTRL1_I2S_TDM_CH_RX, 0x08 },
++		{ WSA885X_DIG_CTRL0_CLK_SOURCE_ENABLE, 0x00 },
++		{ WSA885X_ANA_TOP_BG_TVP_OVRD_CTL, 0x00 },
+ 		{ WSA885X_DIG_CTRL0_PA_FSM_CTL, 0x00 },
+ 	};
+ 	struct wsa885x_priv *wsa885x;
 -- 
 2.53.0
 
