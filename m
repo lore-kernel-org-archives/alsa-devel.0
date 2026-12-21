@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 564E06190744
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5003D6192CCA
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qTEd+DBo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XlZZdk2n
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fN6wVJ2/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id C4BD66036D;
-	Mon, 21 Dec 2026 18:46:53 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C4BD66036D
+	by alsa0.perex.cz (Postfix) with ESMTPS id 7C10860565;
+	Mon, 21 Dec 2026 18:47:09 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7C10860565
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875223;
-	bh=fgGpK0gLOjnA90RebqZxJQrF21nSw79b06s8iqm4bkw=;
+	s=default; t=1797875239;
+	bh=aQIGpnwAfV18Y4NcBqH0mkfTmv2lXbpRmszuC6m5BJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=qTEd+DBoM+r57YH14ty4TlkcrzAlgcBVr9u5QO+4Zdv0SDF669IDb4vrrihGZismt
-	 UK+2MeEhbkRdG66dl+NeL0xUAANw9HYmYdt7PgeipWX/qb1DP5j1faZajh2L9iclFE
-	 QiDJFfO4lknM2I8172iXuCiJozzia7EBTU+gUUA8=
+	b=fN6wVJ2/D72WRnoZqjf2BMNPj11SXQBlerhSRO4CUm23sbDnr4uqSfsDJX9QHsr9z
+	 56Au006OI727KqSnUotmeUgxkcID5oDQwTiMjMdlPinDlzstg5iuh8Rsh8BrWSL15W
+	 /eZ5/W8yrQmDOU1rqvm3i/f5YLK/QR+wBOGFReS8=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 497ABF806B5; Mon, 21 Dec 2026 18:37:10 +0100 (CET)
+	id D8CDEF80C75; Mon, 21 Dec 2026 18:37:13 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 8CB8EF80C7B;
-	Mon, 21 Dec 2026 18:37:10 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2C63EF80C97;
+	Mon, 21 Dec 2026 18:37:13 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 688AEF808C7; Mon, 21 Dec 2026 18:36:58 +0100 (CET)
+	id F2A62F806FA; Mon, 21 Dec 2026 18:37:03 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,66 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874617;
-	b=Zwaqu5IPiy0P18unX3y6M80lSnljiUUPm7hSLNkMKawkglWDTBcNuFvN1wBF4+B2pwwl
-	 gfIosNnOFRHj08v8n4HAXv25rQl2iT5ttcrJR/pUN3If4476ucdGRjD43FN32azvTSv+l
-	 BqhWxzlAkIQHgramhIIp9CkljKSCHZzo2V5fUa/w75eced0s+n32pa/+nBP1Xcbhzbzjm
-	 n/oWI3jgT1wjfwygttU+tcC23qPwwfhC1Ti8lsflV3KSwNulXAYXoHfBcrZlvJ2TH4OWo
-	 c4Y2enEN3idN5zWDWWU7uLviGrEfvuHSTf/Yn50MvtG0OMRdRTVfQ9K0ESgosHJYZ5A==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874622;
+	b=myM5EgL0AWTpVDRSECDZFxO5sSI3QjW9TC4zqevQerfIsCCgFlyrxgvfdMN4OG5oTqE/
+	 qTGKGbd2wOHjtiMw3LvAx1a4a2GbX2kakrJwrqCOvoVMOkforN6XeU1sdfAymYS1bkyMI
+	 hG4UAurzmVEL34/M9HeJxVDAOqPv1Su1wc4UkIPET8NqJTCdmmE0xEl6uzZ9+iAXyFPWk
+	 dGVYSdFHlzvorPUVacBTCE0nkHWqMGem44tQI9nvyqfHHnfdDNXd6DV+DOaEPVlTjvMDW
+	 XsVi9LrM3fjhXmMA4QxynJZcapj+9j3pMb07LxTbyKVFAmUeIwqDjqr27kgfuW5qwoQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874617;
+	c=relaxed/simple; t=1797874622;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=fgGpK0gLOjnA90RebqZxJQrF21nSw79b06s8iqm4bkw=;
-	b=NCWsfwXAcYj1L258OLeUAfKTCMrXMIeSnEruhvXE4Of3lbd6ZP929WonLZVUeAW7Dyms
-	 /4dEbqH9U1yySAy/sKpWly9swpM4u69aNj6jesui6zegs38QpToiZaNco4qNw3aKljU1x
-	 +OZ8OfcgXrh5/cVYuAJmKpJ8ceUI7jlIIMvBvwI0FN2JCxgw67uN9brXw7qNA1G9AWa0b
-	 cAOUSMbf5geiKuBYOjLoqklcxMBQfvSQLdAYf6o9kl/hBLHTzVErxREXXwiZ+dI4VTh+A
-	 rpMhqpOp4P3uvInbjPDTd8atM81Bl51jcqCp1ccZx5fjXG88yddkbBaxe3ouxlTh1Ug==
+	bh=aQIGpnwAfV18Y4NcBqH0mkfTmv2lXbpRmszuC6m5BJo=;
+	b=lZRRJ8Qsohcn6zRj5xtGXnUxuvdwGb2E5BBJYXKLm8rxemrVM7XfSJLVDYt/c5Y09D4e
+	 D0GoWxMXwHfd9LbJyEMbtXaKtmgd4z5cBqu7sqmqMgtzAtXo3uubP3hs0oOSZ2OmiF27u
+	 58boTv5h8aWqWwVAc9wZ66LpboWiO9ctCoMyzfe2GCpwfJk8xYcc6RiYNU9GbW2fi2Lfg
+	 XTtTq6c0HqTv331AJQyyYmVZILJcaJqJBaRRXatU9+uQQHc7ggCf6AxC8uVPF3sOR4oqe
+	 0vY1jcQkr+kGZG2zNZW4Rr2VBQ1PMjelQPC9l/TyNS+U4xxT9B3xzjOybarc9gcRR7w==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=XlZZdk2n;
+ header.s=k20260515 header.b=TSv2ItCd;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id B7AE6F808BB
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:36:55 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B7AE6F808BB
+	by alsa1.perex.cz (Postfix) with ESMTPS id 687ACF805D2
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:37:01 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 687ACF805D2
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=XlZZdk2n
+ header.s=k20260515 header.b=TSv2ItCd
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C37D261D82;
-	Mon, 21 Dec 2026 17:36:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4EE1F00AC4;
-	Mon, 21 Dec 2026 17:36:53 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 75D8262566;
+	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EFF1F00AE7;
+	Mon, 21 Dec 2026 17:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874614;
-	bh=/YbSkUecPKl+d61mYtzatsoOFn7+2M7svbIyq4tsUHk=;
+	s=k20260515; t=1797874620;
+	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XlZZdk2nx5U2K7dmqN4Zl3vdkFv5f1ymIe+gltxP63upJh2kHSfk6n3htkU5C7zOt
-	 Ng7JH8MyHgFBpgQ/kO50bQK09z8ZLztK/1TooAzpDVmfROVAC21jYpvBF1TWcK6+QP
-	 WWdzusWdAzXeSMlv1tOh3C7Be8kxPmRxEC6LIWKGsdGvpf2CWr1Sb8wLrbGw85M2ij
-	 oKAdw3FpHoeSrVlAf4THDbR91VSWL4pWqN3Iulop9Rqe5B9TUF+Of0I3gaxH8VHkau
-	 M7IJFarhQ8ldT9PBl5LhVQ1eDanOn8Gf/1tpcHoWJ3uoZsdbuMmFOglhi2x/ELZ3oG
-	 YPXCUxZWS3oQA==
+	b=TSv2ItCdXIl3HOotaUYmjJ3R+5s3yotEg0sHyJmIS/dEBtC23K5J/3YLsJIYa5fn2
+	 U/PjuPkkVgk+lIRzWwy8SK3o4dcdJWwSdcMnMfbwzd4mP4xFwOaJrqSpdVV7RDhfyL
+	 YeKkAE+ESbXW8CU9d5pe7dijnZCUmufDeiBCzwjp/R8TX5K+2z45lxhsVNQoIW4iKK
+	 MfXlyIwchAzMU9x9tfF7cdAAOHE7CXfNGwDP68x9beU/kHtyvfq+6S+qFxjJ4jIRZE
+	 KW2quESF+MlXOi4PDdX9LnB5vV6gqclO6ujiCb35vABAuMcNLQymXkVUbOaq48O93x
+	 oNZSMUmX/zNQg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	jmoises <moises_gc97@hotmail.com>,
+Cc: Denis Kulikov <dar1knessx@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: hda/realtek: Add quirk for HP Pavilion
- 15-cw1xxx
-Date: Mon, 21 Dec 2026 12:01:20 -0500
-Message-ID: <20261221171316.1184659-765-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: usb-audio: Rate-limit URB submission
+ error at stream start
+Date: Mon, 21 Dec 2026 12:01:23 -0500
+Message-ID: <20261221171316.1184659-768-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: WAK7BVB24RAA3VXSCYPJGMXKXQOZEJGR
-X-Message-ID-Hash: WAK7BVB24RAA3VXSCYPJGMXKXQOZEJGR
+Message-ID-Hash: TMI7TVNZJ5ZDE2EAA5JJVP2HDSXB7VB7
+X-Message-ID-Hash: TMI7TVNZJ5ZDE2EAA5JJVP2HDSXB7VB7
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WAK7BVB24RAA3VXSCYPJGMXKXQOZEJGR/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/TMI7TVNZJ5ZDE2EAA5JJVP2HDSXB7VB7/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,353 +129,273 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Denis Kulikov <dar1knessx@gmail.com>
 
-[ Upstream commit 26868f2e598b01d728473f1dbf4695627b8d02f5 ]
+[ Upstream commit 6b186281a11194be8349d6b14c3d605efcfaf037 ]
 
-HP Pavilion 15-cw1034la (ALC295, SSID 103c:8615) has silent internal
-speakers with the generic fixup.  Add ALC295_FIXUP_HP_CW1XXX to set
-COEF 0x0d=0xa023 and chain to ALC295_FIXUP_HP_X360.
+When two USB audio devices share a USB 2.0 hub (here a headset and a
+microphone), there may not be enough isochronous bandwidth to start the
+second stream, and usb_submit_urb() fails with -ENOSPC. PipeWire keeps
+retrying to start the stream every ~20 ms, and every attempt logs
 
-Reported-by: jmoises <moises_gc97@hotmail.com>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221534
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+  usb 2-1.1: cannot submit urb 0, error -28: not enough bandwidth
+
+On my desktop this was printed up to 94 times per second and flooded
+the kernel log.
+
+Use usb_audio_err_ratelimited() for this message, as commit
+2db2be5607c4 ("ALSA: usb-audio: Rate limit usb_set_interface error
+reporting") already did for a neighbouring message in the same file.
+
+Tested on that desktop (X79, Linux 7.3) with the headset and the
+microphone on one hub, starting playback and capture on both for 20
+seconds: the stock snd-usb-audio module printed the message 580 times,
+the patched one printed it 50 times and suppressed the rest.
+
+Signed-off-by: Denis Kulikov <dar1knessx@gmail.com>
+Link: https://patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261118015552.201306-3-zhangheng@kylinos.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `26868f2e598b` to the checked-out Linux v7.3.6 tree.** The HP
-Pavilion 15-cw1034la has a documented loss of internal speaker output. I
-tested the lookup against the compiled driver tables. The stock driver
-has no entry for `103c:8615` and matches the generic HP fallback. With
-the patch, the same ID matches the new speaker quirk. All three hunks
-apply cleanly, and the patched codec object compiles.
+I'm recommending YES. The change swaps one `usb_audio_err()` for
+`usb_audio_err_ratelimited()`. That stops ordinary user activity from
+flooding the kernel log, and it applies cleanly to the 7.3.6 tree
+checked out here.
 
-The qualification is hardware testing. The reporter restored full-volume
-playback with firmware that included the same speaker coefficients
-**and** extra writes to pin `0x14`. The author considered those pin
-writes unnecessary. I found no playback result for the exact submitted
-patch. [Bug report and test
-discussion](https://bugzilla.kernel.org/show_bug.cgi?id=221534)
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Step 1.1:** Record: [ALSA: usb-audio] [Rate-limit] [throttle the
+"cannot submit urb" error printed when a stream fails to start]
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: hda/realtek` · **Add** · select a speaker quirk
-for the HP Pavilion 15-cw1xxx. |
-| 1.2 Tags | `Reported-by: jmoises <moises_gc97@hotmail.com>`. `Signed-
-off-by: Zhang Heng <zhangheng@kylinos.cn>` and `Signed-off-by: Takashi
-Iwai <tiwai@suse.de>`. One reporter. No `Fixes`, `Tested-by`, `Reviewed-
-by`, `Acked-by`, or stable `Cc` trailer. The two URL trailers are
-[Closes](https://bugzilla.kernel.org/show_bug.cgi?id=221534) and [Link](
-https://patch.msgid.link/20261118015552.201306-3-zhangheng@kylinos.cn).
-|
-| 1.3 Body | The author identifies silent internal speakers on the
-15-cw1034la with an ALC295 and subsystem ID `103c:8615`. The generic
-fixup omits the board-specific speaker setup. The message specifies
-coefficient `0x0d = 0xa023` and the HP x360 chain. It gives no affected-
-version range. |
-| 1.4 Hidden fix | The subject says “Add,” but the body describes a
-concrete failure of existing hardware. Normal internal-speaker playback
-is the functionality being repaired. |
+**Step 1.2:** Record: tags are:
+- Signed-off-by: Denis Kulikov (author)
+- Link: patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
+- Signed-off-by: Takashi Iwai (ALSA maintainer)
 
-### Phase 2 — Diff
+There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
+stable tags. The author reported the bug and tested the fix on their own
+machine, and both are described in the body.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc269.c`, **12
-additions, zero deletions**. Three data hunks. No function body changes.
-|
-| 2.2 Code flow | **Hunk 1** adds an internal fixup ID. **Hunk 2**
-defines its action: select coefficient `0x0d` on node `0x20`, write
-`0xa023`, and chain to `ALC295_FIXUP_HP_X360`. **Hunk 3** associates PCI
-subsystem ID `103c:8615` with that action during normal codec probe. |
-| 2.3 Mechanism | A missing board-specific match leaves this laptop on
-generic HP handling. The new entry selects the existing x360 speaker
-setup and supplies the coefficient write documented in the reporter’s
-working firmware. |
-| 2.4 Quality | The entry uses the driver’s existing verb-list and
-chaining mechanisms, with an exact subsystem-device mask of `0xffff`. It
-changes no shared function or userspace API. The material uncertainty is
-whether the submitted sequence alone restores full output on the laptop.
-|
+**Step 1.3:** Record:
+- **Bug:** a headset and a microphone share one USB 2.0 hub, and the hub
+  lacks the isochronous bandwidth for both. `usb_submit_urb()` returns
+  -ENOSPC.
+- **Trigger:** PipeWire retries the stream start every ~20 ms, and every
+  attempt logs `cannot submit urb 0, error -28: not enough bandwidth`.
+- **Symptom:** up to 94 messages per second, which floods the kernel
+  log.
+- **Version:** reproduced on Linux 7.3, the same series as this tree.
+- **Testing:** in 20 seconds the message printed 580 times before the
+  fix and 50 times after it.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: this is not hidden memory-safety work. It is an
+openly described log-flood fix, and the flood comes from normal
+userspace behaviour.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame traces the surrounding x360 entry to driver split
-`aeeb85f26c3b` and the adjacent Pavilion x360 quirk to `02bbbf05d19f`.
-The underlying x360 speaker helper originated in `bbf8ff6b1d2a`, first
-released in v4.18. That dates the **helper**. A missing SSID entry has
-no identifiable introducing line. The earliest failure I verified was
-the reporter’s CachyOS 7.0.8 system. |
-| 3.2 `Fixes` target | No `Fixes` trailer or bisected regression was
-supplied. Bugzilla records the issue as a non-regression. |
-| 3.3 File history | Local history includes the Acer Aspire internal-
-speaker fix `4d7046b68b9c` and separate HP-specific quirks. In upstream
-history, this candidate follows `66ffe55a5d3b`, for a THUNDEROBOT
-laptop. That commit supplies no symbol used here. |
-| 3.4 Author | Zhang Heng is a recurring Realtek codec contributor. The
-local author log includes HP, Acer, and Lenovo fixes. `MAINTAINERS`
-lists Jaroslav Kysela and Takashi Iwai for sound. Iwai committed this
-patch. |
-| 3.5 Prerequisites | The local tree contains the x360 fixup, its
-speaker helper, its LED and auto-mute chain, and verb-list support. The
-candidate applies and compiles independently of its three series
-siblings. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists and bug report
+**Step 2.1:** Record: `sound/usb/endpoint.c`, +3/−3, all in
+`snd_usb_endpoint_start()`. It is a single-hunk surgical change.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID to **v2
-2/4**, November 18. `b4 dig -a` returned v2. A separate archive search
-also found **v1 3/4**, November 11. The v2 cover letter says the
-Pavilion quirk was unchanged. Iwai accepted all four v2 patches. I found
-no objection to this quirk, later revision, or stable nomination in the
-reviewed thread. [First submission](https://lore.kernel.org/linux-
-sound/20261111125637.1046581-3-zhangheng@kylinos.cn/) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87tslewb78.wl-tiwai@suse.de/)
-|
-| 4.2 Recipients | `b4 dig -w` identified Iwai, Kysela, `linux-sound`,
-`linux-kernel`, Zhang Heng, and jmoises. Iwai’s reply establishes
-maintainer acceptance. The recipient list alone does not establish
-testing by the other recipients. |
-| 4.3 Bug report | One reporter identified the ALC295 and PCI SSID,
-reported silence with the generic fixup, and reported full volume with a
-firmware workaround. The attachment contains the x360 speaker
-programming, the `0xa023` write, and extra pin `0x14` writes. Zhang Heng
-attached the narrower patch and requested a test. The retrieved comments
-contain no subsequent result. [Bugzilla
-comments](https://bugzilla.kernel.org/rest/bug/221534/comment) ·
-[Reporter’s codec dump and
-firmware](https://bugzilla.kernel.org/attachment.cgi?id=310141) |
-| 4.4 Series | The other v2 patches address THUNDEROBOT resume audio,
-Lenovo Yoga bass output, and HP 15-fd1xxx mute LEDs. Each targets
-different hardware. The v1 review concern involved a separate Cirrus
-amplifier patch that was dropped from v2. [Series
-discussion](https://lore.kernel.org/linux-
-sound/20261118015552.201306-1-zhangheng@kylinos.cn/) |
-| 4.5 Stable discussion | A stable-list archive query for the model
-names and bug number returned no results. A control query against the
-general archive returned both submissions. I found no stable-specific
-technical objection or endorsement. |
+**Step 2.2:** Record: before the change, every failed URB submission in
+the start loop printed through `dev_err`. After it, the same message
+goes through `dev_err_ratelimited`. The control flow is unchanged: the
+`goto __error` and the `shutdown` guard stay as they were.
 
-### Phase 5 — Code semantics
+**Step 2.3:** Record: category is (g) logic/robustness, specifically an
+unbounded log message on a path that userspace can retry.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function is added or modified. The relevant
-consumers are `alc269_probe()`, the HDA fixup dispatcher, `alc_init()`,
-and `alc295_fixup_hp_top_speakers()`. |
-| 5.2 Callers | The HDA core calls the registered codec driver’s
-`.probe`. The local driver registers ALC295 ID `0x10ec0295` with
-`alc269_probe()`. That function checks the model/device table before pin
-matching and the vendor fallback. A selected fixup prevents the fallback
-from replacing it. |
-| 5.3 Callees | At `HDA_FIXUP_ACT_PROBE`, the dispatcher calls
-`snd_hda_add_verbs()`. At initialization, `alc_init()` calls
-`snd_hda_apply_verbs()` before applying the `INIT` fixup chain. The x360
-helper configures pin `0x17` and its DAC choices at pre-probe, then
-programs its speaker coefficients at init. |
-| 5.4 Reachability | Driver binding → `alc269_probe()` → fixup selection
-and registration → codec initialization → verb writes. `alc269_resume()`
-also invokes codec initialization. A user encounters the symptom through
-ordinary playback. Quirk selection happens during the device lifecycle.
-|
-| 5.5 Similar patterns | The adjacent `ALC295_FIXUP_HP_PAVILION_X360`
-also uses coefficient verbs chained to `ALC295_FIXUP_HP_X360`, but
-programs `0x0d` to **`0x3000`**. Mapping this laptop to that adjacent
-quirk would write a different value from the reported workaround. |
+**Step 2.4:** Record: the fix is obviously correct.
+`usb_audio_err_ratelimited` already exists (`sound/usb/usbaudio.h:85`)
+and is already used in this file (`endpoint.c:941`). The only behaviour
+change is that repeated messages get suppressed, so the regression risk
+is effectively zero.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Local defect | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138e`. A lookup using the local matcher and compiled stock
-tables found no device-specific entry for `103c:8615`; the HP vendor
-table returned `103c:0000`. This is the fallback described by the
-reporter. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-three hunks with line offsets only. I applied the patch to a temporary
-copy of the exact `HEAD` source and compiled `alc269.o` with the local
-v7.3.6 build headers. No source adjustment was needed. |
-| 6.3 Equivalent fix | Local source and path-limited history searches
-found no equivalent entry for this model or SSID. Testing the compiled
-patched table returned an exact `103c:8615` match. The checked-out
-driver source remained clean. |
+**Step 3.1:** Record: git blame shows the message's current form came
+from ab574d1629552b (Takashi Iwai, 2023-08-28). The `goto __error` line
+dates back to 2012 (8fdff6a319e7da). The unthrottled message has been in
+the tree for years.
 
-### Phase 7 — Subsystem
+**Step 3.2:** Record: there is no Fixes: tag. The commit cites
+2db2be5607c4 ("Rate limit usb_set_interface error reporting", v6.4 merge
+window), which added `usb_audio_err_ratelimited`, so that helper exists
+in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects board-
-specific handling in the ALSA Realtek HDA codec driver. |
-| 7.2 Activity | The 20-entry local Realtek history includes recent
-speaker, microphone, and LED fixes, with changes through November 23.
-The driver already uses this quirk mechanism for comparable hardware
-problems. |
+**Step 3.3:** Record: recent changes to the file (dbd9d1cbf9700,
+76a986c980bb5, 69ee44e1a23be and others) don't touch these lines. The
+patch is a standalone v1, not part of a series.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: the author has no other commits under `sound/`.
+This is a first contribution, applied by the subsystem maintainer.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using the ALC269-family driver and matching
-subsystem ID. The verified machine is the HP Pavilion **15-cw1034la**.
-The evidence does not establish the configuration of every laptop sold
-under the broader 15-cw1xxx name. |
-| 8.2 Trigger | Normal codec initialization on the affected hardware,
-followed by internal-speaker playback. The reporter needed no race,
-unusual workload, or error recovery to observe the failure. |
-| 8.3 Severity | **MEDIUM** at system level. On the reported machine the
-built-in speakers were silent, a complete loss of that output. Bugzilla
-lists the issue as *blocking*. |
-| 8.4 Trade-off | **High benefit for the affected user, low regression
-exposure.** The compiled lookup confirms that the new entry matches the
-reported SSID exactly. The main risk is incomplete recovery on that
-hardware, because the successful workaround also wrote pin `0x14` and
-executed the coefficient writes in a different order. |
+**Step 3.5:** Record: no prerequisites. The macro and
+`usb_error_string()` are both present here.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The case for backporting rests on the user report,
-matching codec dump, verified local fallback, correspondence with
-working firmware, clean application, successful compile, and exact board
-match. The evidence against is the gap between the workaround tested on
-hardware and the committed sequence. The first affected release and the
-playback result of the exact patch on v7.3.6 remain unverified.
+**Step 4.1:** Record: `b4 dig -a` finds a single revision (v1,
+2026-10-26). Takashi Iwai's only reply is "Applied now. Thanks." There
+were no objections and no stable nomination.
 
-**9.2 Record:**
+**Step 4.2:** Record: Takashi Iwai, Jaroslav Kysela and linux-sound were
+on Cc.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **FAIL** on strict hardware
-verification | Lookup and compilation passed. Hardware testing
-established the broader workaround. No result confirms playback with the
-exact patch alone. |
-| Fixes a real user bug | **PASS** | The reporter documented silent
-speakers, the codec identity, and successful recovery with the
-workaround. |
-| Important issue | **PASS** | Complete loss of built-in speaker output
-is a material hardware defect covered by the local stable rules. |
-| Small and contained | **PASS** | 12 added lines in one driver file,
-all in data tables. |
-| No new feature or API | **PASS** | Uses existing codec support, verbs,
-and fixup chaining. |
-| Applies to this tree | **PASS** | All three hunks apply directly and
-the patched object builds. |
+**Step 4.3:** Record: there is no separate bug report. The author is the
+reporter, and the commit message carries the reproduction and the
+counts.
 
-**9.3 Record:** This qualifies as a **hardware-specific audio quirk**.
-The checked-out rules explicitly include hardware quirks among real bugs
-suitable for stable. [Local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10)
+**Step 4.4:** Record: standalone patch, no series.
 
-**9.4 Record:** Backport the candidate on technical merit. The exact-
-match test establishes that v7.3.6 misses the board, and the hardware
-report supports both the selected speaker profile and the new
-coefficient. Those facts justify the narrowly scoped change despite the
-outstanding playback confirmation.
+**Step 4.5:** Record: my lei query of the stable list returned nothing,
+but the query string was malformed, so this check is unverified. The
+precedent commit 2db2be5607c4 does not appear under `~/stable-
+queue/releases`, so it was not shipped to stable.
 
-### Verification
+## Phase 5: Semantic analysis
 
-- **Phase 1.** Checked the repository root, `Makefile`, `git describe
-  HEAD`, and the local commit object. `git show -s --format=fuller`
-  confirmed the subject, explanation, author, committer, and five
-  trailers.
-- **Phase 2.** Checked `git show --stat --numstat --patch` and `git diff
-  --check`. Confirmed one file, three hunks, `+12/−0`, and the exact
-  node, register, value, chain, and SSID.
-- **Phase 3.** Ran range-limited blame on the local file and candidate
-  parent, path-limited file and author logs, a symbol-history search on
-  the former driver path, and ancestry checks for the helper and
-  adjacent quirk. Checked the sound maintainer entry.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the six-
-  message v2 thread and the archived v1 submission. Direct web fetches
-  of some lore and Bugzilla pages failed. The saved mbox, archive
-  mirror, Bugzilla REST metadata, comments, history, and both
-  attachments supplied the records above. Queried the stable archive
-  separately.
-- **Phase 5.** Semcode was unavailable. Traced binding, lookup
-  precedence, chained fixups, initialization, resume, and sibling quirks
-  directly in the local code. Compared the attachment against the helper
-  programmatically: all **280 coefficient writes** in the helper match
-  the corresponding firmware sequence. The attachment additionally
-  contains the pin `0x14` writes and the explicit `0x0d = 0xa023` pair.
-  [Codec probe](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:9458) · [Fixup
-  dispatcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784)
-  · [Realtek initialization](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/realtek.c:765) · [x360
-  helper](/home/sasha/linux-cve/sound/hda/codecs/helpers/hp_x360.c:6)
-- **Phase 6.** Searched `HEAD` and file history for the SSID, model, and
-  fixup. Ran the clean-apply check. Compiled stock and patched objects
-  in temporary directories with the codec build target enabled; the
-  workspace’s saved configuration disables Realtek. Used `objcopy`,
-  `nm`, and the local lookup function to test both compiled tables.
-  Stock returned no specific match and the HP fallback. Patched returned
-  `103c:8615` with mask `ffff`.
-- **Phase 7.** Checked the codec Kconfig, Makefile, and 20 most recent
-  local Realtek changes to verify the driver boundary and subsystem
-  activity. [Codec Kconfig](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/Kconfig:45)
-- **Phase 8.** Cross-checked Bugzilla’s severity, reported kernel,
-  symptom, and working configuration against the dump and local
-  initialization path. No physical playback test was available. The
-  effect of omitting the extra pin writes remains **unverified**.
-- **Phase 9.** Compared those results with the checked-out stable rules.
-  The recommendation credits the verified hardware failure, register
-  sequence, match scope, and local applicability. It does not count
-  maintainer acceptance or a successful build as an acoustic test.
+**Step 5.1:** Record: one function is modified,
+`snd_usb_endpoint_start()`.
+
+**Step 5.2:** Record: callers are `sound/usb/pcm.c:291` and `pcm.c:300`,
+which start the data and sync endpoints when a PCM stream starts.
+
+**Step 5.3:** Record: the relevant callees are
+`usb_submit_urb(GFP_ATOMIC)` and the `__error` cleanup.
+
+**Step 5.4:** Record: the call chain runs from a PCM trigger to stream
+start to `snd_usb_endpoint_start()`. Any user allowed to open the audio
+device can reach it, and a sound server does so automatically.
+
+**Step 5.5:** Record: the neighbouring `usb_set_interface` error in the
+same file is already rate-limited (line 941). There is another
+unthrottled submit-error message at line 608 on a different path; this
+commit leaves it alone.
+
+## Phase 6: Local tree
+
+**Step 6.1:** Record: `git describe` reports v7.3.6. The unthrottled
+message is at `endpoint.c:1645-1647`, and 6b186281a1119 is not an
+ancestor of HEAD.
+
+**Step 6.2:** Record: `git apply --check` of the upstream patch succeeds
+cleanly.
+
+**Step 6.3:** Record: no related fix is already in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: sound/usb (snd-usb-audio). It is IMPORTANT: a very
+widely used driver covering every USB headset, microphone and DAC.
+
+**Step 7.2:** Record: the subsystem is actively developed, with many
+endpoint.c fixes in this tree.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: affects snd-usb-audio users with several
+isochronous devices on one bandwidth-limited hub, which is a common
+desktop setup.
+
+**Step 8.2:** Record: the trigger is a normal sound-server retry loop.
+No special privilege is needed beyond audio access, and it repeats
+continuously while the condition lasts.
+
+**Step 8.3:** Record: the failure mode is a dmesg/journal flood of up to
+~94 lines per second. It wipes out other useful kernel messages, and on
+slow consoles sustained printk floods add latency. Severity is
+LOW–MEDIUM: it is not a crash, but it is a real bug users notice.
+
+**Step 8.4:** Record: benefit is moderate and the risk is close to nil
+(a 3-line logging-macro swap), so the ratio favours backporting.
+
+## Phase 9: Synthesis
+
+**Step 9.1:**
+
+For backporting:
+- The bug was reproduced on the 7.3 series itself.
+- It is triggered by ordinary userspace (PipeWire) on common hardware
+  setups.
+- The fix uses an existing in-file pattern, is applied by the
+  maintainer, was tested with before/after counts, and applies cleanly.
+
+Against backporting:
+- It only fixes log spam; there is no crash or corruption.
+- The earlier precedent rate-limit commit was not taken into stable.
+
+Unresolved:
+- My stable-list search was malformed, so I couldn't confirm whether
+  there was any prior stable discussion.
+
+**Step 9.2:**
+1. Obviously correct and tested: PASS (trivial macro swap; tested by the
+   author on 7.3).
+2. Fixes a real bug: PASS (kernel log flooded at up to 94 lines per
+   second).
+3. Important issue: borderline PASS (log flooding that userspace can
+   trigger, not a crash).
+4. Small and contained: PASS (3 lines changed).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS (clean apply).
+
+**Step 9.3:** Record: no exception category applies. It is a
+robustness/log-flood fix.
+
+**Step 9.4:** Stable trees regularly take ratelimit fixes for messages
+that userspace can trigger without limit, and this one carries
+essentially no risk. The bug was observed on this exact kernel series,
+during normal desktop use.
+
+## Verification
+- [Phase 1] Read the upstream commit 6b186281a1119: the only tags are
+  the author SoB, a Link and the maintainer SoB.
+- [Phase 2] Diff is +3/−3 in `snd_usb_endpoint_start()`.
+  `usb_audio_err_ratelimited` is defined at `usbaudio.h:85` and is the
+  `dev_err_ratelimited` wrapper.
+- [Phase 3] git blame: the message comes from ab574d1629552b (2023), the
+  `goto` from 2012. 2db2be5607c4 is an ancestor and added the macro.
+- [Phase 3] File history: no prerequisite or conflicting changes. The
+  author has no other commits under `sound/`.
+- [Phase 4] `b4 dig -a`: only v1 exists. The thread mbox shows Takashi
+  Iwai's "Applied now. Thanks."
+- [Phase 4] `~/stable-queue/releases` has no entry for the precedent
+  2db2be5607c4.
+- [Phase 5] Callers are `pcm.c:291` and `pcm.c:300` (stream start). The
+  rate-limited neighbour is at `endpoint.c:941`.
+- [Phase 6] HEAD is v7.3.6, the fix is not in the tree, and `git apply
+  --check` passes.
+- UNVERIFIED: the lei query of the stable list was malformed and
+  returned nothing, so whether this was discussed on stable is unknown.
+- UNVERIFIED: no actual soft-lockup or console-latency report was found;
+  the severity claim rests on the log-flood rate the author measured.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ sound/usb/endpoint.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a006c16d6f9de..2c92b235d609a 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4346,6 +4346,7 @@ enum {
- 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
- 	ALC295_FIXUP_HP_X360,
- 	ALC295_FIXUP_HP_PAVILION_X360,
-+	ALC295_FIXUP_HP_CW1XXX,
- 	ALC221_FIXUP_HP_HEADSET_MIC,
- 	ALC285_FIXUP_LENOVO_HEADPHONE_NOISE,
- 	ALC295_FIXUP_HP_AUTO_MUTE,
-@@ -5849,6 +5850,16 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC295_FIXUP_HP_X360
- 	},
-+	[ALC295_FIXUP_HP_CW1XXX] = {
-+		.type = HDA_FIXUP_VERBS,
-+		.v.verbs = (const struct hda_verb[]) {
-+			{ 0x20, AC_VERB_SET_COEF_INDEX, 0x0d },
-+			{ 0x20, AC_VERB_SET_PROC_COEF, 0xa023 },
-+			{}
-+		},
-+		.chained = true,
-+		.chain_id = ALC295_FIXUP_HP_X360
-+	},
- 	[ALC221_FIXUP_HP_HEADSET_MIC] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -7761,6 +7772,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8603, "HP Omen 17-cb0xxx", ALC285_FIXUP_HP_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x860c, "HP ZBook 17 G6", ALC285_FIXUP_HP_GPIO_AMP_INIT),
- 	SND_PCI_QUIRK(0x103c, 0x860f, "HP ZBook 15 G6", ALC285_FIXUP_HP_GPIO_AMP_INIT),
-+	SND_PCI_QUIRK(0x103c, 0x8615, "HP Pavilion 15-cw1xxx", ALC295_FIXUP_HP_CW1XXX),
- 	SND_PCI_QUIRK(0x103c, 0x861f, "HP Elite Dragonfly G1", ALC285_FIXUP_HP_GPIO_AMP_INIT),
- 	SND_PCI_QUIRK(0x103c, 0x864f, "HP Laptop 15-dy0xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x869d, "HP", ALC236_FIXUP_HP_MUTE_LED),
+diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+index 2b2da0d6e674b..02f0049cacf32 100644
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -1645,9 +1645,9 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep)
+ 			err = -ENODEV;
+ 		if (err < 0) {
+ 			if (!atomic_read(&ep->chip->shutdown))
+-				usb_audio_err(ep->chip,
+-					      "cannot submit urb %d, error %d: %s\n",
+-					      i, err, usb_error_string(err));
++				usb_audio_err_ratelimited(ep->chip,
++							  "cannot submit urb %d, error %d: %s\n",
++							  i, err, usb_error_string(err));
+ 			goto __error;
+ 		}
+ 		set_bit(i, &ep->active_mask);
 -- 
 2.53.0
 
