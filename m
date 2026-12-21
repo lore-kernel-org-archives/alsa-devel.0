@@ -2,100 +2,109 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE87606CC75
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:59:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A476E606DA5F
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=EprmsM/W;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VglZSCsp
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=nYVG4SjA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzJBBFW0
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id DB996607BC;
-	Mon, 21 Dec 2026 18:59:26 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz DB996607BC
+	by alsa0.perex.cz (Postfix) with ESMTPS id 26363607CC;
+	Mon, 21 Dec 2026 18:59:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 26363607CC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875976;
-	bh=xLfca7BcydpaB4wsFuZk13QK8EXKLibrJlwb3Kp7dGo=;
+	s=default; t=1797875996;
+	bh=s0D0lYS/n9xeylEmRlwG/DdjqUcVdD4ZocjHWAVOqGg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=EprmsM/WJ0svD1PurqQHWdZc0DyR2iJEmsNPunCefTB3WVqU+hA/MM41nrC5KnBZN
-	 mbyv+sogaHWFgaAeHZuXWT1uq9S36SyVtosavq1NS6aHvqbdxo/EwSrtYeXXRJX9zX
-	 uBod2zga1IL7U17ttmvy7BTgV+WOffBLvUP2VRA4=
+	b=nYVG4SjAiUC0eKgrIaWpWAQkEug7YzLCYeqQBvJ27MTjOcrWzdB0xGzuVSoWP+CTB
+	 LGMlGO0R7XjoBkkJPg62rX96Q5WUeXqWicy7A5XPBLbcALMX6b03zCfwT0XWi5t0li
+	 RzVyijt+gS/SHMQ7KZlEItHnIOKgdp+tz7Zp58L8=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8DD1EF898A9; Mon, 21 Dec 2026 18:46:19 +0100 (CET)
+	id 7A43AF899FA; Mon, 21 Dec 2026 18:46:25 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1C2CDF898A8;
-	Mon, 21 Dec 2026 18:46:19 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id D4D7DF89A06;
+	Mon, 21 Dec 2026 18:46:24 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7466CF80798; Mon, 21 Dec 2026 18:46:13 +0100 (CET)
+	id 07879F896F0; Mon, 21 Dec 2026 18:46:20 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875171;
-	b=LtggL0nH74tEemdmepVJZdohaRs7cEHKIPdo8MOyj+4spGuxzV0uTodxnlM6kFQfYhdA
-	 lqrqiu8onTMZhb/SDQEFqclfYR0fAfzGs+I5emfZcJdFlfXzETm4kXYp9Xn5eFvTk3eVj
-	 Rm//X9qE3pVM78VA5JvBCmImgOCtOue+j5cCCJ5aj5rtCJxzBcvs6fw0iAMc9CqJSkhbP
-	 xJgqfQudzhcDOYmAjJqxHCFtm/+Apq3ScZQZt2nymagUHgSqsFwKdwGdZnpV4H6NWr6BR
-	 BSU7vAodHjxGjJfoU8+kCRU56CDoei6gKi63/OHqDVYIXExXsB7eK/SL6colawRr9Dg==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875177;
+	b=LoN9qz1EwQI9b6812bn15VDK7E91gv12n6+5Pfw9h/JVi1lyZ8u1hCWEVFF2t6hx7ezy
+	 uJxNpwCBrRfErG2QebJzLNUB9ly3KhgGgEN3piNrBALZpTlzw1jA/iGfZraWbAt67THmv
+	 7byd+UdoVU697zVo9SlViB2EjnaRDVqJhvVo8lskyBNUnDV6eLJdTG88azwnlEQHA8kLf
+	 C58RYt+tdOGOQ2cosvElJsjK8kz4HMX73/m1znjvkExizD3Wjz+zIY5JFNS5WdPGN/6xd
+	 nqk/emYiKPBwJq9XmMLZnlUQmCOYVQt6f/6UXYc5hLWGMGtlG4z7PeGjDRUL1Ir9KHQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875171;
+	c=relaxed/simple; t=1797875177;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xLfca7BcydpaB4wsFuZk13QK8EXKLibrJlwb3Kp7dGo=;
-	b=LUufPnZp7cI5dwjvs9Dm4G2wLT2uyCxiGVBSaIC3IymkE+g/sBcnik/HMIWCuzKrsyxr
-	 ssTlZRufvtWbiY+gHzMjbQf/E7e2pfVdBORXZEK3yJeQ0xGIZDu26VE6tbDf1PeZseSyp
-	 bszWt2fhx206Ok/IW6H66TLAEk6QoZtWWoD973RIGBXhkaCRTWBN47llaDawj8BbXVvAq
-	 ME4190489ngh7VWnLRhKaydUuOdovOJBdKdSP+yN9NWyT+xUeWH7dJrppeqIBLYyIwkU1
-	 TMLHnWocdi6Se4XlXFWKsWmPbzXWWCWnxGorXEBHuJS5PlzUDzgXdRGfXkcZOfJAGOA==
+	bh=s0D0lYS/n9xeylEmRlwG/DdjqUcVdD4ZocjHWAVOqGg=;
+	b=Y2xT9mcjLcFiDS2qzV/o+8qm6hk+zV2YwNu7yO241ET9qYbjFrmNhZshY6c0vH9pXysG
+	 QEfWMjc47skaJMy7IrIDXXUjoR21hAzA7sea7p1MfQbj2SFfCsBU6uy4feHYgOuNxubrk
+	 ZMN3fO0JzIHCInwVzz7uwrivxrPhmw19IAEiaecrkKsZ+IwoZjmgyIsbTJkbdnI4O91s7
+	 laKFYgVbkFWsK+FaIyPvE17SKAauKrQBXg+uqgJJIJDxkVc5ob5ojtjGDHlpCXAXDQg4x
+	 b6Bipjt3aSh0g/NVzC7gdcq3tUM4b7kgovmV9hleYNMQBoFuFHeAoAi/GnoXWfVshfQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=VglZSCsp;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=PzJBBFW0;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id EF1DCF80793
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:46:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz EF1DCF80793
+	by alsa1.perex.cz (Postfix) with ESMTPS id A1FDBF806C5;
+	Mon, 21 Dec 2026 18:46:14 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A1FDBF806C5
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=VglZSCsp
+ header.s=k20260515 header.b=PzJBBFW0
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 073B762587;
-	Mon, 21 Dec 2026 17:46:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74DA1F000DA;
-	Mon, 21 Dec 2026 17:46:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0594745498;
+	Mon, 21 Dec 2026 17:46:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486171F000DD;
+	Mon, 21 Dec 2026 17:46:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875168;
-	bh=N8Htt1rjlFBy4kCKE34ExI2qUsgCw8q8SYuN2wY+BwE=;
+	s=k20260515; t=1797875172;
+	bh=mgR22qeSiE3weN/fcDcwEyog4INoDR8Kdj2z5IgFFJ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VglZSCsp6TrGcYIMTv6BkDFdSk7s3V4FvQYTHbZ0F+86TbXm968azMJpiS/bM2hQ5
-	 Nna7Y5oekF9GvHRTNjWxbvVsRDATmW/WqRMFbMW2QuWW7eVhiFXQOQM9p6RW+Gi+Ds
-	 38QvaADL96gFbSO6zdR08EZMr8PDl6fxau4bM5j6At5wWFCP6DczM4/VqS5P7jncEB
-	 Rbp5EU1jArfrBwVoHRWfVfheGsAZm1kHeYOwSysW9lOPpPotMvOaqYUuSiGP6GNUfR
-	 KZGEU0pRsDMFbovt8o75b46hCz3MfdI0lEK/kU0ORYcoXewX+paLG/LAcosq2kigbm
-	 ygwNijVqjVeBg==
+	b=PzJBBFW0MASs8no53HFuTUs5aqsgLYgJv+o59fDbjjLigI8BmXrF5IQd38QFwgLvE
+	 e6bD4BlPJCCb74KLChnOuN4jSXDq5zy6GtONcFdZmZj14YSqm7FmkALsSAo267XdbB
+	 3JKyL4sGlBIruSRXqpw09z0XLSU3UTlf0cX3+UehTp9qIJJg+/kP2/dBfgu/Ck+hVa
+	 HJXjxb5LZosPtmubhm9Mpx7KX9zfDpWqBZbP3FylV3oj2nGg8Re1WZse13eT8EsJH8
+	 sC84guw0r//dkH4hux6yNp6xI6+kWTrtCM+sx9PActSgsJJB6gihh5nNaqrLilNrWa
+	 6OgZvL+k29ptA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Liam Girdwood <liam.r.girdwood@intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	sound-open-firmware@alsa-project.org,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] soundwire: dmi-quirks: Disable ghost Realtek
- on Lenovo Yoga 7 Pro
-Date: Mon, 21 Dec 2026 12:06:34 -0500
-Message-ID: <20261221171316.1184659-1079-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: SOF: sof-audio: do not dereference
+ swidget->spipe unconditionally on free
+Date: Mon, 21 Dec 2026 12:06:36 -0500
+Message-ID: <20261221171316.1184659-1081-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,8 +115,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: A3Z6EZA6Q3DRORBD6SVTZG5BSU7GJBMC
-X-Message-ID-Hash: A3Z6EZA6Q3DRORBD6SVTZG5BSU7GJBMC
+Message-ID-Hash: CRZIYJPBGZOEHDW5AAQ7NCRQMNQA5243
+X-Message-ID-Hash: CRZIYJPBGZOEHDW5AAQ7NCRQMNQA5243
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -119,7 +128,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/A3Z6EZA6Q3DRORBD6SVTZG5BSU7GJBMC/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/CRZIYJPBGZOEHDW5AAQ7NCRQMNQA5243/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -127,290 +136,352 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Bard Liao <yung-chuan.liao@linux.intel.com>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 21f4552fbaafa75628ed7bf7693303920da0545c ]
+[ Upstream commit 973851a710c12b14890b914c4f27fc58cb6a1b86 ]
 
-Another Lenovo module that has a Realtek device in the ACPI that
-doesn't exist in the physical hardware.
+sof_widget_free_unlocked() dereferences swidget->spipe without checking
+it for two things: swidget->spipe->complete for a scheduler widget, and
+swidget->spipe->pipe_widget for the recursive free of the pipeline's
+scheduler widget. Both can be reached with spipe or pipe_widget not
+set, which oopses in the free path - where there is nothing left to
+bail out to.
 
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20260928105640.3014318-2-yung-chuan.liao@linux.intel.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Check both before use and cache swidget->spipe in the local spipe
+variable that is already there. A widget with no pipeline has nothing
+to put or complete, and no scheduler widget to free, so skipping is the
+correct behaviour.
+
+No functional change for a widget that was successfully set up:
+sof_widget_setup_unlocked() already rejects a dynamic pipeline widget
+with no spipe or no spipe->pipe_widget with -EINVAL.
+
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Reviewed-by: Liam Girdwood <liam.r.girdwood@intel.com>
+Link: https://patch.msgid.link/20261007084955.1256-13-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `21f4552fbaaf` to the checked-out v7.3.6 tree.** On the
-Lenovo Yoga Pro 7 15IPH11 (`83SN`), firmware advertises a nonexistent
-RT722 codec. A user reported that a duplicate sysfs entry then prevents
-the internal sound card from initializing. This tree already has the
-correct RT722 address filter. The candidate adds the missing model
-match, and the seven-line change passed a local build and focused
-enumeration tests. [Hardware report and maintainer
-response](https://lore-kernel.gnuweeb.org/alsa-devel/SJ2PR11MB842439739B
-72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.outlook.com/)
+I recommend backporting `973851a710c12` to the checked-out **Linux
+v7.3.6** tree. Its SOF widget teardown contains both unchecked accesses.
+The patch applies without modification, the patched source compiles, and
+six isolated tests confirm that the helper skips missing pipeline
+objects while preserving normal teardown and error propagation.
+
+The evidence is strongest for the common teardown helper. I verified
+that PCM cleanup and setup rollback call it. I could not independently
+establish how often either missing-pointer state occurs on hardware.
+There is also an IPC4 callback that can dereference the missing
+scheduler earlier, which limits the protection this patch provides.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **Subsystem:** `soundwire: dmi-quirks`. **Action:** “Disable.”
-The subject identifies the ghost Realtek device and the affected Lenovo
-model. |
-| 1.2 | The complete trailers are `Signed-off-by: Bard Liao <yung-
-chuan.liao@linux.intel.com>`, `Link:` to the September 28 submission,
-and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no other
-trailers. [Linked
-submission](https://patch.msgid.link/20260928105640.3014318-2-yung-
-chuan.liao@linux.intel.com) |
-| 1.3 | The body identifies the root cause as an ACPI device with no
-physical counterpart. It gives no kernel version, error message, or test
-result. The probe failure is documented separately in the hardware
-report. |
-| 1.4 | This is an explicit firmware workaround. The short message
-understates its impact on sound-card registration. |
+| 1.1 Subject | **ASoC / SOF / sof-audio**. The action is “do not
+dereference.” The intent is to make widget teardown tolerate a missing
+pipeline or scheduler widget. |
+| 1.2 Tags | `Signed-off-by: Peter Ujfalusi
+<peter.ujfalusi@linux.intel.com>` · `Reviewed-by: Liam Girdwood
+<liam.r.girdwood@intel.com>` · `Link: https://patch.msgid.link/202610070
+84955.1256-13-peter.ujfalusi@linux.intel.com` · `Signed-off-by: Mark
+Brown <broonie@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author identifies a kernel oops during free. A
+scheduler can lack `spipe`, or a dynamic widget’s pipeline can lack
+`pipe_widget`. The message gives no affected release, stack trace,
+reproducer, or separate incident report. [Original
+submission](https://lore.kernel.org/linux-
+sound/20261007084955.1256-13-peter.ujfalusi@linux.intel.com/) |
+| 1.4 Hidden fix | The fix is explicit. Its purpose is to prevent a NULL
+dereference during cleanup. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One hunk, one file, **7 additions and 0 deletions** in
-`drivers/soundwire/dmi-quirks.c`. It adds one `adr_remap_quirk_table[]`
-entry and changes no function. |
-| 2.2 | Before the change, `83SN` retains the ACPI address
-`0x000330025d072201`. Afterward, the `LENOVO` vendor and `83SN` product
-match selects `ghost_realtek`, which maps that link-3 RT722 address to
-zero. `find_slave()` then skips the child before registration. [Address
-map](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:105) ·
-[Enumeration check](/home/sasha/linux-cve/drivers/soundwire/slave.c:125)
-|
-| 2.3 | **Hardware-description bug.** Suppressing the phantom codec
-during discovery keeps it out of the peripheral list used to construct
-the sound card. |
-| 2.4 | The fix reuses the same map as neighboring Lenovo entries. Its
-scope is narrow, with one qualification: `DMI_MATCH` uses substring
-matching for both fields. The subsequent codec-address comparison is
-exact. [DMI matching](/home/sasha/linux-
-cve/drivers/firmware/dmi_scan.c:847) · [Address
-comparison](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:251) |
+| 2.1 Inventory | One file, `sound/soc/sof/sof-audio.c`, with **4
+additions and 4 deletions** in `sof_widget_free_unlocked()`. |
+| 2.2 Code flow | The first hunk requires `spipe` before walking the
+scheduler’s `core_mask`. The second clears `complete` through that
+checked pointer and requires `spipe->pipe_widget` before recursively
+freeing the scheduler. Previously, the recursive branch checked only the
+outer pipeline pointer. |
+| 2.3 Mechanism | NULL-pointer dereference on final widget release. The
+scheduler’s first unsafe access is the `core_mask` walk, before the
+`complete` write highlighted in the message. In the other branch,
+passing a NULL scheduler to the recursive call makes the callee access
+`swidget->spipe` through a NULL `swidget`. [Local free
+helper](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:59) |
+| 2.4 Quality | The checks surround the operations that need the missing
+objects. Route cleanup, IPC callbacks, use-count handling, and error
+propagation retain their existing order. Regression risk is low. One
+evaluation-order detail is that a non-NULL pipeline’s `pipe_widget` is
+now read before the dynamic-widget test, including for static widgets. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame identifies `4dab2b904414f` as the addition of
-`ghost_realtek` and the `83QK` and `83SF` entries. Release ancestry
-places that workaround first in v7.2. The firmware defect’s introduction
-date is unknown. |
-| 3.2 | No `Fixes:` target was supplied. The original workaround
-documents that an ACPI-only codec confuses sound-card construction from
-firmware topology. |
-| 3.3 | File history shows other model-specific uses of the same map,
-including `ca02ffd4975ca` and `6d49beec658f6`. The September submission
-is a two-patch series. The candidate stands independently. |
-| 3.4 | `MAINTAINERS` lists both author Bard Liao and signer Vinod Koul
-as SoundWire maintainers. Liao’s local subsystem history includes
-`b7a5d101d7d26`, which added the global ghost-address list.
-[Maintainers](/home/sasha/linux-cve/MAINTAINERS:25714) |
-| 3.5 | The address map, Intel override callback, and zero-address skip
-all exist at `HEAD`. The neighboring upstream `83QM` entry is patch
-context only. |
+| 3.1 Blame and origin | `40c2c63ac40d` introduced recursive scheduler
+release in v5.18. `9c04363d222b` introduced `struct snd_sof_pipeline`
+and the `spipe->complete` access in v6.3. `31ed8da1c8e5` added the
+scheduler core-mask walk in v6.7. `743eb6c68d35` gave the recursive
+branch its present outer-pointer check in v6.9. All four are ancestors
+of local `HEAD`. |
+| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. The
+provenance above comes from line blame, inspection of the introducing
+diffs, and release-tag ancestry checks. |
+| 3.3 Related file history | Local commit `e780e4917d43` corrected a
+double decrement during setup rollback. It leaves both pointer accesses
+intact. Upstream series neighbor `be887709bd99` changes pipeline-list
+population in another function. |
+| 3.4 Author | Peter Ujfalusi and reviewer Liam Girdwood are listed SOF
+maintainers. Mark Brown is an ASoC maintainer. Peter’s nearby commits
+include the pipeline-list fix and `9d16a6633f46`, which serializes IPC4
+PCM free against triggers. [SOF maintainers](/home/sasha/linux-
+cve/MAINTAINERS:25691) · [ASoC maintainers](/home/sasha/linux-
+cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | The local helper already has the `spipe` variable,
+both structure members, and the recursive call. Neither neighboring
+patch supplies a prerequisite. The candidate builds independently
+against the local tree. |
 
-### Phase 4 — Mailing lists and hardware evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch ID. `-a` found a September 11
-standalone posting and a September 28 resend as patch 1/2, both labeled
-v1. The latter matches the commit. The retrieved thread contains Koul’s
-acknowledgment of application to his subsystem tree and no objection or
-stable nomination for patch 1. [First
-posting](https://lists.openwall.net/linux-kernel/2026/09/11/102) ·
-[Series response](https://lkml.indiana.edu/hypermail/linux/kernel/2610.0
-/05583.html) |
-| 4.2 | `b4 dig -w` and the message headers show the resend went to
-Vinod Koul and `linux-sound`, with `linux-kernel`, Pierre-Louis Bossart,
-Peter Ujfalusi, and Bard Liao copied. Charles Keepax’s `Reviewed-by`
-reply explicitly names patch **2/2**. |
-| 4.3 | Fabio Lima reported a duplicate sysfs entry during probe and
-failure of internal audio on `LENOVO 83SN`. Liao identified this exact
-commit as the fix. A separate hardware report documents the real RT721,
-phantom RT722, duplicate `SDW3-Playback-SimpleJack` name, and an
-equivalent DMI/address workaround. The total affected population is
-unknown. [Mailing-list report](https://lore-kernel.gnuweeb.org/alsa-deve
-l/SJ2PR11MB842439739B72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.out
-look.com/) · [Hardware test and
-findings](https://github.com/tpsteiner/yoga-83sn-speaker-fix#the-issue)
-|
-| 4.4 | Patch 2, `e0cb731652a1b`, addresses a different codec, the RT711
-on a Yoga Slim 7. Patch 1 uses none of its changes. [Series response](ht
-tps://lkml.indiana.edu/hypermail/linux/kernel/2610.0/05583.html) |
-| 4.5 | No stable-specific nomination or objection was verified. Direct
-stable-archive queries returned HTTP 403/404, and the indexed search
-found no relevant stable discussion. |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 | The changed object is `adr_remap_quirk_table[]`. Its consumer is
-`sdw_dmi_override_adr()`. |
-| 5.2 | Intel installs that function as `.override_adr`. `find_slave()`
-invokes it during ACPI discovery, including the duplicate-child check.
-[Intel callback](/home/sasha/linux-
-cve/drivers/soundwire/intel_auxdevice.c:289) · [ACPI
-callers](/home/sasha/linux-cve/drivers/soundwire/slave.c:149) |
-| 5.3 | The override calls `dmi_first_match()` and looks up the supplied
-address in the selected map. `sdw_acpi_find_one()` returns before
-`sdw_slave_add()` when `find_slave()` rejects the zero address. [Local
-discovery path](/home/sasha/linux-cve/drivers/soundwire/slave.c:181) |
-| 5.4 | The call path is `intel_link_probe()` → `sdw_bus_master_add()` →
-`sdw_acpi_find_slaves()` → `sdw_acpi_find_one()` → `find_slave()`. Intel
-collects the resulting slaves for SOF machine selection. This happens
-during driver probe without a userspace audio request. [Bus
-registration](/home/sasha/linux-cve/drivers/soundwire/bus.c:130) ·
-[Peripheral collection](/home/sasha/linux-
-cve/drivers/soundwire/intel_init.c:263) · [SOF machine
-selection](/home/sasha/linux-cve/sound/soc/sof/intel/hda.c:1423) |
-| 5.5 | Local Lenovo products `83QK` and `83SF` already use this exact
-RT722 map. The global ghost list covers a different address. [Local
-Lenovo entries](/home/sasha/linux-cve/drivers/soundwire/dmi-
-quirks.c:224) |
+| 4.1 Submission and revisions | The patch appeared as v1 08/23, v2
+09/24, v3 11/26, v4 11/26, and v5 12/28. All five have the same Git
+patch ID as the commit. On v2, Pierre-Louis Bossart questioned its
+relationship to compressed offload and suggested moving or submitting it
+separately. I found no patch-specific technical NAK or stable nomination
+in the retrieved discussion. [Revision index](https://lore-
+kernel.gnuweeb.org/linux-sound/?q=s%3A%22do+not+dereference+swidget%22)
+· [v2 review](https://lore-kernel.gnuweeb.org/linux-
+sound/f57fb6d1-31d8-46cc-be16-aaa85fce99a0@linux.dev/) |
+| 4.2 Review | The original headers include Liam Girdwood, Mark Brown,
+and `linux-sound@vger.kernel.org`. Liam’s `Reviewed-by` appears on the
+submitted patch. [Original message](https://lore.kernel.org/linux-
+sound/20261007084955.1256-13-peter.ujfalusi@linux.intel.com/) |
+| 4.3 Bug report | The commit’s link leads to the patch. I found no
+independent crash report, affected-user count, or hardware reproduction
+for this particular fault. |
+| 4.4 Series and tests | The series adds IPC4 compressed audio. Its
+cover letter reports Arrow Lake IPC4 playback tests and NXP IPC3
+testing. Those are series-level results. The cover letter does not
+identify either missing-pointer branch as a hardware test case. [Series
+cover letter](https://lore.kernel.org/linux-
+sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/) |
+| 4.5 Stable discussion | The exact-subject search found no entry in the
+stable archive mirror. A broader function-and-member search found
+earlier setup-error and core-accounting fixes. I found no stable-
+specific objection to this change. [Stable archive search](https://lore-
+kernel.gnuweeb.org/stable/?q=%22sof_widget_free_unlocked%22+AND+%22pipe_
+widget%22) |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `sof_widget_free_unlocked()` is the only
+modified function. |
+| 5.2 Callers | Direct callers are the mutex-taking `sof_widget_free()`
+wrapper, `sof_widget_setup_unlocked()` at two error exits, and the
+helper itself. Callers of the wrapper include PCM widget traversal,
+graph setup rollback, and IPC3 pipeline teardown. [Direct calls and
+setup rollback](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:137) ·
+[IPC3 teardown](/home/sasha/linux-
+cve/sound/soc/sof/ipc3-topology.c:2459) |
+| 5.3 Callees | The helper resets routes, optionally frees DAI
+configuration, invokes the IPC widget-free callback, puts DSP cores, and
+may release the scheduler recursively. The IPC3 free callback uses the
+widget’s component ID. The IPC4 non-scheduler callback reads
+`swidget->spipe->pipe_widget` and then `pipe_widget->private` **before
+the new common guard runs**. That IPC4 case can still fault earlier.
+[IPC3 callback](/home/sasha/linux-
+cve/sound/soc/sof/ipc3-topology.c:2151) · [IPC4
+callback](/home/sasha/linux-cve/sound/soc/sof/ipc4-topology.c:3690) |
+| 5.4 Reachability | ALSA PCM hardware-free reaches the SOF component’s
+`sof_pcm_hw_free()`, then `sof_pcm_stream_free()`,
+`sof_widget_list_free()`, the graph walker, and `sof_widget_free()`.
+Separately, `sof_widget_list_setup()` explicitly directs missing-
+pipeline and missing-scheduler errors into a widget-free walk. This
+verifies real callers and rollback behavior. An unprivileged way to
+create the bad pointer state remains unverified. [PCM hardware-
+free](/home/sasha/linux-cve/sound/soc/sof/pcm.c:287) · [Setup checks and
+rollback](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:800) |
+| 5.5 Similar patterns | Dynamic non-scheduler setup already checks both
+pointers and unwinds with `-EINVAL`. Normal scheduler construction
+installs both links before publishing the widget. Those facts explain
+why successful setup ordinarily has valid links and why a normal
+playback test gives limited evidence about the exceptional case. [Setup
+validation](/home/sasha/linux-cve/sound/soc/sof/sof-audio.c:169) ·
+[Scheduler construction](/home/sasha/linux-
+cve/sound/soc/sof/topology.c:1610) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138e`.
-The target file, address map, and enumeration path exist. The local
-quirk table lacks `83SN`. |
-| 6.2 | **Use the commit’s standard diff.** `git apply --check` passed
-at a five-line offset. Applying it to a temporary copy inserted `83SN`
-between `83QK` and `83SF`, with exactly seven additions. The supplied
-20-line-context diff failed, and a three-way file merge conflicted
-around the missing `83QM` context. No code adjustment or prerequisite
-backport is needed. |
-| 6.3 | Scoped code and history searches found no equivalent local
-`83SN` fix. The baseline test confirmed that the checkout still accepts
-the phantom address. |
+| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. Both affected branches are present at local lines
+105–126. [Checked-out source](/home/sasha/linux-cve/sound/soc/sof/sof-
+audio.c:105) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
+hunks with a one-line offset. No source adjustment is needed. The
+patched local translation unit compiled successfully as `sof-audio.o`. |
+| 6.3 Equivalent fix | Inspection of local `HEAD`, recent file history,
+and the related setup-error fix confirmed that neither guard is already
+present. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** for this change. The affected object belongs to
-the Intel SoundWire driver and the quirk selects a particular laptop
-model. [Build wiring](/home/sasha/linux-
-cve/drivers/soundwire/Makefile:30) |
-| 7.2 | The latest 20 local SoundWire commits show active work on
-controller drivers, stream validation, and model-specific quirks. The
-Lenovo change follows an established table pattern. |
+| 7.1 Criticality | **IMPORTANT**, driver-specific. The file is part of
+the SOF audio driver built under `CONFIG_SND_SOC_SOF`. [SOF
+Makefile](/home/sasha/linux-cve/sound/soc/sof/Makefile:43) |
+| 7.2 Activity | The latest 20 local SOF history entries include
+topology, IPC4, Intel HDA, AMD, and i.MX fixes. The subsystem is active.
+The affected helper logic predates those changes. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users run the Intel SoundWire/ACPI audio path on a
-matching Lenovo `83SN` whose firmware advertises the phantom RT722.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/soundwire/Kconfig:36) |
-| 8.2 | Normal driver probe encounters the bad firmware description.
-Timing and unprivileged user actions are unnecessary. |
-| 8.3 | **HIGH functional severity on the affected laptop.** The
-reported collision prevents the internal sound card from registering.
-This establishes user impact independently of any crash or security
-claim. [Hardware report](https://lore-kernel.gnuweeb.org/alsa-devel/SJ2P
-R11MB842439739B72707C25A955FFFF9D2@SJ2PR11MB8424.namprd11.prod.outlook.c
-om/) |
-| 8.4 | **High benefit for affected users, low regression risk.** The
-fix removes the false device early. Tests preserved the RT721 address,
-an RT722 address on another link, and behavior on control systems. |
+| 8.1 Affected population | Systems using the SOF driver and its widget
+teardown path. The checkout’s current `.config` disables ASoC, so local
+testing used an isolated object build and a helper harness. |
+| 8.2 Trigger | The changed blocks run for a widget with private data
+when its use count drops to zero. The scheduler case requires a missing
+`spipe`. The recursive case requires a dynamic non-scheduler with a
+pipeline but no `pipe_widget`. Field incidence and an unprivileged
+trigger are unknown. |
+| 8.3 Severity | **CRITICAL for an affected execution** under the
+requested oops classification. The unchecked accesses can fault in
+kernel context. A system-wide panic, data loss, or privilege escalation
+was not established. |
+| 8.4 Trade-off | The benefit is preventing a kernel fault where the
+common helper can safely finish cleanup. The regression risk is low.
+Patched-helper tests covered both missing-object cases, valid recursive
+release, static release, a retained reference, and callback-error
+propagation. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** model-specific failure report, maintainer
-identification of the fix, existing local mechanism, successful build
-and behavior tests. **Against:** limited model coverage, substring
-matching, and a context conflict if using a three-way merge.
-**Unverified:** an on-hardware boot of this exact v7.3.6 build, the
-first affected firmware revision, and stable-list discussion. |
-| 9.2 | **1. Correct and tested — PASS.** Patched object built, focused
-tests passed, and equivalent hardware behavior is documented. **2. Real
-user bug — PASS.** Internal audio probe failure reported on `83SN`. **3.
-Important issue — PASS.** Loss of the internal sound card. **4. Small
-and contained — PASS.** Seven lines in one table. **5. No new feature or
-API — PASS.** Existing address map reused. **6. Applies locally —
-PASS.** Standard diff applied and its result was tested. |
-| 9.3 | **Hardware quirk/workaround.** The local stable rules explicitly
-include hardware quirks that fix real user problems. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.4 | The benefit of fixing a documented sound-card registration
-failure outweighs the narrow matching risk in this tree. |
+**9.1 Record:** The evidence for backporting is the maintainer-described
+oops, the matching local instructions, the explicit rollback into
+teardown, the independent applicability, and the passing guard tests.
+The limits are the earlier IPC4 dereference and the absence of an
+independently verified hardware trigger or incidence estimate. The
+recommendation rests on the two faults addressed in the common helper.
+
+**9.2 Record:** Applying the requested criteria to this checkout gives
+the following results. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Maintainer review, isolated
+object build, six patched-helper tests, and upstream series testing. |
+| Fixes a real bug | PASS | The author identifies a teardown oops. Local
+code confirms both unchecked uses and an error path that walks widgets
+for cleanup. |
+| Important issue | PASS | Kernel NULL dereference during widget
+release. |
+| Small and contained | PASS | Four lines replaced in one function. |
+| No new feature or API | PASS | Only pointer guards and use of the
+existing local pointer change. |
+| Applies to this tree | PASS | Both hunks apply cleanly to v7.3.6 and
+the patched object compiles. |
+
+**9.3 Record:** No exception category is needed. The patch qualifies as
+an oops fix.
+
+**9.4 Record:** Backport this commit on its own to the checked-out tree.
 
 ### Verification
 
-- **Phase 1:** Located the non-merge commit on `origin/master` with a
-  path-limited subject search. Read its full message and all three
-  trailers with `git show`.
-- **Phase 2:** Checked `git show --numstat`, the full hunk, the local
-  address map, and the DMI matching implementation. Confirmed one table
-  entry, two DMI conditions, and one exact codec address.
-- **Phase 3:** Ran scoped blame, file history, author history, helper-
-  name searches, and release ancestry checks. Read the original
-  workaround and related commits. Verified the maintainers against the
-  local `MAINTAINERS` file.
-- **Phase 4:** Ran `b4 dig`, `-a`, `-w`, and `-m`. Initial HTTP 503
-  failures for recipient and thread retrieval were recovered on retry.
-  Read the five-message series mailbox, the earlier submission, the
-  independent hardware report, and Liao’s reply. Direct stable-list
-  searches remained inconclusive.
-- **Phase 5:** Traced the callback, both `find_slave()` callers, slave
-  registration, Intel peripheral collection, and SOF machine selection
-  in local source. Compared the sibling Lenovo entries and global map.
-- **Phase 6:** Verified `HEAD` against the Makefile, checked local
-  history and ancestry, tested both patch context widths, and tested a
-  three-way file merge. Inspected the successfully patched temporary
-  copy and confirmed the checkout’s source file was unchanged.
-- **Phase 7:** Read the SoundWire Kconfig, Makefile, subsystem
-  maintainer entry, and latest 20 path-limited subsystem commits.
-- **Phase 8:** Built the patched `dmi-quirks.o` with the local kernel
-  build system. Ran the local DMI matching, address override, and
-  `find_slave()` code with simulated firmware inputs. **8/8 cases passed
-  before and 8/8 after.** Only the target model’s link-3 RT722 changed
-  from accepted to skipped. These were object and logic tests; the
-  hardware evidence comes from the cited reports.
-- **Phase 9:** Checked the six requested criteria against the local
-  stable rules, the verified patch result, and the documented hardware
-  failure.
+- **Phase 1.** Matched the supplied subject, body, author, and all
+  trailers against `git show` of `973851a710c12` and the archived
+  submission.
+- **Phase 2.** Compared the supplied blob IDs, the commit diff, its
+  `--numstat`, and the complete local helper. Confirmed both changed
+  branches, the first unsafe access, and the order of callbacks.
+- **Phase 3.** Ran line-range blame, followed the earlier `complete`
+  assignment through the parent revision, inspected the introducing
+  diffs, and checked ancestry against release tags and `HEAD`. Reviewed
+  path-limited file, author, and function history and the local
+  `MAINTAINERS` entries.
+- **Phase 4.** `b4 dig` found an exact patch-ID match. Its base, `-a`,
+  `-w`, and `-m` lookups timed out while resolving the larger series.
+  Direct web opens also failed. I retrieved the 30-message v5 mailbox
+  from the `linux-sound` archive and the earlier submissions and review
+  from its mirror. I checked the original headers, cover-letter tests,
+  review reply, and stable-list results. All five submitted diffs
+  independently produced patch ID
+  `4614b1772bbdfdb7e4f12bb5bd1f51226c300142`.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, source
+  searches, and function-body inspection to trace callers through ALSA,
+  ASoC, SOF PCM, rollback, and IPC3 suspend teardown. Checked both IPC
+  free callbacks and the topology code that assigns the pipeline links.
+- **Phase 6.** Verified the release with `git describe`, the Makefile,
+  and the `HEAD` subject. Compared the candidate parent with the local
+  file, dry-applied the patch, compiled a patched copy against the
+  checkout’s generated headers, and confirmed the tracked source was
+  unchanged.
+- **Phase 7.** Checked Kconfig, Kbuild object membership, maintainer
+  coverage, and the latest 20 path-limited SOF commits.
+- **Phase 8.** Ran six assertions-based cases against the extracted
+  **patched** helper with mocked callbacks and undefined-behavior
+  sanitization. All passed. **Unverified:** an end-to-end hardware
+  reproduction of the exceptional states, their frequency, and an
+  unprivileged means of inducing them.
+- **Phase 9.** Checked the local stable rules against the verified diff,
+  history, review, build, and test results. All commands finished before
+  the verdict.
 
 **YES**
 
- drivers/soundwire/dmi-quirks.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/soc/sof/sof-audio.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/soundwire/dmi-quirks.c b/drivers/soundwire/dmi-quirks.c
-index 62a10398a973d..7156261743678 100644
---- a/drivers/soundwire/dmi-quirks.c
-+++ b/drivers/soundwire/dmi-quirks.c
-@@ -249,6 +249,13 @@ static const struct dmi_system_id adr_remap_quirk_table[] = {
- 		},
- 		.driver_data = (void *)ghost_realtek,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83SN"),
-+		},
-+		.driver_data = (void *)ghost_realtek,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+diff --git a/sound/soc/sof/sof-audio.c b/sound/soc/sof/sof-audio.c
+index 72ff03b0b80d9..af64e2f1170bb 100644
+--- a/sound/soc/sof/sof-audio.c
++++ b/sound/soc/sof/sof-audio.c
+@@ -102,7 +102,7 @@ static int sof_widget_free_unlocked(struct snd_sof_dev *sdev,
+ 	 * decrement ref count for cores associated with all modules in the pipeline and clear
+ 	 * the complete flag
+ 	 */
+-	if (swidget->id == snd_soc_dapm_scheduler) {
++	if (swidget->id == snd_soc_dapm_scheduler && spipe) {
+ 		int i;
+ 
+ 		for_each_set_bit(i, &spipe->core_mask, sdev->num_cores) {
+@@ -114,16 +114,16 @@ static int sof_widget_free_unlocked(struct snd_sof_dev *sdev,
+ 					err = ret;
+ 			}
+ 		}
+-		swidget->spipe->complete = 0;
++		spipe->complete = 0;
+ 	}
+ 
+ 	/*
+ 	 * free the scheduler widget (same as pipe_widget) associated with the current swidget.
+ 	 * skip for static pipelines
+ 	 */
+-	if (swidget->spipe && swidget->dynamic_pipeline_widget &&
++	if (spipe && spipe->pipe_widget && swidget->dynamic_pipeline_widget &&
+ 	    swidget->id != snd_soc_dapm_scheduler) {
+-		ret = sof_widget_free_unlocked(sdev, swidget->spipe->pipe_widget);
++		ret = sof_widget_free_unlocked(sdev, spipe->pipe_widget);
+ 		if (ret < 0 && !err)
+ 			err = ret;
+ 	}
 -- 
 2.53.0
 
