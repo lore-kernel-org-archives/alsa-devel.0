@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E2D617B100
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08626089037
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:45:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=IW55B2oe;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAHiMNMu
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Wi9kPKRQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipNpgPr7
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 912BB60520;
-	Mon, 21 Dec 2026 18:44:36 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 912BB60520
+	by alsa0.perex.cz (Postfix) with ESMTPS id 4ECE26046F;
+	Mon, 21 Dec 2026 18:44:51 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4ECE26046F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875086;
-	bh=Up7P5OzoTeMcNj6wkG7TxTqBT+C4I9O5BWRloIOkA9w=;
+	s=default; t=1797875101;
+	bh=J+klF4sDr0RWzVlpIVyRlmYvcQDMOmu0lUO1iGd+uwE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=IW55B2oeWB6vJPpWxwqWpY569KR5clQMOFohRIfXnEnSwRbdvBs311V0maCZyDDbX
-	 eUE2D9vtC6g6+JRNSFeyVy1HzvemEQBx2vPz7dAFsPnsl6IEfm1kfeX+oQDEkVSmo4
-	 5dJ9+Ze4QDKwRM9vKE4d7cL4mmgzAGV01G1dByIk=
+	b=Wi9kPKRQ1x/OFbDHYtRolXy9azujr7maDkE4paCAY4mgriC+9RtPEJgaObJcsTaNY
+	 Tm8wr5PvDH3978yr46jmAGAkoVZkZ68oxsuL/EtW/U4BYopdXWM05dFdOs+Cclrq9E
+	 Tzh2Z8DZb/Q5sakyW5q49wO72QWuUtCr561LrxLw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A4B8BF806D3; Mon, 21 Dec 2026 18:35:19 +0100 (CET)
+	id AE40EF89A1C; Mon, 21 Dec 2026 18:35:22 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 5AF6FF89A05;
-	Mon, 21 Dec 2026 18:35:19 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 8FBCFF89A1C;
+	Mon, 21 Dec 2026 18:35:22 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C33F6F899FA; Mon, 21 Dec 2026 18:35:15 +0100 (CET)
+	id D7FD1F89893; Mon, 21 Dec 2026 18:35:16 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,85 +38,79 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874514;
-	b=UArHcJBq+/myOGNXcpCmszbU0XHqVaWRNEGYr4UvbPdjBTOrgz5hu0QSHBSsphmYxJqf
-	 nxhiFMxbqPEyp3MJNnxEaFLpAgx8Ugygu1HYAneaCd6H5pfhIpt2cw76MQfoxv/WCY3+W
-	 nAu8nZtH/78dhoASkhX1hqsdUGXmALBBRYVr2lzyp1j0/26AyRFMdczfLvkcZZ84O2e86
-	 nnvdxkkj26rixjBl2PAUAuvshsekLj2DzzreQz7aoEG/TTDUPffb6em6Nj+6ZrNMyCMWp
-	 9vB3UuVkZ1OGMWZs4Hrl+PjtqP+wts2ZxUEf9zkge41zz384DcxCIrCOvOz6Di78iQw==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874512;
+	b=JvmDqlGCKlXs/5TzmBVVpr/PiCiVffZIqY7+eG+O++ZdLl+ZoJIM5J/rw+wEGSi1vQnG
+	 N1a1pDsfAH9twbR9Pih4N7o4l1ela6Kc3VMGGnwFpIj8FbyoXEFo3q6F3CS6fDCSQ/8U3
+	 xbCtzyiCcIwI/YPTyuzR06sHI7KA0NJPl2364aaQa/q+sgXFzwBHVH+NfCQNHQ8Lr8Yj6
+	 PioUhc5/lui7XTLWDyFxFiLqXJc5z1A1oommJhfnHgQlRiBA5PnBvPsPRJWbH107D4ccp
+	 yYbzYjMDwFJhvgE5f78rDS3b2BbrM8GITelSvTKUySFaUXd+4WU1dXAdj40QvL5CQDQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874514;
+	c=relaxed/simple; t=1797874512;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Up7P5OzoTeMcNj6wkG7TxTqBT+C4I9O5BWRloIOkA9w=;
-	b=gWVX6YvJb9nSZu8XMPTnV+S63z1QIT+iV3xJcYICf2ry3nzHKMJMcD4Kx8bQG789FDqQ
-	 /i5BeQZ1g/zXEuKnWwh3pUT/Szesod9LSsajJ6kPD14fFsemuOK16IkEZ9C16KNf/clI5
-	 BkTZAXBRI5SfRxZ9R6dvZUIlp6lINUI39phRTYxOeVniOenpYGxl5sIb92GstnsrbdpMe
-	 tSvcx2FECglkIt1MgC/K6SeEB9VpEZxZ/P+YZhv2noTxUooAdelP54kLGTpO4YPNQcQpL
-	 jXD0/4xSjB7PEZ4Or4+ji65gax05i1OuRvq2hf2EgLj3KqaCgZWhfxGPgQHkgAFUeZQ==
+	bh=J+klF4sDr0RWzVlpIVyRlmYvcQDMOmu0lUO1iGd+uwE=;
+	b=Ozh5/XjmETIzMYfjbeD8qXsytzi9ubPfIAcidqubSgnpsiSs7GGTAwy9I4VET5NykchL
+	 qmFWkuXlhW8ySKcjtbOLziPdgnACXurPozna49+4UG1051kXthVtVcP+yq4Pd7It4sVOt
+	 l46t0MseYgzEiXSEdP6cSYiVEadHHwGWFHgudNaeCrUo0OYBECYhLBkYlfAQ/4DAuXdxw
+	 OG8gHsTTiQzmwd8Bp4dp5BW+YY7fQ5ed1hPeqBIGeRjEUD9aW16Karzh3esIwzOnEJbD0
+	 sgR1gdjYBaDbkWS3YPK5Ajk7R1GT5bep6SO9a/HEJ8yv8lew4jZ2dPI3xJYMRfxvmRw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=SAHiMNMu;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=ipNpgPr7;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 6C87BF89892
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:35:13 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 6C87BF89892
+	by alsa1.perex.cz (Postfix) with ESMTPS id 89831F899E7
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:35:11 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 89831F899E7
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=SAHiMNMu
+ header.s=k20260515 header.b=ipNpgPr7
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7489862526;
-	Mon, 21 Dec 2026 17:35:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97CB61F000DB;
+	by sea.source.kernel.org (Postfix) with ESMTP id 4F5D9418E9;
 	Mon, 21 Dec 2026 17:35:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C20A1F000DC;
+	Mon, 21 Dec 2026 17:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874512;
-	bh=0Brir6d70JJLCn/Gud0dfgyNFVIQz71/GSNfot7xJoE=;
+	s=k20260515; t=1797874510;
+	bh=H3UVK4lveNs9oasYCtxiadfriB8nh9Js3acC/2HuTkE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SAHiMNMuDnHtSNyi0C1bJqi4ak8VCXILyn1BK2U5bsTrZHcE4M6MfcMxUpYr8fODW
-	 WhsopqZn64JQ2cPyC39iCQ1oKqwzJozlewSBzSFGigCPDp4hq8o/kTJrXWMn4ox4Hc
-	 P/3T4P4FRTqBo2AgSjWZvHLE3d0shlzwyWZdmBg2LE7kZHXHGgw7DYhzaxEraEf2i3
-	 rdGP3bB7yoPk5f8QKrbJ84AagKgASXozbukLHX72xEojrktg3kzpRrxSn1hh/AYvRz
-	 YBX9U8y5v3LjlqrDrN5Ic2K80RbWJYF8/v+bZFZRlpu7kdFsArBjyP2CW+DSmqE/5E
-	 h2MFjCAwohoEQ==
+	b=ipNpgPr7YdfEv8f0naofeQc8bLXdAb1bFVeGNsDQMExD61orwB8gfUcfDM8v1MPgq
+	 R7sg3ECaUEQ/6jPWDwQOglGlUZL7z+Hsztmn7DbZZvIahyKp5uoY1tnwyMTAKnC+Bh
+	 lST2sCNxwRZUdRIjV5qP7Kkt6FN5bBEyUHYQrJswkvlA1Y0bpIuhj0yRBnVBW26hrx
+	 0LX1N6ns5qlkKKVJ6uiC10vlZbt6nhy1IL/qHyJhrBW0LwT7CxvHrbSeGTiCuyTDi8
+	 m6WLo3Q5Mt9aDIM8Cn/THs4SEmNXH3oqrIqH0aoKPv+UV9aa0BavduhUZXFa1tqCPA
+	 YCNzsgup4SIDA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Patrick Daether <daether@pd-digital.de>,
-	=?UTF-8?q?P=C3=A9ter=20Ujfalusi?= <peter.ujfalusi@linux.intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	cezary.rojewski@intel.com,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: soc-acpi-intel-arl-match: add rt712 on link
- 0 config
-Date: Mon, 21 Dec 2026 12:00:25 -0500
-Message-ID: <20261221171316.1184659-710-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: cpcap: Fix devm resource leaks
+ across card bind/unbind
+Date: Mon, 21 Dec 2026 12:00:24 -0500
+Message-ID: <20261221171316.1184659-709-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: XBS6T7SILDJ3PCYZHDEGNTLY3V4CPQK5
-X-Message-ID-Hash: XBS6T7SILDJ3PCYZHDEGNTLY3V4CPQK5
+Message-ID-Hash: WOS4A3Q7OY4S72F6W6IBVSWPDVQRZC3K
+X-Message-ID-Hash: WOS4A3Q7OY4S72F6W6IBVSWPDVQRZC3K
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -128,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/XBS6T7SILDJ3PCYZHDEGNTLY3V4CPQK5/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WOS4A3Q7OY4S72F6W6IBVSWPDVQRZC3K/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -136,245 +130,482 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Bard Liao <yung-chuan.liao@linux.intel.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit d25ac9e30cab579c1c99b8f541e092b40ee53012 ]
+[ Upstream commit 3713c74a1b0ad71b416345399d8a706c921cb47f ]
 
-Add rt712 on link 0 configuration on ARL platform. Export all supported
-endpoints and the endpoint will be skipped if it is not listed in the
-SDCA DisCo table.
+The ASoC component .probe/.remove are called on card bind/unbind, but
+component->dev is the underlying platform device. Resources requested
+with devm_*(component->dev, ...) or request_irq() in the component
+.probe are only released when the platform device is removed, not on
+card unbind, leaking on every bind/unbind cycle.
 
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Tested-by: Patrick Daether <daether@pd-digital.de>
-Reviewed-by: Péter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Link: https://patch.msgid.link/20261002011532.3468261-2-yung-chuan.liao@linux.intel.com
+The VAUDIO regulator is a pure hardware resource that only depends on
+the platform device, so acquire it with devm_regulator_get() in the
+platform probe where its devres lifetime matches the device.
+
+The headset/mic-button IRQs genuinely depend on the component, so
+keep them in cpcap_soc_probe() but request them with the non-devm
+request_irq() API and free them explicitly in cpcap_soc_remove().
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-2-chancel.liu@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ASoC: soc-acpi-intel-arl-match: add rt712 on link 0 config
-(upstream d25ac9e30cab5)
+**Backport `3713c74a1b0a` to the checked-out v7.3.6 tree.** Card removal
+disables IRQ wake but leaves both CPCAP interrupt handlers registered.
+If the codec platform device stays bound, the next card probe can fail
+with `-EBUSY` when it requests the headset IRQ again. The old handlers
+can also outlive the ALSA jack they report to. The patch closes both
+lifetime gaps and releases partially acquired IRQs on probe failure. It
+applies cleanly. [CPCAP probe and removal](/home/sasha/linux-
+cve/sound/soc/codecs/cpcap.c:1606) · [IRQ sharing
+check](/home/sasha/linux-cve/kernel/irq/manage.c:1635) · [ASoC card
+teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944)
 
-The local tree is **v7.3.6**. The commit adds one SoundWire machine-
-match entry so that Arrow Lake laptops with only an RT712 codec on
-SoundWire link 0 get a working sound card. Today in v7.3.6 those
-machines match nothing, and the fallback that would cover them is
-disabled on Arrow Lake (ARL). It is a 16-line, data-only change, in the
-same category as a device-ID or quirk addition, and it applies cleanly.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1** Record: subsystem `ASoC: soc-acpi-intel-arl-match`; verb
-  "add"; it adds an RT712-on-link-0 match configuration for ARL.
-- **1.2** Record: tags are SoB Bard Liao (Intel SOF/SoundWire
-  developer), **Tested-by: Patrick Daether** (a tester outside Intel),
-  Reviewed-by: Péter Ujfalusi (Intel SOF), Link to the patch.msgid, and
-  SoB Mark Brown (ASoC maintainer). There is no Fixes:, Reported-by: or
-  Cc: stable, which is expected for this review.
-- **1.3** Record: the body says to "export all supported endpoints; an
-  endpoint is skipped if it is not listed in the SDCA DisCo table". It
-  describes no symptom. The user-visible effect only shows up in the
-  code (Phase 5): without the entry, these machines get no SoundWire
-  audio card.
-- **1.4** Record: this is hardware enablement for an existing driver and
-  codec, not a disguised bug fix. Functionally it behaves like a device-
-  ID or quirk entry.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: codecs: cpcap`. Verb `Fix`. The intent
+is to release card-owned resources when the card unbinds. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` ·
+`Signed-off-by: Mark Brown <broonie@kernel.org>` · `Link:` to the
+[original submission](https://patch.msgid.link/20260923061305.4041197-2-
+chancel.liu@oss.nxp.com). These are all the trailers. |
+| 1.3 Body | The author identifies two different lifetimes. The codec
+platform device owns VAUDIO, while card binding establishes the jack and
+its interrupt handlers. The body describes retained resources. It gives
+no affected release, crash trace, or CPCAP hardware report. The actual
+old IRQ API is `devm_request_threaded_irq()`. |
+| 1.4 Hidden fix | The leak is explicit. The diff also fixes partial-
+probe cleanup and a functional failure on rebind. An exclusive IRQ left
+registered by the previous bind prevents a fresh request from
+succeeding. |
 
-### Phase 2: Diff
-- **2.1** Record: one file, +16/−0. It adds a static `arl_rt712_l0[]`
-  link table and one `snd_soc_acpi_intel_arl_sdw_machines[]` entry,
-  placed after `arl_cs42l43_l2_cs35l56_l3` and before `arl_cs42l43_l0`.
-  Classification: surgical, data only.
-- **2.2** Record: before the patch, an ARL machine with RT712 on link 0
-  and no RT1320 on link 3 matched no entry. After it, the machine
-  matches the new entry: `drv_name` "sof_sdw", topology `sof-arl-
-  dummy.tplg`, with function topologies via `sof_sdw_get_tplg_files`.
-- **2.3** Record: category (h), a hardware-enablement match-table entry.
-  It reuses the existing `rt712_0_agg_adr`, which has three endpoints
-  (jack, amp, DMIC).
-- **2.4** Record: the change is obviously correct and is an exact copy
-  of the pattern already used in this table.
-  - The only regression path would be a board that matches a *later*
-    entry today and also has RT712 on link 0. I checked:
-    - `arl_cs42l43_l0`, `arl_rvp` and `arl_sdca_rvp` all need a
-      different codec on link 0.
-    - `arl_cs42l43_l2` and es9356-on-link-1 would mean a second headset
-      codec, which is implausible.
-  - The RT712-VB + RT1320 entry comes earlier, so it still wins. An
-    RT712-VA + RT1320 board, which matches nothing today, would now get
-    a partial card (no amps) instead of no card.
+### Phase 2 — Diff
 
-### Phase 3: Git history
-- **3.1** Record: `rt712_0_agg_adr` and `arl_rt712_l0_rt1320_l3` came
-  from 242200c297030, and the context entries from 3f17f5a1e2b2b. Both
-  are in v7.3. The file blob at HEAD is 1033f2d45c8ab, which is exactly
-  the patch's pre-image.
-- **3.2** Record: there is no Fixes: tag, so there is no target to
-  follow.
-- **3.3** Record: upstream order is 3f17f5a1e2b2b → 32f9c551a91a3
-  (SN624x entries) → **d25ac9e30cab5** → 51dc835b59cac (RT713 + dual
-  RT1320, patch 2/2). The commit needs neither 32f9c551a91a3 nor 2/2;
-  the upstream patch passes `git apply --check` on HEAD.
-- **3.4** Record: Bard Liao is a regular Intel author of these match
-  tables (242200c297030 and 3f17f5a1e2b2b are both his).
-- **3.5** Record: everything it relies on is in this tree:
-  - `sof_sdw_get_tplg_files` (`sound/soc/intel/common/sof-function-
-    topology-lib.c:31`).
-  - The "dummy" no-fallback logic (`sound/soc/sof/topology.c:2525-2560`,
-    `sound/soc/sof/fw-file-profile.c:72`).
-  - SDCA endpoint skipping, `is_sdca_endpoint_present`
-    (`sound/soc/sdw_utils/soc_sdw_utils.c:1975`, `:2137`).
-  - The rt712 codec_info entry (`soc_sdw_utils.c:324`).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/cpcap.c`, **45 insertions
+and 29 deletions**. Six hunks touch `cpcap_soc_probe()`,
+`cpcap_soc_remove()`, and `cpcap_codec_probe()`. |
+| 2.2 Hunk behavior | **1.** Component probe retrieves the platform
+driver data, eliminating the per-bind allocation and regulator lookup.
+**2.** The headset IRQ becomes explicitly owned, with the same handler,
+flags, and `component` cookie. **3.** The mic-button IRQ gets the same
+treatment. Failure to find or request it unwinds the headset IRQ, and
+reset failure unwinds both. **4.** The new error labels release acquired
+IRQs in reverse order and return the original error. **5.** Normal
+component removal disables wake and frees both IRQs. **6.** Platform
+probe allocates private state, obtains VAUDIO, and publishes the state
+before registering the component. |
+| 2.3 Mechanism | This is a resource-ownership bug. Device-managed
+allocation, regulator acquisition, and IRQ registration attach cleanup
+to the codec device. ASoC can tear down the card independently. The
+patch gives each resource a matching owner and release point. |
+| 2.4 Quality | IRQ pairing is correct on successful bind and on each
+probe error. `free_irq()` waits for an executing handler to complete.
+Two narrower risks remain. The reused `cpcap_audio` now preserves
+`jack.status`, and the initial headset report can leave an old button
+bit set. Also, the new platform-probe error returns follow a reference-
+taking DT child lookup without an explicit put, which matters on a
+regulator probe retry with OF reference counting enabled. Neither effect
+was observed on hardware. [Jack initialization](/home/sasha/linux-
+cve/sound/soc/soc-card.c:30) · [CPCAP status mask](/home/sasha/linux-
+cve/sound/soc/codecs/cpcap.c:1518) · [OF reference
+contract](/home/sasha/linux-cve/drivers/of/base.c:888) |
 
-### Phase 4: Mailing list
-- **4.1** Record: `b4 dig -a` finds a single revision, v1 `[PATCH 1/2]`,
-  dated 2026-10-02. The cover letter is "add rt712 and rt713 + dual
-  rt1320 configurations". Mark Brown's thank-you note (2026-10-26) says
-  it was applied to broonie/sound **for-7.4**. There was no review
-  discussion, no NAK and no stable nomination.
-- **4.2** Record: the thread went to linux-sound. It was reviewed by
-  Ujfalusi and applied by the ASoC maintainer.
-- **4.3** Record: lei finds no mail from the tester and no separate bug
-  report.
-- **4.4** Record: patch 2/2 (RT713 + dual RT1320) is an independent
-  configuration and is not needed.
-- **4.5** Record: no stable discussion found. The lei subject search
-  returned only unrelated noise.
+### Phase 3 — Git history
 
-### Phase 5: Code semantics
-- **5.1** Record: no functions are modified; the change is data consumed
-  by `hda_sdw_machine_select()`.
-- **5.2–5.4** Record: call path:
-  - `hda_sdw_machine_select()` (`sound/soc/sof/intel/hda.c:1310`) walks
-    `alt_machines` = `snd_soc_acpi_intel_arl_sdw_machines` (`pci-
-    mtl.c:64`, `:94`). It matches when the entry's link_mask is a subset
-    of the hardware's and all listed peripherals are present.
-  - When nothing matches, it falls back to a generated default SDW
-    machine, but only for `hw_ip_version >= SOF_INTEL_ACE_2_0`
-    (`hda.c:1398`).
-  - ARL uses ACE 1.0 (`mtl.c:808`, `:837`), so with no entry it returns
-    NULL and there is no SoundWire card: no speaker, headset or
-    microphone audio. The path runs at boot and probe for any ARL laptop
-    with this codec layout.
-- **5.5** Record: the same "rt712 alone on link 0 with dummy/function
-  topology" pattern exists for other platforms, and `hda.c:1438-1442`
-  uses the same "dummy" approach.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `f6cdf2d3445d` introduced the per-bind private allocation,
+and `b305d8c21cf9` carried it into the component API. Both first
+appeared in v4.17. `5b4288792ff2` added the managed VAUDIO lookup and
+`7ed1b265021d` added jack detection, both managed IRQs, and wake-only
+removal. Both first appeared in v6.15. All four commits are ancestors of
+local `HEAD`. |
+| 3.2 Fixes target | The message has no `Fixes:` trailer. Blame, the
+introducing commits, and release-tag ancestry establish the history
+directly. |
+| 3.3 File history | The latest local CPCAP changes concern voice DAI
+format and modem support. The upstream parent also has `feb853ce5190`, a
+DAI-format declaration outside the affected functions. A later cleanup,
+`8afbacbcaebc`, removes a redundant driver-data setter introduced by the
+candidate. |
+| 3.4 Author | Chancel Liu is a recurring ASoC contributor. The scoped
+author log includes WM8962 resource-lifetime work and CS42L52/CS42L56
+rebind fixes. Mark Brown, the committer and final signatory, is a listed
+ASoC maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:25662) |
+| 3.5 Dependencies | The candidate is independently applicable. It uses
+APIs present in v7.3.6, and neither the DAI-format change nor the later
+setter cleanup is required. The exact patch passed the local apply and
+object-build checks. |
 
-### Phase 6: Local tree
-- **6.1** Record: the file, `rt712_0_agg_adr` and the ARL SDW table are
-  all present. The missing support has existed since the ARL table was
-  added.
-- **6.2** Record: applies cleanly (verified with `git apply --check`).
-- **6.3** Record: there is no other RT712-only entry for ARL in this
-  tree.
+### Phase 4 — Mailing list
 
-### Phase 7: Subsystem
-- **7.1** Record: ASoC Intel SOF, laptop audio, PERIPHERAL to IMPORTANT
-  (consumer Arrow Lake laptops).
-- **7.2** Record: active subsystem. Match-table additions like this
-  routinely go to stable.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the committed patch by
+patch ID. It found v1 on September 21 and v2 on September 23, 2026. V2
+was the latest revision found. The cover letter attributes the CPCAP
+subject-prefix change to Cezary Rojewski. The retrieved v2 thread
+contained no direct CPCAP objection or stable nomination. [V1
+submission](https://lists.openwall.net/linux-kernel/2026/09/21/1427) ·
+[V2 cover letter](https://lists.openwall.net/linux-
+kernel/2026/09/23/611) |
+| 4.2 Review | Original recipients included ASoC maintainers Mark Brown
+and Liam Girdwood, ALSA maintainers Jaroslav Kysela and Takashi Iwai,
+and the `linux-sound` and `linux-kernel` lists. Brown confirmed upstream
+application. The commit carries no formal `Reviewed-by` or `Tested-by`
+trailer. [Maintainer reply](https://lists.openwall.net/linux-
+kernel/2026/09/23/2588) |
+| 4.3 Bug report | The link identifies the patch submission. The author
+explicitly reported testing the underlying lifetime pattern on
+**WM8962** and deriving the individual codec fixes by inspection. CPCAP
+hardware testing, an independent CPCAP incident, and the number of
+affected users remain unverified. [Author’s testing
+statement](https://lists.openwall.net/linux-kernel/2026/09/23/611) |
+| 4.4 Series | CPCAP is patch **1 of 21**. The remaining patches target
+other codecs. DA7218 has a similar IRQ-lifetime fix in patch 2. Its
+changes are independent of CPCAP. [Series
+overview](https://lists.openwall.net/linux-kernel/2026/09/23/611) ·
+[DA7218 patch](https://lists.openwall.net/linux-kernel/2026/09/23/606) |
+| 4.5 Stable history | I found no stable-specific technical discussion
+in the retrieved replies or indexed searches. The direct stable-archive
+query returned HTTP 403, so the archive-wide result is **unverified**.
+It carries no weight in the verdict. |
 
-### Phase 8: Impact and risk
-- **8.1** Record: only ARL laptops whose ACPI reports RT712 on link 0
-  and nothing that an earlier entry matches.
-- **8.2** Record: triggered at every boot on such hardware.
-- **8.3** Record: without the patch the internal sound card is missing.
-  That is a hardware-enablement problem, MEDIUM severity.
-- **8.4** Record: benefit is moderate (audio works on affected laptops,
-  confirmed by a tester). Risk is very low: 16 lines of data, it only
-  matches configurations that match nothing today, and if the function
-  topologies are absent the result is an error message and no card,
-  which is the same as now.
+### Phase 5 — Code semantics
 
-### Phase 9: Synthesis
-- **For:** quirk/ID-style enablement for an existing driver and codec;
-  Tested-by from real hardware; maintainer-reviewed; pure data; clean
-  apply; all infrastructure present; ARL has no fallback machine, so
-  affected users have no audio today.
-- **Against:** it is not a crash or corruption fix; it went in through
-  for-7.4 rather than fixes; no explicit bug report was found.
-- **Unresolved:** I could not confirm which specific laptop model the
-  tester has.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The three modified functions are the platform probe,
+ASoC component probe, and ASoC component remove. Neither IRQ handler
+changes. |
+| 5.2 Callers | The platform bus invokes `cpcap_codec_probe()` through
+`cpcap_codec_driver.probe`. ASoC invokes the other two through
+`soc_codec_dev_cpcap`. In particular, when the component’s own probe
+returns an error, `soc_probe_component()` has not yet marked it
+successfully probed. Its driver `.remove` callback cannot be relied on
+to unwind that error. [ASoC probe and error handling](/home/sasha/linux-
+cve/sound/soc/soc-core.c:1442) |
+| 5.3 Callees | Platform probe obtains VAUDIO and registers the
+component. Component probe creates the card jack, initializes regmap,
+reads the vendor, acquires both IRQs, resets the hardware, samples the
+headset state, and enables wake. Both threaded handlers use component
+data and can call `snd_soc_jack_report()`. ALSA frees the underlying
+jack during card teardown. [CPCAP handlers](/home/sasha/linux-
+cve/sound/soc/codecs/cpcap.c:1518) · [ALSA jack
+release](/home/sasha/linux-cve/sound/core/jack.c:65) |
+| 5.4 Reachability | The Motorola Mapphone device tree connects an
+`audio-graph-card` to CPCAP. The graph driver registers the card, and
+ASoC card binding probes its link components. Card unregister runs
+component removal before freeing the ALSA card. This is a driver-
+lifecycle path reachable through administrative bind/unbind. The sysfs
+attributes are owner-write-only, mode `0200`. [Board
+wiring](/home/sasha/linux-cve/arch/arm/boot/dts/ti/omap/motorola-
+mapphone-common.dtsi:429) · [Graph registration](/home/sasha/linux-
+cve/sound/soc/generic/audio-graph-card.c:606) · [Driver
+attributes](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 5.5 Similar patterns | Local DA7218 also requests a managed IRQ on
+`component->dev` during component probe. Local WM8994 shows a codec
+precedent for explicitly requesting and freeing a threaded jack-
+detection IRQ. [DA7218 request](/home/sasha/linux-
+cve/sound/soc/codecs/da7218.c:2956) · [WM8994
+release](/home/sasha/linux-cve/sound/soc/codecs/wm8994.c:4569) |
 
-Stable-rules checklist:
+### Phase 6 — Local applicability
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (Tested-by, data only) |
-| 2 | Fixes a real problem for users | PASS (no audio on affected ARL
-hardware) |
-| 3 | Important issue | PASS through the hardware-enablement/quirk
-exception |
-| 4 | Small and contained | PASS (+16 lines, one file) |
-| 5 | No new features or APIs | PASS (match entry only) |
-| 6 | Applies to the local tree | PASS |
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. Its CPCAP probe contains all four affected acquisitions:
+private storage, VAUDIO, headset IRQ, and mic-button IRQ. Its remove
+callback only disables IRQ wake. [Local driver](/home/sasha/linux-
+cve/sound/soc/codecs/cpcap.c:1606) |
+| 6.2 Backport difficulty | **Clean apply.** All six hunks passed `git
+apply --check --verbose` with a 15-line offset. I also applied the patch
+to a temporary copy of the local file and compiled the driver object
+with the relevant code enabled. |
+| 6.3 Equivalent fix | The scoped history and the current function
+bodies show no equivalent lifetime fix in this checkout. The necessary
+error-path and removal releases are absent. |
 
-Exception category: hardware match-table entry, equivalent to a device
-ID or quirk for an existing driver.
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by reach. This changes the Motorola
+CPCAP codec driver. It can determine whether the whole sound card binds
+on affected hardware, but it changes no ASoC core behavior. |
+| 7.2 Activity | The local codec directory is active. Its last 20
+commits include IRQ-adjacent timer teardown, unbind, power-management,
+and codec configuration fixes. CPCAP’s own history is comparatively
+sparse. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_SND_SOC_CPCAP` with a CPCAP-
+backed sound card. The local tree includes the platform device and board
+descriptions for the named `hs` and `mb2` interrupts.
+[Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:766) ·
+[Hardware description](/home/sasha/linux-
+cve/arch/arm/boot/dts/ti/omap/motorola-cpcap-mapphone.dtsi:70) |
+| 8.2 Trigger | Card teardown while the codec device remains bound, or a
+component-probe failure after at least one IRQ request succeeds. A
+subsequent probe encounters the retained IRQ. Ordinary playback does not
+perform these acquisitions. Trigger frequency in deployed systems and a
+direct unprivileged lifecycle trigger are unverified. |
+| 8.3 Severity | **HIGH for the handler/jack lifetime hazard.** The
+retained handler can report to a freed jack. **MEDIUM for the
+independently established functional failure:** the exclusive headset
+IRQ conflicts on rebind, and the probe propagates `-EBUSY`, preventing
+card registration. I found no observed CPCAP crash and do not use one to
+justify the verdict. |
+| 8.4 Trade-off | Substantial benefit for affected systems and low,
+nonzero regression risk. The fix restores rebind and synchronously
+releases handlers before jack destruction. The remaining concerns are
+per-bind jack-status initialization, the platform-probe DT reference on
+new failure exits, and the lack of hardware validation. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The strongest evidence for backporting is the exclusive
+IRQ still registered after card removal, the ALSA jack’s shorter
+lifetime, and the correctly paired error handling. The main evidence
+against taking the patch verbatim is the retained button-status bit and
+the additional platform-probe exits after the DT lookup. Hardware
+behavior, field incidence, and complete stable-list history remain
+unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS for the resource-lifetime fix.**
+The patched driver object compiled. A test of the actual patched
+component callbacks with mocked kernel services passed eight probe-
+failure paths and two bind/remove cycles. CPCAP hardware operation
+remains unverified. |
+| Fixes a real user-affecting bug | **PASS.** A retained exclusive IRQ
+blocks a subsequent sound-card bind. |
+| Important issue | **PASS.** The sound card can become unavailable, and
+interrupt handlers can outlive their ALSA jack. |
+| Small and contained | **PASS on technical scope.** One driver, three
+functions, 74 changed lines. The local rules also specify 100 lines with
+context. The diff has 127 hunk-body lines with Git’s default three lines
+of context and 96 with one line of context. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7) |
+| No new features or APIs | **PASS.** The patch changes ownership and
+cleanup using existing kernel interfaces. |
+| Applies to the local tree | **PASS.** Clean application and targeted
+object compilation against v7.3.6. |
+
+**9.3 Record:** No exception category applies. This qualifies as a
+driver resource-lifetime and availability fix.
+
+**9.4 Record:** The verified rebind failure alone warrants backporting
+to v7.3.6. For the backport, I would explicitly clear
+`cpcap->jack.status` before creating the new card jack and balance the
+child-node reference on the new platform-probe failure paths.
 
 ### Verification
-- [Phase 1] Read the upstream commit d25ac9e30cab5 in origin/master:
-  same tags as the candidate.
-- [Phase 2] Diff is +16/−0 in one file, data only.
-- [Phase 3] `git describe HEAD`: v7.3.6. HEAD blob 1033f2d45c8ab equals
-  the patch pre-image. 3f17f5a1e2b2b is in v7.3. `git apply --check` of
-  d25ac9e30cab5 succeeds. Mainline containment is v7.4-rc1. No commits
-  upstream reference d25ac9e30cab.
-- [Phase 4] `b4 dig -a`: single v1, patch 1/2. Saved the thread mbox:
-  cover letter plus Mark Brown's "Applied to for-7.4"; no objections.
-  `lei` search for the tester: no results.
-- [Phase 5] `hda.c:1347-1376`: subset match. `hda.c:1397-1399`: the
-  default machine needs ACE ≥ 2.0. `mtl.c:808`/`837`: ARL is ACE_1_0.
-  `topology.c:2525-2560`: dummy/no-fallback handling exists.
-  `soc_sdw_utils.c:2137`: SDCA endpoint skip exists.
-  `soc_sdw_utils.c:324`: rt712 codec_info exists.
-- [Phase 6] Listed every ARL SDW machine entry and checked the ordering
-  and possible collisions for the new entry.
-- UNVERIFIED: the specific affected laptop model and whether linux-
-  firmware/sof-firmware already ship the RT712 function topologies.
-  Without them the outcome is an error message and no card, the same as
-  today.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject with a path-limited `git log` on
+`origin/master`. `git show` verified the SHA, full message, author,
+committer, and three trailers. |
+| 2 | `git show --numstat --patch` verified the file, counts, six hunks,
+IRQ flags, callback cookie, and unwind order. Read the jack
+initialization, masked status update, IRQ release contract, and OF
+child-node lookup to check the stated risks. |
+| 3 | Ran line-limited `git blame`, inspected the introducing commits
+and later setter cleanup, and checked release boundaries and local
+ancestry with `git merge-base --is-ancestor`. Read path-limited file and
+author histories and the ASoC maintainer entry. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Parsed the
+28-message v2 mbox, including the cover letter and maintainer reply. The
+mail and commit have identical patch ID
+`501416bd19ff816ec5f78f342228b8ae47cb07db`. Direct archive fetches
+returned 403 or 503 on some requests. The saved thread and public
+mailing-list mirrors verified the submission and testing statement. |
+| 5 | Traced callback registration, bind, failed probe, unregister, IRQ
+ownership, and ALSA jack destruction in local source. Checked the board
+graph, sysfs permissions, and DA7218/WM8994 comparisons. Semcode was
+unavailable, so I used scoped source searches and direct reads. |
+| 6 | Verified the version with `git describe HEAD` and the Makefile.
+Compared the candidate parent with local `HEAD`, checked all hunks, and
+applied them only to a temporary copy. The checkout’s default
+configuration compiles out the OF-dependent path, so I repeated the
+x86-64 object build with OF, regulator, and ASoC enabled for
+compilation. `nm` confirmed all three callbacks and references to
+`request_threaded_irq`, `free_irq`, and `devm_regulator_get`. The
+checked-out driver remained unmodified. |
+| 7 | Read the last 20 codec-directory commits, the CPCAP file history,
+its Kconfig entry, and the MFD and board declarations. |
+| 8 | Checked the non-shared IRQ conflict through `-EBUSY` and its
+propagation through CPCAP and ASoC probe. The callback test checked
+return values, IRQ ownership, reverse release, and wake-call balance. It
+used mocked services and did not exercise hardware, interrupt
+concurrency, or physical jack reporting. |
+| 9 | Compared the evidence with the local stable rules and counted the
+diff with both context widths. **Unverified:** CPCAP hardware testing,
+field frequency, an observed crash, user-visible stale-button behavior,
+and exhaustive stable-list coverage. |
 
 **YES**
 
- .../soc/intel/common/soc-acpi-intel-arl-match.c  | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ sound/soc/codecs/cpcap.c | 74 ++++++++++++++++++++++++----------------
+ 1 file changed, 45 insertions(+), 29 deletions(-)
 
-diff --git a/sound/soc/intel/common/soc-acpi-intel-arl-match.c b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-index 1033f2d45c8ab..5a088005b2219 100644
---- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-@@ -482,6 +482,15 @@ static const struct snd_soc_acpi_link_adr arl_rt712_l0_rt1320_l3[] = {
- 	{}
- };
+diff --git a/sound/soc/codecs/cpcap.c b/sound/soc/codecs/cpcap.c
+index fc41e1547bdae..c89d97a95d10d 100644
+--- a/sound/soc/codecs/cpcap.c
++++ b/sound/soc/codecs/cpcap.c
+@@ -1607,21 +1607,12 @@ static int cpcap_soc_probe(struct snd_soc_component *component)
+ {
+ 	struct platform_device *pdev = to_platform_device(component->dev);
+ 	struct snd_soc_card *card = component->card;
+-	struct cpcap_audio *cpcap;
++	struct cpcap_audio *cpcap = dev_get_drvdata(component->dev);
+ 	int err;
  
-+static const struct snd_soc_acpi_link_adr arl_rt712_l0[] = {
-+	{
-+		.mask = BIT(0),
-+		.num_adr = ARRAY_SIZE(rt712_0_agg_adr),
-+		.adr_d = rt712_0_agg_adr,
-+	},
-+	{}
-+};
+-	cpcap = devm_kzalloc(component->dev, sizeof(*cpcap), GFP_KERNEL);
+-	if (!cpcap)
+-		return -ENOMEM;
+-
+ 	snd_soc_component_set_drvdata(component, cpcap);
+ 	cpcap->component = component;
+ 
+-	cpcap->vaudio = devm_regulator_get(component->dev, "VAUDIO");
+-	if (IS_ERR(cpcap->vaudio))
+-		return dev_err_probe(component->dev, PTR_ERR(cpcap->vaudio),
+-				     "Cannot get VAUDIO regulator\n");
+-
+ 	err = snd_soc_card_jack_new(card, "Headphones",
+ 				    SND_JACK_HEADSET | SND_JACK_BTN_0,
+ 				    &cpcap->jack);
+@@ -1645,13 +1636,13 @@ static int cpcap_soc_probe(struct snd_soc_component *component)
+ 	if (cpcap->hsirq < 0)
+ 		return cpcap->hsirq;
+ 
+-	err = devm_request_threaded_irq(component->dev, cpcap->hsirq, NULL,
+-					cpcap_hs_irq_thread,
+-					IRQF_TRIGGER_RISING |
+-					IRQF_TRIGGER_FALLING |
+-					IRQF_ONESHOT,
+-					"cpcap-codec-hs",
+-					component);
++	err = request_threaded_irq(cpcap->hsirq, NULL,
++				   cpcap_hs_irq_thread,
++				   IRQF_TRIGGER_RISING |
++				   IRQF_TRIGGER_FALLING |
++				   IRQF_ONESHOT,
++				   "cpcap-codec-hs",
++				   component);
+ 	if (err) {
+ 		dev_warn(component->dev, "no HS irq%i: %i\n",
+ 			 cpcap->hsirq, err);
+@@ -1659,25 +1650,27 @@ static int cpcap_soc_probe(struct snd_soc_component *component)
+ 	}
+ 
+ 	cpcap->mb2irq = platform_get_irq_byname(pdev, "mb2");
+-	if (cpcap->mb2irq < 0)
+-		return cpcap->mb2irq;
+-
+-	err = devm_request_threaded_irq(component->dev, cpcap->mb2irq, NULL,
+-					cpcap_mb2_irq_thread,
+-					IRQF_TRIGGER_RISING |
+-					IRQF_TRIGGER_FALLING |
+-					IRQF_ONESHOT,
+-					"cpcap-codec-mb2",
+-					component);
++	if (cpcap->mb2irq < 0) {
++		err = cpcap->mb2irq;
++		goto err_free_hsirq;
++	}
 +
- static const struct snd_soc_acpi_codecs arl_essx_83x6 = {
- 	.num_codecs = 3,
- 	.codecs = { "ESSX8316", "ESSX8326", "ESSX8336"},
-@@ -589,6 +598,13 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_arl_sdw_machines[] = {
- 		.sof_tplg_filename = "sof-arl-cs42l43-l2-cs35l56-l3.tplg",
- 		.get_function_tplg_files = sof_sdw_get_tplg_files,
- 	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = arl_rt712_l0,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-arl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{
- 		.link_mask = BIT(0),
- 		.links = arl_cs42l43_l0,
++	err = request_threaded_irq(cpcap->mb2irq, NULL,
++				   cpcap_mb2_irq_thread,
++				   IRQF_TRIGGER_RISING |
++				   IRQF_TRIGGER_FALLING |
++				   IRQF_ONESHOT,
++				   "cpcap-codec-mb2",
++				   component);
+ 	if (err) {
+ 		dev_warn(component->dev, "no MB2 irq%i: %i\n",
+ 			 cpcap->mb2irq, err);
+-		return err;
++		goto err_free_hsirq;
+ 	}
+ 
+ 	err = cpcap_audio_reset(component, false);
+ 	if (err)
+-		return err;
++		goto err_free_mb2irq;
+ 
+ 	cpcap_hs_irq_thread(cpcap->hsirq, component);
+ 
+@@ -1685,6 +1678,13 @@ static int cpcap_soc_probe(struct snd_soc_component *component)
+ 	enable_irq_wake(cpcap->mb2irq);
+ 
+ 	return 0;
++
++err_free_mb2irq:
++	free_irq(cpcap->mb2irq, component);
++err_free_hsirq:
++	free_irq(cpcap->hsirq, component);
++
++	return err;
+ }
+ 
+ static void cpcap_soc_remove(struct snd_soc_component *component)
+@@ -1693,6 +1693,9 @@ static void cpcap_soc_remove(struct snd_soc_component *component)
+ 
+ 	disable_irq_wake(cpcap->hsirq);
+ 	disable_irq_wake(cpcap->mb2irq);
++
++	free_irq(cpcap->mb2irq, component);
++	free_irq(cpcap->hsirq, component);
+ }
+ 
+ static int cpcap_set_bias_level(struct snd_soc_component *component,
+@@ -1739,11 +1742,24 @@ static int cpcap_codec_probe(struct platform_device *pdev)
+ {
+ 	struct device_node *codec_node =
+ 		of_get_child_by_name(pdev->dev.parent->of_node, "audio-codec");
++	struct cpcap_audio *cpcap;
++
+ 	if (!codec_node)
+ 		return -ENODEV;
+ 
+ 	pdev->dev.of_node = codec_node;
+ 
++	cpcap = devm_kzalloc(&pdev->dev, sizeof(*cpcap), GFP_KERNEL);
++	if (!cpcap)
++		return -ENOMEM;
++
++	cpcap->vaudio = devm_regulator_get(&pdev->dev, "VAUDIO");
++	if (IS_ERR(cpcap->vaudio))
++		return dev_err_probe(&pdev->dev, PTR_ERR(cpcap->vaudio),
++				     "Cannot get VAUDIO regulator\n");
++
++	platform_set_drvdata(pdev, cpcap);
++
+ 	return devm_snd_soc_register_component(&pdev->dev, &soc_codec_dev_cpcap,
+ 				      cpcap_dai, ARRAY_SIZE(cpcap_dai));
+ }
 -- 
 2.53.0
 
