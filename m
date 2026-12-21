@@ -2,102 +2,102 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A06F60DD0E6
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:51:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9436760DBD7F
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=A+G4xGO+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkSn9tp5
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fvC8I8qV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1lbMKz3
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id C20C760616;
-	Mon, 21 Dec 2026 18:50:52 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C20C760616
+	by alsa0.perex.cz (Postfix) with ESMTPS id 1705A6060A;
+	Mon, 21 Dec 2026 18:50:40 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 1705A6060A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875462;
-	bh=XNy3be1MsEVEJl2BmHhaFEOpKWJH842jve3QakVWuwQ=;
+	s=default; t=1797875450;
+	bh=0pGXLZO07z56DT5aSC/nlZD5MIrZGWoIWsSsh41DBLs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=A+G4xGO+syE8byZuUIBHfURY3XETMc99JH7z8AruvZO3anbDImevnkooRFb4Jyenr
-	 REP0z/PQsaDmiigPW/aMueNcWJjB2wRR5cPkiExvIPQtGsdmZx1J5Cr2ej1b/l2U+7
-	 q3YAikuVKcX4Ndo7+10BVAbuOXv4QYpgEYQF55cw=
+	b=fvC8I8qVjQ8u1KHs5VtcxPnax9PayIS3JWStJokv0ew+4+OoH2epJWOf5f6aLkRk/
+	 t2J6Pbn5Kt7AI8z8LUE3mXDpPeLkrpOqEx9Nylk+d0OKRE73kuafYrcXJY5EdW3FhG
+	 Sn03pIALiSxZllhYm5vTV7QzqV26d4SeVA+cr9Yc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C089DF89913; Mon, 21 Dec 2026 18:39:44 +0100 (CET)
+	id 73BEFF898F8; Mon, 21 Dec 2026 18:39:40 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 96313F89912;
-	Mon, 21 Dec 2026 18:39:44 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 27FE4F89797;
+	Mon, 21 Dec 2026 18:39:40 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 83989F89787; Mon, 21 Dec 2026 18:39:38 +0100 (CET)
+	id 5A2BAF8971A; Mon, 21 Dec 2026 18:39:33 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874777;
-	b=AMs9nBH1Mr01cVkiFCDn+Okz3Lf6CqywuSXdWZsa92jtBpAxsvBdp4rMLbg6IkSIwNsE
-	 3kjmf1phUVPwO4QX3Z9kLJHpUenSqCw1OvHtZXFYgqv9nLOqnHs1aA6a3UPXe3GNXiktn
-	 vS+LbRuJk1nr/pNe5X94f3agNgQMy/tIxEtAnvraKrQ6Fmkrfi+S9/oS2aRI+nEhh5+3A
-	 p/X0NF+PaGWL8gqtBu6h95tuURrbcCBiS3pxquW3iElfpJt4fviej1196Mn6jyDdXJVyT
-	 D2dt+SmBXqBj0DracfDpYeRYEl67cbyhaS5Q+NFZ/rF0rUfigFuRs/lkOXKJo6qrL+w==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874768;
+	b=T4y3qIpLp8V2/oEtezpToJgERCK3Racn1SI2aL0TyE4jeZLzprvVSWEiRszJsAxiKeWx
+	 JAsMiQV/mZMyPL/7JbMizrIF04/eZr2Y6aBKMPvdXmtSeh4ZV+P4EaHi14WNP9gQ/O6Nu
+	 fbpZnUoI7j7THTcC6RbmluyPEG0eFhjROepdi1D8r7wS2xwILBX8pt62dwQxe80J312nF
+	 5v+TPOni4Qd3v12tbBzW6eKuBQQvMzPBTcVuZ2b/Du+ejFW+p2D6MkJNRNJmTZ2NWf+Us
+	 EZ6mK7OOkp2uKX7XDD2AIYTPvYtfKbXTcotfgIaajd3gWkzEDmCtIZlD5Lbx4UA+1Vw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874777;
+	c=relaxed/simple; t=1797874768;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=XNy3be1MsEVEJl2BmHhaFEOpKWJH842jve3QakVWuwQ=;
-	b=oJudS02H/ha6dXbTZD0QwwVWF69BlyqxolQ6YvM38yrnRDIVqzk/fkVvXGjBMu5kjGKC
-	 0eRHcbg83oEHHceZY/RCjac4rOGqVWu2fSgAxPCGj7Dte84VWuchJWK85QVvtOhN2+9Oq
-	 jLvwCtwvkpZkS4X0LveUNaFkohfY2qE0wcw2XG82TM2SAqxk/n/YuawdDFQYmi4mZKlfr
-	 SYX2Ga60OA9ifijbZV+9pCD3cFRkh/D4KrqMoj2l3PujCiZyk6v7cykMDjy5cK50fr1lP
-	 4MROTcnTwcpGPcVuFPtbfKuKeGErZ8NhHBgkuCQoLWwQAGt72+gOIPA4KxL/tA+EFqQ==
+	bh=0pGXLZO07z56DT5aSC/nlZD5MIrZGWoIWsSsh41DBLs=;
+	b=ExBMIj8fet0AgMmZ2g0GTdL0s7vmN1BAG1ZbD5fNp/0/a2XoJcRBOuEECOOSxK8ZeA2o
+	 AIjj68MLg35y4K8W4MOYjvptU7VOg0bS/XFJWyaPdO0pqzYsqR/rS27hy9swE7F65TjBS
+	 dgvy/5W+/Dxea075VYHdtvvtiYjIiPTgMskEnHMdomuxna1NNxDo+g/op60FdNCL/V6mJ
+	 71sEiGcURaJDI64fZMsuc6qSgd0rz521qGe4lz2zUZxFddF9apEaqzj/1Tshykw7VuTtm
+	 0kDkTb9+ADxzf7XNJBoTtpWITntZJPlsS3A8CWHITWizDMx1EyTvNnEXvFG5S9IEekg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=hkSn9tp5;
+ header.s=k20260515 header.b=f1lbMKz3;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id BE03EF89722
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:39:35 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BE03EF89722
+	by alsa1.perex.cz (Postfix) with ESMTPS id 7B839F80805
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:39:27 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7B839F80805
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=hkSn9tp5
+ header.s=k20260515 header.b=f1lbMKz3
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 77FC0413A0;
-	Mon, 21 Dec 2026 17:39:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685D61F000DA;
-	Mon, 21 Dec 2026 17:39:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 513F043D48;
+	Mon, 21 Dec 2026 17:39:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 364F51F000D9;
+	Mon, 21 Dec 2026 17:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874774;
-	bh=v7mAketnkPf9yty9flpa0Az4n1O0HIY6FyYVUIou3gg=;
+	s=k20260515; t=1797874766;
+	bh=z9wv10QYmOPPV6jsV3tBkulaFOhwdN1qyMBCZ/hNFdI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hkSn9tp5VqtxzPPUT6RpOmtLZo1yAJVQyklTblFnBMDL9S+X5gT60LbPo4r2dYM8+
-	 Mbnt+zvpslcA+Vbeg0RCezRJi42CsATR3z+j4Qhk1Whs351Vu4p583ko12g3RF7ln4
-	 fYVgaEAoC13+WwgG+I6gZdr5hKOPO1aK2Sl6MJBg6rJ4HuT0lFhopmohklSGQO3bQq
-	 w5S9P5IV9opYUuCgZm8BaOgEsPIO3ictHjPxiPLk8BDTgL0C3EpbUR7E1uQiuZ9BvO
-	 UJqjX8qr4t82gglvcYUpNvhQI3YS5QaMP7vmLtjMv5RwtwzyXP/2/UmZoZ/uEW9I4r
-	 8ZEp9YVWojZ4w==
+	b=f1lbMKz3HG27x4/30T57Fv9C6CteI60bGbV6HdmIEvLyHaHHlmtU1Zqm+ysxvy2V8
+	 +f7QoAPEvPcimKG8msiP0ubKo6d9GZY0gweE+j9UX1GctX6rHf6dxFEWB+Ebo9dn63
+	 5i86Ty2VoyGLMycRBU6pRIoQ9p9Y0EUl1nedtID2ocYawZn0yFQCiBoBEsWmpqyAct
+	 cCwzjCepDYOaYC/YLa7NTHaMQTLtWXERrQ87lDti/n32FPrrd964PX1XB54XtG5Ihi
+	 y0Rrh6PbJrRRc9+SLyMAWFQUMbBb88xkuMw/49FQ3z7W7uNulOM3h7SfCFA1ripXbr
+	 NokEUomjhILCg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bob Song <songxiebing@kylinos.cn>,
+Cc: Andrew Udvare <audvare@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda: Reset response counter when a verb
- times out
-Date: Mon, 21 Dec 2026 12:02:49 -0500
-Message-ID: <20261221171316.1184659-854-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix speaker dropouts on MSI
+ GE66 Raider 11UE
+Date: Mon, 21 Dec 2026 12:02:44 -0500
+Message-ID: <20261221171316.1184659-849-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: YWQRBW4QT2P74RGAVQ7KU6SVLFB4T2TK
-X-Message-ID-Hash: YWQRBW4QT2P74RGAVQ7KU6SVLFB4T2TK
+Message-ID-Hash: ED4RNGZ43QBYQ6CE76N6365P4MZNYJNM
+X-Message-ID-Hash: ED4RNGZ43QBYQ6CE76N6365P4MZNYJNM
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YWQRBW4QT2P74RGAVQ7KU6SVLFB4T2TK/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ED4RNGZ43QBYQ6CE76N6365P4MZNYJNM/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,214 +129,422 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Bob Song <songxiebing@kylinos.cn>
+From: Andrew Udvare <audvare@gmail.com>
 
-[ Upstream commit 51ee6ce2418cb41698f1bfb9fc2f08d0e274c68e ]
+[ Upstream commit e6e5b688f2aa5c899fe6d9d89eaffb4bd8d82e51 ]
 
-On some controllers the HDA link reports a verb timeout and the driver
-falls back to polling mode.  After that, every subsequent verb sent to
-that codec address keeps timing out (roughly one second per verb), while
-the hardware itself looks perfectly healthy: the RIRB write pointer keeps
-advancing, interrupts are still delivered, and verbs that carry no reply
-payload -- notably writes -- still take effect on the codec.
+The speakers on this laptop are driven by a Realtek ALC1316 smart amplifier
+sitting behind the ALC298 processing-coefficient tunnel. Nothing configures
+it, so it runs on its power-up defaults with silence detection enabled: the
+speaker path is muted after roughly 0.2 s of quiet and takes roughly 0.4 s
+to reopen. Anything arriving in that window is lost, so the beginning of
+every sound that follows a pause is cut off. It is most obvious with speech
+synthesis, where the first syllable of each utterance disappears, but it
+affects music equally. Headphones do not pass through the amplifier and are
+never affected.
 
-The reason is that bus->rirb.cmds[addr] is incremented for every verb and
-only decremented in snd_hdac_bus_update_rirb() when a matching RIRB
-response is read, without any rollback for a response that never arrives.
-A controller that cannot fall back to the single-command mode
-(chip->fallback_to_single_cmd == 0, e.g. the ACPI platform, Tegra and CIX
-controllers) returns an error right away and never performs the bus reset
-that would reinitialize CORB/RIRB and clear the counter, so a single lost
-response leaves bus->rirb.cmds[addr] non-zero forever.  Each following
-verb then still gets one response that only brings the count back to the
-stale baseline of 1, and snd_hdac_bus_get_response() keeps timing out even
-though the codec answers normally.
+Measured on the affected machine with generated tones: isolated 150 ms
+bursts spaced one second apart are inaudible, the same bursts spaced 100 ms
+apart are heard, and a continuous tone loses only its first 0.4 s.
 
-Handle it in the core helper snd_hdac_bus_exec_verb_unlocked(): whenever
-get_response() reports an error, reset the pending counter for the codec
-address, so a late response is simply treated as a spurious response and
-the following verbs recover.  Doing it here covers all HD-audio
-controllers instead of relying on each controller's fallback setting.
+Add a fixup that programs the amplifier's initialisation sequence at codec
+init, which turns silence detection off. Writes go through the tunnel with
+coefficient 0x22 selecting the amplifier, 0x23 carrying the 16-bit
+register, 0x24 and 0x25 the value's high and low halves, and 0x26
+committing.
 
-Add a small helper snd_hdac_bus_reset_response_counter() for this.
-
-Signed-off-by: Bob Song <songxiebing@kylinos.cn>
-Link: https://patch.msgid.link/20261010082724.1653199-1-songxiebing@kylinos.cn
+Link: https://github.com/thesofproject/sof/issues/5842
+Signed-off-by: Andrew Udvare <audvare@gmail.com>
+Link: https://patch.msgid.link/20260909193104.26508-1-audvare@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Verdict: backport ALSA: hda: Reset response counter when a verb times
-out (mainline 51ee6ce2418cb) to v7.3.6
+**Backport `e6e5b688f2aa5` to the checked-out Linux v7.3.6 tree.** A
+GE66 Raider owner measured complete loss of short sounds on the built-in
+speakers and later confirmed that this patch fixed the problem on that
+laptop. The local driver supports the ALC298 but lacks the MSI amplifier
+setup. All five hunks apply unchanged, and the patched driver object
+compiles against this checkout. [Original submission](https://patch.msgi
+d.link/20260909193104.26508-1-audvare@gmail.com) · [Owner’s post-fix con
+firmation](https://github.com/thesofproject/sof/issues/10475#issuecommen
+t-5612401024)
 
-**Bug and impact.** Every verb sent through CORB/RIRB increments
-`bus->rirb.cmds[addr]`. The counter only goes down when a matching RIRB
-response arrives, and nothing rolls it back when a response is lost.
-Only the Intel controller sets `fallback_to_single_cmd`, so on every
-other HDA controller (Tegra, ACPI, CIX and the rest) a timeout returns
-`-EIO` with no bus reset. One lost response then leaves the counter
-stuck at 1 or more for good. Every later verb to that codec waits out
-the full 1 second in `snd_hdac_bus_get_response_rirb()`, even though the
-codec answers normally. Audio on that codec stays degraded or unusable
-until reboot. This is a lasting, user-visible failure on real platforms,
-including NVIDIA Tegra.
+### Phase 1 — Commit message
 
-**The fix.** It adds a 3-line helper that zeroes `bus->rirb.cmds[addr]`
-under `reg_lock`, and calls it in the two error paths of
-`snd_hdac_bus_exec_verb_unlocked()`. A response that arrives late is
-then logged as "spurious" by the existing rate-limited message and
-dropped.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action `Fix`. The claimed
+intent is to restore speaker audio lost after quiet intervals on the MSI
+GE66 Raider 11UE. |
+| 1.2 Tags | In order, `Link:` [SOF issue
+5842](https://github.com/thesofproject/sof/issues/5842), `Signed-off-by:
+Andrew Udvare <audvare@gmail.com>`, `Link:` [original submission](https:
+//patch.msgid.link/20260909193104.26508-1-audvare@gmail.com), `Signed-
+off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes:`, `Reported-
+by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
+trailers. |
+| 1.3 Body | The author attributes the dropout to the ALC1316
+amplifier’s default silence detection. After about 0.2 seconds of quiet,
+reopening the speaker path takes about 0.4 seconds. A 150 ms tone was
+inaudible when repeated one second apart and audible when repeated 100
+ms apart. Continuous audio lost its beginning. Headphones played
+normally. The message gives no affected kernel version or crash trace.
+[Original submission](https://patch.msgid.link/20260909193104.26508-1-
+audvare@gmail.com) |
+| 1.4 Hidden fix | The fix is explicit. The timing measurements explain
+why the user loses whole short sounds as well as the first syllable of
+speech. |
 
-**Stable rules check:**
-1. Obviously correct and tested: PASS. Small and easy to read; Takashi
-   Iwai applied it after v1→v3 review, and v3 is the version that went
-   in.
-2. Real bug: PASS. A permanent per-codec timeout after one lost
-   response.
-3. Important: PASS. HDA audio stops working properly, with about 1 s of
-   stall per verb.
-4. Small and contained: PASS. About 25 lines across 3 files in
-   `sound/hda/core`.
-5. No new features or APIs: PASS. The helper is internal (declared in
-   `local.h`, not exported).
-6. Applies to this tree: PASS. It applies cleanly.
+### Phase 2 — Diff
 
-**Risks:**
-- If a response comes back late, right after the next verb is issued,
-  that next verb could read the stale value. This is minor compared with
-  the current state, where the codec is broken until reboot.
-- On Intel, the timeout path already resets the bus or switches to
-  single_cmd mode. Zeroing the counter there just repeats work the reset
-  already does, so it changes nothing.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc269.c`, **50
+insertions, 0 deletions**, five hunks. The patch adds one function,
+`alc298_fixup_alc1316_amp()`, and four entries that register or select
+it. |
+| 2.2 Before and after | **Hunk 1** adds the missing amplifier setup,
+guarded by `HDA_FIXUP_ACT_INIT`. **Hunk 2** allocates its internal fixup
+ID. **Hunk 3** maps that ID to the callback. **Hunk 4** adds automatic
+selection for subsystem ID `1462:12fb`. **Hunk 5** adds
+`alc298-alc1316-amp` to the existing manual `model=` choices. |
+| 2.3 Mechanism | Hardware initialization quirk. The callback selects
+amplifier `0x10` with coefficient `0x22`. For each of 39 register/value
+pairs, it writes the register through `0x23`, zero through `0x24`, the
+low value through `0x25`, and commit word `0xb031` through `0x26`. |
+| 2.4 Quality and risk | The loop is bounded by `ARRAY_SIZE(init_seq)`.
+The driver already uses the same coefficient-write helper for model-
+specific amplifier initialization. The material risk is the hardware-
+specific register sequence. The author says it came from the Windows
+driver and confirms the result on the target machine. Automatic
+selection uses one exact subsystem ID. [Hardware-test confirmation](http
+s://github.com/thesofproject/sof/issues/10475#issuecomment-5612401024) |
 
-### Phase notes
-- **Phase 1:** Subject "ALSA: hda: Reset response counter…" is an
-  implicit fix. Tags: author SoB, Link (v3), maintainer SoB from Takashi
-  Iwai. No Reported-by or Fixes tag. The body explains the mechanism
-  (counter increments with no rollback, no bus reset when fallback is
-  off) and the symptom (about 1 s timeout per verb, permanently). It is
-  a real bug fix.
-- **Phase 2:** In `bus.c`, the error branches of both `get_response()`
-  calls now reset the counter. In `controller.c`, the new helper
-  `snd_hdac_bus_reset_response_counter()` bounds-checks `addr` and takes
-  `reg_lock` with irqs disabled, the same locking that
-  `get_response_rirb` uses. Bug class: state/accounting logic leading to
-  a lasting hang-like failure. Fix quality is good; it is minimal.
-- **Phase 3:** The counter logic dates back to the original hdac core
-  and is present in 7.3.6. No prerequisites: `guard()` locking is
-  already in this tree (39f374ce54ca2). Mainline has no follow-up or
-  revert after 51ee6ce2418cb. The fix is standalone. The author is an
-  occasional contributor; the maintainer applied it.
-- **Phase 4:** `b4 dig -a` shows v1 (2026-10-09), v2 and v3
-  (2026-10-10); the applied commit is v3, the latest. I did not read the
-  full review thread or check the stable list.
-- **Phase 5:** Caller is `codec_exec_verb()` in
-  `sound/hda/common/codec.c:51`, which every HDA codec access goes
-  through. It runs on the normal path (probe, mixer, jack, PM),
-  reachable through ordinary audio use. `rirb.cmds[addr]` is decremented
-  only in `snd_hdac_bus_update_rirb()` and zeroed only in
-  `snd_hdac_bus_init_cmd_io()`, which confirms the commit message's
-  analysis.
-- **Phase 6:** The tree is v7.3.6 and the buggy code is present
-  unchanged (`bus.c:104-133`, `controller.c:243`, `:290-293`). `git
-  apply --check` of the mainline patch: CLEAN. No equivalent fix is
-  already in the tree.
-- **Phase 7:** `sound/hda` is an IMPORTANT subsystem, since HDA audio is
-  on most x86 and many ARM platforms. It is actively maintained.
-- **Phase 8:** Affected: all non-Intel HDA controllers, plus Intel
-  during transient conditions. Trigger: any single lost RIRB response.
-  Severity: HIGH, because audio on that codec stays broken. Benefit is
-  high and risk is low.
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame attributes the adjacent Samsung fixup and
+MSI table entries to `aeeb85f26c3bb`, the Realtek driver split. History
+traces ALC298 support to `506b62c33a744`, present in v3.19 and in this
+checkout. Neither identifies when the GE66 first needed its missing
+setup. The earliest verified symptom is the user’s report on 5.17.7.
+[Original bug report](https://github.com/thesofproject/sof/issues/5842)
+|
+| 3.2 `Fixes:` target | No `Fixes:` trailer to follow. The evidence
+establishes an omitted board configuration. An exact regression commit
+is unknown. |
+| 3.3 Related history | The last 20 local changes to the file include
+speaker fixes for other laptops. A later upstream change,
+`c5acc61d8e486`, extends this quirk to the GE76 by adding another ID.
+The GE66 fix stands alone. |
+| 3.4 Author | Scoped HDA history through the upstream candidate
+returned this patch as Andrew Udvare’s only hit. He is the reporter and
+hardware tester. `MAINTAINERS` lists Takashi Iwai and Jaroslav Kysela
+for sound. Iwai committed the patch. [Local maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The candidate names no prerequisite. The local
+tree has the fixup dispatcher, coefficient-write helper, model table,
+and ALC298 binding it uses. Clean application and compilation confirm
+source compatibility. |
+
+### Phase 4 — Mailing lists and bug reports
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
+`b4 dig -a` found one standalone v1. Iwai called the change non-trivial
+and took it through `for-next`. The seven-message thread contains no
+objection to the GE66 fix or explicit stable nomination. [Original
+thread](https://lore.kernel.org/linux-
+sound/20260909193104.26508-1-audvare@gmail.com/T/) · [Maintainer’s
+reply](https://lore.kernel.org/linux-sound/87y0d9je36.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | `b4 dig -w` listed Udvare, Iwai, Kysela, `linux-
+sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Both sound
+maintainers received the submission. Iwai replied. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/09/09/2590) |
+| 4.3 User evidence | One GE66 owner reported repeatable clipped speech
+in 2022, confirmed normal headphone playback, and reported persistence
+in 2025. In September 2026 the same owner explicitly confirmed that the
+submitted patch fixed the laptop. This provides evidence of both the
+fault and the repair. [Bug
+report](https://github.com/thesofproject/sof/issues/5842) · [Post-fix re
+sult](https://github.com/thesofproject/sof/issues/10475#issuecomment-
+5612401024) |
+| 4.4 Related work | Benjamin Pryor independently built and tested the
+same callback on a GE76 after substituting that machine’s ID,
+`1462:1305`. Iwai’s later questions in the thread concerned submission
+of that extra ID. It is outside this candidate and provides
+corroboration on related hardware. [GE76 test](https://github.com/thesof
+project/sof/issues/10475#issuecomment-6381547704) |
+| 4.5 Stable discussion | Stable-archive searches for `GE66` and
+`ALC1316` returned no matches. I found no stable-specific technical
+objection or nomination in the sources checked. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `alc298_fixup_alc1316_amp()` is the sole new function.
+All four remaining hunks are registration data. |
+| 5.2 Callers | `alc269_probe()` selects the fixup through
+`snd_hda_pick_fixup()`. `alc_init()` requests `HDA_FIXUP_ACT_INIT`.
+`snd_hda_apply_fixup()` reaches `__snd_hda_apply_fixup()`, whose
+`HDA_FIXUP_FUNC` case invokes the callback. [Probe and
+selection](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458)
+· [Codec init](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:782) ·
+[Dispatcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:783) |
+| 5.3 Callees | `alc_write_coef_idx()` targets codec node `0x20`. Its
+implementation takes the existing coefficient mutex for each index/value
+write and issues the HDA set-index and set-processing-coefficient verbs.
+[Helper definition](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.h:144) · [Write
+implementation](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:28) |
+| 5.4 Reachability | Codec setup calls `snd_hda_codec_build_controls()`
+→ `snd_hda_codec_init()` → `alc_init()`. `alc269_resume()` also calls
+`snd_hda_codec_init()`, so the selected sequence is reapplied on that
+path. Ordinary user playback exposes the audible fault. The new loop
+executes at codec initialization. [Initial setup](/home/sasha/linux-
+cve/sound/hda/common/codec.c:3097) · [Resume](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:1001) |
+| 5.5 Similar patterns | The adjacent `alc298_fixup_samsung_amp()` also
+selects an amplifier and writes a model-specific sequence at
+`HDA_FIXUP_ACT_INIT`. Its addresses and commit word differ. It
+establishes the driver pattern and cannot supply the missing GE66 setup.
+[Samsung fixup](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:1838) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138e`. The driver binds codec ID `0x10ec0298`. Its local MSI
+table entries cover `b120` and `b171`; a search of `HEAD:sound` found no
+GE66, `1462:12fb`, or ALC1316 setup. [Codec binding](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9558) · [Local MSI
+entries](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8170) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted all five hunks with both standard context and the
+supplied 20-line context. I applied the patch to a temporary copy of the
+v7.3.6 file, compiled `alc269.o` against this checkout, and verified the
+new callback in the object. |
+| 6.3 Equivalent fixes | Searches of local sound code and path-limited
+history found no alternate GE66 fix. Recent changes to the same tables
+did not conflict. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects built-in
+speaker playback for one automatically matched laptop in the ALSA
+Realtek HDA codec driver. |
+| 7.2 Activity | The Realtek directory is active. Its 20 most recent
+local commits include speaker, microphone, and mute-LED corrections,
+with multiple changes dated November 23, 2026. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the GE66 Raider 11UE with matching subsystem
+ID and the ALC269-family codec driver enabled. The checkout’s current
+build configuration disables the Realtek driver, but v7.3.6 supports it
+through `CONFIG_SND_HDA_CODEC_ALC269`. [Local
+Kconfig](/home/sasha/linux-cve/sound/hda/codecs/realtek/Kconfig:45) |
+| 8.2 Trigger | Ordinary playback through the built-in speakers after a
+quiet interval. A user with playback access can encounter it through
+browser speech synthesis or music. The reporter reproduced it
+consistently. [Playback
+report](https://github.com/thesofproject/sof/issues/5842) |
+| 8.3 Severity | **MEDIUM** functional failure. Entire short sounds can
+disappear, making spoken output unintelligible. The report establishes
+an audible failure without a kernel crash or data-corruption symptom. |
+| 8.4 Trade-off | **High benefit on the affected hardware, low overall
+regression risk.** The exact match limits automatic exposure. The
+owner’s successful test addresses the main uncertainty about the
+register values. A runtime test on v7.3.6 covering suspend/resume
+remains unverified. |
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The evidence for backporting is a longstanding user-
+visible failure, measured loss of whole sounds, a successful on-device
+test, exact hardware matching, and a clean local apply and compile. The
+evidence for caution is the length and hardware-specific nature of the
+register sequence, which the maintainer also treated as non-trivial. The
+exact first affected kernel and the result of a hardware resume test on
+v7.3.6 remain unknown.
+
+**9.2 Record:** The checkout’s stable rules explicitly recognize
+hardware quirks that fix real user problems. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | The match, lifecycle, and
+write sequence are verifiable in code. The owner confirmed the repair on
+the target laptop. |
+| 2. Real user-affecting bug | PASS | The reporter documented clipped
+speech and measured missing short tones. |
+| 3. Important issue | PASS | Repeated loss of audible content is a
+functional hardware defect covered by the quirk criterion. |
+| 4. Small and contained | PASS | One driver file, 50 insertions, 80
+hunk-body lines with standard context. |
+| 5. No new feature or API | PASS | The new name selects a quirk through
+the existing `model=` mechanism. The patch adds no module parameter or
+userspace API. |
+| 6. Applies to the local tree | PASS | All five hunks apply unchanged
+and the patched object compiles. |
+
+**9.3 Record:** The applicable exception is a board-specific audio
+amplifier initialization quirk for an existing driver.
+
+**9.4 Record:** The exact-model hardware result and local compatibility
+checks justify backporting the commit unchanged to v7.3.6.
 
 ### Verification
-- [Phase 6] `git describe HEAD` gave v7.3.6. Read `bus.c:100-133` and
-  `controller.c:225-360`; the code is unchanged from the patch's
-  preimage.
-- [Phase 2/5] `grep fallback_to_single_cmd` finds it set only in
-  `sound/hda/controllers/intel.c:1826`. `azx_rirb_get_response()`
-  returns `-EIO` with no reset when it is 0 (`common/controller.c:805`).
-- [Phase 5] Caller confirmed: `sound/hda/common/codec.c:51`.
-- [Phase 3] `git log origin/master` in `~/linux`: commit 51ee6ce2418cb
-  is upstream, with no later fix or revert touching these files.
-- [Phase 4] `b4 dig -a`: v1, v2 and v3 exist; the applied version is v3.
-- [Phase 6] `git apply --check` of the upstream patch on 7.3.6: clean.
-- UNVERIFIED: I did not read the reviewer comments on v1/v2, how often
-  responses are lost on non-Intel hardware in practice, or the stable
-  list history.
+
+- **Phase 1.** Matched the subject in path-limited Git history. `git
+  show -s` verified the upstream hash, author, committer, complete body,
+  and four trailers.
+- **Phase 2.** `git show --numstat` and the five-hunk diff verified the
+  file, line count, callback, tables, and selector. Counting the
+  register pairs returned 39.
+- **Phase 3.** Bounded `git blame`, path-limited `git log`, `git show`,
+  and `git merge-base --is-ancestor` verified the driver split, ALC298
+  support history, local ancestry, author history, and upstream
+  presence. Inspection of `c5acc61d8e486` verified that the GE76 change
+  only extends the ID table.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read all seven archived messages and the two SOF issue discussions.
+  Direct Lore HTML access failed, but the thread mbox succeeded. The
+  stable archive’s mbox searches returned no results. The original
+  `alsa-info` attachments timed out or returned HTTP 504, so I did not
+  independently extract the subsystem ID from those attachments.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced probe, model and subsystem-ID matching, init,
+  resume, fixup dispatch, coefficient writes, and the neighboring
+  Samsung implementation.
+- **Phase 6.** `git describe HEAD`, the Makefile, and the release commit
+  independently identified v7.3.6. `git grep` and scoped history checked
+  for an equivalent fix. Both patch-context checks passed. The temporary
+  Kbuild object compiled and `nm` found `alc298_fixup_alc1316_amp`. The
+  tracked driver file matched `HEAD`.
+- **Phase 7.** Read `MAINTAINERS`, the codec Kconfig and Makefile, and
+  the last 20 Realtek directory commits to verify ownership,
+  configuration, and activity.
+- **Phase 8.** Cross-checked the reported speaker/headphone difference,
+  tone timings, exact-target result, and separate GE76 result against
+  the submission and issue comments. Severity and risk are judgments
+  based on those observations and the match scope.
+- **Phase 9.** Checked the six requested criteria against the local
+  stable rules. Local testing covered the patched object. Full-kernel
+  boot, playback, and suspend/resume on physical GE66 hardware were not
+  independently tested in this review.
 
 **YES**
 
- sound/hda/core/bus.c        |  6 +++++-
- sound/hda/core/controller.c | 19 +++++++++++++++++++
- sound/hda/core/local.h      |  2 ++
- 3 files changed, 26 insertions(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c | 50 +++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
 
-diff --git a/sound/hda/core/bus.c b/sound/hda/core/bus.c
-index 5ccfa0b6c7ca9..1c570b4c1588e 100644
---- a/sound/hda/core/bus.c
-+++ b/sound/hda/core/bus.c
-@@ -121,11 +121,15 @@ int snd_hdac_bus_exec_verb_unlocked(struct hdac_bus *bus, unsigned int addr,
- 			break;
- 		/* process pending verbs */
- 		err = bus->ops->get_response(bus, addr, &tmp);
--		if (err)
-+		if (err) {
-+			snd_hdac_bus_reset_response_counter(bus, addr);
- 			break;
-+		}
- 	}
- 	if (!err && res) {
- 		err = bus->ops->get_response(bus, addr, res);
-+		if (err)
-+			snd_hdac_bus_reset_response_counter(bus, addr);
- 		trace_hda_get_response(bus, addr, *res);
- 	}
- 	return err;
-diff --git a/sound/hda/core/controller.c b/sound/hda/core/controller.c
-index b37ae60621581..cd236a54d8591 100644
---- a/sound/hda/core/controller.c
-+++ b/sound/hda/core/controller.c
-@@ -396,6 +396,25 @@ int snd_hdac_bus_get_response(struct hdac_bus *bus, unsigned int addr,
- }
- EXPORT_SYMBOL_GPL(snd_hdac_bus_get_response);
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 6cf053bd99383..e3e6f1ec3cd15 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -1848,6 +1848,48 @@ struct alc298_samsung_amp_desc {
+ 	unsigned short init_seq[2][2];
+ };
  
-+/**
-+ * snd_hdac_bus_reset_response_counter - reset the pending response count
-+ * @bus: HD-audio core bus
-+ * @addr: codec address
++/*
++ * The MSI GE66 Raider 11UE drives its speakers through a Realtek ALC1316 smart
++ * amplifier, reached over the ALC298 coefficient tunnel. Left unconfigured the
++ * amplifier's silence detection mutes the speaker path after about 0.2 s of
++ * quiet and takes about 0.4 s to reopen, so the start of every sound that
++ * follows a pause is lost. Headphones do not pass through the amplifier and are
++ * unaffected.
 + *
-+ * Drop the number of commands that are still waiting for a response from
-+ * the given codec address.  This is called when a verb is known to be dead,
-+ * e.g. after a response timeout, so that a lost response won't leave the
-+ * counter non-zero forever and block all later verbs to the same codec.
++ * Tunnel layout for ALC286/ALC298: coefficient 0x22 selects the amplifier, 0x23
++ * carries the 16-bit register, 0x24 and 0x25 the value's high and low halves,
++ * and 0x26 commits. Bit 4 of the commit word is a self-clearing go bit.
 + */
-+void snd_hdac_bus_reset_response_counter(struct hdac_bus *bus, unsigned int addr)
++static void alc298_fixup_alc1316_amp(struct hda_codec *codec,
++				     const struct hda_fixup *fix, int action)
 +{
-+	if (addr >= HDA_MAX_CODECS)
++	static const unsigned short init_seq[][2] = {
++		{ 0x0000, 0x01 }, { 0xc001, 0x14 }, { 0xc003, 0x00 }, { 0xc004, 0x11 },
++		{ 0xc005, 0x00 }, { 0xc006, 0x00 }, { 0xc007, 0x11 }, { 0xc008, 0x11 },
++		{ 0xc009, 0x00 }, { 0xc730, 0x06 }, { 0xc612, 0x16 }, { 0xc00f, 0xf7 },
++		{ 0xc00a, 0xd8 }, { 0xc00b, 0xb7 }, { 0xc60b, 0xff }, { 0xc60c, 0x37 },
++		{ 0xc605, 0xf0 }, { 0xc020, 0x00 }, { 0xc022, 0xd6 }, { 0xc023, 0x00 },
++		{ 0xc025, 0xd6 }, { 0xc602, 0x07 }, { 0xc603, 0x07 }, { 0xd101, 0x00 },
++		{ 0xc093, 0x80 }, { 0xc090, 0x87 }, { 0xc091, 0x11 }, { 0xc614, 0x20 },
++		{ 0xc615, 0x0a }, { 0xc616, 0x02 }, { 0xc617, 0x00 }, { 0xc050, 0x80 },
++		{ 0xc051, 0x7f }, { 0xc052, 0x00 }, { 0xc053, 0x70 }, { 0xc054, 0x00 },
++		{ 0xc0a2, 0x01 }, { 0xc09d, 0x80 }, { 0xc09c, 0x71 }
++	};
++	int i;
++
++	if (action != HDA_FIXUP_ACT_INIT)
 +		return;
 +
-+	guard(spinlock_irq)(&bus->reg_lock);
-+	bus->rirb.cmds[addr] = 0;
++	alc_write_coef_idx(codec, 0x22, 0x0010);
++
++	for (i = 0; i < ARRAY_SIZE(init_seq); i++) {
++		alc_write_coef_idx(codec, 0x23, init_seq[i][0]);
++		alc_write_coef_idx(codec, 0x24, 0x0000);
++		alc_write_coef_idx(codec, 0x25, init_seq[i][1]);
++		alc_write_coef_idx(codec, 0x26, 0xb031);
++	}
 +}
 +
- #define HDAC_MAX_CAPS 10
- /**
-  * snd_hdac_bus_parse_capabilities - parse capability structure
-diff --git a/sound/hda/core/local.h b/sound/hda/core/local.h
-index 5f03b203c4163..b9e58395decb0 100644
---- a/sound/hda/core/local.h
-+++ b/sound/hda/core/local.h
-@@ -16,6 +16,8 @@ int snd_hdac_bus_add_device(struct hdac_bus *bus, struct hdac_device *codec);
- void snd_hdac_bus_remove_device(struct hdac_bus *bus,
- 				struct hdac_device *codec);
- void snd_hdac_bus_queue_event(struct hdac_bus *bus, u32 res, u32 res_ex);
-+void snd_hdac_bus_reset_response_counter(struct hdac_bus *bus,
-+					 unsigned int addr);
- int snd_hdac_bus_exec_verb(struct hdac_bus *bus, unsigned int addr,
- 			   unsigned int cmd, unsigned int *res);
- 
+ static void alc298_fixup_samsung_amp(struct hda_codec *codec,
+ 				     const struct hda_fixup *fix, int action)
+ {
+@@ -4298,6 +4340,7 @@ enum {
+ 	ALC236_FIXUP_HP_15_FD0XXX,
+ 	ALC236_FIXUP_LENOVO_INV_DMIC,
+ 	ALC298_FIXUP_SAMSUNG_AMP,
++	ALC298_FIXUP_MSI_GE66_ALC1316_AMP,
+ 	ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS,
+ 	ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS,
+ 	ALC298_FIXUP_LG_GRAM_STYLE_14,
+@@ -6177,6 +6220,10 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc295_fixup_hp_pavilion_mute_led_1b,
+ 	},
++	[ALC298_FIXUP_MSI_GE66_ALC1316_AMP] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc298_fixup_alc1316_amp,
++	},
+ 	[ALC298_FIXUP_SAMSUNG_AMP] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_samsung_amp,
+@@ -8170,6 +8217,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x144d, 0xc1cc, "Samsung Galaxy Book3 Ultra (NT960XFH)", ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS),
+ 	SND_PCI_QUIRK(0x1458, 0x900e, "Gigabyte G5 KF5 (2023)", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1458, 0xfa53, "Gigabyte BXBT-2807", ALC283_FIXUP_HEADSET_MIC),
++	SND_PCI_QUIRK(0x1462, 0x12fb, "MSI GE66 Raider 11UE",
++		      ALC298_FIXUP_MSI_GE66_ALC1316_AMP),
+ 	SND_PCI_QUIRK(0x1462, 0xb120, "MSI Cubi MS-B120", ALC283_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1462, 0xb171, "Cubi N 8GL (MS-B171)", ALC283_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x152d, 0x1082, "Quanta NL3", ALC269_FIXUP_LIFEBOOK),
+@@ -8765,6 +8814,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+ 	{.id = ALC298_FIXUP_HUAWEI_MBX_STEREO, .name = "huawei-mbx-stereo"},
+ 	{.id = ALC256_FIXUP_MEDION_HEADSET_NO_PRESENCE, .name = "alc256-medion-headset"},
+ 	{.id = ALC298_FIXUP_SAMSUNG_AMP, .name = "alc298-samsung-amp"},
++	{.id = ALC298_FIXUP_MSI_GE66_ALC1316_AMP, .name = "alc298-alc1316-amp"},
+ 	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS, .name = "alc298-samsung-amp-v2-2-amps"},
+ 	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS, .name = "alc298-samsung-amp-v2-4-amps"},
+ 	{.id = ALC256_FIXUP_SAMSUNG_HEADPHONE_VERY_QUIET, .name = "alc256-samsung-headphone"},
 -- 
 2.53.0
 
