@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE3660AFAFC
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4621D607104F
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=e7AHApKP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lA/6osnf
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=KSpihjxU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h407QMNt
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 091B06027F;
-	Mon, 21 Dec 2026 18:36:19 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 091B06027F
+	by alsa0.perex.cz (Postfix) with ESMTPS id 259D16035A;
+	Mon, 21 Dec 2026 18:36:40 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 259D16035A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874589;
-	bh=WF8uSxQuH6tMveYxOZbwkj/S2hsCi9PuDE/3ViEJByI=;
+	s=default; t=1797874610;
+	bh=jst5gOkprI8c1ia299XZVWnVzfpsjr72dtomGB9xyRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=e7AHApKP/NW1FHdIY3JGzwbWjXDR3gQpNk+kXrnDyPCKVvzWJQrhZvDnvAmsg0chJ
-	 8jOiV0U8Lqqbev0+y5slFN7fCOsdwbcwrUh5qU2tV6ZkA3WhmLMarJaJmuRG0kmj7/
-	 PEipaPqfyZIcyS/MEQHfBPOJNY+CbKtLBqENZ7h0=
+	b=KSpihjxUgiD48poIw2NDoNU8fyApzX/bDe1g2YCkz1/DweXUU8cLFNB8xDpBB6cLY
+	 hgeUqnoBIrri8n57uA1kM4XtTpzRqy5YGNcTSMt+aKSkZcpLCs9OrwZyWqs8+1H5Bb
+	 WRBT+lB1z/LWjXF8JjVp8bWyD+0kKbYihxsRHR08=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7D79BF80800; Mon, 21 Dec 2026 18:29:37 +0100 (CET)
+	id 44592F80807; Mon, 21 Dec 2026 18:29:49 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4E79AF80800;
-	Mon, 21 Dec 2026 18:29:37 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 17B4CF806BC;
+	Mon, 21 Dec 2026 18:29:49 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B0AAFF80656; Mon, 21 Dec 2026 18:29:32 +0100 (CET)
+	id AD601F80674; Mon, 21 Dec 2026 18:29:43 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,76 +39,86 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874169;
-	b=J0cePToP4O1YPuDJy8PrVeqD0ei0THW6FHPLn5QTcS5RRnqJhU+dcDa3r3hy6YP7r7+g
-	 Lo1vmz2ouMtYHD4i+2AiI4thNV11N0CME/d+HS4n0BqWzWYUaSerEX3A9gKxvni4NRW1n
-	 8kdTU02H5DCZZch0bDRNYf1zpX0QglSjx0htpVthCLFhkZSqtM8ygXoYcUpmCMGnHFDsd
-	 tB4ZJmi15gOhKz7x9VaSOsrBiUXx+yZ8Qj71WF2d2EfSeTsPbMXK0vQRFHSb8bRP2AUda
-	 jH7WXhmilPi7cbf+3Fc43BplpWhF6MNxrgo2T2UIZU0c7hT/TJrIJaOwnwbMr9h1Bcg==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874179;
+	b=ppG1qgPt4joynf/LLJFW5rtBR9J9oAB8pKm4AtoflJY9T+BhvdtFBOAdt0OsVuMPugTa
+	 hTYHbRmRMPUibdOmXka1qrNLDsgi+jbGkwsJmn4FBTjmsbUaqBpV+NgRZr07zX29uc1SE
+	 /7fX/QdgwcssKkNa3pAfBoQRG9aAcwB/9UIqctpBzFh6cswN9Ig8EE5nlnw0L50JreKjj
+	 cIUewhwSWXENjYCa0UkKw41dig+lLp36GRgCBytIS6zUudR7gLSzgqR85G0YB4smd2+I6
+	 xk0juC5WeDY9Bez/WFHV5NCypN8PIWLwefiKOh7/mxcf6wWnZOi/8YLv/CvMdrHLHeQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874169;
+	c=relaxed/simple; t=1797874179;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=WF8uSxQuH6tMveYxOZbwkj/S2hsCi9PuDE/3ViEJByI=;
-	b=BdeDWgO2cJi2Tf421fYlQub0PS8u18RmeYhG8yxvjtjG0CfVbnpmFuIVvGS/xOAj1oCV
-	 lDKxK4AOBkF4MA0Od1ByYSpN43N+sQzNRRVcOYFWstlxaBG4Fbji/K8PCiXNuHr8cp7lO
-	 FOXEa+ERbpOlhfpbrB2IYGGU9JWhF2QBJVPPnTmfp3Z0xkVFFiEo/DhPzVXyI5wsr7WUU
-	 eoMlR3Zi/HDOiabRpCD5iIna8+DskKFZ9N2LnV70wJxR69d3nwTWIUlnrLK6vpXbW1zUt
-	 Sfu/9Zz7+XaQg33UqHV7P8rwpGw+4vD0zviijZESFXvQBhUtzOdJtzUGhBChxU1jUZQ==
+	bh=jst5gOkprI8c1ia299XZVWnVzfpsjr72dtomGB9xyRc=;
+	b=RCTBtxnFN01frDRrmf9CAOOzXajN4er8pc/lv8bEbAHCUzh3OyQo6k0ZNM+aC6Q4Ep14
+	 /pEvMAJ9q9rQup++xgq8PzcXL7LBRIh/BFXmnvnUKUXQMjptQg6y5NtMIYmmX6qMY70AW
+	 n70aymmVhIwSf5mlU1UiQJnUfCP2F9dcOEcj80Yhy1fYeE9CSFL62das/I0F3S3ob5j+Y
+	 UogHKUjIlLnOa1rziZcYn85UxyNtmN32E7ZCUjWMMFkX+jdYKsOlrOgs1ZnGzaagvDwGa
+	 Yvs11BOvoEwI+zzPihPKbxarb/D3+SQbrJGKELwGFLnA9g5cTEyjA2aGp+tZYAMPbjA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="lA/6osnf";
+ header.s=k20260515 header.b=h407QMNt;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 8DEE4F8068E
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:29:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8DEE4F8068E
+	by alsa1.perex.cz (Postfix) with ESMTPS id 1300EF80656;
+	Mon, 21 Dec 2026 18:29:37 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1300EF80656
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=lA/6osnf
+ header.s=k20260515 header.b=h407QMNt
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5B5C941AEA;
-	Mon, 21 Dec 2026 17:29:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469A11F000E7;
-	Mon, 21 Dec 2026 17:29:26 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AA41743418;
+	Mon, 21 Dec 2026 17:29:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2C01F000D9;
+	Mon, 21 Dec 2026 17:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874167;
-	bh=UjqH9Ouf9EkmJrHOAF5Oxe5QI4hN9EEon1aMVtJvXPU=;
+	s=k20260515; t=1797874175;
+	bh=tKKFn21k1R9kPg8BP0epKFsA0sBesU3A44vC4N7NcdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lA/6osnfJnixIPxeUXXdLZZRSCzfE08O+XsjfMWbXeBirhQcShwPEK9+fVAr1s2IW
-	 SuAfSm24hnPy+QgqByqiPEOIFLVQKrjsght7B1fUGNvJ/WbsvISK33u7+pJXweVBvD
-	 /ZDTDuW5lfoz5bpE1Nb3beprR3InTjj3UGi2kzrY/6Q6Jkdeg9sF1S8nYzW2y3czFO
-	 pP+lEAwG6mX32MVOsK6cV0/WiHc4E+k2TtvNuT0uDg2sKA/RToxgFxK/zel5LdEFKD
-	 8oI78MLi/ydILnVZJUAUXcC11U9f7FVrPzYJQPgJmJqcbjGrUVrI9+6CdC6lHZNpLP
-	 Lfl58XEeoVlew==
+	b=h407QMNtDIyTTvhOg9KEZB0tDarbgtVDPrSwjzRqKG2EMojlTYTu7M2DxrJPNCnb7
+	 PBe0Oo9c1UV1gqKWAD8F05fsn7T2J7W4XDiHHMU/orFCvDPcJKLqdUza0RD0FRhQU5
+	 xC0BuLXFYw9HBo/SwwFU6yBdSr7URYSJoiLD2Ftr6vauSzdYwIZlxNW3JCGxF6dssh
+	 a/KmCFHlkTvMDe3u8fJRD980Re4RMP4v7V+SEXh4IeudHvS/1Hhjn0w0Beil5eyKGh
+	 sgdYip/E/q1Igy/HrmOZkqOxzpstlbvI9exusi5GLMtovWtUTjp0tqI3RrsoCxM5kE
+	 5WU33APv8Webw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: wangdicheng <wangdicheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefanghetu9@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	shawnguo@kernel.org,
+	sound-open-firmware@alsa-project.org,
 	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Limit Line In boost and ADC
- gain on DECENTA MATX03
-Date: Mon, 21 Dec 2026 11:57:10 -0500
-Message-ID: <20261221171316.1184659-515-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: SOF: imx8: check imx_sc_pm_cpu_start()
+ return value
+Date: Mon, 21 Dec 2026 11:57:15 -0500
+Message-ID: <20261221171316.1184659-520-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: B6ZOCT2S7UQ26DRHLHVTTKXKOA36VXIM
-X-Message-ID-Hash: B6ZOCT2S7UQ26DRHLHVTTKXKOA36VXIM
+Message-ID-Hash: WQ3YDTY5WL2SX65I4LMKG2GVM5WKWAFM
+X-Message-ID-Hash: WQ3YDTY5WL2SX65I4LMKG2GVM5WKWAFM
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +130,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/B6ZOCT2S7UQ26DRHLHVTTKXKOA36VXIM/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WQ3YDTY5WL2SX65I4LMKG2GVM5WKWAFM/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,350 +138,386 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: wangdicheng <wangdicheng@kylinos.cn>
+From: Ștefan Ghețu <stefanghetu9@gmail.com>
 
-[ Upstream commit 159294c01a0d7761a0530ede29b2c069251cf33e ]
+[ Upstream commit 88be49b2f8482a438068243e36b50debc56c4d4a ]
 
-The DECENTA MATX03 (ALC897, SSID 1e0b:1297) exposes a high gain
-range on both the Line In pin boost and the ADC input amp. Pin 0x1a
-reports nsteps=0x03 with stepsize=0x27, that is 0, 9.75, 19.5 and
-29.25 dB. ADC 0x08 reports nsteps=0x3f with stepsize=0x02, that is
-0 to 31.5 dB in 0.5 dB steps, and defaults to 0x3f (maximum). The
-combined 60.75 dB analogue cascade overloads the front-end when the
-source level is high, producing audible noise during Line In
-monitoring.
+imx8_run(), imx8x_run() and imx8_shutdown() check the return value of
+every imx_sc_misc_set_control() call but ignore the one from
+imx_sc_pm_cpu_start(), which propagates errors from imx_scu_call_rpc()
+and can fail with -ETIMEDOUT, -EINVAL or -EPERM.
 
-Add a new fixup alc897_fixup_limit_linein_boost that overrides the
-amp capabilities of pin 0x1a to nsteps=1 (max ~11.75 dB) and ADC
-0x08 to nsteps=1 (max ~0.5 dB). The total gain drops from 60.75 dB
-to ~12.25 dB, eliminating the clipping.
+Reporting success after a failed start leaves the caller loading
+firmware onto a core that is not running, and a failed shutdown is
+similarly hidden from imx_chip_core_shutdown() callers, which do act on
+the return value.
 
-Signed-off-by: wangdicheng <wangdicheng@kylinos.cn>
-Link: https://patch.msgid.link/20261015021210.106392-1-wangdich9700@163.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Propagate the error, matching imx95_core_shutdown() in imx9.c.
+
+Signed-off-by: Ștefan Ghețu <stefanghetu9@gmail.com>
+Link: https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ALSA: hda/realtek: Limit Line In boost and ADC gain on DECENTA MATX03:
-backport analysis for v7.3.6
-
-**Upstream commit:** 159294c01a0d7. **Local tree:** v7.3.6.
+The ignored `imx_sc_pm_cpu_start()` result is a real bug in this 7.3.6
+tree. On i.MX8 and i.MX8X, a failed DSP stall is reported as success, so
+suspend continues and the stall that protects the firmware image is
+skipped.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1, subject.** Record: [ALSA: hda/realtek] [verb "Limit"] It
-caps excessive analogue gain on one board's Line In path. "Limit" here
-means a hardware workaround, not a feature.
+**Step 1.1.** Record: [ASoC: SOF: imx8] [check] [propagate
+`imx_sc_pm_cpu_start()` failures from `imx8_run()`, `imx8x_run()`, and
+`imx8_shutdown()`].
 
-**Step 1.2, tags.** Record:
-- Signed-off-by: wangdicheng (Kylin, the author)
-- Signed-off-by: Takashi Iwai, the HDA/ALSA maintainer
-- Link: patch.msgid.link/20261015021210.106392-1-wangdich9700@163.com
-- No Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable. The
-  missing Fixes: and Cc: tags are expected.
+**Step 1.2.** Record: Tags present are `Signed-off-by: Ștefan Ghețu
+<stefanghetu9@gmail.com>`, `Link: https://patch.msgid.link/2026090217551
+7.209406-1-stefanghetu9@gmail.com`, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. There is no `Fixes:`, `Reported-by:`, `Tested-
+by:`, `Reviewed-by:`, `Acked-by:`, or `Cc: stable`. Upstream object
+`88be49b2f848` matches that message. Absence of a stable tag is expected
+for this review.
 
-**Step 1.3, body.** Record: On the DECENTA MATX03 (ALC897, SSID
-1e0b:1297):
-- Line In pin 0x1a has 3 boost steps.
-- ADC 0x08 has 0x3f gain steps and defaults to the maximum.
-- The stacked gain is about 60 dB. It overloads the analogue front end
-  and causes audible noise or clipping during Line In monitoring.
+**Step 1.3.** Record: The three helpers already check every
+`imx_sc_misc_set_control()` call and ignore `imx_sc_pm_cpu_start()`,
+which returns errors from `imx_scu_call_rpc()`. The stated failures are
+`-ETIMEDOUT`, `-EINVAL`, and `-EPERM`. A failed start is reported as
+success; a failed shutdown is hidden from `imx_chip_core_shutdown()`
+callers that already use the return value. The patch propagates the
+error, as `imx95_core_shutdown()` does. No stack trace, reproducer, or
+version range is given.
 
-Failure mode: corrupted or noisy audio capture on one machine. No kernel
-versions are mentioned.
+The `-EPERM` claim does not match this tree. `imx_sc_to_linux_errno()`
+maps `IMX_SC_ERR_NOACCESS` and `IMX_SC_ERR_LOCKED` to `-EACCES`.
+Verified failures are `-ETIMEDOUT` (RPC wait), `-EINVAL` (bad arguments
+or SCU version/config/parm), and the rest of that map (`-EACCES`,
+`-EIO`, `-EBUSY`, and others).
 
-**Step 1.4, hidden fix?** Record: This is an explicit hardware
-workaround (a quirk), not a disguised fix. It fixes a real audio defect
-on shipping hardware.
+The “loading firmware onto a core that is not running” sentence does not
+match this tree’s order. `sof_probe_continue()` and
+`snd_sof_boot_dsp_firmware()` call `snd_sof_load_firmware()` before
+`snd_sof_run_firmware()`.
+
+**Step 1.4.** Record: This is an explicit error-propagation fix, not a
+cleanup disguised as one.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1, inventory.** Record: One file,
-`sound/hda/codecs/realtek/alc662.c`, +24/-0 lines.
-- New function `alc897_fixup_limit_linein_boost()`
-- New enum value `ALC897_FIXUP_LIMIT_LINEIN_BOOST`
-- New entry in the `alc662_fixups[]` table
-- One `SND_PCI_QUIRK(0x1e0b, 0x1297, ...)` line
+**Step 2.1.** Record: `sound/soc/sof/imx/imx8.c`, +19/−6. Functions
+modified: `imx8_shutdown()`, `imx8x_run()`, `imx8_run()`. Single-file,
+three identical checks. `imx8m_run()` and `imx8ulp_run()` are untouched;
+they do not call this API.
 
-Scope: a single-file, single-board quirk.
+**Step 2.2.** Record:
+- `imx8_shutdown()`: called `imx_sc_pm_cpu_start(..., false, ...)` and
+  always returned 0. Now returns the negative error after
+  `dev_err("Error stalling DSP core %d")`.
+- `imx8x_run()` and `imx8_run()`: same change on the `enable=true` call,
+  message `"Error starting DSP %d"`. Success still returns 0.
 
-**Step 2.2, flow.** Record: Before the patch, the board used the default
-auto-parsed amp capabilities, so the full boost and ADC ranges were
-exposed. After it, at `HDA_FIXUP_ACT_PROBE` and only when the PCI SSID
-matches 1e0b:1297:
-- `snd_hda_override_amp_caps()` limits pin 0x1a input to 2 steps.
-- It limits ADC 0x08 input to 2 steps.
+**Step 2.3.** Record: [logic / ignored-error] The SCU start/stall result
+was discarded. Callers that already branch on `< 0` never saw a stall or
+start failure. The new checks match the `imx_sc_misc_set_control()`
+checks in the same functions. `imx_sc_pm_cpu_start()` returns
+`imx_scu_call_rpc()`, which returns 0 or a negative errno, so `ret < 0`
+is the right test.
 
-Every other machine takes exactly the same path as before.
-
-**Step 2.3, mechanism.** Record: Category (h), a hardware workaround in
-a quirk table. It overrides amp capabilities to cap gain.
-
-**Step 2.4, quality.** Record: The change is simple and confined to one
-SSID. Three points are worth noting:
-- **Pin step size.** The pin override uses step size 0x2f, while the
-  hardware reports 0x27. The kernel's dB reporting computes
-  `(step+1)*0.25 dB` (`get_ctl_amp_tlv()`,
-  `sound/hda/common/codec.c:1566-1567`). ALSA will therefore report
-  about 12 dB for boost step 1, while the hardware actually applies
-  about 10 dB. This only affects the reported dB value.
-- **ADC override differs from v1.** v2 hard-codes ofs=0 and mute=0 on
-  ADC 0x08. v1 kept the original offset and mute bit and changed only
-  nsteps. Dropping the mute capability makes `parse_capvol_in_path()`
-  (`generic.c:3516`) look further along the path for a mute amp, so the
-  "Capture Switch" may move to another widget or disappear on this
-  board.
-- **Testing.** v1 carried a "Tested on the affected machine" paragraph;
-  v2 dropped it.
-
-All of these effects are limited to this one board.
+**Step 2.4.** Record: Obviously correct and limited to the failure path.
+No new lock, API, or structure change. Regression risk is low: the
+success path is unchanged; system suspend now fails instead of
+continuing after a failed stall.
 
 ## Phase 3: Git history
 
-**Step 3.1, blame.** Record: The surrounding code (the ALC897 fixups and
-the quirk table) is in v7.3. The file was created by aeeb85f26c3bb
-("ALSA: hda: Split Realtek HD-audio codec driver"). This is a missing
-quirk rather than a regression.
+**Step 3.1.** Record: `imx8_run()` / `imx8x_run()` ignoring the return
+value come from `acfa52027bb64b` (2020-02-11, i.MX8QM ops) and
+`202acc565a1f05` (2019-08-22, original i.MX8 SOF support), with the call
+updated by `645753d01356f` (2025-02-07, common chip interface).
+`imx8_shutdown()` was added by `b081d8564e4a3` (2025-06-16) and has
+ignored the return since then. That shutdown commit is in this tree. Its
+message says an unstalled i.MX8QM/QXP DSP can modify the firmware image
+while it is being loaded, and the stall during suspend exists to prevent
+that.
 
-**Step 3.2, Fixes: tag.** Record: N/A, because there is no Fixes: tag.
-The gain behaviour comes from the hardware itself.
+**Step 3.2.** Record: No `Fixes:` tag. The ignored start return dates to
+the original driver; the ignored stall return dates to `b081d8564e4a3`,
+which is an ancestor of HEAD.
 
-**Step 3.3, file history.** Record: Upstream, the commit sits on top of
-2ce1d17dcbb38 (Beelink SER6), which is already in v7.3. That is why the
-enum and table context match. A later upstream commit, 81c4b0e354580
-(ASUS PRIME B650M-K pop noise), is independent. The commit is standalone
-and not part of a series.
+**Step 3.3.** Record: Recent `imx8.c` history in this tree includes the
+shutdown op, reset-controller conversion, and the imx8/imx8m/imx8ulp
+merge. Not a numbered series. Upstream commit `a95505795efe9` (“remove
+unused regmap field from imx8m_chip_data”) sits before `88be49b2f848`
+and is not in HEAD. `git diff HEAD 88be49b2f848^ --
+sound/soc/sof/imx/imx8.c` is only that unused `struct regmap *regmap`
+line. The field has no readers in this file. It is not a functional
+prerequisite.
 
-**Step 3.4, author.** Record: wangdicheng (Kylin) is an occasional
-contributor of HDA quirks, not a maintainer. The patch went in through
-Takashi Iwai.
+**Step 3.4.** Record: Ștefan Ghețu is a SOF i.MX contributor. This tree
+already contains his later fix `7e79f0a2da50e` (“Prevent stack OOB read
+in DSP panic dump”). Daniel Baluta is the NXP SOF maintainer and was on
+the original recipients; he did not send a public reply on this patch.
+Mark Brown, the ASoC maintainer, applied it.
 
-**Step 3.5, dependencies.** Record: It uses only
-`snd_hda_override_amp_caps()` (declared in
-`sound/hda/common/hda_local.h:517` and already used in `alc662.c:47`)
-and the `AC_AMPCAP_*` macros. All of these exist locally, so it can
-apply standalone.
+**Step 3.5.** Record: No dependency on another functional commit. `git
+apply --check` of `88be49b2f848` against this tree succeeded (three
+hunks, offset 1). Standalone.
 
 ## Phase 4: Mailing list
 
-**Step 4.1, discussion.** Record: `b4 dig -a` found two revisions:
-- v1 (2026-10-13) used a generic loop over the Line In and external Mic
-  pins plus all ADCs, and added a model string.
-- Takashi asked for hard-coded `snd_hda_override_amp_caps()` NIDs,
-  correct sorting, and no model string.
-- v2 (2026-10-15) did all of that. Takashi replied "Applied to for-next
-  branch."
+**Step 4.1.** Record: `b4 dig -c 88be49b2f848` found one revision, v1,
+at
+https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
+(2026-09-02). The thread has two messages: the patch, and Mark Brown
+applying it to `broonie/sound.git for-7.4` as `88be49b2f848`
+(2026-09-07). No NAK, no change request, no stable nomination.
+lore.kernel.org itself returned 403 to direct fetch; the mbox from `b4
+dig -m` is the discussion.
 
-The applied version is the latest. There were no NAKs and no stable
-nomination. It went to for-next rather than for-linus, so the maintainer
-did not treat it as urgent.
+**Step 4.2.** Record: Original recipients include the SOF maintainers
+(Liam Girdwood, Peter Ujfalusi, Bard Liao, Daniel Baluta), reviewers Kai
+Vehmanen and Pierre-Louis Bossart, Mark Brown, and the `sound-open-
+firmware`, `linux-sound`, and `linux-kernel` lists.
 
-**Step 4.2, reviewers.** Record: Takashi Iwai (maintainer), Jaroslav
-Kysela, linux-sound and LKML were all on Cc.
+**Step 4.3.** Record: No `Reported-by` and no bug-tracker link. This was
+found by reading the driver, not from a user or syzbot report.
 
-**Step 4.3, bug report.** Record: There is no external report. The
-author is apparently the vendor or distro engineer who hit it on the
-machine.
+**Step 4.4.** Record: Single patch, not part of a multi-patch functional
+series. The regmap-field removal is a separate cleanup and is not
+required here.
 
-**Step 4.4, series.** Record: Single patch.
+**Step 4.5.** Record: No stable-list discussion found. The maintainer
+queued it for 7.4 rather than a 7.3 fix branch. `git merge-base --is-
+ancestor 88be49b2f848 HEAD` is false, so 7.3.6 does not contain it.
 
-**Step 4.5, stable list.** Record: A lore search for "DECENTA" returns
-only the four linux-sound messages. There has been no stable discussion.
+## Phase 5: Call chain
 
-## Phase 5: Code semantics
+**Step 5.1.** Record: `imx8_shutdown`, `imx8_run`, `imx8x_run`.
 
-**Step 5.1.** Record: `alc897_fixup_limit_linein_boost()` (new).
+**Step 5.2.** Record:
+- `imx8_chip_ops` uses `imx8_run` / `imx8_shutdown`. `imx8x_chip_ops`
+  uses `imx8x_run` / `imx8_shutdown`. i.MX8M and i.MX8ULP use other ops.
+- `imx_chip_core_kick()` is `sof_imx_ops.run`, invoked by
+  `snd_sof_dsp_run()` from `snd_sof_run_firmware()`. That runs from
+  `sof_probe_continue()` and from `snd_sof_boot_dsp_firmware()` on
+  resume.
+- `imx_chip_core_shutdown()` is called from `imx_common_suspend()`
+  (system and runtime suspend) and from `imx_remove()`.
 
-**Step 5.2, callers.** Record: The HDA fixup machinery calls it at the
-PROBE action, and only when `alc662_fixup_tbl` matches SSID 1e0b:1297.
+**Step 5.3.** Record: Both paths call `imx_sc_pm_cpu_start()` →
+`imx_scu_call_rpc()` (mailbox RPC, completion timeout). The run helpers
+also call `imx_sc_misc_set_control()` first and already abort on those
+errors.
 
-**Step 5.3, callees.** Record: `snd_hda_override_amp_caps()`, which
-replaces the cached amp capabilities. The generic parser then builds the
-mixer controls from them.
+**Step 5.4.** Record: Reachable on DSP probe/boot and on suspend/remove
+for `fsl,imx8qm-dsp` and `fsl,imx8qxp-dsp`. Not a direct unprivileged
+syscall. If the SCU call fails, every boot or suspend of that DSP hits
+it. `snd_sof_run_firmware()` treats `run()` `< 0` as immediate failure.
+A return of 0 is treated as success and then waits `sdev->boot_timeout`
+(`TIMEOUT_DEFAULT_BOOT_MS` is 2000) before returning `-EIO`. A failed
+start is therefore a false success followed by a boot timeout, not a
+completed boot. A failed shutdown returned as 0 makes
+`imx_common_suspend()` free the MU channels and disable clocks, and
+`imx_suspend()` does not abort. That skips the stall `b081d8564e4a3`
+added so the DSP cannot modify the image during the next load.
 
-**Step 5.4, reachability.** Record: It runs on codec probe on that
-machine only. The user hits the bug whenever they monitor or record Line
-In with a strong source.
+**Step 5.5.** Record: `drivers/remoteproc/imx_dsp_rproc.c` already
+returns `imx_sc_pm_cpu_start()` from both start and stop.
+`imx95_core_shutdown()` returns its SCMI result directly. The SOF
+i.MX8/i.MX8X helpers are the inconsistent callers.
 
-**Step 5.5, similar patterns.** Record: There is a well-established
-family of "Limit mic boost" quirks, for example 786fb6b3f5139,
-253010acfc8ad, 186d4adbb4013 and 7740c6cedb259. The 7.3.y stable series
-regularly takes realtek audio-quality quirks, for example fad38a414337e
-("Fix hiss/crackle on Lenovo Xiaoxin 14 GT"), which is in v7.3..HEAD.
+## Phase 6: This tree
 
-## Phase 6: Local tree
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; Makefile is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The three call sites
+still ignore the return value (`sound/soc/sof/imx/imx8.c` lines 50–53,
+92–95, 109–112). The bug is in this tree. The start-path half has been
+there since 2019/2020; the shutdown half since June 2025.
 
-**Step 6.1.** Record: `sound/hda/codecs/realtek/alc662.c` is present.
-The context lines match exactly: `alc897_fixup_lenovo_headset_mode` at
-line 190, `ALC897_FIXUP_BEELINK_SER6_AMP` at 328, and the quirk entries
-at 859-861. The board is affected in this tree.
+**Step 6.2.** Record: Clean apply. `git apply --check` of `88be49b2f848`
+succeeded with a one-line offset. The only nearby upstream delta is the
+unused `regmap` member, and the hunks do not depend on deleting it.
 
-**Step 6.2.** Record: `git show 159294c01a0d7 | git apply --check`
-succeeds, so it applies cleanly.
-
-**Step 6.3.** Record: No commits touch `alc662.c` in v7.3..HEAD. There
-is no existing quirk for 1e0b:1297.
+**Step 6.3.** Record: `git log --grep='imx_sc_pm_cpu_start' --
+sound/soc/sof/imx/` is empty. No other fix for this bug is in this tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: ALSA HDA Realtek codec quirks. PERIPHERAL
-criticality: one board.
+**Step 7.1.** Record: [ASoC SOF, i.MX8/i.MX8X DSP] [PERIPHERAL]. It
+matters for those SoCs’ audio DSP, not for every kernel user. i.MX8M and
+i.MX8ULP are unaffected.
 
-**Step 7.2.** Record: Very active subsystem, with a constant flow of
-quirks into stable.
+**Step 7.2.** Record: `sound/soc/sof/imx/` is active (common-ops merge,
+shutdown op, reset-controller conversion, panic-dump fix through 2026).
+The buggy calls are old relative to 7.3 and are not code that appeared
+after this branch.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Only owners of the DECENTA MATX03 are affected.
+**Step 8.1.** Record: Platform-specific. Boards using the i.MX8QM/QXP
+SOF DSP (`fsl,imx8qm-dsp`, `fsl,imx8qxp-dsp`).
 
-**Step 8.2.** Record: It triggers on every Line In capture or monitor
-session with a high-level source. Triggering it needs no privileges.
+**Step 8.2.** Record: Trigger is `imx_sc_pm_cpu_start()` failing: SCU
+timeout, bad parameter, no access, no power, and the other
+`imx_scu_call_rpc()` errors. That is the error path, not every boot. It
+runs on DSP boot and on suspend/remove. A user who can suspend the
+system can hit the stall path; a failed RPC at probe needs no extra
+privilege.
 
-**Step 8.3.** Record: Audible noise or clipping on audio input, which is
-functionally broken Line In. Severity is MEDIUM: no crash and no
-security impact.
+**Step 8.3.** Record: [wrong DSP power state treated as success] [HIGH].
+System suspend proceeds, clocks are gated, and IPC channels are freed
+after a stall that did not happen. The in-tree reason for that stall is
+to stop the DSP changing the firmware image during the following load. A
+failed start becomes a 2-second boot timeout and `-EIO` instead of the
+real errno. This is not, by itself, a host oops or a privilege
+escalation.
 
-**Step 8.4.** Record:
-- Benefit: low to medium, but real for that hardware.
-- Risk: very low, because the code only runs on an SSID match. The worst
-  case is the capture-control or dB-reporting oddities on that same
-  board.
-- Overall: favourable.
+**Step 8.4.** Record: Benefit is high for i.MX8/8X SOF users on the
+suspend/boot failure path, and none elsewhere. Risk is very low: about
+13 lines, failure path only, same pattern as the checks already in these
+functions, applies cleanly. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Evidence for:**
-- It is a classic hardware quirk for one SSID.
-- It fixes a real, audible defect on shipping hardware.
-- It is 24 lines, has no dependencies and applies cleanly to v7.3.6.
-- The maintainer shaped and accepted it.
-- It matches the many boost-limit quirks that already go to stable.
+**Step 9.1.** For: the bug is present and longstanding; callers of
+shutdown already abort on error, so dropping the stall error defeats
+them; the stall exists to protect the firmware image; the fix is tiny,
+obvious, and applies cleanly; the ASoC maintainer applied it; sibling
+drivers already propagate this return value.
 
-**Evidence against:**
-- The impact is cosmetic or quality-only.
-- The maintainer applied it to for-next rather than for-linus.
-- v2 drops the ADC mute capability and offset and has no stated test
-  result.
-- The pin step size override misreports dB.
+Against: no user or syzbot report; the start-path wording in the commit
+message does not match load-then-run order; `-EPERM` is not what this
+tree returns; runtime suspend in `imx_runtime_suspend()` still logs a
+shutdown error and returns the power-state result, so only system
+suspend newly aborts; the failure is conditional on an SCU error.
 
-**Unresolved:** Without a codec dump I can't confirm whether removing
-the mute capability on ADC 0x08 loses the Capture Switch on this board.
+Unresolved: no public test report beyond the maintainer applying the
+patch. Direct lore fetch was 403; the thread contents come from `b4`.
 
-**Stable rules:**
-1. Obviously correct: PASS. It is trivially scoped. v1 was tested; v2
-   was not stated as tested.
-2. Real bug: PASS (Line In clipping on real hardware).
-3. Important: PASS under the quirk exception. On its own merits this is
-   a minor audio-quality defect.
-4. Small: PASS (+24 lines, one file).
-5. No new features or APIs: PASS. It is a quirk only.
-6. Applies to the local tree: PASS (clean).
+**Step 9.2.**
+1. Obviously correct and tested? PASS. The checks match the adjacent
+   code and the function’s documented negative errnos. Mark Brown
+   applied it. There is no separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Failed DSP start/stall on
+   i.MX8 and i.MX8X is reported as success.
+3. Important issue? PASS. A hidden stall failure lets suspend tear down
+   around a DSP that is still allowed to run, which is the firmware-
+   image corruption case `b081d8564e4a3` describes. Severity is high for
+   that path, not a universal crash.
+4. Small and contained? PASS. One file, +19/−6.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. `git apply --check` of `88be49b2f848`
+   succeeded on v7.3.6.
 
-**Exception category:** Hardware quirk or workaround (an HDA codec quirk
-table entry plus its fixup).
+**Step 9.3.** Record: No device-ID, quirk, DT, build, or documentation
+exception. It qualifies as a bug fix.
 
-**Decision:** This is a standard, SSID-scoped Realtek quirk of the kind
-stable routinely takes. It fixes a real problem for the board's users
-and cannot affect any other system. Its rough edges, the mute-capability
-drop and the dB reporting, are confined to the same board the quirk is
-for.
+**Step 9.4.** Backport it to this 7.3.6 tree. The success path does not
+change. On SCU failure, DSP start fails immediately with the real errno,
+and system suspend stops instead of continuing after a stall that did
+not occur.
 
-## Verification
-- [Phase 1] Read the upstream commit 159294c01a0d7 message. Tags are
-  only two SoBs and Link:. Found it with `git log origin/master --
-  alc662.c`.
-- [Phase 2] Diff: +24 lines in one file. Read `get_ctl_amp_tlv()`
-  (`codec.c:1555-1577`): dB step = (stepsize+1)*0.25 dB, which confirms
-  the 12 dB vs 10 dB mismatch. Read `parse_capvol_in_path()`
-  (`generic.c:3516-3550`), which confirms how capture mute is located.
-- [Phase 3] `git merge-base --is-ancestor 2ce1d17dcbb38 HEAD`: the
-  Beelink context commit is in this tree. `git log v7.3..HEAD --
-  alc662.c` shows no stable changes.
-- [Phase 3] `snd_hda_override_amp_caps` is declared at `hda_local.h:517`
-  and already used in `alc662.c:47`.
-- [Phase 4] `b4 dig -a` found v1 (2026-10-13) and v2 (2026-10-15). I
-  read both threads: Takashi's v1 review asked for hard-coded NIDs,
-  sorting and no model string. His v2 reply was "Applied to for-next
-  branch."
-- [Phase 4] Compared the v1 and v2 fixup bodies. v1 kept the ADC offset
-  and mute bit; v2 hard-codes ofs=0 and mute=0. v1 had a test statement;
-  v2 does not.
-- [Phase 4] `lei q 's:DECENTA'`: only the linux-sound postings. No
-  stable-list discussion.
-- [Phase 5] Precedent: 786fb6b3f5139, 253010acfc8ad and 186d4adbb4013
-  ("Limit ... boost") exist. fad38a414337e (a hiss/crackle quirk) went
-  into v7.3.y stable.
-- [Phase 6] `git describe HEAD` = v7.3.6. Context lines at
-  `alc662.c:190/328/859-861` match. `git apply --check` is clean.
-- UNVERIFIED: the board's real ADC 0x08 offset and mute capabilities,
-  and whether the Capture Switch survives the v2 override. There is no
-  codec dump available, so this does not drive the verdict.
-- UNVERIFIED: that v2 itself was tested on hardware. Only v1 states
-  testing.
+Verification:
+- [Phase 1] Parsed `88be49b2f848`: SOB Ștefan Ghețu and Mark Brown,
+  msgid link; no Fixes/Reported-by/Cc stable.
+- [Phase 1] `imx_sc_to_linux_errno()` in `drivers/firmware/imx/imx-
+  scu.c` maps permission errors to `-EACCES`, not `-EPERM`; timeout is
+  `-ETIMEDOUT` at line 244.
+- [Phase 2] Diff is three `ret < 0` returns in `imx8_shutdown`,
+  `imx8x_run`, `imx8_run` only.
+- [Phase 3] `git blame`: run-path ignore from 2019/2020
+  (`202acc565a1f05`, `acfa52027bb64b`); shutdown from `b081d8564e4a3`
+  (2025-06-16), whose message describes firmware-image modification if
+  the DSP is not stalled.
+- [Phase 3] `git diff HEAD 88be49b2f848^ -- sound/soc/sof/imx/imx8.c` is
+  only the unused `regmap` field. `a95505795efe9` is not in HEAD and is
+  not required.
+- [Phase 4] `b4 dig -c 88be49b2f848`: v1 only, https://patch.msgid.link/
+  20260902175517.209406-1-stefanghetu9@gmail.com
+- [Phase 4] `b4 dig -w`: SOF and ASoC maintainers, including Daniel
+  Baluta and Mark Brown, were addressed.
+- [Phase 4] Thread mbox: author plus Mark Brown “Applied to … for-7.4”.
+  No NAK and no stable nomination.
+- [Phase 5] `imx_chip_core_shutdown()` callers: `imx_common_suspend()`
+  (returns before clock gating on error) and `imx_remove()`.
+  `imx_suspend()` returns that error. `.run` goes through
+  `snd_sof_dsp_run()`; `ret >= 0` waits `boot_timeout` (default 2000
+  ms).
+- [Phase 5] remoteproc `imx_dsp_rproc_scu_api_start/stop` already return
+  this call’s result.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy calls still present.
+  `git merge-base --is-ancestor 88be49b2f848 HEAD` exit 1.
+- [Phase 6] `git apply --check` of `88be49b2f848` succeeded (offset 1).
+  Worktree file left unmodified.
+- [Phase 8] Failure mode: stall/start failure treated as success; system
+  suspend continues and the firmware-stall guarantee is skipped.
+  Severity HIGH on that path.
+- UNVERIFIED: No user report that an SCU failure has corrupted a
+  firmware image in the field. The consequence is the one documented by
+  `b081d8564e4a3` plus the caller logic in this tree.
 
 **YES**
 
- sound/hda/codecs/realtek/alc662.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ sound/soc/sof/imx/imx8.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc662.c b/sound/hda/codecs/realtek/alc662.c
-index eff7c83b9c592..c1c7277b6754a 100644
---- a/sound/hda/codecs/realtek/alc662.c
-+++ b/sound/hda/codecs/realtek/alc662.c
-@@ -198,6 +198,24 @@ static void alc897_fixup_lenovo_headset_mode(struct hda_codec *codec,
- 	}
+diff --git a/sound/soc/sof/imx/imx8.c b/sound/soc/sof/imx/imx8.c
+index 7e9eab2e30347..f2ce65e6d0350 100644
+--- a/sound/soc/sof/imx/imx8.c
++++ b/sound/soc/sof/imx/imx8.c
+@@ -42,13 +42,18 @@ struct imx8m_chip_data {
+ 
+ static int imx8_shutdown(struct snd_sof_dev *sdev)
+ {
++	int ret;
+ 	/*
+ 	 * Force the DSP to stall. After the firmware image is loaded,
+ 	 * the stall will be removed during run() by a matching
+ 	 * imx_sc_pm_cpu_start() call.
+ 	 */
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error stalling DSP core %d\n", ret);
++		return ret;
++	}
+ 
+ 	return 0;
  }
+@@ -89,8 +94,12 @@ static int imx8x_run(struct snd_sof_dev *sdev)
+ 		return ret;
+ 	}
  
-+static void alc897_fixup_limit_linein_boost(struct hda_codec *codec,
-+					    const struct hda_fixup *fix, int action)
-+{
-+	if (action != HDA_FIXUP_ACT_PROBE)
-+		return;
-+
-+	snd_hda_override_amp_caps(codec, 0x1a, HDA_INPUT,
-+				  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
-+				  (0x01 << AC_AMPCAP_NUM_STEPS_SHIFT) |
-+				  (0x2f << AC_AMPCAP_STEP_SIZE_SHIFT) |
-+				  (0 << AC_AMPCAP_MUTE_SHIFT));
-+	snd_hda_override_amp_caps(codec, 0x08, HDA_INPUT,
-+				  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
-+				  (0x01 << AC_AMPCAP_NUM_STEPS_SHIFT) |
-+				  (0x02 << AC_AMPCAP_STEP_SIZE_SHIFT) |
-+				  (0 << AC_AMPCAP_MUTE_SHIFT));
-+}
-+
- static const struct coef_fw alc668_coefs[] = {
- 	WRITE_COEF(0x01, 0xbebe), WRITE_COEF(0x02, 0xaaaa), WRITE_COEF(0x03,    0x0),
- 	WRITE_COEF(0x04, 0x0180), WRITE_COEF(0x06,    0x0), WRITE_COEF(0x07, 0x0f80),
-@@ -326,6 +344,7 @@ enum {
- 	ALC897_FIXUP_HEADSET_MIC_PIN3,
- 	ALC662_FIXUP_CSL_GPIO,
- 	ALC897_FIXUP_BEELINK_SER6_AMP,
-+	ALC897_FIXUP_LIMIT_LINEIN_BOOST,
- };
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
++		return ret;
++	}
  
- static const struct hda_fixup alc662_fixups[] = {
-@@ -787,6 +806,10 @@ static const struct hda_fixup alc662_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc_fixup_gpio4,
- 	},
-+	[ALC897_FIXUP_LIMIT_LINEIN_BOOST] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc897_fixup_limit_linein_boost,
-+	},
- };
+ 	return 0;
+ }
+@@ -106,8 +115,12 @@ static int imx8_run(struct snd_sof_dev *sdev)
+ 		return ret;
+ 	}
  
- static const struct hda_quirk alc662_fixup_tbl[] = {
-@@ -857,6 +880,7 @@ static const struct hda_quirk alc662_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1b35, 0x1234, "CZC ET26", ALC662_FIXUP_CZC_ET26),
- 	SND_PCI_QUIRK(0x1b35, 0x2206, "CZC P10T", ALC662_FIXUP_CZC_P10T),
- 	SND_PCI_QUIRK(0x1c6c, 0x1239, "Compaq N14JP6-V2", ALC897_FIXUP_HP_HSMIC_VERB),
-+	SND_PCI_QUIRK(0x1e0b, 0x1297, "DECENTA MATX03", ALC897_FIXUP_LIMIT_LINEIN_BOOST),
- 	SND_PCI_QUIRK(0x1e63, 0x6d9a, "F+ FLAPTOP r", ALC897_FIXUP_HP_HSMIC_VERB),
- 	SND_PCI_QUIRK(0x1f66, 0x0202, "Beelink SER6 Max 6900", ALC897_FIXUP_BEELINK_SER6_AMP),
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
++		return ret;
++	}
  
+ 	return 0;
+ }
 -- 
 2.53.0
 
