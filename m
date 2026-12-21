@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E446606AF4E
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:03:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA3D606A642
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:03:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fFubQY7e;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbXdxstp
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=otZIvlMS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncUl7Hh7
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 97577608EB;
-	Mon, 21 Dec 2026 19:03:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 97577608EB
+	by alsa0.perex.cz (Postfix) with ESMTPS id 0A2806090D;
+	Mon, 21 Dec 2026 19:03:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 0A2806090D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876214;
-	bh=CTUylbzOk9rYOZYeVEQkx1CduxqEfqHbr4u1NNZTe3s=;
+	s=default; t=1797876231;
+	bh=6uGwFAgDSEWTgrjAe4MzfL60hEEvXgGnx7rU7w6KW/E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=fFubQY7eVvv1msolTFbytbCv3WX65fS8f8OcdRaQp+VQYQ0NGnX/Z7TMmwuE7YfOo
-	 XzFAhQnfz8s0/TBHBiYojL0i8nnlhNtRNiSpB5VmBCqAPf9c3p4okl8clnAwG3Sjzh
-	 sniPWSRvX+Lbm0dMhpYFILNhiwg8ni0VM2mHL02E=
+	b=otZIvlMSZfp8XDedwu3I7XnC0Jx6JLOXnqMlv+otc8q1DEtNZjXxqib8LduIzN4bL
+	 j4vHDomHrnUpZSVULKmPTVDVykw1fg822QRkbAPhTmydR1QUrtRKcz+Ub+ffutxRDg
+	 wb3TwSrgq5QnmCu1strkr4acnnoqoK7k3SKO2x4U=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A69AEF89CA1; Mon, 21 Dec 2026 18:48:57 +0100 (CET)
+	id 2FCC8F89CBA; Mon, 21 Dec 2026 18:49:05 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 32202F89CA3;
-	Mon, 21 Dec 2026 18:48:57 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 04ECBF89CBA;
+	Mon, 21 Dec 2026 18:49:05 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C7EABF89AB0; Mon, 21 Dec 2026 18:48:51 +0100 (CET)
+	id 9B1A4F89AC7; Mon, 21 Dec 2026 18:48:59 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875328;
-	b=pt1Au5tDKwnN+ooOh1P3mpzM3X/IO1AnL9W+c+QOvvcV6TX7SggtlPd97nmKX6/k0I9W
-	 COMruUOhUJRXb2keZiIHOI1tY5VYRnCqxrZOHacEdzQr/ULs/GwPlWSylZqK/BPM/iWRa
-	 hP8FzZtF81CH4tKgu3ABBbLe84wHTTgyIHS45fsg2Dm9St7DpkEHxksv6XZ/6MjAt2vrV
-	 aTvocFNVNtXdQRNbPA0oxjE8wtSzcL0VdRP4OHr2Mv3xlqjmQ7HMmMcMnls4OxrvIyGHy
-	 2dWZgMuHX5RG/46yJqvfind7+J3eVvfOoTeeqh5jRQuG+urUc4z9MyNH3o7l0OTu63w==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875338;
+	b=G0KlIDnh3Tn8DyPc4gqZdq3QOwVA6XHVYf3D3skqhlwVWk13R5NI4F6nYKprPysnLjVs
+	 wex5CfAAZrYQBbqXkFjr7sTbo+0tG3B8KgLLxioAqevG2KgNrcgmIwQdxv9hn9Aevke3g
+	 7Dwpdi5F8zpj5QZ6RPBoc+ucMf6zg424wr8xqHhtLpNe6IQIOB6dwHoxuoLgJ4kQbBM7u
+	 gW9UYxsaQAIGkjY1jKHQyjPjvHbonnScW9MtxmZ7yRRJY8U6KBFs7bj1l2mCxgav09Os/
+	 hgMFqOnHkzsj3+U3rSAd0Q7RWnlB8QzSMiG587AiFV44Qt+OMdsq5tUXEwMSDHNaJ3A==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875328;
+	c=relaxed/simple; t=1797875338;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=CTUylbzOk9rYOZYeVEQkx1CduxqEfqHbr4u1NNZTe3s=;
-	b=V4xp2CaUCqkL8fbCuENx3rqd1xkoq1IhYVRTA+QR3x5knd5b8BKo6i+XAJoTPUxDAmsl
-	 B3NAG3GQPojUfNS15WzrD/kfw52xkaWXE6CD/ltKijQH7y+Mbw5q8o5qLLYr1XzP/zFfc
-	 cig0Sm0FBBBsJHH5OmGeNpqGO+6hocJ5i9t0m4mxdgMghT0Kz4bjlVVRj/N4JLjtuXrVk
-	 Cym8mmofh86d6NjQYpgKtL8mhdDeZQ3Wc9kq5TtmJ9q0jUMIlR+2sssZO3kiZWRsI/+xF
-	 nf4eGaKK5u5rinKXRD3FKTYGMMzqPKs4onqlFg0FQwR5C9AVmKdWCevULWb4/qcrJiQ==
+	bh=6uGwFAgDSEWTgrjAe4MzfL60hEEvXgGnx7rU7w6KW/E=;
+	b=MJFSrow5iRA1ezD8kVit2k+EoJQk/j5mjdXEttgYFAmhmlX4DKDQq8RILgCbco6l6nd5
+	 wQNtl5CSKC9ILALnKGNx+g3RUSdq2lUNcDeRGe5VdJ8Laosew3lIrsAPNYjD25UgGvlO7
+	 KqWqNBpdz0rgNEBu85UnS2kD/PmK9QAxku8WKAo+rq+MRypUkzEGOObAQMlBRoIZQOLp4
+	 wrd32j+uum0SG2KPaE6/n5V9qx6CfBZnsyapnwlcrvM2vaJEh/Px8ntwgiQJyVZ5RmTsw
+	 n2lEk403WMBuBzbd3vxgDI1gjZg7989VVfH/Fwhq3BVpVCWy+tgdnqfxu6cMk4rLNbw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ZbXdxstp;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=ncUl7Hh7;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 5EC58F89AA6
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:48:47 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5EC58F89AA6
+	by alsa1.perex.cz (Postfix) with ESMTPS id BF4EAF89619
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:48:56 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BF4EAF89619
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ZbXdxstp
+ header.s=k20260515 header.b=ncUl7Hh7
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 72EAF627C6;
-	Mon, 21 Dec 2026 17:48:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7FC1F000D9;
-	Mon, 21 Dec 2026 17:48:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 42406459B1;
+	Mon, 21 Dec 2026 17:48:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 287A71F000DE;
+	Mon, 21 Dec 2026 17:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875326;
-	bh=/pyqyUvec2D2/oEEP2GIHDV83mfJVq92TBbTuX2Nhcs=;
+	s=k20260515; t=1797875335;
+	bh=KY8863SR0RU+sI399adBibO+uuevLXXTHoPjaAS0Al0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZbXdxstp8usC7PMFsjMtgx/6RBCKS+nhuA3nKHOnOaOybrkA087dlhhRg/hA4OhCt
-	 V8SoU4cJnVoegKsP97OwWVgx3RUmlpPw2BaTXw6Ci5KK3U4mhLFzTAipFqIlMrIcYq
-	 9YYcAP6RMjYGhtWztgGP+Pck0bKCQI2P6otE9aUUsz4DKnFQive9S4cpa91g9pNPqc
-	 wf1LbmwnCyHB1E4JJ8pzdpg4gtkEXexVSknCvUJl3ODUYqSf8Mjvj5iT/CVHl88c/0
-	 2367pK/sRh42pdDqw5wvz3ARvQBiGrA3GJJqGVzxne6X0tIg2YSLyruUFivlETdky4
-	 SAMhWKgqTuadw==
+	b=ncUl7Hh7FEhXxzo2tKBqaAMHSOXBA6pIiiTjFrU3Z0QmkuD1988edeYyTr2LQANl3
+	 MNGGnprewy9lyvnmQuZ+CM4rxWIfWaOBOcxOy87wZPSttV4GDxLzP9QfEEV7wady9f
+	 36C7OOehxpAc1Wme1VHMYn6DBPoKHVVvz0UOFq/Pi0Nsd1ykMe6UWiYfIsFc9W9yZK
+	 DxYox4uWtNwFdVsdmM51HXSv4Prpo/3LbTS4BnyoFU1e5j2j5Y9bS/gsu/EQKvvGdf
+	 a7NbxAqIMGFZzpej0MKfEI1JlCdUtBkrpPxL+KSow77VRbIErpwGjLNSOlY7vDy60G
+	 xBheBIGhwPSMQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nicolas Chauvet <kwizart@gmail.com>,
+Cc: Gianluca Boiano <morf3089@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Add quirk for Logitech HD
- Pro Webcam c920
-Date: Mon, 21 Dec 2026 12:07:53 -0500
-Message-ID: <20261221171316.1184659-1158-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Enable native DSD for Fosi Audio
+ DS2
+Date: Mon, 21 Dec 2026 12:07:58 -0500
+Message-ID: <20261221171316.1184659-1163-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: DXIAAYWMT5YFZJBPU2VJTFN5ACIP2OUJ
-X-Message-ID-Hash: DXIAAYWMT5YFZJBPU2VJTFN5ACIP2OUJ
+Message-ID-Hash: TJIUFVRWDX7EGGYVIM2YKMYBDMJ2LVXT
+X-Message-ID-Hash: TJIUFVRWDX7EGGYVIM2YKMYBDMJ2LVXT
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DXIAAYWMT5YFZJBPU2VJTFN5ACIP2OUJ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/TJIUFVRWDX7EGGYVIM2YKMYBDMJ2LVXT/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,190 +129,270 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Nicolas Chauvet <kwizart@gmail.com>
+From: Gianluca Boiano <morf3089@gmail.com>
 
-[ Upstream commit d602fe6d26c923b1e6193f5a96bfd7b8fbce5027 ]
+[ Upstream commit e3abb03776197a9a4e2a92ac659b18bb10afa899 ]
 
-Quirky device sample:
-  usb 5-2: new high-speed USB device number 2 using xhci_hcd
-  usb 5-2: New USB device found, idVendor=046d, idProduct=08e5, bcdDevice= 0.0c
-  usb 5-2: New USB device strings: Mfr=0, Product=2, SerialNumber=0
-  usb 5-2: Product: HD Pro Webcam C920
-   ...
-  uvcvideo 5-2:1.0: Found UVC 1.00 device HD Pro Webcam C920 (046d:08e5)
-  uvcvideo 5-2:1.1: Failed to set UVC probe control : -32 (exp. 26).
-  usb 5-2: current rate 16000 is different from the runtime rate 32000
-  usb 5-2: reset high-speed USB device number 2 using xhci_hcd
-  usb 5-2: current rate 16000 is different from the runtime rate 32000
-  usb 5-2: current rate 16000 is different from the runtime rate 32000
-  usb 5-2: current rate 16000 is different from the runtime rate 32000
+The Fosi Audio DS2 (USB ID 262a:0001, Savitech controller with a
+Cirrus Logic CS43131 DAC) exposes a UAC2 RAW_DATA playback altsetting
+(altset 4, bmFormats 0x80000000, 32-bit subslot), but ALSA reports it
+as SPECIAL without the DSD_RAW quirk, preventing native DSD playback.
 
-Signed-off-by: Nicolas Chauvet <kwizart@gmail.com>
-Link: https://patch.msgid.link/20261016094404.13802-1-kwizart@gmail.com
+Add the device to the quirk flags table with QUIRK_FLAG_DSD_RAW, as
+already done for the ddHiFi TC44C (262a:9302) using the same vendor's
+controller. With the quirk enabled, altset 4 is exposed as DSD_U32_BE
+and stereo DSD64, DSD128 and DSD256 streams (88200, 176400 and 352800
+frames/s) play through it.
+
+Tested using snd-usb-audio quirk_flags=262a:0001:DSD_RAW on
+Linux 7.3.5.
+
+Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
+Link: https://patch.msgid.link/20261123011401.1545242-1-morf3089@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ALSA: usb-audio: Add quirk for Logitech HD Pro Webcam c920"
-(upstream d602fe6d26c92) go into 7.3.y?
+**Backport `e3abb03776197` to the checked-out v7.3.6 tree.** Its USB-
+audio driver already knows how to play native DSD, but it lacks the
+entry that identifies `262a:0001` as capable of it. The author verified
+three native DSD rates on the DS2 using the same flag. The two-line
+patch applies cleanly. A second DAC reported under the same USB ID is
+the main scope consideration, and its owner independently reported that
+it needs the same quirk. [DS2 submission](https://patch.msgid.link/20261
+123011401.1545242-1-morf3089@gmail.com) · [Same-ID JM45 report](https://
+lore.kernel.org/all/CACRap3VsCceAkuudzkMFY=DKUBt2fajzkUkjwx-
+xUGJ1GQk8aw@mail.gmail.com/)
 
-**Answer: yes.** It is a two-line hardware quirk for a very common
-webcam. Two things to know before queuing it:
+### Phase 1 — Commit message
 
-1. **It needs a hand fix.** The trailing context line comes from the
-   Brio 100 quirk (a46d9d8ed0e85), which is not in 7.3.6. Plain `patch`
-   fails. At fuzz 3 it reports success but puts the entry at line 2526,
-   next to the Cambridge Audio entries, which is the wrong place. Either
-   put the two lines in by hand after the 0x08ca (Quickcam Fusion)
-   entry, or take a46d9d8ed0e85 first. That one is also a standalone
-   two-line quirk.
-2. **It quietly removes a delay the C920 gets today.** The quirk table
-   stops at the first match. Right now 046d:08e5 matches the Logitech-
-   wide entry and gets a 1 ms delay after each control message
-   (`QUIRK_FLAG_CTL_MSG_DELAY_1M`). The new device entry carries only
-   `QUIRK_FLAG_GET_SAMPLE_RATE`, so the C920 loses that delay. The other
-   Logitech entries in the table repeat `CTL_MSG_DELAY_1M` for this
-   reason, so this omission may be an oversight. Mainline has the same
-   behaviour and nothing has been reported against it so far.
+- **1.1 Record:** Subsystem `ALSA: usb-audio`. Action `Enable`. The
+  stated intent is to make native DSD playback available on the Fosi
+  Audio DS2.
+- **1.2 Record:** The three trailers are `Signed-off-by: Gianluca Boiano
+  <morf3089@gmail.com>`, `Link:
+  https://patch.msgid.link/20261123011401.1545242-1-morf3089@gmail.com`,
+  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. The test is
+  described in the body. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
+- **1.3 Record:** The author reports that playback altsetting 4
+  advertises UAC2 `RAW_DATA` (`bmFormats=0x80000000`) with a 32-bit
+  subslot. ALSA exposes it as `SPECIAL`, so applications cannot select
+  native DSD. On Linux 7.3.5, setting `quirk_flags=262a:0001:DSD_RAW`
+  exposed `DSD_U32_BE` and played stereo DSD64, DSD128, and DSD256 at
+  88,200, 176,400, and 352,800 frames/s. [Author’s test report](https://
+  patch.msgid.link/20261123011401.1545242-1-morf3089@gmail.com)
+- **1.4 Record:** “Enable” describes a hardware recognition fix. The
+  device already supplies the playback mode, and the driver already
+  implements its ALSA format. The missing piece is the association
+  between them.
 
-## Phase 1: Commit message
-- **1.1** Subsystem is `ALSA: usb-audio`. The verb is "Add quirk", so
-  this is a hardware workaround.
-- **1.2** Tags: author SoB (Nicolas Chauvet), `Link:` to patch.msgid
-  20261016094404.13802-1-kwizart@gmail.com, and an SoB from Takashi
-  Iwai, the ALSA maintainer. There are no Reported-by, Tested-by, Fixes
-  or Cc: stable tags.
-- **1.3** The log shows the C920 (046d:08e5) printing "current rate
-  16000 is different from the runtime rate 32000" again and again, with
-  a USB device reset in between. The device answers the sample-rate
-  read-back (UAC1 GET_CUR SAMPLING_FREQ) with a wrong value.
-- **1.4** Not a hidden fix. It is an openly stated device workaround.
+### Phase 2 — Diff
 
-## Phase 2: Diff
-- **2.1** `sound/usb/quirks.c`, 2 lines added, one entry in the
-  `quirk_flags_table` data table. No code changes.
-- **2.2** Before: the C920 falls through to the Logitech-wide entry, so
-  it gets `CTL_MSG_DELAY_1M`, and `set_sample_rate_v1()` does the
-  GET_CUR read-back and warns on a mismatch. After: the device entry
-  matches first, the read-back is skipped (`sound/usb/clock.c:497`), and
-  the C920 no longer gets the 1 ms delay.
-- **2.3** Category: hardware quirk. The read-back is only a check. The
-  rate is still set with SET_CUR, and errors from that are still
-  returned.
-- **2.4** About as small as a change gets. The only risk is the lost
-  delay described at the top.
+- **2.1 Record:** One hunk in `sound/usb/quirks.c`, **+2/−0**. It adds
+  one initializer to `quirk_flags_table[]`. No function changes.
+- **2.2 Record:** During normal device initialization, `262a:0001`
+  currently has no matching table entry. The new row sets
+  `QUIRK_FLAG_DSD_RAW`. When the driver parses the reported raw
+  altsetting, the existing helper returns `SNDRV_PCM_FMTBIT_DSD_U32_BE`,
+  and the format parser replaces `SPECIAL` with that format. [Table
+  lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739) · [Format
+  selection](/home/sasha/linux-cve/sound/usb/format.c:158)
+- **2.3 Record:** This is a hardware quirk for format identification.
+  The driver requires both the device flag and `fp->dsd_raw`. An
+  ordinary PCM altsetting without the raw descriptor bit does not
+  satisfy that condition. [Raw-bit parsing](/home/sasha/linux-
+  cve/sound/usb/format.c:60) · [DSD quirk condition](/home/sasha/linux-
+  cve/sound/usb/quirks.c:2113)
+- **2.4 Record:** The change uses the same macro and flag as the
+  adjacent ddHiFi TC44C entry. Its scope is the exact VID:PID, which can
+  cover multiple product names. The JM45 report below directly bears on
+  that risk. [Existing entry](/home/sasha/linux-
+  cve/sound/usb/quirks.c:2530)
 
-## Phase 3: Git history
-- **3.1** The neighbouring entries go back to 2021 (4d4dee0aefec3, the
-  commit that introduced `quirk_flags`) and 2024 (d6e6b9218ced5). The
-  flag and the lookup code have been stable for years.
-- **3.2** No Fixes: tag. The Logitech-wide delay came from 54a2a3898f469
-  (2020): "requests like get/set frequency return as failed despite
-  actually succeeding", seen on 3 of 3 Logitech devices tried.
-- **3.3** Standalone patch, not part of a series. The 7.3.y stable
-  releases already carry similar quirk backports to this file, including
-  b732d57875d8f, a GET_SAMPLE_RATE quirk for the PreSonus AudioBox whose
-  only symptom was log noise.
-- **3.4** The author is an outside contributor. The subsystem maintainer
-  applied it.
-- **3.5** No code prerequisites. Only the context line from
-  a46d9d8ed0e85 is missing.
+### Phase 3 — Git history
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds only v1. The one reply is from Takashi Iwai:
-  "Applied to for-next branch". No objections and no stable nomination.
-- **4.2** The maintainer handled it directly.
-- **4.3** No separate bug report. The commit log is the evidence.
-- **4.4** No related ALSA patches. A lore search for C920 found an
-  unrelated uvcvideo patch, "media: uvcvideo: add device entry for
-  Logitech C920 (046d:08e5)", from Nov 22–23. It found no regression
-  reports about this quirk.
-- **4.5** No discussion on the stable list found.
+- **3.1 Record:** Blame identifies `68e851ee4cfd2` as the change that
+  moved generic raw-DSD detection into `quirk_flags` for v5.15.
+  `c84bd6c810d18` added the neighboring ddHiFi entry for v6.13. Neither
+  establishes when the DS2 first needed recognition. The omission is
+  directly verifiable at the local series base, v7.3.
+- **3.2 Record:** There is no `Fixes:` target to investigate. This is a
+  missing hardware ID, with no identified regression-introducing commit.
+- **3.3 Record:** Local file history contains equivalent DSD entries for
+  Cambridge Audio streamers (`4e1462e7cd6a9`) and HiBy FC4
+  (`d24b03248ac6f`). The upstream submission is a standalone patch.
+- **3.4 Record:** A path-limited author search through the candidate
+  found this as Gianluca Boiano’s only commit under `sound/usb`. The
+  local `MAINTAINERS` file lists Takashi Iwai and Jaroslav Kysela for
+  sound. Iwai committed the change. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** All prerequisites are present at `HEAD`, including
+  `DEVICE_FLG`, `QUIRK_FLAG_DSD_RAW`, exact-ID matching, and raw-DSD
+  format selection. The ddHiFi entry provides precedent rather than a
+  functional dependency.
 
-## Phase 5: Code semantics
-- **5.1** No functions change. The new data is read by
-  `snd_usb_init_quirk_flags_table()` and checked in
-  `set_sample_rate_v1()`.
-- **5.2** The table is read once at probe, through
-  `snd_usb_audio_create()` → `snd_usb_init_quirk_flags()`. The flag is
-  only checked on the UAC1 rate-set path, which runs each time a stream
-  is configured.
-- **5.3** With the flag set, the GET_CUR read-back is skipped. Without
-  the delay flag, `snd_usb_ctl_msg_quirk()` no longer sleeps 1 ms after
-  control messages for this device.
-- **5.4** Any C920 user hits this path when they open the microphone.
-- **5.5** The same GET_SAMPLE_RATE pattern appears more than 30 times in
-  the table, including Logitech ConferenceCam Connect (0x084c) and MS
-  Lifecam.
+### Phase 4 — Mailing lists
 
-## Phase 6: This tree
-- **6.1** The tree is v7.3.6. There is no 08e5 entry, and the flag, the
-  lookup and the Logitech-wide entry (line 2593) are all present.
-- **6.2** Does not apply cleanly; see point 1 at the top.
-- **6.3** No other fix for this device is in the tree.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. `-a`
+  found one revision, v1. The retrieved thread contains the patch and
+  Iwai’s reply accepting it upstream. It contains no objection,
+  requested revision, or stable nomination. [Submission](https://patch.m
+  sgid.link/20261123011401.1545242-1-morf3089@gmail.com) · [Maintainer
+  reply](https://lore.kernel.org/all/87wlq3diqb.wl-tiwai@suse.de/)
+- **4.2 Record:** The original went to Iwai, with Kysela, `linux-sound`,
+  and `linux-kernel` copied. Iwai replied. The thread provides no
+  independent review or test from the other recipients.
+- **4.3 Record:** The linked submission documents the DS2 owner’s test.
+  A separate May report from Alejandro Barros Argibay identifies a
+  **Savitech JM45 with the same `262a:0001` ID**. He supplied
+  `/proc/asound` output showing altsetting 4 as `SPECIAL` and reported
+  native DSD64/128/256 playback with the quirk, checked against the DAC
+  indicator and ALSA `hw_params`. These are two hardware reports under
+  one ID. [JM45 report](https://lore.kernel.org/all/CACRap3VsCceAkuudzkM
+  FY=DKUBt2fajzkUkjwx-xUGJ1GQk8aw@mail.gmail.com/)
+- **4.4 Record:** The submission is an unnumbered `[PATCH]`. Searches by
+  subject and author found no companion patch or later revision.
+- **4.5 Record:** Stable-list searches by DS2 subject, USB ID, and JM45
+  returned no matching discussion. The verdict rests on the hardware
+  evidence and local code.
 
-## Phase 7: Subsystem
-- USB audio class driver. Its importance is driver-level, but the C920
-  is one of the most widely used webcams. The file sees frequent quirk
-  additions.
+### Phase 5 — Code semantics
 
-## Phase 8: Impact and risk
-- **8.1** Affects C920 (046d:08e5) owners only.
-- **8.2** Triggers every time the microphone stream is configured.
-- **8.3** Repeated warnings, and a read-back request the firmware
-  answers wrongly. Severity is low to medium. I could not confirm that
-  audio is actually broken without the patch.
-- **8.4** Small benefit for many users. Risk is very low: one data entry
-  for one device, the same as mainline. The lost 1 ms delay is the only
-  regression path.
+- **5.1 Record:** The only modified object is `quirk_flags_table[]`. Its
+  direct consumer is `snd_usb_init_quirk_flags_table()`.
+- **5.2 Record:** The initialization chain is `usb_audio_probe()` →
+  `snd_usb_audio_create()` → `snd_usb_init_quirk_flags()` →
+  `snd_usb_init_quirk_flags_table()`. The table is consulted when
+  creating the card. [Probe](/home/sasha/linux-
+  cve/sound/usb/card.c:1011) · [Flag initialization](/home/sasha/linux-
+  cve/sound/usb/card.c:710)
+- **5.3 Record:** The table lookup ORs the matching flag into
+  `chip->quirk_flags`. Later, `parse_audio_format_i_type()` marks a UAC2
+  raw altsetting and calls `snd_usb_interface_dsd_format_quirks()`. The
+  author’s named module option sets the same flag through the existing
+  option parser. [Option handling](/home/sasha/linux-
+  cve/sound/usb/quirks.c:2764) · [Format parser](/home/sasha/linux-
+  cve/sound/usb/format.c:60)
+- **5.4 Record:** Probe creates the USB streams and parses their
+  alternate settings. ALSA publishes the resulting format mask on PCM
+  open. Playback hardware-parameter selection checks the requested
+  format against that mask, so the missing DSD bit prevents an
+  application from choosing that mode. [Stream
+  parsing](/home/sasha/linux-cve/sound/usb/stream.c:1204) · [Published
+  mask](/home/sasha/linux-cve/sound/usb/pcm.c:1119) · [Format
+  matching](/home/sasha/linux-cve/sound/usb/pcm.c:101)
+- **5.5 Record:** The ddHiFi, Cambridge Audio, and HiBy entries all use
+  the same `DEVICE_FLG(..., QUIRK_FLAG_DSD_RAW)` pattern. The ddHiFi has
+  the same vendor ID and a different product ID.
 
-## Phase 9: Synthesis
-**For:** a device quirk in an existing driver, which is an accepted
-stable exception; two lines of data; applied by the maintainer; and
-7.3.y has already taken an equivalent GET_SAMPLE_RATE-only quirk.
+### Phase 6 — Local applicability
 
-**Against:** the visible symptom is mainly log noise; the patch needs a
-hand context fix; and it drops `CTL_MSG_DELAY_1M` for this device.
+- **6.1 Record:** `HEAD` is exactly **v7.3.6**, `1a0388846138e`. Both
+  v7.3 and this checkout contain the raw-DSD handler. Their only
+  `0x262a` entry under `sound/usb` is `0x9302`; neither matches
+  `0x0001`.
+- **6.2 Record:** `git apply --check --index --verbose` succeeded on the
+  upstream diff. The hunk has a 279-line offset and needs no edits.
+  Comparing the relevant driver files between the author-tested v7.3.5
+  and local `HEAD` showed only an unrelated Behringer boot-quirk change.
+- **6.3 Record:** Exact device-name and ID searches of local source and
+  path-limited history found no equivalent fix. The existing module
+  option provides a manual workaround.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. The author's log implies it was
-   tested on the device; there is no Tested-by tag.
-2. Fixes a real bug: PASS. The device firmware answers the rate read-
-   back wrongly.
-3. Important issue: borderline, but covered by the quirk exception.
-4. Small and contained: PASS, 2 lines.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS with a trivial context fix.
+### Phase 7 — Subsystem
 
-**Exception category:** hardware quirk.
+- **7.1 Record:** ALSA USB audio is an **IMPORTANT**, hardware-specific
+  driver. `CONFIG_SND_USB_AUDIO` builds it into the kernel or as `snd-
+  usb-audio`. [Kconfig](/home/sasha/linux-cve/sound/usb/Kconfig:13)
+- **7.2 Record:** The latest 20 local `sound/usb` commits show active
+  maintenance, including device quirks, descriptor validation, and mixer
+  fixes.
 
-## Verification
-- [Phase 1] Read the upstream commit d602fe6d26c92: the tags are as
-  listed above.
-- [Phase 2] Read `set_sample_rate_v1()` in `clock.c`: the flag only
-  skips the read-back, and the mismatch path only logs a warning.
-- [Phase 2/5] Read `snd_usb_init_quirk_flags_table()`: it returns on the
-  first match, so the device entry replaces the Logitech-wide
-  `CTL_MSG_DELAY_1M` (local line 2593, also present in mainline).
-- [Phase 3] `git log -S`: the Logitech-wide delay came from
-  54a2a3898f469; its rationale is quoted above.
-- [Phase 3] `git log v7.3..HEAD`: b732d57875d8f, a GET_SAMPLE_RATE
-  quirk, is already in 7.3.y.
-- [Phase 4] `b4 dig -a`: v1 only. The thread mbox has Takashi's "Applied
-  to for-next branch."
-- [Phase 4] lei search on lore: no follow-up or regression report for
-  the ALSA quirk.
-- [Phase 6] `git describe HEAD` gives v7.3.6. There is no 08e5 entry,
-  and a46d9d8ed0e85 is not an ancestor of HEAD.
-- [Phase 6] `git apply --check` fails, and so do `-C1` and `patch -F2`.
-  `patch -F3` "succeeds" at line 2526, which is the wrong place.
-- [Phase 6] `an/linus-next` has no later change to the C920 entry.
-- UNVERIFIED: whether the C920 microphone actually fails without the
-  patch, or only logs warnings.
-- UNVERIFIED: whether any C920 unit needs the 1 ms control-message
-  delay.
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is users of matching USB audio
+  hardware who want native DSD playback. The DS2 and JM45 are documented
+  examples.
+- **8.2 Record:** With the default driver settings, the classification
+  occurs when the card is probed. The failure is visible whenever an
+  application with access to the PCM playback device requests native
+  DSD. It requires no timing window or privileged playback operation.
+- **8.3 Record:** **MEDIUM severity.** An advertised playback mode is
+  unusable through native ALSA format selection. The DS2 test
+  demonstrates the practical impact at three rates. The JM45 owner also
+  reported that userspace fell back to DoP or PCM conversion.
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The ID is shared, but both documented products need the same
+  interpretation, and the descriptor check limits which altsettings
+  change. The patch introduces no new transfer, timing, or locking
+  logic.
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes the DS2 hardware
+  test, the independent same-ID report, existing local driver support,
+  and a clean application. The principal limitation is test coverage
+  across other products or firmware revisions using this ID. I did not
+  build the kernel or repeat physical playback on v7.3.6.
+- **9.2 Record:** The six criteria evaluate as follows. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The author tested the same flag
+on the DS2 at three rates. The relevant code matches the tested version.
+|
+| Real user-visible bug | PASS | Native DSD cannot be selected with the
+default `SPECIAL` classification. |
+| Important issue | PASS | Loss of a hardware playback mode. The local
+rules expressly include hardware quirks. |
+| Small and contained | PASS | One table entry, two lines, one file. |
+| No new feature or API | PASS | Reuses the existing driver flag and
+ALSA `DSD_U32_BE` format. |
+| Applies to this tree | PASS | The upstream hunk passed the index and
+working-tree applicability check. |
+
+- **9.3 Record:** The applicable exception is an exact device ID added
+  to an existing driver’s hardware-quirk table.
+- **9.4 Record:** Backport the upstream change as written to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate in path-limited `origin/master` history.
+`git show` verified the subject, author, committer, trailers, and
+reported test. |
+| 2 | `git show --numstat` and the unified diff verified +2/−0 and one
+table hunk. Read the matching macro, lookup, raw-bit check, and format
+replacement. `git diff --check` and `checkpatch.pl` passed. |
+| 3 | Ran line-limited blame on the table, DSD helper, and UAC2 parser.
+Inspected the flag and ddHiFi commits, checked their ancestry against
+release tags and `HEAD`, and searched file and author history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both messages in
+the mbox. Direct web access failed and a raw `curl` request returned
+HTTP 403. `b4` and `lei` retrieved the primary messages. Separate `lei`
+searches covered the author, subject, USB ID, and stable list. |
+| 5 | With no semcode tool available, used `git grep` and source
+inspection to trace probe, format parsing, PCM open, and
+`SNDRV_PCM_IOCTL_HW_PARAMS` through the USB playback callback. Checked
+the existing ALSA format definition and sibling quirks. |
+| 6 | Verified the exact tag, Makefile version, and `HEAD`. Searched
+v7.3 and `HEAD` for the ID, compared v7.3.5 with `HEAD`, checked local
+history for an equivalent fix, and dry-ran the upstream diff against the
+index and working tree. |
+| 7 | Read the sound maintainer entry, USB-audio Kconfig and Makefile,
+and the latest 20 path-limited subsystem commits. |
+| 8 | Cross-checked trigger and scope against the two hardware reports,
+exact-ID lookup, per-altsetting raw flag, and PCM format selection.
+Severity and risk are assessments from that evidence. |
+| 9 | Checked upstream ancestry and the local stable rules.
+**Unverified:** physical playback on v7.3.6, the first affected DS2
+release, and behavior on additional same-ID hardware. |
 
 **YES**
 
@@ -320,18 +400,18 @@ hand context fix; and it drops `CTL_MSG_DELAY_1M` for this device.
  1 file changed, 2 insertions(+)
 
 diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c7ab7284ae5dd..799dc45b8c053 100644
+index 6dfa262ab853d..55842484c706e 100644
 --- a/sound/usb/quirks.c
 +++ b/sound/usb/quirks.c
-@@ -2447,6 +2447,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_CTL_MSG_DELAY_1M),
- 	DEVICE_FLG(0x046d, 0x08ca, /* Logitech Quickcam Fusion */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
-+	DEVICE_FLG(0x046d, 0x08e5, /* Logitech HD Pro Webcam c920 */
-+		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x046d, 0x094c, /* Logitech Brio 100 */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
- 	DEVICE_FLG(0x046d, 0x0991, /* Logitech QuickCam Pro */
+@@ -2718,6 +2718,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_SET_IFACE_FIRST),
+ 	DEVICE_FLG(0x25aa, 0x600b, /* TAE1159 */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
++	DEVICE_FLG(0x262a, 0x0001, /* Fosi Audio DS2 */
++		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x262a, 0x9302, /* ddHiFi TC44C */
+ 		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x2772, 0x0502, /* Musical Fidelity M6s DAC */
 -- 
 2.53.0
 
