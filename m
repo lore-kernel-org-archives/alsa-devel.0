@@ -2,102 +2,103 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9436760DBD7F
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D726C61AC69C
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:51:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fvC8I8qV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1lbMKz3
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=mV6JZUxB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSRnkfPf
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 1705A6060A;
-	Mon, 21 Dec 2026 18:50:40 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 1705A6060A
+	by alsa0.perex.cz (Postfix) with ESMTPS id 61BCF60627;
+	Mon, 21 Dec 2026 18:51:11 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 61BCF60627
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875450;
-	bh=0pGXLZO07z56DT5aSC/nlZD5MIrZGWoIWsSsh41DBLs=;
+	s=default; t=1797875481;
+	bh=okGQaXZwQj15LJ375Fwp1B/buoQU3mIIXqq78Vq6YnU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=fvC8I8qVjQ8u1KHs5VtcxPnax9PayIS3JWStJokv0ew+4+OoH2epJWOf5f6aLkRk/
-	 t2J6Pbn5Kt7AI8z8LUE3mXDpPeLkrpOqEx9Nylk+d0OKRE73kuafYrcXJY5EdW3FhG
-	 Sn03pIALiSxZllhYm5vTV7QzqV26d4SeVA+cr9Yc=
+	b=mV6JZUxB3jK0M/l4Du63hMfW7hiMBBbe6dBY/sxrOxI+CfLK5FWs+vgJXhcXgHc68
+	 7VdBTSiJR/jQB0ahv2fGi66uwo1tmTMZq4H07YN84bVUhCq/HUxkLaoGgaUBtg0O0C
+	 YE80ivVX+HNq+aJFWVf1nttz/OXsIgg1skkKxCUc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 73BEFF898F8; Mon, 21 Dec 2026 18:39:40 +0100 (CET)
+	id 2B3D8F89747; Mon, 21 Dec 2026 18:40:29 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 27FE4F89797;
-	Mon, 21 Dec 2026 18:39:40 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id F1C2AF8974B;
+	Mon, 21 Dec 2026 18:40:28 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5A2BAF8971A; Mon, 21 Dec 2026 18:39:33 +0100 (CET)
+	id 4FC62F806F7; Mon, 21 Dec 2026 18:40:24 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874768;
-	b=T4y3qIpLp8V2/oEtezpToJgERCK3Racn1SI2aL0TyE4jeZLzprvVSWEiRszJsAxiKeWx
-	 JAsMiQV/mZMyPL/7JbMizrIF04/eZr2Y6aBKMPvdXmtSeh4ZV+P4EaHi14WNP9gQ/O6Nu
-	 fbpZnUoI7j7THTcC6RbmluyPEG0eFhjROepdi1D8r7wS2xwILBX8pt62dwQxe80J312nF
-	 5v+TPOni4Qd3v12tbBzW6eKuBQQvMzPBTcVuZ2b/Du+ejFW+p2D6MkJNRNJmTZ2NWf+Us
-	 EZ6mK7OOkp2uKX7XDD2AIYTPvYtfKbXTcotfgIaajd3gWkzEDmCtIZlD5Lbx4UA+1Vw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874818;
+	b=S0cdx+1/kHn32F1LCrXjrEuC0/QDXZmNYojKs7dQluBDwOstaSMut7ljaWY5f7Oic9Zd
+	 02LxUkN59B9VxMyfpMx81ee3nb/xrUtWNExDlE0MpLJAo8FtowaqMpXjg6XYFdUgfsUWb
+	 sfTIbvf+Tbt79OQam9dwAjq3oD1svHdghXhKVgdLiJBloqfPt4oP8jMm2bKcA6rzBn69l
+	 2dYXdkPKN6UrokkhGIwbWmP8HQANfSLYeE6r94lU1jHWfvhpkTvPfg+lLXPcNtgCFhakc
+	 f2ZEUxTF+j9+IEflALiBJnX4/KdGHqsmnGv4F0zEHU+97bKBOQFUjjQ6qS4oVRsBPUA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874768;
+	c=relaxed/simple; t=1797874818;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=0pGXLZO07z56DT5aSC/nlZD5MIrZGWoIWsSsh41DBLs=;
-	b=ExBMIj8fet0AgMmZ2g0GTdL0s7vmN1BAG1ZbD5fNp/0/a2XoJcRBOuEECOOSxK8ZeA2o
-	 AIjj68MLg35y4K8W4MOYjvptU7VOg0bS/XFJWyaPdO0pqzYsqR/rS27hy9swE7F65TjBS
-	 dgvy/5W+/Dxea075VYHdtvvtiYjIiPTgMskEnHMdomuxna1NNxDo+g/op60FdNCL/V6mJ
-	 71sEiGcURaJDI64fZMsuc6qSgd0rz521qGe4lz2zUZxFddF9apEaqzj/1Tshykw7VuTtm
-	 0kDkTb9+ADxzf7XNJBoTtpWITntZJPlsS3A8CWHITWizDMx1EyTvNnEXvFG5S9IEekg==
+	bh=okGQaXZwQj15LJ375Fwp1B/buoQU3mIIXqq78Vq6YnU=;
+	b=UMmtiLfDwbG3I3PNrATDic/PNntmFBK+xgSIlb16te4Z83gJx3gYcA811pbuWB1o5d/+
+	 FJhMk1im7RlQvtsrIeAXtj8fl/diHHj6FM7Z0aHdHjWWucXT0VNa4xArjwkSVs7kHBvFS
+	 CiwcQYZigsCX1n9udSOr29ZdIaYk2FWBa4mrgRb7DHyawLODcHLMeHX+mJ4Milk84P7aE
+	 DJ6eP+r0aagEDfkOcaXH6tNGcNas8n+uxve1waZGUxadmcW/GofPz621Ns7MEAqb5ETd9
+	 ZWd7drfrel1CjiPTIjruE1MElsy9OZrj6mR13zcXrf26VAkYcYhEq9zqJLl1ej3CLMw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=f1lbMKz3;
+ header.s=k20260515 header.b=MSRnkfPf;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 7B839F80805
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:39:27 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7B839F80805
+	by alsa1.perex.cz (Postfix) with ESMTPS id 71AE2F806D4
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:40:17 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 71AE2F806D4
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=f1lbMKz3
+ header.s=k20260515 header.b=MSRnkfPf
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 513F043D48;
-	Mon, 21 Dec 2026 17:39:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 364F51F000D9;
-	Mon, 21 Dec 2026 17:39:25 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 45A8340A43;
+	Mon, 21 Dec 2026 17:40:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161CD1F000DA;
+	Mon, 21 Dec 2026 17:40:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874766;
-	bh=z9wv10QYmOPPV6jsV3tBkulaFOhwdN1qyMBCZ/hNFdI=;
+	s=k20260515; t=1797874816;
+	bh=sSEG8g6zOdCUqdm8IvNEiEq8vL9FNkouYO/PojVlvnE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f1lbMKz3HG27x4/30T57Fv9C6CteI60bGbV6HdmIEvLyHaHHlmtU1Zqm+ysxvy2V8
-	 +f7QoAPEvPcimKG8msiP0ubKo6d9GZY0gweE+j9UX1GctX6rHf6dxFEWB+Ebo9dn63
-	 5i86Ty2VoyGLMycRBU6pRIoQ9p9Y0EUl1nedtID2ocYawZn0yFQCiBoBEsWmpqyAct
-	 cCwzjCepDYOaYC/YLa7NTHaMQTLtWXERrQ87lDti/n32FPrrd964PX1XB54XtG5Ihi
-	 y0Rrh6PbJrRRc9+SLyMAWFQUMbBb88xkuMw/49FQ3z7W7uNulOM3h7SfCFA1ripXbr
-	 NokEUomjhILCg==
+	b=MSRnkfPfnEZooQv/yCVOFpktlu3JKqX1/uTOii/Bdd1D6q0V7AQTIWvpN59YzFm6d
+	 Uo3ZO8g0W32zYTZRIFao16+TtGZerlDG+uk+4gTDnArR9qSUWpu9uzk+T6jUI8adSZ
+	 aYYEomdP01DSmwyHycdWVxvwdURqm3Jj8lnDpl9fc3P7PDqvaphHAxjDiazHUryPWz
+	 PowlQYlxbj+ElZCzJzJx7d5HKM3d0k9i136scMkVv3v9jc6C1x1eilwz+CJBvTqZcg
+	 C2R/mYgyhGQoh+Zf8sKgQ2r/5wcYcupvg37Q/DgdQ4TDp9QgIZBxLHUFr8r0sWBBsv
+	 QqISpWt/yqP9w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andrew Udvare <audvare@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix speaker dropouts on MSI
- GE66 Raider 11UE
-Date: Mon, 21 Dec 2026 12:02:44 -0500
-Message-ID: <20261221171316.1184659-849-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: es8328: Move clk acquisition to
+ the bus probe
+Date: Mon, 21 Dec 2026 12:03:11 -0500
+Message-ID: <20261221171316.1184659-876-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: ED4RNGZ43QBYQ6CE76N6365P4MZNYJNM
-X-Message-ID-Hash: ED4RNGZ43QBYQ6CE76N6365P4MZNYJNM
+Message-ID-Hash: 7HZ6C3UP5IC6Q4K7QOBLIZMMVSTQ66BH
+X-Message-ID-Hash: 7HZ6C3UP5IC6Q4K7QOBLIZMMVSTQ66BH
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ED4RNGZ43QBYQ6CE76N6365P4MZNYJNM/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/7HZ6C3UP5IC6Q4K7QOBLIZMMVSTQ66BH/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,422 +130,331 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Andrew Udvare <audvare@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit e6e5b688f2aa5c899fe6d9d89eaffb4bd8d82e51 ]
+[ Upstream commit 10a45015665e8cb4f865106015246d472d7d7a3d ]
 
-The speakers on this laptop are driven by a Realtek ALC1316 smart amplifier
-sitting behind the ALC298 processing-coefficient tunnel. Nothing configures
-it, so it runs on its power-up defaults with silence detection enabled: the
-speaker path is muted after roughly 0.2 s of quiet and takes roughly 0.4 s
-to reopen. Anything arriving in that window is lost, so the beginning of
-every sound that follows a pause is cut off. It is most obvious with speech
-synthesis, where the first syllable of each utterance disappears, but it
-affects music equally. Headphones do not pass through the amplifier and are
-never affected.
+component->dev is the underlying i2c/spi device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clock with devm_clk_get(component->dev, ...) in the component
+probe therefore leaks a clk reference on every card bind/unbind cycle.
 
-Measured on the affected machine with generated tones: isolated 150 ms
-bursts spaced one second apart are inaudible, the same bursts spaced 100 ms
-apart are heard, and a continuous tone loses only its first 0.4 s.
+Move the devm_clk_get() to es8328_probe() (the shared i2c/spi bus level
+probe) so the clk reference is tied to the physical device lifetime.
 
-Add a fixup that programs the amplifier's initialisation sequence at codec
-init, which turns silence detection off. Writes go through the tunnel with
-coefficient 0x22 selecting the amplifier, 0x23 carrying the 16-bit
-register, 0x24 and 0x25 the value's high and low halves, and 0x26
-committing.
-
-Link: https://github.com/thesofproject/sof/issues/5842
-Signed-off-by: Andrew Udvare <audvare@gmail.com>
-Link: https://patch.msgid.link/20260909193104.26508-1-audvare@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-9-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e6e5b688f2aa5` to the checked-out Linux v7.3.6 tree.** A
-GE66 Raider owner measured complete loss of short sounds on the built-in
-speakers and later confirmed that this patch fixed the problem on that
-laptop. The local driver supports the ALC298 but lacks the MSI amplifier
-setup. All five hunks apply unchanged, and the patched driver object
-compiles against this checkout. [Original submission](https://patch.msgi
-d.link/20260909193104.26508-1-audvare@gmail.com) · [Owner’s post-fix con
-firmation](https://github.com/thesofproject/sof/issues/10475#issuecommen
-t-5612401024)
+**Backport `10a45015665e` to the checked-out v7.3.6 tree.** Each
+successful ES8328 card rebind acquires another clock consumer reference
+on the codec’s bus device. Card removal disables the clock, but the
+references and their managed-resource records accumulate until the bus
+driver detaches. The patch fixes that mismatch by acquiring the clock
+once per bus probe. It applies without edits, builds for both I²C and
+SPI, and passed an isolated callback test. ES8328 hardware testing
+remains unverified.
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action `Fix`. The claimed
-intent is to restore speaker audio lost after quiet intervals on the MSI
-GE66 Raider 11UE. |
-| 1.2 Tags | In order, `Link:` [SOF issue
-5842](https://github.com/thesofproject/sof/issues/5842), `Signed-off-by:
-Andrew Udvare <audvare@gmail.com>`, `Link:` [original submission](https:
-//patch.msgid.link/20260909193104.26508-1-audvare@gmail.com), `Signed-
-off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes:`, `Reported-
-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:`
-trailers. |
-| 1.3 Body | The author attributes the dropout to the ALC1316
-amplifier’s default silence detection. After about 0.2 seconds of quiet,
-reopening the speaker path takes about 0.4 seconds. A 150 ms tone was
-inaudible when repeated one second apart and audible when repeated 100
-ms apart. Continuous audio lost its beginning. Headphones played
-normally. The message gives no affected kernel version or crash trace.
-[Original submission](https://patch.msgid.link/20260909193104.26508-1-
-audvare@gmail.com) |
-| 1.4 Hidden fix | The fix is explicit. The timing measurements explain
-why the user loses whole short sounds as well as the first syllable of
-speech. |
+- **1.1 Record:** Subsystem `ASoC: codecs: es8328`. Action `Move`. The
+  stated intent is to acquire the codec clock in the shared bus probe.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-9-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. The commit carries no `Fixes`, `Reported-by`,
+  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer.
+  [Original submission](https://patch.msgid.link/20260923061305.4041197-
+  9-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author identifies a resource lifetime mismatch.
+  The component probe runs again when the card rebinds, while
+  `component->dev` continues to own resources from the previous bind.
+  The message describes accumulating references and gives no crash,
+  affected version, or user incident.
+- **1.4 Record:** The neutral verb “Move” understates the change. Moving
+  this particular call changes how often a reference is acquired and
+  fixes a recurring leak.
 
-### Phase 2 — Diff
+### Phase 2 · Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/hda/codecs/realtek/alc269.c`, **50
-insertions, 0 deletions**, five hunks. The patch adds one function,
-`alc298_fixup_alc1316_amp()`, and four entries that register or select
-it. |
-| 2.2 Before and after | **Hunk 1** adds the missing amplifier setup,
-guarded by `HDA_FIXUP_ACT_INIT`. **Hunk 2** allocates its internal fixup
-ID. **Hunk 3** maps that ID to the callback. **Hunk 4** adds automatic
-selection for subsystem ID `1462:12fb`. **Hunk 5** adds
-`alc298-alc1316-amp` to the existing manual `model=` choices. |
-| 2.3 Mechanism | Hardware initialization quirk. The callback selects
-amplifier `0x10` with coefficient `0x22`. For each of 39 register/value
-pairs, it writes the register through `0x23`, zero through `0x24`, the
-low value through `0x25`, and commit word `0xb031` through `0x26`. |
-| 2.4 Quality and risk | The loop is bounded by `ARRAY_SIZE(init_seq)`.
-The driver already uses the same coefficient-write helper for model-
-specific amplifier initialization. The material risk is the hardware-
-specific register sequence. The author says it came from the Windows
-driver and confirms the result on the target machine. Automatic
-selection uses one exact subsystem ID. [Hardware-test confirmation](http
-s://github.com/thesofproject/sof/issues/10475#issuecomment-5612401024) |
+- **2.1 Record:** One file, `sound/soc/codecs/es8328.c`, with 5
+  insertions and 8 deletions across `es8328_component_probe()` and
+  `es8328_probe()`.
+- **2.2 Record:** The first hunk removes the clock lookup from component
+  probe. That callback still enables the regulators, prepares and
+  enables the saved clock, and disables the regulators if clock enable
+  fails. The second hunk acquires the clock in bus probe before
+  regulator acquisition and component registration. A lookup failure now
+  returns the clock provider’s error from bus probe.
+- **2.3 Record:** This is a clock-reference and devres leak.
+  `devm_clk_get()` allocates a managed record whose release callback
+  calls `clk_put()`. `es8328_remove()` calls `clk_disable_unprepare()`,
+  which performs no put. On the next bind, the driver overwrites
+  `es8328->clk` while the previous record remains on the bus device.
+  [ES8328 probe and remove](/home/sasha/linux-
+  cve/sound/soc/codecs/es8328.c:811) · [Managed clock acquisition and
+  release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:12)
+- **2.4 Record:** The fix is surgical. It uses the same device and
+  unnamed clock. The material behavior change is earlier detection of a
+  missing or deferred clock provider. The binding requires `clocks`, and
+  `dev_err_probe()` preserves the provider’s errno, including
+  `-EPROBE_DEFER`. [ES8328 binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/sound/everest,es8328.yaml:57) ·
+  [Probe error handling](/home/sasha/linux-cve/drivers/base/core.c:5151)
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame attributes the adjacent Samsung fixup and
-MSI table entries to `aeeb85f26c3bb`, the Realtek driver split. History
-traces ALC298 support to `506b62c33a744`, present in v3.19 and in this
-checkout. Neither identifies when the GE66 first needed its missing
-setup. The earliest verified symptom is the user’s report on 5.17.7.
-[Original bug report](https://github.com/thesofproject/sof/issues/5842)
-|
-| 3.2 `Fixes:` target | No `Fixes:` trailer to follow. The evidence
-establishes an omitted board configuration. An exact regression commit
-is unknown. |
-| 3.3 Related history | The last 20 local changes to the file include
-speaker fixes for other laptops. A later upstream change,
-`c5acc61d8e486`, extends this quirk to the GE76 by adding another ID.
-The GE66 fix stands alone. |
-| 3.4 Author | Scoped HDA history through the upstream candidate
-returned this patch as Andrew Udvare’s only hit. He is the reporter and
-hardware tester. `MAINTAINERS` lists Takashi Iwai and Jaroslav Kysela
-for sound. Iwai committed the patch. [Local maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | The candidate names no prerequisite. The local
-tree has the fixup dispatcher, coefficient-write helper, model table,
-and ALC298 binding it uses. Clean application and compilation confirm
-source compatibility. |
+- **3.1 Record:** Blame identifies `da4ce5607149` as introducing the
+  current `component->dev` spelling in v4.17. The underlying acquisition
+  pattern dates to the original driver, `567e4f98922c`, first present in
+  v3.18. Its codec probe used `devm_clk_get(codec->dev, NULL)`, and
+  remove only disabled the clock. Both commits are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of the
+  original driver and its component conversion established the origin
+  independently.
+- **3.3 Record:** Recent local changes include resume error unwinding
+  (`8232e6079ae6`) and DAPM routing (`5f988d622318`). The upstream file
+  also gained DAI format declarations in `1427806905e4`. Those seven
+  added lines explain the application offset and are independent of
+  clock ownership.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `fsl-asoc-card` component setup and clock-management
+  work. Mark Brown, the committer and second signatory, is a listed ASoC
+  maintainer. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** No prerequisite was identified. The shared bus probe,
+  private clock field, managed clock API, and probe-error helper all
+  exist locally. The isolated build used the ES8328 patch alone.
 
-### Phase 4 — Mailing lists and bug reports
+### Phase 4 · Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
-`b4 dig -a` found one standalone v1. Iwai called the change non-trivial
-and took it through `for-next`. The seven-message thread contains no
-objection to the GE66 fix or explicit stable nomination. [Original
-thread](https://lore.kernel.org/linux-
-sound/20260909193104.26508-1-audvare@gmail.com/T/) · [Maintainer’s
-reply](https://lore.kernel.org/linux-sound/87y0d9je36.wl-tiwai@suse.de/)
-|
-| 4.2 Recipients | `b4 dig -w` listed Udvare, Iwai, Kysela, `linux-
-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Both sound
-maintainers received the submission. Iwai replied. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/09/09/2590) |
-| 4.3 User evidence | One GE66 owner reported repeatable clipped speech
-in 2022, confirmed normal headphone playback, and reported persistence
-in 2025. In September 2026 the same owner explicitly confirmed that the
-submitted patch fixed the laptop. This provides evidence of both the
-fault and the repair. [Bug
-report](https://github.com/thesofproject/sof/issues/5842) · [Post-fix re
-sult](https://github.com/thesofproject/sof/issues/10475#issuecomment-
-5612401024) |
-| 4.4 Related work | Benjamin Pryor independently built and tested the
-same callback on a GE76 after substituting that machine’s ID,
-`1462:1305`. Iwai’s later questions in the thread concerned submission
-of that extra ID. It is outside this candidate and provides
-corroboration on related hardware. [GE76 test](https://github.com/thesof
-project/sof/issues/10475#issuecomment-6381547704) |
-| 4.5 Stable discussion | Stable-archive searches for `GE66` and
-`ALC1316` returned no matches. I found no stable-specific technical
-objection or nomination in the sources checked. |
+- **4.1 Record:** `b4 dig` matched the commit to v2 patch 08/21. It
+  found v1 on September 21 and v2 on September 23, 2026. The ES8328
+  diffs have identical patch IDs. The cover letter credits review
+  feedback for the subject-prefix change. The retrieved discussion
+  contained no ES8328-specific objection, NAK, or stable nomination. [v1
+  patch](https://patch.msgid.link/20260921104640.1941554-9-
+  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
+  3061305.4041197-9-chancel.liu@oss.nxp.com)
+- **4.2 Record:** `b4 dig -w` confirmed that both listed ASoC
+  maintainers, Mark Brown and Liam Girdwood, received the patch, along
+  with `linux-sound` and `linux-kernel`. Brown signed the commit. The
+  retrieved v2 thread contained reviews of sibling patches, with no
+  individual ES8328 review reply.
+- **4.3 Record:** The author explicitly says the ES8328 finding came
+  from code analysis. Repeated card binding had demonstrated the broader
+  lifetime problem on WM8962. No ES8328 hardware result, reporter count,
+  or field failure was verified. [Series cover letter](https://patch.msg
+  id.link/20260923061305.4041197-1-chancel.liu@oss.nxp.com) · [Earlier
+  WM8962 report](https://patch.msgid.link/20260913101531.2787654-1-
+  chancel.liu@oss.nxp.com)
+- **4.4 Record:** The 21-patch series fixes resource ownership in
+  several codecs. ES8328 uses its existing shared probe and consumes no
+  code from a sibling patch. [Series cover letter](https://patch.msgid.l
+  ink/20260923061305.4041197-1-chancel.liu@oss.nxp.com)
+- **4.5 Record:** No stable-specific technical discussion was verified.
+  Exact archive queries returned errors. A broader stable-list query
+  returned 996 messages, with no matching ES8328 clock or rebind
+  subject. Archive coverage is incomplete, so this carries no weight in
+  the verdict.
 
-### Phase 5 — Code semantics
+### Phase 5 · Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `alc298_fixup_alc1316_amp()` is the sole new function.
-All four remaining hunks are registration data. |
-| 5.2 Callers | `alc269_probe()` selects the fixup through
-`snd_hda_pick_fixup()`. `alc_init()` requests `HDA_FIXUP_ACT_INIT`.
-`snd_hda_apply_fixup()` reaches `__snd_hda_apply_fixup()`, whose
-`HDA_FIXUP_FUNC` case invokes the callback. [Probe and
-selection](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458)
-· [Codec init](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:782) ·
-[Dispatcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:783) |
-| 5.3 Callees | `alc_write_coef_idx()` targets codec node `0x20`. Its
-implementation takes the existing coefficient mutex for each index/value
-write and issues the HDA set-index and set-processing-coefficient verbs.
-[Helper definition](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.h:144) · [Write
-implementation](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:28) |
-| 5.4 Reachability | Codec setup calls `snd_hda_codec_build_controls()`
-→ `snd_hda_codec_init()` → `alc_init()`. `alc269_resume()` also calls
-`snd_hda_codec_init()`, so the selected sequence is reapplied on that
-path. Ordinary user playback exposes the audible fault. The new loop
-executes at codec initialization. [Initial setup](/home/sasha/linux-
-cve/sound/hda/common/codec.c:3097) · [Resume](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:1001) |
-| 5.5 Similar patterns | The adjacent `alc298_fixup_samsung_amp()` also
-selects an amplifier and writes a model-specific sequence at
-`HDA_FIXUP_ACT_INIT`. Its addresses and commit word differ. It
-establishes the driver pattern and cannot supply the missing GE66 setup.
-[Samsung fixup](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:1838) |
+- **5.1 Record:** The two modified functions are
+  `es8328_component_probe()` and `es8328_probe()`. The corresponding
+  teardown callback is `es8328_remove()`.
+- **5.2 Record:** `es8328_i2c_probe()` and `es8328_spi_probe()` both
+  pass their physical device to `es8328_probe()`. ASoC stores that
+  device in `component->dev`. Separately, card bind reaches
+  `soc_probe_link_components()`, `soc_probe_component()`, and
+  `snd_soc_component_probe()`, which invokes the codec callback. [I²C
+  entry](/home/sasha/linux-cve/sound/soc/codecs/es8328-i2c.c:32) · [SPI
+  entry](/home/sasha/linux-cve/sound/soc/codecs/es8328-spi.c:22) ·
+  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32)
+- **5.3 Record:** Under the common clock framework, a successful lookup
+  creates a consumer and takes a clock-core reference. Bus-driver
+  cleanup releases managed resources in reverse order. Acquiring the
+  clock before registering the component therefore keeps the handle
+  valid through component teardown. [Clock consumer
+  creation](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
+  component registration](/home/sasha/linux-cve/sound/soc/soc-
+  devres.c:29) · [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
+- **5.4 Record:** The i.MX ES8328 machine driver registers the sound
+  card on its platform device. Unregistering that card reaches
+  `snd_soc_unbind_card()`, component removal, and `es8328_remove()`. The
+  separate I²C codec can remain bound throughout. The Novena device tree
+  describes this exact card/codec arrangement. [Machine
+  driver](/home/sasha/linux-cve/sound/soc/fsl/imx-es8328.c:221) · [Card
+  unbind](/home/sasha/linux-cve/sound/soc/soc-core.c:1995) · [Novena
+  sound card](/home/sasha/linux-
+  cve/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts:190)
+- **5.5 Record:** The local ES8311, ES8316, and ES8323 drivers also
+  acquire managed clocks from `component->dev`. Their separate series
+  entries corroborate the pattern. None is an ES8328 dependency.
 
-### Phase 6 — Local applicability
+### Phase 6 · Local-tree applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138e`. The driver binds codec ID `0x10ec0298`. Its local MSI
-table entries cover `b120` and `b171`; a search of `HEAD:sound` found no
-GE66, `1462:12fb`, or ALC1316 setup. [Codec binding](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9558) · [Local MSI
-entries](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8170) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` accepted all five hunks with both standard context and the
-supplied 20-line context. I applied the patch to a temporary copy of the
-v7.3.6 file, compiled `alc269.o` against this checkout, and verified the
-new callback in the object. |
-| 6.3 Equivalent fixes | Searches of local sound code and path-limited
-history found no alternate GE66 fix. Recent changes to the same tables
-did not conflict. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The checked-out file matches the `HEAD` blob and
+  contains the offending lookup at line 826. [Local
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/es8328.c:826)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  a seven-line offset. A separate application to a temporary copy also
+  succeeded with fuzz disabled. No backport adjustment is needed.
+- **6.3 Record:** File history and the current probe/remove bodies show
+  no equivalent fix. The local remove path balances clock enablement,
+  while bus devres still owns every lookup.
 
-### Phase 7 — Subsystem
+### Phase 7 · Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects built-in
-speaker playback for one automatically matched laptop in the ALSA
-Realtek HDA codec driver. |
-| 7.2 Activity | The Realtek directory is active. Its 20 most recent
-local commits include speaker, microphone, and mute-LED corrections,
-with multiple changes dated November 23, 2026. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is a hardware-specific ASoC codec driver. I²C and SPI front ends
+  share the affected implementation. [Codec
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1297)
+- **7.2 Record:** The codec subsystem is active. Its 20 most recent
+  local commits include runtime-PM unbind, clock-gating, and power-down
+  fixes. ES8328-specific blame establishes that this particular defect
+  is longstanding.
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the GE66 Raider 11UE with matching subsystem
-ID and the ALC269-family codec driver enabled. The checkout’s current
-build configuration disables the Realtek driver, but v7.3.6 supports it
-through `CONFIG_SND_HDA_CODEC_ALC269`. [Local
-Kconfig](/home/sasha/linux-cve/sound/hda/codecs/realtek/Kconfig:45) |
-| 8.2 Trigger | Ordinary playback through the built-in speakers after a
-quiet interval. A user with playback access can encounter it through
-browser speech synthesis or music. The reporter reproduced it
-consistently. [Playback
-report](https://github.com/thesofproject/sof/issues/5842) |
-| 8.3 Severity | **MEDIUM** functional failure. Entire short sounds can
-disappear, making spoken output unintelligible. The report establishes
-an audible failure without a kernel crash or data-corruption symptom. |
-| 8.4 Trade-off | **High benefit on the affected hardware, low overall
-regression risk.** The exact match limits automatic exposure. The
-owner’s successful test addresses the main uncertainty about the
-register values. A runtime test on v7.3.6 covering suspend/resume
-remains unverified. |
+- **8.1 Record:** Exposure is driver- and configuration-specific. It
+  includes ES8328 and devices matched by the same driver, including the
+  I²C ES8388 ID, on systems using real clock acquisition. The checkout’s
+  current `.config` disables `SND_SOC`. The tree supports affected
+  builds, and the isolated build enabled both bus drivers and
+  `COMMON_CLK`.
+- **8.2 Record:** Accumulation requires repeated card binds while the
+  codec bus driver stays attached. Ordinary PCM playback does not
+  traverse the component probe. The verified userspace route is
+  administrative driver rebinding through owner-writable `0200` sysfs
+  attributes. No ordinary unprivileged trigger or field frequency was
+  verified. [Driver bind and unbind attributes](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **8.3 Record:** **MEDIUM** severity. Each successful acquisition
+  retains a clock consumer and a devres record. Rebinds grow the
+  retained state until bus-driver teardown. No ES8328 crash, OOM, data
+  loss, or security consequence was verified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  eliminates recurring allocations on a supported lifecycle path. The
+  main risk is the earlier clock dependency at probe. The clock is
+  already mandatory, its error is propagated, and its enable/disable
+  sequencing is preserved.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 · Stable-rule assessment
 
-**9.1 Record:** The evidence for backporting is a longstanding user-
-visible failure, measured loss of whole sounds, a successful on-device
-test, exact hardware matching, and a clean local apply and compile. The
-evidence for caution is the length and hardware-specific nature of the
-register sequence, which the maintainer also treated as non-trivial. The
-exact first affected kernel and the result of a hardware resume test on
-v7.3.6 remain unknown.
+- **9.1 Record:** Evidence for backporting includes a verified local
+  leak, a concrete machine-driver path, clean application, successful
+  builds, and callback-level testing. The limitations are the narrower
+  trigger, earlier provider lookup, and lack of ES8328 hardware
+  validation. Field frequency and independent stable-list discussion
+  remain unverified.
+- **9.2 Record:**
 
-**9.2 Record:** The checkout’s stable rules explicitly recognize
-hardware quirks that fix real user problems. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Ownership matches the bus
+  lifetime. The patched objects compiled, and the isolated callback test
+  passed. |
+  | Fixes a real bug | PASS | Repeated card binding acquires references
+  that card unbind leaves on the bus device. |
+  | Important issue | PASS | A repeatable, cumulative kernel-resource
+  leak on supported hardware, assessed as medium severity. |
+  | Small and contained | PASS | One file, two functions, +5/−8 lines. |
+  | No new feature or API | PASS | Uses existing driver fields and
+  existing clock and driver-core APIs. |
+  | Applies to this tree | PASS | Both hunks apply without edits and
+  both bus variants compile. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | The match, lifecycle, and
-write sequence are verifiable in code. The owner confirmed the repair on
-the target laptop. |
-| 2. Real user-affecting bug | PASS | The reporter documented clipped
-speech and measured missing short tones. |
-| 3. Important issue | PASS | Repeated loss of audible content is a
-functional hardware defect covered by the quirk criterion. |
-| 4. Small and contained | PASS | One driver file, 50 insertions, 80
-hunk-body lines with standard context. |
-| 5. No new feature or API | PASS | The new name selects a quirk through
-the existing `model=` mechanism. The patch adds no module parameter or
-userspace API. |
-| 6. Applies to the local tree | PASS | All five hunks apply unchanged
-and the patched object compiles. |
-
-**9.3 Record:** The applicable exception is a board-specific audio
-amplifier initialization quirk for an existing driver.
-
-**9.4 Record:** The exact-model hardware result and local compatibility
-checks justify backporting the commit unchanged to v7.3.6.
+- **9.3 Record:** No exception is needed. This qualifies as a resource-
+  leak fix under the ordinary stable rules. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+- **9.4 Record:** The verified leak and low-risk standalone fix justify
+  backporting to v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Matched the subject in path-limited Git history. `git
-  show -s` verified the upstream hash, author, committer, complete body,
-  and four trailers.
-- **Phase 2.** `git show --numstat` and the five-hunk diff verified the
-  file, line count, callback, tables, and selector. Counting the
-  register pairs returned 39.
-- **Phase 3.** Bounded `git blame`, path-limited `git log`, `git show`,
-  and `git merge-base --is-ancestor` verified the driver split, ALC298
-  support history, local ancestry, author history, and upstream
-  presence. Inspection of `c5acc61d8e486` verified that the GE76 change
-  only extends the ID table.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
-  Read all seven archived messages and the two SOF issue discussions.
-  Direct Lore HTML access failed, but the thread mbox succeeded. The
-  stable archive’s mbox searches returned no results. The original
-  `alsa-info` attachments timed out or returned HTTP 504, so I did not
-  independently extract the subsystem ID from those attachments.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced probe, model and subsystem-ID matching, init,
-  resume, fixup dispatch, coefficient writes, and the neighboring
-  Samsung implementation.
-- **Phase 6.** `git describe HEAD`, the Makefile, and the release commit
-  independently identified v7.3.6. `git grep` and scoped history checked
-  for an equivalent fix. Both patch-context checks passed. The temporary
-  Kbuild object compiled and `nm` found `alc298_fixup_alc1316_amp`. The
-  tracked driver file matched `HEAD`.
-- **Phase 7.** Read `MAINTAINERS`, the codec Kconfig and Makefile, and
-  the last 20 Realtek directory commits to verify ownership,
-  configuration, and activity.
-- **Phase 8.** Cross-checked the reported speaker/headphone difference,
-  tone timings, exact-target result, and separate GE76 result against
-  the submission and issue comments. Severity and risk are judgments
-  based on those observations and the match scope.
-- **Phase 9.** Checked the six requested criteria against the local
-  stable rules. Local testing covered the patched object. Full-kernel
-  boot, playback, and suspend/resume on physical GE66 hardware were not
-  independently tested in this review.
+- **Phase 1.** Checked the repository root, version tag, Makefile
+  version, and `HEAD`. Located the exact commit by a path-limited
+  subject search and read its full message and trailers.
+- **Phase 2.** Inspected `git show --numstat`, both diff hunks, the
+  surrounding clock and regulator paths, the DT binding, and
+  `dev_err_probe()`. `git diff --check` passed.
+- **Phase 3.** Ran line-limited blame, inspected the original driver and
+  component conversion, and checked ancestry at the adjacent release
+  tags and local `HEAD`. Reviewed path-limited file, subsystem, author,
+  and function history and the ASoC maintainer entry.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Compared v1/v2 patch
+  IDs, read the 28-message v2 mailbox, cover letter, and earlier report,
+  and searched the stable archive. Direct web access and several exact
+  archive queries failed. `b4` recovered the original submissions and
+  review thread. An initial standalone `b4` library query needed
+  configuration initialization and succeeded on retry.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body inspection to trace both bus callers, card registration
+  and teardown, callback dispatch, managed clock allocation and release,
+  and sibling codec patterns.
+- **Phase 6.** Compared the local file hash with `HEAD`, reviewed recent
+  file history, and ran the clean-application checks. The checkout’s
+  codec source remained unchanged.
+- **Phase 7.** Read codec Kconfig, Makefile entries, device match
+  tables, and the 20 most recent path-limited codec commits.
+- **Phase 8.** Checked the Novena board description, machine driver,
+  sysfs permissions, clock consumer allocation, and bus cleanup. Built
+  patched `es8328.o`, `es8328-i2c.o`, and `es8328-spi.o` against v7.3.6
+  with both bus variants and the common clock framework enabled.
+- **Phase 9.** Ran the actual patched probe/remove callback bodies with
+  mocked kernel services. Three card cycles made zero additional clock
+  lookups and balanced clock and regulator enables. The test also passed
+  deferred clock lookup, clock-enable failure, and regulator-enable
+  failure cases. This was an isolated test. ES8328 hardware behavior,
+  affected-user count, and field failure severity beyond the verified
+  leak remain unverified.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 50 +++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ sound/soc/codecs/es8328.c | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 6cf053bd99383..e3e6f1ec3cd15 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -1848,6 +1848,48 @@ struct alc298_samsung_amp_desc {
- 	unsigned short init_seq[2][2];
- };
+diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
+index aaa6646ad4c5e..e4d073ccb98e4 100644
+--- a/sound/soc/codecs/es8328.c
++++ b/sound/soc/codecs/es8328.c
+@@ -822,14 +822,6 @@ static int es8328_component_probe(struct snd_soc_component *component)
+ 		return ret;
+ 	}
  
-+/*
-+ * The MSI GE66 Raider 11UE drives its speakers through a Realtek ALC1316 smart
-+ * amplifier, reached over the ALC298 coefficient tunnel. Left unconfigured the
-+ * amplifier's silence detection mutes the speaker path after about 0.2 s of
-+ * quiet and takes about 0.4 s to reopen, so the start of every sound that
-+ * follows a pause is lost. Headphones do not pass through the amplifier and are
-+ * unaffected.
-+ *
-+ * Tunnel layout for ALC286/ALC298: coefficient 0x22 selects the amplifier, 0x23
-+ * carries the 16-bit register, 0x24 and 0x25 the value's high and low halves,
-+ * and 0x26 commits. Bit 4 of the commit word is a self-clearing go bit.
-+ */
-+static void alc298_fixup_alc1316_amp(struct hda_codec *codec,
-+				     const struct hda_fixup *fix, int action)
-+{
-+	static const unsigned short init_seq[][2] = {
-+		{ 0x0000, 0x01 }, { 0xc001, 0x14 }, { 0xc003, 0x00 }, { 0xc004, 0x11 },
-+		{ 0xc005, 0x00 }, { 0xc006, 0x00 }, { 0xc007, 0x11 }, { 0xc008, 0x11 },
-+		{ 0xc009, 0x00 }, { 0xc730, 0x06 }, { 0xc612, 0x16 }, { 0xc00f, 0xf7 },
-+		{ 0xc00a, 0xd8 }, { 0xc00b, 0xb7 }, { 0xc60b, 0xff }, { 0xc60c, 0x37 },
-+		{ 0xc605, 0xf0 }, { 0xc020, 0x00 }, { 0xc022, 0xd6 }, { 0xc023, 0x00 },
-+		{ 0xc025, 0xd6 }, { 0xc602, 0x07 }, { 0xc603, 0x07 }, { 0xd101, 0x00 },
-+		{ 0xc093, 0x80 }, { 0xc090, 0x87 }, { 0xc091, 0x11 }, { 0xc614, 0x20 },
-+		{ 0xc615, 0x0a }, { 0xc616, 0x02 }, { 0xc617, 0x00 }, { 0xc050, 0x80 },
-+		{ 0xc051, 0x7f }, { 0xc052, 0x00 }, { 0xc053, 0x70 }, { 0xc054, 0x00 },
-+		{ 0xc0a2, 0x01 }, { 0xc09d, 0x80 }, { 0xc09c, 0x71 }
-+	};
-+	int i;
+-	/* Setup clocks */
+-	es8328->clk = devm_clk_get(component->dev, NULL);
+-	if (IS_ERR(es8328->clk)) {
+-		dev_err(component->dev, "codec clock missing or invalid\n");
+-		ret = PTR_ERR(es8328->clk);
+-		goto clk_fail;
+-	}
+-
+ 	ret = clk_prepare_enable(es8328->clk);
+ 	if (ret) {
+ 		dev_err(component->dev, "unable to prepare codec clk\n");
+@@ -899,6 +891,11 @@ int es8328_probe(struct device *dev, struct regmap *regmap)
+ 
+ 	es8328->regmap = regmap;
+ 
++	es8328->clk = devm_clk_get(dev, NULL);
++	if (IS_ERR(es8328->clk))
++		return dev_err_probe(dev, PTR_ERR(es8328->clk),
++				     "codec clock missing or invalid\n");
 +
-+	if (action != HDA_FIXUP_ACT_INIT)
-+		return;
-+
-+	alc_write_coef_idx(codec, 0x22, 0x0010);
-+
-+	for (i = 0; i < ARRAY_SIZE(init_seq); i++) {
-+		alc_write_coef_idx(codec, 0x23, init_seq[i][0]);
-+		alc_write_coef_idx(codec, 0x24, 0x0000);
-+		alc_write_coef_idx(codec, 0x25, init_seq[i][1]);
-+		alc_write_coef_idx(codec, 0x26, 0xb031);
-+	}
-+}
-+
- static void alc298_fixup_samsung_amp(struct hda_codec *codec,
- 				     const struct hda_fixup *fix, int action)
- {
-@@ -4298,6 +4340,7 @@ enum {
- 	ALC236_FIXUP_HP_15_FD0XXX,
- 	ALC236_FIXUP_LENOVO_INV_DMIC,
- 	ALC298_FIXUP_SAMSUNG_AMP,
-+	ALC298_FIXUP_MSI_GE66_ALC1316_AMP,
- 	ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS,
- 	ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS,
- 	ALC298_FIXUP_LG_GRAM_STYLE_14,
-@@ -6177,6 +6220,10 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc295_fixup_hp_pavilion_mute_led_1b,
- 	},
-+	[ALC298_FIXUP_MSI_GE66_ALC1316_AMP] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc298_fixup_alc1316_amp,
-+	},
- 	[ALC298_FIXUP_SAMSUNG_AMP] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc298_fixup_samsung_amp,
-@@ -8170,6 +8217,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x144d, 0xc1cc, "Samsung Galaxy Book3 Ultra (NT960XFH)", ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS),
- 	SND_PCI_QUIRK(0x1458, 0x900e, "Gigabyte G5 KF5 (2023)", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1458, 0xfa53, "Gigabyte BXBT-2807", ALC283_FIXUP_HEADSET_MIC),
-+	SND_PCI_QUIRK(0x1462, 0x12fb, "MSI GE66 Raider 11UE",
-+		      ALC298_FIXUP_MSI_GE66_ALC1316_AMP),
- 	SND_PCI_QUIRK(0x1462, 0xb120, "MSI Cubi MS-B120", ALC283_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1462, 0xb171, "Cubi N 8GL (MS-B171)", ALC283_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x152d, 0x1082, "Quanta NL3", ALC269_FIXUP_LIFEBOOK),
-@@ -8765,6 +8814,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
- 	{.id = ALC298_FIXUP_HUAWEI_MBX_STEREO, .name = "huawei-mbx-stereo"},
- 	{.id = ALC256_FIXUP_MEDION_HEADSET_NO_PRESENCE, .name = "alc256-medion-headset"},
- 	{.id = ALC298_FIXUP_SAMSUNG_AMP, .name = "alc298-samsung-amp"},
-+	{.id = ALC298_FIXUP_MSI_GE66_ALC1316_AMP, .name = "alc298-alc1316-amp"},
- 	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS, .name = "alc298-samsung-amp-v2-2-amps"},
- 	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS, .name = "alc298-samsung-amp-v2-4-amps"},
- 	{.id = ALC256_FIXUP_SAMSUNG_HEADPHONE_VERY_QUIET, .name = "alc256-samsung-headphone"},
+ 	for (i = 0; i < ARRAY_SIZE(es8328->supplies); i++)
+ 		es8328->supplies[i].supply = supply_names[i];
+ 
 -- 
 2.53.0
 
