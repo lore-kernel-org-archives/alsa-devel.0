@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EB0606CB69
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30C760BBC36
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=sR0aQygI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1bl+0Xu
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CD2kneOs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE98Ffmu
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B93EC6031B;
-	Mon, 21 Dec 2026 18:23:12 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B93EC6031B
+	by alsa0.perex.cz (Postfix) with ESMTPS id 084B56031D;
+	Mon, 21 Dec 2026 18:23:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 084B56031D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873802;
-	bh=V4vxccUlAS83TaPwlNJBvzZW4ZGqsx1suNAJO9LoxwY=;
+	s=default; t=1797873818;
+	bh=cEyq81ltLhdbB9CdxwY1iQcZTO1+oFXEsBOx1SayM0A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=sR0aQygIi1A2E+Jy6yeOw/RwWaq3DnYawIQbUOJ1bwzEKmdGlRRgK+2SBxjJvOo24
-	 aYTmJGRyKqWQ7XiqAXmvwQRlhEh7qKRQkYQhi51qSQ/OTItaPqWCIJ76BV6LLqQGGJ
-	 HLX0oS542tB3mbaNAS2IdgUpXTS2hrn7QeCg2EnI=
+	b=CD2kneOs+KkogklbsOBEizXOR3inzvJ3emN4EzOfPkK0JRv7Dh9wtrkM1QM+REmTJ
+	 6+/j3CjPmcGDJ4OD8b/0i5Epl01uv+l/fbTQI6H0EwZm/Y152LOp7rL61kmw+//brG
+	 fO/ga9cpusKUl/KxuzPAeW6hoJv9TYB7BVcT/cWE=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id E27B7F80845; Mon, 21 Dec 2026 18:20:54 +0100 (CET)
+	id 015A3F80858; Mon, 21 Dec 2026 18:21:04 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id AE8B5F80847;
-	Mon, 21 Dec 2026 18:20:54 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 65EC3F80879;
+	Mon, 21 Dec 2026 18:21:04 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 1C4A1F806F9; Mon, 21 Dec 2026 18:20:50 +0100 (CET)
+	id 0458FF80854; Mon, 21 Dec 2026 18:20:59 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873648;
-	b=bt+g7T7iraMPHiOfPFA2SIfRXR8O3gaMX8OuaAgGSsQeV2Zq5gzEgum7o+nX4Uz9H9ld
-	 Edk7In8jfAk2hbpUmbOKq1niwrCq1ftyWTaOn5zh9kVzcsyw+IiZFKDH5ggf54JyPN1dT
-	 v9jblmtUnG3e4+k5p0tQmqgbiwLdEccUBn2Me7H/uZlKnxkyivi5PsK7F8Hpnb4f+xQEM
-	 mqbNEo7sRok7AxXCp0gElRhrKJKTrEC9SYsoo6z1PPNZR5kYGG57XvPK885zvnYUl0Bij
-	 rNUk81sVc9Nsc+/7LSrJIU7LO1bmHPAW9bD3IjAWN4fL0ms+sF03vRz1wss6HqBv9gg==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873657;
+	b=o9jVhk2Esn/hS8qGCYpkMtEXuCNUvd34dnsyca6kZVkO4T5DWvPY9k/Dn7ll/ybZaYNm
+	 ZFsSYNqtUubQ8sSyuHrsoRnwx3hHw7fIWAh9QIsvZvaOd2eU+4Y3mw22FTZ+5uou++1TX
+	 2sV4I3vGhoNobu/6WTXTAjdh731t6Fy2HQxcB+NM/qkKfwaE6uJgAzCXJcibtdZeaDRvE
+	 FArU3rWbJ5xBmdL7XPwt4Nf0vaHsZgW3X8H/pVgtAAzOcRd545sshPSnFGNFCDw5rhtSf
+	 M6Q/g4wec4PoM9gZCxlC3U4utE//BmUPtdUsBvf7WROUap1QpQywYLhFnq+03fkqf3A==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873648;
+	c=relaxed/simple; t=1797873657;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=V4vxccUlAS83TaPwlNJBvzZW4ZGqsx1suNAJO9LoxwY=;
-	b=VwYeBBy1vJVH3OsYD2RUgIXkFRoVPJe6WsHA7YwLDYNNFgThayOM+mmYx31mt17CKPj4
-	 y8cuEYQqEHhv1xDbmnZPfKwW4L5Vjt6MtEMYuHdmBVTtGcIQv9J7a936WCeLEK6TZDFEF
-	 azYIXB9wFa02Gwu1A1GXdMPQC1V+R1prSLJb9PvpbEyc1xxjXllTpDFgJWrhA1nEz5LKi
-	 DDfPZFQLiughdvhtrANzq1LVylO9DU4GD417x4pyLh0yVVgkftD8dfyf4YAMFQfo6DIAO
-	 2ZZOFPCP9O9dNl5zJi0gUF+HAuPv05H7oUtgBEogib7D0Bfeg+MCb5+kw3kd29T7hng==
+	bh=cEyq81ltLhdbB9CdxwY1iQcZTO1+oFXEsBOx1SayM0A=;
+	b=RHlLvl++LWF1GXYcjTqHEHyVM/6ywqfUk1jOenheVlirsUmRrORrbV2JbD/O9EP9Dtoj
+	 AZxrtTJim4nHF0QURD1gCXSxUidRlziwqdUvB0spd+PFIYLN32/k/4StSGQtJF9IywXO6
+	 5SFDgpdZH8Yrp69zJAyrDnks4ULShFBbFzg+TP5HgGjkF457qJtcsM/1ATZpGm1KOWKpr
+	 IKkiS7JZitqdAiOij3Fh9NBlPkgn5LVuB8mYyPDl71/AegRh+l5Mk/S40MAlTvEku+U8p
+	 WNmakMhMJaM9ESV2D0DSESxuuzzBojNkncG1lKZLtuzrrH04Jp6lRcPiBvEpFEEE1TQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Z1bl+0Xu;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=mE98Ffmu;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 59848F806D0
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:47 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 59848F806D0
+	by alsa1.perex.cz (Postfix) with ESMTPS id 85CA6F80844
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:56 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 85CA6F80844
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Z1bl+0Xu
+ header.s=k20260515 header.b=mE98Ffmu
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2C535622D5;
-	Mon, 21 Dec 2026 17:20:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39321F000E8;
-	Mon, 21 Dec 2026 17:20:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D919541390;
+	Mon, 21 Dec 2026 17:20:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDE941F000D9;
+	Mon, 21 Dec 2026 17:20:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873645;
-	bh=X/PPZ7B2i/GFj47ABYhNy9RP29xtQ4wznxw2dA+96DE=;
+	s=k20260515; t=1797873654;
+	bh=pQ+fevp3A+oy4tg1RjO8TjHhUnMmy99T6HfOdQ/6vUI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z1bl+0XuJvGBi/D32LFULT3iLgR8fGL6RpQcfmMmhv7Q4pU9ENdY7Jgb2BNv1rNk2
-	 SoHizkUnHhwtZ2ZAmUmZJICondU2wjkpRCTcL3vr+wgDhyRcITygxPzqM4vDE+PDJB
-	 he4kyA+hbtDOCaCZk2609o1e2/NTyjfTsTym7ghQ4GrNBGP3lZHkYUECrDzkraVtKO
-	 orsUZKmqRyw6aff8PUyB/RwMa7YBi6mrQdUnwRAD7Y95EUwlYk3zOFXHmabLRYBcLW
-	 z6qabqJO/Lujwinn9vGi/2W9Om8ZmZEaW+Ojpzcb3MSYgWMXMK7DLnyOFA8zuJ4GYN
-	 quyxTfc4zXKEw==
+	b=mE98Ffmu4E56M+gXkxKNkEkHsUFhp+OhGKOFgKJiQ7dw1UfuYFmQen421YtIJrxq0
+	 HoMdNaXgO/dntwqrAIoSGNjt5r+mW9yJO08WJOfkLsExeq+LF2vV8M1dvw4QE5y6rp
+	 CkPKtFwPoYeN1IKZ97Rg7jqNX/ExAWstqFRFPD4jtjWvOEvS3XT1z7xDn20bAys0Vz
+	 IcYe2LndAuEaMLTZ47+W+WhbQz2wkpIha/4DdLRDXxUWcFasP/aQNrnezTHqJRPE2E
+	 rrrDG7ouwl+juiXkO/Re3MLuYZiZ/zruH8LCtOwZQT5nlOGlzdDnUnXjRMjvY/jnd4
+	 g9ztSw17I2C6Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cian Ruane <cian.ruane1@gmail.com>,
+Cc: Munique Feitoza <muniquefeitoz4@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add quirk for Huawei MateBook
- X Pro 2020
-Date: Mon, 21 Dec 2026 11:52:39 -0500
-Message-ID: <20261221171316.1184659-244-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Fix Mic Capture Volume
+ resolution for WebCamera 32e6:9221
+Date: Mon, 21 Dec 2026 11:52:44 -0500
+Message-ID: <20261221171316.1184659-249-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 3INFTVJE4YUUHOHOPUU5TH22YA6RRO4Q
-X-Message-ID-Hash: 3INFTVJE4YUUHOHOPUU5TH22YA6RRO4Q
+Message-ID-Hash: 3VJ4UO7ZPGU4HKVUFH47XNIPZSFDRN2T
+X-Message-ID-Hash: 3VJ4UO7ZPGU4HKVUFH47XNIPZSFDRN2T
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3INFTVJE4YUUHOHOPUU5TH22YA6RRO4Q/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3VJ4UO7ZPGU4HKVUFH47XNIPZSFDRN2T/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,336 +129,291 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Cian Ruane <cian.ruane1@gmail.com>
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-[ Upstream commit f82a447ceebd1012d4dcbc48a4404c7e85d55109 ]
+[ Upstream commit ea6e108b09b91c1686494ff77a6b750a574640fe ]
 
-The Huawei MateBook X Pro 2020 (MACHC-WAX9) has a combined headphone and
-microphone jack, but the BIOS marks pin 0x19 as unconnected (0x411111f0).
-As a result the headset microphone is missing and only the internal
-microphone is available.
+The WebCamera (32e6:9221) reports Mic Capture Volume with range 0..6144
+(0..24 dB) and resolution 1, triggering:
 
-The mic mute LED on the F7 key does not follow the capture mute state
-either. The machine uses the PCI subsystem vendor ID 0x1e83 (Huaqin)
-rather than 0x19e5, so the Huawei vendor-wide quirk that sets up the LED
-does not match.
+  Warning! Unlikely big volume step count (=6144), linear volume or
+  wrong cval->res?
+  [5] FU [Mic Capture Volume] ch = 1, val = 0/6144/1
 
-Add a fixup that configures pin 0x19 as a headset microphone without its
-own jack detection and chains to ALC269_FIXUP_HEADSET_MODE, which enables
-headset mode and the mic mute LED. This is the MACHR-WX9 fixup without
-its other pin overrides. The remaining BIOS pin defaults work, and pin
-0x14, which the MACHR-WX9 uses for a second speaker pair, produces no
-sound on this machine. Configuring pin 0x19 with presence detection
-(0x04a11040) does not work either: the jack state drops to unplugged
-while the headset is still connected.
+Add QUIRK_FLAG_MIC_RES_384 for 0x32e6:0x9221 so the mixer uses a 384
+resolution step (16 steps of 1.5 dB across 0..24 dB).
 
-Tested on: HUAWEI MACHC-WAX9 (MateBook X Pro 2020), BIOS 1.26,
-Ubuntu 26.04 (kernel 7.0.0-38-generic, with this patch backported).
-
-Signed-off-by: Cian Ruane <cian.ruane1@gmail.com>
-Link: https://patch.msgid.link/20261027234732.6893-1-cian.ruane1@gmail.com
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+Link: https://patch.msgid.link/20261201183231.34279-1-muniquefeitoz4@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f82a447ceebd` to the checked-out Linux v7.3.6 tree.** The
-Huawei MateBook X Pro 2020 loses a physical headset input because its
-BIOS marks the microphone pin as disconnected. Its F7 microphone-mute
-indicator also misses the existing Huawei LED quirk. The fix selects one
-subsystem ID, overrides one pin, and uses headset and LED handling
-already present in v7.3.6. The upstream diff needs a context adjustment.
-I verified that the adjusted patch applies and compiled the affected
-driver object. [Verified v7.3.6 backport](/tmp/machc-
-review.FohiYmyg/machc-v7.3.6.patch)
+The WebCamera 32e6:9221 quirk belongs in this 7.3.6 tree. The mixer
+already knows how to fix this class of bogus mic volume, and this device
+is simply missing from the table.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: hda/realtek:` · `Add` · Apply a model-specific
-audio quirk for the Huawei MACHC-WAX9. |
-| 1.2 Tags | `Signed-off-by: Cian Ruane <cian.ruane1@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20261027234732.6893-1-cian.ruane1@gmail.com` ·
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are all the
-trailers. The author’s hardware test is recorded in the body. |
-| 1.3 Failure and cause | The author reports that BIOS 1.26 sets pin
-`0x19` to `0x411111f0`, leaving only the internal microphone available.
-The machine’s PCI subsystem vendor is `0x1e83`, while the Huawei LED
-fallback matches `0x19e5`. The author tested the patch on the physical
-laptop with Ubuntu 26.04 kernel `7.0.0-38-generic`. |
-| 1.4 Hidden fix | The subject says “Add quirk,” but the body identifies
-two observable failures. It also records why the precise pin value
-matters. Enabling independent presence detection made a connected
-headset appear unplugged. [Original submission](https://patch.msgid.link
-/20261027234732.6893-1-cian.ruane1@gmail.com) |
+**Step 1.1:** Record: [ALSA usb-audio] [Fix] Mic Capture Volume
+resolution for WebCamera 32e6:9221. The subject is an explicit fix for
+one USB audio device.
 
-### Phase 2 — Diff analysis
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com> (author)
+- Link: https://patch.msgid.link/20261201183231.34279-1-
+  muniquefeitoz4@gmail.com
+- Signed-off-by: Takashi Iwai <tiwai@suse.de> (ALSA maintainer, applied
+  the patch)
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable. Absence of Fixes: and Cc: stable is expected for this review
+  and is not a negative signal.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **11 additions, 0
-deletions**. Three data declarations change. No function is added or
-modified. |
-| 2.2 Hunk behavior | The first hunk adds the private fixup ID. The
-second gives it a one-pin override, `0x19 = 0x04a11140`, and chains it
-to `ALC269_FIXUP_HEADSET_MODE`. The third selects it for subsystem ID
-`1e83:3e21` during normal codec probe. |
-| 2.3 Mechanism | The local HDA parser skips pins marked
-`AC_JACK_PORT_NONE`. The replacement value describes an external
-microphone and sets `AC_DEFCFG_MISC_NO_PRESENCE`, so the driver can use
-the input without relying on that pin’s faulty jack detection. [Pin
-parser](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:209) ·
-[Jack detection](/home/sasha/linux-cve/sound/hda/common/jack.c:29) |
-| 2.4 Quality and risk | The exact subsystem match and single-pin
-override keep regression risk low. The author tested the alternative
-with presence detection and found it unreliable. The patch also avoids
-overriding speaker pin `0x14`, which the author found produced no sound
-on this model. |
+**Step 1.3:** Record: The webcam reports Mic Capture Volume as 0..6144
+(0..24 dB) with resolution 1. On probe the driver logs `Warning!
+Unlikely big volume step count (=6144)` and `[5] FU [Mic Capture Volume]
+ch = 1, val = 0/6144/1`. The fix adds `QUIRK_FLAG_MIC_RES_384` so the
+control uses a 384-unit step: 6144/384 = 16 steps of 1.5 dB. No kernel
+version range is stated. Root cause, as written by the author, is a
+bogus descriptor resolution.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a direct bug fix, not a hidden one. It is
+also a device quirk, which stable rules treat as a real hardware
+workaround.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Local blame traces the neighboring Huawei entries and
-headset-to-LED chain to `aeeb85f26c3b`, the Realtek driver split.
-Upstream-parent blame traces the neighboring 2019 MACHR-WX9 entry to
-`11bdeb33df05`. Neither establishes when the 2020 laptop first exhibited
-the firmware problem. Its first affected kernel release is unverified. |
-| 3.2 Fixes target | There is no `Fixes:` trailer to follow. The
-reported cause is a firmware pin default and a missing machine match. |
-| 3.3 File history | Recent local changes include a headset-microphone
-fix for ASUS (`7c0b34f98b0a`) and mute-LED support for HP
-(`40ce3ee67f23`). The 2019 Huawei quirk and the neighboring HONOR entry
-are absent from local ancestry. They explain the diff context mismatch.
-|
-| 3.4 Author | The path-limited HDA history search from January 2025
-found this submission as Cian Ruane’s only match. The author supplied
-the hardware test. Takashi Iwai, listed as a SOUND maintainer, committed
-the patch. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | The new entry refers directly to
-`ALC269_FIXUP_HEADSET_MODE`. That fixup already chains to
-`ALC255_FIXUP_MIC_MUTE_LED` locally. The 2019 Huawei quirk is an example
-cited by the author, with no reference to its ID in the added code.
-[Local fixup chain](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:4897) |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list research
+**Step 2.1:** Record: `sound/usb/quirks.c`, +2/−0. One new `DEVICE_FLG`
+entry in `quirk_flags_table[]`. Single-file, surgical. No function body
+changes.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
-`-a` found one revision, v1. The retrieved thread contains the
-submission and Iwai’s reply accepting it. The reply contains no change
-request, objection, or stable nomination. [Submission](https://patch.msg
-id.link/20261027234732.6893-1-cian.ruane1@gmail.com) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87cxspswtr.wl-tiwai@suse.de/)
-|
-| 4.2 Recipients | `b4 dig -w` and the mail headers identify Takashi
-Iwai as the addressee, with Jaroslav Kysela, `linux-sound`, and `linux-
-kernel` copied. Iwai replied. There is no independent `Reviewed-by:` or
-`Tested-by:` trailer. |
-| 4.3 Bug report | The original submission is the firsthand report and
-hardware test. The model-and-symptom archive search returned that
-thread. One tested machine is documented. |
-| 4.4 Series | The submission is a standalone `[PATCH]`. The revision
-and author/subject searches found no companion patch. |
-| 4.5 Stable discussion | Searches of the stable archive by `MACHC-WAX9`
-and by exact subject both returned “No results found.” The decision
-rests on the hardware failure and local code. |
+**Step 2.2:** Record: Before, 32e6:9221 matches no device entry, so
+`quirk_flags` stays clear and `volume_control_quirks()` leaves
+`cval->res` at the descriptor value 1. After, probe sets
+`QUIRK_FLAG_MIC_RES_384`. When the control name is `Mic Capture Volume`,
+`volume_control_quirks()` sets `cval->res = 384`. That runs from
+`get_min_max_with_quirks()` before `check_insane_volume_range()`.
 
-### Phase 5 — Code semantics
+**Step 2.3:** Record: Hardware quirk. USB audio volume units are 1/256
+dB, so range 6144 is 24 dB and resolution 1 is 6144 steps. With `min ==
+0` and `max > 0`, `check_insane_volume_range()` uses threshold 384 and
+warns. Resolution 384 yields 16 steps and stays under that threshold.
+The same flag is already used for other webcams in this file.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The affected objects are the fixup enum,
-`alc269_fixups[]`, and `alc269_fixup_tbl[]`. |
-| 5.2 Callers | The HDA driver core calls the codec’s probe callback.
-The registered ALC256 codec uses `alc269_probe()`, which passes both
-tables to `snd_hda_pick_fixup()`. [Driver binding](/home/sasha/linux-
-cve/sound/hda/common/bind.c:124) · [Quirk selection](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9458) |
-| 5.3 Callees | `snd_hda_apply_fixup()` applies the pin override at
-`PRE_PROBE`, before `alc269_parse_auto_config()`. The headset callback
-sets the parser flags and later installs the headset hooks. The chained
-LED callback enables generic capture-mute LED handling. [Fixup
-dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784) ·
-[Headset callback](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:2130) · [LED
-callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:165)
-|
-| 5.4 Reachability | The omission takes effect automatically at device
-probe. A user encounters it through ordinary headset capture and
-capture-mute controls. The ALSA control-write path is available to a
-process with permission to use the sound device. [ALSA control
-write](/home/sasha/linux-cve/sound/core/control.c:1394) |
-| 5.5 Similar patterns | The local Acer Aspire headset quirk already
-uses a one-pin `0x19` override with independent detection disabled and
-the same headset-mode chain. The Dell four-pole headset fixup also uses
-that chain. [Local examples](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:4887) |
+**Step 2.4:** Record: Obviously correct and minimal.
+`snd_usb_init_quirk_flags_table()` does a linear ID match and returns on
+the first hit, so this entry cannot change any other device. Regression
+risk is limited to this VID:PID. The 384 step matches the reported range
+exactly (6144/384 = 16) and matches the existing webcam workaround.
 
-### Phase 6 — Applicability to this checkout
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Local exposure | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138`. The ALC256 driver, disconnected-pin parser behavior, and
-`0x19e5` Huawei fallback are present. The sound tree contains no MACHC-
-WAX9 or `1e83:3e21` entry. The author’s firmware report therefore
-matches a concrete omission in this checkout. [Huawei vendor
-fallback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8637)
-|
-| 6.2 Backport difficulty | **Minor context adjustment, verified.**
-Plain `git apply --check` rejected the upstream diff at the absent
-MACHR-WX9 context. I relocated the three insertions using local
-neighbors, preserving all 11 upstream additions verbatim. The result
-passed `git apply --check`, applied to a fresh copy of the `HEAD` file,
-and compiled as `alc269.o` with the driver enabled. [Adjusted
-patch](/tmp/machc-review.FohiYmyg/machc-v7.3.6.patch) |
-| 6.3 Alternative fix | Searches by model, subsystem ID, and subject
-found no equivalent local change. The existing `MACH-WX9` entry matches
-`19e5:3204` and uses a different pin configuration. [Existing model
-entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496) |
+**Step 3.1:** Record: The buggy behavior is a missing table entry, not a
+logic error in old lines. The mechanism it depends on is
+`QUIRK_FLAG_MIC_RES_384`, added by `d6e6b9218ced5` ("ALSA: usb-audio:
+Make mic volume workarounds globally applicable", Takashi Iwai,
+2024-11-05). `check_insane_volume_range()` and the warning text come
+from `52dc4b190a31d` (2026-03-04). Both are ancestors of tag `v7.3.6`.
 
-### Phase 7 — Subsystem context
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The descriptor bug
+is device firmware behavior; the kernel side has had the workaround flag
+since 2024.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects one
-subsystem ID in the ALSA Realtek HDA codec driver. Losing the headset
-microphone is a functional failure for users of that machine. |
-| 7.2 Activity | The latest 20 local Realtek commits include microphone,
-speaker, and LED corrections for individual machines. The candidate
-follows an established local driver pattern. |
+**Step 3.3:** Record: Recent `sound/usb/quirks.c` history is a stream of
+per-device quirk lines. `658109ba39303` ("ALSA: usb-audio: Add mic
+resolution quirk for Logitech Webcam C200") is already in `v7.3.6` and
+describes the same warning and a "uselessly fine-grained mixer control",
+with `Cc: stable@vger.kernel.org`. This webcam patch is a single
+standalone patch, not "patch X/Y".
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Munique Feitoza has this one `sound/usb` commit.
+Takashi Iwai, the sound maintainer, applied it.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Users of the MACHC-WAX9 with subsystem ID
-`1e83:3e21` and the ALC269-family codec driver enabled. The hardware
-evidence covers BIOS 1.26. |
-| 8.2 Trigger | Normal codec initialization reads the BIOS pin default.
-Plugging in a headset exposes the missing input, and changing capture
-mute exposes the indicator problem. No special timing or privileged
-operation is required to encounter either symptom during ordinary
-permitted audio use. |
-| 8.3 Severity | **MEDIUM.** The external microphone is unavailable, and
-the F7 indicator fails to track capture mute. The documented impact is
-loss of audio functionality on the affected machine. |
-| 8.4 Benefit and risk | **High benefit for affected users, low
-regression risk.** The patch restores a physical input and its mute
-indication through an exact-ID match, one pin override, and existing
-callbacks. The remaining uncertainty is runtime behavior on v7.3.6
-hardware. The local test covered compilation. |
+**Step 3.5:** Record: No prerequisite commit. `volume_control_quirks()`
+in `v7.3.6` already does `cval->res = 384` for `QUIRK_FLAG_MIC_RES_384`
+when the control is named `Mic Capture Volume`. The new line only sets
+that existing flag.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** firsthand hardware report and test, a
-failure explained by local code, exact subsystem match, and a verified
-backport. **Against:** the original diff needs context adjustment, which
-the supplied patch resolves. **Unresolved:** physical testing of v7.3.6,
-behavior on other BIOS revisions, and the first affected release. |
-| 9.2 Stable criteria | **1 PASS** — the pin encoding and chain agree
-with local code, and the author tested the machine. **2 PASS** — a
-physical input and mute indication fail. **3 PASS** — losing headset
-capture is a user-visible hardware failure covered by the stable rules.
-**4 PASS** — 11 additions in one driver file. **5 PASS** — the diff adds
-only private quirk data. **6 PASS** — the adjusted patch applies and the
-object compiles. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10) |
-| 9.3 Exception | Model-specific hardware quirk in an existing driver. |
-| 9.4 Decision basis | The exact hardware match and verified local fixup
-chain make this suitable for v7.3.6. The adjusted patch carries only the
-changes needed for this laptop. |
+**Step 4.1:** Record: `b4 dig` found one revision, submitted 2026-12-01:
+https://patch.msgid.link/20261201183231.34279-1-
+muniquefeitoz4@gmail.com. Takashi Iwai replied on 2026-12-02
+(`87wlpsxev0.wl-tiwai@suse.de`): "Applied now. Thanks." No NAK, no
+requested changes, no stable nomination in the thread.
 
-### Verification
+**Step 4.2:** Record: Original recipients were Jaroslav Kysela, Takashi
+Iwai, linux-sound@vger.kernel.org, and linux-kernel@vger.kernel.org. The
+sound maintainer both received and applied it.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Used `git show` and `git interpret-trailers --parse` on
-`f82a447ceebd`. Verified the subject, author, committer, three trailers,
-firmware values, and reported hardware test. |
-| 2 | Checked the upstream parent and result blob IDs against the
-supplied diff. `git show --numstat` and hunk inspection confirmed
-`+11/−0`, three declarations, one pin, one ID, and one chain. Decoded
-both pin values against the local HDA definitions. |
-| 3 | Ran range-limited `git blame` on `HEAD` and the upstream parent,
-path-limited file and author logs, and `git merge-base --is-ancestor`
-for the neighboring commits. Checked `MAINTAINERS` and the older Huawei
-LED history. The driver split is in local ancestry. The MACHR-WX9 and
-neighboring HONOR commits are absent. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
-messages. Direct web opens failed and ordinary archive GETs returned
-HTTP 403. The b4 mailbox and public-inbox POST searches supplied the
-thread and search results. Both stable-specific POST queries explicitly
-returned “No results found.” |
-| 5 | Semcode was unavailable. Traced the codec binding, exact-ID
-lookup, pin parser, fixup dispatcher, headset hooks, capture controls,
-and LED trigger in local source. Compared the Acer and Dell entries. |
-| 6 | Checked `git describe HEAD`, the Makefile version, local source,
-and path-limited history. Tested both the rejected upstream diff and the
-successful adjustment. Applied the adjustment to a fresh `HEAD` snapshot
-and verified it matched the compiled source byte-for-byte. Kbuild
-produced an x86-64 `alc269.o` in an isolated build with
-`CONFIG_SND_HDA_CODEC_ALC269=y`. |
-| 7 | Checked the driver’s Kconfig and Makefile and the latest 20 local
-commits under `sound/hda/codecs/realtek/`. |
-| 8 | Cross-checked the reported symptoms against pin parsing, PCI
-matching, ALSA control access, and mic-mute LED handling. Severity and
-risk are assessments based on the documented failure and the scope of
-the diff. |
-| 9 | Checked the six criteria against the local stable rules, the
-author’s test, and the local apply and compile results. **Unverified:**
-runtime behavior on a physical MACHC-WAX9 running this exact build,
-other BIOS revisions, and the first affected kernel release. |
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The bug
+report is the probe warning quoted in the patch. Impact is users of this
+webcam: a warning on mixer build and a 6144-step mic volume control.
+
+**Step 4.4:** Record: Standalone v1. No companion patches.
+
+**Step 4.5:** Record: The patch thread has no stable discussion. A lore
+stable search was blocked by the site's bot check (Anubis), so a prior
+stable-list thread was not confirmed.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: No function is modified. The data change is
+consumed by `snd_usb_init_quirk_flags_table()` and
+`volume_control_quirks()`.
+
+**Step 5.2:** Record: `snd_usb_init_quirk_flags()` in `sound/usb/card.c`
+calls `snd_usb_init_quirk_flags_table()` while the USB audio device is
+created. `volume_control_quirks()` is called from
+`get_min_max_with_quirks()` when a `kctl` is passed. Call sites:
+`__build_feature_ctl()` (`mixer.c:2020`) and `mixer.c:1549`. That is
+device enumeration, not a syscall hot path.
+
+**Step 5.3:** Record: The flag path sets `chip->quirk_flags` and later
+assigns `cval->res`. It does not allocate, lock, or touch other devices.
+
+**Step 5.4:** Record: Plugging in 32e6:9221 reaches mixer construction,
+the warning, and the volume control. Any user of that webcam hits it. It
+is not a privilege boundary.
+
+**Step 5.5:** Record: `v7.3.6` already has 13 `QUIRK_FLAG_MIC_RES_384`
+uses in `sound/usb/quirks.c` (Logitech webcams and others) plus
+`QUIRK_FLAG_MIC_RES_16` entries such as the NexiGo N930W. This is the
+same pattern, not a new mechanism.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: This checkout is Linux 7.3.6 (`Makefile` VERSION
+7, PATCHLEVEL 3, SUBLEVEL 6; `git describe` is
+`v7.3.6-9106-gd1461b6bd0c5b`; tag `v7.3.6` is "Linux 7.3.6",
+2026-11-23). In tag `v7.3.6`, `QUIRK_FLAG_MIC_RES_384` and the warning
+exist, and `0x32e6` does not appear anywhere under `sound/`. The bug is
+present in this tree.
+
+**Step 6.2:** Record: Clean apply. In `v7.3.6`, `DEVICE_FLG(0x32bb,
+0x0004, /* HiBy FC4 */)` is immediately followed by `DEVICE_FLG(0x3302,
+0x17c2, /* TTGK Technology USB-C Audio */)`, which is the insertion
+point. The flag macro and the mixer handler match what the patch uses.
+
+**Step 6.3:** Record: No existing entry for 32e6:9221 in `v7.3.6`. No
+other fix for this ID.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: ALSA USB audio (`sound/usb`). The subsystem is
+important; this change is device-specific.
+
+**Step 7.2:** Record: `quirks.c` is actively extended with small device
+entries. The workaround flag itself has been stable since 2024.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific. Only USB ID 32e6:9221.
+
+**Step 8.2:** Record: Trigger is probing the webcam's mixer (plug-in or
+driver bind). It is reliable, not a rare race. Any user of that camera
+hits it. It is not exploitable by an unprivileged process on a machine
+without the device.
+
+**Step 8.3:** Record: Failure mode is a kernel warning plus a mic
+capture control with 6144 steps instead of 16, so the volume control is
+effectively unusable. The control is still registered:
+`check_insane_volume_range()` only changes the log, and
+`snd_usb_mixer_add_control()` still runs. Severity for affected users is
+MEDIUM (broken mixer control and a warning), not a panic or data
+corruption.
+
+**Step 8.4:** Record: Benefit is real for owners of this camera and
+matches quirks already shipped in 7.3.6. Risk is very low: two lines,
+existing flag, exact ID match, maintainer applied the only submitted
+revision unchanged. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record: For: real probe warning, unusable mic volume
+granularity, existing tested quirk mechanism, two-line device ID, clean
+fit on 7.3.6, maintainer applied it, same class as the C200 quirk
+already in this tree. Against: one device, no crash or corruption, no
+separate Tested-by, no explicit stable nomination. Unresolved: stable-
+list search was blocked by the lore bot check; the patch thread itself
+contains no such discussion.
+
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. Same flag and control name as
+   existing webcam entries; maintainer applied v1 unchanged. The author
+   reported the live warning. There is no separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Quoted probe warning and a
+   6144-step Mic Capture Volume on 32e6:9221.
+3. Important issue? PASS as a hardware quirk that makes the mic volume
+   control usable. It is not a crash, deadlock, or corruption bug.
+4. Small and contained? PASS. +2 lines in one table.
+5. No new features or APIs? PASS. Reuses `QUIRK_FLAG_MIC_RES_384`.
+6. Can apply to this tree? PASS. Flag, handler, and insertion anchors
+   are in `v7.3.6`; the device ID is not.
+
+**Step 9.3:** Record: Hardware quirk for a broken USB audio descriptor.
+That category is appropriate for stable.
+
+**Step 9.4:** This 7.3.6 tree already implements the 384-step mic
+workaround and warns on this exact descriptor. Adding 32e6:9221 fixes
+that camera without changing any other device.
+
+## Verification
+
+- [Phase 1] Commit message tags: author SOB, Link to msgid
+  `20261201183231.34279-1-muniquefeitoz4@gmail.com`, Takashi Iwai SOB.
+  No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc: stable.
+- [Phase 2] Diff is two lines in `quirk_flags_table[]`:
+  `DEVICE_FLG(0x32e6, 0x9221, QUIRK_FLAG_MIC_RES_384)`.
+- [Phase 2] `volume_control_quirks()` (`mixer.c`) sets `cval->res = 384`
+  only for the control name `Mic Capture Volume`.
+- [Phase 2] `check_insane_volume_range()` warns when `steps > 384` for a
+  `min == 0 < max` range; 6144/1 trips it, 6144/384 does not. The
+  control is still added afterward.
+- [Phase 2] `snd_usb_init_quirk_flags_table()` matches one USB ID and
+  returns.
+- [Phase 3] `git merge-base --is-ancestor d6e6b9218ced5 v7.3.6` and
+  `52dc4b190a31d v7.3.6` both succeeded. `0x32e6` is absent from the
+  parent of the quirk commit and from tag `v7.3.6`.
+- [Phase 3] C200 quirk `658109ba39303` is in `v7.3.6` history and its
+  message describes the same warning, calls the control uselessly fine-
+  grained, and has `Cc: stable@vger.kernel.org`.
+- [Phase 4] `b4 dig -c 30a396ee7444d1` and `-a`: single v1. `-w`:
+  Kysela, Iwai, linux-sound, linux-kernel. Mbox reply from Iwai:
+  "Applied now. Thanks."
+- [Phase 4] WebFetch of lore returned 403. Stable-list curl hit an
+  Anubis challenge, so a stable-list thread was not confirmed.
+  UNVERIFIED: any stable@ discussion outside the saved patch mbox.
+- [Phase 5] Call path: `card.c` quirk init at device create;
+  `volume_control_quirks()` from `get_min_max_with_quirks()` in
+  `__build_feature_ctl()` and at `mixer.c:1549`.
+- [Phase 6] `git describe`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile:
+  7.3.6. Tag date 2026-11-23. In `v7.3.6`, HiBy FC4 (`0x32bb:0x0004`) is
+  directly followed by TTGK (`0x3302:0x17c2`), and
+  `volume_control_quirks()` already assigns `cval->res = 384`.
+- [Phase 8] Failure mode verified in code: `usb_audio_warn` plus a
+  6144-step mixer control. Not an oops.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 1f028f628b369..d78d166aeeab8 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4324,6 +4324,7 @@ enum {
- 	ALC255_FIXUP_DELL_HEADSET_MIC,
- 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
- 	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
-+	ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS,
- 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
- 	ALC295_FIXUP_HP_X360,
- 	ALC295_FIXUP_HP_PAVILION_X360,
-@@ -5055,6 +5056,15 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC269_FIXUP_HEADSET_MODE
- 	},
-+	[ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = (const struct hda_pintbl[]) {
-+			{ 0x19, 0x04a11140 }, /* use as headset mic, without its own jack detect */
-+			{ }
-+		},
-+		.chained = true,
-+		.chain_id = ALC269_FIXUP_HEADSET_MODE
-+	},
- 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc298_fixup_huawei_mbx_stereo,
-@@ -8718,6 +8728,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1e50, 0x7007, "Positivo DN50E", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
- 	SND_PCI_QUIRK(0x1e50, 0x7036, "Acer Gadget E10 ETBook", ALC233_FIXUP_WUJIE_SPEAKERS),
- 	SND_PCI_QUIRK(0x1e50, 0x7038, "Positivo DN140", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
-+	SND_PCI_QUIRK(0x1e83, 0x3e21, "Huawei MACHC-WAX9", ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS),
- 	SND_PCI_QUIRK(0x1ee7, 0x204e, "HONOR DRA-XX M1020", ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS),
- 	SND_PCI_QUIRK(0x1ee7, 0x2078, "HONOR BRB-X M1010", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1ee7, 0x2081, "HONOR MRB-XXX M1020", ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO),
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 9e79f833122b2..16de668b98756 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2760,6 +2760,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
+ 	DEVICE_FLG(0x32bb, 0x0004, /* HiBy FC4 */
+ 		   QUIRK_FLAG_DSD_RAW),
++	DEVICE_FLG(0x32e6, 0x9221, /* WebCamera */
++		   QUIRK_FLAG_MIC_RES_384),
+ 	DEVICE_FLG(0x3302, 0x17c2, /* TTGK Technology USB-C Audio */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x3302, 0x39c3, /* NiceHCK Octave */
 -- 
 2.53.0
 
