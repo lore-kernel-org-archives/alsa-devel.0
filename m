@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9B661664B3
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6281E60726F7
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=uj2ZmevR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=knZx4FnV
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Bee1qEmn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcXZQe53
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id DAC6D604C8;
-	Mon, 21 Dec 2026 18:42:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz DAC6D604C8
+	by alsa0.perex.cz (Postfix) with ESMTPS id C782D604E5;
+	Mon, 21 Dec 2026 18:42:36 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C782D604E5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874950;
-	bh=dlePVfZAYGC5WlOeRw1SjoTYhHKOlzpbN6CxBh/5ZVE=;
+	s=default; t=1797874966;
+	bh=5b7vDUiqiuuyKsYVa39402gqAISitppGeXSl4MK13Wo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=uj2ZmevRB5z1sZox1wpvZFeKmwnnh12P4re++zrUyCGptAgLJO/uVoPC5TKapRF9M
-	 ueEcLLI1huFT7XL3sTVUTxD4yt4fPo6cMaTjb7ofDIatg1wRI/pJMjjjdGNF6iHZMH
-	 YObch2muSozLAVhGjU/BTm/8GA7J428PHzrhfznI=
+	b=Bee1qEmnYRNHc2KBL8kRNYpPZYxAyVGRQik3m6+JnTJvoEM6Zr2708Vf145Fcd7Jd
+	 ysP/W7YRK/OgrwG+GDIIi2/0T/Yf0m31qFDG40CpOKSsWYM+BRAl6YrPFFM6yABDnI
+	 0ArNo/RjRPHYPnMSYy7314jD/N1Cj5dzLCi4tfA4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 2DAEEF897EB; Mon, 21 Dec 2026 18:33:55 +0100 (CET)
+	id 97991F89814; Mon, 21 Dec 2026 18:34:28 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1713FF89802;
-	Mon, 21 Dec 2026 18:33:55 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 62ED9F89820;
+	Mon, 21 Dec 2026 18:34:28 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 39778F806B9; Mon, 21 Dec 2026 18:33:48 +0100 (CET)
+	id 68231F80612; Mon, 21 Dec 2026 18:34:24 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,68 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874427;
-	b=hLLnoTbzgVQ9gEHoB+UV7eEvgO88dxo07YFG8IwkgfZ4HgBNq8T7JBOAl7dtksYECXWM
-	 lPz+sl9coEc9fhb6Je/58Nknlz0nQMOHlnQ63/jS7EfGPWQ/Rb1ChTlJgpGgK3sQX43+H
-	 PIs8Dm1hB6bIDfvThOeCrRc90So9YH9xG0aP8r+lc9r2HJ6xLMCrhsYN7TnJQcM/rly2P
-	 ms2CzyIwmaAxrBY9r2E4cvpIuNBiK0vFxYiXs3+XOhwGnoFUtrRqTNxnBNDBNH4f+Ta6+
-	 EPkXu69EH0XP1iIAT/+Hz+fQeGEPtCB6tGDcwsNA6PRz/lIDJlFJcHsBSG9bKEGPJCA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874462;
+	b=R/twGIQwZocVsxOu+1lip+0XmONDcFX0E+mWcPIPRb4BrHe6hRTKEtxO6R+GGXKPVATB
+	 e30qBxVqrwp4L+/CyRxL0v6+5+64sIrdY4WiXTCGApUzKMx3OqDBlY/+CvQdMo9r0tQPf
+	 uJrJMNCCHkspULgfxyWv8mALfLxGi3Z2uXK8WgvCVWimjcQxSBBHt7Ydsh9VPd9kYjxV8
+	 3T/7nFZiVS4wI+ixxiSSJLyKnkmlr30fpMGwYVQwR4WT+eDni85Pik/cNfpSP4kPL0eRT
+	 6YT4fAunFXOoJYVgspqM0CxMmNPwNQPxzQwePaDf3YC3pLRbbdr7EfFVJrR81/JvPGA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874427;
+	c=relaxed/simple; t=1797874462;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=dlePVfZAYGC5WlOeRw1SjoTYhHKOlzpbN6CxBh/5ZVE=;
-	b=IIZmVvlsSLJj4q/0W15SsfT5sJHZr+0Dt7hgwIGnUK/NKPbBpXhZFUJCzRDoQparkJtD
-	 Fb1pBIym+J9MbFsg582zB9C5jEO+fL/K6AK7w7IQd112Fx1nO58I7Xzx/TqeVOxPgNU7c
-	 mSmvoYE4NvpAA1UPEGoXBPS9ZoMuhE0JbCBXozCgNM/l0WE6YgJqoiH9WI8odHh780Sza
-	 m2D6MBMySyxe+Nd/7gFhNeysMK7RFJ/4O3oJGMSZs6oSYEDly9QrwGKa250hMg1pjmXdp
-	 9IfTnU88Vuw71vlJ6Uy2BOQWrtKMS5LtZUURQE/DtNYvGNqC/9Wzmz891Xq5P0hGySg==
+	bh=5b7vDUiqiuuyKsYVa39402gqAISitppGeXSl4MK13Wo=;
+	b=UV8N1brF13rTmpmE+kF89BMzPfbvZ0kQUBAF/emEgrSTpPSr1BKXVPASlv5+D6+ElWGa
+	 LbocV4SOM+34pdcdhZacUCQEXv5uXRuR2I0Cn7iEhAO56PKgttePpc/vhwnae0XJd5PoY
+	 K2mncRUFFj6LhvT0NQplF8HU3qdSY8bdcfYx/XHBzn1wWVkVw8kOUitJpkM0P+q1QNyJ9
+	 C3nKj+GIf0MFcWahX2JxS51xxSR9tm8wBUg0+zpfOkgNXG27B5/sVIp+HqZqEq4odl0Pg
+	 F1iVaSS1ngmHdKhk4zImTjexOdoffpIf0Hxds94MFxHHijRHXHKyVh94tkEyrqghblw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=knZx4FnV;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=mcXZQe53;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id BC0A9F80607
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:33:45 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BC0A9F80607
+	by alsa1.perex.cz (Postfix) with ESMTPS id F2788F80149
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:20 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz F2788F80149
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=knZx4FnV
+ header.s=k20260515 header.b=mcXZQe53
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D15E3624AC;
-	Mon, 21 Dec 2026 17:33:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1C51F000E8;
-	Mon, 21 Dec 2026 17:33:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 93B64413D2;
+	Mon, 21 Dec 2026 17:34:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF8E1F000D9;
+	Mon, 21 Dec 2026 17:34:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874424;
-	bh=QxgzTTzVOkc5pSIdxqFAFQRg2uSLno8ajmZGFG/c4C4=;
+	s=k20260515; t=1797874459;
+	bh=m3Z+szZiwx1ptXsfw/QrLh8RLKQ6wvq4Sg/zQsk9YUM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=knZx4FnV1cawMMZzVxW4PR77zbGdxs2K2PDH5x0VDDa68T/TXI4aWfIZjlSPH/Fg3
-	 mTU7jXOKb5Ed/yEt8HNgfd3NO2Nv1mj0gOYDdXRUThYNf7swat3H0F+iDRKVLGbndn
-	 CLRoLkqdFv9uvKizr1xKUEAwYZgQ2b+/HyDMqz0LSDe7FRIUn7Uj7nkwEfpua+Ygg7
-	 kWhakNkUKo7FAO7CkQcStHhgsH/KHWMsNM9N8twWwoHejZGSVclL/taGLCMJLfeCVw
-	 Tm1HBkx6XieY8b6PZ3+bFN5NJrnMpeUFpVDmdH1DToo14EQzjSKv/Nuqq/2lH+av+E
-	 L2as9AZD7J5TA==
+	b=mcXZQe53As6UFZt3RkPpOSV/vx1Ewq8CaM2WwDgX1P8pCVEyCw5YACf3JmwMcRCLL
+	 dAbfyN8cppHvTOJtlimpQwvmxLkCzAtz2g1suvRzmAf0MPjxT05/5k+QiStYT3i5Ql
+	 Uzp8A/c7jlC1f/r+dWcJ+PqRhDe7Gsm0LmX+1AbyXUVbalqKlhZZsHd7WiBciAUnnq
+	 W2LC3rBobyEun/9lX+nZfBPql9LHF6hNqU1/OaONX084Z8fb7GVj+CrUs8JMT+bltx
+	 ldt4qrRQlbzLoOlpX6mszxFly7guqUqcV6AJ2vIdNz3MN5yR+ofADeT6+sQwh8lECR
+	 qLi8rzOdXMxzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bharat Dev Burman <bharat.singh7924@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	support.opensource@diasemi.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda/realtek: Enable mute LED on HP
- Pavilion Gaming 15 dk-2xxx
-Date: Mon, 21 Dec 2026 11:59:29 -0500
-Message-ID: <20261221171316.1184659-654-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: codecs: da7218: Fix devm resource leaks
+ across card bind/unbind
+Date: Mon, 21 Dec 2026 11:59:51 -0500
+Message-ID: <20261221171316.1184659-676-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +110,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: U6J72VQF7A3VCUDYJIDKVQVCNJFOT2EX
-X-Message-ID-Hash: U6J72VQF7A3VCUDYJIDKVQVCNJFOT2EX
+Message-ID-Hash: CR5EYUZ27BGNMCZHWG4KD7RWFYSB63MR
+X-Message-ID-Hash: CR5EYUZ27BGNMCZHWG4KD7RWFYSB63MR
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/U6J72VQF7A3VCUDYJIDKVQVCNJFOT2EX/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/CR5EYUZ27BGNMCZHWG4KD7RWFYSB63MR/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,308 +131,703 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Bharat Dev Burman <bharat.singh7924@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit c79cbc470fe20824274229622b02061c1e506fcb ]
+[ Upstream commit 116f1bd60ae33ed794c502f56152a0384a80a2d6 ]
 
-The mute LED on the HP Pavilion Gaming 15 dk-2xxx (PCI SSID 103c:88e5)
-does not work out of the box.
+component->dev is the underlying I2C device, so resources requested
+with devm_*(component->dev, ...) in the component .probe are only
+released when the I2C device is removed, not on card unbind. This
+leaks the mclk clock, the regulator bulk, the platform data parsed
+from the device tree and the IRQ on every card bind/unbind cycle.
 
-Add a quirk entry to map this device to ALC245_FIXUP_HP_MUTE_LED_COEFBIT,
-which was verified to control the mute LED properly by a laptop owner
-via hda-verb testing.
+Move the mclk clock and the regulator supplies (pure hardware
+resources tied to the I2C device) to da7218_i2c_probe() using devm on
+&i2c->dev. Likewise move the device tree parsing (da7218_of_to_pdata()),
+which also allocates with devm, to da7218_i2c_probe() and store the
+result in da7218->pdata; the OF helpers now take a struct device so
+they no longer depend on the component. Keep the IRQ in the component
+.probe (it feeds the component) but request it with the non-devm API
+and free it in da7218_remove().
 
-Signed-off-by: Bharat Dev Burman <bharat.singh7924@gmail.com>
-Link: https://patch.msgid.link/20261208232657.19592-2-bharat.singh7924@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-3-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The mute LED on the HP Pavilion Gaming 15 dk-2xxx stays dead because
-this 7.3.6 tree never maps PCI SSID `103c:88e5` to the coefficient-bit
-fixup that already drives the same LED on other HP models. That is a
-one-entry hardware quirk, and it belongs in this tree.
+**Backport `116f1bd60ae3` to the checked-out Linux v7.3.6 tree.** On an
+IRQ-equipped DA7217 or DA7218, unbinding the sound card leaves the
+codec’s non-shared IRQ registered. If the I²C device stays bound, the
+next card bind requests the same IRQ, gets `-EBUSY`, and fails to
+instantiate the card. The patch fixes that failure and the repeated
+acquisition of regulator, clock, and device-tree resources. It applies
+cleanly and the patched driver compiles. The principal evidence gap is
+runtime testing on physical hardware. [Local codec probe and
+remove](/home/sasha/linux-cve/sound/soc/codecs/da7218.c:2955) · [IRQ
+sharing check](/home/sasha/linux-cve/kernel/irq/manage.c:1635) · [ASoC
+card-bind error path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subject: `ALSA: hda/realtek:` / **Enable** / map HP
-Pavilion Gaming 15 dk-2xxx so its mute LED works.
+- **1.1 Record:** Subsystem `ASoC: codecs: da7218`. Action `Fix`. The
+  claimed intent is to give each resource the lifetime of the device or
+  component that uses it.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-3-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. There are no reporter, tester, reviewer,
+  acknowledgment, `Fixes`, or stable-copy trailers. [Original submission
+  ](https://patch.msgid.link/20260923061305.4041197-3-
+  chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author identifies four resources acquired at card
+  bind and owned by the longer-lived I²C device. The body describes
+  accumulation across bind cycles. It gives no affected version, crash
+  trace, or DA7218 hardware report. The `-EBUSY` consequence follows
+  independently from the local code.
+- **1.4 Record:** This is an explicit bug fix. The function-signature
+  changes allow device-tree parsing to run once during I²C probe, which
+  fixes one of the reported leaks.
 
-**Step 1.2.** Tags in the upstream commit
-`c79cbc470fe20824274229622b02061c1e506fcb`:
-- Signed-off-by: Bharat Dev Burman `<bharat.singh7924@gmail.com>`
-- Link: `https://patch.msgid.link/20261208232657.19592-2-
-  bharat.singh7924@gmail.com`
-- Signed-off-by: Takashi Iwai `<tiwai@suse.de>`
-- No `Fixes:` tag (expected for this review)
-- No `Reported-by:` / `Tested-by:` / `Reviewed-by:` in the git message
-- The v2 email was sent **Cc: stable@vger.kernel.org** and to `linux-
-  sound@vger.kernel.org`. Takashi Iwai (HDA maintainer) and Realtek’s
-  Kailang Yang were on the recipients. The stable Cc is in the mail
-  headers, not a `Cc:` trailer in the committed text.
+### Phase 2 — Diff and correctness
 
-**Step 1.3.** The mute LED on HP Pavilion Gaming 15 dk-2xxx (PCI SSID
-`103c:88e5`) does not work out of the box. The author maps it to
-`ALC245_FIXUP_HP_MUTE_LED_COEFBIT`, which a laptop owner checked with
-`hda-verb`. No stack trace, no version range, no crash. The failure is a
-dead mute LED.
+- **2.1 Record:** One file, `sound/soc/codecs/da7218.c`, with **65
+  insertions and 64 deletions**. The patch changes 13 static functions:
+  eight DT value decoders, the DT parser, the supply helper, component
+  probe and remove, and I²C probe.
+- **2.2 Record:** The five supplied hunks have the following effects, in
+  order.
 
-**Step 1.4.** This is not a disguised cleanup. The subject and body
-describe a missing device quirk.
+  | Hunk | Before | After |
+  |---|---|---|
+  | DT helpers | The parser and eight decoders took a component and
+  obtained its device from it. | They use the I²C device directly.
+  Property mappings, defaults, and child-node puts are preserved. |
+  | Supply handling | Each component probe fetched three regulator
+  handles, then enabled the supplies. | The component uses previously
+  acquired handles. Voltage selection and supply enablement still occur
+  at card bind. |
+  | Component initialization | Each bind parsed DT or fetched platform
+  data, then acquired optional MCLK. | Each bind programs the codec from
+  the saved platform data. |
+  | IRQ and removal | Component probe requested a device-managed IRQ.
+  Remove only disabled supplies. | Probe requests the same threaded IRQ
+  with the same flags and cookie. Remove frees it before disabling
+  supplies. An IRQ-request failure still unwinds the supply enable. |
+  | I²C probe | The driver registered the component after regmap setup.
+  | It acquires the supplies and optional MCLK and obtains platform data
+  before registering the component. |
 
-## Phase 2: Diff analysis
+- **2.3 Record:** This is a resource-ownership bug. There is an
+  additional reason the regulator fix matters:
+  `devm_regulator_bulk_get()` saves a pointer to the caller’s array, and
+  the next bulk get overwrites that same array’s consumer pointers.
+  Older devres records therefore cannot recover the overwritten handles
+  at I²C detach. [Regulator devres implementation](/home/sasha/linux-
+  cve/drivers/regulator/devres.c:241) · [Bulk get
+  implementation](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
+- **2.4 Record:** IRQ acquisition is the last fallible operation in
+  component probe. ASoC records whether probe succeeded and invokes the
+  driver’s remove callback accordingly. `free_irq()` waits for executing
+  handlers before the supplies are disabled. Two behavioral changes
+  merit attention: provider errors now surface during I²C probe, and a
+  failed DT allocation that leaves null or partial platform data is
+  retried only at the next I²C probe. [ASoC probe
+  unwind](/home/sasha/linux-cve/sound/soc/soc-core.c:1493) · [IRQ
+  teardown contract](/home/sasha/linux-cve/kernel/irq/manage.c:2004) ·
+  [DT allocation paths](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:2433)
 
-**Step 2.1.** One file, `sound/hda/codecs/realtek/alc269.c`: **+2 /
-−0**. The only change is a new row in `alc269_fixup_tbl[]`. Scope:
-single-file data-table addition.
+### Phase 3 — Git history
 
-**Step 2.2.** Before, SSID `103c:88e5` is absent, so probe falls through
-to the HP vendor quirk `ALC269_FIXUP_HP_MUTE_LED`. That path only
-programs a VREF mute LED when DMI contains `HP_Mute_LED_%d_%x`. After,
-the SSID matches `ALC245_FIXUP_HP_MUTE_LED_COEFBIT` during
-`alc269_probe()` and the coefficient-bit LED callback is installed at
-pre-probe. Only this PCI subsystem ID takes the new path.
+- **3.1 Record:** The ownership pattern dates to `4d50934abd226`, “ASoC:
+  da7218: Add da7218 codec driver,” first present in the v4.5 release
+  cycle. The original source already acquired the clock, regulators, DT
+  allocations, and IRQ against `codec->dev`. Blame identifies
+  `bc596c4256507` as the component conversion and `c6c3581a3e178` as the
+  optional-clock helper conversion.
+- **3.2 Record:** There is no `Fixes:` target. I checked the original
+  driver commit directly and verified that it is an ancestor of local
+  `HEAD`.
+- **3.3 Record:** The recent file history contains changes to I²C
+  matching, DAPM helpers, and DAI formats. The only source difference
+  between the local driver and the candidate’s parent is a 12-line DAI-
+  format addition outside the affected functions.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. The
+  scoped author history includes card binding, clock, and resume fixes.
+  Mark Brown is listed as an ASoC maintainer and signed the commit.
+  [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The submission was patch 2 of 21. Its implementation
+  uses APIs present in v7.3.6 and builds independently. Neither the
+  earlier CPCAP patch nor the DAI-format change is a prerequisite.
 
-**Step 2.3.** Hardware quirk. `alc245_fixup_hp_mute_led_coefbit()` sets
-coefficient index `0x0b`, mask `3 << 2`, on `2 << 2`, off `1 << 2`, then
-registers `coef_mute_led_set`. The same fixup is already used for other
-HP SSIDs in this file, including `103c:88ee`.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.4.** The change is the usual `SND_PCI_QUIRK` line, limited to
-one SSID, and it reuses an existing fixup. A wrong coefficient would
-affect only this laptop’s LED path; the owner’s `hda-verb` check and the
-identical programming on nearby HP boards make that unlikely. No API,
-locking, or control-flow change.
+- **4.1 Record:** `b4 dig` matched the committed diff to **v2 02/21** by
+  exact patch ID. It found v1 and v2. Mark Brown identified the DT
+  allocations omitted from v1 and clarified that his comment applied to
+  DA7218. V2 incorporated that feedback. I found no DA7218-specific NAK
+  or stable nomination in either thread. [Brown’s
+  clarification](https://lore.kernel.org/linux-
+  sound/arEup68eG4XrhnpI@sirena.co.uk/) · [V2 submission](https://patch.
+  msgid.link/20260923061305.4041197-3-chancel.liu@oss.nxp.com)
+- **4.2 Record:** `b4 dig -w` confirmed that Mark Brown, Liam Girdwood,
+  Dialog’s support address, `linux-sound`, and `linux-kernel` were
+  included. Brown’s reply establishes substantive review. The review
+  trailers on neighboring codec patches belong to those patches.
+- **4.3 Record:** The author explicitly says the DA7218 fix came from
+  code analysis and that the individual codecs were not hardware-tested.
+  The reported physical bind/unbind testing was on **WM8962**. I found
+  no independent DA7218 incident report or affected-user count. [V2
+  cover letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
+  hardware report](https://lore.kernel.org/linux-
+  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The series addresses similar ownership errors in
+  separate codec drivers. The DA7218 patch contains its own acquisition,
+  cleanup, and error-path changes. [Series and maintainer
+  response](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.5 Record:** I found no stable-specific discussion of this fix in
+  the retrieved results. Direct archive access and some searches
+  returned errors, so the absence of such discussion is **unverified**
+  and carries no weight in the verdict.
 
-## Phase 3: Git history
+### Phase 5 — Callers, callees, and reachability
 
-**Step 3.1.** `ALC245_FIXUP_HP_MUTE_LED_COEFBIT` and
-`alc245_fixup_hp_mute_led_coefbit()` are in
-`v7.3.6:sound/hda/codecs/realtek/alc269.c` (enum at line 4389, fixup
-entry at line 6954). The function body arrived with the Realtek driver
-split `aeeb85f26c3bb` (2025-07-11), which is an ancestor of `v7.3.6`. At
-`v7.3.6` the table already has the neighbors this patch inserts between:
+- **5.1 Record:** The eight `da7218_of_*` decoders handle `micbias_lvl`,
+  `mic_amp_in_sel`, `dmic_data_sel`, `dmic_samplephase`, `dmic_clkrate`,
+  `jack_rate`, `jack_debounce`, and `jack_thr`. The other functions are
+  `da7218_of_to_pdata`, `da7218_handle_supplies`, `da7218_probe`,
+  `da7218_remove`, and `da7218_i2c_probe`.
+- **5.2 Record:** The DT parser calls all eight decoders. Component
+  probe calls the supply helper. The patch moves the parser’s caller
+  from component probe to I²C probe. The I²C driver and ASoC component
+  driver register their respective probe and remove callbacks. [Driver
+  callback table](/home/sasha/linux-cve/sound/soc/codecs/da7218.c:3015)
+  · [I²C driver](/home/sasha/linux-cve/sound/soc/codecs/da7218.c:3291)
+- **5.3 Record:** The parser reads properties and allocates platform
+  data. The supply helper reads VDDIO voltage, enables the bulk
+  supplies, and programs registers. The IRQ thread reads and clears
+  codec events and can report headphone status through the jack object.
+  That handler has a concrete dependency on component configuration.
+  [Supply handling](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:2624) · [IRQ handler](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:2253)
+- **5.4 Record:** Card registration reaches `snd_soc_bind_card()` →
+  `soc_probe_link_components()` → `soc_probe_component()` →
+  `snd_soc_component_probe()` → `da7218_probe()`. Unregistering an
+  instantiated card removes its components and clears `component->card`,
+  permitting a later bind. The machine driver can be detached and
+  attached through owner-write-only driver sysfs attributes. [Card
+  cleanup](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [Component
+  removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [Driver
+  sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** The neighboring DA7219 driver already uses a threaded
+  IRQ request paired with `free_irq()` in its accessory-detection
+  initialization and exit paths. [DA7219 IRQ
+  lifecycle](/home/sasha/linux-cve/sound/soc/codecs/da7219-aad.c:1019)
 
-```
-103c:88dd  HP Pavilion 15z-ec200          ALC285_FIXUP_HP_MUTE_LED
-103c:88eb  HP Victus 16-e0xxx
-ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT
-103c:88ed  HP Victus 16-e0xxx (MB 88ED)
-ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT
-```
+### Phase 6 — Local applicability
 
-`103c:88e5` is not in that file at `v7.3.6`, and `git grep 0x88e5 v7.3.6
--- sound/` is empty. Upstream `c79cbc470fe` is not an ancestor of
-`v7.3.6`.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138e`. The checked-out driver contains all four problematic
+  acquisitions. Its remove callback only calls
+  `regulator_bulk_disable()`. [Local remove callback](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:2976)
+- **6.2 Record:** `git apply --check --verbose` accepted all five
+  supplied-context hunks at a uniform 12-line offset. No edits were
+  required. I compiled the patched `da7218.o` in a temporary build with
+  the codec, I²C regmap, OF, regulator, and common-clock support
+  enabled.
+- **6.3 Record:** The local file history and the current implementations
+  of component probe, component remove, and ASoC card teardown show no
+  equivalent fix. The codec source in the checkout matched `HEAD`
+  throughout verification.
 
-**Step 3.2.** No `Fixes:` tag. Nothing to follow. The missing row is an
-omission, not a regression of a specific earlier commit.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Recent history of `alc269.c` is a stream of the same kind
-of SSID quirk. This patch does not depend on another commit in a series.
-The message-id suffix `-2` is the v2 submission, not patch 2/N.
+- **7.1 Record:** **PERIPHERAL** by affected population. This is the
+  ASoC codec driver for DA7217 and DA7218 I²C devices. The patch touches
+  one driver. [Device matches](/home/sasha/linux-
+  cve/sound/soc/codecs/da7218.c:3282) · [Driver
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1243)
+- **7.2 Record:** The local 20-commit codec-directory history shows
+  active maintenance, including power-down and unbind fixes. The
+  DA7218-specific history traces this ownership issue back to driver
+  introduction.
 
-**Step 3.4.** Bharat Dev Burman also added `72919c57a055f` (“ALSA:
-hda/realtek: add HP Victus 16-e0xxx mute LED quirk”) in this file.
-Takashi Iwai committed the upstream patch.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** No prerequisite commit. The enum, the fixup function, and
-`snd_hda_gen_add_mute_led_cdev()` are already in this tree. The patch
-can stand alone.
+- **8.1 Record:** The affected population is systems using this codec
+  driver. The IRQ failure requires a configured IRQ. DT allocation
+  growth applies to DT-described devices, and clock-reference growth
+  depends on a supplied MCLK.
+- **8.2 Record:** The trigger is card teardown and another bind while
+  the codec’s I²C driver remains attached. One such cycle suffices for
+  the IRQ conflict. The failure does not require a timing race. The
+  verified manual route requires permission to write driver sysfs
+  attributes. I found no ordinary unprivileged audio-operation trigger
+  or field-frequency measurement.
+- **8.3 Record:** **HIGH for the affected card.** A retained non-shared
+  IRQ causes `-EBUSY` when probe requests it again, and ASoC propagates
+  the failure during card instantiation. Repeated probes also accumulate
+  resources acquired before that request. The evidence establishes loss
+  of audio-card availability. A kernel crash, security impact, or
+  system-wide OOM is unverified.
+- **8.4 Record:** **High benefit for affected systems, low-to-moderate
+  regression risk.** The patch restores card rebinding and bounds
+  resource acquisition. The main risks are the change in probe timing
+  and the lack of physical codec testing. A local test of the patched
+  callbacks passed repeated binds across both device IDs, DT and
+  platform-data paths, and IRQ-present and IRQ-absent configurations.
+  Four injected failure paths also passed using mocked providers.
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** `b4 dig -c c79cbc470fe20824274229622b02061c1e506fcb` found
-the thread:
-- v1 (2026-12-06): https://patch.msgid.link/20261206163627.87681-1-
-  bharat.singh7924@gmail.com
-- v2 (2026-12-09): https://patch.msgid.link/20261208232657.19592-2-
-  bharat.singh7924@gmail.com
+- **9.1 Record:** Evidence for backporting includes a longstanding local
+  bug, a traceable card-registration failure, correct IRQ teardown
+  ordering, maintainer feedback incorporated into v2, clean application,
+  and successful compile and callback tests. Evidence against includes
+  patch length, earlier provider acquisition, and the DT allocation
+  retry change. Physical-hardware behavior and field incidence remain
+  unverified.
+- **9.2 Record:** Applying the requested criteria and the checkout’s
+  written size rule gives the following results. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-v1 and v2 add the same two lines. Takashi rejected v1 only because the
-context did not match (`88eb` had changed): “The patch can't be applied
-either Linus upstream or sound.git tree for-next branch cleanly. Please
-rebase and resubmit.” v2 was rebased onto the current table. Takashi
-replied “Applied now. Thanks.” No NAK of the quirk itself. v2 is the
-committed revision.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | 1. Obviously correct and tested | **PASS** | Ownership and error
+  unwind agree with the local core. The object compiled and the mocked
+  callback tests passed. Physical validation remains open. |
+  | 2. Fixes a real user-affecting bug | **PASS** | The retained IRQ
+  prevents an affected card from rebinding. |
+  | 3. Fixes an important issue | **PASS** | Loss of the sound card and
+  repeated resource acquisition. |
+  | 4. Small and contained | **FAIL** on the written size limit | One
+  driver, but 129 added/deleted lines before context already exceed the
+  documented 100-line limit. Much of the diff passes the device to DT
+  helpers. |
+  | 5. No new feature or API | **PASS** | Existing hardware, properties,
+  register mappings, and public interfaces are preserved. |
+  | 6. Applies to the local tree | **PASS** | Clean application and
+  successful v7.3.6 object build. |
 
-**Step 4.2.** `b4 dig -w` recipients include Takashi Iwai, Jaroslav
-Kysela, Kailang Yang, `linux-sound@vger.kernel.org`, and
-`stable@vger.kernel.org`. The maintainer applied it.
+- **9.3 Record:** No device-ID, quirk, DT-description, build, or
+  documentation exception applies. The technical case is the driver
+  lifecycle failure.
+- **9.4 Record:** I recommend the backport on technical merit despite
+  the size-limit miss. The changes that account for much of its length
+  address a separate, verified allocation leak in the same bind path,
+  and the entire fix applies without dependencies.
 
-**Step 4.3.** There is no bugzilla or syzbot report. The only user
-evidence is the commit text: a laptop owner confirmed the coefficient
-with `hda-verb`. That is unverified beyond the author’s statement; the
-mail thread does not add a separate test report.
+### Verification
 
-**Step 4.4.** Not a multi-patch series. v2 is a rebase of the same one-
-line quirk.
-
-**Step 4.5.** Lore HTML search returned 403, so a separate stable-list
-archive search could not be read. The v2 message itself was delivered to
-`stable@vger.kernel.org` (`X-Mailing-List: stable@vger.kernel.org` in
-the mbox). Nothing in the thread argues against stable.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** No function body changes. The edited object is
-`alc269_fixup_tbl[]`. The fixup it points at is
-`alc245_fixup_hp_mute_led_coefbit()`. The consumer is `alc269_probe()`.
-
-**Step 5.2.** `alc269_probe()` is the Realtek ALC269 codec `.probe`
-(`alc269.c` line 9784). `snd_hda_pick_fixup()` walks `alc269_fixup_tbl`
-by PCI SSID and returns on the first match
-(`sound/hda/common/auto_parser.c`). If `fixup_id` is already set, later
-pin and vendor lookups do nothing. After this entry matches, the HP
-vendor fallback `ALC269_FIXUP_HP_MUTE_LED` is not used for this machine.
-
-**Step 5.3.** The coefbit fixup, on `HDA_FIXUP_ACT_PRE_PROBE`, fills
-`spec->mute_led_coef` and calls `snd_hda_gen_add_mute_led_cdev(codec,
-coef_mute_led_set)`.
-
-**Step 5.4.** Reachable when the HDA driver probes an ALC269-class codec
-on this laptop (`CONFIG_SND_HDA_CODEC_ALC269`). That is every boot of
-this model, not a syscall an unprivileged user aims at a bug. Other
-machines do not match `103c:88e5`.
-
-**Step 5.5.** The same table already binds
-`ALC245_FIXUP_HP_MUTE_LED_COEFBIT` to many HP SSIDs, including Victus
-`103c:88ee` immediately below the insertion point. This is the
-established pattern, not a new mechanism.
-
-## Phase 6: This tree
-
-**Step 6.1.** Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile
-`7.3.6`. The quirk table, the coefbit fixup, and the
-`88dd`/`88eb`/`88ed` neighbors are in `v7.3.6`. SSID `103c:88e5` is not.
-The bug is present in this tree. Upstream `c79cbc470fe` is not an
-ancestor of `v7.3.6` (`merge-base --is-ancestor` exit 1).
-
-**Step 6.2.** The v2 hunk context matches `v7.3.6` around the insertion
-(same `88dd`, `88eb`, `88ed`, `88ee` lines). Expected apply: clean, or
-trivial line-number fuzz. The fixup symbol does not need a rename or a
-dependency commit.
-
-**Step 6.3.** No other quirk in `sound/` at `v7.3.6` mentions `0x88e5`.
-Nothing else already programs this SSID.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Sound / HD-audio Realtek codec. **IMPORTANT** for laptop
-audio users, **PERIPHERAL** relative to core kernel: only owners of this
-SSID change behavior.
-
-**Step 7.2.** `alc269.c` is actively receiving SSID quirks (many in the
-recent path-limited log). The fixup this patch reuses has been in the
-file since the 2025 driver split and through `v7.3.6`.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Driver-specific and config-specific: HP Pavilion Gaming 15
-dk-2xxx with PCI subsystem `103c:88e5`, when
-`CONFIG_SND_HDA_CODEC_ALC269` is built.
-
-**Step 8.2.** Trigger is codec probe on that hardware. It is not a race
-and not an unprivileged security trigger. Every boot of that laptop hits
-it.
-
-**Step 8.3.** Failure mode: mute LED does not follow mute state.
-Severity **MEDIUM** as a user-visible hardware defect. It is not an
-oops, hang, or data corruption. `Documentation/process/stable-kernel-
-rules.rst` lists a hardware quirk as a problem stable accepts.
-
-**Step 8.4.** Benefit: mute LED works on a shipping laptop, using a
-fixup this tree already trusts for sibling HP boards. Risk: two lines,
-one SSID, no shared-structure change. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**For:** Real bug on real hardware; owner-tested coefficient; maintainer
-applied v2; explicitly mailed to stable; two-line SSID quirk; required
-fixup and table context already in `v7.3.6`; same pattern as existing HP
-mute-LED entries; stable rules name hardware quirks as in-scope.
-
-**Against:** Not a crash, leak, or security bug. Impact is one laptop
-model’s LED. User testing is the author’s report, not an independent
-`Tested-by`.
-
-**Unresolved:** Could not read lore HTML (403). No separate stable-list
-discussion beyond the patch being Cc’d there.
-
-Stable checklist:
-1. Obviously correct and tested: **PASS**. Standard table entry; `hda-
-   verb` check; maintainer applied it.
-2. Fixes a real bug that affects users: **PASS**. Mute LED dead on this
-   SSID.
-3. Important issue: **PASS** as a hardware quirk (stable rules name that
-   category). Not a crash or security bug.
-4. Small and contained: **PASS**. +2 lines, one file.
-5. No new features or APIs: **PASS**. Reuses
-   `ALC245_FIXUP_HP_MUTE_LED_COEFBIT`.
-6. Applies to this tree: **PASS**. Fixup and insertion context are in
-   `v7.3.6`; SSID is not.
-
-Exception category: audio codec hardware quirk (`SND_PCI_QUIRK` for one
-laptop).
-
-This should be backported to this 7.3.6 tree.
-
-Verification:
-- [Phase 1] `git show -s c79cbc470fe`: subject, body, Bharat and Takashi
-  sign-offs, Link tag; no `Fixes:` trailer
-- [Phase 1] v2 mbox: `Cc: stable@vger.kernel.org`, `X-Mailing-List:
-  stable@vger.kernel.org`
-- [Phase 2] Upstream stat: `sound/hda/codecs/realtek/alc269.c | 2 ++`;
-  local file shows the new `103c:88e5` row between `88dd` and `88eb`
-- [Phase 2] Read `alc245_fixup_hp_mute_led_coefbit()` (coef `0x0b`, mask
-  `3 << 2`) and `alc269_fixup_hp_mute_led()` (DMI `HP_Mute_LED_%d_%x`
-  only)
-- [Phase 3] `git grep v7.3.6`: enum and fixup present; `0x88e5` absent
-  from `sound/`
-- [Phase 3] `git merge-base --is-ancestor aeeb85f26c3bb v7.3.6` exit 0;
-  `c79cbc470fe` vs `v7.3.6` exit 1
-- [Phase 3] `git log --author="Bharat Dev Burman" --
-  sound/hda/codecs/realtek/alc269.c`: this quirk and the Victus 16-e0xxx
-  quirk
-- [Phase 4] `b4 dig -c c79cbc470fe`: v1 and v2 URLs; v2 is the applied
-  revision
-- [Phase 4] v1 mbox: Takashi asked for a rebase only; v2 mbox: “Applied
-  now. Thanks.”
-- [Phase 4] `b4 dig -w`: Takashi, Kailang, linux-sound, stable
-- [Phase 4] UNVERIFIED: lore HTML and the stable-list search page
-  returned HTTP 403; thread content came from `b4` mboxes
-- [Phase 5] `alc269_probe()` calls `snd_hda_pick_fixup()` on
-  `alc269_fixup_tbl`; `snd_hda_pick_fixup()` returns immediately if
-  `fixup_id` is already set
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6
-- [Phase 6] `v7.3.6` lines around the insertion match the v2 context
-  (`88dd`, `88eb`, `88ed`, `88ee`); `630c45e92db44b` (88ed) is an
-  ancestor of `v7.3.6`
-- [Phase 7] `sound/hda/codecs/realtek/Kconfig`: `SND_HDA_CODEC_ALC269`
-- [Phase 8] Failure mode taken from the commit text and from the vendor-
-  fallback function: LED not programmed unless the DMI string exists
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, `git describe HEAD`, and
+Makefile version. The matching project directory had no `memory/` index.
+A path-limited subject search found `116f1bd60ae3`. `git show` confirmed
+the message, author, trailers, and file. |
+| 2 | Resolved both supplied blob IDs. Compared the full diff, zero-
+context diff, hunk headers, and `--numstat`. Read the clock, regulator,
+IRQ devres, and device-detach implementations to check ownership and
+cleanup. |
+| 3 | Ran targeted blame on allocation, IRQ, and removal lines. Read the
+original driver. `merge-base --is-ancestor` placed its introduction
+after v4.4 and by v4.5-rc1 and confirmed ancestry to local `HEAD`.
+Checked path-limited file, function-name, series, and author history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revision threads,
+Brown’s clarification, the v2 cover letter, and the earlier WM8962
+report. Direct web fetch failed and direct HTTP returned 403. The first
+archive-library query needed configuration initialization, then
+retrieved subject matches. Some stable searches returned 404 or server
+errors. An exhaustive negative stable-list finding remains unverified. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace callback registration, card bind/unbind, error propagation, IRQ
+conflict handling, sysfs permissions, and the DA7219 comparison. |
+| 6 | Compared `HEAD` with the upstream parent, checked standard and
+supplied-context patches, applied the change to a temporary source copy,
+and built the codec object. `file` and `nm` confirmed an x86-64 object
+referencing the real IRQ, regulator, clock, and OF APIs. The checked-out
+codec source still matched `HEAD`. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the codec Makefile, device match
+tables, and the 20 most recent local codec-directory commits. |
+| 8 | Compiled and ran a temporary harness using the four patched
+lifecycle function bodies with mocked providers and register I/O. Eight
+repeated-bind configurations and four injected failures passed. An
+initial mock discarded a register argument and triggered a compiler
+warning. The corrected mock compiled with `-Wall -Werror`. No physical
+DA7217/DA7218 bind test was performed. |
+| 9 | Compared the verified impact, patch size, test coverage, and
+clean-apply result against the local stable rules. No crash,
+exploitability claim, or unverified mailing-list conclusion was used in
+the decision. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/codecs/da7218.c | 129 +++++++++++++++++++-------------------
+ 1 file changed, 65 insertions(+), 64 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 5cce6302cafe9..d88d1a20227b2 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7855,6 +7855,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x88d0, "HP Pavilion 15-eh1xxx (mainboard 88D0)", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x88d1, "HP Pavilion 15-eh1xxx (mainboard 88D1)", ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88dd, "HP Pavilion 15z-ec200", ALC285_FIXUP_HP_MUTE_LED),
-+	SND_PCI_QUIRK(0x103c, 0x88e5, "HP Pavilion Gaming 15 dk-2xxx",
-+		      ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88eb, "HP Victus 16-e0xxx", ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x88ed, "HP Victus 16-e0xxx (MB 88ED)",
- 		      ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT),
+diff --git a/sound/soc/codecs/da7218.c b/sound/soc/codecs/da7218.c
+index 93bd045ed8701..2ed34d8abc82e 100644
+--- a/sound/soc/codecs/da7218.c
++++ b/sound/soc/codecs/da7218.c
+@@ -2286,7 +2286,7 @@ static const struct of_device_id da7218_of_match[] = {
+ MODULE_DEVICE_TABLE(of, da7218_of_match);
+ 
+ static enum da7218_micbias_voltage
+-	da7218_of_micbias_lvl(struct snd_soc_component *component, u32 val)
++	da7218_of_micbias_lvl(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 1200:
+@@ -2308,13 +2308,13 @@ static enum da7218_micbias_voltage
+ 	case 3000:
+ 		return DA7218_MICBIAS_3_0V;
+ 	default:
+-		dev_warn(component->dev, "Invalid micbias level");
++		dev_warn(dev, "Invalid micbias level");
+ 		return DA7218_MICBIAS_1_6V;
+ 	}
+ }
+ 
+ static enum da7218_mic_amp_in_sel
+-	da7218_of_mic_amp_in_sel(struct snd_soc_component *component, const char *str)
++	da7218_of_mic_amp_in_sel(struct device *dev, const char *str)
+ {
+ 	if (!strcmp(str, "diff")) {
+ 		return DA7218_MIC_AMP_IN_SEL_DIFF;
+@@ -2323,39 +2323,39 @@ static enum da7218_mic_amp_in_sel
+ 	} else if (!strcmp(str, "se_n")) {
+ 		return DA7218_MIC_AMP_IN_SEL_SE_N;
+ 	} else {
+-		dev_warn(component->dev, "Invalid mic input type selection");
++		dev_warn(dev, "Invalid mic input type selection");
+ 		return DA7218_MIC_AMP_IN_SEL_DIFF;
+ 	}
+ }
+ 
+ static enum da7218_dmic_data_sel
+-	da7218_of_dmic_data_sel(struct snd_soc_component *component, const char *str)
++	da7218_of_dmic_data_sel(struct device *dev, const char *str)
+ {
+ 	if (!strcmp(str, "lrise_rfall")) {
+ 		return DA7218_DMIC_DATA_LRISE_RFALL;
+ 	} else if (!strcmp(str, "lfall_rrise")) {
+ 		return DA7218_DMIC_DATA_LFALL_RRISE;
+ 	} else {
+-		dev_warn(component->dev, "Invalid DMIC data type selection");
++		dev_warn(dev, "Invalid DMIC data type selection");
+ 		return DA7218_DMIC_DATA_LRISE_RFALL;
+ 	}
+ }
+ 
+ static enum da7218_dmic_samplephase
+-	da7218_of_dmic_samplephase(struct snd_soc_component *component, const char *str)
++	da7218_of_dmic_samplephase(struct device *dev, const char *str)
+ {
+ 	if (!strcmp(str, "on_clkedge")) {
+ 		return DA7218_DMIC_SAMPLE_ON_CLKEDGE;
+ 	} else if (!strcmp(str, "between_clkedge")) {
+ 		return DA7218_DMIC_SAMPLE_BETWEEN_CLKEDGE;
+ 	} else {
+-		dev_warn(component->dev, "Invalid DMIC sample phase");
++		dev_warn(dev, "Invalid DMIC sample phase");
+ 		return DA7218_DMIC_SAMPLE_ON_CLKEDGE;
+ 	}
+ }
+ 
+ static enum da7218_dmic_clk_rate
+-	da7218_of_dmic_clkrate(struct snd_soc_component *component, u32 val)
++	da7218_of_dmic_clkrate(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 1500000:
+@@ -2363,13 +2363,13 @@ static enum da7218_dmic_clk_rate
+ 	case 3000000:
+ 		return DA7218_DMIC_CLK_3_0MHZ;
+ 	default:
+-		dev_warn(component->dev, "Invalid DMIC clock rate");
++		dev_warn(dev, "Invalid DMIC clock rate");
+ 		return DA7218_DMIC_CLK_3_0MHZ;
+ 	}
+ }
+ 
+ static enum da7218_hpldet_jack_rate
+-	da7218_of_jack_rate(struct snd_soc_component *component, u32 val)
++	da7218_of_jack_rate(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 5:
+@@ -2389,13 +2389,13 @@ static enum da7218_hpldet_jack_rate
+ 	case 640:
+ 		return DA7218_HPLDET_JACK_RATE_640US;
+ 	default:
+-		dev_warn(component->dev, "Invalid jack detect rate");
++		dev_warn(dev, "Invalid jack detect rate");
+ 		return DA7218_HPLDET_JACK_RATE_40US;
+ 	}
+ }
+ 
+ static enum da7218_hpldet_jack_debounce
+-	da7218_of_jack_debounce(struct snd_soc_component *component, u32 val)
++	da7218_of_jack_debounce(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 0:
+@@ -2407,13 +2407,13 @@ static enum da7218_hpldet_jack_debounce
+ 	case 4:
+ 		return DA7218_HPLDET_JACK_DEBOUNCE_4;
+ 	default:
+-		dev_warn(component->dev, "Invalid jack debounce");
++		dev_warn(dev, "Invalid jack debounce");
+ 		return DA7218_HPLDET_JACK_DEBOUNCE_2;
+ 	}
+ }
+ 
+ static enum da7218_hpldet_jack_thr
+-	da7218_of_jack_thr(struct snd_soc_component *component, u32 val)
++	da7218_of_jack_thr(struct device *dev, u32 val)
+ {
+ 	switch (val) {
+ 	case 84:
+@@ -2425,76 +2425,76 @@ static enum da7218_hpldet_jack_thr
+ 	case 96:
+ 		return DA7218_HPLDET_JACK_THR_96PCT;
+ 	default:
+-		dev_warn(component->dev, "Invalid jack threshold level");
++		dev_warn(dev, "Invalid jack threshold level");
+ 		return DA7218_HPLDET_JACK_THR_84PCT;
+ 	}
+ }
+ 
+-static struct da7218_pdata *da7218_of_to_pdata(struct snd_soc_component *component)
++static struct da7218_pdata *da7218_of_to_pdata(struct device *dev,
++					       struct da7218_priv *da7218)
+ {
+-	struct da7218_priv *da7218 = snd_soc_component_get_drvdata(component);
+-	struct device_node *np = component->dev->of_node;
++	struct device_node *np = dev->of_node;
+ 	struct device_node *hpldet_np;
+ 	struct da7218_pdata *pdata;
+ 	struct da7218_hpldet_pdata *hpldet_pdata;
+ 	const char *of_str;
+ 	u32 of_val32;
+ 
+-	pdata = devm_kzalloc(component->dev, sizeof(*pdata), GFP_KERNEL);
++	pdata = devm_kzalloc(dev, sizeof(*pdata), GFP_KERNEL);
+ 	if (!pdata)
+ 		return NULL;
+ 
+ 	if (of_property_read_u32(np, "dlg,micbias1-lvl-millivolt", &of_val32) >= 0)
+-		pdata->micbias1_lvl = da7218_of_micbias_lvl(component, of_val32);
++		pdata->micbias1_lvl = da7218_of_micbias_lvl(dev, of_val32);
+ 	else
+ 		pdata->micbias1_lvl = DA7218_MICBIAS_1_6V;
+ 
+ 	if (of_property_read_u32(np, "dlg,micbias2-lvl-millivolt", &of_val32) >= 0)
+-		pdata->micbias2_lvl = da7218_of_micbias_lvl(component, of_val32);
++		pdata->micbias2_lvl = da7218_of_micbias_lvl(dev, of_val32);
+ 	else
+ 		pdata->micbias2_lvl = DA7218_MICBIAS_1_6V;
+ 
+ 	if (!of_property_read_string(np, "dlg,mic1-amp-in-sel", &of_str))
+ 		pdata->mic1_amp_in_sel =
+-			da7218_of_mic_amp_in_sel(component, of_str);
++			da7218_of_mic_amp_in_sel(dev, of_str);
+ 	else
+ 		pdata->mic1_amp_in_sel = DA7218_MIC_AMP_IN_SEL_DIFF;
+ 
+ 	if (!of_property_read_string(np, "dlg,mic2-amp-in-sel", &of_str))
+ 		pdata->mic2_amp_in_sel =
+-			da7218_of_mic_amp_in_sel(component, of_str);
++			da7218_of_mic_amp_in_sel(dev, of_str);
+ 	else
+ 		pdata->mic2_amp_in_sel = DA7218_MIC_AMP_IN_SEL_DIFF;
+ 
+ 	if (!of_property_read_string(np, "dlg,dmic1-data-sel", &of_str))
+-		pdata->dmic1_data_sel =	da7218_of_dmic_data_sel(component, of_str);
++		pdata->dmic1_data_sel =	da7218_of_dmic_data_sel(dev, of_str);
+ 	else
+ 		pdata->dmic1_data_sel =	DA7218_DMIC_DATA_LRISE_RFALL;
+ 
+ 	if (!of_property_read_string(np, "dlg,dmic1-samplephase", &of_str))
+ 		pdata->dmic1_samplephase =
+-			da7218_of_dmic_samplephase(component, of_str);
++			da7218_of_dmic_samplephase(dev, of_str);
+ 	else
+ 		pdata->dmic1_samplephase = DA7218_DMIC_SAMPLE_ON_CLKEDGE;
+ 
+ 	if (of_property_read_u32(np, "dlg,dmic1-clkrate-hz", &of_val32) >= 0)
+-		pdata->dmic1_clk_rate = da7218_of_dmic_clkrate(component, of_val32);
++		pdata->dmic1_clk_rate = da7218_of_dmic_clkrate(dev, of_val32);
+ 	else
+ 		pdata->dmic1_clk_rate = DA7218_DMIC_CLK_3_0MHZ;
+ 
+ 	if (!of_property_read_string(np, "dlg,dmic2-data-sel", &of_str))
+-		pdata->dmic2_data_sel = da7218_of_dmic_data_sel(component, of_str);
++		pdata->dmic2_data_sel = da7218_of_dmic_data_sel(dev, of_str);
+ 	else
+ 		pdata->dmic2_data_sel =	DA7218_DMIC_DATA_LRISE_RFALL;
+ 
+ 	if (!of_property_read_string(np, "dlg,dmic2-samplephase", &of_str))
+ 		pdata->dmic2_samplephase =
+-			da7218_of_dmic_samplephase(component, of_str);
++			da7218_of_dmic_samplephase(dev, of_str);
+ 	else
+ 		pdata->dmic2_samplephase = DA7218_DMIC_SAMPLE_ON_CLKEDGE;
+ 
+ 	if (of_property_read_u32(np, "dlg,dmic2-clkrate-hz", &of_val32) >= 0)
+-		pdata->dmic2_clk_rate = da7218_of_dmic_clkrate(component, of_val32);
++		pdata->dmic2_clk_rate = da7218_of_dmic_clkrate(dev, of_val32);
+ 	else
+ 		pdata->dmic2_clk_rate = DA7218_DMIC_CLK_3_0MHZ;
+ 
+@@ -2508,7 +2508,7 @@ static struct da7218_pdata *da7218_of_to_pdata(struct snd_soc_component *compone
+ 		if (!hpldet_np)
+ 			return pdata;
+ 
+-		hpldet_pdata = devm_kzalloc(component->dev, sizeof(*hpldet_pdata),
++		hpldet_pdata = devm_kzalloc(dev, sizeof(*hpldet_pdata),
+ 					    GFP_KERNEL);
+ 		if (!hpldet_pdata) {
+ 			of_node_put(hpldet_np);
+@@ -2519,14 +2519,14 @@ static struct da7218_pdata *da7218_of_to_pdata(struct snd_soc_component *compone
+ 		if (of_property_read_u32(hpldet_np, "dlg,jack-rate-us",
+ 					 &of_val32) >= 0)
+ 			hpldet_pdata->jack_rate =
+-				da7218_of_jack_rate(component, of_val32);
++				da7218_of_jack_rate(dev, of_val32);
+ 		else
+ 			hpldet_pdata->jack_rate = DA7218_HPLDET_JACK_RATE_40US;
+ 
+ 		if (of_property_read_u32(hpldet_np, "dlg,jack-debounce",
+ 					 &of_val32) >= 0)
+ 			hpldet_pdata->jack_debounce =
+-				da7218_of_jack_debounce(component, of_val32);
++				da7218_of_jack_debounce(dev, of_val32);
+ 		else
+ 			hpldet_pdata->jack_debounce =
+ 				DA7218_HPLDET_JACK_DEBOUNCE_2;
+@@ -2534,7 +2534,7 @@ static struct da7218_pdata *da7218_of_to_pdata(struct snd_soc_component *compone
+ 		if (of_property_read_u32(hpldet_np, "dlg,jack-threshold-pct",
+ 					 &of_val32) >= 0)
+ 			hpldet_pdata->jack_thr =
+-				da7218_of_jack_thr(component, of_val32);
++				da7218_of_jack_thr(dev, of_val32);
+ 		else
+ 			hpldet_pdata->jack_thr = DA7218_HPLDET_JACK_THR_84PCT;
+ 
+@@ -2626,18 +2626,7 @@ static int da7218_handle_supplies(struct snd_soc_component *component)
+ 	struct da7218_priv *da7218 = snd_soc_component_get_drvdata(component);
+ 	struct regulator *vddio;
+ 	u8 io_voltage_lvl = DA7218_IO_VOLTAGE_LEVEL_2_5V_3_6V;
+-	int i, ret;
+-
+-	/* Get required supplies */
+-	for (i = 0; i < DA7218_NUM_SUPPLIES; ++i)
+-		da7218->supplies[i].supply = da7218_supply_names[i];
+-
+-	ret = devm_regulator_bulk_get(component->dev, DA7218_NUM_SUPPLIES,
+-				      da7218->supplies);
+-	if (ret) {
+-		dev_err(component->dev, "Failed to get supplies\n");
+-		return ret;
+-	}
++	int ret;
+ 
+ 	/* Determine VDDIO voltage provided */
+ 	vddio = da7218->supplies[DA7218_SUPPLY_VDDIO].consumer;
+@@ -2875,21 +2864,8 @@ static int da7218_probe(struct snd_soc_component *component)
+ 	if (ret)
+ 		return ret;
+ 
+-	/* Handle DT/Platform data */
+-	if (component->dev->of_node)
+-		da7218->pdata = da7218_of_to_pdata(component);
+-	else
+-		da7218->pdata = dev_get_platdata(component->dev);
+-
+ 	da7218_handle_pdata(component);
+ 
+-	/* Check if MCLK provided, if not the clock is NULL */
+-	da7218->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(da7218->mclk)) {
+-		ret = PTR_ERR(da7218->mclk);
+-		goto err_disable_reg;
+-	}
+-
+ 	/* Default PC to free-running */
+ 	snd_soc_component_write(component, DA7218_PC_COUNT, DA7218_PC_FREERUN_MASK);
+ 
+@@ -2953,10 +2929,10 @@ static int da7218_probe(struct snd_soc_component *component)
+ 	}
+ 
+ 	if (da7218->irq) {
+-		ret = devm_request_threaded_irq(component->dev, da7218->irq, NULL,
+-						da7218_irq_thread,
+-						IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+-						"da7218", component);
++		ret = request_threaded_irq(da7218->irq, NULL,
++					   da7218_irq_thread,
++					   IRQF_TRIGGER_LOW | IRQF_ONESHOT,
++					   "da7218", component);
+ 		if (ret != 0) {
+ 			dev_err(component->dev, "Failed to request IRQ %d: %d\n",
+ 				da7218->irq, ret);
+@@ -2977,6 +2953,9 @@ static void da7218_remove(struct snd_soc_component *component)
+ {
+ 	struct da7218_priv *da7218 = snd_soc_component_get_drvdata(component);
+ 
++	if (da7218->irq)
++		free_irq(da7218->irq, component);
++
+ 	regulator_bulk_disable(DA7218_NUM_SUPPLIES, da7218->supplies);
+ }
+ 
+@@ -3247,7 +3226,7 @@ static const struct regmap_config da7218_regmap_config = {
+ static int da7218_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct da7218_priv *da7218;
+-	int ret;
++	int i, ret;
+ 
+ 	da7218 = devm_kzalloc(&i2c->dev, sizeof(*da7218), GFP_KERNEL);
+ 	if (!da7218)
+@@ -3272,6 +3251,28 @@ static int da7218_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	/* Get required supplies */
++	for (i = 0; i < DA7218_NUM_SUPPLIES; ++i)
++		da7218->supplies[i].supply = da7218_supply_names[i];
++
++	ret = devm_regulator_bulk_get(&i2c->dev, DA7218_NUM_SUPPLIES,
++				      da7218->supplies);
++	if (ret) {
++		dev_err(&i2c->dev, "Failed to get supplies\n");
++		return ret;
++	}
++
++	/* Check if MCLK provided, if not the clock is NULL */
++	da7218->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(da7218->mclk))
++		return PTR_ERR(da7218->mclk);
++
++	/* Handle DT/Platform data */
++	if (i2c->dev.of_node)
++		da7218->pdata = da7218_of_to_pdata(&i2c->dev, da7218);
++	else
++		da7218->pdata = dev_get_platdata(&i2c->dev);
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 			&soc_component_dev_da7218, &da7218_dai, 1);
+ 	if (ret < 0) {
 -- 
 2.53.0
 
