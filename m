@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656F1606A650
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:05:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71CB606A650
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=cVbllpKH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MABSemXl
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qyv0ROvK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpiBe7ju
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9A93C6092A;
-	Mon, 21 Dec 2026 19:05:33 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9A93C6092A
+	by alsa0.perex.cz (Postfix) with ESMTPS id 158FD60912;
+	Mon, 21 Dec 2026 19:05:50 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 158FD60912
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876343;
-	bh=+zCy9CESWg23qYZY4OJ642Cy4XPq55HGirI+EE6xcoE=;
+	s=default; t=1797876360;
+	bh=TYw5KSlWg4kbFdfASU19UDBnNPX37J7vTcoZT+jT6Po=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=cVbllpKHLm0usNSsRL7bk725IiIE5P4wXfF2pMwnqSMvwfE7q06BO48yxB8sau16e
-	 jMMW3Yz0KBWg26ZmDlefV+Q6FUkmXte11d9yojyaU+K8JAxFuMwoJoTnrIdsETuNup
-	 a2pyWKssrIUdi6CBqRfMPgbr6nfzIyQHQo0T2Rzg=
+	b=qyv0ROvK2H7OSOxd5W9wZXfUZbWZvk8fAIh5EiP9o7pXhCJHSNtLQES+JG1/Rq/YG
+	 5OxuEc2K4/5FIigb+u5LbuErYUdV4VoSCsMk5JRgHGgH6oV9BrdC+fvtwId8anw2F6
+	 FH1BzHHo6+l/6zr5YM0dCapAvIKsLGV+nj8yy1r4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5C1BEF89D27; Mon, 21 Dec 2026 18:50:14 +0100 (CET)
+	id 5DC24F89D41; Mon, 21 Dec 2026 18:50:17 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id D7687F89D27;
-	Mon, 21 Dec 2026 18:50:13 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 7E276F89D3A;
+	Mon, 21 Dec 2026 18:50:17 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BB063F89701; Mon, 21 Dec 2026 18:50:06 +0100 (CET)
+	id C8922F89701; Mon, 21 Dec 2026 18:50:07 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875403;
-	b=YVHutsFNA9pLdOBnpsS+XFJi7DpGjLvCS90TfLQT6LFLB801kfyRh0+yDg/gx/q4MmxY
-	 ABSG6NNjWtamQbHD1+oY/diGAXBl3BVR/CVrOYu9vwH7vn0shT5uat6OB6uUAPMI3g0pS
-	 UwSjraYcC2vs5T+4FzfpiT6BAp2YaOWveFuKblOrwDMN9o6o+tdqEQhDnVUfjCGN/WOhl
-	 jSgq7dc+c99GRUOA/MYd8pA2WyV+Zb745JMN6zs+a2d/Cf+hFxtsMXWeegloaWQW715N2
-	 Xu68MMo3++ER2xoydUj345YkIA+Q9Th+KNvNs+yFAoAtDryqwZIdIXBZPPDhXrJZ0fg==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875404;
+	b=Twd0E99mBrSC/azxiwQqxG8xcp5TzbkqKDcgK7rp5sJSTYyhBmvgoOJyrq7iGarWwFRc
+	 qBurut8DxHvMblnX9J7ieuiyu1LKcU2ULpZhIHasZ5HI6Nat28W+WAbpnjvQhpXsOggkM
+	 W6xGqtdjl3azi0SEu339AGdvMIIDGJLnXMUuXN4vLRxKb8YVaZ8IfoVwS2w0DwkIWGAi2
+	 QD2jIr7cGqqhVkNFwBn/4lFZH6FS3052Xy33ikvptrl+eVRL0YQmfPvffqKlX/Bmn94KB
+	 hmYicKhzE2NIqAFg5s6RmknFNFWfY0VW8yQMq9Iv8EAQzcKMTo1tLhuh6ntgfUCnRgQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875403;
+	c=relaxed/simple; t=1797875404;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=+zCy9CESWg23qYZY4OJ642Cy4XPq55HGirI+EE6xcoE=;
-	b=a081Qu6RqY4zIsUzmnzS9ZJ3dkia/GOTc/a3WASpqLW3MzkK4e5j+1qHDva4bLmMcP3Z
-	 pj+WKojz/uljKv81gIMf1UmIj7LYjvusFpS8AZaowcu9P1OkYPG1WMX2pVHpboHtDXGMM
-	 hdWzSYR/b5fmjIpAHVOO8v33YLQY/xXNIHr3Y1JMH61bUApCG3IdDqNrYduLieV4/4/3s
-	 ZeEDG21Bfe/6OpyNRtvTUZx7r6i+N7t6Tw3ekpoqw2tFI6hvpq308SuVLM90oybgHu/Bo
-	 hIPcyTCxqfLYOtSMugzTMiel4Y8qdlZB9VczdvImQQChfxdryR2bAc0/YN5JmUU+FMw==
+	bh=TYw5KSlWg4kbFdfASU19UDBnNPX37J7vTcoZT+jT6Po=;
+	b=MrHrHyqPc/CDkmFZg5N0JFFVlTnwUo8rQMVjI6hGE6hqiXDJsgomjDQk8Nsfm22XGNU2
+	 qzeb6T8nGimvmyUCqT2JEpaWBJxw2jQ5mYp/ZhiWQdwz3Vz+TBfkLaSys6nr1QltF9f0W
+	 lLCX5Jj6qLtiYSB9wdvTFKR+8HrU5IKrcPlftZ7o/knIxuI/7PZUT4UVH80Vy7Rxq2MiX
+	 q5YJrg2nS3K87IgPLLMpfs+fgU1xVfnpGuXsJe0IZjRkDGog4XuzPqoqB5nHpzH3J6iqb
+	 Bteer23CI8MnTg4fmVEUTGioHyXmzOzX6FgZOLe3B1KYycgtY2vzdIeY1f0CPk/1ryg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=MABSemXl;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=OpiBe7ju;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id C9F5AF8989D
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:50:01 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz C9F5AF8989D
+	by alsa1.perex.cz (Postfix) with ESMTPS id 8E3FAF80607
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:50:03 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8E3FAF80607
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=MABSemXl
+ header.s=k20260515 header.b=OpiBe7ju
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9310E43AA5;
-	Mon, 21 Dec 2026 17:50:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AAA01F000D9;
-	Mon, 21 Dec 2026 17:49:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8F19462824;
+	Mon, 21 Dec 2026 17:50:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 305111F000DA;
+	Mon, 21 Dec 2026 17:50:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875400;
-	bh=NnrMLB75lLFC7Cd1bk1Km29zWLiOFnThq4XddchK85I=;
+	s=k20260515; t=1797875402;
+	bh=2PYO0vvlxivPnFCBoAoYN9QHNZEyu8rBPJhzmZI0VxU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MABSemXl5f0HWK6RxwXMV8gt62R6XsXTtmODxfUwe6sfozQ+OUJv/EFwaV0a8oqaI
-	 29UmD+cMvNTtKRkQkPwX2u64RNMB/yYLgFx3zy2Gxybt53V3dEIrYzNyS7Oe8/LcN4
-	 QK0irn1LgoV7Aq4gs2bs5yq1Jcyww++vz9BhBc8l+IXinv2jH67dckVlejIktjMNWf
-	 P+98PZuxaAf60/JLfSPQQPUmMYC0lPtpbtjB/sI3NSnhXldzfYyKl/h+hCsoHR+lIm
-	 0IipJkJLq8LWnwv6tvX+DX+jW9QNrVZJkJ7jPOJc6nQ8dT6wyYAI2qEr8OMeI6e6Ct
-	 h/B4nQjwm8gpg==
+	b=OpiBe7ju0t9YCevKvi3k9QDrExlnUdObNirNbxDpPef06B6K/3jn2PpVRlXBA334c
+	 tFzrObw3NiSvUp2tmGi1dpKsO40A6899JAmxShVtdZHn/uofxkjH5wmZ23TbmErKAc
+	 OuSItpPkVPTG6IYh8lRTLNnUpA7kpwn0Slqfvft5R+FAA25NjczKm2IbOx8Ct6iwa0
+	 7TqWMPD01+zS62xVJxRuIg144kxsQUBreve6X7cjxfdNcTRenVFsWNBohPBsQcOrMT
+	 +zZa/8YxPP4ZqwS3ygi0vPj5xV2EKNsb2u+IndbDfooHXbG463LZxiXjzKSiibEqe0
+	 S9nEM4u8esz9w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
+Cc: Jonathan Seth Mainguy <jon@soh.re>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix mute LEDs on HP 255 G10
- Notebook PC
-Date: Mon, 21 Dec 2026 12:08:34 -0500
-Message-ID: <20261221171316.1184659-1199-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: expose OCTA-CAPTURE control
+ MIDI cables
+Date: Mon, 21 Dec 2026 12:08:35 -0500
+Message-ID: <20261221171316.1184659-1200-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,9 +106,10 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: PXLFQAY7POD2HADTRMWQUME23NL7CWYI
-X-Message-ID-Hash: PXLFQAY7POD2HADTRMWQUME23NL7CWYI
+Message-ID-Hash: UAUW7B7BRSRXA7IR4IL5LL2FQKDQFXQR
+X-Message-ID-Hash: UAUW7B7BRSRXA7IR4IL5LL2FQKDQFXQR
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/PXLFQAY7POD2HADTRMWQUME23NL7CWYI/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/UAUW7B7BRSRXA7IR4IL5LL2FQKDQFXQR/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,305 +129,383 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Jonathan Seth Mainguy <jon@soh.re>
 
-[ Upstream commit 6d26ab8551001ce0e6b9f8e916c4847226e76234 ]
+[ Upstream commit a334881bcb59274df61301db8f3eec3b51fc181c ]
 
-The HP 255 15.6 G10 (ALC236, subsystem 103c:8b2f) needs the
-ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO quirk for its mute LEDs, like
-the 15-fc0xxx (8dc9).
+The OCTA-CAPTURE uses cable 0 for MIDI. Control requests use cable 2,
+and replies use cable 1.
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222044
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261207073444.127420-1-zhangheng@kylinos.cn
+Expose output cables 0 and 2 with mask 0x0005, and input cables 0 and 1
+with mask 0x0003.
+
+Tested on a physical OCTA-CAPTURE. Control requests sent on cable 2
+received matching readback replies on cable 1, while cable 0 remained
+available for MIDI.
+
+Signed-off-by: Jonathan Seth Mainguy <jon@soh.re>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260829005001.534571-3-jon@soh.re
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The HP 255 15.6 G10 (PCI subsystem `103c:8b2f`) already has a Realtek
-ALC236 quirk in this 7.3.6 tree, but it only drives the speaker mute
-LED. The mic-mute LED stays dark. This commit points that one ID at an
-existing quirk that keeps the speaker-mute coefficient behavior and also
-programs the GPIO mic-mute LED. The reporter tested that exact change on
-this board.
+The Roland OCTA-CAPTURE quirk in this 7.3.6 tree still advertises only
+MIDI cable 0. This commit corrects that mask so the device’s control
+cables show up, and it should be backported here.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [ALSA: hda/realtek] [Fix] [mute LEDs on the HP 255
-G10 by switching SSID `103c:8b2f` to
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO`].
+**Step 1.1:** Record: [ALSA usb-audio] [expose] [OCTA-CAPTURE control
+MIDI cables]. The verb is “expose,” but the body is a correction of an
+existing quirk: the cable mask does not match the hardware.
 
-**Step 1.2.** Tags on the upstream commit
-`6d26ab8551001ce0e6b9f8e916c4847226e76234`:
+**Step 1.2:** Record: Tags present:
+- `Signed-off-by: Jonathan Seth Mainguy <jon@soh.re>` (author)
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer;
+  applied the series)
+- `Link: https://patch.msgid.link/20260829005001.534571-3-jon@soh.re`
+- No `Fixes:`, no `Cc: stable`, no `Reported-by` on this commit itself.
+  That absence is expected for this review and is not a reason to reject
+  it.
+- The message id is patch 3 of the series mail (`-3`), which is `[PATCH
+  2/4]` under the cover letter `[PATCH 0/4]`.
 
-- Link: https://bugzilla.kernel.org/show_bug.cgi?id=222044
-- Signed-off-by: Zhang Heng \<zhangheng@kylinos.cn\>
-- Link:
-  https://patch.msgid.link/20261207073444.127420-1-zhangheng@kylinos.cn
-- Signed-off-by: Takashi Iwai \<tiwai@suse.de\> (sound maintainer; he
-  applied it)
+**Step 1.3:** Record: The OCTA-CAPTURE uses cable 0 for ordinary MIDI.
+Control requests go out on cable 2 and replies come back on cable 1. The
+quirk only sets `out_cables = 0x0001` and `in_cables = 0x0001`, so the
+control cables are never created. Symptom: host software cannot send or
+receive the device’s control protocol; cable 0 MIDI still works. The
+author tested a physical unit: requests on cable 2 got matching readback
+on cable 1, and cable 0 stayed usable. No version range is stated. Root
+cause is a wrong fixed-endpoint cable mask, not a race or a leak.
 
-No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no `Tested-by` in the
-commit text. The bugzilla thread is the report and the test record.
-Absence of a stable tag is expected for this review.
-
-**Step 1.3.** Record: The HP 255 15.6 G10 (ALC236, `103c:8b2f`) needs
-the same mute-LED quirk as the HP 15-fc0xxx (`103c:8dc9`). Symptom is
-mute LEDs that do not follow mute state. The author treats the root
-cause as the wrong existing quirk, not a new fixup. No kernel version
-range is stated in the message.
-
-**Step 1.4.** Record: This is a direct bug fix, not a hidden one. The
-subject says "Fix", and the body names the wrong quirk and the
-replacement.
+**Step 1.4:** Record: This is a hardware-quirk bug fix written as
+enablement. The control channel is part of the device the driver already
+claims to support (USB ID `0582:0120`), and `sound/usb/midi.c` already
+names port 1 of that ID `"%s Control"`. The mask is what keeps that port
+from existing.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, 1 insertion,
-1 deletion. One entry in `alc269_fixup_tbl[]`. Single-file, surgical
-quirk-table change.
+**Step 2.1:** Record: One file, `sound/usb/quirks-table.h`, +2/−2.
+Function: none; this is a static quirk table. Scope: single-device,
+surgical.
 
-**Step 2.2.** Record: Before, SSID `103c:8b2f` selects
-`ALC236_FIXUP_HP_MUTE_LED_COEFBIT2`, which only programs coefficient
-index `0x07` bit 0 as the speaker mute LED. After, it selects
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO`. That function still calls
-`alc236_fixup_hp_mute_led_coefbit2()`, then sets `micmute_led_polarity =
-1` and calls `alc_fixup_hp_gpio_led(codec, action, 0x00, 0x01)`.
-Affected path is codec probe fixup selection for this one PCI ID. The
-neighboring HP 250 G10 entry (`103c:8b34`) is left on `COEFBIT2`.
+**Step 2.2:** Record: The only hunk changes the OCTA-CAPTURE
+`QUIRK_DATA_MIDI_FIXED_ENDPOINT(2)` entry.
+- Before: `.out_cables = 0x0001`, `.in_cables = 0x0001` (cable 0 only,
+  both directions).
+- After: `.out_cables = 0x0005` (bits 0 and 2), `.in_cables = 0x0003`
+  (bits 0 and 1).
+- Path affected: MIDI endpoint creation for this one USB ID, at probe,
+  not an error path.
 
-**Step 2.3.** Record: [Hardware quirk] The speaker mute LED was already
-wired through the coefficient bit. The mic-mute LED is GPIO 0, active-
-low, and was never configured, so `/sys/class/leds/` had `hda::mute` and
-no `hda::micmute`.
+The surrounding context in the upstream diff is the 192 kHz / `S24_3LE`
+/ 4-channel capture altsetting. That block is unchanged by this commit;
+it comes from the preceding patch in the series.
 
-**Step 2.4.** Record: Obviously correct and minimal. It reuses a fixup
-that is already used for `103c:8dc9` and several other HP ALC236 boards.
-Speaker-mute behavior is preserved because the new fixup calls the old
-one. Regression risk is limited to this SSID. A wrong GPIO could disturb
-another pin on this board; the reporter checked polarity on the hardware
-and it was not inverted.
+**Step 2.3:** Record: Category is a hardware quirk correction. `0x0005`
+and `0x0003` match the cables the author measured. In
+`snd_usbmidi_create_endpoints()`, each set bit becomes one rawmidi
+substream, numbered in ascending cable order. So the new ports are
+output 0 (cable 0) and output 1 (cable 2), input 0 (cable 0) and input 1
+(cable 1). Those indices already match `EXTERNAL_PORT(..., 0, ...)` and
+`CONTROL_PORT(..., 1, ...)` for `0582:0120` in `sound/usb/midi.c`. No
+`midi.c` change is required.
+
+**Step 2.4:** Record: The change is obviously correct for this device
+and was tested on hardware. It does not touch locks, allocation, or
+other devices. Regression risk is low: cable 0 is still set in both
+masks, and the author checked that ordinary MIDI still works. New
+substreams are created only when userspace opens them; probe does not
+transmit on them. A literal `git apply` of the upstream hunk will miss
+on this tree because the 192 kHz context is not here, but the two
+assignments to change are present and unique to `0582:0120` once the USB
+ID is used as the anchor. The following QUAD-CAPTURE entry (`0582:012f`)
+has the same `0x0001` pair and must not be edited.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: The `103c:8b2f` / `COEFBIT2` line was added by
-`b944aa9d86d5f` ("ALSA: hda/realtek: Enable Mute LED on HP 255 G10",
-Matus Malych, 2023-11-14) in `sound/pci/hda/patch_realtek.c`, with `Cc:
-stable`. It is an ancestor of `v7.3.6` and of HEAD. Blame on the pre-fix
-line attributes the current file location to the Realtek codec split
-`aeeb85f26c3bb` (2025-07-11), also an ancestor of `v7.3.6`. The wrong-
-quirk behavior has been in this series since the 2023 enablement.
+**Step 3.1:** Record: This tree’s OCTA-CAPTURE entry is
+`USB_DEVICE(0x0582, 0x0120)` at `sound/usb/quirks-table.h` lines
+1229–1278. The comment still says `OCTO-CAPTURE` (a long-standing
+misspelling; patch 1/4 renames the comment). Cable lines 1270–1271 are
+still `0x0001` / `0x0001`. The device quirk was added by `b7f33917bcd99`
+(2013-06-27, “ALSA: usb-audio: add quirks for Roland QUAD/OCTO-
+CAPTURE”), which intentionally hid every altsetting except 44.1 kHz
+because the vendor rate switch was unknown, and it published only cable
+0. `git blame` attributes the identical `0x0001` text to
+`7b28079b3284cc` (2010, BOSS ME-25) because the line contents were
+reused; the OCTA-CAPTURE device block itself dates from 2013.
 
-**Step 3.2.** Record: No `Fixes:` tag. The 2023 commit is the entry this
-patch corrects. It enabled the speaker mute LED only. It did not claim
-to cover the mic-mute LED.
+**Step 3.2:** Record: No `Fixes:` tag. Not applicable. The wrong mask
+has been in the quirk since that 2013 commit, which is an ancestor of
+this tree.
 
-**Step 3.3.** Record: Recent history of `alc269.c` is other per-model
-quirks. `git log -S '0x8b2f'` between `v7.3.6` and HEAD shows no other
-change to this ID. The parent of the fix still has
-`ALC236_FIXUP_HP_MUTE_LED_COEFBIT2`. Standalone, not part of a numbered
-series.
+**Step 3.3:** Record: Recent history of `quirks-table.h` is other device
+quirks (PreSonus, Pioneer, Yamaha, RME). Nothing else touches
+`0582:0120`. This commit was mailed as 2/4 of “support Roland Capture
+sample rates”:
+1. multirate altsettings and `S24_3LE` (fixes the reported white-noise
+   playback)
+2. this cable-mask change
+3. QUAD-CAPTURE multirate
+4. vendor control request to set the hardware clock during
+   `snd_usb_set_format_quirk()`
 
-**Step 3.4.** Record: Zhang Heng has a run of ALSA Realtek quirk fixes
-in this file (HP, Lenovo, ASUS). Takashi Iwai applied this one. The
-original 2023 quirk author, Matus Malych, was on the patch's recipient
-list.
+Patch 4 uses `snd_usb_ctl_msg()` with `USB_TYPE_VENDOR`, not these MIDI
+cables. Patch 1 leaves the cable mask at `0x0001`. This commit does not
+need either of them to be correct.
 
-**Step 3.5.** Record: No prerequisite commit.
-`ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO` already exists at `v7.3.6` and
-calls `alc236_fixup_hp_mute_led_coefbit2()` plus
-`alc_fixup_hp_gpio_led()`. The patch can apply by itself.
+**Step 3.4:** Record: No commits by Jonathan Seth Mainguy exist in this
+tree (`git log --author=Mainguy -- sound/` is empty). Takashi Iwai, the
+ALSA maintainer, signed off and replied on the thread “Applied to for-
+next branch.” The series is in the 7.4-rc1 sound pull, which is newer
+than this checkout.
 
-## Phase 4: Mailing list and bug report
+**Step 3.5:** Record: No functional dependency. The port-name table that
+gives the new substream its “Control” label has been in this tree since
+`a968782e27f1c5` (2013-06-27, same day as the quirk). `roland_load_ctl`
+/ altsetting switching is gated on a 2-altsetting interrupt MIDI
+interface, not on the cable mask, so this change does not turn that path
+on.
 
-**Step 4.1.** Record: `b4 dig` matched a single v1,
-https://patch.msgid.link/20261207073444.127420-1-zhangheng@kylinos.cn
-(2026-12-07). Takashi Iwai replied the same day: "Applied now. Thanks."
-No NAK, no requested changes, no stable nomination in the thread.
-WebFetch of lore.kernel.org returned HTTP 403; the thread was read from
-the `b4` mbox instead.
+## Phase 4: Mailing list
 
-**Step 4.2.** Record: Recipients were Zhang Heng, `tiwai@suse.com`,
-`matus@malych.org`, `sboglione@gmail.com`, and `linux-
-sound@vger.kernel.org`. The subsystem maintainer applied it.
+**Step 4.1:** Record: `b4 dig` could not be used because this commit is
+not in the checkout, so there is no local SHA. The message-id lookup
+found the original post:
+https://lore.landau.one/lkml/20260829005001.534571-3-jon@soh.re/ and the
+cover https://lore.landau.one/lkml/20260829005001.534571-1-jon@soh.re/.
+One revision only. Takashi Iwai’s reply
+(https://lore.landau.one/lkml/877bl6sndo.wl-tiwai@suse.de/, 2026-08-31)
+applies the whole series to `for-next` with no NAK and no requested
+changes. Nobody suggested `Cc: stable`. lore.kernel.org itself returned
+403 to direct fetches; the thread was read via the lore mirror and the
+openwall copy of the cover letter.
 
-**Step 4.3.** Record: Bug 222044 started as an HP 15-fc0xxx
-(`103c:8dc9`) mute/mic-mute LED report. Comment 19 (2026-12-01) is a
-second machine, board 8B2F / `103c:8b2f`: `hda::mute` exists,
-`hda::micmute` does not, GPIO is unconfigured, and driving GPIO 0 low
-lights the mic LED. Comment 21 (2026-12-07) tests attachment
-`222044-8b2f.patch` on kernel 7.3.8 with only `alc269` rebuilt: after
-the patch, `hda::micmute` exists, unmuted is brightness 0 / LED off,
-muted is brightness 1 / LED on, and reboot preserves that state.
-Importance P3. One confirmed machine, with a before/after test.
+**Step 4.2:** Record: Recipients were `linux-sound@vger.kernel.org`,
+Jaroslav Kysela, Takashi Iwai, Niklas Aldervall (the white-noise
+reporter), and `linux-kernel`. The subsystem maintainer applied it.
 
-**Step 4.4.** Record: Not a multi-patch series. The earlier `8dc9`
-change is already in this tree; this commit only retargets `8b2f`.
+**Step 4.3:** Record: The user report named on the cover and on patch
+1/4 is Niklas Aldervall, `Closes: https://lore.kernel.org/alsa-
+devel/6b623cb6-3a9b-4fe4-a57c-9a165d261692@aldervall.se/`. That report
+is the white-noise / `S32_LE` vs `S24_3LE` bug, which patch 1/4 fixes.
+This commit’s own evidence of impact is the author’s hardware test of
+the control cables, not that white-noise report.
 
-**Step 4.5.** Record: lore.kernel.org stable search could not be fetched
-(HTTP 403). Nothing in the saved thread says the patch was rejected for
-stable.
+**Step 4.4:** Record: The other three patches are real, but this one
+stands alone. Rate switching in patch 4 does not read or write these
+cables. Backporting only this commit does not half-apply the sample-rate
+work.
+
+**Step 4.5:** Record: No stable-list discussion showed up in the thread.
+Takashi’s only reply was the `for-next` apply. No stated reason to keep
+it out of stable.
 
 ## Phase 5: Code semantic analysis
 
-**Step 5.1.** Record: The only modified symbol is the
-`alc269_fixup_tbl[]` entry. The behavior change is inside the already-
-present `alc236_fixup_hp_mute_led_micmute_gpio()`.
+**Step 5.1:** Record: No function is modified. The data consumed is
+`snd_usb_midi_endpoint_info.out_cables` / `in_cables` for interface 2 of
+USB ID `0582:0120`.
 
-**Step 5.2.** Record: `alc269_probe()` calls `snd_hda_pick_fixup()` with
-`alc269_fixup_tbl`. That runs when the Realtek HDA codec driver probes
-the device, which is every boot on this laptop. Not a general syscall
-path.
+**Step 5.2:** Record: Callers of the mask, from `sound/usb/midi.c`:
+- `snd_usbmidi_out_endpoint_create()` walks the bits and sets
+  `ep->ports[i].cable = i << 4`, which is the USB MIDI cable nibble in
+  the packet.
+- `snd_usbmidi_create_endpoints()` creates one output or input substream
+  per set bit and passes the running port index to
+  `snd_usbmidi_init_substream()`.
+- `find_port_info()` then applies the `0582:0120` names: port 0 “MIDI”,
+  port 1 “Control”.
+This runs when the USB audio driver probes the device, which is a normal
+plug-in path, not an interrupt handler.
 
-**Step 5.3.** Record: The selected fixup calls
-`alc236_fixup_hp_mute_led_coefbit2()` (coefficient mute LED, index
-`0x07`, mask 1) and `alc_fixup_hp_gpio_led()` (GPIO mask `0x00`,
-direction/data bit `0x01`), and sets `micmute_led_polarity = 1`.
+**Step 5.3:** Record: Endpoint creation allocates the usual MIDI URBs.
+Nothing in this delta allocates, locks, or issues I/O by itself. Input
+URBs start when a substream is opened (`substream_open()`), unless
+`keep_input_running` is set. This device’s fixed-endpoint quirk does not
+set that flag.
 
-**Step 5.4.** Record: Reachable on machines whose HDA codec probe
-matches PCI subsystem `103c:8b2f`. A user of that laptop hits it at
-boot. Other machines do not match this table slot.
+**Step 5.4:** Record: Reachable whenever an OCTA-CAPTURE (`0582:0120`)
+is plugged in and the USB audio driver binds. Unprivileged users who can
+open the sound device can then open the new rawmidi ports. Users who
+only open port 0 are unaffected, because cable 0 remains bit 0 of both
+masks.
 
-**Step 5.5.** Record: The same GPIO fixup is already bound to
-`103c:8dc9` (15-fc0xxx) and other HP ALC236 IDs in this file.
-`103c:8b34` (HP 250 G10) stays on `COEFBIT2`; this patch does not
-generalize to it.
+**Step 5.5:** Record: Many Roland quirks already publish multi-cable
+masks (`0x0003`, `0x0005`, `0x0007`, …) with a matching `CONTROL_PORT`
+entry. This device was the odd one: the name table had a control port
+and the mask did not. QUAD-CAPTURE (`0582:012f`) still has `0x0001` /
+`0x0001`; this commit does not change it, and the commit message does
+not claim that device uses cables 1 and 2.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`. Makefile is `VERSION = 7`, `PATCHLEVEL =
-3`, `SUBLEVEL = 6`. At tag `v7.3.6`, `sound/hda/codecs/realtek/alc269.c`
-line 7729 is:
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). The buggy mask is present at
+`sound/usb/quirks-table.h:1269-1271` for `USB_DEVICE(0x0582, 0x0120)`.
+It has been wrong since the quirk was added in 2013, long before 7.3
+branched. The commit is not in this tree; it went out in the 7.4-rc1
+sound updates.
 
-`SND_PCI_QUIRK(0x103c, 0x8b2f, "HP 255 15.6 inch G10 Notebook PC",
-ALC236_FIXUP_HP_MUTE_LED_COEFBIT2)`
+**Step 6.2:** Record: Backport difficulty is a minor context adjustment,
+not a rework. The upstream hunk’s neighbor lines are the 192 kHz
+altsetting from patch 1/4, which this tree does not have (playback is
+still 10-channel `S32_LE` at 44100 only, capture 12-channel). The two
+lines that actually change are identical here. Retarget them at the
+`0x0120` entry only.
 
-The bug is in this tree. The 2023 commit that introduced it is an
-ancestor of `v7.3.6`.
-
-**Step 6.2.** Record: Clean apply. The `v7.3.6` neighbors are the same
-lines the patch uses as context (`0x8b0f` above, `0x8b34` below). The
-GPIO fixup function body at `v7.3.6` matches current HEAD.
-
-**Step 6.3.** Record: No other fix for `103c:8b2f` is in this tree. The
-pre-change line is still `COEFBIT2`.
+**Step 6.3:** Record: `git log --grep=OCTA-CAPTURE -- sound/usb/` and
+`--grep=OCTO-CAPTURE` show no later fix of this mask. No other commit in
+this tree corrects these cables.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: [sound / HD-audio Realtek codec] [PERIPHERAL]. One
-laptop model. The driver itself is widely used; the change is not.
+**Step 7.1:** Record: ALSA USB audio, `sound/usb/`. Criticality:
+IMPORTANT for owners of this interface, peripheral for everyone else.
+One USB ID.
 
-**Step 7.2.** Record: `alc269.c` is actively receiving quirk fixes. The
-table and the GPIO fixup are long-standing, not new infrastructure.
+**Step 7.2:** Record: `quirks-table.h` is actively extended (many quirk
+commits on this tree). The OCTA-CAPTURE block itself has been stable
+since 2013 apart from the 2024 macro conversion (`d79e13f8e8abb5`),
+which preserved the `0x0001` mask.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific and model-specific. Users of the
-HP 255 15.6 G10 with subsystem `103c:8b2f`.
+**Step 8.1:** Record: Driver-specific. Only Roland OCTA-CAPTURE, USB ID
+`0582:0120`.
 
-**Step 8.2.** Record: Every boot of that laptop. Mute and mic-mute keys
-work; the mic-mute LED does not. Not a privilege or security boundary.
+**Step 8.2:** Record: Trigger is plugging the device in. Every owner
+hits the missing control ports; ordinary MIDI on cable 0 and PCM (still
+44.1 kHz only, and still the separate `S32_LE` packing bug) keep their
+current behavior. A user who can open the ALSA device can open the new
+ports. This is not a privilege-escalation bug.
 
-**Step 8.3.** Record: Mic-mute LED never lights and no `hda::micmute`
-LED class device is registered. Speaker mute LED already works. Severity
-is a real hardware defect on that model, not a crash, hang, or data
-corruption. Stable rules list a hardware quirk as a bug that bothers
-users.
+**Step 8.3:** Record: Failure mode today is loss of the vendor control
+channel (mixer, preamp, and the rest of the host control protocol).
+Audio does not oops and standard MIDI still works. Severity is MEDIUM
+for that device: a real function of supported hardware does not work. It
+is not a panic, hang, or corruption bug. `Documentation/process/stable-
+kernel-rules.rst` lists a hardware quirk alongside oops and data
+corruption as a bug that bothers people.
 
-**Step 8.4.** Record: Benefit is high for owners of this laptop (LED
-works, verified on hardware) and zero for everyone else. Risk is very
-low: one table line, existing function, speaker-mute path kept,
-maintainer applied it, reporter confirmed polarity.
+**Step 8.4:** Record: Benefit is high for OCTA-CAPTURE owners and zero
+elsewhere. Risk is very low: two constants, one device, cable 0
+preserved, no API change, no dependency on the multirate or clock-switch
+patches. The ratio favors backporting.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: real user report; tested before and after on
-`103c:8b2f`; one-line switch to an existing quirk; speaker-mute behavior
-retained; maintainer applied it; buggy entry and replacement fixup are
-both in this 7.3.6 tree; context matches, so it applies cleanly.
+**Step 9.1:** For: wrong quirk mask on hardware that has been in-tree
+since 2013; two lines; tested on the device; maintainer applied it;
+existing `CONTROL_PORT` name already matches the new port index; cable 0
+behavior preserved; no dependency on the rest of the series; the code to
+fix is in 7.3.6.
 
-Against: not a crash or security bug; only one confirmed model; the
-bugzilla title is about a different board (`8dc9`), and the `8b2f`
-evidence is later comments in that bug. That does not weaken the
-hardware test in comments 19 and 21.
+Against: not a crash or corruption fix; the white-noise bug users
+actually reported is patch 1/4, not this one; the upstream diff context
+does not match this file, so the patch needs a three-line manual
+retarget; new rawmidi substreams are userspace-visible. That visibility
+is the fix, and it is additive.
 
-Unresolved: stable-list search page was not readable (lore returned
-403). `b4` did retrieve the linux-sound thread.
+Unresolved: the white-noise bugzilla/lore message body was not re-
+fetched here. It is cited only as context for a different patch and does
+not decide this one. The exact mainline SHA is not in this clone.
 
-**Step 9.2.** Stable-rules checklist:
+**Step 9.2:** Stable-rules checklist:
+1. Obviously correct and tested? PASS. Bit masks match the measured
+   cables; author tested a physical unit; maintainer applied it.
+2. Fixes a real bug that affects users? PASS. Control MIDI on a
+   supported device is unreachable because the quirk mask is wrong.
+3. Important issue? PASS as a hardware quirk (`stable-kernel-rules.rst`
+   lists hardware quirks explicitly). Severity is lost device control,
+   not a system crash.
+4. Small and contained? PASS. Two lines, one device entry.
+5. No new features or APIs? PASS. No new syscall, ioctl, or module
+   parameter. It corrects quirk data so an already-described control
+   port is created.
+6. Can apply to this tree? PASS, with a trivial context retarget onto
+   the existing `0x0120` `0x0001` pair. It does not need the multirate
+   commits.
 
-1. Obviously correct and tested? PASS. One existing quirk swapped for
-   another; reporter verified LED polarity; maintainer applied it.
-2. Fixes a real bug that affects users? PASS. Mic-mute LED dead on the
-   HP 255 G10.
-3. Important issue? PASS as a hardware quirk (stable rules explicitly
-   include hardware quirks). Not a crash or corruption.
-4. Small and contained? PASS. One line, one SSID.
-5. No new features or APIs? PASS. No new fixup, ID, or userspace API.
-6. Can apply to this tree? PASS. The `COEFBIT2` entry and
-   `ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO` are both in `v7.3.6`, with
-   matching context.
+**Step 9.3:** Record: Exception category is a hardware quirk correction
+for an already-supported USB audio device, not a new driver and not a
+device-ID add.
 
-**Step 9.3.** Record: Audio codec quirk for an existing driver and an
-existing fixup. This is the hardware-quirk exception.
-
-**Step 9.4.** Backport it to this tree. The wrong quirk has been here
-since 2023, the replacement is already implemented and used by the
-sibling HP model, and the change does not alter any other machine.
+**Step 9.4:** Backport it to this 7.3.6 tree. Point the two assignments
+at `USB_DEVICE(0x0582, 0x0120)` and leave QUAD-CAPTURE alone. Owners of
+the interface get the control cables the hardware actually has; everyone
+else is unaffected.
 
 Verification:
-
-- [Phase 1] Upstream commit `6d26ab8551001` message matches the subject,
-  bugzilla link, and Takashi Iwai sign-off. No `Fixes:` or `Cc: stable`
-  tag.
-- [Phase 2] Diff is one line in `alc269_fixup_tbl[]`:
-  `ALC236_FIXUP_HP_MUTE_LED_COEFBIT2` to
-  `ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO` for `103c:8b2f`.
-- [Phase 2] `alc236_fixup_hp_mute_led_micmute_gpio()` sets
-  `micmute_led_polarity = 1`, calls
-  `alc236_fixup_hp_mute_led_coefbit2()`, then
-  `alc_fixup_hp_gpio_led(..., 0x00, 0x01)`.
-- [Phase 3] `b944aa9d86d5f` added the `COEFBIT2` entry in 2023; `git
-  merge-base --is-ancestor` shows it is in `v7.3.6` and HEAD. Split
-  commit `aeeb85f26c3bb` is also in `v7.3.6`.
-- [Phase 3] `git log -S '0x8b2f'` from `v7.3.6` to HEAD shows no other
-  edit of this ID. Parent of the fix still has `COEFBIT2`.
-- [Phase 4] `b4 dig -c 6d26ab8551001`: single v1, applied by Takashi
-  Iwai. `b4 dig -w`: maintainer and linux-sound were recipients. `b4 dig
-  -a`: no v2.
-- [Phase 4] Bugzilla 222044 comment 19 describes `103c:8b2f` with no
-  mic-mute LED; comment 21 confirms the patch fixes it and polarity is
-  not inverted.
-- [Phase 4] UNVERIFIED: lore.kernel.org stable search (WebFetch HTTP
-  403). Thread content came from the `b4` mbox, not from the web page.
-- [Phase 5] `snd_hda_pick_fixup(..., alc269_fixup_tbl, ...)` is called
-  from `alc269_probe()`.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Makefile is 7.3.6. At `v7.3.6` the `8b2f` line is `COEFBIT2`, and the
-  GPIO fixup function is identical to HEAD. Surrounding quirks `8b0f`
-  and `8b34` match the patch context.
+- [Phase 1] Parsed subject and tags from the supplied message: author
+  SOB, Takashi Iwai SOB, Link message-id
+  `20260829005001.534571-3-jon@soh.re`. No `Fixes:` or `Cc: stable`.
+- [Phase 1] Body describes cables 0 / 2 / 1 and a physical-device test.
+  No crash symptom claimed.
+- [Phase 2] Diff is `quirks-table.h` only: `out_cables`
+  `0x0001`→`0x0005`, `in_cables` `0x0001`→`0x0003`.
+- [Phase 2] `sound/usb/midi.c` `snd_usbmidi_create_endpoints()` numbers
+  substreams by set-bit order; `0x0005` yields ports 0 and 1.
+  `CONTROL_PORT(0x0582, 0x0120, 1, ...)` is already at lines 1750–1752.
+- [Phase 3] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6.
+- [Phase 3] Local entry `USB_DEVICE(0x0582, 0x0120)` still has
+  `.out_cables = 0x0001` / `.in_cables = 0x0001` at lines 1270–1271.
+- [Phase 3] `git show -s b7f33917bcd99`: quirk added 2013-06-27, 44.1
+  kHz only. `git show -s a968782e27f1c5`: control port name added the
+  same day.
+- [Phase 3] `git log --author=Mainguy -- sound/` empty. `git log
+  --grep=OCTA-CAPTURE -- sound/usb/` empty. `git log --grep=OCTO-CAPTURE
+  -- sound/usb/` only the 2013 quirk commit.
+- [Phase 4] Cover letter and patch 2/4 read from lore.landau.one. Patch
+  4/4 read in full: rate switch is `snd_usb_ctl_msg()` vendor request
+  `bRequest 3`, not MIDI cables. Patch 1/4 leaves the cable mask at
+  `0x0001` and adds the 192 kHz context this hunk sits in.
+- [Phase 4] Takashi Iwai reply: “Applied to for-next branch.” No NAK, no
+  stable discussion. Direct lore.kernel.org fetch returned 403.
+- [Phase 4] 7.4-rc1 sound pull lists this commit among four Mainguy
+  patches, so it is upstream of this tree and not in it.
+- [Phase 5] `roland_load_ctl` is only installed by
+  `snd_usbmidi_switch_roland_altsetting()` when the interface has
+  exactly two altsettings and an interrupt endpoint. Cable-mask bits do
+  not select that path.
+- [Phase 6] QUAD-CAPTURE at `0x012f` has the same `0x0001` pair; a
+  context-free apply could hit the wrong device. Upstream context (192
+  kHz, 4 channels, altsetting 4) is absent here, so the hunk will not
+  apply cleanly and must be aimed at `0x0120`.
+- [Phase 7] `Documentation/process/stable-kernel-rules.rst` lines 15–20:
+  a hardware quirk counts as a real bug that bothers people.
+- [Phase 8] Impact is limited to one USB ID; cable 0 stays enabled.
+- UNVERIFIED: full text of the Aldervall white-noise mail. It belongs to
+  patch 1/4 and was not used as evidence for this commit.
+- UNVERIFIED: mainline commit SHA. The commit is not in this clone; the
+  patch text and the 7.4-rc1 pull listing were used instead.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/usb/quirks-table.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index c2c4e3bfb1412..5cce6302cafe9 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7938,7 +7938,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8ad2, "HP EliteBook 860 16 inch G9 Notebook PC", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8ad8, "HP 800 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8b0f, "HP Elite mt645 G7 Mobile Thin Client U81", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
--	SND_PCI_QUIRK(0x103c, 0x8b2f, "HP 255 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
-+	SND_PCI_QUIRK(0x103c, 0x8b2f, "HP 255 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
- 	SND_PCI_QUIRK(0x103c, 0x8b34, "HP 250 15.6 inch G10 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x8b3a, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8b3f, "HP mt440 Mobile Thin Client U91", ALC236_FIXUP_HP_GPIO_LED),
+diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
+index 4c0bc2dd7d3eb..07c9e6098f805 100644
+--- a/sound/usb/quirks-table.h
++++ b/sound/usb/quirks-table.h
+@@ -1267,8 +1267,8 @@ YAMAHA_DEVICE(0x7010, "UB99"),
+ 			},
+ 			{
+ 				QUIRK_DATA_MIDI_FIXED_ENDPOINT(2) {
+-					.out_cables = 0x0001,
+-					.in_cables  = 0x0001
++					.out_cables = 0x0005,
++					.in_cables  = 0x0003
+ 				}
+ 			},
+ 			{ QUIRK_DATA_IGNORE(3) },
 -- 
 2.53.0
 
