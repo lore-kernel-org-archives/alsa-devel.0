@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0113606A6B5
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16945606A69C
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=eMRpqA5Y;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1+H+/bg
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=WqoFbiLB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhelRTXZ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 4D4EA6071F;
-	Mon, 21 Dec 2026 18:56:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4D4EA6071F
+	by alsa0.perex.cz (Postfix) with ESMTPS id 6E50460492;
+	Mon, 21 Dec 2026 18:56:20 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 6E50460492
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875772;
-	bh=brDgZzlDBAM0zVVk/BrEQkbrC5BfePz61nX/BFJMj0E=;
+	s=default; t=1797875790;
+	bh=+dKy/DWaNo3dWoDiMgsidMbsrNPoJLH3xlV7Z/hUmuE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=eMRpqA5YaeH/x42PzP6kMxLTn3FT8JZoiwcT8tVI2ltK58sLn1HKLCW54ASE6edLI
-	 aI5JZ8+JR9XH87nS+T6yDF915Yl4G6RlWIJm6eRIvPXkpkvfyqiMWLSBFNL1xLfjGm
-	 tD9+3VPw9gHhyPDMZYtsvuPjiLlZ9055Bjh1vB/k=
+	b=WqoFbiLBAhGMY1rXo7e+PNCkw0eovEEU/1nObZYUh5rfCc0zOvCVTx39yCghw6CRo
+	 gJy4tEB9WUnihA2iewg/4j+IfVB7ieVnHRf2d+M3N02JZjJNBQb+tCBKyKK4a2WzdF
+	 yNK5im7qe/tCRo/vjeSyQsVKC4w4EyKFKgwO11o8=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 12120F899B0; Mon, 21 Dec 2026 18:43:28 +0100 (CET)
+	id 143C3F899B8; Mon, 21 Dec 2026 18:43:34 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 903E3F89B95;
-	Mon, 21 Dec 2026 18:43:28 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 6229AF89BB4;
+	Mon, 21 Dec 2026 18:43:34 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DA9FDF89B61; Mon, 21 Dec 2026 18:43:20 +0100 (CET)
+	id 4E2D6F89B86; Mon, 21 Dec 2026 18:43:29 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,64 +39,64 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874998;
-	b=l39xqIumbqs4uk+NnQ+NnZcpi69aKnLm/pzkioRUwGYZl09RoSptRdIoZr3/RjnQM82d
-	 Nfc3qW5V82GqIIPcSmsGp6rRgoyp7U27VEVAvtp7VcJ7g6FEwtV8y4/gWjZO7jhD2Q9/V
-	 L9k3tkwyfL8Yt/xwlt7UKLBjTkXAOGQUeeikgh5z4CNdUVp5Hep4z6ctLdL1Vqi6vieHI
-	 5xCna3ehNdu+ryzm6m8euKjA3rkRYHZcrgFtIz0FcTQAliWoeGau9/WftrS5WMAjUmrSp
-	 guTl+w3GbdeTu9NJmKxIv2qR/uQgo6GEUGrMsfC3y7b+Zsz7xfTLNAchql3Y1ByzwWA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875007;
+	b=jOP5tNgy7/kgAlV+GH2AZRwGsVggOc++/9HH7igOZUXc8j9m5hhkd5eE2YQ3XumLAqum
+	 7QlYBoBXOGcUxNTfuddcpm5x11TmFb8BPW32GaqVnVcktYZX7Q9Nir6POs8dN+BSaBJa5
+	 md/TCdRjbMud3nrRW3tmXgPjR4wTmKKTF449E4I7bAD3R9xug+PPznMelvYQ8JTNBNUb/
+	 OmjG4ZlYR3UzT3sim6eg1Mb+oJA7tFwnxayhCP9td+L31dyse7t75JZWS2EPmZjIFXUdA
+	 KK9zJiOTWoUiBbp9JyqrxupMJHu/e9C2wRvLY3CCvxuA2bSH7tgTokmco8HkqAs6ieA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874998;
+	c=relaxed/simple; t=1797875007;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=brDgZzlDBAM0zVVk/BrEQkbrC5BfePz61nX/BFJMj0E=;
-	b=FsqdXzNv0MencqGrSELWHG33PbTa25K3ZdpZyAb1zfdL3Do3xJfMaKnf90OFym5GXGHv
-	 yWaWklCgMqy4FIj/UYEbwXhuDeJBwigJscZNyrqCEh3CAYPgFSgPc6W+jdhmx5CEzoAVT
-	 bw/I3PWe2zMRgmleIMsP2pxVb1aj+tP/lhDpN1VuMtDD3s7mzx5RnMtD3zCln7xi1JsWV
-	 mVwQEO2blWVwI2r8Y6BZkDLMiGF9YXeWTZ4DGNDEmswAGB6OjyYR4iaX0AFMsv+PPYQkE
-	 xCyqR+uW0zqrYDIKTJIPegdW+WmBExDTIo+RunS1XcRQT2JSV2Ir7z6wUG0ZSDRA1fQ==
+	bh=+dKy/DWaNo3dWoDiMgsidMbsrNPoJLH3xlV7Z/hUmuE=;
+	b=Y21Q2q5cSkt0iSPKTD/KbB3uWit2sXzrB2dOTc4nZe03wFMZKoV1bGjEO7l2R5qmbDVb
+	 L3vsRgeyAbHVo+hj9YVmaCyydKh2jj+wwEmB1DYjI/3qxsKXlwfWkwa/YE0N+d/aCnDBE
+	 B5NbhPgyk1ITvRJgqBXWHXR0zELw6KuGm2dBYKBN+c8M2JmaWP+F2Z0BgcLkcgpKQaf/7
+	 uTdkRJMOOT+RBFhhTg+imVe/fScDWBHhoHg1n3FFy1Mlr8SztU3a5OuQGNcdZGTjPSfpo
+	 j7xP72AEwgcAwPZJJTEk/QazyvwyJwE2ah2KmIr3U1FvekZGkBvhPI3lkKCQGZAz7YA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="H1+H+/bg";
+ header.s=k20260515 header.b=mhelRTXZ;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id D31E9F89856
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:43:16 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D31E9F89856
+	by alsa1.perex.cz (Postfix) with ESMTPS id D6513F89B6E
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:43:25 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D6513F89B6E
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=H1+H+/bg
+ header.s=k20260515 header.b=mhelRTXZ
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DC1EE41692;
-	Mon, 21 Dec 2026 17:43:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5E5D1F000DA;
-	Mon, 21 Dec 2026 17:43:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8D9DE45847;
+	Mon, 21 Dec 2026 17:43:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 782821F000DE;
+	Mon, 21 Dec 2026 17:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874994;
-	bh=CVgOgwUoRl9HkTOtCMnagPjj02LLWuf1ZIhV4v9+AWE=;
+	s=k20260515; t=1797875004;
+	bh=0BQQbgNKK1uC5hjVRlbPcWxcazbZSJhUqvM4nqkPWig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H1+H+/bgrBkywU4Vu1303tbAU095tKtzCsPIVzDfyz0MJJ6rX13eRnQc7VQ30FbcH
-	 /mH5E6C+wtZwgiwGLBL9rQNbjc+AgIpiaZEikfO1GWGSOEgWvzgp8jxCV8qryNyTnw
-	 UylD4vFL+NkQFa26F9CXPKsiRSR5ZhC/qzeEjP8m+VhVpDq9kQ4OigD2ZwoRr//fej
-	 Qdw1FDx5JtddBkGpKqYTVTpgQHPUHGqqLWriGIadWJ5EuZa1mZx/v2GS6gaU5p54tQ
-	 K/bDa1HkIGgw2syXYPL4WP0v5y+58jyKgfWRdhNr5K9WCKS1lryYfValUYGGpZCmxP
-	 smHns0Al9I+zA==
+	b=mhelRTXZ3FlD883WVLdHjZWKh0f49XTvLdY7Vuarg0Yo0NwJH3F4JIhsuZHfRtFSJ
+	 Wor/FAjaXqVpPutSe1PN3uxCUZivHfZ0E+amWGT4VWuBX2Nw7ROpqITWCk2VM29afJ
+	 4T2o03/il8O0IczwjNlMlSUKXWZBjmBBelvX1axMekZtXjuM0SybIqOoRQmrPKmDvR
+	 LqwbhYBEGICmEbY66JScVrzlPbhdoRC3AKKE5DSL1XmQFVPzB6c7y0ZcNaJrEOzAYo
+	 2u6pqHB2lZSzOoAVIk5b212AYPadSHR9/Z+QrgHO6ms/KKTRrnp6zQLsLbd0TC2S29
+	 Ld8M0+uOU8DrQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: renpanpan <renpanpan@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda: Make hdac_device.registered a
- plain bool
-Date: Mon, 21 Dec 2026 12:04:57 -0500
-Message-ID: <20261221171316.1184659-982-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda: Force MSI for Hygon H34M51A board
+Date: Mon, 21 Dec 2026 12:05:02 -0500
+Message-ID: <20261221171316.1184659-987-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,8 +107,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 3UIX63NPHPHY5AHPJ5VZHZAY63SAI5EW
-X-Message-ID-Hash: 3UIX63NPHPHY5AHPJ5VZHZAY63SAI5EW
+Message-ID-Hash: DBLTHMI5YKKYILGLUKNPIMPUC673OTDI
+X-Message-ID-Hash: DBLTHMI5YKKYILGLUKNPIMPUC673OTDI
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3UIX63NPHPHY5AHPJ5VZHZAY63SAI5EW/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DBLTHMI5YKKYILGLUKNPIMPUC673OTDI/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,346 +128,232 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Takashi Iwai <tiwai@suse.de>
+From: renpanpan <renpanpan@kylinos.cn>
 
-[ Upstream commit af027278d8d9915b7cb32736404719f1aebd66a3 ]
+[ Upstream commit 677dc50304129465dc4626da01a3c0991dc89537 ]
 
-The registered field of hdac_device is a bitfield sharing the same
-word with other bitfields like lazy_cache, and those are updated in a
-non-atomic read-modify-write manner without any lock.  Meanwhile, the
-registered flag is read from the unsolicited event worker
-concurrently, so the concurrent updates of the neighboring bitfields
-may race with it.
+The Hygon HDA controller (PCI 1d94:14a9) has AZX_DCAPS_NO_MSI set in
+the PCI ID table to use legacy INTx, as MSI may lose interrupts under
+heavy load on some Hygon platforms (commit 41212ff3e4ed ("ALSA: hda:
+Add support for Hygon family 18h model 5h HD-Audio")).
 
-Convert it to a plain bool for avoiding such a subtle race.  Also
-replace the assignments of 0/1 with false/true accordingly.
+However, on the Kunlun H34M51A board (PCI subsystem 1d94:c950) the
+INTx interrupt line is not wired.  /proc/interrupts shows zero count
+for the HDA IRQ from boot, so the RIRB interrupt handler is never
+called.  Without RIRB processing, azx_rirb_get_response() times out
+after 1 s, switches to polling mode, and the resulting slow codec
+communication delays card registration by ~20 s and breaks
+unsolicited jack-detection event delivery.
 
-Assisted-by: LLM
+Force MSI on for subsystem 1d94:c950 by adding it to msi_deny_list
+with value 1.  The list is consulted in check_msi() before the
+AZX_DCAPS_NO_MSI check, so H34M51A gets MSI enabled while other
+Hygon platforms retain INTx.
+
+Signed-off-by: renpanpan <renpanpan@kylinos.cn>
+Link: https://patch.msgid.link/20261022085438.1315679-1-rppxj178543@163.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261007215650.159871-4-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `af027278d8d9` to the checked-out v7.3.6 tree.** On this
-tree, the HDA event worker reads the same byte that codec probe modifies
-when it sets `lazy_cache`. I compiled both versions and verified that
-the patch moves `registered` to a separate byte. It removes that race
-with three changed lines. A later upstream fix, `569c6b271473`,
-addresses the separate race between the worker and writes to
-`registered` itself. [Local flag declaration](/home/sasha/linux-
-cve/include/sound/hdaudio.h:96) · [Local event
-worker](/home/sasha/linux-cve/sound/hda/core/bus.c:183) · [Upstream
-locking follow-
-up](https://patch.msgid.link/20261009133341.440917-4-tiwai@suse.de)
+My recommendation is to backport this to the local v7.3.6 tree. It is a
+one-line PCI subsystem-ID quirk that fixes a board-specific problem
+caused by the Hygon HDA controller support, which first shipped in v7.3.
+The patch applies cleanly.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: hda`. Action verb `Make`. The intent is
-to give the codec registration flag storage independent of the regmap
-flags. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Takashi Iwai
-<tiwai@suse.de>` · `Link:
-https://patch.msgid.link/20261007215650.159871-4-tiwai@suse.de`. These
-are the complete trailers. |
-| 1.3 Body | The author identifies an asynchronous reader and unlocked
-read-modify-write operations on neighboring bitfields. The message gives
-no observed symptom, crash trace, affected version, or reproducer. |
-| 1.4 Hidden fix | The subject resembles a type cleanup. The declaration
-change fixes a concurrency defect. Only the two assignment changes are
-stylistic. [Original submission](https://patch.msgid.link/20261007215650
-.159871-4-tiwai@suse.de) |
+- **1.1 Subject:** `ALSA: hda:`; the verb is "Force". It turns on MSI
+  for one Hygon board (subsystem ID 1d94:c950) because that board's
+  legacy INTx interrupt line is not wired.
+  Record: [ALSA/HDA controller] [force] [hardware quirk enabling MSI on
+  Kunlun H34M51A]
+- **1.2 Tags:**
+  - Author: renpanpan (Kylin). SoB from the ALSA maintainer, Takashi
+    Iwai.
+  - Link: patch.msgid.link/20261022085438.1315679-1-rppxj178543@163.com.
+  - No Reported-by, Tested-by, Fixes or Cc: stable.
+  - The body names commit 41212ff3e4ed as the context.
+  Record: maintainer-applied quirk, references 41212ff3e4ed.
+- **1.3 Body:**
+  - The Hygon controller 1d94:14a9 carries AZX_DCAPS_NO_MSI, so the
+    driver uses INTx.
+  - On the H34M51A the INTx line is not connected, so /proc/interrupts
+    shows zero for the HDA IRQ and the RIRB handler never runs.
+  - `azx_rirb_get_response()` then times out after 1 s and falls back to
+    polling mode.
+  - User-visible effect: card registration is delayed by about 20 s, and
+    jack-detection events no longer arrive.
+  Record: broken audio-controller interrupts on a specific board;
+concrete, measured symptoms.
+- **1.4 Hidden fix?** It is not hidden. This is a standard hardware
+  quirk for a board whose wiring does not match the driver default.
 
-### Phase 2 — Diff and fix quality
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `include/sound/hdaudio.h` +1/−1 and
-`sound/hda/common/codec.c` +2/−2. The patch changes one member of
-`struct hdac_device` and assignments in two functions. |
-| 2.2 Three hunks | The header changes `unsigned int registered:1` to
-`bool registered`. `snd_hda_codec_cleanup_for_unbind()` clears it with
-`false` after disabling runtime PM. `snd_hda_codec_register()` sets it
-with `true` after the existing power-management calls. Both assignments
-stay at their original points in the lifecycle. |
-| 2.3 Mechanism | In the local x86-64 build, the worker tests bit 3 of
-byte 968. Probe sets `lazy_cache` by modifying bit 0 of that same byte.
-After the patch the worker reads byte 969, while the cache write still
-targets byte 968. This verifies the overlapping accesses and their
-removal. |
-| 2.4 Quality and risk | The fix introduces no lock, branch, or
-userspace interface. The internal layout changes: `unsol_disabled` moves
-from byte 969 to 970. `sizeof(struct hdac_device)` stays 976 in the
-build tested. The kernel documents that an ordinary scalar and its
-adjacent bitfield occupy separate memory locations. [Kernel memory-
-barrier documentation](/home/sasha/linux-cve/Documentation/memory-
-barriers.txt:311) |
+- **2.1** One file, +1/-0. The only change is an entry in the static
+  table `msi_deny_list[]`; no function code changes. Record: one-line
+  table addition.
+- **2.2** `check_msi()` (`sound/hda/controllers/intel.c:1674`) looks up
+  the subsystem ID in `msi_deny_list` and returns before it reaches the
+  `AZX_DCAPS_NO_MSI` check at line 1693.
+  - Before: H34M51A gets `chip->msi = 0`, so INTx is used and no
+    interrupts arrive.
+  - After: `chip->msi = 1`, so `azx_acquire_irq()` (line 797) allocates
+    an MSI vector.
+- **2.3** Category (h): hardware quirk table entry.
+- **2.4** Obviously correct.
+  - `snd_pci_quirk_lookup_id()` (`sound/core/misc.c:40`) matches the
+    exact subvendor/subdevice pair, so no other Hygon board's behaviour
+    changes.
+  - If MSI allocation fails, line 797 already falls back to INTx.
+  - Regression risk is effectively zero outside boards with SSID
+    1d94:c950.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `e7255c00b10e` moved `registered` into the core
-device beside the cache flags and introduced the worker’s check. It is
-an ancestor of local `HEAD`. Its first mainline release was v6.0,
-verified against v5.19 and v6.0-rc1. |
-| 3.2 Fixes tag | No `Fixes:` trailer. Inspection of `e7255c00b10e`
-independently establishes the origin. Its stated purpose was to skip
-dispatch to unregistered codecs. [Original registration-guard patch](htt
-ps://lore.kernel.org/r/20220706120230.427296-6-
-cezary.rojewski@intel.com) |
-| 3.3 Related history | Local `e651c7dea72b` blocks and flushes event
-work before unbind. `f0c4e3f2a25b` extends protection to error and
-shutdown paths. `a74e097b78b8` checks the driver pointer. The worker
-still reads the packed registration bit after these changes. |
-| 3.4 Author | `MAINTAINERS` lists Takashi Iwai as a sound maintainer.
-The path-limited author history also shows his work on the local unbind,
-shutdown, and event-worker fixes. [SOUND maintainers](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 Dependencies | The candidate needs no missing helper or
-prerequisite on v7.3.6. Upstream `569c6b271473` subsequently put the two
-registration stores under the worker’s `reg_lock`. The local stores lack
-that locking. I also verified that the follow-up applies cleanly after
-this candidate. [Locking patch and rationale](https://patch.msgid.link/2
-0261009133341.440917-4-tiwai@suse.de) |
+- **3.1 Blame:** `msi_deny_list` dates back to 2009–2013, so the
+  mechanism is long established. The Hygon PCI ID entry with
+  `AZX_DCAPS_NO_MSI` (lines 2870–2872) comes from 41212ff3e4ed4 (Fu Hao,
+  2026-06-15).
+- **3.2** No Fixes: tag. The commit the body refers to, 41212ff3e4ed4,
+  is an ancestor of v7.3 and is in this tree. The related Hygon fix
+  e096c24e7f97f is also in v7.3.
+- **3.3** Since v7.3 this file changed only through the probe/card-free
+  fixes, which are already in 7.3.y. There are no prerequisites; the
+  patch is standalone, not part of a series.
+- **3.4** The author has a few ALSA quirk-type commits. The patch was
+  applied by the subsystem maintainer.
+- **3.5** No dependencies. `SND_PCI_QUIRK` and `msi_deny_list` both
+  exist here. `git apply --check` of 677dc50304129 succeeds on HEAD.
 
-### Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-patch 3/3, posted October 7, 2026. `b4 dig -a` found one revision. The
-nine-message thread contained no objection to patch 3 or explicit stable
-nomination. [Original series](https://lore.kernel.org/linux-
-sound/20261007215650.159871-1-tiwai@suse.de/) |
-| 4.2 Review | `b4 dig -w` identified Iwai, `linux-sound`, and `linux-
-kernel`. Cezary Rojewski posted a `Reviewed-by` on the cover letter and
-explicitly described his detailed review as covering the first two
-patches. I do not count that as independent testing of patch 3.
-[Reviewer’s reply](https://lore.kernel.org/linux-
-sound/eba0472e-5bf0-471d-beb2-bcc0bdc13a7d@intel.com/) |
-| 4.3 Bug report | The candidate links to its submission. The Sashiko
-report and the discussion of a possible teardown use-after-free concern
-patch 1. I found no user report, sanitizer finding, or reproducer for
-the packed-field race. [Patch 1
-discussion](https://lore.kernel.org/linux-
-sound/20261007215650.159871-2-tiwai@suse.de/) |
-| 4.4 Series context | Patches 1 and 2 stop pending event and jack work
-during legacy HDA and ASoC removal. Patch 3 changes field storage and
-can deliver that benefit independently. The subsequent locking patch
-addresses direct access to the registration flag. |
-| 4.5 Stable discussion | Targeted stable-list searches found related
-HDA event-handling patches. They returned no candidate-specific
-nomination, objection, or reason to exclude it. |
+- **4.1** `b4 dig` finds a single revision (v1, 2026-10-22). Takashi
+  Iwai replied "Applied now. Thanks." on 2026-10-23. There were no
+  objections and nobody nominated it for stable.
+- **4.2** Recipients: alsa-devel, Takashi, Jaroslav Kysela, Fu Hao
+  (author of the Hygon support) and LKML.
+- **4.3** There is no separate bug report; the evidence is the author's
+  /proc/interrupts observation in the commit message.
+- **4.4** A lore search for "H34M51A" finds only the patch, Takashi's
+  reply, and the "[GIT PULL] sound fixes for 7.4-rc1" pull, which lists
+  "Force MSI for Hygon H34M51A board" among the fixes.
+- **4.5** There is no stable-list discussion.
 
-### Phase 5 — Local call paths
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | `snd_hda_codec_register()` and
-`snd_hda_codec_cleanup_for_unbind()`. The reader that makes the
-declaration change significant is `snd_hdac_bus_process_unsol_events()`.
-|
-| 5.2 Callers | Registration is called by
-`snd_hda_codec_dev_register()`, legacy `hda_codec_driver_probe()`, and
-ASoC `hda_codec_probe_complete()`. Cleanup is called on legacy probe
-failure and removal, ASoC `hda_codec_probe()` failure and
-`hda_codec_remove()`, and `hdac_hda_codec_remove()`. [Legacy
-binding](/home/sasha/linux-cve/sound/hda/common/bind.c:134) · [ASoC
-HDA](/home/sasha/linux-cve/sound/soc/codecs/hda.c:146) · [ASoC HDAC
-removal](/home/sasha/linux-cve/sound/soc/codecs/hdac_hda.c:545) |
-| 5.3 Callees | Registration checks `device_is_registered()`, enables
-runtime PM, and calls `snd_hda_power_down()`. Cleanup uses the flag to
-guard `pm_runtime_get_noresume()` and `pm_runtime_disable()` before PCM
-and jack cleanup. The event worker checks registration under
-`bus->reg_lock` before calling the driver. [Registration and
-cleanup](/home/sasha/linux-cve/sound/hda/common/codec.c:758) |
-| 5.4 Reachability | `azx_interrupt()` → `snd_hdac_bus_update_rirb()` →
-`snd_hdac_bus_queue_event()` → scheduled worker. Legacy probe writes
-`lazy_cache` without taking the worker’s lock, including on the path
-immediately after registration. The dispatch path reaches codec jack
-reporting. Manual driver bind and unbind are owner-write-only sysfs
-operations. [Interrupt handler](/home/sasha/linux-
-cve/sound/hda/common/controller.c:1061) · [Event
-queue](/home/sasha/linux-cve/sound/hda/core/bus.c:145) · [Jack
-handling](/home/sasha/linux-cve/sound/hda/common/jack.c:731) · [Sysfs
-permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) |
-| 5.5 Similar accesses | `snd_hdac_override_parm()` sets and clears
-another neighboring bit, `caps_overwriting`. Both operations also target
-byte 968 in the compiled code. ASoC probe writes `lazy_cache` as well.
-[Parameter override](/home/sasha/linux-cve/sound/hda/core/device.c:332)
-· [ASoC cache write](/home/sasha/linux-cve/sound/soc/codecs/hda.c:245) |
+- **5.1** Only the data table changes; the function that consumes it is
+  `check_msi()`.
+- **5.2** `check_msi()` is called once, from `azx_create()` (line 1814)
+  during PCI probe.
+- **5.3** Its result decides between
+  `pci_alloc_irq_vectors(PCI_IRQ_MSI)` and shared INTx in
+  `azx_acquire_irq()`.
+- **5.4** The path runs at every boot on the affected hardware; no user
+  action is needed to trigger it.
+- **5.5** The same idiom is used elsewhere in the table: ten existing
+  entries (value 0) override MSI per board, so this follows an
+  established pattern.
 
-### Phase 6 — Applicability to this checkout
+## Phase 6: Local tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. The checked-out header contains the
-bitfield, and both writers and the worker are present. [Local
-Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
-declaration](/home/sasha/linux-cve/include/sound/hdaudio.h:99) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
-files from the exact upstream diff. No context adjustment was needed. |
-| 6.3 Equivalent fix | The local event-disable and driver-pointer checks
-cover different conditions. Source inspection and compiled layout
-confirm that the shared-byte access persists at `HEAD`. |
+- **6.1** The tree is v7.3.6. The Hygon controller ID with
+  `AZX_DCAPS_NO_MSI` has been here since v7.3, so H34M51A boards running
+  7.3.y hit the bug.
+- **6.2** The patch applies cleanly; `git apply --check` passed.
+- **6.3** No other fix for this board is in the tree.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is shared ALSA HD-audio codec
-and bus code used by legacy HDA and ASoC HDA drivers. The impact is
-confined to systems using those paths. |
-| 7.2 Activity | The last 20 local `sound/hda/` changes include active
-work on event dispatch, probe, shutdown, and codec-specific fixes. The
-registration bit itself dates to 2022. |
+The HDA controller driver is an important subsystem, but this change
+only affects one board. ALSA HDA is actively maintained, and quirks like
+this go to stable routinely.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of HDA hardware whose codecs use
-unsolicited events. The checkout’s configuration enables `SND_HDA`,
-`SND_HDA_CORE`, and `SND_HDA_INTEL`. |
-| 8.2 Trigger | An asynchronous event check overlaps a neighboring flag
-update for the same codec. The source establishes that these operations
-can run independently. Trigger frequency and a reliable unprivileged
-trigger are unverified. |
-| 8.3 Severity | **MEDIUM on the evidence available.** The verified
-defect is a data race on storage used to decide whether a codec receives
-an event. Reading the byte while another bit is updated does not by
-itself establish that the registration value changed. No dropped event,
-crash, or use-after-free was demonstrated for this candidate. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
-removes a verified conflict on the event-dispatch path. The compiled
-result isolates the flag with no extra locking or control flow. |
+- **Who is affected:** H34M51A (Kunlun, Hygon) users only.
+- **Trigger:** every boot.
+- **Failure mode:** about 20 s audio probe delay, codec communication
+  stuck in degraded polling mode, broken headphone/mic jack detection.
+  Severity is MEDIUM–HIGH: the hardware works badly, but nothing
+  crashes.
+- **Benefit vs. risk:** clear benefit for affected users at essentially
+  zero risk.
 
-### Phase 9 — Synthesis
+## Phase 9: Synthesis
 
-**9.1 Record:** The case for inclusion is the reachable pair of
-conflicting accesses, the before-and-after machine code, and clean
-applicability. The limits are the lack of a demonstrated hardware
-symptom and the separate direct-access race addressed by `569c6b271473`.
-The latter limits the scope of the fix; the neighboring-field conflict
-is resolved by this patch alone.
+**For backporting:**
+- It is a hardware quirk, which the stable rules explicitly allow.
+- It is one line, applied by the maintainer, and sent to Linus as a fix
+  in the 7.4-rc1 sound pull.
+- The bug exists in this tree because the Hygon `NO_MSI` entry first
+  shipped in v7.3.
+- It applies cleanly.
 
-**9.2 Record:**
+**Against:** it affects a single board model, and it has no Tested-by
+beyond the author's own measurements.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** Four affected or interacting
-translation units compiled before and after. Five machine-code checks
-verified the change in accesses. Hardware runtime testing remains
-unverified. |
-| Fixes a real bug | **PASS.** Independent probe and worker paths access
-overlapping storage, with a write on the probe side. |
-| Important issue | **PASS.** The race affects the registration check
-governing asynchronous driver callbacks. The demonstrated severity is
-medium. |
-| Small and contained | **PASS.** Three lines replaced across two HDA
-files. |
-| No new feature or API | **PASS.** Internal field representation and
-assignment literals only. |
-| Applies to the local tree | **PASS.** Exact upstream diff applies
-cleanly to v7.3.6. |
+**Unresolved:** none that affects the decision.
 
-**9.3 Record:** No device-ID, hardware-quirk, DT, build, or
-documentation exception applies.
+**Stable rules checklist:**
+1. Obviously correct: PASS
+2. Real bug: PASS (non-working INTx, measured symptoms)
+3. Important enough: PASS (quirk exception; audio badly broken on the
+   board)
+4. Small: PASS (+1 line)
+5. No new feature or API: PASS
+6. Applies to this tree: PASS
 
-**9.4 Record:** The verified removal of the shared-byte race justifies
-backporting the candidate to this checkout on its own technical merit.
+**Exception category:** hardware quirk/workaround (PCI SSID quirk
+table).
 
-### Verification
+## Verification
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the full commit object for
-  `af027278d8d9915b7cb32736404719f1aebd66a3`. Its body, trailers, and
-  diff match the supplied candidate.
-- **Phase 2.** Read all three hunks and `--numstat`. Applied the diff to
-  temporary copies and compiled `codec.c`, `bind.c`, `bus.c`, and
-  `device.c` with the checkout’s x86-64 configuration and GCC 16.2. All
-  eight object builds succeeded. `pahole` established the offsets and
-  size. `objdump` checks passed for the worker, probe, parameter
-  override, register, and cleanup functions.
-- **Phase 3.** Ran range-limited blame on the member, writers, and
-  worker. Read `e7255c00b10e` and checked ancestry against v5.19,
-  v6.0-rc1, v6.0, and `HEAD`. Checked the last 20 file changes, the
-  author’s last 10 HDA changes, function-specific history, and
-  `MAINTAINERS`. Inspected the later locking diff and checked its
-  applicability on the temporary patched copy.
-- **Phase 4.** Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes
-  and read the saved nine-message thread. Direct web fetches failed and
-  one compound archive query returned HTTP 500. Successful `lei`
-  searches retrieved both threads and checked the stable archive. A
-  separate probe-serialization search result concerned the sound-card
-  device list. It supplied no report for this candidate.
-- **Phase 5.** Used `git grep` and local source because semcode was
-  unavailable. Traced registration, cleanup, neighboring writers, IRQ
-  delivery, work scheduling, driver callback dispatch, jack reporting,
-  and sysfs permissions.
-- **Phase 6.** Checked `git describe HEAD`, the Makefile, ancestry,
-  local file history, source contents, and `git apply --check`. Verified
-  that the inspected source files match `HEAD`.
-- **Phase 7.** Checked HDA Kconfig, Makefiles, `MAINTAINERS`, and the
-  last 20 subsystem commits for scope, ownership, and activity.
-- **Phase 8.** Cross-checked the trigger against the local probe and
-  worker, the worker’s lock, and the generated instructions. A sandbox
-  startup space error interrupted several read-only checks. The layout,
-  call-site, archive, and follow-up applicability checks all succeeded
-  on retry.
-- **Phase 9.** Compared the results with the checkout’s stable rules.
-  **Unverified** items are hardware behavior under the race, incident
-  frequency, a reliable unprivileged trigger, and any crash or security
-  impact attributable to this patch. The decision rests on the verified
-  field-access conflict. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+- [Phase 1] Read the commit message of upstream 677dc50304129. It has no
+  Reported-by or Tested-by; it references 41212ff3e4ed.
+- [Phase 2] The diff is +1 line in `msi_deny_list[]`. Confirmed that
+  `check_msi()` consults the list before `AZX_DCAPS_NO_MSI` (lines
+  1683–1696).
+- [Phase 2] `snd_pci_quirk_lookup_id()` matches the exact SSID, so the
+  quirk applies only to 1d94:c950.
+- [Phase 3] `git describe HEAD` gives v7.3.6. 41212ff3e4ed4 and
+  e096c24e7f97f are ancestors of v7.3 and present in this tree.
+- [Phase 3] `git blame`: the Hygon entry with `AZX_DCAPS_NO_MSI` comes
+  from 41212ff3e4ed4. The `msi_deny_list` entries date from 2009–2013.
+- [Phase 3] Upstream commit 677dc50304129 was first contained in
+  v7.4-rc1.
+- [Phase 4] `b4 dig -a`: single v1 revision. The thread mbox shows
+  Takashi Iwai replying "Applied now." with no objections.
+- [Phase 4] `lei` search for "H34M51A": only the patch, the reply and
+  the sound fixes pull for 7.4-rc1 (listed under fixes).
+- [Phase 5] `check_msi()` is called only from `azx_create()` (line
+  1814). `azx_acquire_irq()` (line 797) uses `chip->msi` and falls back
+  to INTx if MSI allocation fails.
+- [Phase 6] `git apply --check` of the upstream patch succeeds on HEAD.
+- UNVERIFIED: the ~20 s delay and the broken jack detection come from
+  the author's commit message; I could not reproduce them without the
+  hardware.
 
 **YES**
 
- include/sound/hdaudio.h  | 2 +-
- sound/hda/common/codec.c | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ sound/hda/controllers/intel.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/sound/hdaudio.h b/include/sound/hdaudio.h
-index 6da4cf4076542..77f2db81c05ed 100644
---- a/include/sound/hdaudio.h
-+++ b/include/sound/hdaudio.h
-@@ -96,7 +96,7 @@ struct hdac_device {
- 	bool lazy_cache:1;	/* don't wake up for writes */
- 	bool caps_overwriting:1; /* caps overwrite being in process */
- 	bool cache_coef:1;	/* cache COEF read/write too */
--	unsigned int registered:1; /* codec was registered */
-+	bool registered;	/* codec was registered */
- 	bool unsol_disabled;	/* unsol events blocked; protected by bus->reg_lock */
+diff --git a/sound/hda/controllers/intel.c b/sound/hda/controllers/intel.c
+index 7d3f2b6030788..9686684abf2e5 100644
+--- a/sound/hda/controllers/intel.c
++++ b/sound/hda/controllers/intel.c
+@@ -1668,6 +1668,7 @@ static const struct snd_pci_quirk msi_deny_list[] = {
+ 	SND_PCI_QUIRK(0x1179, 0xfb44, "Toshiba Satellite C870", 0), /* AMD Hudson */
+ 	SND_PCI_QUIRK(0x1849, 0x0888, "ASRock", 0), /* Athlon64 X2 + nvidia */
+ 	SND_PCI_QUIRK(0xa0a0, 0x0575, "Aopen MZ915-M", 0), /* ICH6 */
++	SND_PCI_QUIRK(0x1d94, 0xc950, "Hygon H34M51A", 1), /* INTx broken */
+ 	{}
  };
  
-diff --git a/sound/hda/common/codec.c b/sound/hda/common/codec.c
-index 27cb6419e64b2..e4832b237a88c 100644
---- a/sound/hda/common/codec.c
-+++ b/sound/hda/common/codec.c
-@@ -761,7 +761,7 @@ void snd_hda_codec_cleanup_for_unbind(struct hda_codec *codec)
- 		/* pm_runtime_put() is called in snd_hdac_device_exit() */
- 		pm_runtime_get_noresume(hda_codec_dev(codec));
- 		pm_runtime_disable(hda_codec_dev(codec));
--		codec->core.registered = 0;
-+		codec->core.registered = false;
- 	}
- 
- 	snd_hda_codec_disconnect_pcms(codec);
-@@ -815,7 +815,7 @@ void snd_hda_codec_register(struct hda_codec *codec)
- 		pm_runtime_enable(hda_codec_dev(codec));
- 		/* it was powered up in snd_hda_codec_new(), now all done */
- 		snd_hda_power_down(codec);
--		codec->core.registered = 1;
-+		codec->core.registered = true;
- 	}
- }
- EXPORT_SYMBOL_GPL(snd_hda_codec_register);
 -- 
 2.53.0
 
