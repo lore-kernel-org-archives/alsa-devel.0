@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA766149E18
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A6C06072562
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ho2CU+dn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdHLpByU
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=oS7QGQrV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEKBc2MS
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 6DD82603F1;
-	Mon, 21 Dec 2026 18:39:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 6DD82603F1
+	by alsa0.perex.cz (Postfix) with ESMTPS id CC71F6041F;
+	Mon, 21 Dec 2026 18:39:49 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz CC71F6041F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874780;
-	bh=DQT7n//r3WQgD0uKVPGd/VmLb4mQvuqMOyrRB+4/MAQ=;
+	s=default; t=1797874799;
+	bh=6l8++UCqwJHEbM8yzqMcpu+jDpgZyPyGFtZ2xDqWpfw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=ho2CU+dngiy+6UhQeVNuYki3V9B2DoUs3355uJennNe6wRXZp2AI/MXliH4qbO3Hb
-	 oCMvy16ulnDCnTIHjAc3S7PRhJN1pgLqN1x0nFPJRpSIV8gi3neekBKTVul2UFsPK9
-	 gXzLfLd8F3MxgIVk4XaO0Nh3lmX76WCNA6Rj5Yc8=
+	b=oS7QGQrV88l715z99jaawW66/r1hLplbz/vSdwtLuAB5Z341AsP1NAd+xixXft8Qm
+	 8SSW+F8LDCqsmkagkiicFhBjy/pL93ZvuN/drQh3J3AbIXDShht7rX45GmMzhao4ls
+	 Ly+fxRbFYdmm+aaF5Gvmq6XSRZWeg1gdJzsJthHA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C6EC0F89919; Mon, 21 Dec 2026 18:31:52 +0100 (CET)
+	id 0466FF8992F; Mon, 21 Dec 2026 18:32:05 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id A3F85F89926;
-	Mon, 21 Dec 2026 18:31:52 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 79FDDF8992F;
+	Mon, 21 Dec 2026 18:32:05 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BEA66F89722; Mon, 21 Dec 2026 18:31:45 +0100 (CET)
+	id 53552F89742; Mon, 21 Dec 2026 18:31:59 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874304;
-	b=WE9zNhi07i108L8vah001CO/2PksW2YV6RBlMGADQxJIOOImLTbrQfSpSfWNaXv4MpR7
-	 OmTwlDuZEMh482S9NymgAlqa0RNaGxwEwwmXD4uDS/NmRtsOe4qO1co62P+rRHKkRebX4
-	 9XE3Q1+7AWoI6J81gUhmgODZ8Z7Aftgp+kzZswGWuxFI5bTuW3pYGIEIctB5mYOj6M6VN
-	 lxo9PjYGVWzXQgZnWq1NeXZL/G3mFnOejj+1lqsOrzLGGDZDQOFgEsQtYqkZ0KlWih4tv
-	 5gE0YFAzOyMkChfkHpjrd6QvZ6DRcwnB+a2iX3Jije0bTWUSS6OTENUO8Iq44ABmg1A==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874317;
+	b=VP8q370FqHVsolQSyetTFEmQnB2DeWK59LxwKDy8cp/BLXem1j4e+AEdd2OvEltgw1+N
+	 wIrREXUt15y6026tUdOGtF6iYGeH0Mk6JFRq3b/F8JbmQ6VQXWfaDXJh7BvrmfeOeoWWp
+	 xoGwObdeEpbvIIZGqOUZ95PpNPXR9DzVqq/ygetED2tHgnsGJR24H72tp8E8Fwh8XLhJl
+	 QzcB7X/GKrgbTn0Il2yVzlY94PhJOFgrfZw6Otqs63K5timkLgRlVM+BPknATngceyz8O
+	 wJ8FFryoq8tnqp9AjPuCrXk4Hbb0gR+NPe9XB5ZqwBQRt+/XqC/+bzRTcEd74yC/0MQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874304;
+	c=relaxed/simple; t=1797874317;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DQT7n//r3WQgD0uKVPGd/VmLb4mQvuqMOyrRB+4/MAQ=;
-	b=Pd10sm3nNoybThgxW2hvBf5qQLmBhK3gD1QrAQqwe6TJt5VRcoKuwilk7qm9HZF7PVr6
-	 Mu6C7BDCpKf+mV66JXuaiDIDM/arroJ5tK2vybHtCA2qHW0eKPMcdlk6qq5haNchTnJKI
-	 bgrVmzGGccJaGdTJrnP0uBy6vmctMkrhuojYWeACt5b/+v+8a0AO09YAg0jqR+rPBDhN8
-	 joZWoNFohnLXupgz3jBnGxUsaDzGGgfnyapq5h/gc1S3USit5Fw8cHRsclNIxQwm4J1Ka
-	 arU7Mk1ebU0t363X2dd2dUY1ItKFgK1I9I6aSQN/Jz0E0nxTsqhbo4VzcM0DVINBpTQ==
+	bh=6l8++UCqwJHEbM8yzqMcpu+jDpgZyPyGFtZ2xDqWpfw=;
+	b=T0XZAMfoAlaxivVPErqdqEf1EGbSql2BfO2QEzckF/eONK6H7df+iBFt5c2QrEbPRDqF
+	 Ah9RX+iK637VhdYaOSKv/Yi9iRLWMegTSMUOP1DMSRcijMYtB4FzbXApsOGpLRBRGC5dg
+	 4VOsJK9MEHR3jfbOxvtK4xn7WXDUbh52gFoCm0kaOdKDnv8Zick7rQ3VFkdh/IvpTydw5
+	 IC5dLD0AbYUyd6vuGAIrd/cIeT8ElDqnADViPmDI1t8hlINTMlT6cZ7G/ymRGWcUJo6ND
+	 xRWgCr6ni3pwkwo7L3WbJd1F3G+Jybdfk1nqCE30+MGuquGpK73qwcljKz4MG9bY70Q==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=PdHLpByU;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=cEKBc2MS;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 414A8F8077B
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 414A8F8077B
+	by alsa1.perex.cz (Postfix) with ESMTPS id C3839F89724
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:55 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz C3839F89724
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=PdHLpByU
+ header.s=k20260515 header.b=cEKBc2MS
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1FB9A41696;
-	Mon, 21 Dec 2026 17:31:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9141F000DA;
-	Mon, 21 Dec 2026 17:31:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D956A621D8;
+	Mon, 21 Dec 2026 17:31:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 808AA1F000D9;
+	Mon, 21 Dec 2026 17:31:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874302;
-	bh=V9sw3jyYO0BzprPYI2HhJwI1oKpdRwmU7f03gZLOPow=;
+	s=k20260515; t=1797874314;
+	bh=J9dL/hNrHvetX+jva27P9Nnj6a7X4BPd0yID4JaNf0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PdHLpByUs6svoXdmBYGTBdbeQuhoTAkpUNp1l4z4ngStiRLg1HaAThv92GQ1TziXI
-	 m4YepzZCpYS57Dn2xdBxMBdPetp4yaI7FkCqO+RO37wxIkIr8lcvO11MyMNHdVHUBl
-	 qC674eDYze9Af5GrT3C4ckEwOS1e+wbkGgQH926+Ej/GkqAaQ3DGuHDvuVUBexXTGT
-	 AzrWcD7BfAcPW3WslPQMoN8gC/kRWO8hjbzN3x8rOGUWM83ej/HgwppM0vzQKaoh/D
-	 Me7SMVa4FT2VfOCzDooXRvP/L4CXtY74cQSzZ+ypqshCSg1DIEJCx24VnsuhR+AxXn
-	 af1nTp+28FkPw==
+	b=cEKBc2MS5mzUYHslVtmcsY/ULCgcJdZa4i8LgbfEC7vhO92wbM5ho0sji74pVY5yx
+	 lTJncv5xczk2E9UpDLcoTN4qqv36sI/+vhfTzJG2ZTcg6m0S4tQaj8hvFTyLrbkD1Z
+	 qylFtV95gh+XVckeY7BrEtm1RzMlJ1MyuYr51h3SSBeGmX2gYw1K2NEPZaDXKDgmvp
+	 /yiLKrs0UU6bFZnAMtH9Bi8PbwvzTFD01yiyZNdGw12mbq81GXcBlCoUzqLBJslUgb
+	 /PgqbA63dE45l7O86VZIQHysm39IIpYkgwfWrjz8GLUUoiuPTVKCBDwnYgPshrRm2Y
+	 U/lPD1A9C/QwA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sandro Pischinger <kernel@sandropischinger.de>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
+	linux-parisc@vger.kernel.org,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add iface reset quirk for TASCAM
- US-16x08
-Date: Mon, 21 Dec 2026 11:58:24 -0500
-Message-ID: <20261221171316.1184659-589-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: parisc: harmony: Use devres card
+ management
+Date: Mon, 21 Dec 2026 11:58:31 -0500
+Message-ID: <20261221171316.1184659-596-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,9 +106,10 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: NQGLKY7E4ZXRIN7NVJOEAMTVHLZUBZOD
-X-Message-ID-Hash: NQGLKY7E4ZXRIN7NVJOEAMTVHLZUBZOD
+Message-ID-Hash: YJ22QHNZIGA2ONQRVKLUSB3DWVAKYRZ4
+X-Message-ID-Hash: YJ22QHNZIGA2ONQRVKLUSB3DWVAKYRZ4
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/NQGLKY7E4ZXRIN7NVJOEAMTVHLZUBZOD/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YJ22QHNZIGA2ONQRVKLUSB3DWVAKYRZ4/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,282 +129,337 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Sandro Pischinger <kernel@sandropischinger.de>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 293821f3c53eb89d1ee6a92925750164d04826be ]
+[ Upstream commit 519dd2e50cd7c8626b911fad2dfca65df3058e67 ]
 
-When suspending and resuming the playback stream, audible
-glitching/chirping appears on the audio interface's output for several
-seconds.
+The harmony driver's remove callback is nothing but a simple
+snd_card_free() call, so let's use the devres for managing the card,
+for simplifying the handling.
 
-On playback stream resumption, I observed an increase in feedback rate
-up to 48,038Hz. This stabilized back to 48,000Hz after ~20s.
+Now the card is created via snd_devm_card_new() that is auto-cleaned
+up at probe for errors.
 
-This is mitigated by applying an interface reset on stream resumption,
-as introduced by John Keeping on the TASCAM Model 12.
-
-Link: https://lore.kernel.org/20221129130100.1257904-1-john@metanate.com
-
-Signed-off-by: Sandro Pischinger <kernel@sandropischinger.de>
-Link: https://patch.msgid.link/20261012124255.10485-1-kernel@sandropischinger.de
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Analysis: ALSA: usb-audio: Add iface reset quirk for TASCAM US-16x08
-(upstream 293821f3c53eb), for the local v7.3.6 tree
-
-This is a hardware quirk entry for a device the tree already supports.
-It applies cleanly and has a clear failure mode the user can hear. My
-answer is YES.
-
-## Phase 1: Commit message
-
-**1.1 Subject.** Record: subsystem `ALSA: usb-audio`; verb "Add"; it
-adds an interface-reset quirk for the TASCAM US-16x08 (USB ID
-0644:8047).
-
-**1.2 Tags.** Record:
-- `Link:` to John Keeping's 2022 Tascam Model 12 patch, which introduced
-  the flag.
-- Author's SoB: Sandro Pischinger.
-- `Link:` to the patch.msgid of the submission.
-- Maintainer SoB: Takashi Iwai.
-- There is no Reported-by, Tested-by, Fixes: or Cc: stable tag. The
-  missing Fixes:/Cc: stable is expected for this review and is not held
-  against it.
-
-**1.3 Body.** Record:
-- Symptom: after the playback stream is paused and resumed, the output
-  glitches and chirps for several seconds.
-- The author measured the explicit-feedback rate climbing to 48,038 Hz
-  and taking about 20 s to settle back to 48,000 Hz.
-- Fix: force an interface reset when the stream restarts. This is the
-  same workaround as the Model 12.
-
-**1.4 Hidden fix?** Record: it is not hidden. It is an openly stated
-hardware workaround for a misbehaving device.
-
-## Phase 2: Diff analysis
-
-**2.1 Inventory.** Record: one file, `sound/usb/quirks.c`, +3 lines in
-`quirk_flags_table[]`. No functions change; it is a single table entry.
-
-**2.2 Behaviour change.** `snd_usb_init_quirk_flags_table()`
-(quirks.c:2739) stops at the first entry that matches.
-- Before: 0644:8047 fell through to `VENDOR_FLG(0x0644, /* TEAC Corp. */
-  QUIRK_FLAG_CTL_MSG_DELAY | QUIRK_FLAG_IFACE_DELAY)`.
-- After: the new `DEVICE_FLG` entry matches first. It carries
-  `CTL_MSG_DELAY | IFACE_DELAY | FORCE_IFACE_RESET`.
-- So the two flags the device already had are kept. The only new
-  behaviour is `FORCE_IFACE_RESET`.
-
-**2.3 Mechanism.** Record: hardware workaround (category h). In
-`snd_usb_endpoint_stop()` (endpoint.c:1711), the flag makes playback
-(OUT) endpoints set `ep->need_prepare = true` and `iface_ref->need_setup
-= true`. On the next start, the interface is switched to alt 0 and back,
-which clears the device's stale feedback state.
-
-**2.4 Quality.** Record: the patch is obviously correct and minimal. The
-flag only acts on this device, and only on playback-endpoint stop. The
-same flag is already used here by Esoteric D-05X, TEAC Model 12, UD-701,
-UD-507, Esoteric XD, AB13X and SPACETOUCH. Regression risk is very low:
-at worst one device does an extra interface re-setup on stream restart.
-
-## Phase 3: Git history
-
-**3.1 Blame.** Record: `QUIRK_FLAG_FORCE_IFACE_RESET` and its consumer
-came from 67df411db3f02, "ALSA: usb-audio: Add quirk for Tascam Model
-12" (in for-linus-2022122101, the v6.2 cycle). It is in this tree.
-
-**3.2 Fixes: tag.** Record: none. This adds a quirk entry, so there is
-no buggy commit to trace.
-
-**3.3 File history.** Record: recent changes to `quirks.c` in v7.3..HEAD
-are all independent quirk entries. Upstream, the commit sits among other
-standalone quirk additions in the v7.4 merge window. It is not part of a
-series and has no prerequisites.
-
-**3.4 Author.** Record: this is Sandro Pischinger's only commit under
-`sound/`. It was applied by subsystem maintainer Takashi Iwai.
-
-**3.5 Dependencies.** Record: none. The flag, the vendor entry and the
-endpoint logic are all present. `git apply --check` succeeds on v7.3.6
-with only a -246 line offset.
-
-## Phase 4: Mailing list
-
-**4.1 Thread.** Record:
-- `b4 dig -a` found one revision only: v1 on 2026-10-12. lore returned
-  503 for the full thread fetch.
-- I fetched the thread with `lei` instead: two messages, the patch and
-  Takashi's reply "Applied to for-next branch now. Thanks."
-- No NAKs, objections or stable nominations.
-
-**4.2 Reviewers.** Record: sent to tiwai, with Cc to perex, John Keeping
-(author of the original flag), linux-sound and LKML. The maintainer
-applied it.
-
-**4.3 Bug report.** Record: no separate report. The author describes
-their own hardware with measured feedback rates, which is effectively
-their testing.
-
-**4.4 Series.** Record: standalone patch.
-
-**4.5 Stable list.** Record: searching lore/stable for "US-16x08" found
-only stable postings of unrelated US-16x08 mixer fixes. This commit has
-no stable discussion and no known rejection.
-
-## Phase 5: Code semantics
-
-**5.1 Functions.** Record: none modified. Data-only change.
-
-**5.2 Callers.** Record: `snd_usb_init_quirk_flags_table()` runs at
-device probe. The flag is read in `snd_usb_endpoint_stop()` on every
-stream stop.
-
-**5.3 Callees.** Record: the flag drives `need_prepare` and
-`need_setup`, which the endpoint prepare path (endpoint.c:1369/1429)
-handles by re-running interface setup.
-
-**5.4 Reachability.** Record: any user who pauses or resumes playback,
-or hits an xrun, on this device triggers the path. That is ordinary use.
-
-**5.5 Similar patterns.** Record: 7+ existing TEAC/Esoteric and other
-entries use the same flag. The Model 12 precedent describes the
-identical feedback-rate climb after a stream pause.
-
-## Phase 6: Local tree
-
-**6.1 Code present?** Record:
-- The tree is v7.3.6 (`git describe`, Makefile).
-- US-16x08 is supported: mixer_quirks.c:4431 handles `USB_ID(0x0644,
-  0x8047)`.
-- The flag and its consumer exist.
-- The upstream commit is not an ancestor of HEAD.
-
-**6.2 Backport difficulty.** Record: applies cleanly with an offset.
-
-**6.3 Related fixes already here.** Record: none for this device ID.
-
-## Phase 7: Subsystem
-
-**7.1 Subsystem.** Record: `sound/usb`, a common USB audio driver,
-PERIPHERAL. Only this device is affected.
-
-**7.2 Activity.** Record: active subsystem, with frequent quirk
-additions that routinely go to stable.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** Record: owners of the TASCAM US-16x08 only.
-
-**8.2 Trigger.** Record: pausing or resuming playback, or an xrun. This
-is common in normal use, especially pro-audio and DAW workflows.
-
-**8.3 Severity.** Record: audible glitches lasting several seconds on a
-professional audio interface, a functional defect. The Model 12 commit
-also reports occasional cases where the rate never recovers and output
-goes silent. That was observed on the Model 12, not verified on the
-US-16x08. Severity: MEDIUM.
-
-**8.4 Risk vs. benefit.** Record: medium benefit for affected users,
-very low risk (3-line table entry, one device, existing well-used flag).
-The ratio is favourable.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- For:
-  - Device-specific quirk, which is an explicit stable exception
-    category.
-  - Fixes a real defect the author measured.
-  - Uses an existing flag already applied to six other TEAC/Esoteric
-    entries in the same table.
-  - Keeps the device's existing vendor flags.
-  - Maintainer-applied with no objections.
-  - Applies cleanly.
-- Against:
-  - The severity is audio glitches, not a crash.
-  - It went to for-next rather than for-linus, so Takashi did not treat
-    it as urgent.
-- Unresolved: whether US-16x08 playback and capture use separate
-  interfaces. Model 12 does, and that is why the reset there doesn't
-  disturb capture. The author tested on real hardware.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS. Trivial table entry, tested by
-   the author on the device.
-2. Fixes a real bug: PASS. Reproducible glitching with measured
-   feedback-rate drift.
-3. Important issue: PASS under the hardware-quirk exception. The
-   device's audio is broken after a pause or resume.
-4. Small and contained: PASS. +3 lines.
-5. No new features or APIs: PASS. Existing flag, existing driver.
-6. Applies to the local tree: PASS. Clean apply verified.
-
-**9.3 Exception category.** Record: hardware quirk/workaround (USB audio
-quirk flag).
-
-**9.4 Decision.** This is a classic hardware quirk for a device the 7.3
-tree already supports. The flag it relies on has been here since v6.2,
-it keeps the device's existing flags, and it applies cleanly. It fits
-the stable rules' hardware-quirk exception and the risk is minimal.
+**Backport `519dd2e50cd7` to the checked-out v7.3.6 tree.** Harmony
+already frees the card on every probe failure. The bug is on successful
+probe followed by detach. I cross-built the PA-RISC bus and verified
+that its remove callback compiles to `.remove = ((void *)0)`. The driver
+core therefore never reaches `snd_harmony_remove()`. The ALSA card and
+its IRQ handler stay registered, and module unload can leave the handler
+pointing into unloaded code. The candidate makes card cleanup run
+through the driver core’s devres release path. [PA-RISC
+bus](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:619) · [Driver-
+core detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Harmony
+resource release](/home/sasha/linux-cve/sound/parisc/harmony.c:820)
 
 ## Verification
-- [Phase 1] Parsed tags: two Link:s and the author/maintainer SoBs. No
-  Reported-by, Tested-by or Fixes:.
-- [Phase 2] Read `snd_usb_init_quirk_flags_table()`
-  (quirks.c:2739-2761): first match returns, so the device entry
-  overrides the TEAC vendor entry. The new entry keeps
-  CTL_MSG_DELAY|IFACE_DELAY, so only FORCE_IFACE_RESET is new.
-- [Phase 2] Read `snd_usb_endpoint_stop()` (endpoint.c:1700-1716): the
-  flag sets need_prepare/need_setup only for OUT pipes.
-- [Phase 2] Read the flag documentation in usbaudio.h:215.
-- [Phase 3] `git show 67df411db3f02`: the Model 12 commit added the
-  flag, in for-linus-2022122101. It describes the same feedback-rate
-  climb after a pause.
-- [Phase 3] Upstream commit 293821f3c53eb found on origin/master, first
-  in next-20261013 (v7.4 merge window).
-- [Phase 3] The author has only this one commit under `sound/`.
-- [Phase 4] `b4 dig -a`: one revision only (v1). The full thread fetch
-  got 503, so I used `lei q`: the patch plus Takashi's "Applied to for-
-  next branch now".
-- [Phase 4] Cc list includes John Keeping, perex, linux-sound and LKML.
-- [Phase 4] lore/stable search for "US-16x08": only unrelated mixer-fix
-  postings.
-- [Phase 5] grep found the flag used by D-05X, Model 12, UD-701, UD-507,
-  Esoteric XD, AB13X and SPACETOUCH entries in this tree.
-- [Phase 6] `git describe HEAD` = v7.3.6. `merge-base --is-ancestor`
-  says the commit is not in the tree. `git apply --check` succeeds
-  (offset -246). mixer_quirks.c:4431 confirms US-16x08 support.
-- UNVERIFIED: whether US-16x08 uses separate playback and capture
-  interfaces (it matters for whether the reset could disturb a running
-  capture). The author's hardware testing reduces the concern.
-- UNVERIFIED: whether the "rate never recovers" case seen on the Model
-  12 also happens on the US-16x08. It did not affect the decision.
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** `git show` identified the subsystem as `ALSA: parisc:
+  harmony`, the verb as “Use,” and the stated intent as simplifying card
+  lifetime management with devres.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Takashi Iwai
+  <tiwai@suse.de>` and `Link:
+  https://patch.msgid.link/20261003105719.1070427-5-tiwai@suse.de`.
+  There are no reporter, tester, reviewer, acknowledgement, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202610
+  03105719.1070427-5-tiwai@suse.de)
+- **1.3 Record:** The author describes replacing a one-call remove
+  callback and simplifying probe-error cleanup. The message gives no
+  symptom, crash trace, affected release, or bug report.
+- **1.4 Record:** This is a hidden removal fix. The author’s description
+  assumes the old callback runs. The local bus build and driver-core
+  dispatch show why that assumption fails for Harmony.
+
+### Phase 2 — Diff and ownership
+
+- **2.1 Record:** `git show --numstat` reports one file,
+  `sound/parisc/harmony.c`, with **7 insertions and 17 deletions**. The
+  patch changes `snd_harmony_probe()`, deletes `snd_harmony_remove()`,
+  and drops its entry from `snd_harmony_driver`. `snd_harmony_create()`
+  appears only as diff context.
+- **2.2 Record:** Allocation changes from `snd_card_new()` to
+  `snd_devm_card_new()`. The four later failures—chip creation, PCM
+  setup, mixer setup, and card registration—formerly jumped to
+  `snd_card_free(card)`. Each now returns through the scoped
+  `__free(snd_card_free)` cleanup. Success stores the card in driver
+  data and clears the local pointer, leaving the card owned by the
+  parent device. [Original probe](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:897) · [Scoped cleanup
+  definition](/home/sasha/linux-cve/include/sound/core.h:352)
+- **2.3 Record:** The bug category is **missing teardown on detach**.
+  The old card uses ordinary allocation. Its low-level ALSA destructor
+  frees the DMA pages, releases the IRQ, unmaps the registers, and frees
+  the chip. Skipping card destruction skips that destructor. The managed
+  allocator attaches the card to the parent, and successful registration
+  adds a card-free action. [Harmony destructor](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:820) · [Managed
+  allocation](/home/sasha/linux-cve/sound/core/init.c:243) ·
+  [Registration action](/home/sasha/linux-cve/sound/core/init.c:916)
+- **2.4 Record:** The change is confined to card ownership. The existing
+  ALSA `card->releasing` check handles repeated cleanup calls on a
+  managed card. Registration can fail when adding the devres action, and
+  the new scoped error path covers that return. [ALSA free
+  guard](/home/sasha/linux-cve/sound/core/init.c:665)
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** `git blame` and the original file show the shared
+  probe-error cleanup already existed at `1da177e4c3f4` (`v2.6.12-rc2`).
+  The decisive change for **module unload** was `b86db40e1ecc`, which
+  replaced the bus’s direct remove callback with
+  `__exit_p(parisc_driver_remove)`. Ancestry checks place it after
+  `v4.16`, in `v4.17-rc1`, and in local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. I inspected
+  `b86db40e1ecc` and its parent directly and verified the callback
+  assignment on both sides.
+- **3.3 Record:** The last 20 Harmony file changes include
+  `33abb7491e89`, which initializes locks before requesting the IRQ, and
+  `c8dbaa226119`, which changed Harmony’s own section annotations.
+  Neither supplies a working bus remove callback. The candidate is patch
+  4 of 9.
+- **3.4 Record:** The path-limited author history shows Takashi Iwai
+  previously changed Harmony’s allocation, buffer management, and
+  locking. `MAINTAINERS` lists him as a SOUND maintainer and lists
+  `linux-parisc` for Harmony. [SOUND entry](/home/sasha/linux-
+  cve/MAINTAINERS:25610) · [Harmony entry](/home/sasha/linux-
+  cve/MAINTAINERS:11522)
+- **3.5 Record:** Both helper commits are ancestors of local `HEAD`:
+  `e8ad415b7a55` added managed card allocation and `f1d565dc92955` added
+  scoped card cleanup. Path-limited history, the local declarations, and
+  the cross-build confirm the Harmony change stands alone.
+
+### Phase 4 — Mailing list and reports
+
+- **4.1 Record:** `b4 dig -c` matched the exact patch ID. `b4 dig -a`
+  found v1, and `b4 mbox -c` retrieved the same ten-message thread as
+  `b4 dig -m`. It contains the cover letter and nine patches. The cover
+  letter describes the series as cleanup. The retrieved thread contains
+  no reviewer objection, endorsement, or stable nomination. [Cover lette
+  r](https://lore.kernel.org/all/20261003105719.1070427-1-
+  tiwai@suse.de/) · [Harmony patch](https://patch.msgid.link/20261003105
+  719.1070427-5-tiwai@suse.de)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
+  `linux-sound@vger.kernel.org`. The submission has no `Cc:` header or
+  independent review reply.
+- **4.3 Record:** The linked message is the patch submission. I found no
+  Harmony unload bug report, hardware test report, or affected-user
+  count. Direct archive fetches returned HTTP 403 and some `b4` requests
+  returned 503. The original thread was recovered through `b4`.
+- **4.4 Record:** The cover letter and upstream history show that the
+  other eight patches change other drivers. None provides code required
+  by Harmony.
+- **4.5 Record:** The stable archive’s Harmony subject search found
+  discussion of the separate IRQ lock-initialization fix. I found no
+  stable-specific discussion of this card-lifetime change. The initial
+  combined `b4` options were rejected as mutually exclusive and were
+  rerun separately.
+
+### Phase 5 — Call paths
+
+- **5.1 Record:** The affected functions are `snd_harmony_probe()` and
+  the removed `snd_harmony_remove()`. The driver callback table is the
+  other changed object.
+- **5.2 Record:** `git grep` and source inspection traced probe through
+  `parisc_driver_probe()` to the Harmony callback. On detach, generic
+  `device_remove()` checks `dev->bus->remove`, then
+  `dev->driver->remove`. The built-in bus has a null callback, and
+  `register_parisc_driver()` leaves the embedded generic driver’s
+  callback unset. Harmony’s callback occupies a separate `struct
+  parisc_driver` field. [Bus dispatch and
+  registration](/home/sasha/linux-cve/arch/parisc/kernel/drivers.c:120)
+  · [Distinct callback fields](/home/sasha/linux-
+  cve/arch/parisc/include/asm/parisc-device.h:39) · [Generic
+  dispatch](/home/sasha/linux-cve/drivers/base/dd.c:611)
+- **5.3 Record:** Harmony registers `snd_harmony_interrupt` with
+  ordinary `request_irq()` and registers `snd_harmony_dev_free()` with
+  ALSA. On the patched path, `device_unbind_cleanup()` calls
+  `devres_release_all()`, ALSA frees the card’s devices, and the Harmony
+  destructor calls `free_irq()`. [IRQ and destructor
+  registration](/home/sasha/linux-cve/sound/parisc/harmony.c:874) ·
+  [Devres release on unbind](/home/sasha/linux-
+  cve/drivers/base/dd.c:594) · [ALSA device
+  destruction](/home/sasha/linux-cve/sound/core/device.c:222)
+- **5.4 Record:** Module exit calls `unregister_parisc_driver()`. Driver
+  unregister reaches `driver_detach()` and generic device release.
+  Administrative sysfs unbind reaches the same release path. Ordinary
+  audio I/O is not the trigger. [Harmony module exit](/home/sasha/linux-
+  cve/sound/parisc/harmony.c:955) · [Driver detach](/home/sasha/linux-
+  cve/drivers/base/dd.c:1423) · [Sysfs unbind](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local `snd_ice1712_probe()` already uses the same
+  managed allocator, scoped error cleanup, and success-path pointer
+  clearing. [Existing ALSA use](/home/sasha/linux-
+  cve/sound/pci/ice1712/ice1712.c:2526)
+
+### Phase 6 — Local applicability and testing
+
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`** at
+  `1a0388846138`. The Makefile confirms `7.3.6`. The local Harmony blob
+  exactly matches the candidate’s preimage, `a9625aedf2a47`. I also
+  preprocessed the actual PA-RISC bus with `generic-32bit_defconfig` and
+  verified the null remove callback in the compiler input.
+- **6.2 Record:** `git apply --check --index` passed without
+  adjustments. In a temporary build tree, the patched `harmony.o`, PA-
+  RISC bus `drivers.o`, and ALSA `init.o` cross-compiled successfully. A
+  host test using the patched probe body and actual cleanup macro, with
+  hardware and ALSA calls stubbed, passed the success case and all five
+  failure returns. It checked the returned error, cleanup count, and
+  ownership transfer. Hardware detach was not runtime-tested.
+- **6.3 Record:** Path-limited history searches and direct inspection
+  found no equivalent local fix. Local probe still uses
+  `snd_card_new()`, and the old detach path has neither a callable
+  remove hook nor a devres action for that card.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL**, the ALSA Harmony/Vivace driver for
+  GSC-based PA-RISC systems. `SND_HARMONY` is tristate. The generated
+  32-bit PA-RISC configuration contains both `CONFIG_SND_HARMONY=m` and
+  `CONFIG_MODULE_UNLOAD=y`. [Kconfig](/home/sasha/linux-
+  cve/sound/parisc/Kconfig:13) · [PA-RISC defconfig](/home/sasha/linux-
+  cve/arch/parisc/configs/generic-32bit_defconfig:186)
+- **7.2 Record:** The last 20 `sound/parisc` commits show intermittent
+  maintenance, including allocation updates, locking changes, and the
+  separate IRQ fix. The bus history dates the missing module-removal
+  dispatch to 2018.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is limited to systems with a successfully
+  bound Harmony device. The shipped 32-bit PA-RISC defconfig covers the
+  loadable-driver case directly.
+- **8.2 Record:** The trigger is administrative detach or unload of an
+  eligible module. The module syscall checks `CAP_SYS_MODULE`, and the
+  sysfs unbind attribute has mode `0200`. There is no timing race
+  required to skip the destructor. Field frequency is unverified.
+  [Module unload checks](/home/sasha/linux-cve/kernel/module/main.c:804)
+  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **8.3 Record:** **HIGH.** Detach leaves a registered card and IRQ. On
+  module unload, the kernel runs the exit callback and then frees module
+  memory. An IRQ action retains its registered handler address, so a
+  later dispatch can call unloaded code. The retained registration
+  follows from the code. An actual interrupt or crash after unload was
+  not observed. [Module teardown](/home/sasha/linux-
+  cve/kernel/module/main.c:862) · [IRQ dispatch](/home/sasha/linux-
+  cve/kernel/irq/handle.c:206)
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch restores teardown through a path the local driver
+  core executes, preserves probe-error handling, applies without
+  adaptation, and changes no PCM, mixer, or interrupt-processing logic.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** Evidence for backporting includes the compiled null
+  bus callback, the unmanaged IRQ lifetime, the verified devres release
+  path, clean application, cross-build, and probe tests. Evidence
+  weighing against is the narrow hardware population and the author’s
+  cleanup-only characterization. **Unverified:** physical-hardware
+  detach, an observed crash, field incidence, and discussion outside the
+  retrieved archives.
+- **9.2 Record:** Applying the requested criteria against the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:6):
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified dispatch and release
+  paths, PA-RISC cross-build, six probe cases. Hardware coverage remains
+  open. |
+  | Fixes a real bug | PASS | Detach skips the only driver callback that
+  frees the unmanaged card. |
+  | Important issue | PASS | The registered IRQ handler can outlive its
+  module. |
+  | Small and contained | PASS | One driver file, +7/−17. |
+  | No new feature or API | PASS | Uses existing ALSA lifetime helpers.
+  |
+  | Applies to this tree | PASS | Exact preimage, clean apply check,
+  successful compilation. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-lifetime fix.
+- **9.4 Record:** The decisive evidence is that normal driver detach in
+  v7.3.6 releases parent devres but cannot invoke Harmony’s old remove
+  callback. This commit puts the card on the release path that actually
+  runs.
 
 **YES**
 
- sound/usb/quirks.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/parisc/harmony.c | 24 +++++++-----------------
+ 1 file changed, 7 insertions(+), 17 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index b16d510463cba..7f5e2cd9c1786 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2503,6 +2503,9 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 	DEVICE_FLG(0x0644, 0x8044, /* Esoteric D-05X */
- 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY |
- 		   QUIRK_FLAG_IFACE_DELAY | QUIRK_FLAG_FORCE_IFACE_RESET),
-+	DEVICE_FLG(0x0644, 0x8047, /* TASCAM US-16x08 */
-+		   QUIRK_FLAG_CTL_MSG_DELAY | QUIRK_FLAG_IFACE_DELAY |
-+		   QUIRK_FLAG_FORCE_IFACE_RESET),
- 	DEVICE_FLG(0x0644, 0x804a, /* TEAC UD-301 */
- 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY |
- 		   QUIRK_FLAG_IFACE_DELAY),
+diff --git a/sound/parisc/harmony.c b/sound/parisc/harmony.c
+index a9625aedf2a47..6cdd09f5855b3 100644
+--- a/sound/parisc/harmony.c
++++ b/sound/parisc/harmony.c
+@@ -897,24 +897,24 @@ static int __init
+ snd_harmony_probe(struct parisc_device *padev)
+ {
+ 	int err;
+-	struct snd_card *card;
++	struct snd_card *card __free(snd_card_free) = NULL;
+ 	struct snd_harmony *h;
+ 
+-	err = snd_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
++	err = snd_devm_card_new(&padev->dev, index, id, THIS_MODULE, 0, &card);
+ 	if (err < 0)
+ 		return err;
+ 
+ 	err = snd_harmony_create(card, padev, &h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	err = snd_harmony_pcm_init(h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	err = snd_harmony_mixer_init(h);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	strscpy(card->driver, "harmony");
+ 	strscpy(card->shortname, "Harmony");
+@@ -923,27 +923,17 @@ snd_harmony_probe(struct parisc_device *padev)
+ 
+ 	err = snd_card_register(card);
+ 	if (err < 0)
+-		goto free_and_ret;
++		return err;
+ 
+ 	parisc_set_drvdata(padev, card);
++	card = NULL; /* probe succeeded, don't release as error */
+ 	return 0;
+-
+-free_and_ret:
+-	snd_card_free(card);
+-	return err;
+-}
+-
+-static void __exit
+-snd_harmony_remove(struct parisc_device *padev)
+-{
+-	snd_card_free(parisc_get_drvdata(padev));
+ }
+ 
+ static struct parisc_driver snd_harmony_driver __refdata = {
+ 	.name = "harmony",
+ 	.id_table = snd_harmony_devtable,
+ 	.probe = snd_harmony_probe,
+-	.remove = __exit_p(snd_harmony_remove),
+ };
+ 
+ static int __init 
 -- 
 2.53.0
 
