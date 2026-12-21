@@ -2,108 +2,105 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50969615E54B
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652D560C2195
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=KSSV1N2o;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WiZoODTM
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=nnKSdZg+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9UD9AIA
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 915DF604BB;
-	Mon, 21 Dec 2026 18:41:27 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 915DF604BB
+	by alsa0.perex.cz (Postfix) with ESMTPS id D4CC4604D0;
+	Mon, 21 Dec 2026 18:41:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D4CC4604D0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874897;
-	bh=1x79GtsuS2Jmzvh09O30mQYfeGHVEVcHvbWNuSJT16o=;
+	s=default; t=1797874915;
+	bh=F/Ygq1+Oc2/AFjlCRgYuuxNGSt+i+JOJUKt3TGWg+h4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=KSSV1N2oSkz9X1Qn5+VvrcayQ0dFpCS96OWk8TWV9wFne6CCn9lqH7/jxvlKKhGI2
-	 gs4um7uYzSY6rW9nVV7fNe6NuIY0mWZxtzU5Llr8zXkKkSeucWvUBYjbRpuHH+eEWG
-	 yV4Td7LN00oTS6grYpaJFaKXgIf0OHnf04ATRMfg=
+	b=nnKSdZg++Ue4xTJIOuQZBk8GT3RbaHO9PycnxnZ6IxXNgdlMFwM+4kAXGgWK26clK
+	 PxlEQ2MhxVBFx14c4ll29qRsP9TUxXcKO8wsPjEoy114lJIdVkGCpHR4+kKpRdvS78
+	 OYDINeRsFCDATbDCbRiahfUsI279umeVA5uFgTEY=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C56B6F897DF; Mon, 21 Dec 2026 18:33:12 +0100 (CET)
+	id A238EF8998D; Mon, 21 Dec 2026 18:33:18 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4BA2AF89983;
-	Mon, 21 Dec 2026 18:33:12 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 658CCF89997;
+	Mon, 21 Dec 2026 18:33:18 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id ED313F897C3; Mon, 21 Dec 2026 18:33:07 +0100 (CET)
+	id 39D92F8977F; Mon, 21 Dec 2026 18:33:11 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874386;
-	b=lWbqMe0tvo9AVfqCsA98JIyzvXt9U4tX2D68V3w6VYSOc8Km3Zxw1m3/gBNKBmYIoAQs
-	 zE0pmcyuJPVu0PP32Rkar+DH8iPAJoVIB/8iiwrScSZaJfbuPA8BMfhmI3iY/YEKDCBJO
-	 jomBt4gADz68Vizck3zWYQpeCvuusTMg/vuVcArIh2f1VOVJDU0gfwKF7rgqRtCvccULS
-	 1wOQVEh6cJviFlE0go1i8grsF4YMxmlMLUaW8dHN8xrDNH1pz3862S9sWb/C4ElLT3NBK
-	 SWQL1DWvDCrrADf6R4ikEaEjkBELD6CBAdkurjuMny5NdIglvx2WW/RQXrGR6SbdeCA==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874389;
+	b=QGnLhThjUuHA6ISvXJzjYAS2U1ivYtmuxXtaDbJPHqtSS56Pr+LFBbM2EFntiZ4kdJIL
+	 v9hwhQqA2sJWD+gB52pXHT6xARc19wz2uaxWim4ywCqutZ8YF5tf8WkuNljIyoT9bkg6+
+	 TnnoBi/zKh6QxHlQ0woMNEhVr9/FUurh1VyqDKLn2fzOikCb6SVHuuJqKon2cfDPgsT7i
+	 3TIn23ggtLd6PV9zoeegRq9eYnhBa5/pBaaUe8m9YqAhS440OjE2ttFj0ppI+8B8Yd0o5
+	 44ERrsCUujpyBfhNv3WXoY7BM6yEnylm1Q3d05MbPW3Aetlu6q6xSAM5z/aUFEFLDWQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874386;
+	c=relaxed/simple; t=1797874389;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=1x79GtsuS2Jmzvh09O30mQYfeGHVEVcHvbWNuSJT16o=;
-	b=nMb9v/PU48mtOH8l1KoVi+Vih237RgvfOMHhn+oxKQnArjuyPY3+fe4s7fzPmZFNsNVO
-	 Zj6Qfx71hwxoZUDoA2UwYiV/naZYxYNw2pAHcXhxoeVLROFBaytdE6XpnX1wSeczKwQlI
-	 q4J11QFy1TbuJ4njMIOKoqy3ICZIpbPfaeI1KNjjpe4SkbUiMiQTD5h33hcCxEb8A/Ufy
-	 quuISPhrbefx3HID7+gDYWuCE4WP71XBArs1C/Ge5FkX2weDoWtOvEpqrxu06JUIJlCUH
-	 P5K/op7XhkAM+XregO+pDEPIEYi7JJviQajVYjlkFSt/ymKoQKqnLc/BXQNwBXJXf/Q==
+	bh=F/Ygq1+Oc2/AFjlCRgYuuxNGSt+i+JOJUKt3TGWg+h4=;
+	b=UlCcgMzwEQwbCaBKQc8yonOg+eg7iX8P8Z9uVGnSMvRCyss4p67Ng4l6dDi0dLA0OU08
+	 FuPILd0kFkho8Ifzza5DqZO6Pc8G2oZauAdIUhykJ6G/ynVjMiTVb6hZkajOPjV7Rs6IS
+	 33MWSH7e7EgTQmBi6NAw6h6yNKEtrvrECan8TGiNosaKyV2iWIuXYrNJKcoPRvHqizc73
+	 1DG1QHcypucw3Z6L0NQXxPMq8kWN9SjEFHrHJdivCjz3Q2YdIgmJ3ZyF65TDB6diUU6gW
+	 bbJYeC02t5YmlQNR0rgt9iMwckDM6RwcNM7thsPayLZ1BOvhPgbP1XU8nff+oTlCK+A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=WiZoODTM;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=X9UD9AIA;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 1EA0FF80724
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:33:05 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1EA0FF80724
+	by alsa1.perex.cz (Postfix) with ESMTPS id 386D5F80724
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:33:08 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 386D5F80724
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=WiZoODTM
+ header.s=k20260515 header.b=X9UD9AIA
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E24D445365;
-	Mon, 21 Dec 2026 17:33:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D4A1F000DD;
-	Mon, 21 Dec 2026 17:33:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3E82A62385;
+	Mon, 21 Dec 2026 17:33:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7331F008B4;
+	Mon, 21 Dec 2026 17:33:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874383;
-	bh=OzhYxff3zfLnAMinJNyonajdITfnOFK/lnT2VYC4P78=;
+	s=k20260515; t=1797874386;
+	bh=2zgPOj3Zvq7wF+agH2m3crew3sThE+cfQ0baYN8LABc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WiZoODTMsmbivG6Nr09DGVkfS5K0FELRGRbF0R9n5L2mu5/VMvE0Ttn41gGewvLH/
-	 Z6CzEYmWjdYa31G1QA2lCd+oM5Ebta1/IsDENcxc44zrdt/oyX1dJc7Ov4Eb0rVGws
-	 KXJ/etjYIyAOXu8SHzX5HvGscrTgrkPrrVKkAbOyRnNGgt6Dewdu85rGgaiiFJQlk+
-	 rqizlVIZqU1y5bDzeFLM3v7UMhm3JSoXuQVgY7KYW5ufevTdS7tjFfVqktrluCsFCJ
-	 Vy84zQH5G5YzPmhgyOGJswV2zqvakETD8kp3Q+pNKv53CaYddYmcAKhqwKspH3prYS
-	 dt5I8nxANvA6w==
+	b=X9UD9AIA7AsYqPub2iSrVTBA6nk8BzqP7ltfuo/GPI2tlk2uRWPTwFkcsDJMsX0i1
+	 kWwKlhbfsHmgoMUQ/rQ+zJIiriKqdCRl9TTz9cWs2y0YhKQ6KIvVjnt9HMJh36G7v4
+	 2HwQDnlQ1Ebw17JGLSa8dMr0qecxz98eyWrK9jPzLfDDeR4922pNZ+h/H666GULZA4
+	 VZ9Xa4DEhKiGY0c4iEkhH5W2qiLCBBOoo6hx5TgLuWZp9gaovwM3pUm76YhEKKJwBm
+	 fshzfeUAATptpyt2Z99z3OMvPCPHQNW6bemdOoXgaOI0upSOzWYAnmcgOkHsGhjo/h
+	 FDoVt4ypmmvJg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	cezary.rojewski@intel.com,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	peter.ujfalusi@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: Intel: soc-acpi-intel-rpl-match: add
- rt722 l0 support
-Date: Mon, 21 Dec 2026 11:59:07 -0500
-Message-ID: <20261221171316.1184659-632-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: rt5514: Move clk acquisition
+ to the i2c probe
+Date: Mon, 21 Dec 2026 11:59:09 -0500
+Message-ID: <20261221171316.1184659-634-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -114,8 +111,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 6ONZYCGXNVEYQZYV32CLVC75YIUYX2T4
-X-Message-ID-Hash: 6ONZYCGXNVEYQZYV32CLVC75YIUYX2T4
+Message-ID-Hash: DKWLYA3ION75WREBW6EBDSMDGBMCDP2A
+X-Message-ID-Hash: DKWLYA3ION75WREBW6EBDSMDGBMCDP2A
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -127,7 +124,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6ONZYCGXNVEYQZYV32CLVC75YIUYX2T4/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DKWLYA3ION75WREBW6EBDSMDGBMCDP2A/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -135,403 +132,328 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Bard Liao <yung-chuan.liao@linux.intel.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 003443a318c76f1558ac18eb3426b174c941a900 ]
+[ Upstream commit cc2977e802181ce6d239734be1ce02bfdbea2380 ]
 
-Add a match table entry for the RPL platforms that have a single
-rt722 SDCA codec on SoundWire link 0:
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clocks with devm_clk_get*(component->dev, ...) in the
+component probe therefore leaks clk references on every card
+bind/unbind cycle.
 
-  link 0 mfg_id 0x025d part_id 0x0722 version 0x3
+Move the mclk and dsp_calib_clk acquisition to rt5514_i2c_probe() so
+the clk references are tied to the physical device lifetime.
 
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-Link: https://patch.msgid.link/20261210055136.3908364-1-yung-chuan.liao@linux.intel.com
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Link: https://patch.msgid.link/20260923061305.4041197-12-chancel.liu@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The RPL SoundWire match table in this 7.3.6 tree has no entry for a
-single rt722 on link 0. That codec and the `sof_sdw` driver are already
-supported here; this commit only adds the ACPI match so those machines
-get a driver. It should be backported.
+Backport `cc2977e80218` to the checked-out **v7.3.6** tree. Each ASoC
+card rebind can acquire fresh clock references while the RT5514 I²C
+device still owns the previous ones. Moving the lookups to I²C probe
+stops that accumulation. The patch applies without edits, the patched
+codec object builds, and nine simulated probe cases passed. RT5514
+hardware testing remains unverified.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [ASoC: Intel / `soc-acpi-intel-rpl-match`] [add] [match-table
-entry for one rt722 SDCA codec on Raptor Lake SoundWire link 0].
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | `ASoC: codecs: rt5514` · `Move` · Acquire the codec
+clocks when the I²C driver probes. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` ·
+`Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>` · `Signed-
+off-by: Mark Brown <broonie@kernel.org>` · `Link:` points to the [v2 sub
+mission](https://patch.msgid.link/20260923061305.4041197-12-
+chancel.liu@oss.nxp.com). These are all four trailers. |
+| 1.3 Body | The author describes a cumulative clock-reference leak on
+card unbind/rebind while the codec stays bound to I²C. The message gives
+no affected release, crash trace, or measured memory loss. |
+| 1.4 Hidden fix | The subject sounds like code movement. The body
+explicitly identifies the ownership error, and the local acquisition and
+teardown paths confirm it. |
 
-**Step 1.2**
-Record: Tags present:
-- Reviewed-by: Kai Vehmanen `<kai.vehmanen@linux.intel.com>`
-- Link: `https://patch.msgid.link/20261210055136.3908364-1-yung-
-  chuan.liao@linux.intel.com`
-- Signed-off-by: Bard Liao `<yung-chuan.liao@linux.intel.com>`
-- Signed-off-by: Mark Brown `<broonie@kernel.org>`
+### Phase 2 — Diff
 
-No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag. The
-original mail also lists `Deep.Harsora@Dell.com` (a Dell address) on Cc.
-Single-patch subject (`[PATCH]`, not `X/Y`).
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/rt5514.c`, with 11
+insertions and 12 deletions across two probe functions. |
+| 2.2 Hunks | `rt5514_probe()` loses both clock lookups and the
+platform-device conversion. It still stores the component pointer and
+initializes `pll3_cal_value`. `rt5514_i2c_probe()` gains both lookups
+after platform data or firmware properties are read and before regmap
+setup and component registration. |
+| 2.3 Mechanism | The managed clock helper adds a devres entry to the
+I²C device on success. ASoC card teardown clears `component->card` and
+permits another probe, while the old entries remain on the I²C device. A
+subsequent successful lookup of a real clock adds another consumer
+reference. |
+| 2.4 Quality and risk | The lookups still use the same device and clock
+names. MCLK errors still propagate, and only `-EPROBE_DEFER` from the
+named calibration clock aborts probe. The behavior change to weigh is
+timing. These decisions now occur at I²C probe, so a card-only rebind no
+longer retries an absent clock or an ignored calibration-clock error. |
 
-**Step 1.3**
-Record: The body describes a missing machine match, not a crash.
-Platforms whose only SoundWire device is rt722 (mfg `0x025d`, part
-`0x0722`, version `0x3`) on link 0 are not in
-`snd_soc_acpi_intel_rpl_sdw_machines[]`. No stack trace, no version
-range, no stated root-cause commit.
+### Phase 3 — Git history
 
-**Step 1.4**
-Record: This is not a hidden bugfix disguised as cleanup. It is an
-explicit hardware-ID addition. The failure it removes is real: those
-boards never bind `sof_sdw`.
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame and introduction | `c9506bb84b62` introduced managed MCLK
+acquisition in codec probe, first released in v4.8. `fc9cab058376` added
+the calibration-clock lookup, first released in v4.16. `67e9bf093372`
+later converted MCLK to the optional helper. All three are ancestors of
+local `HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. The
+introducing diffs and release ancestry establish provenance directly. |
+| 3.3 File history | Recent local changes include bias-restore error
+propagation and device-ID initializer updates. The candidate parent also
+has DAI-format metadata and a PM-ops naming change absent locally.
+Neither affects clock acquisition. |
+| 3.4 Author | Chancel Liu has multiple ASoC contributions in the local
+history, including machine-driver and clock-handling changes. Cezary
+Rojewski, the reviewer, authored the earlier RT5514 optional-MCLK
+conversion. Mark Brown is a listed ASoC maintainer. |
+| 3.5 Prerequisites | Both clock helpers, private fields, platform-data
+parsing, and callbacks already exist locally. The patch uses no symbol
+introduced by a sibling patch. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list evidence
 
-**Step 2.1**
-Record: `sound/soc/intel/common/soc-acpi-intel-rpl-match.c`, +45/−0. New
-data only: `rt722_endpoints[]`, `rt722_0_single_adr[]`,
-`rpl_rt722_only[]`, and one `snd_soc_acpi_intel_rpl_sdw_machines[]` row
-(`drv_name = "sof_sdw"`, `sof_tplg_filename = "sof-rpl-rt722-l0.tplg"`,
-`link_mask = BIT(0)`). Single-file static table. No function logic, no
-API, no Kconfig.
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` identified patch 11/21 in v1
+and v2. Both mailed diffs and the commit have the same patch ID. The
+subject gained `codecs:` in v2. Rojewski’s direct reply gives his review
+tag. I found no RT5514-specific objection or stable nomination in the
+retrieved discussion. [v1](https://patch.msgid.link/20260921104640.19415
+54-12-chancel.liu@oss.nxp.com) · [v2
+review](https://lore.kernel.org/linux-
+sound/061ae74c-6e3b-49e5-8725-09d104463d16@intel.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that ASoC maintainers Mark
+Brown and Liam Girdwood, RT5514 contributor Oder Chiou, reviewer Cezary
+Rojewski, `linux-sound`, and `linux-kernel` were included. |
+| 4.3 Bug report and testing | The author explicitly says the individual
+fixes came from code analysis and lacked hardware testing. The WM8962
+tests confirmed the broader card-rebind lifetime problem. They covered
+regulator notifiers and beep devices. I found no RT5514 field report or
+affected-user count. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [WM8962 test
+context](https://lore.kernel.org/linux-
+sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
+| 4.4 Series | The 21 patches address individual codec resources. Patch
+21 changes DSP context teardown in `rt5514-spi.c`. Patch 11 applies and
+builds independently. |
+| 4.5 Stable discussion | The stable archive returned HTTP errors, and
+the supplementary web search found no matching discussion. A separate
+stable nomination or objection remains unverified. |
 
-**Step 2.2**
-Record:
-- Before: an RPL machine with only that rt722 address walks the table,
-  misses every ADR check, and is not selected.
-- After: `rpl_rt722_only` matches link 0 and selects `sof_sdw` with
-  `sof-rpl-rt722-l0.tplg`.
-- The new row sits after the 4-link and 3-link rows and before `rpl_rvp`
-  / `rpl_sdca_rvp` (both link 0, different codecs). Probe path only.
+### Phase 5 — Code semantics
 
-**Step 2.3**
-Record: [hardware ID / board match] The ADR `0x000030025D072201` decodes
-with the in-tree masks (`include/linux/soundwire/sdw.h`) to link 0,
-version 3, mfg `0x025d`, part `0x722`. Three endpoints (0, 1, 2) match
-the existing rt722 DAI set: jack, amp, dmic. Same shape as the MTL and
-LNL `rt722_0_single_adr` entries already in this tree.
+| Step | Record: finding |
+|---|---|
+| 5.1 Functions | `rt5514_probe()` and `rt5514_i2c_probe()`. |
+| 5.2 Callers | ASoC invokes `rt5514_probe()` through
+`soc_component_dev_rt5514.probe` during card binding. The I²C core
+invokes `rt5514_i2c_probe()` through `rt5514_i2c_driver.probe` during
+device binding. |
+| 5.3 Callees | The relevant clock helpers reach `__devm_clk_get()`. Its
+release callback calls `clk_put()`. The I²C core releases its devres
+group on failed probe and driver removal. Since the patched driver
+acquires clocks before registering the component, reverse-order cleanup
+unregisters the component before releasing its clocks. |
+| 5.4 Reachability | The RK3399 Gru machine driver registers its card
+against the platform device. Card binding reaches
+`soc_probe_link_components()`, `soc_probe_component()`, then the RT5514
+callback. Unbinding that machine driver tears down the card while the
+separate I²C codec can stay bound. |
+| 5.5 Similar patterns | Local RT5616 and RT5640 also acquire optional
+MCLK in component probe. Separate patches in the series make the
+corresponding change for those codecs. |
 
-**Step 2.4**
-Record: Obviously correct and minimal.
-`snd_soc_acpi_sdw_link_slaves_found()` requires mfg, part, link, and
-`sdw_version` to match, so rt711/rt714/cs42l43 rows cannot select this
-entry and this entry cannot select them. Regression risk is limited to
-boards that actually enumerate this ADR. No locking, no refcount, no
-userspace ABI.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: finding |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both managed lookups are present in the [local component
+probe](/home/sasha/linux-cve/sound/soc/codecs/rt5514.c:1099). |
+| 6.2 Application | `git apply --check --verbose` succeeded. The second
+hunk moved by 12 lines and required no edit. The exact patch applied to
+a temporary copy of the local source, and that copy built with
+`CONFIG_SND_SOC_RT5514=m` and `CONFIG_COMMON_CLK=y`. |
+| 6.3 Equivalent fixes | The local driver still reacquires the clocks
+and has no component `.remove` callback or explicit clock put. File
+history and the card teardown implementation revealed no equivalent fix.
+|
 
-**Step 3.1**
-Record: The file was added by `5f3db54cfbc2` (2022-08-16, “add ACPI
-matching tables for Raptor Lake”). At `v7.3.6` the link-0 sentinel is
-still `rpl_rvp` (`5f3db54cfbc2` / later tplg rename). There has never
-been an rt722 row on this table. The gap is as old as the RPL table.
+### Phase 7 — Subsystem context
 
-**Step 3.2**
-Record: No Fixes: tag. Nothing to follow. The missing row was never
-introduced by a later buggy commit; the configuration was simply never
-listed.
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** in reach. The affected code is the
+Realtek RT5514 I²C codec driver. Both Rockchip RK3399 Gru and MediaTek
+MT8173 machine configurations select it. |
+| 7.2 Activity | The latest 20 local codec-subsystem commits include
+clock, power-down, and unbind fixes. The RT5514 file history shows that
+these particular clock acquisitions predate that recent activity. |
 
-**Step 3.3**
-Record: Recent history of this file is older match additions
-(`rt711-l0-rt1316-l12`, cs42l43, “add missing empty item”). Upstream
-`003443a318c7` is one standalone patch. The local range-diff against
-that commit changes only the commit message. It applies as +45 on
-`v7.3.6`.
+### Phase 8 — Impact and risk
 
-**Step 3.4**
-Record: Bard Liao is a regular Intel SoundWire/ASoC author (also
-reviewed the 2023 MTL rt722 match). Kai Vehmanen reviewed this patch.
-Mark Brown applied it. No sibling RPL rt722 patches sit next to it.
+| Step | Record: finding |
+|---|---|
+| 8.1 Population | Systems using the RT5514 ASoC component and managed
+clock implementation. A real clock lookup retains a consumer reference.
+Even an absent optional MCLK can retain a devres allocation because the
+optional helper returns `NULL` and the managed wrapper records that
+successful result. |
+| 8.2 Trigger | Rebinding the sound card while the codec stays bound, or
+retrying card probe after a clock was acquired. Driver sysfs `bind` and
+`unbind` are owner-write-only and root-owned by default. I verified no
+ordinary unprivileged audio-operation trigger. Field frequency is
+unknown. |
+| 8.3 Severity | **MEDIUM.** Retained resources grow with repeated
+probes and are reclaimed on I²C driver teardown. No RT5514 crash, OOM,
+corruption, or security impact was established. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
+removes repeatable accumulation with a two-function change. Earlier
+clock lookup is the material risk. The lookups occur after their
+configuration is available, and the error and deferral cases passed the
+focused test. |
 
-**Step 3.5**
-Record: No prerequisite commit. `v7.3.6` already has
-`SND_SOC_RT722_SDCA_SDW`, `rt722-sdca.c`, and `soc_sdw_utils.c` entry
-`part_id = 0x722`, `version_id = 3`, `dai_num = 3`. `pci-tgl.c` already
-points `rpl_desc` and `rpls_desc` at
-`snd_soc_acpi_intel_rpl_sdw_machines`. Standalone.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The evidence for backporting is the demonstrable local
+leak, correct cleanup ordering, independent review, clean application,
+successful build, and focused callback tests. The considerations against
+are the earlier lookup and limited trigger. RT5514 hardware behavior,
+field incidence, and separate stable-list discussion remain unverified.
 
-**Step 4.1**
-Record: `b4 dig` found one revision, v1, applied as `003443a318c7`.
-Thread: https://patch.msgid.link/20261210055136.3908364-1-yung-
-chuan.liao@linux.intel.com. Mark Brown applied it to `broonie/sound.git
-for-7.4`. No NAK, no requested changes, no stable nomination in the
-thread.
+**9.2 Record:**
 
-**Step 4.2**
-Record: To: Mark Brown, Takashi Iwai. Cc: `linux-sound`, Bard Liao,
-Peter Ujfalusi, Deep Harsora (Dell). Maintainer path is the normal ASoC
-one. The Dell Cc is the only product hint in the thread.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership matches I²C cleanup.
+The configured object build and nine simulated probe cases passed.
+Hardware coverage is unverified. |
+| Fixes a real user-affecting bug | PASS | Card rebind can reacquire
+resources still retained by the codec device. |
+| Important issue | PASS | Repeated kernel resource retention on a
+verified lifecycle path, with medium severity. |
+| Small and contained | PASS | One driver, two functions, +11/−12 lines.
+|
+| No new features or APIs | PASS | The patch relocates existing lookups
+and introduces no interface. |
+| Applies to the local tree | PASS | Exact patch applied and compiled
+against v7.3.6. |
 
-**Step 4.3**
-Record: No bugzilla, syzbot, or Reported-by. The report is the patch
-itself: this link-0 rt722 configuration has no machine row.
+**9.3 Record:** No exception is needed. This qualifies as a resource-
+leak fix.
 
-**Step 4.4**
-Record: Not a series. `b4 dig -a` shows only v1. No companion patch is
-required for the match table.
+**9.4 Record:** The repeatable leak and low-risk, independently
+applicable fix justify backporting to this checkout.
 
-**Step 4.5**
-Record: The saved thread has no stable discussion. A lore stable search
-returned HTTP 403, so a separate stable-list thread was not read.
+### Verification
 
-## Phase 5: Call chain
-
-**Step 5.1**
-Record: No function bodies change. Data added to
-`snd_soc_acpi_intel_rpl_sdw_machines[]`.
-
-**Step 5.2**
-Record: That array is `alt_machines` for Raptor Lake and Raptor Lake-S
-in `sound/soc/sof/intel/pci-tgl.c`. `hda_machine_select()` calls
-`hda_sdw_machine_select()` when I2S did not match, no external HDA codec
-is present, and ALH/SoundWire is enabled. Probe path, every boot on that
-hardware.
-
-**Step 5.3**
-Record: On a hit, SOF binds `sof_sdw` and requests `sof-rpl-
-rt722-l0.tplg`. Codec DAIs come from the existing rt722 row in
-`soc_sdw_utils.c` (`rt722-sdca-aif1/2/3`).
-
-**Step 5.4**
-Record: Reachable from normal RPL probe, not from an unprivileged
-syscall. RPL/RPL-S chip info is `SOF_INTEL_CAVS_2_5` (`tgl_chip_info` /
-`adls_chip_info`). `hda_sdw_machine_select()` returns NULL for anything
-older than `SOF_INTEL_ACE_2_0` when no static row matches, so the Lunar
-Lake-and-later function-topology fallback does not cover RPL. The log
-path is “No SoundWire machine driver found” and then “No matching ASoC
-machine driver found”.
-
-**Step 5.5**
-Record: The same three-endpoint, single-codec rt722 row already exists
-for MTL (`ed99878462cc`, 2023) and LNL (`7fa43af5b4cc`, 2024), both
-present in `v7.3.6`. ARL and PTL have different rt722-plus-amp rows,
-also already in this tree.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`
-(`Baby Opossum Posse`). `v7.3.6` has the RPL file and no `rt722` string
-in it. Upstream `003443a318c7` is in `v7.4` (2026-12-20) and not in
-`v7.3` through `v7.3.10`. The table this commit edits is the one in this
-tree.
-
-**Step 6.2**
-Record: Clean apply. `git diff v7.3.6` for this change is the same +45
-lines. Surrounding `rpl_rvp` context matches the hunk. No backport edit
-required.
-
-**Step 6.3**
-Record: No other RPL rt722 match in `v7.3.6` or in `v7.3.10`. Nothing
-else in this tree implements the same ID.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: [ASoC Intel SOF / ACPI machine match] [IMPORTANT]. It affects
-Raptor Lake machines with this codec, not every user.
-
-**Step 7.2**
-Record: The RPL match file has been stable for years (origin 2022, last
-pre-existing touch 2024). rt722 support on newer Intel platforms has
-been in-tree since 2023. This is a missing ID on a mature table, not a
-new subsystem.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Platform- and codec-specific. Raptor Lake / Raptor Lake-S,
-SoundWire link 0, single rt722 SDCA version 3, no I2S codec and no
-external HDA codec. Dell was on the submission Cc list.
-
-**Step 8.2**
-Record: Every boot of that hardware. Not a race. Not triggerable by an
-unprivileged user as an attack; the machine simply never binds.
-
-**Step 8.3**
-Record: [no SoundWire audio; probe does not find a machine driver] [HIGH
-for those machines, not a panic or corruption]. `CAVS_2.5` cannot use
-the ACE 2.0+ default machine, so there is no in-kernel substitute.
-
-**Step 8.4**
-Record: Benefit is high for those boards (audio binds through the driver
-that already knows rt722). Risk is very low: 45 lines of const data,
-unique ADR, placed after more-specific multi-link rows. The topology
-name is firmware, same as every other row in this table.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: existing codec driver and `sof_sdw` profile; RPL has no generic
-fallback; unique address; same pattern as MTL/LNL already shipped in
-7.3.6; reviewed and applied by the ASoC maintainer; present in mainline
-v7.4; applies cleanly; Dell Cc.
-
-Against: not a crash, leak, or CVE. It adds support rather than
-repairing a logic error. No user bug report beyond the patch. The
-firmware file `sof-rpl-rt722-l0.tplg` is not in this kernel tree.
-
-Unresolved: whether that topology filename is already in the firmware
-package distros ship (not verifiable here). That does not change the
-kernel match; every neighboring row has the same split.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Static copy of the in-tree
-   MTL/LNL rt722 row; ADR fields decode to the stated
-   link/version/mfg/part; maintainer applied it with no review changes.
-2. Fixes a real bug that affects users? PASS. Those RPL boards do not
-   bind `sof_sdw`, so the rt722 codec never comes up.
-3. Important issue? PASS as device-ID / board enablement. Severity is
-   lost audio on that hardware, not a crash or corruption.
-4. Small and contained? PASS. +45 in one file, under the 100-line stable
-   limit.
-5. No new features or APIs? PASS. No new driver, syscall, parameter, or
-   structure. New ID row only.
-6. Applies to this tree? PASS. Identical +45 against `v7.3.6`;
-   dependencies are already in `v7.3.6`.
-
-**Step 9.3**
-Record: Device-ID / ACPI machine-match addition for a driver that
-already exists (`sof_sdw` + rt722 SDCA). Same class as the other Intel
-SoundWire match rows stable kernels already carry.
-
-**Step 9.4**
-This 7.3.6 tree already probes RPL SoundWire through
-`snd_soc_acpi_intel_rpl_sdw_machines` and already drives rt722 version 3
-on other platforms. Without this row, a link-0-only rt722 board stops in
-`hda_sdw_machine_select()` because RPL is `SOF_INTEL_CAVS_2_5`. The
-patch is the ID that table is missing. It does not alter any other
-match.
-
-Verification:
-- [Phase 1] Parsed subject and tags from `003443a318c7` / local
-  `342a6c4176a01`. Reviewed-by Kai Vehmanen; Link msgid
-  `20261210055136.3908364-1`; no Fixes, Reported-by, or Cc: stable.
-- [Phase 1] `b4` mbox shows Cc `Deep.Harsora@Dell.com`.
-- [Phase 2] `git show --numstat 003443a318c7`: 45 insertions, 0
-  deletions, one file. ADR `0x000030025D072201` matches `SDW_*` masks:
-  link 0, version 3, mfg `0x025d`, part `0x722`.
-- [Phase 3] File added in `5f3db54cfbc2` (2022-08-16). `git blame
-  v7.3.6` shows the insertion point still the 2022 `rpl_rvp` row. No
-  Fixes target.
-- [Phase 3] `v7.3.6` already has `part_id = 0x722` / `version_id = 3` in
-  `sound/soc/sdw_utils/soc_sdw_utils.c`, `SND_SOC_RT722_SDCA_SDW` in
-  Kconfig, and `alt_machines = snd_soc_acpi_intel_rpl_sdw_machines` in
-  `pci-tgl.c`.
-- [Phase 3] Range-diff of upstream vs the prepared commit: code hunks
-  identical.
-- [Phase 4] `b4 dig -c 003443a318c7`: single v1, lore msgid above. `b4
-  dig -a`: no later revision. `b4 dig -w`: Brown, Iwai, linux-sound,
-  Ujfalusi, Dell. Mark’s apply reply targets `for-7.4`. No NAK.
-- [Phase 4] Lore stable search: HTTP 403, not read.
-- [Phase 5] Callers: `hda_machine_select()` → `hda_sdw_machine_select()`
-  in `sound/soc/sof/intel/hda.c`. RPL `hw_ip_version` is
-  `SOF_INTEL_CAVS_2_5` (`sound/soc/sof/intel/tgl.c`, `shim.h`). Fallback
-  at `hda.c` returns NULL when `hw_ip_version < SOF_INTEL_ACE_2_0`.
-- [Phase 5] MTL rt722 match `ed99878462cc` (2023-11-27) and LNL
-  `7fa43af5b4cc` (2024-02-08) are the same three-endpoint pattern.
-- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`. `git grep rt722 v7.3.6 --
-  sound/soc/intel/common/soc-acpi-intel-rpl-match.c`: no match. Same for
-  `v7.3.10`. `git merge-base --is-ancestor 003443a318c7 v7.4`: ancestor.
-  Not an ancestor of `v7.4-rc1` or of `v7.3.6`.
-- [Phase 6] `git diff --stat v7.3.6 <commit> -- soc-acpi-intel-rpl-
-  match.c`: +45, context matches.
-- [Phase 8] Failure mode verified in `hda.c`: unmatched RPL SoundWire
-  logs “No SoundWire machine driver found” and does not build the
-  default machine.
-- UNVERIFIED: Whether `sof-rpl-rt722-l0.tplg` is already published in
-  the SOF firmware repo. Not present in this kernel tree; not used as a
-  reason to reject the match.
+- **Phase 1.** Matched the supplied subject, body, trailers, and diff to
+  upstream commit `cc2977e802181ce6d239734be1ce02bfdbea2380`. [Upstream
+  commit](https://git.kernel.org/broonie/sound/c/cc2977e80218)
+- **Phase 2.** Checked `git show --numstat`, both diff hunks, property
+  parsing, and clock consumers. The DSP path guards calibration-clock
+  errors, and bias handling enables and disables MCLK. [Codec
+  source](/home/sasha/linux-cve/sound/soc/codecs/rt5514.c:324)
+- **Phase 3.** Ran line-limited blame, inspected the introducing
+  commits, checked release-tag and `HEAD` ancestry, and searched path-
+  limited file and author history. Compared the candidate parent
+  directly with the local driver.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Retrieved both
+  revisions and the earlier WM8962 thread, compared patch IDs, and read
+  the cover letters and RT5514 review. `b4` recovered the messages
+  despite intermittent HTTP 503 responses. Direct stable-archive access
+  still failed on retry.
+- **Phase 5.** With semcode unavailable, traced registration, callback
+  dispatch, teardown, and clock release directly in source. [ASoC card
+  teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
+  [Component dispatch](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:328) · [Managed clock acquisition](/home/sasha/linux-
+  cve/drivers/clk/clk-devres.c:22) · [I²C cleanup](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:583)
+- **Phase 6.** Verified the tag, Makefile version, original source,
+  forward application, and clean driver worktree. Built the patched
+  `rt5514.o` in isolation and checked its references to both managed
+  clock getters.
+- **Phase 7.** Read `MAINTAINERS`, codec and machine Kconfig entries,
+  and the latest 20 path-limited codec commits. [ASoC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) · [Rockchip
+  configuration](/home/sasha/linux-cve/sound/soc/rockchip/Kconfig:82) ·
+  [MediaTek configuration](/home/sasha/linux-
+  cve/sound/soc/mediatek/Kconfig:120)
+- **Phase 8.** Checked sysfs ownership and permissions. A temporary
+  harness exercised the patched probe bodies and local managed-clock
+  helper with simulated devices, providers, and cleanup. All nine cases
+  passed, covering present and absent clocks, fatal and deferred errors,
+  and a later device-ID failure. Each successful case ran ten component
+  probes without another clock acquisition. [Driver sysfs
+  controls](/home/sasha/linux-cve/drivers/base/bus.c:233) · [Optional
+  clock semantics](/home/sasha/linux-cve/include/linux/clk.h:1251)
+- **Phase 9.** Compared the observed scope, test results, lifecycle
+  behavior, and applicability with the checked-out [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:6).
 
 **YES**
 
- .../intel/common/soc-acpi-intel-rpl-match.c   | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ sound/soc/codecs/rt5514.c | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/sound/soc/intel/common/soc-acpi-intel-rpl-match.c b/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
-index b83ac2e6337cf..e798e88da8f3c 100644
---- a/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
-@@ -57,6 +57,27 @@ static const struct snd_soc_acpi_endpoint cs42l43_endpoints[] = {
- 	},
- };
+diff --git a/sound/soc/codecs/rt5514.c b/sound/soc/codecs/rt5514.c
+index 58aecd4c83a60..85c472ba2b1b9 100644
+--- a/sound/soc/codecs/rt5514.c
++++ b/sound/soc/codecs/rt5514.c
+@@ -1099,18 +1099,6 @@ static int rt5514_set_bias_level(struct snd_soc_component *component,
+ static int rt5514_probe(struct snd_soc_component *component)
+ {
+ 	struct rt5514_priv *rt5514 = snd_soc_component_get_drvdata(component);
+-	struct platform_device *pdev = to_platform_device(component->dev);
+-
+-	rt5514->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(rt5514->mclk))
+-		return PTR_ERR(rt5514->mclk);
+-
+-	if (rt5514->pdata.dsp_calib_clk_name) {
+-		rt5514->dsp_calib_clk = devm_clk_get(&pdev->dev,
+-				rt5514->pdata.dsp_calib_clk_name);
+-		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
+-			return -EPROBE_DEFER;
+-	}
  
-+static const struct snd_soc_acpi_endpoint rt722_endpoints[] = {
-+	{
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	{
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	{
-+		.num = 2,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+};
+ 	rt5514->component = component;
+ 	rt5514->pll3_cal_value = 0x0078b000;
+@@ -1273,6 +1261,17 @@ static int rt5514_i2c_probe(struct i2c_client *i2c)
+ 	else
+ 		rt5514_parse_dp(rt5514, &i2c->dev);
+ 
++	rt5514->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(rt5514->mclk))
++		return PTR_ERR(rt5514->mclk);
 +
- static const struct snd_soc_acpi_adr_device cs42l43_0_adr[] = {
- 	{
- 		.adr = 0x00003001FA424301ull,
-@@ -192,6 +213,15 @@ static const struct snd_soc_acpi_adr_device rt714_3_adr[] = {
- 	}
- };
- 
-+static const struct snd_soc_acpi_adr_device rt722_0_single_adr[] = {
-+	{
-+		.adr = 0x000030025D072201ull,
-+		.num_endpoints = ARRAY_SIZE(rt722_endpoints),
-+		.endpoints = rt722_endpoints,
-+		.name_prefix = "rt722"
++	if (rt5514->pdata.dsp_calib_clk_name) {
++		rt5514->dsp_calib_clk = devm_clk_get(&i2c->dev,
++						     rt5514->pdata.dsp_calib_clk_name);
++		if (PTR_ERR(rt5514->dsp_calib_clk) == -EPROBE_DEFER)
++			return -EPROBE_DEFER;
 +	}
-+};
 +
- static const struct snd_soc_acpi_link_adr rpl_cs42l43_l0[] = {
- 	{
- 		.mask = BIT(0),
-@@ -373,6 +403,15 @@ static const struct snd_soc_acpi_link_adr rpl_sdw_rt1316_link12_rt714_link0[] =
- 	{}
- };
- 
-+static const struct snd_soc_acpi_link_adr rpl_rt722_only[] = {
-+	{
-+		.mask = BIT(0),
-+		.num_adr = ARRAY_SIZE(rt722_0_single_adr),
-+		.adr_d = rt722_0_single_adr,
-+	},
-+	{}
-+};
-+
- static const struct snd_soc_acpi_link_adr rpl_sdca_rvp[] = {
- 	{
- 		.mask = BIT(0),
-@@ -545,6 +584,12 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_rpl_sdw_machines[] = {
- 		.drv_name = "sof_sdw",
- 		.sof_tplg_filename = "sof-rpl-rt711-l2-rt1316-l01.tplg",
- 	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = rpl_rt722_only,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-rpl-rt722-l0.tplg",
-+	},
- 	{
- 		.link_mask = 0x1, /* link0 required */
- 		.links = rpl_rvp,
+ 	rt5514->i2c_regmap = devm_regmap_init_i2c(i2c, &rt5514_i2c_regmap);
+ 	if (IS_ERR(rt5514->i2c_regmap)) {
+ 		ret = PTR_ERR(rt5514->i2c_regmap);
 -- 
 2.53.0
 
