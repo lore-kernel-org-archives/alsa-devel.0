@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B89606C890
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DD06077231
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:54:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ufzwYLf/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXQAHxpV
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qw9xxlUG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPQaLyz0
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7C63F606AF;
-	Mon, 21 Dec 2026 18:53:41 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7C63F606AF
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2FC95606C6;
+	Mon, 21 Dec 2026 18:54:00 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2FC95606C6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875631;
-	bh=eqWEI8kFSU2K25q+4sz+L0XEgqfWMQGcbuLsV2LD5rg=;
+	s=default; t=1797875650;
+	bh=VN8DXlrwTAN0suW7ewJ/VEgdzP/1GWJ+URp9kb1XZBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=ufzwYLf/JFRMUOkrvdq2A6IeHlof7LILzzyp8n+pKsfumR9xB5SOg408ZOB/ySVOV
-	 5XX9ePerl6vQ2axPIk8M3m2b9Z034Mi9no06Xmqz7v+MBcSuPREUGIjWsLSN3KYXax
-	 alY2pqqm2dQ98jbmtftjzGBgpXzwxdALi8vn6ygM=
+	b=qw9xxlUGq6J4M7Fhbujm4Db96riSEpJrikpcbFPS2TjBmQu2193sMOLjNaHaeE7cV
+	 gzOjPTOGY4TNpqflyqowbfy7jcFsOQ//5paqOxL0gXHW9cIN1QXlNmlSFazWfVOAxw
+	 E0INgVwXVlRpDCVzYduNcqCUARUqWWS3PtITXzDg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id AFF66F89809; Mon, 21 Dec 2026 18:42:33 +0100 (CET)
+	id 2DB99F8981F; Mon, 21 Dec 2026 18:42:52 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1B9D4F8980A;
-	Mon, 21 Dec 2026 18:42:33 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id C7F38F89821;
+	Mon, 21 Dec 2026 18:42:51 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B1E5CF80C22; Mon, 21 Dec 2026 18:42:27 +0100 (CET)
+	id 72B1CF80680; Mon, 21 Dec 2026 18:42:46 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,65 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874946;
-	b=g7SZ/c0cVra+rl94pmeWiZecSy+eb31Ze8rx6Zkb0ePJlA2U+b4s5zn+02JHVnQeMCMS
-	 cCyyMUZONPxxMIwBUeZCaqN7k7lsWfjtfARyHw2sHLmvRsWL8nWOtaMjVD48iUsK6PwfW
-	 /PqL7ksMkQKZFCMvfwtpUmhIqew6jErpeGf3VYdciXXKuAGxUfhiuvPYLP+hNdWNTrDrQ
-	 EyS6zo48u3nqeC5AW+8ojEsoxzzuqVhIr9CnbgeuUDa01wvDtJ7HpCE+gaqEtuLG3Vu/a
-	 yta1BCGZGanExYvSSVXayicpIEXkNxtrNHUGDMj7z0RkQPdqRpqO9twvzPiPTcbyf7A==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874964;
+	b=l6QkSkLfi/ojPrP+s/FvjSJzb8KY0pGIV9zRGOMJtAqAdE7XWgoMO7cZ9vtaDkzH35OE
+	 4Ik9pJtxbDb93R5xIcw1Uec0Nf4T4KbGMScDfIsYDMcmuDIBA4iYzmECP5+QIwDfiAQuU
+	 i3HxqvRMLX/G24Kpou4WsI2ukEBFojI8RYO03a9G8fMsuVufhBoD5t9VyRWAoxUjSDQJf
+	 C3es0/dqBoD03jHF4rkxvFYseoGp6H+8bICzgBcKjMNk9+W3qU9qpjPHAK+owGZf/+J5S
+	 0yGpc6e9qH7ZK7nngfZcDcSHpPLEUA62eoJ8y5DaTaOfhkmqjxOTcuE3vRriP7Hm11w==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874946;
+	c=relaxed/simple; t=1797874964;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=eqWEI8kFSU2K25q+4sz+L0XEgqfWMQGcbuLsV2LD5rg=;
-	b=qrkCDxsZdx1RP5w0WATZ06tMvLsHC7Z+xLFCfrlILQV9I5NHgUYq1EOCv4VQrxpEeqzu
-	 47QstascBVDJTOpdakBDLJbxDxxSpyIXngG6uhPiUpbOa4MePV5D6ht0X7vPU++N/MY1l
-	 CjheyqQxk/hADmt9jFna2jbPEl6muNWoDQL2ZD3dGlZvVjc65y6Tm3efCudqncR2ngeSW
-	 07D+g1GzNgD/yL0vUKq2axfv0SNBGM/M+api62yiPetD1aKXEI19s+hYuO6SLRA5xxwtA
-	 pmd+1WgXD/ZpzTlJXXTvJwPq82sr23GxRftBIGJKsNYizMKeVxqFGDOq+hIy91f50VQ==
+	bh=VN8DXlrwTAN0suW7ewJ/VEgdzP/1GWJ+URp9kb1XZBM=;
+	b=Vo7kMVAFfm7MAXrEvlBEOb08POi/RY4cyd7ZYvyuj47E4NBqx5EDN8PQIzszNlX7DxBN
+	 TNjwXUWWZE9E0ZUD59bEDJfIOvvzBza0OCj3X51e66fAsmcTR+R8bop5G1VYgIZp+aUwb
+	 dINtpCPy/vkzBZuYKc/fuC7CKjiTSoezB5GxyDL5iYkcVutzwOy/i/gKgP8HOHquM4BFX
+	 6DC/12UjHVsyFxbVJRQYh8GSvFruev2rWStfn9OYw7IGJNr2y5yija8zsLWNacZKTxiRs
+	 v1vq9zc30XjQAB5STXcc+qnK0eh6urV+ulMdFjabTmAho5lYau7XlITi2BAFW8oOf9w==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=dXQAHxpV;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=lPQaLyz0;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 01C22F80854
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:42:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 01C22F80854
+	by alsa1.perex.cz (Postfix) with ESMTPS id A329AF80616
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:42:43 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A329AF80616
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=dXQAHxpV
+ header.s=k20260515 header.b=lPQaLyz0
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 782F0457EE;
-	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7996A1F000DB;
-	Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 783DB62657;
+	Mon, 21 Dec 2026 17:42:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335531F000DE;
+	Mon, 21 Dec 2026 17:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874943;
-	bh=zp1Pzn3rc+S5gj9c32reAs7nKBOTHGYW42DES4nltSE=;
+	s=k20260515; t=1797874962;
+	bh=ML3j6+iBrBKRuY+T+/m3AoB7zvw0VgH4wF0LkK6zhHQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dXQAHxpVhoaVilcK69XhGUzVcYfaBzFLZnVHGYyilhMEovpP84GJi107dRUVa2Wit
-	 YoWfHzQFjkrfwR9lPy+CU2YKLdn+IGJH5h4UrDR6wcCgH7Tit8trHsWcPankHBa48L
-	 oAhStxq3gnOPi8f0wXGGgkPvDi5Z8CxMkZIDogTZyETeA2imc9w18Q8TdDmeicN1xI
-	 GnWDDcT/tcFxBJwwLKohbHZ/SvExU51SLqSK87UH7/2uH96+AAjc+lNRXvBWGIS486
-	 8vl/uzHyJZFDR6zDVU5iBn6JeFr45ZX4bH96jG3+0aMQja87Fm49H02yn0mDIixVb5
-	 O7VN49PpYQmRA==
+	b=lPQaLyz0uxSFojzZpeD8Qjq22Rdp90YqwSbn/Pj7OFG8LbQT9ocVKRDDMQeQQ8t2n
+	 dn1VK3i262U3ceUfFYTWkz+WCnsONVJo4q88hGvmyILiKZwBNtojpIloszakcJslgH
+	 Ah2N6KhiGZCNQ02gYSfIKJG+osCUFi+r3J+0YOydLvbQLOMo2q9/KGeH/gXGPV37+/
+	 /hENtvNav6x28QYQPaqO8IQCNd0mTH3XcmqBrfk1A+D2wl+qAWxdie2OFG5Y+LXKY3
+	 4UOD68cVmC1n530xTKFQ0hI7BdVQqYRwRyVesbspBP1ytvgbmHHL4a+tFCWHY/ionS
+	 076AhYIXLJnjw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niranjan H Y <niranjan.hy@ti.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Liu Eason <liudongxjtu@outlook.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
+	perex@perex.cz,
+	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soundwire: intel_auxdevice: add tac5xx2 family to
- wake_capable_list
-Date: Mon, 21 Dec 2026 12:04:26 -0500
-Message-ID: <20261221171316.1184659-951-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/conexant: Fix silent speaker on
+ Huawei MateBook 14 (SN6140)
+Date: Mon, 21 Dec 2026 12:04:37 -0500
+Message-ID: <20261221171316.1184659-962-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: UJDJG2YSEBLPMK5Y5WZADFGA4SAE4IQW
-X-Message-ID-Hash: UJDJG2YSEBLPMK5Y5WZADFGA4SAE4IQW
+Message-ID-Hash: L22WLGIGHQMDWWZ3EMQXNZNIB4RZGAUG
+X-Message-ID-Hash: L22WLGIGHQMDWWZ3EMQXNZNIB4RZGAUG
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/UJDJG2YSEBLPMK5Y5WZADFGA4SAE4IQW/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/L22WLGIGHQMDWWZ3EMQXNZNIB4RZGAUG/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,334 +129,350 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Niranjan H Y <niranjan.hy@ti.com>
+From: Liu Eason <liudongxjtu@outlook.com>
 
-[ Upstream commit 1d4d3198ccce18ec1d58ac41c47e7b2aabba2e94 ]
+[ Upstream commit b57f5571a3e88febd38d60f9a9cefd8937a383ba ]
 
-Add tac5572, tac5682 to the wake_capable_list as it can generate jack
-events whilst the bus is stopped.
+On the Huawei MateBook 14 (PCI SSID 19e5:329e), the SN6140 codec
+silently routes the speaker output through the headphone pin's
+connection select: whatever DAC the headphone pin 0x16 is connected to,
+the speaker pin 0x17 follows.  The generic parser attaches the playback
+stream to DAC 0x10 (shared by the headphone path) and mutes that DAC
+when no headphone is plugged, silencing the internal speaker while the
+headphone jack keeps working.
 
-Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20260901012812.231057-1-yung-chuan.liao@linux.intel.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Add a quirk for this machine that suppresses the auto-mute, binds the
+speaker pin to the shared DAC 0x10, removes the mute switch on that DAC
+so userspace cannot mute it, and re-applies the routing after every
+output update; at init it routes both pins to DAC 0x10, enables the
+speaker EAPD (which the driver otherwise leaves off) and unmutes the
+DAC.
+
+Note that this is a different problem than the existing Huawei
+Matebook quirk for SSID 19e5:3289 (commit d152afd1cd7a), which fixes a
+missing headphone jack; that machine has working speakers.
+
+Tested on Ubuntu 26.04 (kernels 7.0.0-30 and 7.0.0-31): the speaker
+plays at boot without any userspace helper, and keeps working across
+suspend/resume.
+
+Signed-off-by: Liu Eason <liudongxjtu@outlook.com>
+Link: https://lore.kernel.org/ME3PR01MB75042406F30EE48AB6DA3595BD862@ME3PR01MB7504.ausprd01.prod.outlook.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6. TAC5572 and TAC5682 are already supported
-here, but they are missing from the Intel SoundWire wake-capable quirk
-list, so in-band wake while the bus is stopped is not programmed.
+# Backport analysis: "ALSA: hda/conexant: Fix silent speaker on Huawei
+MateBook 14 (SN6140)" for v7.3.6
 
-## Phase 1: Commit message forensics
+The upstream commit is b57f5571a3e88. It landed in v7.4-rc1 and applies
+cleanly to this tree. It is a hardware quirk: on one Huawei laptop the
+internal speaker plays nothing, and the quirk fixes that. The new code
+only runs on that one machine.
 
-**Step 1.1.** Subject prefix is `soundwire: intel_auxdevice`. The verb
-is `add`. The change puts the TI TAC5xx2 parts TAC5572 and TAC5682 on
-`wake_capable_list`.
+## Phase 1: Commit message
 
-**Step 1.2.** Tags:
-- `Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>` (codec author, TI)
-- `Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>` (Intel
-  SoundWire maintainer, submitter)
-- `Link: https://patch.msgid.link/20260901012812.231057-1-yung-
-  chuan.liao@linux.intel.com`
-- `Signed-off-by: Vinod Koul <vkoul@kernel.org>` (subsystem maintainer)
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc:
-  stable`. Absence of those tags is expected for this review.
+- **1.1 Subject.** Subsystem is `ALSA: hda/conexant`. The verb is "Fix".
+  It claims to fix a silent internal speaker on the Huawei MateBook 14
+  (PCI SSID 19e5:329e, SN6140 codec).
+- **1.2 Tags.**
+  - Signed-off-by: Liu Eason (author).
+  - Link: to the lore thread.
+  - Signed-off-by: Takashi Iwai (ALSA maintainer).
+  - There are no Fixes:, Reported-by:, Tested-by: or Cc: stable tags.
+    The author tested it on their own machine.
+- **1.3 Body.**
+  - On this laptop the speaker pin 0x17 always follows the headphone pin
+    0x16's connection select.
+  - The generic parser puts playback on DAC 0x10. That DAC is shared
+    with the headphone path, and the parser mutes it when no headphone
+    is plugged in. So the speaker is silent and only the headphone jack
+    works.
+  - Tested on Ubuntu 26.04 kernels 7.0.0-30 and 7.0.0-31, across boot
+    and suspend/resume.
+- **1.4 Hidden fix?** No. It is an openly stated hardware workaround for
+  a non-working speaker.
 
-Upstream object `1d4d3198ccce18ec1d58ac41c47e7b2aabba2e94` matches this
-message. It is not an ancestor of `HEAD`.
+## Phase 2: Diff
 
-**Step 1.3.** The body says these parts can generate jack events while
-the SoundWire bus is stopped. That is the same failure mode used for
-every existing entry in this table (for example cs42l44, es9356). No
-stack trace and no version range in the message. The root cause is that
-the controller only treats listed parts as wake-capable at enumeration
-time.
+- **2.1 Inventory.** One file, `sound/hda/codecs/conexant.c`, +67/-0. It
+  adds:
+  - one enum value and one fixup table entry;
+  - one `SND_PCI_QUIRK` line;
+  - three new static functions: `cxt_mb14_route_unmute()`,
+    `cxt_mb14_automute()` and `cxt_fixup_matebook14_sn6140()`.
 
-**Step 1.4.** This is a hardware quirk, not a hidden cleanup. The table
-exists because firmware does not report wake capability in time for
-device-number allocation.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** One file, `drivers/soundwire/intel_auxdevice.c`, two lines
-added, none removed. The only edit is two rows in `wake_capable_list[]`.
-Scope is a single-file quirk addition.
-
-**Step 2.2.** Before, manufacturer `0x0102` parts `0x5572` and `0x5682`
-fall through `is_wake_capable()` and return false. After, those IDs
-return true. Enumeration, device-number assignment, and `program_sdi`
-then treat them as wake-capable. No error-path or hot-path logic
-changes.
-
-**Step 2.3.** Hardware quirk / device-ID addition. `is_wake_capable()`
-is consulted from:
-- `intel_get_device_num_ida()` — wake-capable parts take system-wide
-  device numbers `SDW_INTEL_DEV_NUM_IDA_MIN` (6) through
-  `SDW_MAX_DEVICES` (11)
-- `intel_put_device_num_ida()` — those numbers are released from that
-  IDA
-- `generic_new_peripheral_assigned()` — calls `hw_ops->program_sdi()`
-  only when the part is wake-capable
-
-`intel_program_sdi()` (ACE 2.0+ ops) sets `BIT(dev_num)` in the HDA
-multi-link `LSDIID` register via `hdac_bus_eml_sdw_set_lsdiid()`. The
-register comment states that `LSDIID` is filled in by hardware for HDA
-links and must be programmed by software for alternate links, which is
-what SoundWire is.
-
-Device number assignment runs in `sdw_assign_device_num()` before the
-codec driver probe. `tac5xx2_sdw_read_prop()` runs only after probe
-(`drivers/soundwire/bus_type.c`), and it does not set `wake_capable`
-itself. At enumeration the slave property is still zero, so the quirk
-table is the only input. Clock-stop `WAKE_UP_EN` in
-`sdw_slave_clk_stop_prepare()` uses `slave->prop.wake_capable` later and
-is not what this patch changes.
-
-The IDs match the codec already in this tree: `SDW_SLAVE_ENTRY(0x0102,
-0x5572, 0)` and `SDW_SLAVE_ENTRY(0x0102, 0x5682, 0)` in
-`sound/soc/codecs/tac5xx2-sdw.c`, and the same vendor/part pairs in
-`sound/soc/sdw_utils/soc_sdw_utils.c`. The struct field order is
-`{mfg_id, part_id}`.
-
-**Step 2.4.** The change is obviously correct and limited to two part
-IDs. Machines without these parts do not match. The IDA pool is consumed
-only when such a device is actually enumerated. Vinod Koul applied it
-the same day with no requested changes.
+  Scope: single file, quirk-only.
+- **2.2 What each stage does.**
+  - PRE_PROBE: sets `suppress_auto_mute`, installs an `automute_hook`,
+    and overrides the connection list of pin 0x17 to DAC 0x10.
+  - PROBE: removes the mute capability from DAC 0x10 via
+    `snd_hda_override_amp_caps()`.
+  - INIT and every output update: routes 0x16 and 0x17 to connection 0,
+    enables EAPD on 0x17, and unmutes DAC 0x10 at gain 0x40.
+- **2.3 Category.** Hardware workaround (an SSID-matched quirk).
+- **2.4 Quality.**
+  - Every helper it uses already exists here and is used elsewhere:
+    `suppress_auto_mute`, `automute_hook`, `snd_hda_gen_update_outputs`,
+    `snd_hda_override_conn_list`, `query_amp_caps`,
+    `snd_hda_override_amp_caps`, `snd_hda_codec_amp_stereo`.
+  - The risk is confined to SSID 19e5:329e.
+  - One quirk in the behaviour: the hook resets DAC 0x10 to gain 0x40 on
+    every output update, so a jack event can override the user's volume.
+    That only affects this laptop, and it's still far better than no
+    speaker.
 
 ## Phase 3: Git history
 
-**Step 3.1.** `git blame` shows the table was introduced by
-`e66f91a2d10b9` (2023-07-31, Pierre-Louis Bossart), “add hybrid IDA-
-based device_number allocation”. That commit states ACPI does not
-provide wake information before enumeration, so a quirk table is
-required and is expected to grow for each new headset codec. Later rows
-(cs42l43, cs42l44, cs42l45, cs42l49, CS47L47, rt721, es9356) were added
-the same way and are already in this tree. The TAC rows are not.
-
-**Step 3.2.** No `Fixes:` tag. The behavior being corrected is the
-missing quirk, not a regression of a single later commit.
-
-**Step 3.3.** Recent history of this file is a sequence of one-line
-wake-list additions. This patch is standalone (not “patch X/Y”). The
-codec driver landed in this tree as `38c89fededd5a` (2026-05-07, “ASoC:
-tac5xx2-sdw: add soundwire based codec driver”). The MTL ACPI match is
-`c4e19a93df81a` the same day. Both are ancestors of `HEAD`. No
-prerequisite commit is missing.
-
-**Step 3.4.** Bard Liao is the Intel SoundWire maintainer and has a long
-series of commits under `drivers/soundwire/`. Niranjan H Y is the
-tac5xx2 codec author (`38c89fededd5a` and follow-ups). Vinod Koul is the
-SoundWire maintainer who applied it.
-
-**Step 3.5.** The patch uses only `wake_capable_list`, which is present.
-`program_sdi` exists on `sdw_intel_lnl_hw_ops`. No new helper or
-structure is required. It applies on its own.
+- **3.1 Blame.** The neighbouring Huawei quirk (19e5:3289) is
+  d152afd1cd7a6, which `git blame` shows at line 1166 of this tree. The
+  SN6140 support this quirk builds on is in the tree.
+- **3.2 Fixes: tag.** None.
+- **3.3 Related commits.**
+  - Recent file history here includes 7b9b202f15448 (SN6140 S3 delay)
+    and d152afd1cd7a6.
+  - In mainline, the only later commits to this file are three unrelated
+    quirk additions (b84bc6835a6b9, 84f01b7c17d32, dbfd3fb74ce4a).
+  - No later mainline commit mentions b57f5571a3e8, so there are no
+    follow-up fixes.
+  - It is a standalone patch, not part of a series.
+- **3.4 Author.** First-time contributor. The patch was applied by
+  maintainer Takashi Iwai.
+- **3.5 Prerequisites.** None. `git apply --check` of the upstream patch
+  on v7.3.6 succeeds.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** `b4 dig -c 1d4d3198ccce` found one revision only:
+- **4.1 Thread.** `b4 dig` found the messages but couldn't fetch the
+  thread, so I downloaded `t.mbox.gz` from lore directly.
+  - v1 (2026-09-12): Takashi asked for a resubmit because the mailer had
+    mangled whitespace, and asked the author to drop the "Sir/Madam"
+    greeting and fix the name spelling. No technical objections.
+  - v2 (2026-09-19) changelog:
+    - moved the amp-caps override to PROBE, since at PRE_PROBE it was a
+      silent no-op;
+    - re-applies the routing via the automute hook;
+    - unmutes at -30dB instead of 0dB;
+    - added suspend/resume testing.
+  - Takashi on 2026-09-28: "Applied to for-next branch now." The applied
+    version is v2, the latest.
+- **4.2 Reviewers.** Takashi Iwai (maintainer), linux-sound list, and
+  perex.
+- **4.3 Bug report.** None separate. The reporter is the author, who
+  owns the hardware.
+- **4.4 Series.** Standalone patch.
+- **4.5 Stable discussion.** None found in the thread.
 
-https://patch.msgid.link/20260901012812.231057-1-yung-
-chuan.liao@linux.intel.com
+## Phase 5: Code semantics
 
-v1, 2026-09-01, Bard Liao. The applied commit is that v1. Openwall has
-the full message and Vinod Koul’s reply the same day: “Applied, thanks!”
-with commit `1d4d3198ccce`. No NAK, no revision requests, no stable
-nomination in the thread.
-
-**Step 4.2.** Original recipients from `b4 dig -w`: `linux-
-sound@vger.kernel.org`, Vinod Koul, Pierre-Louis Bossart, Peter
-Ujfalusi, Bard Liao, Niranjan H Y. The subsystem maintainer and the
-Intel SoundWire developers were on the patch.
-
-**Step 4.3.** No `Reported-by` or bug link in the commit. A later Ubuntu
-report, Launchpad 2167689 (mail archive, 2026-11-23), describes NVL
-systems with this codec family failing to resume from suspend because
-the codec was not wake-capable, and names `1d4d3198ccce` as the kernel
-fix. That report is distro text, not an upstream `Reported-by`. The code
-path above is what makes an in-band wake invisible: `LSDIID` never gets
-`BIT(dev_num)`.
-
-**Step 4.4.** Single patch, not a series. The 7.4 SoundWire pull lists
-it next to the same kind of additions for rt718 and rt766/rt767. Nothing
-else in the series is required for these two IDs.
-
-**Step 4.5.** No stable-list discussion turned up. Lore itself returned
-an anti-bot page to a direct fetch; `b4` and the openwall copies are the
-thread.
-
-## Phase 5: Call paths
-
-**Step 5.1.** Modified data, not a new function: `wake_capable_list`.
-Readers are `is_wake_capable()`, used by `intel_get_device_num_ida()`,
-`intel_put_device_num_ida()`, and `generic_new_peripheral_assigned()`.
-
-**Step 5.2.** `sdw_master_ops` in this file sets `.get_device_num`,
-`.put_device_num`, and `.new_peripheral_assigned` to those three
-functions. `sdw_assign_device_num()` in `drivers/soundwire/bus.c` calls
-them when a peripheral is enumerated. That runs for every Intel
-SoundWire peripheral on probe and after clock-stop re-enumeration.
-`hda_sdw_probe()` in `sound/soc/sof/intel/hda.c` selects
-`sdw_intel_lnl_hw_ops` (the ops that implement `program_sdi`) when
-`hw_ip_version >= SOF_INTEL_ACE_2_0`. This tree has Lunar Lake (ACE
-2.0), Panther Lake (ACE 3.0), and Nova Lake (ACE 4.0) on that path.
-Meteor Lake is ACE 1.0 and uses `sdw_intel_cnl_hw_ops`, which has no
-`program_sdi`; the device-number half of the quirk still runs there.
-
-**Step 5.3.** `program_sdi` calls `hdac_bus_eml_sdw_set_lsdiid()`, which
-ORs `BIT(dev_num)` into `LSDIID`.
-
-**Step 5.4.** Reachable on every boot that enumerates a TAC5572 or
-TAC5682 on an Intel SoundWire link. Jack insertion while audio is idle
-(bus clock-stopped) is the normal laptop path, not an error path. The
-codec’s UAJ/jack code is in `tac5xx2-sdw.c` (`tac5xx2_set_jack`,
-`tac5xx2_jack_init`).
-
-**Step 5.5.** The same two-line pattern is already used for Cirrus,
-Realtek, and Everest parts in this file. No second copy of the bug
-remains for these two part IDs. TAC5672 (`0x5672`) is a sibling with a
-jack DAI and is not in this patch; that does not make these two entries
-wrong.
+- **5.1–5.3 Functions.** The new fixup function is reached only through
+  `snd_hda_pick_fixup()` → `snd_hda_apply_fixup()` in `cx_probe`. That
+  path uses the `cxt5066_fixups` table, the default branch that also
+  covers SN6140 (0x14f11f87).
+  - The hook is called from `call_update_outputs()` (generic.c), which
+    runs on jack events.
+  - With `suppress_auto_mute` set, `check_auto_mute_availability()`
+    returns early (generic.c:4703).
+- **5.4 Reachability.** Normal audio use on this laptop: boot, playback,
+  jack events, resume.
+- **5.5 Similar patterns.** `automute_hook` overrides already exist in
+  this file (the headset-mode fixup at line 403). `suppress_auto_mute`
+  is also used by sigmatel.c.
 
 ## Phase 6: This tree
 
-**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). `wake_capable_list` is present and ends
-at `{0x04b3, 0x9356}`, which is the patch context. `{0x0102, 0x5572}`
-and `{0x0102, 0x5682}` are absent. `git merge-base --is-ancestor
-1d4d3198ccce HEAD` is false. The codec driver and the MTL machine
-entries for both parts are in this tree. ACE 2.0+ controllers that honor
-`program_sdi` are in this tree.
-
-**Step 6.2.** Clean apply. The surrounding entries and
-`is_wake_capable()` match the patch. No backport edit is required.
-
-**Step 6.3.** `git log --grep=tac5 -- drivers/soundwire/` is empty. No
-other fix for this gap is in the file.
+- **6.1** `sound/hda/codecs/conexant.c` exists in v7.3.6, and the enum,
+  fixup table and quirk-table context match the patch exactly. Without
+  the quirk, this laptop's speaker is broken here too.
+- **6.2** Clean apply (`git apply --check` returned 0).
+- **6.3** No other fix for 19e5:329e is in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** SoundWire Intel aux manager, `drivers/soundwire/`.
-Importance is driver-specific: Intel laptops with these TI codecs. The
-controller is on the suspend/resume and jack path, so a missed wake is a
-real functional failure for those machines.
-
-**Step 7.2.** The file is actively maintained. The quirk table has been
-extended repeatedly through 2026, which is the design the 2023 commit
-described.
+- **7.1** HDA codec driver, PERIPHERAL/IMPORTANT: laptop audio.
+- **7.2** Actively maintained, with frequent quirk additions that
+  routinely go to stable.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Users of TAC5572 or TAC5682 on Intel SoundWire. This tree
-already binds those parts on Meteor Lake (`soc-acpi-intel-mtl-match.c`,
-topologies `sof-mtl-tac5572.tplg` and `sof-mtl-tac5682.tplg`). ACE 2.0
-and newer controllers in this tree are where `program_sdi` makes the
-missing entries drop in-band wake.
-
-**Step 8.2.** Trigger is enumeration of those part IDs, then a jack or
-other peripheral wake while the bus clock is stopped (idle audio or
-suspend). An unprivileged user plugging in a headset hits the jack path.
-It is not a timing race.
-
-**Step 8.3.** Failure mode is a dropped in-band wake: jack events while
-the bus is stopped are not recognized, because the device number is
-outside the wake pool and `LSDIID` is not programmed. The Ubuntu NVL
-report describes a stronger symptom, resume from suspend failing until
-this list is updated. Severity is high for the machines that have the
-codec. It is not a memory-safety bug.
-
-**Step 8.4.** Benefit is restoring wake and jack detection for hardware
-this kernel already supports. Risk is two table entries gated on exact
-manufacturer and part IDs, the same change already used for the other
-codecs in the list. Benefit outweighs risk.
+- **8.1 Who is affected:** owners of the Huawei MateBook 14 with SSID
+  19e5:329e.
+- **8.2 Trigger:** every boot. The internal speaker is always silent
+  unless a userspace workaround is used.
+- **8.3 Severity:** MEDIUM-HIGH for those users. A core hardware
+  function (the built-in speaker) doesn't work. It is not a crash.
+- **8.4 Benefit vs risk:** high benefit for affected users. Risk to
+  everyone else is near zero, because all new code runs only when that
+  SSID matches.
 
 ## Phase 9: Synthesis
 
-For backporting: the quirk infrastructure and both codecs are already in
-v7.3.6; without the IDs, ACE 2.0+ never programs `LSDIID` for them; the
-patch is two lines and matches this file; the SoundWire maintainer
-applied it; it is the same class of hardware quirk stable already
-carries in this file.
+**For backporting:**
+- It is a hardware quirk, which is an explicit stable exception.
+- It fixes a completely silent internal speaker.
+- The maintainer applied it after a review round.
+- It was tested on real hardware, including suspend/resume.
+- It applies cleanly, needs no prerequisites, and has no follow-up
+  fixes.
 
-Against: no upstream `Tested-by` or `Cc: stable`; the commit text only
-mentions jack events, and the suspend-resume wording comes from a distro
-bug rather than the patch discussion; Meteor Lake (the platform with
-explicit ACPI matches here) uses the CNL ops, so `program_sdi` is a no-
-op there and only the device-number pool changes; TAC5672 is not
-included.
+**Against:**
+- At 67 lines it is larger than a pin-table quirk.
+- It went to for-next, not for-linus.
+- There's a minor volume-reset behaviour on jack events, limited to this
+  machine.
 
-Stable checklist:
-1. Obviously correct and tested: PASS. Mechanical ID addition,
-   maintainer applied v1 unchanged. No separate `Tested-by`.
-2. Fixes a real bug that affects users: PASS. Wake-capable parts already
-   supported in this tree are omitted from the enumeration quirk.
-3. Important issue: PASS. Missed in-band wake while the bus is stopped
-   (jack detection; distro report also cites failed resume).
-4. Small and contained: PASS. Two lines, one table.
+**Unresolved:** none that matter for the decision.
+
+**Stable rules:**
+1. Obviously correct and tested: PASS. Tested by the author; uses
+   existing helpers.
+2. Fixes a real bug: PASS. Silent speaker.
+3. Important issue: PASS, as a hardware-enablement quirk (not a crash).
+4. Small and contained: PASS. 67 lines, all behind one SSID.
 5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Context matches; dependencies are
-   present.
+6. Applies to this tree: PASS.
 
-Exception category: hardware quirk / device-ID addition to an existing
-driver.
+**Exception category:** hardware quirk/workaround (`SND_PCI_QUIRK` plus
+fixup).
 
-This should be backported to v7.3.6.
+## Verification
 
-Verification:
-- [Phase 1] Commit message tags recorded from the provided message and
-  confirmed with `git show -s 1d4d3198ccce`
-- [Phase 2] Local `wake_capable_list` read at
-  `drivers/soundwire/intel_auxdevice.c` lines 48–88 and call sites at
-  135–153, 265–284; IDs checked against `tac5xx2-sdw.c` slave entries
-  and `soc_sdw_utils.c`
-- [Phase 2] `sdw_slave_clk_stop_prepare()` uses `prop.wake_capable`
-  only; the quirk list is not on that path
-- [Phase 3] `git blame -L 53,77` attributes the table to
-  `e66f91a2d10b9`; codec added by `38c89fededd5a`; MTL match
-  `c4e19a93df81a`
-- [Phase 3] `git merge-base --is-ancestor 1d4d3198ccce HEAD` exit 1;
-  `git log --grep=tac5 -- drivers/soundwire/` empty
-- [Phase 4] `b4 dig -c 1d4d3198ccce`, `-a` (v1 only), `-w` (linux-sound,
-  Vinod Koul, Pierre-Louis Bossart, Peter Ujfalusi, Bard Liao, Niranjan
-  H Y)
-- [Phase 4] Openwall copies of the submission and Vinod Koul’s “Applied”
-  reply; direct lore fetch blocked by anti-bot
-- [Phase 4] Ubuntu LP 2167689 text seen via web search of the ubuntu-
-  bugs mail, naming this commit for NVL resume failure
-- [Phase 5] Call chain: `sdw_assign_device_num` →
-  `intel_get_device_num_ida` / `generic_new_peripheral_assigned` →
-  `intel_program_sdi` → `hdac_bus_eml_sdw_set_lsdiid`; ops selection in
-  `hda_sdw_probe()`
-- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6; list context matches the patch
-- [Phase 7] File history is a series of wake-list additions through 2026
-- [Phase 8] `SDW_INTEL_DEV_NUM_IDA_MIN` is 6, `SDW_MAX_DEVICES` is 11;
-  LNL/PTL/NVL `hw_ip_version` values confirmed in `lnl.c`, `ptl.c`,
-  `nvl.c`; MTL is ACE 1.0 and does not use `program_sdi`
-- UNVERIFIED: Did not load the Launchpad page itself, only the mailed
-  bug text from search results. Did not run the codec on hardware.
+- [Phase 1] Read the upstream commit b57f5571a3e88 message: tags are
+  author SoB, Link and maintainer SoB only.
+- [Phase 2] Diff: +67 lines in `conexant.c`, all reachable only through
+  the new fixup ID for SSID 19e5:329e.
+- [Phase 2] Confirmed each helper exists in this tree:
+  `suppress_auto_mute`/`automute_hook` (generic.h:213/277),
+  `snd_hda_gen_update_outputs` (generic.c:4425, exported),
+  `snd_hda_override_conn_list` (hda_codec.h:372),
+  `query_amp_caps`/`snd_hda_override_amp_caps` (hda_local.h:516-517).
+- [Phase 3] `git describe` on HEAD gives v7.3.6. `git describe
+  --contains b57f5571a3e88` gives v7.4-rc1~….
+- [Phase 3] `git blame` line 1166: d152afd1cd7a6 (the Huawei 19e5:3289
+  quirk) is present.
+- [Phase 3] `git log b57f5571a3e88..origin/master -- conexant.c`: three
+  unrelated quirk additions, no follow-ups to this commit.
+- [Phase 4] `b4 dig -a` matched the patch-id but couldn't fetch the
+  thread. Fetched the lore mbox: v1 got a whitespace/format NAK, v2 was
+  "Applied to for-next".
+- [Phase 4] Decoded the v2 attachment changelog: amp-caps override moved
+  to PROBE, routing re-applied via the hook, -30dB unmute.
+- [Phase 5] `check_auto_mute_availability()` returns early on
+  `suppress_auto_mute` (generic.c:4703). `call_update_outputs()` uses
+  `automute_hook`.
+- [Phase 5] `cx_probe`: SN6140 (0x14f11f87) goes through the default
+  branch to the `cxt5066_fixups` table, where the quirk is added.
+- [Phase 6] The upstream patch applied with `git apply --check` succeeds
+  on v7.3.6.
+- UNVERIFIED: how many units with SSID 19e5:329e exist; there is only
+  the author's single report.
 
 **YES**
 
- drivers/soundwire/intel_auxdevice.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/hda/codecs/conexant.c | 67 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
-diff --git a/drivers/soundwire/intel_auxdevice.c b/drivers/soundwire/intel_auxdevice.c
-index 9b1465af26458..ece5fba7c6b76 100644
---- a/drivers/soundwire/intel_auxdevice.c
-+++ b/drivers/soundwire/intel_auxdevice.c
-@@ -74,6 +74,8 @@ static struct wake_capable_part wake_capable_list[] = {
- 	{0x025d, 0x721},
- 	{0x025d, 0x722},
- 	{0x04b3, 0x9356},
-+	{0x0102, 0x5572},
-+	{0x0102, 0x5682},
+diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
+index 9bfdbf5c90325..91cbd728372f1 100644
+--- a/sound/hda/codecs/conexant.c
++++ b/sound/hda/codecs/conexant.c
+@@ -312,6 +312,7 @@ enum {
+ 	CXT_FIXUP_HP_A_U,
+ 	CXT_FIXUP_ACER_SWIFT_HP,
+ 	CXT_FIXUP_HUAWEI_MATEBOOK_HP,
++	CXT_FIXUP_MATEBOOK14_SN6140,
  };
  
- static bool is_wake_capable(struct sdw_slave *slave)
+ /* for hda_fixup_thinkpad_acpi() */
+@@ -817,6 +818,67 @@ static void cxt_fixup_hp_a_u(struct hda_codec *codec,
+ 		cxt_setup_gpio_unmute(codec, 0x2);
+ }
+ 
++/* Huawei MateBook 14 (SN6140): the speaker output follows the headphone
++ * pin's connection select in hardware.  Both pins must be routed to the
++ * shared DAC 0x10, which carries the playback stream; the generic
++ * parser mutes that DAC when no headphone is plugged, silencing the
++ * speaker.  Suppress the auto-mute, bind the speaker pin to the shared
++ * DAC, remove its mute switch and keep it unmuted; the auto-mute hook
++ * re-applies the routing after every output update.
++ */
++static void cxt_mb14_route_unmute(struct hda_codec *codec)
++{
++	/* route both pins to the shared DAC 0x10, enable the speaker
++	 * EAPD and unmute the DAC at a moderate gain; the vmaster
++	 * volume takes over once userspace starts
++	 */
++	snd_hda_codec_write(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL, 0);
++	snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_CONNECT_SEL, 0);
++	snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLENABLE, 0x02);
++	snd_hda_codec_amp_stereo(codec, 0x10, HDA_OUTPUT, 0,
++				 HDA_AMP_VOLMASK | HDA_AMP_MUTE, 0x40);
++}
++
++static void cxt_mb14_automute(struct hda_codec *codec)
++{
++	snd_hda_gen_update_outputs(codec);
++	cxt_mb14_route_unmute(codec);
++}
++
++static void cxt_fixup_matebook14_sn6140(struct hda_codec *codec,
++					const struct hda_fixup *fix, int action)
++{
++	struct conexant_spec *spec = codec->spec;
++
++	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
++		static const hda_nid_t dac_0x10[] = { 0x10 };
++
++		spec->gen.suppress_auto_mute = 1;
++		spec->gen.automute_hook = cxt_mb14_automute;
++		/* Bind the speaker pin to the shared DAC 0x10.
++		 */
++		snd_hda_override_conn_list(codec, 0x17, 1, dac_0x10);
++		return;
++	}
++	if (action == HDA_FIXUP_ACT_PROBE) {
++		unsigned int caps;
++
++		/* Remove the mute switch on the shared DAC so that
++		 * userspace (WirePlumber) cannot mute it when the
++		 * headphone route becomes unavailable (e.g. after
++		 * resume).  Must be done here: the codec regmap is not
++		 * available at pre-probe time.
++		 */
++		caps = query_amp_caps(codec, 0x10, HDA_OUTPUT);
++		snd_hda_override_amp_caps(codec, 0x10, HDA_OUTPUT,
++					  caps & ~AC_AMPCAP_MUTE);
++		return;
++	}
++	if (action != HDA_FIXUP_ACT_INIT)
++		return;
++	cxt_mb14_route_unmute(codec);
++}
++
+ /* ThinkPad X200 & co with cxt5051 */
+ static const struct hda_pintbl cxt_pincfg_lenovo_x200[] = {
+ 	{ 0x16, 0x042140ff }, /* HP (seq# overridden) */
+@@ -1062,6 +1124,10 @@ static const struct hda_fixup cxt_fixups[] = {
+ 			{ }
+ 		},
+ 	},
++	[CXT_FIXUP_MATEBOOK14_SN6140] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = cxt_fixup_matebook14_sn6140,
++	},
+ };
+ 
+ static const struct hda_quirk cxt5045_fixups[] = {
+@@ -1164,6 +1230,7 @@ static const struct hda_quirk cxt5066_fixups[] = {
+ 	SND_PCI_QUIRK(0x17aa, 0x397b, "Lenovo S205", CXT_FIXUP_STEREO_DMIC),
+ 	SND_PCI_QUIRK_VENDOR(0x17aa, "Thinkpad/Ideapad", CXT_FIXUP_LENOVO_XPAD_ACPI),
+ 	SND_PCI_QUIRK(0x19e5, 0x3289, "Huawei Matebook", CXT_FIXUP_HUAWEI_MATEBOOK_HP),
++	SND_PCI_QUIRK(0x19e5, 0x329e, "Huawei MateBook 14", CXT_FIXUP_MATEBOOK14_SN6140),
+ 	SND_PCI_QUIRK(0x1c06, 0x2011, "Lemote A1004", CXT_PINCFG_LEMOTE_A1004),
+ 	SND_PCI_QUIRK(0x1c06, 0x2012, "Lemote A1205", CXT_PINCFG_LEMOTE_A1205),
+ 	SND_PCI_QUIRK(0x1d05, 0x3012, "MECHREVO Wujie 15X Pro", CXT_FIXUP_HEADSET_MIC),
 -- 
 2.53.0
 
