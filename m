@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A823F60AF080
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE3660AFAFC
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=uuyhCUHB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5c90PDF
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=e7AHApKP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lA/6osnf
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 0F2F4603ED;
-	Mon, 21 Dec 2026 18:36:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 0F2F4603ED
+	by alsa0.perex.cz (Postfix) with ESMTPS id 091B06027F;
+	Mon, 21 Dec 2026 18:36:19 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 091B06027F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874576;
-	bh=wDhx/kFcE4e8wxGYgXYU5fgtm7RHEqfd9F48Ji+lJLs=;
+	s=default; t=1797874589;
+	bh=WF8uSxQuH6tMveYxOZbwkj/S2hsCi9PuDE/3ViEJByI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=uuyhCUHB79AsT8e+ylcmKF7NbYtomJK/f06cXHRuBv9M4QaXDipezp248IjOY6u98
-	 /D3Bao+IjVcpWst2vlozxQkcj1egQs1HWP8260deCEKnH1N21LDcXGdvw5G1HEKsNs
-	 ClPmLrzOf+BbuB62Z+XFIW4Y25nrwD/yX2u+Efko=
+	b=e7AHApKP/NW1FHdIY3JGzwbWjXDR3gQpNk+kXrnDyPCKVvzWJQrhZvDnvAmsg0chJ
+	 8jOiV0U8Lqqbev0+y5slFN7fCOsdwbcwrUh5qU2tV6ZkA3WhmLMarJaJmuRG0kmj7/
+	 PEipaPqfyZIcyS/MEQHfBPOJNY+CbKtLBqENZ7h0=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 37460F80794; Mon, 21 Dec 2026 18:29:15 +0100 (CET)
+	id 7D79BF80800; Mon, 21 Dec 2026 18:29:37 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1A146F80794;
-	Mon, 21 Dec 2026 18:29:15 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 4E79AF80800;
+	Mon, 21 Dec 2026 18:29:37 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5B156F80608; Mon, 21 Dec 2026 18:29:09 +0100 (CET)
+	id B0AAFF80656; Mon, 21 Dec 2026 18:29:32 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,67 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874147;
-	b=KeDfAX5e2DFRCDUBNXYwR4k7Nb4nu9txuEh0R6huFpkAjFrlZQSqkzueoxF+bgYhNO6Q
-	 EeNj3mvkhVOOXctBsBTzQ+q90BeE6WmRjTTez4Im7VfrQD1NqKdOXrOUSHmS/72V21CJb
-	 ZyfS9BSKbfj6DQy34DztA/4vPf5D0Yqt3MHyXtBfWXlt+H9PmhZEfEDh9GPNmIXqWCJcP
-	 p09ZbcqtaQqJpKC1iJXmrDEI+ADwwve2u07csqpnbmskzOlCwPYcSY58VvcB/ayrADpyW
-	 RplPW4C1Kg/PWH6tkPbgi7FBtN+jNKXfvaXmiIDCNqJo6kQks+2jkVYw8lp4AuWq7Kw==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874169;
+	b=J0cePToP4O1YPuDJy8PrVeqD0ei0THW6FHPLn5QTcS5RRnqJhU+dcDa3r3hy6YP7r7+g
+	 Lo1vmz2ouMtYHD4i+2AiI4thNV11N0CME/d+HS4n0BqWzWYUaSerEX3A9gKxvni4NRW1n
+	 8kdTU02H5DCZZch0bDRNYf1zpX0QglSjx0htpVthCLFhkZSqtM8ygXoYcUpmCMGnHFDsd
+	 tB4ZJmi15gOhKz7x9VaSOsrBiUXx+yZ8Qj71WF2d2EfSeTsPbMXK0vQRFHSb8bRP2AUda
+	 jH7WXhmilPi7cbf+3Fc43BplpWhF6MNxrgo2T2UIZU0c7hT/TJrIJaOwnwbMr9h1Bcg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874147;
+	c=relaxed/simple; t=1797874169;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=wDhx/kFcE4e8wxGYgXYU5fgtm7RHEqfd9F48Ji+lJLs=;
-	b=j24X3H4vgqGDtpZgT3ZFjbG/WtIRrqkxun9V4OLE3edsOOW1LMs3BHfFNqeQbH4I/dao
-	 d+Gn7AX3n29OIzaf1IOHygXWHtPe/RNZu+xNEzT3BoRfmGbDtNQxq3ICbJTlkAC8yvGT6
-	 i1igRxvlb64/KdJPlwS+soF3ANyt1oZVwUenrcJ2h0ukPiZz/5B1CtPV/Wp4TOctPiPmB
-	 XT8le9dGN7lLnpny9BbXq9J3GFzKfWP1mRH6It0zo8Fqd66BAU41fyqxL/g3JvTdIzc7T
-	 +oSOkiQBn44rrZCPJ9YmEd5qBM2aopseNCwCOpYFMzjUzAmv6t6oaCLA6IzkdWpFwrQ==
+	bh=WF8uSxQuH6tMveYxOZbwkj/S2hsCi9PuDE/3ViEJByI=;
+	b=BdeDWgO2cJi2Tf421fYlQub0PS8u18RmeYhG8yxvjtjG0CfVbnpmFuIVvGS/xOAj1oCV
+	 lDKxK4AOBkF4MA0Od1ByYSpN43N+sQzNRRVcOYFWstlxaBG4Fbji/K8PCiXNuHr8cp7lO
+	 FOXEa+ERbpOlhfpbrB2IYGGU9JWhF2QBJVPPnTmfp3Z0xkVFFiEo/DhPzVXyI5wsr7WUU
+	 eoMlR3Zi/HDOiabRpCD5iIna8+DskKFZ9N2LnV70wJxR69d3nwTWIUlnrLK6vpXbW1zUt
+	 Sfu/9Zz7+XaQg33UqHV7P8rwpGw+4vD0zviijZESFXvQBhUtzOdJtzUGhBChxU1jUZQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=m5c90PDF;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b="lA/6osnf";
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 2E895F80606
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:29:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 2E895F80606
+	by alsa1.perex.cz (Postfix) with ESMTPS id 8DEE4F8068E
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:29:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8DEE4F8068E
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=m5c90PDF
+ header.s=k20260515 header.b=lA/6osnf
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0A99062452;
-	Mon, 21 Dec 2026 17:29:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38001F000E7;
-	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B5C941AEA;
+	Mon, 21 Dec 2026 17:29:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469A11F000E7;
+	Mon, 21 Dec 2026 17:29:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874144;
-	bh=5ar7r6Bw2bNL04WC/Oef8uU+e4iHIqmduxWqxjcA7HE=;
+	s=k20260515; t=1797874167;
+	bh=UjqH9Ouf9EkmJrHOAF5Oxe5QI4hN9EEon1aMVtJvXPU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m5c90PDFtFuxSpGtBt91ri+q2aTceNDNRZjlNnBS7dwSbLWRjbgIq30cFgOxdSNwx
-	 XJZnI49rF37xmL6pZ3b56LQEyDHakjc5Eazozy9pMFnqx3KxYZ1J5trTzlphI6xsim
-	 2Y0C/7hHxxbzpbjshLKVsW0Yp6u2Ao4v/Q//+n1hRAy3ufREIfhxGeDI4Tl/XXGS7u
-	 W71Y7zSy+bYNiwQAaFKkyiV1f4mYL1eF5OV+siaArmoaLcTEs3xnvG+WmukMERbymw
-	 D4FyOmU7vmPvSBmqqRqzc/dWqIedZ2S5SSnfTtwbIX1BJGZkucrGVnTbFcVhbGcDCU
-	 M6t+mPFFERooQ==
+	b=lA/6osnfJnixIPxeUXXdLZZRSCzfE08O+XsjfMWbXeBirhQcShwPEK9+fVAr1s2IW
+	 SuAfSm24hnPy+QgqByqiPEOIFLVQKrjsght7B1fUGNvJ/WbsvISK33u7+pJXweVBvD
+	 /ZDTDuW5lfoz5bpE1Nb3beprR3InTjj3UGi2kzrY/6Q6Jkdeg9sF1S8nYzW2y3czFO
+	 pP+lEAwG6mX32MVOsK6cV0/WiHc4E+k2TtvNuT0uDg2sKA/RToxgFxK/zel5LdEFKD
+	 8oI78MLi/ydILnVZJUAUXcC11U9f7FVrPzYJQPgJmJqcbjGrUVrI9+6CdC6lHZNpLP
+	 Lfl58XEeoVlew==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: wangdicheng <wangdicheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Acer Nitro
- AN16-41
-Date: Mon, 21 Dec 2026 11:56:57 -0500
-Message-ID: <20261221171316.1184659-502-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Limit Line In boost and ADC
+ gain on DECENTA MATX03
+Date: Mon, 21 Dec 2026 11:57:10 -0500
+Message-ID: <20261221171316.1184659-515-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,10 +106,9 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: WZBHMHQL6MCZBJVPVIIREBLJSO76XB5V
-X-Message-ID-Hash: WZBHMHQL6MCZBJVPVIIREBLJSO76XB5V
+Message-ID-Hash: B6ZOCT2S7UQ26DRHLHVTTKXKOA36VXIM
+X-Message-ID-Hash: B6ZOCT2S7UQ26DRHLHVTTKXKOA36VXIM
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WZBHMHQL6MCZBJVPVIIREBLJSO76XB5V/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/B6ZOCT2S7UQ26DRHLHVTTKXKOA36VXIM/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,296 +128,350 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>
+From: wangdicheng <wangdicheng@kylinos.cn>
 
-[ Upstream commit 05998d64426a8f245f267bafee434d8cb00a5cb6 ]
+[ Upstream commit 159294c01a0d7761a0530ede29b2c069251cf33e ]
 
-The built-in digital microphone on the Acer Nitro AN16-41 does not work
-with the stock driver on the tested system. Adding a DMI override enables
-the ACP6x microphone card and allows recording.
+The DECENTA MATX03 (ALC897, SSID 1e0b:1297) exposes a high gain
+range on both the Line In pin boost and the ADC input amp. Pin 0x1a
+reports nsteps=0x03 with stepsize=0x27, that is 0, 9.75, 19.5 and
+29.25 dB. ADC 0x08 reports nsteps=0x3f with stepsize=0x02, that is
+0 to 31.5 dB in 0.5 dB steps, and defaults to 0x3f (maximum). The
+combined 60.75 dB analogue cascade overloads the front-end when the
+source level is high, producing audible noise during Line In
+monitoring.
 
-Add the board vendor and product name to yc_acp_quirk_table so the existing
-ACP6x driver can register the microphone card on this model.
+Add a new fixup alc897_fixup_limit_linein_boost that overrides the
+amp capabilities of pin 0x1a to nsteps=1 (max ~11.75 dB) and ADC
+0x08 to nsteps=1 (max ~0.5 dB). The total gain drops from 60.75 dB
+to ~12.25 dB, eliminating the clipping.
 
-Signed-off-by: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>
-Link: https://patch.msgid.link/20261105151839.13524-1-detsykvyacheslav@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: wangdicheng <wangdicheng@kylinos.cn>
+Link: https://patch.msgid.link/20261015021210.106392-1-wangdich9700@163.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `05998d64426a8` to the checked-out Linux v7.3.6 tree.** The
-Acer Nitro AN16-41 lacks the DMI entry that selects its built-in
-microphone card. The author verified on hardware that the card was
-absent before the change and captured clear speech afterward. The seven-
-line upstream commit applies cleanly to this checkout, and the patched
-machine-driver object builds with `W=1`. [Original submission and
-hardware test](https://lore.kernel.org/all/20261105151839.13524-1-
-detsykvyacheslav@gmail.com/)
+# ALSA: hda/realtek: Limit Line In boost and ADC gain on DECENTA MATX03:
+backport analysis for v7.3.6
 
-### Phase 1 — Commit message
+**Upstream commit:** 159294c01a0d7. **Local tree:** v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 1.1 | The subsystem is `ASoC: amd: yc`. The verb is “Add.” The stated
-intent is to select the existing ACP6x microphone card on the Acer Nitro
-AN16-41. |
-| 1.2 | The complete trailers are `Signed-off-by: Viacheslav-Illia
-Detsyk <detsykvyacheslav@gmail.com>`, the submission link, and `Signed-
-off-by: Mark Brown <broonie@kernel.org>`. There are no other trailers.
-[Commit Link trailer](https://patch.msgid.link/20261105151839.13524-1-
-detsykvyacheslav@gmail.com) |
-| 1.3 | The author reports that the built-in digital microphone cannot
-record with the stock driver on the tested laptop. The missing board-
-vendor/product match prevents the existing driver from selecting the
-card through DMI. The commit body gives no affected-version range or
-firmware trace. |
-| 1.4 | The subject describes a table addition, but the body explicitly
-identifies the lost function and its restoration. This is a hardware bug
-fix. |
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff
+**Step 1.1, subject.** Record: [ALSA: hda/realtek] [verb "Limit"] It
+caps excessive analogue gain on one board's Line In path. "Limit" here
+means a hardware workaround, not a feature.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one hunk, seven insertions, zero deletions. The only
-changed object is `yc_acp_quirk_table` in
-`sound/soc/amd/yc/acp6x-mach.c`. No function changes. |
-| 2.2 | Before the patch, the Nitro entries at the insertion point
-recognize ANV15-41 and AN17-41. Afterward, a board vendor containing
-`RB` and a product name containing `Nitro AN16-41` also select
-`&acp6x_card` during machine-driver probe. |
-| 2.3 | The mechanism is a missing hardware quirk. When probe reaches
-the DMI lookup without a card selected, a miss leads to `-ENODEV`. The
-new match supplies the card used by the existing registration call.
-[Local probe](file:///unused) |
-| 2.4 | Regression risk is low. Both DMI fields must match, and the
-entry uses the same card as the adjacent Nitro models. `DMI_MATCH` uses
-substring matching, so a firmware product name with a suffix can also
-match. [DMI matching implementation](/home/sasha/linux-
-cve/drivers/firmware/dmi_scan.c:847) |
+**Step 1.2, tags.** Record:
+- Signed-off-by: wangdicheng (Kylin, the author)
+- Signed-off-by: Takashi Iwai, the HDA/ALSA maintainer
+- Link: patch.msgid.link/20261015021210.106392-1-wangdich9700@163.com
+- No Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable. The
+  missing Fixes: and Cc: tags are expected.
 
-### Phase 3 — Git history
+**Step 1.3, body.** Record: On the DECENTA MATX03 (ALC897, SSID
+1e0b:1297):
+- Line In pin 0x1a has 3 boost steps.
+- ADC 0x08 has 0x3f gain steps and defaults to the maximum.
+- The stacked gain is about 60 dB. It overloads the analogue front end
+  and causes audible noise or clipping during Line In monitoring.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the table and lookup to `fa991481b8b22`, first
-present in v5.16. The neighboring ANV15-41 and AN17-41 entries came from
-`7186b81807b4a` and `22728415a9cc8`. Those commits date the mechanism
-and neighboring entries. The first kernel release on which an AN16-41
-user experienced the failure is unverified. |
-| 3.2 | There is no `Fixes:` target to investigate. The evidence
-identifies an omitted model match. |
-| 3.3 | Recent local file history includes the AN17-41 internal-
-microphone quirk and other model-specific additions. An upstream
-cleanup, `cf09d02dc0c49`, removed duplicate entries elsewhere in the
-table. The AN16-41 change works independently of it. |
-| 3.4 | The author search found this candidate as Detsyk’s only commit
-under `sound/soc/amd` in the inspected upstream history. `MAINTAINERS`
-identifies Vijendar Mukunda as AMD ASoC maintainer, Venkata Prasad
-Potturu as reviewer, and Mark Brown as an ASoC maintainer. |
-| 3.5 | The patch references only the existing DMI fields, table, and
-card. File-history searches and the local application and compilation
-checks found no missing prerequisite. |
+Failure mode: corrupted or noisy audio capture on one machine. No kernel
+versions are mentioned.
 
-### Phase 4 — Mailing list and hardware evidence
+**Step 1.4, hidden fix?** Record: This is an explicit hardware
+workaround (a quirk), not a disguised fix. It fixes a real audio defect
+on shipping hardware.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found one v1.
-The retrieved thread contains the submission and Mark Brown’s acceptance
-reply, with no objection, requested revision, or stable nomination.
-[Maintainer reply](https://lore.kernel.org/all/179422141209.3711751.4109
-815932235536585.b4-ty@b4/) |
-| 4.2 | `b4 dig -w` and the message headers confirm the patch went to
-Mukunda and Brown, with Potturu, Liam Girdwood, `linux-sound`, and
-`linux-kernel` copied. Brown’s reply confirms acceptance. The recipients
-supplied no separate review or test trailers. |
-| 4.3 | The author tested upstream machine-driver sources against Ubuntu
-`7.0.0-38-generic` headers with Ubuntu PCI/DMA drivers. Without the
-entry the card was absent. With it, the author recorded ten seconds
-through PipeWire and verified clear speech by listening. Suspend/resume
-and shutdown/startup also worked with the quirk in the installed Ubuntu
-driver. Those power-cycle tests did not cover the newly built module.
-[Hardware test details](https://lore.kernel.org/all/20261105151839.13524
--1-detsykvyacheslav@gmail.com/) |
-| 4.4 | The submission is a standalone patch. Brown’s reply identifies
-it as `[1/1]`, and the author/subject search found no companion ASoC
-patch. |
-| 4.5 | The stable-list model search returned Realtek headset-microphone
-context and release mail. I found no stable-specific nomination or
-objection concerning this ACP6x internal-microphone change. [Stable-list
-search](https://lore.kernel.org/stable/?q=AN16-41) |
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics
+**Step 2.1, inventory.** Record: One file,
+`sound/hda/codecs/realtek/alc662.c`, +24/-0 lines.
+- New function `alc897_fixup_limit_linein_boost()`
+- New enum value `ALC897_FIXUP_LIMIT_LINEIN_BOOST`
+- New entry in the `alc662_fixups[]` table
+- One `SND_PCI_QUIRK(0x1e0b, 0x1297, ...)` line
 
-| Step | Record: |
-|---|---|
-| 5.1 | No function is added or modified. `acp6x_probe()` is the sole
-consumer of the changed table. |
-| 5.2 | In PDM mode, `snd_acp6x_probe()` registers the `acp_yc_mach`
-platform device. The platform driver binds it and invokes
-`acp6x_probe()`. The lookup runs during device initialization. [PCI
-registration](/home/sasha/linux-cve/sound/soc/amd/yc/pci-acp6x.c:240) ·
-[Machine-driver binding](/home/sasha/linux-
-cve/sound/soc/amd/yc/acp6x-mach.c:998) |
-| 5.3 | `acp6x_probe()` checks the firmware properties, calls
-`dmi_first_match()`, retrieves the selected card, and passes it to
-`devm_snd_soc_register_card()`. A successfully evaluated `_WOV` of zero
-returns `-ENODEV` before the lookup. The quirk preserves that firmware
-decision. [Probe implementation](/home/sasha/linux-
-cve/sound/soc/amd/yc/acp6x-mach.c:940) |
-| 5.4 | The card has one capture-only `DMIC capture` link connecting the
-PDM DMA driver to `dmic-codec`. An ordinary recording application
-encounters the result of probe through the available capture device. The
-author’s PipeWire test verified that path on hardware. [Capture
-link](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:31) |
-| 5.5 | Both adjacent Nitro quirks use board vendor `RB`, a model-
-specific product string, and `&acp6x_card`. A before/after table check
-selected the new card for AN16-41, preserved both neighboring matches,
-and rejected the tested wrong-vendor and wrong-model controls. |
+Scope: a single-file, single-board quirk.
 
-### Phase 6 — Applicability to this checkout
+**Step 2.2, flow.** Record: Before the patch, the board used the default
+auto-parsed amp capabilities, so the full boost and ADC ranges were
+exposed. After it, at `HDA_FIXUP_ACT_PROBE` and only when the PCI SSID
+matches 1e0b:1297:
+- `snd_hda_override_amp_caps()` limits pin 0x1a input to 2 steps.
+- It limits ADC 0x08 input to 2 steps.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reports **v7.3.6**, commit `1a0388846138e`.
-The local driver has the card and DMI fallback but lacks the AN16-41
-entry. The inspected source file matches its `HEAD` blob. |
-| 6.2 | The upstream commit’s normal diff passes `git apply --check
---index` with a seven-line offset. The supplied 20-line-context
-rendering fails a strict check because it includes unrelated Lenovo
-entries absent locally. It passes with `-C3`. No code adjustment or
-Lenovo prerequisite is needed. |
-| 6.3 | The local AMD sound source and path-limited history searches
-found no equivalent match. The tree does have an AN16-41 Realtek quirk
-for a **headset** microphone. That entry does not register the ACP6x
-built-in microphone card. [Realtek quirk](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:7369) |
+Every other machine takes exactly the same path as before.
 
-### Phase 7 — Subsystem context
+**Step 2.3, mechanism.** Record: Category (h), a hardware workaround in
+a quirk table. It overrides amp capabilities to cap gain.
 
-| Step | Record: |
-|---|---|
-| 7.1 | AMD Yellow Carp ASoC machine driver. Criticality is
-**PERIPHERAL** by affected population. For the matching laptop, the lost
-function is built-in microphone capture. |
-| 7.2 | The last 20 local commits under `sound/soc/amd/yc` show active
-maintenance, including microphone quirks, a DMA close-path fix, and a
-resume fix. |
+**Step 2.4, quality.** Record: The change is simple and confined to one
+SSID. Three points are worth noting:
+- **Pin step size.** The pin override uses step size 0x2f, while the
+  hardware reports 0x27. The kernel's dB reporting computes
+  `(step+1)*0.25 dB` (`get_ctl_amp_tlv()`,
+  `sound/hda/common/codec.c:1566-1567`). ALSA will therefore report
+  about 12 dB for boost step 1, while the hardware actually applies
+  about 10 dB. This only affects the reported dB value.
+- **ADC override differs from v1.** v2 hard-codes ofs=0 and mute=0 on
+  ADC 0x08. v1 kept the original offset and mute bit and changed only
+  nsteps. Dropping the mute capability makes `parse_capvol_in_path()`
+  (`generic.c:3516`) look further along the path for a mute amp, so the
+  "Capture Switch" may move to another widget or disappear on this
+  board.
+- **Testing.** v1 carried a "Tested on the affected machine" paragraph;
+  v2 dropped it.
 
-### Phase 8 — Impact and risk
+All of these effects are limited to this one board.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is hardware- and configuration-specific.
-`CONFIG_SND_SOC_AMD_YC_MACH` depends on AMD ACP6x support and ACPI.
-[Kconfig](/home/sasha/linux-cve/sound/soc/amd/Kconfig:105) |
-| 8.2 | The failure occurs when the machine driver probes the affected
-laptop and reaches the DMI fallback without a selected card. It requires
-no recording-time race. A user with audio access encounters the missing
-capture device when trying to record. |
-| 8.3 | **MEDIUM** overall severity, with complete loss of the built-in
-microphone on the reported system. The hardware evidence establishes
-functional loss and recovery on one laptop. |
-| 8.4 | **High benefit for affected users, low regression risk.** The
-patch restores a demonstrated use case through an existing registration
-path. The residual scope concern is firmware variants sharing both DMI
-substrings. |
+## Phase 3: Git history
 
-### Phase 9 — Stable rules and decision
+**Step 3.1, blame.** Record: The surrounding code (the ALC897 fixups and
+the quirk table) is in v7.3. The file was created by aeeb85f26c3bb
+("ALSA: hda: Split Realtek HD-audio codec driver"). This is a missing
+quirk rather than a regression.
 
-**9.1 Record:** The evidence for backporting is the before/after
-hardware test, the missing local match, the established sibling quirks,
-and the successful local apply and object-build checks. The limits are
-the single reported laptop and lack of a recording test on this exact
-checkout. I found no conflicting local fix or technical dependency.
+**Step 3.2, Fixes: tag.** Record: N/A, because there is no Fixes: tag.
+The gain behaviour comes from the hardware itself.
 
-**9.2 Record:**
+**Step 3.3, file history.** Record: Upstream, the commit sits on top of
+2ce1d17dcbb38 (Beelink SER6), which is already in v7.3. That is why the
+enum and table context match. A later upstream commit, 81c4b0e354580
+(ASUS PRIME B650M-K pop noise), is independent. The commit is standalone
+and not part of a series.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Two-field match follows the
-sibling pattern. The author verified audible capture, and the patched
-local object compiled. |
-| Fixes a real user-visible bug | PASS | The microphone card was absent
-before the quirk on the tested laptop. |
-| Important issue | PASS | An entire built-in input device is unusable.
-The stable rules explicitly include hardware quirks. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) |
-| Small and contained | PASS | Seven added lines in one static table. |
-| No new feature or API | PASS | Selects an existing capture card
-without changing an interface. |
-| Applies to the local tree | PASS | The standard upstream diff passes
-the index check without edits. |
+**Step 3.4, author.** Record: wangdicheng (Kylin) is an occasional
+contributor of HDA quirks, not a maintainer. The patch went in through
+Takashi Iwai.
 
-**9.3 Record:** The applicable exception is a model-specific hardware
-quirk in an existing driver.
+**Step 3.5, dependencies.** Record: It uses only
+`snd_hda_override_amp_caps()` (declared in
+`sound/hda/common/hda_local.h:517` and already used in `alc662.c:47`)
+and the `AC_AMPCAP_*` macros. All of these exist locally, so it can
+apply standalone.
 
-**9.4 Record:** Backport the upstream commit as written to v7.3.6.
+## Phase 4: Mailing list
 
-### Verification
+**Step 4.1, discussion.** Record: `b4 dig -a` found two revisions:
+- v1 (2026-10-13) used a generic loop over the Line In and external Mic
+  pins plus all ADCs, and added a model string.
+- Takashi asked for hard-coded `snd_hda_override_amp_caps()` NIDs,
+  correct sorting, and no model string.
+- v2 (2026-10-15) did all of that. Takashi replied "Applied to for-next
+  branch."
 
-- **Phase 1.** Path-limited subject searches located `05998d64426a8` on
-  `origin/master`. `git show` verified the authorship, message, and
-  complete trailers.
-- **Phase 2.** `git show --numstat --patch`, `git diff --check`, and
-  inspection of the DMI implementation verified the seven-line change,
-  both substring predicates, and their combined matching semantics.
-- **Phase 3.** Line-range blame, path-limited file/function/author logs,
-  `git show`, `MAINTAINERS`, and `git merge-base --is-ancestor` verified
-  the driver history, sibling entries, maintainer roles, and presence of
-  the original driver in v5.16 and local `HEAD`.
-- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch ID
-  match, revision, recipients, and two-message thread. Direct web
-  fetches failed. The `b4` mbox supplied both original messages, and
-  `lei` retrieved the archive search results and stable-list context.
-- **Phase 5.** `git grep` and source inspection traced PCI registration,
-  platform probe, DMI matching, ASoC registration, and the capture-only
-  link. Five before/after DMI cases passed.
-- **Phase 6.** `git describe`, Makefile version fields, blob hashes,
-  ancestry and path-history checks, and both patch-context checks
-  established local applicability. I applied the patch to a temporary
-  copy and compiled `acp6x-mach.o` against the checkout’s prepared
-  x86-64 headers with `W=1`. The resulting object contains all three
-  Nitro strings. The tracked driver file remained clean.
-- **Phase 7.** The AMD ASoC `MAINTAINERS` entry and the last 20 YC
-  commits verified subsystem ownership and activity.
-- **Phase 8.** Kconfig, the YC Makefile, the probe branches, and the
-  author’s listening test support the population, trigger, and severity
-  assessment.
-- **Phase 9.** I checked the six criteria against the local stable
-  rules, upstream ancestry, hardware report, diff, and local apply/build
-  results. **Unverified:** the first affected AN16-41 release, behavior
-  across all firmware variants, and runtime recording on this exact
-  v7.3.6 checkout. The local test was an object build, not a hardware
-  boot.
+The applied version is the latest. There were no NAKs and no stable
+nomination. It went to for-next rather than for-linus, so the maintainer
+did not treat it as urgent.
+
+**Step 4.2, reviewers.** Record: Takashi Iwai (maintainer), Jaroslav
+Kysela, linux-sound and LKML were all on Cc.
+
+**Step 4.3, bug report.** Record: There is no external report. The
+author is apparently the vendor or distro engineer who hit it on the
+machine.
+
+**Step 4.4, series.** Record: Single patch.
+
+**Step 4.5, stable list.** Record: A lore search for "DECENTA" returns
+only the four linux-sound messages. There has been no stable discussion.
+
+## Phase 5: Code semantics
+
+**Step 5.1.** Record: `alc897_fixup_limit_linein_boost()` (new).
+
+**Step 5.2, callers.** Record: The HDA fixup machinery calls it at the
+PROBE action, and only when `alc662_fixup_tbl` matches SSID 1e0b:1297.
+
+**Step 5.3, callees.** Record: `snd_hda_override_amp_caps()`, which
+replaces the cached amp capabilities. The generic parser then builds the
+mixer controls from them.
+
+**Step 5.4, reachability.** Record: It runs on codec probe on that
+machine only. The user hits the bug whenever they monitor or record Line
+In with a strong source.
+
+**Step 5.5, similar patterns.** Record: There is a well-established
+family of "Limit mic boost" quirks, for example 786fb6b3f5139,
+253010acfc8ad, 186d4adbb4013 and 7740c6cedb259. The 7.3.y stable series
+regularly takes realtek audio-quality quirks, for example fad38a414337e
+("Fix hiss/crackle on Lenovo Xiaoxin 14 GT"), which is in v7.3..HEAD.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: `sound/hda/codecs/realtek/alc662.c` is present.
+The context lines match exactly: `alc897_fixup_lenovo_headset_mode` at
+line 190, `ALC897_FIXUP_BEELINK_SER6_AMP` at 328, and the quirk entries
+at 859-861. The board is affected in this tree.
+
+**Step 6.2.** Record: `git show 159294c01a0d7 | git apply --check`
+succeeds, so it applies cleanly.
+
+**Step 6.3.** Record: No commits touch `alc662.c` in v7.3..HEAD. There
+is no existing quirk for 1e0b:1297.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: ALSA HDA Realtek codec quirks. PERIPHERAL
+criticality: one board.
+
+**Step 7.2.** Record: Very active subsystem, with a constant flow of
+quirks into stable.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Only owners of the DECENTA MATX03 are affected.
+
+**Step 8.2.** Record: It triggers on every Line In capture or monitor
+session with a high-level source. Triggering it needs no privileges.
+
+**Step 8.3.** Record: Audible noise or clipping on audio input, which is
+functionally broken Line In. Severity is MEDIUM: no crash and no
+security impact.
+
+**Step 8.4.** Record:
+- Benefit: low to medium, but real for that hardware.
+- Risk: very low, because the code only runs on an SSID match. The worst
+  case is the capture-control or dB-reporting oddities on that same
+  board.
+- Overall: favourable.
+
+## Phase 9: Synthesis
+
+**Evidence for:**
+- It is a classic hardware quirk for one SSID.
+- It fixes a real, audible defect on shipping hardware.
+- It is 24 lines, has no dependencies and applies cleanly to v7.3.6.
+- The maintainer shaped and accepted it.
+- It matches the many boost-limit quirks that already go to stable.
+
+**Evidence against:**
+- The impact is cosmetic or quality-only.
+- The maintainer applied it to for-next rather than for-linus.
+- v2 drops the ADC mute capability and offset and has no stated test
+  result.
+- The pin step size override misreports dB.
+
+**Unresolved:** Without a codec dump I can't confirm whether removing
+the mute capability on ADC 0x08 loses the Capture Switch on this board.
+
+**Stable rules:**
+1. Obviously correct: PASS. It is trivially scoped. v1 was tested; v2
+   was not stated as tested.
+2. Real bug: PASS (Line In clipping on real hardware).
+3. Important: PASS under the quirk exception. On its own merits this is
+   a minor audio-quality defect.
+4. Small: PASS (+24 lines, one file).
+5. No new features or APIs: PASS. It is a quirk only.
+6. Applies to the local tree: PASS (clean).
+
+**Exception category:** Hardware quirk or workaround (an HDA codec quirk
+table entry plus its fixup).
+
+**Decision:** This is a standard, SSID-scoped Realtek quirk of the kind
+stable routinely takes. It fixes a real problem for the board's users
+and cannot affect any other system. Its rough edges, the mute-capability
+drop and the dB reporting, are confined to the same board the quirk is
+for.
+
+## Verification
+- [Phase 1] Read the upstream commit 159294c01a0d7 message. Tags are
+  only two SoBs and Link:. Found it with `git log origin/master --
+  alc662.c`.
+- [Phase 2] Diff: +24 lines in one file. Read `get_ctl_amp_tlv()`
+  (`codec.c:1555-1577`): dB step = (stepsize+1)*0.25 dB, which confirms
+  the 12 dB vs 10 dB mismatch. Read `parse_capvol_in_path()`
+  (`generic.c:3516-3550`), which confirms how capture mute is located.
+- [Phase 3] `git merge-base --is-ancestor 2ce1d17dcbb38 HEAD`: the
+  Beelink context commit is in this tree. `git log v7.3..HEAD --
+  alc662.c` shows no stable changes.
+- [Phase 3] `snd_hda_override_amp_caps` is declared at `hda_local.h:517`
+  and already used in `alc662.c:47`.
+- [Phase 4] `b4 dig -a` found v1 (2026-10-13) and v2 (2026-10-15). I
+  read both threads: Takashi's v1 review asked for hard-coded NIDs,
+  sorting and no model string. His v2 reply was "Applied to for-next
+  branch."
+- [Phase 4] Compared the v1 and v2 fixup bodies. v1 kept the ADC offset
+  and mute bit; v2 hard-codes ofs=0 and mute=0. v1 had a test statement;
+  v2 does not.
+- [Phase 4] `lei q 's:DECENTA'`: only the linux-sound postings. No
+  stable-list discussion.
+- [Phase 5] Precedent: 786fb6b3f5139, 253010acfc8ad and 186d4adbb4013
+  ("Limit ... boost") exist. fad38a414337e (a hiss/crackle quirk) went
+  into v7.3.y stable.
+- [Phase 6] `git describe HEAD` = v7.3.6. Context lines at
+  `alc662.c:190/328/859-861` match. `git apply --check` is clean.
+- UNVERIFIED: the board's real ADC 0x08 offset and mute capabilities,
+  and whether the Capture Switch survives the v2 override. There is no
+  codec dump available, so this does not drive the verdict.
+- UNVERIFIED: that v2 itself was tested on hardware. Only v1 states
+  testing.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/hda/codecs/realtek/alc662.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index baaf9d0a46a97..9fe154de2ec69 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -416,6 +416,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV15-41"),
- 		}
+diff --git a/sound/hda/codecs/realtek/alc662.c b/sound/hda/codecs/realtek/alc662.c
+index eff7c83b9c592..c1c7277b6754a 100644
+--- a/sound/hda/codecs/realtek/alc662.c
++++ b/sound/hda/codecs/realtek/alc662.c
+@@ -198,6 +198,24 @@ static void alc897_fixup_lenovo_headset_mode(struct hda_codec *codec,
+ 	}
+ }
+ 
++static void alc897_fixup_limit_linein_boost(struct hda_codec *codec,
++					    const struct hda_fixup *fix, int action)
++{
++	if (action != HDA_FIXUP_ACT_PROBE)
++		return;
++
++	snd_hda_override_amp_caps(codec, 0x1a, HDA_INPUT,
++				  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
++				  (0x01 << AC_AMPCAP_NUM_STEPS_SHIFT) |
++				  (0x2f << AC_AMPCAP_STEP_SIZE_SHIFT) |
++				  (0 << AC_AMPCAP_MUTE_SHIFT));
++	snd_hda_override_amp_caps(codec, 0x08, HDA_INPUT,
++				  (0x00 << AC_AMPCAP_OFFSET_SHIFT) |
++				  (0x01 << AC_AMPCAP_NUM_STEPS_SHIFT) |
++				  (0x02 << AC_AMPCAP_STEP_SIZE_SHIFT) |
++				  (0 << AC_AMPCAP_MUTE_SHIFT));
++}
++
+ static const struct coef_fw alc668_coefs[] = {
+ 	WRITE_COEF(0x01, 0xbebe), WRITE_COEF(0x02, 0xaaaa), WRITE_COEF(0x03,    0x0),
+ 	WRITE_COEF(0x04, 0x0180), WRITE_COEF(0x06,    0x0), WRITE_COEF(0x07, 0x0f80),
+@@ -326,6 +344,7 @@ enum {
+ 	ALC897_FIXUP_HEADSET_MIC_PIN3,
+ 	ALC662_FIXUP_CSL_GPIO,
+ 	ALC897_FIXUP_BEELINK_SER6_AMP,
++	ALC897_FIXUP_LIMIT_LINEIN_BOOST,
+ };
+ 
+ static const struct hda_fixup alc662_fixups[] = {
+@@ -787,6 +806,10 @@ static const struct hda_fixup alc662_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc_fixup_gpio4,
  	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN16-41"),
-+		}
++	[ALC897_FIXUP_LIMIT_LINEIN_BOOST] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc897_fixup_limit_linein_boost,
 +	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+ };
+ 
+ static const struct hda_quirk alc662_fixup_tbl[] = {
+@@ -857,6 +880,7 @@ static const struct hda_quirk alc662_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1b35, 0x1234, "CZC ET26", ALC662_FIXUP_CZC_ET26),
+ 	SND_PCI_QUIRK(0x1b35, 0x2206, "CZC P10T", ALC662_FIXUP_CZC_P10T),
+ 	SND_PCI_QUIRK(0x1c6c, 0x1239, "Compaq N14JP6-V2", ALC897_FIXUP_HP_HSMIC_VERB),
++	SND_PCI_QUIRK(0x1e0b, 0x1297, "DECENTA MATX03", ALC897_FIXUP_LIMIT_LINEIN_BOOST),
+ 	SND_PCI_QUIRK(0x1e63, 0x6d9a, "F+ FLAPTOP r", ALC897_FIXUP_HP_HSMIC_VERB),
+ 	SND_PCI_QUIRK(0x1f66, 0x0202, "Beelink SER6 Max 6900", ALC897_FIXUP_BEELINK_SER6_AMP),
+ 
 -- 
 2.53.0
 
