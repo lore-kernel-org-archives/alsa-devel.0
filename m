@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A25660C9818
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3609D6073B6A
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qyvvg7kM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoKDYoiK
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=pBUSv4w4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZVa2EDH
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id AB8A260230;
-	Mon, 21 Dec 2026 18:24:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz AB8A260230
+	by alsa0.perex.cz (Postfix) with ESMTPS id 406F160361;
+	Mon, 21 Dec 2026 18:24:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 406F160361
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873893;
-	bh=qtbPAJHcYrKcH6vQ0rxJOsu2AUvnC1Zr2L6CJUvNbBw=;
+	s=default; t=1797873907;
+	bh=v8IhPHccd8K2SYOlmLJNLAe95StoBqZ9CMVUqJm8jyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=qyvvg7kM92TsjPFSYpQinHC3vRm75394ipH1NbFv8hwkio5tcHmTk4LKZEtJP3ssR
-	 Rv1DypT+FFiWD976O3dL5RBqyJ6uNtUneXG9BIdS5YAVrVerJvTH7Z5nyQUKg7eveP
-	 pYeFsCcuQH5nq3uQn5nlLAYQ36VLKwtymTkYOF7w=
+	b=pBUSv4w4Q3YmQDK2F0Zb0hyOVgUhgIsN9Ma1L3erAkVoXQQFHXPmcwGflAG5n8ZAx
+	 GM+R7F6G4zeQAKSkV2ZVajaf6xkCBes8nOmltCtkMckosKI4VjRQuM0RV1oEq853+H
+	 uY3w4E57HoIdjqIjkr8XJIX1B84FM1NeNtHnw9mI=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DB9B5F80759; Mon, 21 Dec 2026 18:22:04 +0100 (CET)
+	id D7C29F807A6; Mon, 21 Dec 2026 18:22:09 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 7B848F80760;
-	Mon, 21 Dec 2026 18:22:04 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 4C799F89627;
+	Mon, 21 Dec 2026 18:22:09 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 765A1F806AF; Mon, 21 Dec 2026 18:21:58 +0100 (CET)
+	id 80C16F8065D; Mon, 21 Dec 2026 18:22:02 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,68 +38,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873714;
-	b=Ly6YfrD0RBwcse4WQN5DHyM+vFuflg6+0Ks2AeQbT6QAbPLKmRTrwO9mI/EGWxm12AzM
-	 SNrEmkV1RI1RFARhxlOXgomRmY0j7xDniBQUb0VI4LkmZwH2xOrsWCL8tZL+5BockMFM2
-	 cExMTGnFSZsO4IBuNNtxYYo9yh55K28onJriFs/hNYpROjZ/V2sAdO2cFeyDsLpCcCcGc
-	 58+6vKmgMJLtypo7KKzGqhTJ0friZE0Wj/b7gZlhFQe0LuVp8Nsz1Kbct4PIt8pFhrjkK
-	 6TamX+AgdnnL8FrVdiYmdb5PZ/mK9fgxERIsTRvGqrr4akOaSJidOAnfnXICbIucq6g==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873720;
+	b=MCBsHt4rO1Pc3ofzebQ1uN0BV97Bj0pEL6kEam1PyPQPmOKZseIc577mjSAIoryWEQyJ
+	 cIVyk74A9y5s7Y64VhMkbZFgla9tftgqvUD+rqp87fT03Ap5nlJ8VpR3n5scv7tUTSqdB
+	 wHYZwpWxO2yo3ROC9r9y54kfvGuNLgsj3d1RZyOW878gX1Qm+cZzxGpS1F3zkc4WzaCSB
+	 uS5n453CuEbOns4WTPC0KAqB2eX91vMElFDB/b/223c3ncssXllIi0DNDsXmR+C/1eSqM
+	 7Tt0Rb6ebx7IXLnwBH8ien7CN5AuH7t3iIvmBwGxy0Pn3VxRZAuiMKk9voZoBGlLt6Q==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873714;
+	c=relaxed/simple; t=1797873720;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=qtbPAJHcYrKcH6vQ0rxJOsu2AUvnC1Zr2L6CJUvNbBw=;
-	b=BlRBLdl9XKpNACWGJhGvvXup/GbrvZa4CPbOcq3DSjmYpf4iOTrU4jwR9snv9ZmgCJtc
-	 lVSpulmXRA1hc5liWOA/KJx+hEYTZVTisPJ6B857snuWzkv7AKHGRV/hvlY3bSabXIeZk
-	 B/11m36cjkZQSQM4Go6MNmeLTePbk11Wq+YHaRhypIYvE9yEr+Zl7Lb7Ha5cCWa3te57w
-	 Dbqn3BBJkBdC0zTxFHjmMQ6QGDTmkbke6WX/q+XPhHwLTmJBMnD0fphnaSuurLA2AIT7q
-	 twcPbOeYyRXXQA5eI29Sjtrgc8bv77cAtSsLoh5dKO/Ql7KnWUYeQpnARHtY+8ymuDQ==
+	bh=v8IhPHccd8K2SYOlmLJNLAe95StoBqZ9CMVUqJm8jyw=;
+	b=WJ6kaxC743JqhiwRmanUldls4S4oMsxjsqBQ7PBEhm3p1wF0zFeMnQe6fgXAGprp4WGQ
+	 +hdfk4e863w+ZHhHfBGUBvoWlfQuvO5xWSvPNUaLvZAWanHFV9gX4cVVlhrRdQkvOJdf5
+	 OMB2ibsv377W/qyR4hbMg40TzYoQTbhTad1BJNHo9LQqKSVka44YFMzhUgp3nd1BhSWuF
+	 DfZ1gzvorPzq2hvpBpPhvZcHCf7n902z18PVeZKPrjPlJbHqg+AsgFzIG0YvnD/4HDmpQ
+	 WRqdUSpXWSfYmsYeDHK81mg4coCa7UL5xtSOVr/J/rpwjnyIQhbr3sLq3L5X0QeYHWg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=SoKDYoiK;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=LZVa2EDH;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id BEC09F8072C
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:21:52 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BEC09F8072C
+	by alsa1.perex.cz (Postfix) with ESMTPS id 60A9DF80671
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:21:59 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 60A9DF80671
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=SoKDYoiK
+ header.s=k20260515 header.b=LZVa2EDH
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8698E4141B;
-	Mon, 21 Dec 2026 17:21:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E231F000DB;
-	Mon, 21 Dec 2026 17:21:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 35A4761F29;
+	Mon, 21 Dec 2026 17:21:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAB231F000E8;
+	Mon, 21 Dec 2026 17:21:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873711;
-	bh=bQVUKLFhMWRMQ4L994WdPOfrAXSPXEFpVNGNExW0jJk=;
+	s=k20260515; t=1797873717;
+	bh=56UAkGQFNLVCuZiA4Q4/5Mnl+8sI/rOv2jxDZWvcnac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SoKDYoiKqEkRXUtqA7VmmVMaTfkB94TXnzLMwgScbvCooWS6LeaQa6chPVs++LR3g
-	 A80Jzi2ic8U6OfJkNN0OLsJjFFetHchiIxTIArJCTkgFjcHZsd2bL8af6GVaN7I4qJ
-	 CaynFd2uDGgdYLXGbOdJzFUVtZP5je2HYAokBR+uCVrJ+8W0Nt1zYQaF7jOwql0EYm
-	 6OnCKhsz2cgCKbQlNqgxEyDXpxR/UKaSJUYZsrTViHpp2txlERZ68nwVrMwk6LHXJF
-	 1Ya35bGWN4THXLp2hZZ8ava8sXk96QiJhWUm0qWEiHUUQnsc/FlLWNedspfZSLvX3Z
-	 yDAW7Ic2QVvBw==
+	b=LZVa2EDH3A9z+ma8sH88lnSyVe4nrM6wXx0uqRm1Y+Ba1EPlxro/OPdRB67V8jTJU
+	 X2ys5zIbsq7DKrm9iAKu4Ko7BTrFAyZpE5oepArdgrvup8rW+xM+YDOkGijzcsCQji
+	 dIhLcWZ8XXoA5aRo8PqwoA4QSsXCWgg/o+pw4b/l170eRNO2fItjQBrLCDaLUavP6e
+	 YYqx4237fog/cqYpILV8+r0aysEYzQHVNpH2eVEDRiNsveYyb8ndveG2679bunNFRP
+	 nTpQNqJY++TuOv4jBXeBC5Js6Na0iZg/pvuXkPirZWcoSEg36zUw3g5dv2lWjnlkhq
+	 2v9dQzw7Trk/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
+	yung-chuan.liao@linux.intel.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5616: Move mclk acquisition
- to the i2c probe
-Date: Mon, 21 Dec 2026 11:53:14 -0500
-Message-ID: <20261221171316.1184659-279-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soundwire: bus_type: Use devres to free slave IDA
+Date: Mon, 21 Dec 2026 11:53:18 -0500
+Message-ID: <20261221171316.1184659-283-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +107,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 6WRYLIYJ2HIPQ72L3KU76OT5CD7E54XR
-X-Message-ID-Hash: 6WRYLIYJ2HIPQ72L3KU76OT5CD7E54XR
+Message-ID-Hash: Z3UCSBEAUJWUQXRTYLIHGSQA5FK2P6LW
+X-Message-ID-Hash: Z3UCSBEAUJWUQXRTYLIHGSQA5FK2P6LW
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6WRYLIYJ2HIPQ72L3KU76OT5CD7E54XR/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/Z3UCSBEAUJWUQXRTYLIHGSQA5FK2P6LW/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,333 +128,373 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Richard Fitzgerald <rf@opensource.cirrus.com>
 
-[ Upstream commit b5c9df40ca561ac61df68834c667400640a24f75 ]
+[ Upstream commit bb22b81339cb97d2eb7ec666bf03f985fe64d6cb ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the codec clock with devm_clk_get_optional(component->dev, ...) in the
-component probe therefore leaks a clk reference on every card
-bind/unbind cycle.
+Create a devres cleanup action to call ida_free(). This ensures that it
+is freed after anything that is cleaned up by devres and might have been
+using the allocated ID. It also avoids mixing devres and manual cleanup
+during sdw_bus_probe().
 
-Move the devm_clk_get_optional() to rt5616_i2c_probe() so the clk
-reference is tied to the physical device lifetime.
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-11-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20260831112939.126708-1-rf@opensource.cirrus.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b5c9df40ca56` to the checked-out v7.3.6 tree.** Each time an
-ASoC card binds while its RT5616 codec stays attached, the current
-driver acquires another managed clock handle. Card unbind leaves that
-handle on the I²C device’s resource list. The patch moves acquisition to
-the callback that owns the resource, applies without modification, and
-passed a driver-object build and a targeted callback test. RT5616
-hardware testing remains unverified.
+The slave ID is released while the SoundWire IRQ mapping that uses it as
+its hardware IRQ is still alive. On this v7.3.6 tree that ordering can
+hand the same virq to another slave and then dispose it. The patch
+closes that window and applies as written.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `ASoC: codecs: rt5616`. Action `Move`. The
-  stated intent is to acquire the optional master clock once per I²C
-  driver binding.
-- **1.2 Record:** The three trailers are `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, `Link:` to the submission below, and `Signed-
-  off-by: Mark Brown <broonie@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers. [Original submission](https://patch.msgid.link/2026092306130
-  5.4041197-11-chancel.liu@oss.nxp.com)
-- **1.3 Record:** The author describes a clock reference retained across
-  card unbind because `component->dev` is the codec’s I²C device. The
-  message identifies repeated binding as the trigger and gives no
-  affected version, crash trace, or observed audio failure.
-- **1.4 Record:** The subject describes a code move, but the body
-  explicitly identifies a resource leak. The local allocation and
-  teardown paths confirm it.
+**Step 1.1.** Record: [soundwire] [use] Move the per-slave IDA free onto
+a devres action so the ID outlives other devres cleanups that still need
+it.
 
-### Phase 2 — Diff
+**Step 1.2.** Record: The message as given has `Signed-off-by: Richard
+Fitzgerald`, `Reviewed-by: Charles Keepax`, `Link: https://patch.msgid.l
+ink/20260831112939.126708-1-rf@opensource.cirrus.com`, and `Signed-off-
+by: Vinod Koul`. No `Reported-by`, `Tested-by`, `Cc: stable`, or
+`Fixes:` line in that text. The original linux-sound submission (same
+Message-ID) does include `Fixes: aab12022b076f ("soundwire: bus: Add
+internal slave ID and use for IRQs")`. Charles Keepax replied with
+`Reviewed-by` the same day. Vinod Koul applied it as `bb22b81339cb`
+("Applied, thanks!"). No NAK.
 
-- **2.1 Record:** One file, `sound/soc/codecs/rt5616.c`, with five
-  insertions and five deletions across two probe callbacks. This is a
-  single-driver change.
-- **2.2 Record:** The first hunk removes the clock lookup and error
-  return from `rt5616_probe()`, which still stores the component
-  pointer. The second inserts the lookup and the same error check in
-  `rt5616_i2c_probe()`, after private data is installed and before
-  regmap setup or hardware access. [Component probe](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5616.c:1221) · [I²C probe](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5616.c:1336)
-- **2.3 Record:** This is a resource-lifetime bug. With a supplied
-  clock, each successful lookup allocates a clock consumer, takes a
-  clock-core reference, and registers a managed release. A later bind
-  overwrites `rt5616->mclk` while the earlier acquisition remains on the
-  device’s list. With the real managed-clock helper, even an absent
-  optional clock can leave a devres record containing `NULL`. [Clock
-  acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
-  lookup and release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22)
-- **2.4 Record:** The lookup uses the same device and clock name. Its
-  meaningful behavior change is timing: a provider error, including
-  `-EPROBE_DEFER`, now exits I²C probe before component registration. An
-  absent optional clock still succeeds. Clock enable and disable remain
-  in the bias callback. [Optional-clock semantics](/home/sasha/linux-
-  cve/include/linux/clk.h:1251) · [Bias handling](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5616.c:1178)
+**Step 1.3.** Record: The ID is freed too early relative to devres.
+Anything registered with devres that still uses the allocated ID can run
+after `ida_free()`. The stated failure mode is use of a freed ID during
+probe-error and driver-remove cleanup, not a new feature. No stack
+trace, reproducer, or version range is in the message. The author
+attributes it to mixing a manual `ida_free()` with devres in
+`sdw_bus_probe()` and `sdw_bus_remove()`.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is a hidden lifetime bug, not cosmetic
+cleanup. "Ensures that it is freed after…" and the original `Fixes:` tag
+both describe a resource released while still in use.
 
-- **3.1 Record:** `76d3204eaa93` introduced managed MCLK acquisition in
-  the codec probe, first released in v4.6. `01f8902fe451` carried it
-  into the component probe. Blame attributes the current optional-get
-  lines to `f76de61ad1eb`, first released in v6.9. That change preserved
-  the original lifetime mismatch. Both clock changes are ancestors of
-  local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target to follow. Blame, the
-  introducing diffs, and release ancestry establish provenance
-  independently.
-- **3.3 Record:** Recent local driver history includes `83a32d22b509`,
-  which propagates a resume cache-sync error, and `910714d4e79b`, which
-  changes I²C ID initializers. Neither changes clock ownership. The
-  submission belongs to a series of codec fixes.
-- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
-  history includes `4c51a83a4fe8` on machine-driver MCLK management, and
-  upstream history includes the corresponding RT5640 fix `e68e66353b8e`.
-  `MAINTAINERS` lists Oder Chiou for Realtek codecs and Mark Brown and
-  Liam Girdwood for ASoC. [Realtek maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:22991) · [ASoC maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** The candidate uses an existing private field, helper,
-  and I²C callback. The neighboring series patches modify other codecs.
-  The RT5616 change builds on this checkout independently.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists
+**Step 2.1.** Record: One file, `drivers/soundwire/bus_type.c`, about
++11/−5. New helper `sdw_slave_ida_free()`. `sdw_bus_probe()` and
+`sdw_bus_remove()` change. Single-file, surgical.
 
-- **4.1 Record:** `b4 dig` matched v2 patch 10/21 by patch ID. It found
-  v1 on September 21 and v2 on September 23, 2026. The v1 RT5616 diff
-  has the same patch ID as the commit. The cover letter credits Cezary
-  Rojewski with requesting the subject-prefix change. Mark Brown
-  confirmed upstream application. I found no RT5616-specific objection,
-  stable nomination, or newer revision in the retrieved discussion. [v1
-  patch](https://patch.msgid.link/20260921104640.1941554-11-
-  chancel.liu@oss.nxp.com) · [v2 cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Brown,
-  Girdwood, Chiou, Rojewski, `linux-sound`, and `linux-kernel`. Rojewski
-  reviewed neighboring codec patches. I found no individual review tag
-  for RT5616. [Submission](https://patch.msgid.link/20260923061305.40411
-  97-11-chancel.liu@oss.nxp.com)
-- **4.3 Record:** The author explicitly says the series came from code
-  inspection after observing the pattern during repeated WM8962 card
-  binding. The author did not hardware-test the individual codecs. I
-  found no RT5616-specific user report, affected-user count, or measured
-  memory loss. [Testing account in cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
-- **4.4 Record:** The 21-patch series addresses resources retained
-  across card unbind in several codecs. RT5616 needs no shared
-  infrastructure or sibling fix. [Series](https://lore.kernel.org/linux-
-  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
-- **4.5 Record:** Stable-list searches produced no matching discussion
-  in the retrieved subjects. Direct archive access and narrower queries
-  returned HTTP errors, so a separate stable discussion remains
-  unverified. This carries no weight in the verdict.
+**Step 2.2.** Record:
+- Probe, after `ida_alloc_max()` stores `slave->index`: a
+  `devm_add_action_or_reset()` action is registered before
+  `sdw_irq_create_mapping()`. On failure to register, the helper frees
+  the ID immediately and probe returns.
+- Probe failure after `drv->probe()`: the explicit `ida_free()` is
+  removed. The ID stays allocated until devres runs.
+- `sdw_bus_remove()`: the `ida_free()` after `drv->remove()` is removed.
+  Release moves to devres, which the driver core runs after
+  `bus->remove()`.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: Resource-lifetime / ID-reuse bug. `slave->index`
+is the hardware IRQ passed to `irq_create_mapping()`. Devres releases in
+LIFO order. Registering the IDA action before `sdw_irq_create_mapping()`
+means `irq_dispose_mapping()` runs first and `ida_free()` runs after.
+Today `ida_free()` runs inside probe-error and inside
+`sdw_bus_remove()`, both of which return before `devres_release_all()`.
 
-- **5.1 Record:** The two modified functions are `rt5616_probe()` and
-  `rt5616_i2c_probe()`. Both already exist locally.
-- **5.2 Record:** `snd_soc_bind_card()` probes link components through
-  `soc_probe_link_components()` → `soc_probe_component()` →
-  `snd_soc_component_probe()`, which dispatches to `rt5616_probe()`. The
-  I²C core separately dispatches to `rt5616_i2c_probe()` through the I²C
-  driver’s `.probe`. [ASoC dispatch](/home/sasha/linux-
-  cve/sound/soc/soc-core.c:1582) · [Component
-  callback](/home/sasha/linux-cve/sound/soc/soc-component.c:328) · [I²C
-  dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:592)
-- **5.3 Record:** RT5616 registers its component using `&i2c->dev`, and
-  `snd_soc_component_alloc()` stores that device in `component->dev`.
-  Card teardown clears `component->card`. RT5616 provides no component
-  `.remove` callback to put the clock. The I²C core releases the
-  client’s managed resources on driver removal or failed probe.
-  [Registration](/home/sasha/linux-cve/sound/soc/codecs/rt5616.c:1383) ·
-  [Device assignment](/home/sasha/linux-cve/sound/soc/soc-
-  component.c:32) · [Card teardown](/home/sasha/linux-cve/sound/soc/soc-
-  core.c:1425) · [I²C cleanup](/home/sasha/linux-
-  cve/drivers/i2c/i2c-core-base.c:598)
-- **5.4 Record:** The RK3036 Kylin board describes a `simple-audio-card`
-  linked to an RT5616 with a named `mclk`. Its machine driver registers
-  the card on a separate platform device. Driver bind and unbind are
-  reachable through owner-writable sysfs attributes, so an
-  administrative machine-driver rebind can exercise the path while the
-  codec stays attached. [Board wiring](/home/sasha/linux-
-  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [Machine
-  driver](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732) ·
-  [Bind permissions](/home/sasha/linux-cve/drivers/base/bus.c:251)
-- **5.5 Record:** Local `rt5640_probe()` has the same component-device
-  clock lookup. Its separate upstream fix confirms that the series
-  handled the two drivers independently. [RT5640
-  lookup](/home/sasha/linux-cve/sound/soc/codecs/rt5640.c:2671)
+**Step 2.4.** Record: The change matches the existing devres pattern
+already used for the IRQ mapping. `devm_add_action_or_reset()` calls the
+action immediately if registration fails, so a failed registration does
+not leak the ID and does not create the mapping yet. Both manual frees
+are deleted, so there is no double-free. No API or behavior change for a
+successful bind beyond freeing the ID a few calls later, still inside
+the same unbind or failed-probe path. Regression risk is low.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`; the Makefile independently reports 7.3.6. The affected
-  lookup is present at line 1226. [Local version](/home/sasha/linux-
-  cve/Makefile:2) · [Local lookup](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5616.c:1226)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The second
-  hunk had an 11-line offset and required no edit. I applied the exact
-  diff to a temporary copy and built `sound/soc/codecs/rt5616.o` with
-  RT5616, ASoC, I²C, and the common clock framework enabled.
-- **6.3 Record:** Comparison with the candidate’s parent showed local
-  differences in resume handling and DAI format declarations. Neither
-  changes either probe’s clock handling. Path-limited history and the
-  current code show no equivalent repair.
+**Step 3.1.** Record: `git blame` on the current `ida_free()` sites
+points at `aab12022b076f` (Charles Keepax, 2025-04-29, merged
+2025-05-14), "soundwire: bus: Add internal slave ID and use for IRQs".
+That commit added `slave->index`, the IDA allocation, and the manual
+frees, and switched IRQ mapping from `dev_num` to this ID because
+`dev_num` is not valid early enough. The probe-failure window got worse
+in `ee1811eacdbba` (Richard Fitzgerald, 2026-08-10, merged 2026-08-14),
+which calls `sdw_irq_create_mapping()` before `drv->probe()`. Before
+that, a failed probe freed the ID with no mapping created yet.
 
-### Phase 7 — Subsystem
+**Step 3.2.** Record: No `Fixes:` tag in the commit text under review.
+The original submission names `aab12022b076f`, which is an ancestor of
+HEAD. The IRQ dispose was moved into devres earlier by `a5fef9baa87f8`
+(2024-12-23) for the same reason: remove-time cleanup ran before devres
+and could clear a mapping still in use. No intermediate commit in this
+file replaces the manual `ida_free()`.
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification. The
-  patch changes only the Realtek RT5616 ASoC codec driver, behind
-  `CONFIG_SND_SOC_RT5616`, which depends on I²C.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1854)
-- **7.2 Record:** The local codec subsystem is active. Its last 20
-  commits include clock, power, and unbind fixes across several drivers.
-  The RT5616 acquisition itself is long-standing, as established by
-  blame and release ancestry.
+**Step 3.3.** Record: Recent history of `drivers/soundwire/bus_type.c`
+includes `ee1811eacdbba` (IRQ map before probe), `12d4fd9a65717` (off-
+by-one in ID allocation), and `866160a51f558` (bus probe/remove method
+types). This patch is a single standalone patch, not "patch X/Y". It
+depends on `slave->index`, `slave_ida`, and
+`devm_add_action_or_reset()`, all present here. It does not depend on a
+later refactor.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Richard Fitzgerald is a regular SoundWire / Cirrus
+contributor (IRQ mapping, stream locking, pm_runtime). Charles Keepax,
+who added the ID and the IRQ devres conversion, reviewed it. Vinod Koul,
+the SoundWire maintainer, applied it.
 
-- **8.1 Record:** Affected users are owners of RT5616-equipped systems
-  whose sound card rebinds while the codec driver remains attached. The
-  Kylin and NanoPC T6 device trees both describe the relevant hardware
-  and clock. [Kylin](/home/sasha/linux-
-  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [NanoPC
-  T6](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtsi:561)
-- **8.2 Record:** Each fresh component probe can add another
-  acquisition. Ordinary audio playback does not call that probe. The
-  verified manual trigger requires write access to the driver’s bind
-  controls. Deployment frequency and an unprivileged trigger remain
-  unverified.
-- **8.3 Record:** **MEDIUM severity.** Retained resources grow with
-  successive binds and are reclaimed at codec-driver detach. The code
-  establishes the leak; the available evidence establishes no crash,
-  data loss, or playback failure.
-- **8.4 Record:** **Moderate, targeted benefit and low regression
-  risk.** The fix stops cumulative retention using the same device,
-  clock name, and error handling. Earlier provider lookup is the
-  material change. A userspace harness exercised the patched probe
-  bodies with mocked hardware and provider calls. Present, absent,
-  deferred, and hard-error cases passed. The successful cases made one
-  lookup across three component probes and released the managed state at
-  simulated device teardown.
+**Step 3.5.** Record: No prerequisite series.
+`devm_add_action_or_reset()` is in `include/linux/device/devres.h` in
+this tree. The patch context blob `d61a97c5b41ef` is exactly
+`HEAD:drivers/soundwire/bus_type.c`. It can be applied by itself.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-- **9.1 Record:** Evidence for backporting includes a demonstrable
-  lifetime mismatch, real board wiring, a clean standalone application,
-  and passing build and callback checks. The limitations are the driver-
-  specific rebind trigger, earlier error timing, and lack of RT5616
-  hardware testing. Field frequency and measured impact remain unknown.
-- **9.2 Record:** The six requested checks give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 4.1.** Record: https://lore.kernel.org/linux-
+sound/20260831112939.126708-1-rf@opensource.cirrus.com/ — one revision
+only. Review was a straight `Reviewed-by` from Charles Keepax
+(2026-08-31). Vinod Koul applied it on 2026-09-01 as `bb22b81339cb`. No
+NAK, no requested changes, no stable nomination in the thread.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Device ownership and release
-order verified. Patched driver compiled and callback tests passed.
-Hardware coverage remains unverified. |
-| Fixes a real bug | PASS | A card rebind acquires a new handle while
-the previous acquisition remains attached to the I²C device. |
-| Important issue | PASS | Repeatable cumulative kernel resource
-retention on supported hardware. |
-| Small and contained | PASS | Five lines moved within one driver. |
-| No new feature or API | PASS | Existing clock helper, field,
-callbacks, and clock name. |
-| Applies to this tree | PASS | Exact diff passed the applicability
-check and compiled against v7.3.6. |
+**Step 4.2.** Record: To: Vinod Koul. Cc: linux-sound, linux-kernel,
+patches@opensource.cirrus.com. The subsystem maintainer applied it; the
+author of the ID/IRQ code reviewed it.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-leak fix.
-- **9.4 Record:** The verified leak and low-risk, independently
-  applicable fix justify backporting to this checkout.
+**Step 4.3.** Record: No separate bug report, syzbot, or Bugzilla link.
+The bug is described by the author and tied to `aab12022b076f`.
 
-### Verification
+**Step 4.4.** Record: Not a multi-patch series. The Message-ID suffix
+`-1` is the usual single-patch numbering.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked project-memory discovery; the matching project has no
-`memory/` directory. Read the upstream commit with `git show` and
-matched its subject, full message, and trailers to the submission. |
-| 2 | Inspected both diff hunks, blob IDs, diffstat, and whitespace
-check. Read the clock getter, managed cleanup, optional-clock semantics,
-and bias callback. |
-| 3 | Ran line-limited blame on both probes, inspected the three
-historical diffs, checked release and `HEAD` ancestry, and searched
-path-limited file and author histories. Cross-checked contributor roles
-against `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved v2 thread,
-checked the v1 patch ID, and searched stable-list results. Direct web
-fetches failed, some lore requests returned 503, and an initial
-uninitialized `b4` library query was rerun successfully. The core
-submission, cover letter, and maintainer reply were recovered. |
-| 5 | Semcode was unavailable. Traced the callbacks and registration,
-allocation, teardown, and sysfs paths in local source. Checked the
-sibling codec and board descriptions. |
-| 6 | Checked `HEAD`, Makefile version, recent driver history,
-candidate-parent differences, and exact patch application. Built the
-patched object in a temporary tree and verified that it references
-`devm_clk_get_optional`. The checkout has no tracked changes. |
-| 7 | Checked driver Kconfig and Makefile selection, subsystem
-ownership, and the 20 most recent local codec changes. |
-| 8 | Checked board clock declarations, bind permissions, reference
-acquisition and release, and probe error handling. Ran all four
-callback-harness cases. No RT5616 device was available for a hardware
-run. |
-| 9 | Compared the verified scope, behavior, applicability, and test
-coverage with the checked-out stable rules. The decision does not depend
-on selection markers, an inferred crash, or a presumed user report. |
+**Step 4.5.** Record:
+`https://lore.kernel.org/stable/?q=sdw_slave_ida_free` returned 404. No
+stable-list discussion was retrieved.
+
+## Phase 5: Code paths
+
+**Step 5.1.** Record: `sdw_slave_ida_free()` (new), `sdw_bus_probe()`,
+`sdw_bus_remove()`.
+
+**Step 5.2.** Record: Both bus callbacks are static and installed on
+`sdw_bus_type`. The driver core calls them from `call_driver_probe()` /
+`really_probe()` and from `device_remove()` inside
+`__device_release_driver()`. Slaves are registered in
+`drivers/soundwire/slave.c` (`slave->dev.bus = &sdw_bus_type`). Bind
+happens at enumeration and from driver attach; unbind happens on remove,
+module unload, and the probe-failure path. The device lock is per slave,
+not per bus, so two slaves on one bus can probe and unbind at the same
+time.
+
+**Step 5.3.** Record: Probe allocates with
+`ida_alloc_max(&slave->bus->slave_ida, SDW_FW_MAX_DEVICES - 1)`
+(`SDW_FW_MAX_DEVICES` is 16), then `sdw_irq_create_mapping()`, which
+does `irq_create_mapping(slave->bus->domain, slave->index)` and
+registers `sdw_irq_dispose_mapping()` via devres. That callback only
+calls `irq_dispose_mapping(slave->irq)`. The only reader of
+`slave->index` in the tree is that mapping call.
+
+**Step 5.4.** Record: Reachable from normal SoundWire slave probe and
+from unbind. `irq_create_mapping_affinity()` (`kernel/irq/irqdomain.c`)
+returns an existing virq when the hwirq is already mapped.
+`irq_dispose_mapping()` then disassociates that virq and frees the
+descriptor. If slave A frees index N while its mapping still exists,
+slave B can be given N, receive A's virq, and then lose it when A's
+devres disposes the mapping. That is a live IRQ descriptor freed while
+another slave still stores it in `slave->irq`.
+
+**Step 5.5.** Record: The same ordering bug was already fixed for the
+mapping itself in `a5fef9baa87f8`. This patch is the matching fix for
+the ID that mapping is keyed by. No other `ida_free()` of `slave_ida`
+exists.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: HEAD is `v7.3.6`
+(`VERSION`/`PATCHLEVEL`/`SUBLEVEL` = 7.3.6, commit `1a0388846138e`). The
+buggy manual `ida_free()` calls are in `sdw_bus_probe()` and
+`sdw_bus_remove()`. Introducing commit `aab12022b076f` and the earlier-
+mapping commit `ee1811eacdbba` are both ancestors. The fix
+`bb22b81339cb` is not.
+
+**Step 6.2.** Record: Clean apply. The patch's preimage index
+`d61a97c5b41ef` is the blob of `drivers/soundwire/bus_type.c` at HEAD.
+No context drift.
+
+**Step 6.3.** Record: `git log` on this file shows no other fix that
+moves this `ida_free()` to devres. The off-by-one ID fix `12d4fd9a65717`
+is a different bug and is already present.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: SoundWire bus core
+(`drivers/soundwire/bus_type.c`). Criticality: IMPORTANT. It is the
+bind/unbind path for every SoundWire peripheral (laptop audio codecs and
+amps such as CS42L43, CS35L56, SDCA), not a core kernel path and not a
+staging driver.
+
+**Step 7.2.** Record: Actively maintained. IRQ and ID handling changed
+through 2025 and again in August 2026, all of which are in this tree.
+The bug is in that current code, not in code that was added after 7.3.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Users of SoundWire with `CONFIG_IRQ_DOMAIN` (the
+configuration that actually creates the domain; the stubs in `irq.h` are
+empty otherwise). A bus can have several slaves. Affected population is
+platform-specific but this is standard audio silicon on current laptops,
+not a one-off board file.
+
+**Step 8.2.** Record: Trigger is probe failure (including probe
+deferral, which is normal for these codecs) or driver remove/unbind,
+overlapping another slave's probe on the same bus. An unprivileged user
+can hit unbind only if they can write driver sysfs; boot-time probe and
+module unload are the common paths. The window is the gap between
+`ida_free()` and `devres_release_all()` in `really_probe()` /
+`__device_release_driver()`. It is short, but it does not hold the other
+slave's device lock, and `ida_alloc_max()` plus `irq_create_mapping()`
+do not need the departing device's lock.
+
+**Step 8.3.** Record: Failure mode is an IRQ mapping aliased across
+slaves and then disposed. `irq_dispose_mapping()` frees that descriptor.
+Severity: HIGH (IRQ use-after-free or a disposed irq used by the
+surviving slave). Not a speculative leak; the domain lookup behavior is
+in this tree.
+
+**Step 8.4.** Record: Benefit is high for SoundWire systems: it prevents
+disposing another device's IRQ. Risk is low: one file, the usual devres
+action, release order matches the registration order, and the ID is
+still freed before unbind returns. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** Record:
+- For: real lifetime bug; ID is the hwirq; `irq_create_mapping()` reuses
+  a live mapping; dispose frees the descriptor; same class of bug as
+  `a5fef9baa87f8`; author marked `Fixes:`; reviewer wrote the ID and IRQ
+  code; maintainer applied it; tiny; preimage matches this tree exactly;
+  prerequisites are already here; the fix itself is not.
+- Against: no public crash report or syzbot; the dangerous window is a
+  race, not a single-threaded always-on failure; without
+  `CONFIG_IRQ_DOMAIN` the mapping is a no-op and the patch only changes
+  when the ID is freed. That configuration still behaves correctly.
+- Unresolved: the applied commit `bb22b81339cb` is not in this checkout,
+  so its final message body was not shown with `git show`. The
+  submission text and Vinod's apply reply were.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Standard
+   `devm_add_action_or_reset()` use, reviewed and applied. No runtime
+   test report beyond maintainer apply.
+2. Fixes a real bug that affects users? PASS. ID freed while the IRQ
+   domain entry keyed by that ID is still registered.
+3. Important issue? PASS. Wrong-IRQ / freed irq descriptor, severity
+   HIGH.
+4. Small and contained? PASS. One file, about 16 lines.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. Blob hash matches the patch index.
+
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bugfix.
+
+**Step 9.4.** This should be backported to 7.3.6. The manual free runs
+before devres, the IRQ mapping is still installed, and another slave can
+legally be given that same hwirq. The fix frees the ID only after that
+mapping is gone, and the patch drops onto the file that is checked out
+here.
+
+Verification:
+- [Phase 1] Parsed the given tags: Reviewed-by Charles Keepax, Link
+  msgid, SOB Fitzgerald and Vinod Koul. No syzbot, no Cc stable in that
+  text.
+- [Phase 1] Fetched `https://lore.kernel.org/linux-
+  sound/20260831112939.126708-1-rf@opensource.cirrus.com/t.mbox.gz`:
+  original mail has `Fixes: aab12022b076f`; Keepax Reviewed-by; Vinod
+  applied as `bb22b81339cb`.
+- [Phase 2] Diff compared to `drivers/soundwire/bus_type.c`: current
+  code still has both `ida_free()` calls (lines 113 and 174) and no
+  `sdw_slave_ida_free()`.
+- [Phase 2] `include/linux/device/devres.h`:
+  `__devm_add_action_or_reset()` invokes the action immediately when
+  registration fails.
+- [Phase 3] `git blame` on the free sites: `aab12022b076f`. IRQ-before-
+  probe move: `ee1811eacdbba`. Prior devres IRQ fix: `a5fef9baa87f8`.
+- [Phase 3] `git merge-base --is-ancestor`: `aab12022b076f`,
+  `ee1811eacdbba`, and `a5fef9baa87f8` are in HEAD; `bb22b81339cb` is
+  not.
+- [Phase 4] Thread has a single revision. No NAK. Stable-list URL
+  returned 404; no stable discussion read.
+- [Phase 5] `irq.c`: `irq_create_mapping(domain, slave->index)`; dispose
+  callback uses `slave->irq` only. `kernel/irq/irqdomain.c` lines
+  838–842 return an existing mapping; `irq_dispose_mapping()` frees the
+  descriptor.
+- [Phase 5] `drivers/base/dd.c`: `device_remove()` then
+  `device_unbind_cleanup()` → `devres_release_all()`. Probe failure
+  takes the same cleanup via `really_probe()`. Device lock is per
+  device.
+- [Phase 5] Tree-wide search: `slave->index` is only assigned in
+  `bus_type.c` and read in `irq.c`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `git rev-parse
+  HEAD:drivers/soundwire/bus_type.c` =
+  `d61a97c5b41ef713a0f40b9c4ae9fdbf656d5d82`, matching the patch index.
+- [Phase 8] `SDW_FW_MAX_DEVICES` is 16
+  (`include/linux/soundwire/sdw.h`). IRQ domain is created in
+  `sdw_bus_master_add()` only when `CONFIG_IRQ_DOMAIN` is built in.
+- UNVERIFIED: Could not `git show bb22b81339cb` in this checkout, so the
+  exact applied commit body (whether `Fixes:` survived) was not read
+  from git. The submission and the apply reply were.
 
 **YES**
 
- sound/soc/codecs/rt5616.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/soundwire/bus_type.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/sound/soc/codecs/rt5616.c b/sound/soc/codecs/rt5616.c
-index 73a3d1d008f41..6242deed25c6f 100644
---- a/sound/soc/codecs/rt5616.c
-+++ b/sound/soc/codecs/rt5616.c
-@@ -1222,11 +1222,6 @@ static int rt5616_probe(struct snd_soc_component *component)
- {
- 	struct rt5616_priv *rt5616 = snd_soc_component_get_drvdata(component);
- 
--	/* Check if MCLK provided */
--	rt5616->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(rt5616->mclk))
--		return PTR_ERR(rt5616->mclk);
--
- 	rt5616->component = component;
- 
+diff --git a/drivers/soundwire/bus_type.c b/drivers/soundwire/bus_type.c
+index d61a97c5b41ef..fea15107cd9b9 100644
+--- a/drivers/soundwire/bus_type.c
++++ b/drivers/soundwire/bus_type.c
+@@ -71,6 +71,13 @@ int sdw_slave_uevent(const struct device *dev, struct kobj_uevent_env *env)
  	return 0;
-@@ -1346,6 +1341,11 @@ static int rt5616_i2c_probe(struct i2c_client *i2c)
+ }
  
- 	i2c_set_clientdata(i2c, rt5616);
- 
-+	/* Check if MCLK provided */
-+	rt5616->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
-+	if (IS_ERR(rt5616->mclk))
-+		return PTR_ERR(rt5616->mclk);
++static void sdw_slave_ida_free(void *data)
++{
++	struct sdw_slave *slave = data;
 +
- 	rt5616->regmap = devm_regmap_init_i2c(i2c, &rt5616_regmap);
- 	if (IS_ERR(rt5616->regmap)) {
- 		ret = PTR_ERR(rt5616->regmap);
++	ida_free(&slave->bus->slave_ida, slave->index);
++}
++
+ static int sdw_bus_probe(struct device *dev)
+ {
+ 	struct sdw_slave *slave = dev_to_sdw_dev(dev);
+@@ -104,15 +111,16 @@ static int sdw_bus_probe(struct device *dev)
+ 		return ret;
+ 	}
+ 	slave->index = ret;
++	ret = devm_add_action_or_reset(dev, sdw_slave_ida_free, slave);
++	if (ret)
++		return ret;
+ 
+ 	/* Create IRQ mapping now so the driver can get it in probe() */
+ 	sdw_irq_create_mapping(slave);
+ 
+ 	ret = drv->probe(slave, id);
+-	if (ret) {
+-		ida_free(&slave->bus->slave_ida, slave->index);
++	if (ret)
+ 		return ret;
+-	}
+ 
+ 	mutex_lock(&slave->sdw_dev_lock);
+ 
+@@ -170,8 +178,6 @@ static void sdw_bus_remove(struct device *dev)
+ 
+ 	if (drv->remove)
+ 		drv->remove(slave);
+-
+-	ida_free(&slave->bus->slave_ida, slave->index);
+ }
+ 
+ static void sdw_bus_shutdown(struct device *dev)
 -- 
 2.53.0
 
