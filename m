@@ -2,93 +2,92 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F22F608A8C8
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C45608B3F0
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=mvBl6hkD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xrjshbc/
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CXVinHoW;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC3dllLV
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id A41DE6037B;
-	Mon, 21 Dec 2026 18:25:34 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A41DE6037B
+	by alsa0.perex.cz (Postfix) with ESMTPS id 534B160301;
+	Mon, 21 Dec 2026 18:25:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 534B160301
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873944;
-	bh=fnmZ2+0f389e1jGEUfGTJVzXDMpikqg2ZwJAl6TOH+U=;
+	s=default; t=1797873955;
+	bh=LTGW8KcBocYX5Hq8zsXlNw1cxMicuGr76YRGtpQg+oY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=mvBl6hkD91gkPbGCcn9jTNYe3zxzwktW47Vt4/uqQu0N+nhGfUBvVmYtttQuP7OjZ
-	 SVPmWzSu9pO1/GPdviKnHwOVZDn+Pc+Z/cR73zz/hytu9KSn/9ivyNCjdvMwmlzLH9
-	 Wb7SuQz6ZO5//2BGl1xKku9gEFO0w4t1K8KE4AfY=
+	b=CXVinHoWClSRRW0jR4KQMKsGrYgoQbCuFb67TKHr/YpiqvHRmJSaNs8GEUTzlUA9T
+	 n50/nNrJmTJBpK/UIDom9JSuiotxex3kFMjbyqwzYqDxO+ucWF5NWWGx9p+f6CH5Si
+	 7DBrPVOQaDfh9wr5MpqvPwIDLzDPsi+OZbYh1Krg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 6570CF808C5; Mon, 21 Dec 2026 18:22:38 +0100 (CET)
+	id 66187F806B7; Mon, 21 Dec 2026 18:22:51 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2F29BF808F9;
-	Mon, 21 Dec 2026 18:22:38 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 1AAF2F8062D;
+	Mon, 21 Dec 2026 18:22:51 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A795CF8074E; Mon, 21 Dec 2026 18:22:33 +0100 (CET)
+	id BE32AF80C06; Mon, 21 Dec 2026 18:22:44 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873749;
-	b=KLJdOZoWef0cwjTrk488W80CceXDJmyBSfRph13MREXGBTiYHoZ7sojC+TPSQ6ZWNMDx
-	 7lD2fqSx3dkbnNQQzqCSZvzgVc6MrLHk5jaLaE4kvWFgfld4+zTq7NUlv25XBVqTZdD2J
-	 pQWOGaRgkILFZeZWso3z7ke649PetXaFyJKyxFSY+XLvSEwOJ5Sq9xozTXq8AvY65dcGZ
-	 LXQu5+fXPLTe+b0yKJNQmBKoXeTPjK6SerjdvnHNLPQIDOwxzkiRa38wLnvQhmKENERao
-	 shIIhhd8relJC8x/quHJ5HoLlH+xMQaPBmatHZUV1HN36ssFdG5ldCHHwaBKnlz+otA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873762;
+	b=hilxq2AJqavit8N3pAG9pfzQuOh7xBTnaCpWg0pN9Mym/f8+q3qkTQqFPlQbW6GBZMKZ
+	 NGuXMr1GEjuW6o/KcUZcXF2iLhC8prxPKmwDsf8hysLPGPYgZp9Ecph8W5AnYkHsrKkzF
+	 N0QL+TW1xU0PXoBIhYAbh+FmTwik4SzYzpalZ/MmPMSrQ0jL8gem4ggh3Gog+Ng9c1FdN
+	 Y0BtkY9+V+WN9atsV5nXPBnwHMdWl58j4oI0BbJ3UHY0iZ4V3AiYBoMWOmqK9WxmAEAvx
+	 1HKdAlEwEw/9s18oOA3tUfQXHM83vf+OuJuNlRK3u+O7TfE8+ywLPFLx/GGyu468aWQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873749;
+	c=relaxed/simple; t=1797873762;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=fnmZ2+0f389e1jGEUfGTJVzXDMpikqg2ZwJAl6TOH+U=;
-	b=kjlDkAjExZGLy7e1sCz2d5+YgrltS2XnxSeHh+7k7rxImyiRxhYa5JmZ5lsfGCu4UMpG
-	 yiOB0Z+ghH+obpUWPiiWIkUsCoxSMw8s8J4CUIAJ6R/NOWzUfbTWBwpsH9+XpD6Hb6ehG
-	 K8qOXyWzrB1k9HnjnDDKKLIJqeGg9JetM7S9OkyFbLHxB/YFaNdxLnLPAX/vDtICDFl7m
-	 FzdZZWzbxxKgHdk6kzffdzwoNC8ehLjJT/r5KxKIVln+uCZE8QSzqjcBMeq9V55FCujwh
-	 7wPWDd3AWMmwzBI9+vJAhilUsKOi2jzAio+03mZeysgxhi9WFlfBNwH3xSgtOl0MBmA==
+	bh=LTGW8KcBocYX5Hq8zsXlNw1cxMicuGr76YRGtpQg+oY=;
+	b=ibFsMMUBdp4EVWVTvLpJeH7EXdz+OMl0knViC2sI559h9zst6685IQo6dyYvn/e2+YN9
+	 kpe/3OInkp2BOAwnQTKah8SL9C9VrUnQzfkS5wegL6hVnCAEhrVghJcaYLG8Qs22sFB4L
+	 L2SZm7czmmnYLVtOiWEZa8dLLbK36K3rZiwM6EH9fIJJdvW3MxtJJ+/gim8yrjklXKTxr
+	 iu1Wbq9x9zc05HoXF0OiCS5Tkqet/TpO3yRt5RF909jkH01nSILsvf5m2JCilsXOJbj2E
+	 U5duHGPeziBLc8CJ3y/oPwtMEOqZakXdHtAJnG0uq/ujVMeAQzPfaexl/OJ0b5Ehh3Q==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="Xrjshbc/";
+ header.s=k20260515 header.b=SC3dllLV;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id A8DE6F806B1
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:22:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A8DE6F806B1
+	by alsa1.perex.cz (Postfix) with ESMTPS id 79868F806B7
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:22:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 79868F806B7
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Xrjshbc/
+ header.s=k20260515 header.b=SC3dllLV
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BBF0662319;
-	Mon, 21 Dec 2026 17:22:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53CCD1F000D9;
-	Mon, 21 Dec 2026 17:22:26 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 84F1862368;
+	Mon, 21 Dec 2026 17:22:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD6C1F000D9;
+	Mon, 21 Dec 2026 17:22:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873747;
-	bh=skkHbTOX1HX9dtQSQdos3fdnI6dx7qBvFYmbaYEiC/0=;
+	s=k20260515; t=1797873760;
+	bh=UdslqIJ1OJZEadmT0fPjEwuy1qcQTvoAi6LZS9UxBkY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xrjshbc/AwO88aWHgYvmGtk8lrDNbFTpD0mmZdCoPrABoft3yUg8sqRzoGDK8dZSd
-	 JGpLe7fRzt2L+1Vr36H4+7fSRPaLyY4N5i57vIKqE6+4IUKhfYtMLc1nUQC54Nhf/L
-	 /4tYVFWa7px9WH/PpKdIh67IcZOU+BdijiT5j1t2QI2rBD3m8e5iESs/HOEP9TtPXI
-	 FOXYK3IC45VLD7P4Kue8ijBLgo2bUaaaHSKxBpv6clsqbFI5d/o5iywC3SwuYa3EqQ
-	 POSh7988GYnEhXpPK3AcAUkipgEC98mUUCpGWyvdLBeeX4qeNdmNMAvIlqx8j0uCml
-	 W9MpI/liQepgw==
+	b=SC3dllLV10680W85ttqNo+n0upGTYX25j569XGe+jhnY0JB4AmvDpnZzOnLWvxGsD
+	 jY2kT3IvKB0KXtpk1Q7dVYuWdam+BEyPbYBmCO4/cApw8puQfL9LEu7ycRWTrDWjpn
+	 xfKh7+O45rqB4UK1pYtxuMUeXXpfgTDswIPsRNcz0QJkvQiMhmR0tT3GZH5GJKJjzC
+	 FpibR3wExxxmbNv1VsYePjRl3OYA4BU857DDLlDeJhWrhRurIEdkkiaUxpuTU7pMdm
+	 EYnyeOpKfRoNIRGjQ0QABG7MuCJr3H8nXXE8XZIHrfjRvkYWnuUcWtrHEfdUVWYbIF
+	 LuXBUW9i6TLTA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
+Cc: Zhang Yi <zhangyi@everest-semi.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	lgirdwood@gmail.com,
@@ -96,10 +95,9 @@ Cc: Chancel Liu <chancel.liu@nxp.com>,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: es8316: Move mclk acquisition to
- the i2c probe
-Date: Mon, 21 Dec 2026 11:53:35 -0500
-Message-ID: <20261221171316.1184659-300-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: ES8326: issue about capture pop
+Date: Mon, 21 Dec 2026 11:53:42 -0500
+Message-ID: <20261221171316.1184659-307-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: TBDBNXQSTRBSEJYFAUSLBUUQWD5O3U3K
-X-Message-ID-Hash: TBDBNXQSTRBSEJYFAUSLBUUQWD5O3U3K
+Message-ID-Hash: 4YPUUOGLFUTZ5NSJACMMOZUDF7MJ44MQ
+X-Message-ID-Hash: 4YPUUOGLFUTZ5NSJACMMOZUDF7MJ44MQ
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/TBDBNXQSTRBSEJYFAUSLBUUQWD5O3U3K/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/4YPUUOGLFUTZ5NSJACMMOZUDF7MJ44MQ/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,333 +129,298 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Zhang Yi <zhangyi@everest-semi.com>
 
-[ Upstream commit d009170e12addcaba9fb42b6be000ed4b901144e ]
+[ Upstream commit 5541b1384d4c3ac781a774a0587d7aa78b4e37a9 ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the mclk with devm_clk_get_optional(component->dev, ...) in the
-component probe therefore leaks a clk reference on every card
-bind/unbind cycle.
+The original 40 ms setting did not work with all CPUs.
+To achieve better recording performance on most platforms,
+the 40 ms setting has been extended to 100 ms.
 
-Move the devm_clk_get_optional() to es8316_i2c_probe() so the clk
-reference is tied to the i2c device lifetime.
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Link: https://patch.msgid.link/20260923061305.4041197-6-chancel.liu@oss.nxp.com
+Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
+Link: https://patch.msgid.link/20261119112647.6728-3-zhangyi@everest-semi.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d009170e12add` to the checked-out Linux v7.3.6 tree.** Each
-sound-card rebind can acquire another clock consumer while the ES8316
-I²C driver remains bound. The patch acquires the clock once in I²C probe
-and keeps clock enable and disable paired with card bind and unbind. It
-applies cleanly, builds, and passed focused callback tests. ES8316
-hardware testing remains unverified.
+**Backport `5541b1384d4c3` to the checked-out v7.3.6 tree.** The local
+ES8326 driver still schedules ADC unmute after 40 ms. The codec vendor
+reports that this is too early on some CPU platforms and leaves an
+audible pop at recording startup. The one-line change applies cleanly
+and the patched driver object compiles. Its trade-off is specific: all
+ES8326 capture paths using this callback schedule unmute a nominal 60 ms
+later. [Local capture path](/home/sasha/linux-
+cve/sound/soc/codecs/es8326.c:665) · [Vendor
+submission](https://lore.kernel.org/linux-
+sound/20261119112647.6728-3-zhangyi@everest-semi.com/)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC / codecs / es8316.** The verb is *Move*. The stated
-intent is to acquire the optional master clock at I²C probe. |
-| 1.2 | The four trailers are `Signed-off-by: Chancel Liu
-<chancel.liu@nxp.com>`, `Reviewed-by: Cezary Rojewski
-<cezary.rojewski@intel.com>`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`, and the [Link trailer](https://patch.msgid.link/2
-0260923061305.4041197-6-chancel.liu@oss.nxp.com). |
-| 1.3 | The author describes a clock reference retained across card
-unbind because `component->dev` is the I²C device. The message
-identifies the triggering lifecycle and gives no affected version, crash
-trace, or user report. |
-| 1.4 | The subject sounds like code movement, but the body explicitly
-identifies a repeatable resource leak. |
+- **1.1 Record:** The prefix is `ASoC: codecs: ES8326`. The subject
+  names the capture pop without an action verb. The body gives the
+  action as extending the delay from 40 to 100 ms.
+- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
+  Zhang Yi <zhangyi@everest-semi.com>`, `Link:
+  https://patch.msgid.link/20261119112647.6728-3-zhangyi@everest-
+  semi.com`, and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
+  or `Cc` trailers. [Upstream commit](https://git.kernel.org/linus/5541b
+  1384d4c3ac781a774a0587d7aa78b4e37a9)
+- **1.3 Record:** Zhang reports that 40 ms was insufficient on some
+  CPUs. The earlier patch explains that the pop occurs when the audio
+  frame clock, LRCK, becomes active. The November submission identifies
+  no CPU model, affected kernel version, measured settling time, or
+  reproduction procedure. [November
+  patch](https://lore.kernel.org/linux-
+  sound/20261119112647.6728-3-zhangyi@everest-semi.com/) · [Original
+  explanation](https://lore.kernel.org/linux-
+  sound/20260901104946.20114-1-zhangyi@everest-semi.com/)
+- **1.4 Record:** “Better recording performance” refers to an audible
+  defect. Both the subject and the series cover letter identify pop
+  suppression as the purpose of the delay changes. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20261119112647.6728-1-zhangyi@everest-semi.com/)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/soc/codecs/es8316.c`, with **6 insertions and 8
-deletions** across `es8316_probe()` and `es8316_i2c_probe()`. |
-| 2.2 | Hunk 1 removes the lookup, error check, and missing-clock
-warning from component probe. That probe still enables the clock before
-resetting the codec. Hunk 2 moves the lookup before regulator
-acquisition in I²C probe. A lookup error returns its original errno
-through `dev_err_probe()`. An absent optional clock still permits probe
-to continue. [Submitted diff](https://lkml.iu.edu/2609.2/19241.html) |
-| 2.3 | **Resource lifetime bug.** A successful managed lookup adds a
-devres entry. With a real clock, the common clock framework also
-allocates a consumer and takes a clock-core reference. Component removal
-calls `clk_disable_unprepare()`. The `clk_put()` that releases the
-consumer belongs to the I²C device’s devres cleanup. [Managed clock
-implementation](/home/sasha/linux-cve/drivers/clk/clk-devres.c:12) ·
-[Clock consumer allocation](/home/sasha/linux-
-cve/drivers/clk/clk.c:4261) · [Codec removal](/home/sasha/linux-
-cve/sound/soc/codecs/es8316.c:801) |
-| 2.4 | The fix aligns acquisition with its existing release owner. Its
-material behavior change is timing: the codec now requests a handle even
-before a card binds, and provider errors can defer or fail I²C probe
-earlier. The clock is still enabled only when the component probes. |
+- **2.1 Record:** One file, `sound/soc/codecs/es8326.c`, with one
+  insertion and one deletion in `es8326_mute()`. One integer literal
+  changes.
+- **2.2 Record:** On capture unmute, the driver sleeps for 300 ms,
+  applies the existing revision-dependent register settings, then queues
+  `capture_pop_work`. The patch changes that last delay from 40 to 100
+  ms. The worker clears the four low bits of `ES8326_ADC_MUTE`. [Capture
+  unmute](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:665) ·
+  [Worker](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:779)
+- **2.3 Record:** This is a hardware timing workaround. Deferring the
+  register write gives the reported startup transient more time to pass
+  while the ADC is muted. The code uses a timer and does not measure
+  clock readiness.
+- **2.4 Record:** The edit is confined to the existing deferred
+  operation. The concrete regression risk is a longer muted interval at
+  the beginning of capture on systems where 40 ms already sufficed. The
+  extra 60 ms is a nominal workqueue delay, not an additional
+  synchronous sleep in PCM prepare.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the original diffs trace the lifetime mismatch to
-`6dd567dc9648`, which added `devm_clk_get()` in component probe.
-`0db0c62c88b8` converted it to `devm_clk_get_optional()` in the same
-location. The first change was absent from v5.3, both were present by
-v5.4-rc1, and both are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes:` trailer. I inspected both introducing
-changes directly. |
-| 3.3 | Recent local changes include regulator support and
-`2b2c908ef687`, which propagates resume cache-sync errors. Neither
-changes clock acquisition. The candidate is part of a multi-codec
-series. |
-| 3.4 | Chancel Liu is a recurring ASoC contributor. Path-limited
-history shows prior card-lifecycle and MCLK work, including
-`de27e0cadcce` and `4c51a83a4fe8`, as well as the companion codec fixes.
-|
-| 3.5 | The candidate uses helpers and fields already present locally.
-The differences between local ES8316 and the candidate’s parent concern
-DAI format selection and resume handling. Neither is a prerequisite. |
+- **3.1 Record:** Blame attributes both the queue call and the 40 ms
+  value to `4cb4aead98380`, an earlier commit with the **same subject**.
+  Ancestry checks place that implementation first in v7.3-rc3 and
+  confirm it is in local `HEAD`. The recording-noise issue itself
+  predates that timer. [Original timer
+  change](https://git.kernel.org/linus/4cb4aead98380) · [Earlier
+  capture-noise fix](https://git.kernel.org/linus/8c99a0a607b5e)
+- **3.2 Record:** There is no `Fixes:` target. Following blame instead
+  showed that `4cb4aead98380` replaced an immediate ADC unmute with
+  delayed work. The two subsequent local file changes concern resume
+  error reporting and ALC recovery.
+- **3.3 Record:** Local history includes earlier capture-noise and mic-
+  bias fixes. The November candidate is patch 2 of 4. Its hunk uses the
+  existing worker and register path.
+- **3.4 Record:** Zhang Yi is a recurring Everest codec contributor and
+  authored the original delayed unmute. Local author history also shows
+  ES8326 ALC recovery and ES8389 fixes. `MAINTAINERS` lists Mark Brown
+  and Liam Girdwood for ASoC. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The required prerequisite is `4cb4aead98380`.
+  Inspection of the sibling diffs found no code dependency on their
+  clock-table, filter, or calibration changes. Applying and compiling
+  patch 2 alone confirms that conclusion for this checkout.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the committed diff to **v2, patch 5 of 21**,
-dated September 23, 2026. It also found v1 dated September 21. Both
-ES8316 diffs have the same patch ID. The subject gained the `codecs:`
-prefix. Cezary Rojewski supplied a review tag. I found no
-ES8316-specific objection or later revision.
-[V1](https://lists.openwall.net/linux-kernel/2026/09/21/1348) ·
-[V2](https://lkml.iu.edu/2609.2/19241.html) · [Review
-reply](https://lkml.iu.edu/2609.2/19594.html) |
-| 4.2 | `b4 dig -w` confirmed recipients included Mark Brown, Liam
-Girdwood, Cezary Rojewski, `linux-sound`, and `linux-kernel`. Local
-`MAINTAINERS` lists Brown and Girdwood for ASoC and Rojewski for Intel
-ASoC. Rojewski reviewed this patch and Brown signed it. [ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) · [Intel ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:12988) |
-| 4.3 | The author explicitly said the individual fixes came from code
-inspection. Hardware testing established the broader card-rebind leak
-pattern on **WM8962**. I found no independent ES8316 incident, affected-
-user count, or hardware test. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
-| 4.4 | The series includes analogous clock moves for ES8323, ES8311,
-and ES8328. Those patches touch separate drivers. ES8316 applies and
-compiles independently. |
-| 4.5 | The exact-subject stable-list search returned no match. A
-broader archive search found no candidate-specific nomination,
-objection, or reason to withhold it. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. `b4 dig -a` found
+  v1. The six-message thread contains the cover letter, four patches,
+  and Mark Brown’s upstream application reply. It contains no NAK,
+  revision request, stable nomination, or independent test report.
+  [Patch thread](https://lore.kernel.org/linux-
+  sound/20261119112647.6728-1-zhangyi@everest-semi.com/T/)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that the
+  patch went to `linux-sound@vger.kernel.org` and Mark Brown, with
+  `tiwai@suse.com` and Zhang Yi copied. Brown signed and applied it.
+  [Maintainer reply](https://lore.kernel.org/linux-
+  sound/179511021913.116416.5542166973790534976.b4-ty@b4/)
+- **4.3 Record:** The candidate’s `Link:` leads to the patch itself. The
+  September RFC documents the original noise, and the November
+  submission reports the remaining platform dependence. I found no
+  independent reporter, recording, affected-user count, or hardware test
+  result for 100 ms. [September RFC](https://lore.kernel.org/linux-
+  sound/20260901104946.20114-1-zhangyi@everest-semi.com/)
+- **4.4 Record:** Patch 1 changes a clock coefficient, patch 3 changes
+  high-pass filter initialization, and patch 4 extends a calibration
+  wait. The series’ explicit test result concerns **200 ms in patch 4**.
+  It does not establish that the 100 ms capture delay was tested.
+  [Calibration patch](https://lore.kernel.org/linux-
+  sound/20261119112647.6728-5-zhangyi@everest-semi.com/)
+- **4.5 Record:** No stable-specific discussion was verified. Direct web
+  access to lore returned HTTP 403, and targeted stable-archive queries
+  returned HTTP 404. `b4` successfully retrieved both original sound-
+  list threads.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The two modified functions are the codec’s I²C probe and ASoC
-component probe. The existing component remove callback supplies the
-other half of the clock-enable lifetime. |
-| 5.2 | The I²C core invokes `es8316_i2c_probe()` through
-`i2c_driver.probe`. On card bind, `snd_soc_bind_card()` reaches
-`soc_probe_link_components()`, `soc_probe_component()`, and
-`snd_soc_component_probe()`, which dispatches to `es8316_probe()`. These
-are driver and card lifecycle paths. [I²C dispatch](/home/sasha/linux-
-cve/drivers/i2c/i2c-core-base.c:593) · [ASoC card
-bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) · [Component
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
-| 5.3 | The codec registers the component with `&i2c_client->dev`, and
-ASoC stores that device in `component->dev`. Card cleanup invokes
-component removal and clears `component->card`, permitting another
-probe. The I²C core releases its devres group on probe failure or driver
-detach. Physical unplug is unnecessary. [Component
-allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) · [Card
-removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [I²C
-cleanup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:599) |
-| 5.4 | The Pinebook Pro provides a concrete configuration. Its
-separately registered `simple-audio-card` references the ES8316, and the
-codec’s I²C node names an actual `mclk` from the Rockchip clock
-controller. Administrative card-driver rebind can therefore revisit
-component probe while the codec remains bound. [Card
-link](/home/sasha/linux-
-cve/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts:161) · [Codec
-clock](/home/sasha/linux-
-cve/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts:654) · [Card
-registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
-|
-| 5.5 | Local ES8311 and ES8323 also acquire optional MCLK in component
-probe. Their companion commits `5cc3c8f7264e` and `be9bc47e2569`
-independently make the same correction. |
+- **5.1 Record:** `es8326_mute()` is the only modified function.
+  `es8326_capture_pop_handler()` performs the deferred register write.
+- **5.2 Record:** The codec registers `es8326_mute` as its DAI
+  `.mute_stream` callback with `.no_capture_mute = 0`.
+  `snd_soc_dai_digital_mute()` dispatches to it. For this codec, ASoC
+  requests unmute during PCM prepare and mute during hardware cleanup.
+  [Codec operations](/home/sasha/linux-
+  cve/sound/soc/codecs/es8326.c:729) · [DAI dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-dai.c:561) · [PCM prepare](/home/sasha/linux-
+  cve/sound/soc/soc-pcm.c:1082)
+- **5.3 Record:** The relevant calls are `queue_delayed_work()` and the
+  worker’s `regmap_update_bits()`. I²C probe initializes the worker.
+  Capture mute and codec suspend each call `cancel_delayed_work_sync()`.
+  [Capture mute](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:632) ·
+  [Suspend](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1165) ·
+  [Probe](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1317)
+- **5.4 Record:** An application with capture-device access can reach
+  this through `SNDRV_PCM_IOCTL_PREPARE`, the PCM prepare operation,
+  ASoC `__soc_pcm_prepare()`, and DAI mute dispatch. Dynamic PCM also
+  prepares its codec back end through `__soc_pcm_prepare()`. [ALSA
+  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3460) · [Dynamic
+  PCM back end](/home/sasha/linux-cve/sound/soc/soc-pcm.c:2621)
+- **5.5 Record:** A search of the ES83xx codec sources found
+  `capture_pop_work` only in ES8326. The neighboring ES8389 driver
+  clears its capture mute directly. [ES8389 capture
+  unmute](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:900)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reports **v7.3.6**, commit `1a0388846138`.
-The affected lookup is present at [es8316.c:765](/home/sasha/linux-
-cve/sound/soc/codecs/es8316.c:765). |
-| 6.2 | `git apply --check --verbose` accepted both hunks with line
-offsets only. I applied the unmodified diff to an isolated copy and
-built `sound/soc/codecs/es8316.o` with `CONFIG_SND_SOC_ES8316=m` and
-`CONFIG_COMMON_CLK=y`. |
-| 6.3 | The candidate is outside local `HEAD` ancestry. File history and
-the current probe/remove bodies show no alternative fix for this
-lifetime mismatch. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The checked-out source passes `msecs_to_jiffies(40)`
+  to this worker. [Local timer](/home/sasha/linux-
+  cve/sound/soc/codecs/es8326.c:672)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a
+  115-line offset and no edit required. I applied the upstream diff to a
+  temporary copy of the local source and compiled `es8326.o` against the
+  checkout’s prepared kernel headers.
+- **6.3 Record:** The local file contains earlier pop mitigations. Its
+  current timer, blame, and path-limited history establish that it still
+  uses the original 40 ms workaround.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL**, in the scope of this decision. The change
-affects the ES8316 I²C codec driver. |
-| 7.2 | The local ASoC codec subtree is active. Its latest 20 commits
-include power-management, clock, and audio-control fixes. Blame
-independently establishes that this particular acquisition pattern dates
-to 2019. |
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  change affects one ASoC codec. Its driver is built under
+  `CONFIG_SND_SOC_ES8326`, which depends on I²C. The Intel SOF machine
+  driver explicitly binds the `ESSX8326` device to its capture-capable
+  DAI. [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1293) ·
+  [Machine binding](/home/sasha/linux-
+  cve/sound/soc/intel/boards/sof_es8336.c:698)
+- **7.2 Record:** The codec subsystem is active. The latest 20 local
+  commits under `sound/soc/codecs` include clocking, power, control, and
+  codec-specific fixes. The age of this particular timer is established
+  by blame and release ancestry.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is driver- and configuration-specific. A board with a
-provider-backed MCLK retains a real clock consumer. With the managed
-clock implementation, even an absent optional clock leaves a devres
-entry per successful lookup. The `!CONFIG_HAVE_CLK` stub simply returns
-`NULL`. [Managed lookup](/home/sasha/linux-cve/drivers/clk/clk-
-devres.c:22) · [Clock stub](/home/sasha/linux-
-cve/include/linux/clk.h:1034) |
-| 8.2 | Accumulation requires repeated component probes during one
-codec-driver binding. The verified userspace route is administrative:
-the driver bind and unbind attributes are mode `0200`. I found no
-ordinary playback or unprivileged trigger. Field frequency is unknown.
-[Driver attributes](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 | **MEDIUM severity.** Each additional successful rebind can
-retain another allocation and clock reference until I²C driver detach. I
-found no evidence of a crash, data loss, or audio outage from this
-ES8316 bug. |
-| 8.4 | **Moderate benefit, low regression risk.** The fix stops
-cumulative retention with a single-driver change. Earlier lookup is the
-principal risk. Focused tests covered present and absent clocks, a
-deferred provider, a hard lookup failure, and an enable failure. |
+- **8.1 Record:** Users recording through an ES8326 are the affected
+  population. The vendor reports the defect on a subset of CPU platforms
+  but does not name them.
+- **8.2 Record:** The trigger is normal capture preparation on affected
+  hardware. A user with ordinary permission to record can reach it. The
+  frequency of audible pops on any particular machine is unverified.
+- **8.3 Record:** **MEDIUM** severity. The reported failure is an
+  audible artifact in captured audio at startup. That directly affects
+  the recording.
+- **8.4 Record:** **Moderate benefit, low implementation risk.** The
+  benefit is suppressing the vendor-reported pop. The cost is that valid
+  audio arriving early may remain muted longer. Actual lost audio
+  duration depends on when recording starts relative to the queued work
+  and was not measured.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For backporting:** verified lifetime mismatch, a concrete in-
-tree board, subsystem review, clean application, successful build, and
-focused tests. **Against:** the trigger requires a card lifecycle event,
-lookup moves earlier, and ES8316 hardware coverage is unverified. |
-| 9.2 | The six stable criteria are assessed below against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). |
-| 9.3 | No exception category is needed. This is an ordinary resource-
-leak fix. |
-| 9.4 | Include the commit in this tree. The verified accumulation and
-small, independently applicable correction outweigh the probe-order
-risk. |
+- **9.1 Record:** The case for backporting rests on the vendor’s report,
+  the exact 40 ms path in this tree, the established purpose of that
+  worker, and a clean one-line backport. The counterweight is the extra
+  mute time for every ES8326 capture unmute. The affected CPU models,
+  independent hardware validation, and measured improvement remain
+  unknown.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8).
 
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS.** Source inspection
-establishes ownership. The patched object built, and the patched
-callbacks passed a mocked lifecycle test. Hardware coverage remains
-open. |
-| 2. Fixes a real bug affecting users | **PASS.** A supported card
-configuration reaches a path that retains a consumer on each rebind. |
-| 3. Important issue | **PASS.** Repeatable kernel resource retention
-accumulates for the codec-driver binding’s lifetime. |
-| 4. Small and contained | **PASS.** One driver, two functions, +6/−8
-lines. |
-| 5. No new feature or API | **PASS.** The patch moves an existing clock
-request. |
-| 6. Applies to this tree | **PASS.** Both hunks applied without edits
-and the resulting object compiled. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | FAIL | The code change is direct and
+  compiles. Functional verification of 100 ms on hardware was
+  unavailable. |
+  | Fixes a real user-visible bug | PASS | The codec vendor documents a
+  residual capture pop. |
+  | Important issue | PASS | Audible recording defect, medium severity,
+  covered by the hardware-workaround rule. |
+  | Small and contained | PASS | One literal in one codec callback. |
+  | No new feature or API | PASS | Only the existing workqueue delay
+  changes. |
+  | Applies to this tree | PASS | Clean apply check and successful
+  patched-object compilation. |
+
+- **9.3 Record:** The applicable exception is a **hardware timing
+  workaround** in an existing driver.
+- **9.4 Record:** The reported recording defect and the narrow, verified
+  local change justify backporting despite the gap in hardware test
+  evidence.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the local Makefile, `git describe HEAD`, the upstream
-commit object, and its complete trailers. A path-limited search found
-the candidate on `origin/master`. |
-| 2 | Inspected `git show --stat --patch`, `--numstat`, both local
-callback bodies, and `dev_err_probe()`. Confirmed two initialization
-hunks, the +6/−8 count, and propagation of the lookup errno. |
-| 3 | Blamed both probe regions, inspected `6dd567dc9648` and
-`0db0c62c88b8`, checked release and `HEAD` ancestry, and searched path-
-limited file, author, and clock history. Compared the candidate’s parent
-against the checkout. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Direct
-archive pages and some thread requests returned access or server errors.
-The downloadable v1/v2 mailboxes and mailing-list mirrors supplied the
-submissions, replies, and cover letters. Both posted diffs and the
-commit produced patch ID `f7c6152043105489e33a4d9a5413603b9fe23a86`.
-Archive searches found the submissions and review, with no independent
-ES8316 report or stable-specific discussion identified. |
-| 5 | Traced I²C dispatch, component registration, card bind/unbind,
-clock get/put, and devres release in source. Cross-checked the Pinebook
-Pro clock provider, the simple-card driver, Intel machine-driver
-registration, and the sibling codec diffs. |
-| 6 | Checked candidate ancestry, recent local file history, patch
-applicability, and an isolated x86-64 Kbuild. Object relocations placed
-`devm_clk_get_optional()` in I²C probe and the enable/disable operations
-in the component callbacks. |
-| 7 | Read codec Kconfig, the applicable `MAINTAINERS` entries, and the
-latest 20 local codec-subtree commits. |
-| 8 | Verified sysfs permissions, optional-clock and stub behavior,
-consumer allocation, and release. A userspace harness ran the three
-**patched callback bodies** with mocked kernel services. Two component
-cycles used one lookup and balanced their enables. Missing-clock,
-deferred-lookup, hard-error, and enable-error checks passed. |
-| 9 | Compared the findings with the local stable rules. **Unverified:**
-ES8316 hardware behavior after the patch, field incidence, and affected-
-user count. The verdict relies on the local ownership and call paths. |
+| 1 | Matched the supplied blob IDs, subject, body, and trailers to
+`5541b1384d4c3` with `git log` and `git show`. Distinguished it from the
+September commit with the identical subject. |
+| 2 | Inspected the upstream blob diff, commit diff, `--numstat`, and
+local callback and worker. Confirmed one replacement and the ADC mute-
+register operation. `git diff --check` passed. |
+| 3 | Ran line-limited blame, inspected the original commit, checked
+release ancestry with `git merge-base --is-ancestor`, and read path-
+limited file, function, and author history. Confirmed the prerequisite
+and inspected all three sibling changes. |
+| 4 | Ran `b4 dig` with `-a`, `-w`, and `-m`, read both archived
+threads, checked recipients against `MAINTAINERS`, and searched by
+subject, author, and stable-list scope. An initial archive-library query
+needed configuration initialization. After retry, sound-list searches
+succeeded. The targeted stable searches returned 404. |
+| 5 | Traced the capture ioctl, PCM and dynamic PCM prepare paths, DAI
+dispatch and flags, work initialization, cancellation, and ADC unmute.
+Searched neighboring codec sources for the same pattern. |
+| 6 | Checked `git describe HEAD`, the Makefile version, and local
+source. Dry-ran the exact patch, compiled the patched temporary copy to
+an x86-64 relocatable object, and verified the checkout’s driver file
+remained clean. |
+| 7 | Read the ASoC maintainer entry, codec Kconfig and Makefile, Intel
+SOF binding, and the latest 20 codec-subsystem commits. |
+| 8 | Compared the author’s symptom report with the reachable capture
+branch and calculated the nominal 60 ms difference. No `/dev/snd` device
+was available for a recording test. |
+| 9 | Read the checked-out stable rules and confirmed the candidate is
+an ancestor of `origin/master`. **Unverified:** hardware effectiveness
+of 100 ms, affected CPU models and user count, measured leading-audio
+loss, and stable-list discussion outside the retrieved threads. |
 
 **YES**
 
- sound/soc/codecs/es8316.c | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ sound/soc/codecs/es8326.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/es8316.c b/sound/soc/codecs/es8316.c
-index 4c33a243c1e1c..ab8a90129e56a 100644
---- a/sound/soc/codecs/es8316.c
-+++ b/sound/soc/codecs/es8316.c
-@@ -762,14 +762,6 @@ static int es8316_probe(struct snd_soc_component *component)
+diff --git a/sound/soc/codecs/es8326.c b/sound/soc/codecs/es8326.c
+index 78330b6799981..19a8e8e5ed9ed 100644
+--- a/sound/soc/codecs/es8326.c
++++ b/sound/soc/codecs/es8326.c
+@@ -670,7 +670,7 @@ static int es8326_mute(struct snd_soc_dai *dai, int mute, int direction)
+ 			}
  
- 	es8316->component = component;
- 
--	es8316->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(es8316->mclk)) {
--		dev_err(component->dev, "unable to get mclk\n");
--		return PTR_ERR(es8316->mclk);
--	}
--	if (!es8316->mclk)
--		dev_warn(component->dev, "assuming static mclk\n");
--
- 	ret = clk_prepare_enable(es8316->mclk);
- 	if (ret) {
- 		dev_err(component->dev, "unable to enable mclk\n");
-@@ -872,6 +864,12 @@ static int es8316_i2c_probe(struct i2c_client *i2c_client)
- 
- 	i2c_set_clientdata(i2c_client, es8316);
- 
-+	es8316->mclk = devm_clk_get_optional(dev, "mclk");
-+	if (IS_ERR(es8316->mclk))
-+		return dev_err_probe(dev, PTR_ERR(es8316->mclk), "unable to get mclk\n");
-+	if (!es8316->mclk)
-+		dev_warn(dev, "assuming static mclk\n");
-+
- 	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(es8316_supply_names),
- 					     es8316_supply_names);
- 	if (ret)
+ 			queue_delayed_work(system_dfl_wq, &es8326->capture_pop_work,
+-				   msecs_to_jiffies(40));
++				   msecs_to_jiffies(100));
+ 		}
+ 	}
+ 	return 0;
 -- 
 2.53.0
 
