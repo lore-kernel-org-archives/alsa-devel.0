@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F72608F746
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036596077237
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=FAtQUJLC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUV3zygz
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=gwrM33aG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezMrStWs
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id CD61F6029F;
-	Mon, 21 Dec 2026 18:27:16 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz CD61F6029F
+	by alsa0.perex.cz (Postfix) with ESMTPS id 7925B602BD;
+	Mon, 21 Dec 2026 18:27:42 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7925B602BD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874046;
-	bh=S3ReclI3dIBc7IijQ12g9i4Ra5JCdoIeNQNdtjWnArY=;
+	s=default; t=1797874072;
+	bh=8j/f7g7nLWe1+w8kt9Ga1njDrXETiM3tlTtK9rVqPj8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=FAtQUJLCzIWbVS29T9tKtfTs4sf+HGF06mYZiI/Qk7WgS8rnb0we8USFDlPgu1OAg
-	 E1sikZcztiyfN/UkqNEAbgXItGOfCXkh/IiGgPoZnr2peBsrN0xjGzHIXbLX9bS4Wn
-	 unW8vm0iMEKYYCkNEbe2et5qAZ7k986ogs+6Ws0A=
+	b=gwrM33aGd1IkXhz5dy5B87OujCsG+rvb+/kMsHLx3nb3/fugdPUl41NSb7QMF53F7
+	 rX46/hy4H3pyPDQfiG+7ByDM8JYODLdLmnM+NERc1rduVfCq+lpt8mMr/aZM4MKxlE
+	 rszfF/oszA1lfS1Fko5pLRokeYQ7x9HVeKDu2zoU=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 79B07F89763; Mon, 21 Dec 2026 18:23:10 +0100 (CET)
+	id EF921F8071D; Mon, 21 Dec 2026 18:23:26 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1AD74F89762;
-	Mon, 21 Dec 2026 18:23:10 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2F0B8F80834;
+	Mon, 21 Dec 2026 18:23:26 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C8DE1F806DB; Mon, 21 Dec 2026 18:23:01 +0100 (CET)
+	id C511EF806D3; Mon, 21 Dec 2026 18:23:19 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,76 +39,68 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873779;
-	b=lS6Txv0gEUdFpukr/A7o0SkVkYA4WNaKqch4EzVyOrtgE+oGUWkLqmtGPao9rB+V5IJF
-	 aZ+bvcwVi7ELu9tSZRQ/OJP7AQjVePO6Et22TImhabPAru1jzEsSveP/MAmr+b1PQ3iLZ
-	 v2GattN5ILVrsJSopOKu344nzZpZY4qTEGPpYEqrcg0gZhe58u+PeahQ3LCtT+NyEeJS/
-	 NLELkq74qu1bNQRZh2kv9eCZkbuSEIfH3Qmbqi3d/7ziu1f6mCg1kl06LZyfXxDk+Wey3
-	 fcg/mXWCfA1h1H34XN6pX3HJXWNEwI/rZ+MD00vG4YT4O/u/uxx4zh9zlBPB0Df9MAQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873798;
+	b=Kv0z0gySHdXlg1vjtCFSZSiz4A8qiygm6sidwa3PeX1jnkhPJlAUxFCo0wx9YFkQw/Gp
+	 LXESZDK27SdqtamPmcjAjs0wmPX2PUM43IvtxC1/8zZA7MQonibwPr7uMsoXL5HsF+GfD
+	 KCetDkFDqCspu2qS6yJiE8ba004tzL35lBgrhzgvva3tfQS8B26flNlcm3gNBiIwFN58q
+	 fH/LI3P/YJZmIJDRlNSh9Ypa9bJK0HcyaKG76ObbX51gG3DAkAiRxBVnS2vhq+JwIa4ND
+	 e+jXPVAcAdNcFog24oYCfhdwYRboB2n+1UlGT9uUnPm36/oVUlGGeknOHB51AI55BFA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873779;
+	c=relaxed/simple; t=1797873798;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=S3ReclI3dIBc7IijQ12g9i4Ra5JCdoIeNQNdtjWnArY=;
-	b=IVTYSFcqIt8IHXTiwTWh4mAWSNgQ5jPIinRY8IHUGhQY3ESm35zaz0wTNuBjdHqW1T3l
-	 uqDRM98uyZdfjw3bynz9j3bsofucm3huLemf0dtR4fuF0/Ye6cAeA8C+8twl3CNf0b40d
-	 iTzih98cotT89pyaMFehz3zh0PlYmGCBLbf5UB+BFjgeu+A9fKxxV54eXwnWcjxuPTJad
-	 71toaCSoK55pceH3pazfUasywkkRfJhh41/1dODonb+G4pLBMfYwsEjetDdb+7//gD9Ri
-	 HNty/nuLuRPO4Wy/Vs08tk8bciMBgPmZDlAaGqp43d7ORzI55h60YgtgnhvVuTEg9yg==
+	bh=8j/f7g7nLWe1+w8kt9Ga1njDrXETiM3tlTtK9rVqPj8=;
+	b=Gk3yruaiXZXz3YLZZI46q7Jg7YK7flU60Wz1qMeBpMUFx8tOCvlJdjEytSsOJbnUgXKP
+	 HkB7JKx/dGyhAG+IMdwqyJhe56jdgMa8S3DYu2zJiWGUVPXWUuJcnA310S6Gtaxxr82tK
+	 W5F53bTUOd5X5LywlbxVZDQhhcu4GnhiObZwQzFzDyiQ4ep4YpBvR4Gvkke/RoYoIIyOx
+	 aUBUGsDbmKxRsm0dhQnh2KtP/DL79eR6Yer4VJ45nIkV/wNNd0j5jAOEJgbQMhZiRZolx
+	 TkPM/MJjO8Ln7k/S0Dl4LS1ZuQceQ4XEyfjDNw3YwDa4MgHGNV2ujgJS0FaX67ysakQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=WUV3zygz;
+ header.s=k20260515 header.b=ezMrStWs;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 05FB5F896FD;
-	Mon, 21 Dec 2026 18:22:56 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 05FB5F896FD
+	by alsa1.perex.cz (Postfix) with ESMTPS id A051BF806C5
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:23:16 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A051BF806C5
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=WUV3zygz
+ header.s=k20260515 header.b=ezMrStWs
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6115945330;
-	Mon, 21 Dec 2026 17:22:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34C8A1F000D9;
-	Mon, 21 Dec 2026 17:22:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7478B4534F;
+	Mon, 21 Dec 2026 17:23:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9F41F000D9;
+	Mon, 21 Dec 2026 17:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873775;
-	bh=HMBKcb14EnTnHlXSX8uzk+9bR2TVAL2x1/OO50qAiB8=;
+	s=k20260515; t=1797873795;
+	bh=UD1AQVvfBUnKXgN5CBwIF0PrIgl3/Se7QcbSv27eHsw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WUV3zygzaEsxqvjtCoKh9ODLGeP9OlQg1JToLYgzsHDGPKFFOk/UfcsCXaggOLNL7
-	 rtzuYYWUbc+1eVosD2BnLF1/vTHojCAcMj8j4yD3DU03lCKiHR/SdcPSSUAdfq9UE3
-	 srA8EZ98kl4rtWsvJW1wWI8hm2Kf4nhbcG2lbPXjyNPZ/3ithdfdFNwK5jz32FmKV7
-	 wCW2cZUiT5GW/elbOAe2Xeemy+m8LacIezJo+YDvqaDtsae327EfFxY3kC4tmYxkik
-	 zOaPmHwJMJiD4DbazgrgSJ65oc/yW/aDU7dwVE+K9ofyzvC/USuX8wYW3c9G8b8UmO
-	 YQ8jnfLAA8Pmw==
+	b=ezMrStWsOc1m6PwpLwpaG+eW/LCtOmrr2mtUe0ptR2V8P7EOqepO9g/GGDeK9HsDx
+	 1UDkZVL7xIKDBkEi5wqxY1o0M79iCp1/3jR0nM9VnzOZ62NW4O1796pP8cmItMbY7u
+	 xtQvpZJfg/5EQ+5+gSFYJsMD7DBiXPXgWZAYqaR1G8qMZ8de5eeBDpumgahqv/jtiU
+	 V0DgpVEGqQ+mh/MEwK36cxNDleUwu0mKNFb21WdD+fd854gv5Ldc7Q+BPWDbRRxbUO
+	 XBRqnUY7Q0Wbr/iWAoyEGN7nIO2XHPMZ7IwKJJweiAretesy65/Irute+GK4VPXRy9
+	 9pT6RgP/IEqwg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
 	lgirdwood@gmail.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	sound-open-firmware@alsa-project.org,
+	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: mediatek: mt8186: Use
- devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 11:53:50 -0500
-Message-ID: <20261221171316.1184659-315-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8985: Move regulator
+ acquisition to the bus probe
+Date: Mon, 21 Dec 2026 11:54:01 -0500
+Message-ID: <20261221171316.1184659-326-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -119,8 +111,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: QP4DMJO26OYNDQXVNDZLAKLTYS5SGAAW
-X-Message-ID-Hash: QP4DMJO26OYNDQXVNDZLAKLTYS5SGAAW
+Message-ID-Hash: OZFK7PQPDXUV6NKZNCSOUKVSD7TTELXP
+X-Message-ID-Hash: OZFK7PQPDXUV6NKZNCSOUKVSD7TTELXP
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -132,7 +124,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QP4DMJO26OYNDQXVNDZLAKLTYS5SGAAW/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/OZFK7PQPDXUV6NKZNCSOUKVSD7TTELXP/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -140,322 +132,378 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 6b006d357f03993da15cfa0f3e618ab09f22a12d ]
+[ Upstream commit fe15e876d9ee7a205aeafa3dbadd358954ffc901 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+component->dev is the underlying i2c/spi device whose devres is only
+released on physical device removal, not on ASoC card unbind.  Getting
+the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
+in the component probe therefore leaks the regulator references on every
+card bind/unbind cycle.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-11-mukesh.ojha@oss.qualcomm.com
+Move the devm_regulator_bulk_get() into a helper called from the i2c and
+spi probes so the supplies are tied to the physical device lifetime.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20260923061305.4041197-16-chancel.liu@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6b006d357f03` to the checked-out Linux v7.3.6 tree.** On the
-MT8186 Corsola and MT8188 Geralt device trees, the SOF driver leaves its
-coherent DMA pool attached after unbind. The next probe of the same
-device can then fail with `-EBUSY`, preventing the audio DSP driver from
-binding again. The one-line fix applies cleanly, uses a helper already
-in v7.3.6, and passed a focused ARM64 build and an isolated lifecycle
-test.
+**Backport `fe15e876d9ee` to the checked-out v7.3.6 tree.** Each
+successful card rebind can lose the previous four regulator consumer
+handles while the codec stays bound to I²C or SPI. The patch acquires
+those handles once per bus probe. It applies cleanly, builds with both
+transports enabled, and passed a focused test of the patched callbacks.
+WM8985/WM8758 hardware testing remains unverified.
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `ASoC: SOF: mediatek: mt8186`. Action verb `Use`. The
-stated intent is to make reserved-memory cleanup automatic on device
-removal. |
-| 1.2 | All four trailers, in order: `Signed-off-by: Mukesh Ojha
-<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. No `Fixes`, `Reported-by`, `Tested-by`, `Acked-
-by`, or stable `Cc` appears. [Commit’s Link trailer](https://patch.msgid
-.link/20260902194712.2003414-11-mukesh.ojha@oss.qualcomm.com) |
-| 1.3 | The author identifies a successful reserved-memory
-initialization with no matching cleanup on removal. The message gives no
-affected version, trace, reproducer, or observed user symptom. The
-`-EBUSY` consequence comes from the local code and test. |
-| 1.4 | This is a resource-lifetime fix. The neutral subject understates
-it, but the body explicitly identifies the missing cleanup. |
+- **1.1 Record:** Subsystem `ASoC: codecs: wm8985`. Action verb `Move`.
+  The stated intent is to give regulator acquisition the same lifetime
+  as the codec bus device.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Reviewed-by: Charles Keepax
+  <ckeepax@opensource.cirrus.com>`, the linked submission, and `Signed-
+  off-by: Mark Brown <broonie@kernel.org>`. There is no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+  [Submission recorded by the Link trailer](https://patch.msgid.link/202
+  60923061305.4041197-16-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author describes regulator references accumulating
+  across card bind/unbind cycles because `component->dev` is the bus
+  device. The message gives no affected version, crash trace, or WM8985
+  field report.
+- **1.4 Record:** The subject describes code movement, but the body
+  identifies a resource leak. The local regulator implementation
+  confirms that moving the lookup changes how many consumer handles the
+  driver acquires.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one hunk, **+1/−1**. Only `platform_parse_resource()`
-changes. [MT8186 call site](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:52) |
-| 2.2 | Before the change, probe assigns `memory-region` index 0
-directly. Afterward, the managed helper performs the same assignment and
-registers a release callback on the platform device. The subsequent
-index-1 resource lookup and the driver’s error checks are identical.
-[Managed helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:804)
-|
-| 2.3 | A successful assignment allocates an `rmem_assigned_device` and
-links it into the OF core’s list. For the coherent pool, it also sets
-`dev->dma_mem`. Release removes the list entry, calls the pool’s release
-operation to clear that pointer, and frees the entry. Without release,
-the next assignment finds `dev->dma_mem` occupied and returns `-EBUSY`.
-The leaked allocation is the assignment record. The board’s physical
-carveout remains reserved by design. [OF assignment and
-release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) · [DMA
-assignment](/home/sasha/linux-cve/kernel/dma/coherent.c:87) · [Pool
-release](/home/sasha/linux-cve/kernel/dma/coherent.c:358) |
-| 2.4 | The fix is surgical. The helper allocates devres before
-assigning the pool, frees that allocation if assignment fails, and
-registers cleanup only on success. Its additional allocation can return
-`-ENOMEM` before any assignment takes place. The existing error message
-still names the old helper, a diagnostic issue raised in review. |
+- **2.1 Record:** One file, `sound/soc/codecs/wm8985.c`, with 25
+  insertions and 10 deletions. The patch adds `wm8985_get_regulators()`
+  and changes `wm8985_probe()`, `wm8985_spi_probe()`, and
+  `wm8985_i2c_probe()`.
+- **2.2 Record:** The first hunk moves supply-name initialization and
+  the managed bulk lookup out of the component probe. That probe still
+  enables the supplies, resets the codec, and disables the supplies on
+  reset failure. The second and third hunks call the helper after SPI or
+  I²C regmap initialization and return any lookup error before
+  registering the component.
+- **2.3 Record:** This is a consumer-reference leak. Each successful
+  bulk get creates four consumers. The managed cleanup record stores a
+  pointer to the driver's supply array. A subsequent get overwrites that
+  same array, so even eventual bus teardown cannot recover the earlier
+  handles through those records. [Managed bulk
+  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:248) ·
+  [Array overwrite](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
+  · [Bulk release](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
+- **2.4 Record:** The fix is narrow. Supply names, consumer device,
+  power sequencing, and reset handling are preserved. The material
+  behavior change is probe ordering. A supply error, including
+  `-EPROBE_DEFER`, now reaches the bus driver before component
+  registration. On bus teardown, reverse devres order unregisters the
+  component before releasing its supplies. [Component
+  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the call to `1f0214a86de87`, “ASoC: SOF: mediatek:
-Add mt8186 hardware support.” The original driver had the initialization
-and a remove callback with no matching release. Ancestry checks place
-the introduction in v5.19, present by v5.19-rc1 and present in this
-checkout. |
-| 3.2 | There is no `Fixes` trailer to follow. I inspected the
-introducing commit identified by blame instead. |
-| 3.3 | `bc163baef5700` changed the index-1 resource lookup.
-`24489150c5d9a` consolidated MediaTek helpers. Neither supplied index-0
-teardown. The candidate was submitted in a series but works
-independently in this tree. |
-| 3.4 | Mukesh Ojha also authored the corresponding MT8195 conversion,
-`3531143e9cec`, and signed off on the OF helper introduction. The local
-ASoC and SOF maintainer entries list Mark Brown as an ASoC maintainer
-and do not list Ojha as a maintainer of this driver.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 | The prerequisite is `b71ace1a003e5`, which introduced
-`devm_of_reserved_mem_device_init()`. It is an ancestor of `HEAD`. Its
-declaration, implementation, and GPL export are present. |
+- **3.1 Record:** Blame points to `cbc23b7424643`, the codec-to-
+  component conversion, for the current spelling. Following the line
+  through that conversion identifies `a0b148b423247` as the origin. It
+  switched to `devm_regulator_bulk_get()` and removed the explicit
+  `regulator_bulk_free()` from codec removal and probe error cleanup.
+  The change first shipped in v3.16 and is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. I inspected the
+  introducing commit directly. The subsequent `7eced3ec080d7` removed an
+  unused pointer from the remove callback and did not restore the
+  release.
+- **3.3 Record:** The most recent local WM8985 change, `b4ef733e0886d`,
+  fixes an ADC control bit. Recent file history also includes DAI and
+  I²C changes. None supplies a prerequisite for moving regulator
+  acquisition.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `d091132889c13` in FSL SAI and `3158f585f4f25` in
+  CS42xx8. The neighboring upstream commits address analogous lifetime
+  issues in other codecs.
+- **3.5 Record:** The helper is private to WM8985 and calls an API the
+  local driver already uses. The individual patch applies and builds
+  without any other series member.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Revision history showed v1
-patch 38/42 and v2 patch 10/12. The v2 cover letter reports a rebase and
-carried review tags. V2 was the latest matching revision found. Mark
-Brown asked for the error message to be updated. The retrieved MT8186
-discussion contained no technical objection to the cleanup or stable
-nomination. [V2 submission](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112573.html) · [Brown’s
-review](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112643.html) |
-| 4.2 | `b4 dig -w` confirmed inclusion of Brown, Liam Girdwood, the SOF
-maintainers, and the sound, SOF, and MediaTek lists. The committed patch
-carries Dudau’s review trailer. His public v1 reply expressly limited
-his review to three display drivers, and the posted v2 MT8186 patch
-lacks that trailer. I therefore give it no independent weight as
-evidence of MT8186 review or testing. [Dudau’s
-reply](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-July/109417.html) |
-| 4.3 | The commit link leads to the patch submission. I found no
-separate MT8186 incident report, hardware test result, or affected-user
-count. |
-| 4.4 | The other v2 patches convert separate drivers, including the
-MT8186 AFE and MT8195 SOF drivers. None is needed for this call-site
-change. [Series cover
-letter](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112563.html) |
-| 4.5 | The completed stable-list subject search returned no matches.
-Some broader archive queries returned HTTP 403 or 503, so a definitive
-claim about all prior stable discussion is unverified. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID to v2, patch 15 of
+  21. It found v1 on September 21 and v2 on September 23, 2026. Charles
+  Keepax asked that the duplicate bus-probe error message move into the
+  helper. V2 implements that request and received his `Reviewed-by`. No
+  later revision, WM8985 objection, or stable nomination appeared in the
+  retrieved discussion. [V1 feedback](https://lore.kernel.org/linux-
+  sound/arEalD61KwxqRt1g@opensource.cirrus.com/) · [V2
+  review](https://lore.kernel.org/linux-
+  sound/arOUInKl4Nax1IGm@opensource.cirrus.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that ASoC maintainers Mark Brown
+  and Liam Girdwood, reviewer Charles Keepax, `linux-sound`, `linux-
+  kernel`, and the Cirrus patches list received the submission. Brown
+  was the upstream committer. [Submission](https://patch.msgid.link/2026
+  0923061305.4041197-16-chancel.liu@oss.nxp.com)
+- **4.3 Record:** The author explicitly described this series as a code
+  audit. Hardware testing on WM8962 had established the broader card-
+  rebind lifetime problem with notifier and input-device resources. The
+  author had no hardware test for this WM8985 regulator fix. No
+  affected-user count was reported. [V2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
+  WM8962 report](https://lore.kernel.org/linux-
+  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The adjacent patches address MAX98095 clocks and
+  WM8955 regulators in their respective drivers. Patch 15 contains the
+  complete WM8985 change. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.5 Record:** Targeted stable-archive searches found no matching
+  discussion of this fix or a reason to withhold it. That finding is
+  limited to the accessible archive and carries no weight in the
+  verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified function is the file-local
-`platform_parse_resource()`. |
-| 5.2 | Its sole direct caller in this driver is `mt8186_dsp_probe()`.
-Both the MT8186 and MT8188 descriptors reach that probe because MT8188
-copies the MT8186 operations. [Direct caller](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:203) · [Shared operations and
-device matches](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:504) |
-| 5.3 | The parser assigns the pool, looks up the second region, checks
-DRAM alignment and size, then obtains and maps MMIO resources. Several
-of those later operations can return an error after assignment. The
-caller also has a later `-EPROBE_DEFER` path. [Resource
-parsing](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:58) · [Probe
-deferral](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:270) |
-| 5.4 | The call chain is `sof_of_probe()` → `snd_sof_device_probe()` →
-`sof_probe_continue()` → `sof_init_environment()` → `snd_sof_probe()` →
-`mt8186_dsp_probe()` → `platform_parse_resource()`. Driver core releases
-devres on unbind and when a probe error propagates to it. With optional
-SOF workqueue probing, a later worker error is logged and cleanup occurs
-on eventual unbind. [SOF probe dispatch](/home/sasha/linux-
-cve/sound/soc/sof/core.c:714) · [Driver-core cleanup](/home/sasha/linux-
-cve/drivers/base/dd.c:594) |
-| 5.5 | The local MT8195 SOF driver has the same unmanaged call. The
-i.MX SOF code provides a comparison with an explicit reserved-memory
-release. [MT8195](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) ·
-[i.MX](/home/sasha/linux-cve/sound/soc/sof/imx/imx-common.c:335) |
+- **5.1 Record:** The four functions under review are the new regulator
+  helper, the component probe, and the two bus probes.
+- **5.2 Record:** The I²C and SPI cores dispatch their respective driver
+  `.probe` callbacks. Those callbacks are the helper's only callers.
+  ASoC invokes `wm8985_probe()` through the component driver's `.probe`
+  callback during card binding. [I²C dispatch](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:592) · [SPI
+  dispatch](/home/sasha/linux-cve/drivers/spi/spi.c:621) · [WM8985
+  component driver](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1107)
+- **5.3 Record:** `devm_regulator_bulk_get()` obtains the consumers.
+  `regulator_bulk_enable()` controls power using those handles. The
+  component probe also calls `wm8985_reset()`, updates registers, and
+  adds widgets. Disabling supplies on power-down or reset failure does
+  not release consumer references. [Component probe](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1027) · [Bias-off
+  path](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1003)
+- **5.4 Record:** The bind path is `snd_soc_bind_card()` →
+  `soc_probe_link_components()` → `soc_probe_component()` →
+  `snd_soc_component_probe()` → `wm8985_probe()`. Card cleanup removes
+  the component from the card and clears `component->card`, permitting
+  another probe while the bus device persists. The machine driver's
+  owner-writable sysfs bind/unbind controls provide an administrative
+  route. [Bind path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) ·
+  [Component removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) ·
+  [Sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local WM8993 already acquires bulk supplies from its
+  I²C probe. Local WM8955 has the analogous component-probe lookup
+  addressed separately by series patch 16. [WM8993](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8993.c:1655) · [WM8955](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8955.c:878)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reports **v7.3.6**, at `1a0388846138e`. The
-unmanaged call is present at line 52. `mt8186_dsp_remove()` unregisters
-the IPC device, shuts down the DSP, powers off SRAM, and disables
-clocks. It leaves the reserved-memory assignment in place. [Remove
-callback](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:291) |
-| 6.2 | **Clean apply.** The local driver file matches the upstream
-parent blob exactly. `git apply --check --index` succeeded. The patched
-ARM64 driver object compiled against this tree and references the symbol
-defined by the separately compiled OF object. |
-| 6.3 | File history and inspection of the SOF, platform DMA, and
-driver-core teardown paths found no equivalent release for this
-assignment. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile independently reports 7.3.6. The managed
+  lookup remains inside the local component probe. [Local
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
+- **6.2 Record:** `git apply --check --verbose` passed. The two bus
+  hunks applied with an 18-line offset from unrelated DAI-format code.
+  No edits were required. I applied and built the patch in an isolated
+  checkout of the same commit.
+- **6.3 Record:** The path-limited history search and direct inspection
+  found no equivalent fix. The local component driver has no remove
+  callback that releases these consumers. [Component
+  callbacks](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1107)
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **Peripheral, platform-specific.** The change affects the
-MediaTek audio-DSP platform driver under ASoC/SOF. Its scope includes
-both supported DSP compatibles. |
-| 7.2 | The broader SOF subsystem has recent fixes in the checkout. The
-MediaTek directory has lower churn, and the most recent local change to
-this particular file was the July 2025 resource-lookup conversion. |
+- **7.1 Record:** **PERIPHERAL** in the requested impact classification.
+  This change affects the Wolfson WM8985/WM8758 ASoC codec driver.
+  [Driver Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2699)
+- **7.2 Record:** The codec subsystem is active. Its latest 20 local
+  changes include power-down GPIO handling, runtime PM on unbind, clock
+  fixes, and control corrections. WM8985 file history independently
+  establishes the age of this particular defect.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected systems use `CONFIG_SND_SOC_SOF_MT8186` and a matching
-device. Two concrete in-tree examples are MT8186 Corsola and MT8188
-Geralt. Both enable the DSP and name a non-reusable `shared-dma-pool` as
-its first memory region. [Corsola](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:176) ·
-[Geralt](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:195) |
-| 8.2 | A successful assignment followed by unbind, or a later
-synchronous probe failure, leaves the same device vulnerable to failed
-reassignment. This is a lifecycle event, with no timing race required.
-The verified manual bind and unbind interfaces are owner-write-only,
-mode `0200`. Frequency in deployed systems and an unprivileged trigger
-are unverified. [Bus attributes](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 | **Medium severity.** The concrete functional failure is loss of
-SOF DSP availability on reprobe. The OF assignment record also remains
-allocated. I found no evidence of a kernel crash, corruption, or
-privilege escalation. |
-| 8.4 | **High benefit for an affected reprobe, low regression risk.**
-One call-site substitution restores a usable device lifecycle. The
-additional allocation and its early `-ENOMEM` return are the principal
-implementation cost. |
+- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_WM8985`, a
+  supported codec on I²C or SPI, and `CONFIG_REGULATOR`. The I²C table
+  covers WM8985 and WM8758. The SPI probe selects WM8985. With regulator
+  support disabled, the bulk-get stub returns success without allocating
+  consumers. [Bus support](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1134) · [Regulator
+  stub](/home/sasha/linux-cve/include/linux/regulator/consumer.h:446)
+- **8.2 Record:** The trigger is another card bind while the codec bus
+  driver remains bound. Ordinary audio playback does not invoke the
+  component probe. Field frequency and an unprivileged trigger are
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** Each additional successful lookup
+  loses the prior four handles and leaves regulator open counts
+  elevated. The regulator core allocates a consumer and increments
+  `open_count` on get, then frees it and decrements the count on put. A
+  crash, audio outage, or memory exhaustion on this codec was not
+  established. [Consumer allocation](/home/sasha/linux-
+  cve/drivers/regulator/core.c:2042) · [Open count
+  increment](/home/sasha/linux-cve/drivers/regulator/core.c:2520) ·
+  [Release](/home/sasha/linux-cve/drivers/regulator/core.c:2657)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  prevents cumulative loss on affected machines. Its principal
+  compatibility consideration is earlier supply lookup. Both transports
+  passed a test that checked successful handle reuse and propagation of
+  deferred probe before component registration.
 
-### Phase 9 — Final synthesis
+### Phase 9 — Decision
 
-**9.1 Record:** The technical case rests on a demonstrable failed second
-assignment, two matching board descriptions, a missing release in this
-checkout, an existing helper, and a clean one-line backport. The
-limitations are the narrow trigger, the extra allocation, and the
-absence of an on-board test or field report. The verdict does not depend
-on an inferred crash, a review trailer, or prior stable-list activity.
+- **9.1 Record:** Evidence for backporting includes the demonstrable
+  leak in this checkout, a private single-driver fix, review by a
+  Wolfson codec contributor, clean application, compilation, and focused
+  callback testing. The counterweights are the narrower rebind trigger,
+  earlier supply lookup, and lack of a physical codec test. Field
+  incidence remains unknown.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Inspected acquisition and
-release, cross-compiled both ARM64 objects, and exercised the lifecycle
-in an isolated host test. Hardware execution remains unverified. |
-| Fixes a real user-affecting bug | PASS | A stale pool assignment can
-prevent the DSP driver from binding again. |
-| Important issue | PASS | Loss of the affected device’s functionality
-on reprobe is a concrete, medium-severity failure. |
-| Small and contained | PASS | One replacement line in one driver
-function. |
-| No new feature or API | PASS | Uses an existing exported helper. |
-| Applies to the local tree | PASS | Exact parent-file match, successful
-apply check, and successful focused build. |
+| Obviously correct and tested | PASS | Ownership and teardown order
+verified in source. Patched object built and callback tests passed with
+mocked services. Hardware coverage remains unverified. |
+| Fixes a real bug | PASS | Rebinding overwrites four outstanding
+consumer handles. |
+| Important issue | PASS | Repeatable, cumulative kernel resource loss
+on a supported driver lifecycle path. |
+| Small and contained | PASS | One driver, +25/−10, 67 lines in the
+standard diff including context and headers. |
+| No new feature or API | PASS | One private helper using the existing
+regulator API. |
+| Applies to this tree | PASS | Exact upstream patch applied to v7.3.6
+and compiled. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver resource-lifetime fix.
-
-**9.4 Record:** The verified reprobe failure and low backport risk
-justify taking the commit unchanged for v7.3.6.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** The verified lifetime defect and low-risk correction
+  justify backporting to this checkout.
 
 ### Verification
 
-- **Phase 1.** Located the exact commit with a path-limited subject
-  search and read `git show --no-patch --format=fuller`. Confirmed the
-  author, committer, complete trailers, and scope of the author’s claim.
-- **Phase 2.** Read the patch with `git show --numstat --patch`, then
-  inspected the local driver, OF assignment list, devres wrapper, and
-  coherent DMA callbacks. Confirmed the single hunk, region index,
-  allocation ordering, release behavior, and `-EBUSY` check.
-- **Phase 3.** Ran line-limited blame, inspected the introducing and
-  helper commits, checked ancestry with `git merge-base --is-ancestor`,
-  and reviewed path-limited file and author history plus `MAINTAINERS`.
-  Confirmed the introduction, prerequisite, sibling conversion, and
-  maintainer roles.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the recovered
-  thread, the v1 review, and the v2 submission and reply from the
-  MediaTek archive. Direct lore access and some searches failed with
-  HTTP 403/503. The completed stable-list search produced no match.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and direct
-  source reads to trace probe, removal, optional workqueue dispatch,
-  driver-core unwind, and sibling implementations. Confirmed that both
-  DSP compatibles use the affected probe.
-- **Phase 6.** Checked the Makefile version, HEAD, driver blob,
-  upstream-parent diff, apply check, and affected-file status. Built
-  `mt8186.o` and `of_reserved_mem.o` from a temporary patched v7.3.6
-  source copy with ARM64 defconfig. `nm` confirmed the driver reference
-  and helper definition. Temporary-space exhaustion and two incomplete
-  source subsets interrupted earlier attempts. The final build completed
-  successfully.
-- **Phase 7.** Reviewed dated, path-limited logs for the target file,
-  MediaTek SOF directory, and broader SOF subsystem. Confirmed the
-  activity assessment.
-- **Phase 8.** Checked both board device trees, Kconfig, DMA pool
-  selection, sysfs permissions, and teardown code. A host-side test
-  exercised the checkout’s OF and DMA functions with mocked device-tree
-  lookup and devres dispatch. The unmanaged second assignment returned
-  `-EBUSY`. Two managed assignment/cleanup cycles succeeded and emptied
-  the assignment list. A simulated devres allocation failure left the
-  device unassigned.
-- **Phase 9.** Compared the evidence against the checkout’s stable
-  rules. **Unverified:** physical-board execution, field incidence, and
-  exhaustive stable-list history. [Local stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit with a subject- and path-limited `git log`.
+Read the full message and trailers with `git show`. |
+| 2 | Read all three diff hunks, checked `--numstat`, counted the
+standard diff, and inspected regulator allocation, overwrite, release,
+and devres ordering. |
+| 3 | Blamed the component and bus probes, followed blame through the
+component conversion, used path-limited history and pickaxe searches,
+and inspected the introducing diff. `git merge-base --is-ancestor`
+confirmed the introduction is in local `HEAD` and v3.16-rc1, and absent
+from v3.15. Checked the author's subsystem history and the neighboring
+upstream commits. |
+| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` found the exact submission,
+revisions, recipients, and discussion. Read the v1 and v2 mailboxes and
+the earlier WM8962 report. Direct browser fetches failed and direct
+archive queries returned HTTP 403. The `b4` archive backend retrieved
+the threads and returned no match for the targeted stable queries. |
+| 5 | Semcode was unavailable. Used source searches to trace both bus
+dispatchers, component allocation and dispatch, card registration and
+teardown, regulator get/put, sysfs permissions, and sibling drivers. The
+inspected lifecycle and driver files matched `HEAD`. |
+| 6 | Checked `git describe`, the Makefile, the local file history, the
+diff from the upstream parent, and `git apply --check`. Applied the
+patch to a temporary checkout at the verified SHA. `git diff --check`
+passed. |
+| 7 | Read the local Kconfig and `MAINTAINERS` entries and inspected the
+20 most recent codec-subsystem commits. |
+| 8 | Built `wm8985.o` with WM8985 as a module and I²C, SPI master, and
+regulators enabled. An initial sparse build lacked a SELinux host-tool
+header. The build passed after including that source directory. `nm`
+confirmed both bus probes and the real regulator API references. A
+temporary harness using the patched callback bodies passed supply-name,
+single-acquisition, repeated component-probe, reset-error cleanup, and
+deferred-probe checks on both transports. |
+| 9 | Compared the evidence with the local stable rules. Physical
+WM8985/WM8758 behavior, field frequency, and an unprivileged trigger
+remain unverified and were excluded from the decision. |
 
 **YES**
 
- sound/soc/sof/mediatek/mt8186/mt8186.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/codecs/wm8985.c | 35 +++++++++++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
 
-diff --git a/sound/soc/sof/mediatek/mt8186/mt8186.c b/sound/soc/sof/mediatek/mt8186/mt8186.c
-index c1bea967737d5..a5ccee87e684e 100644
---- a/sound/soc/sof/mediatek/mt8186/mt8186.c
-+++ b/sound/soc/sof/mediatek/mt8186/mt8186.c
-@@ -49,7 +49,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
- 	struct mtk_adsp_chip_info *adsp = data;
+diff --git a/sound/soc/codecs/wm8985.c b/sound/soc/codecs/wm8985.c
+index f400f528321db..4d628e03418aa 100644
+--- a/sound/soc/codecs/wm8985.c
++++ b/sound/soc/codecs/wm8985.c
+@@ -1024,23 +1024,30 @@ static int wm8985_set_bias_level(struct snd_soc_component *component,
+ 	return 0;
+ }
+ 
+-static int wm8985_probe(struct snd_soc_component *component)
++static int wm8985_get_regulators(struct device *dev,
++				 struct wm8985_priv *wm8985)
+ {
+ 	size_t i;
+-	struct wm8985_priv *wm8985;
  	int ret;
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_err(dev, "of_reserved_mem_device_init failed\n");
+-	wm8985 = snd_soc_component_get_drvdata(component);
+-
+ 	for (i = 0; i < ARRAY_SIZE(wm8985->supplies); i++)
+ 		wm8985->supplies[i].supply = wm8985_supply_names[i];
+ 
+-	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8985->supplies),
+-				 wm8985->supplies);
+-	if (ret) {
+-		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
+-		return ret;
+-	}
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(wm8985->supplies),
++				      wm8985->supplies);
++	if (ret)
++		dev_err(dev, "Failed to request supplies: %d\n", ret);
++
++	return ret;
++}
++
++static int wm8985_probe(struct snd_soc_component *component)
++{
++	size_t i;
++	struct wm8985_priv *wm8985;
++	int ret;
++
++	wm8985 = snd_soc_component_get_drvdata(component);
+ 
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8985->supplies),
+ 				    wm8985->supplies);
+@@ -1153,6 +1160,10 @@ static int wm8985_spi_probe(struct spi_device *spi)
  		return ret;
+ 	}
+ 
++	ret = wm8985_get_regulators(&spi->dev, wm8985);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&spi->dev,
+ 				     &soc_component_dev_wm8985, &wm8985_dai, 1);
+ 	return ret;
+@@ -1189,6 +1200,10 @@ static int wm8985_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	ret = wm8985_get_regulators(&i2c->dev, wm8985);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 				     &soc_component_dev_wm8985, &wm8985_dai, 1);
+ 	return ret;
 -- 
 2.53.0
 
