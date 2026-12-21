@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9CD60C62B7
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829C660C70F8
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=WkMvy55z;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4snuzxs
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=SwlQBEPS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZWG5s1W
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 1AB3A6048F;
-	Mon, 21 Dec 2026 18:42:56 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 1AB3A6048F
+	by alsa0.perex.cz (Postfix) with ESMTPS id A424060464;
+	Mon, 21 Dec 2026 18:43:11 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A424060464
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874986;
-	bh=XpyHbWXbEPSfSG15r7EeUzpng5RfTd0uyZn15v/w6Fo=;
+	s=default; t=1797875001;
+	bh=mHBVozdhRbEkcaiNPHOF8Xw8GWsTfxslvmM9DSR/MZo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=WkMvy55zoZZmJqjfjxEbmCmmBIwBFg9XDF+diDO5not7VLfiDZP93UUOob/O4o2Jn
-	 wHXEeB2bNyDpXASmXO+3tPGLmuIlHJRJEMFK+k1otVw0FaPi/QNUj6nNFbPjJ5kA30
-	 Y3XNri24RQtHiusyvf6WOvMrL2YCit+QAen94p5A=
+	b=SwlQBEPS6givdUGe3QKBVhJpxJuY3wf8U/UH1Fxg/mv1VeUZekyFbn5R74cJiUrgX
+	 t19HdAlzkyQQdH6wM0OXCviJ4k6PaJWLq+o1N4ZA7w6vuOheXBRTnEqmGvSQ55Z0v+
+	 rIUj8ivM/fZyBXZiKj2gDxb+X1Imbmi02CCmKOAw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 41CACF8984E; Mon, 21 Dec 2026 18:34:38 +0100 (CET)
+	id 141C2F89863; Mon, 21 Dec 2026 18:34:45 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id ECDFFF89850;
-	Mon, 21 Dec 2026 18:34:37 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id AB2F5F89869;
+	Mon, 21 Dec 2026 18:34:45 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 9F9F7F8982F; Mon, 21 Dec 2026 18:34:33 +0100 (CET)
+	id EC2F3F8984F; Mon, 21 Dec 2026 18:34:40 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,64 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874472;
-	b=YIwwDXKjO8egAFF1/itcEKM+chjJipSqGS5b8o+tIM2qAYRHxZTLa0pJmE6qvfcMkyh8
-	 fAaIhngw4EVmR+h2+ZDzDio5jVZKYe0ca66D7QA2FzMjJEiO4uTmYePWHgPq/2TEhhbx0
-	 EU4PnxmUPjEaJJBfem5c3rp/qBqewUjx/R6/Jaxi/OmpSKSiMHBWncI8thTgop3wDhiWi
-	 tk/B6EwhffwsDOjzM9eRqOVyT+uEsEmp10pSBf+amuOJ7vySeXG6QqxE1EI2K3fz+GhNa
-	 Bl+DnYsfuDAf59WpeQfmAGIoKVhwedKc8QJL+QVtVrhyVJsKfze5gs7dGyuWyUkc3qw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874476;
+	b=XdSjNYjGJXFh19d4KA8JsCFa93FTdq7WI1kLd55k2wm9IYmD/2usXKXSaGS3M/kcYmog
+	 3mtp/WiTao0TpHkHwb4O8ldqtuo3e/zYA8hhZchze5/ZQaYG7RAfbvumPPTMNOynF6lxs
+	 KzxeFVLqemsw9G48zEGehHflfzmsvIpYcyAkFiFtDDzbhymr7LYVv7CkNmiCy/6kJ8c6X
+	 mXyDkXo0/w9yWbMC3RuDv7BrQstIKzxftNEcpj2CmSlmhs8kH5YH1jS0QCvYNowoSMG3p
+	 7O2MYtE56BGv4YWFgQbQv44hc0MCPAKxAkourVjSh8LmlmTotdgA2OQ9rGl+gqx1Ptw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874472;
+	c=relaxed/simple; t=1797874476;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=XpyHbWXbEPSfSG15r7EeUzpng5RfTd0uyZn15v/w6Fo=;
-	b=VBlAd4EAZ+5/quDVqpvtU6LBOVqsVTY6IwaLkJ4FLWy+iKXDY+rUI32Xhlq2zPTycTXx
-	 v+w1Wl5Zgofq91N98KoHpW6vDDZPB/kg1If90dd4/1MLZbQNpyClBtLHxMUclY8p+5Wdc
-	 XKwm3Jfs0/0OoAMAz63Qva6YEIEquTHrfd6kikVtQmsRLbXQtrSIqJWIJnB59Vco4X2Bk
-	 voVPlTdSS7y0w9UmyQmhNT/gGrAqIKcFQMyA77gwIV0jUPOMe+BC4XcygVTC4yfIgJ05Z
-	 fIyCHM47smVy+0gPBnEm6/kxQaRnoCxbaP5nTc6ttBT1OKWwSqdd7oz5y43HHOffS8w==
+	bh=mHBVozdhRbEkcaiNPHOF8Xw8GWsTfxslvmM9DSR/MZo=;
+	b=Yw62Y8zGR6NIuWMk+ts9ZewJdKlb0JMeRc0ho9rf6ERS8GydxnZeuIVpMazmlTnMYNs8
+	 w22WHPSa0s6i0L5TQe/QatLKLGrOsIxcWACpQlyqc7QY7RX6SaZTArbDFV1WPpO+fXtv+
+	 Z/OSeZWmnBWTp764H4rmHUmHp7ZIyiXAS7oJTz5dHl5A+sOUH7wPMRyZlYcIxZ5XHMKpW
+	 g+RECJ/J4lO7DChTrasiRrr2yYZnL9XQA4m2kRAPyAjPA9S1msMjppQ5LdxXnvPGNipXB
+	 MQ5tnZvmbxSavMyNCk4OdMAA1Q7wutpUj4Ujb7wYuK5RUpA/pXpLKAIo1CQ754gthBQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=B4snuzxs;
+ header.s=k20260515 header.b=lZWG5s1W;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id EF4B3F8061B
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz EF4B3F8061B
+	by alsa1.perex.cz (Postfix) with ESMTPS id 83B0FF80149
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:35 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 83B0FF80149
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=B4snuzxs
+ header.s=k20260515 header.b=lZWG5s1W
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C16C945565;
-	Mon, 21 Dec 2026 17:34:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBACB1F000DA;
-	Mon, 21 Dec 2026 17:34:28 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4E3E44031E;
+	Mon, 21 Dec 2026 17:34:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365CD1F000D9;
+	Mon, 21 Dec 2026 17:34:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874469;
-	bh=MLjeA8B8vlj+HknBwy2GwMw+dyQgbAtxpwUwCwe/C4w=;
+	s=k20260515; t=1797874474;
+	bh=PwvhpjjtqdYHd8Vc9Z3szWuoXCiRoqUBzzYn45j+7r0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B4snuzxsccS1n0lX3h8lqZlB7pRumNZpJQqfe5wissrnwrbLPcWfWE5Ya3KKLLueq
-	 BGr/WfJwieSp3tQx9NCPabZtvNgoHsjdW3JkPLtpdj0fgXMwkTdtQ42VojbOTbuQ3n
-	 x4pa2Rwi3QkEvJ2Ta1Y7HQQOYTGzV310fsc4nTgw2fVhwdrKVFMCMs+Fs+BAAU9uQf
-	 STLRYvHBsZbqLDnDGy2IaivKcELog5+OqXrf8n8UtplvqQvlwMW5VLtWwZlJhOvFEW
-	 nBfgjz90X8FsAYSzIOmMSzrZZ4z9zCM/foNYLcykgwq9mJ0w4Q0sAgeGauu1/t2MEF
-	 U5wLuUBBzljjw==
+	b=lZWG5s1WNt8fF/Alnyi8cQ24X54SNxc69S2vOqT3vFjkAlyIhGCfSO2Hk3rdZAGme
+	 xDs5Y4+ev5fD15WSfHSB9WdNMaqWnPCurj+Vz8h/RFcQ/GQqUd4g+SVtajH+I8sP8A
+	 IyWjenlMGDAafnz9pb1k2RNYkVOiMu1bTMqHgmZYRRDkuwYcmphTJHYuu9q+5E4iqO
+	 /xzP7kIDM4ox8Pdl3gsXQdidmZ0pEyg5+iNnnpBua+52Tyi0t9MZmDVtGOF7oAw5UZ
+	 3A5TFDCTBaFmn0pPvNPxdk9ZmhBXxUxrvTpNpTNnVGAQAHiVP6nM46IZJ7nJofFS8w
+	 G4ujjJkeVmt9w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shuming Fan <shumingf@realtek.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Aayush Kumar <aayushkmx@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	yung-chuan.liao@linux.intel.com,
+	perex@perex.cz,
+	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soundwire: intel_auxdevice: add rt766/rt767 codec
- to wake_capable_list
-Date: Mon, 21 Dec 2026 11:59:58 -0500
-Message-ID: <20261221171316.1184659-683-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix speaker and mic mute LEDs
+ on IdeaPad Pro 5 14IAH10
+Date: Mon, 21 Dec 2026 12:00:01 -0500
+Message-ID: <20261221171316.1184659-686-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 7VOFT5U3IKSOTYSADTPBGES3RZUKGREC
-X-Message-ID-Hash: 7VOFT5U3IKSOTYSADTPBGES3RZUKGREC
+Message-ID-Hash: FZVWEC3XOQUY4RMOKA57LWQIW7DAVIOB
+X-Message-ID-Hash: FZVWEC3XOQUY4RMOKA57LWQIW7DAVIOB
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/7VOFT5U3IKSOTYSADTPBGES3RZUKGREC/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FZVWEC3XOQUY4RMOKA57LWQIW7DAVIOB/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,295 +129,256 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Shuming Fan <shumingf@realtek.com>
+From: Aayush Kumar <aayushkmx@gmail.com>
 
-[ Upstream commit 2e9eff8847a46530ab937696f340b9d5bea2e4ef ]
+[ Upstream commit 9e4b51e048d2c402ae8954080bc45576d23a20dd ]
 
-rt766/rt767 have wake capability. Add it to the wake_capable_list.
+The speaker and microphone mute LEDs on the IdeaPad Pro 5 14IAH10
+do not follow the ALSA mute state. This machine has an ALC287 codec
+with SSID 17aa:3914, but shares PCI SSID 17aa:3843 with the Yoga
+Book 9i and currently gets its fixup.
 
-Signed-off-by: Shuming Fan <shumingf@realtek.com>
-Link: https://patch.msgid.link/20260929-rt766-wake-v3-1-09c0b82c72a6@realtek.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Add a codec SSID quirk that runs the IdeaPad ACPI LED fixup. Chain
+the existing bass speaker amp fixup so the audio setup is retained.
+
+Tested on the IdeaPad Pro 5 14IAH10: muting and unmuting the
+headphone sink toggled the physical speaker mute LED. Muting both
+microphone controls changed the ALSA mic LED state from 0 to 1.
+
+Signed-off-by: Aayush Kumar <aayushkmx@gmail.com>
+Link: https://patch.msgid.link/20261014072505.60358-1-aayushkmx@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2e9eff8847a4` to the checked-out v7.3.6 tree.** Its codec
-driver already recognizes RT766 and RT767, but its Intel SoundWire
-controller can enumerate either codec before the driver supplies its
-wake capability. In that order, the controller skips the device-number
-allocation and register programming needed to recognize the codec’s wake
-signal. I verified that a three-way apply produces exactly the two
-intended table entries, compiled the resulting driver object, and tested
-the affected callbacks. Physical wake from either codec remains
-unverified.
+I recommend backporting this commit (upstream 9e4b51e048d2c) to v7.3.6.
+It is a small hardware quirk for one Lenovo laptop, it applies cleanly,
+and it cannot change behaviour on any other machine.
 
-## Phase 1 — Commit message
+**Tree:** `git describe HEAD` gives v7.3.6 (Makefile 7.3.6). The
+upstream commit first appears in next-20261015.
 
-- **1.1 Record:** Subsystem `soundwire: intel_auxdevice`, verb `add`.
-  The stated intent is to identify RT766 and RT767 as wake-capable
-  peripherals.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Shuming Fan
-  <shumingf@realtek.com>`, the `Link:` to the v3 submission, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers. [Original submission](https://patch.msgid.link/20260929-
-  rt766-wake-v3-1-09c0b82c72a6@realtek.com)
-- **1.3 Record:** The author states that both codecs support wake. The
-  message gives no affected version, user report, test result, or
-  observed failure. The enumeration-order explanation comes from the
-  code and the commit that introduced the table.
-- **1.4 Record:** This is a hardware-correctness fix expressed as an ID
-  addition. The table determines how the controller assigns numbers and
-  configures wake routing. [Upstream commit](https://code.googlesource.c
-  om/linux/torvalds/linux/%2B/2e9eff8847a46530ab937696f340b9d5bea2e4ef)
+---
 
-## Phase 2 — Diff
+## Phase 1: Commit message
 
-- **2.1 Record:** One file, one hunk, two insertions, zero deletions.
-  Only the initializer for `wake_capable_list[]` in
-  `drivers/soundwire/intel_auxdevice.c` changes. No function body
-  changes.
-- **2.2 Record:** Before the patch, both Realtek IDs miss the lookup.
-  Afterward, manufacturer `0x025d` with part `0x766` or `0x767` matches.
-  When `slave->prop.wake_capable` is already true, the existing code
-  already takes the wake-capable path.
-- **2.3 Record:** The defect is hardware misclassification during
-  enumeration. Peripheral properties start zeroed, and `sdw_bus_probe()`
-  reads the codec properties after the driver’s probe succeeds. If
-  enumeration comes first, the table is what tells Intel to reserve a
-  system-unique number and program the controller. The core retains that
-  number for subsequent assignments. [Probe ordering](/home/sasha/linux-
-  cve/drivers/soundwire/bus_type.c:119) · [Device-number
-  assignment](/home/sasha/linux-cve/drivers/soundwire/bus.c:752)
-- **2.4 Record:** The two pairs agree with the existing codec driver’s
-  IDs. The lookup compares both fields, and allocation, programming, and
-  release use the same wake-capability test. The principal resource
-  constraint is the existing pool of six wake-capable numbers. [Codec
-  IDs](/home/sasha/linux-cve/sound/soc/codecs/rt766-sdca-sdw.c:234) ·
-  [Pool definition](/home/sasha/linux-
-  cve/include/linux/soundwire/sdw_intel.h:454)
+- **1.1 Subject:** `ALSA: hda/realtek:` with the verb "Fix". It fixes
+  the speaker and mic mute LEDs on the IdeaPad Pro 5 14IAH10.
+- **1.2 Tags:**
+  - Signed-off-by: Aayush Kumar (author).
+  - Signed-off-by: Takashi Iwai (the HDA maintainer, who applied it).
+  - Link: patch.msgid.link/20261014072505.60358-1-aayushkmx@gmail.com.
+  - There are no Reported-by, Fixes or Cc: stable tags, which is
+    expected for this review.
+- **1.3 Body:**
+  - The machine has an ALC287 codec with codec SSID 17aa:3914. It shares
+    PCI SSID 17aa:3843 with the Yoga 9i / Yoga Book 9i, so it currently
+    gets their fixup, and that fixup does not wire up the IdeaPad ACPI
+    LEDs.
+  - Symptom: the physical mute and mic-mute LEDs don't follow the ALSA
+    state.
+  - The author tested it on the real hardware.
+- **1.4 Hidden fix?** No. It is an explicit hardware quirk fix for a
+  mis-matched machine.
 
-## Phase 3 — Git history
+## Phase 2: Diff
 
-- **3.1 Record:** Blame identifies `e66f91a2d10b` as the origin of the
-  table and lookup, first present in the v6.6 development cycle. Its
-  message explicitly documents enumeration preceding codec probe and the
-  need for a system-unique HDaudio address. The relevant omission for
-  these two codecs dates to their driver support in `b50ecf5873df`,
-  present by v7.3-rc1.
-- **3.2 Record:** There is no `Fixes:` target to follow. Ancestry checks
-  independently confirmed that the allocator, codec driver, and
-  subsequent codec ID update `60e73c07b3fc` are present in this
-  checkout.
-- **3.3 Record:** Recent history includes equivalent table additions for
-  RT721 (`8168dba757c0`) and CS42L44 (`d08e4d919739`). Upstream RT718
-  and TI codec additions account for the differing patch context.
-- **3.4 Record:** Shuming Fan authored the local RT766/RT767 driver and
-  its additional device IDs. His SoundWire history also includes stream
-  and debugfs changes. `MAINTAINERS` lists Vinod Koul and Bard Liao as
-  the SoundWire maintainers. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25714)
-- **3.5 Record:** The candidate introduces no symbol or executable-code
-  dependency. The existing allocator, assignment callback, and release
-  callback are sufficient. The earlier series’ ASoC changes are
-  addressed below.
+- **2.1** One file, +12 lines:
+  - one new enum value;
+  - one new `hda_fixup` entry (`alc_fixup_ideapad_acpi`, chained to the
+    existing `ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP`);
+  - one `HDA_CODEC_QUIRK(0x17aa, 0x3914, ...)` table entry.
+- **2.2 Before:** the PCI SSID match on 0x3843 gives
+  `ALC287_FIXUP_LENOVO_YOGA_BOOK_9I`. Its function,
+  `alc287_fixup_lenovo_yoga_book_9i()`, picks
+  `ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP` for any codec SSID other than
+  0x17aa3881. That chain is s740 coef → THINKPAD_HEADSET_JACK → X1_GEN7
+  → THINKPAD_ACPI. It has no ideapad LED hookup, and thinkpad_acpi
+  doesn't exist on an IdeaPad.
+- **2.2 After:** the codec SSID 0x17aa3914 matches first. It runs
+  `hda_fixup_ideapad_acpi`, which registers the mute and micmute LED
+  cdevs, then continues into exactly the same chain the machine ran
+  before. Audio setup is unchanged.
+- **2.3 Category:** hardware quirk / SSID-collision disambiguation
+  (category h).
+- **2.4 Quality and risk:**
+  - The fix is obviously correct.
+  - `hda_fixup_ideapad_acpi` is a no-op without `CONFIG_IDEAPAD_LAPTOP`,
+    or when `is_ideapad()` fails (it requires vendor 0x17aa plus an
+    LHK2019 or VPC2004 ACPI device).
+  - Chaining ideapad_acpi in front of a thinkpad_acpi chain already
+    exists in this tree: `ALC269_FIXUP_LENOVO_XPAD_ACPI`
+    (alc269.c:5117).
+  - Regression risk is limited to codec SSID 17aa:3914.
 
-## Phase 4 — Mailing-list investigation
+## Phase 3: Git history
 
-- **4.1 Record:** `b4 dig` identified v1 on September 23, v2 on
-  September 24, and standalone v3 on September 29. Mark Brown asked for
-  threading and a cover letter on v1. Vinod Koul confirmed application
-  of v3. The retrieved threads contain no technical objection, hardware
-  test report, or stable nomination. A newer-revision check found no
-  later submission. The v3 email contains a stray v4 changelog template,
-  whose alternate message ID returned 404. [v1
-  discussion](https://lore.kernel.org/r/arPHDk4C5U4xAonI@sirena.co.uk) ·
-  [v3 maintainer reply](https://lore.kernel.org/r/179101569832.158974.16
-  885332546336665063.b4-ty@kernel.org)
-- **4.2 Record:** `b4 dig -w` confirmed that v3 went to Vinod Koul and
-  copied the Linux sound and kernel lists, Oder Chiou, and other Realtek
-  recipients. Koul’s reply confirms upstream acceptance. It contains no
-  independent testing endorsement.
-- **4.3 Record:** The commit links to the submission. I found no
-  separate RT766/RT767 wake-failure report, reproduction, or affected-
-  user count.
-- **4.4 Record:** In v2 this was patch 1/3. Patch 2 added generic ASoC
-  machine-driver codec information and routes. Patch 3 changed codec
-  initialization. Brown took patches 2 and 3 separately. The local tree
-  lacks those upstream commits and the generic RT766/RT767 route
-  entries. Intel bus numbering operates independently of those routes,
-  so this candidate fixes enumeration on its own. Full generic sound-
-  card setup is a separate matter. [v2 cover letter and discussion](http
-  s://lore.kernel.org/r/20260924-rt766-v2-0-e0b63606a5e8@realtek.com)
-- **4.5 Record:** Direct stable-archive queries returned HTTP 403. Two
-  archive mirrors returned no matches for `rt766`. I could not establish
-  a stable-specific discussion or objection.
+- **3.1** The 0x3843 Yoga Book 9i quirk and the ideapad LED helper are
+  both present in this tree. The helper has been unchanged since the
+  codecs were moved into `sound/hda/codecs` (6014e9021b28e).
+- **3.2** No Fixes: tag. The mis-match has existed for as long as the
+  0x3843 PCI quirk has, and that quirk is in this tree.
+- **3.3** The commit is standalone, not part of a series. Codec-SSID
+  quirks added around the same time are already in v7.3.y:
+  - 04bdd085d674f ThinkBook X G2 IAH
+  - 4d7046b68b9cb Acer AL16-31P
+  - a7f0b47d4e5d9 Minisforum V3
+- **3.4** This is the author's only sound/ commit. The patch went
+  through the subsystem maintainer.
+- **3.5** No dependencies. `alc_fixup_ideapad_acpi`,
+  `ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP` and the `HDA_CODEC_QUIRK` /
+  `match_codec_ssid` support all exist in this tree.
 
-## Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-- **5.1 Record:** The changed object is `wake_capable_list[]`. Its only
-  lookup function is `is_wake_capable()`.
-- **5.2 Record:** The lookup has three callers.
-  `intel_get_device_num_ida()` selects the allocator,
-  `generic_new_peripheral_assigned()` validates the assigned number and
-  conditionally programs the controller, and
-  `intel_put_device_num_ida()` releases the number during removal.
-  [Intel callbacks](/home/sasha/linux-
-  cve/drivers/soundwire/intel_auxdevice.c:127)
-- **5.3 Record:** On a wake match, `ida_alloc_range()` reserves a
-  system-unique number from 6 through 11. On ACE2.x,
-  `intel_program_sdi()` sets the corresponding bit in the link’s
-  `LSDIID` register. Lunar Lake’s low-power wake check examines exactly
-  bits 6 through 11 of HDaudio `STATESTS`. [SDI
-  programming](/home/sasha/linux-
-  cve/drivers/soundwire/intel_ace2x.c:1118) · [Wake-status
-  filter](/home/sasha/linux-cve/sound/soc/sof/intel/lnl.c:136)
-- **5.4 Record:** The verified path is Cadence status work →
-  `sdw_handle_slave_status()` → `sdw_program_device_num()` →
-  `sdw_assign_device_num()` → Intel allocation and assignment callbacks.
-  This is normal hardware enumeration. It requires no userspace syscall.
-  On ACE2.x, SOF starts the bus during DSP probe, before its machine
-  check. [Status handling](/home/sasha/linux-
-  cve/drivers/soundwire/bus.c:1916) · [Intel startup](/home/sasha/linux-
-  cve/sound/soc/sof/intel/hda.c:923) · [SOF probe
-  ordering](/home/sasha/linux-cve/sound/soc/sof/core.c:375)
-- **5.5 Record:** RT721 and multiple Cirrus codecs use the same table
-  mechanism. The RT766/RT767 codec match table already contains both
-  manufacturer/part pairs for SoundWire device versions 3 and 4.
+- **4.1** `b4 dig -a` found two versions:
+  - v1: 20261013183742.56071-1-aayushkmx@gmail.com. Takashi replied, and
+    v2 was then posted.
+  - v2: changelog "Add a comment about the conflicting PCI SSID; rebase
+    onto sound.git for-next". Takashi replied "Applied to for-next
+    branch now. Thanks."
+  - The applied version is v2, the latest.
+- **4.2** Reviewed and applied by Takashi Iwai, the HDA maintainer.
+- **4.3** There is no separate bug report; the author owns the affected
+  hardware.
+- **4.4** Single patch, no series.
+- **4.5** No stable-specific discussion found, and no objections in
+  either thread.
 
-## Phase 6 — Local applicability
+## Phase 5: Code semantics
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138e`. Both IDs are present in the codec driver and absent
-  from the local Intel wake table. [Local wake table](/home/sasha/linux-
-  cve/drivers/soundwire/intel_auxdevice.c:53)
-- **6.2 Record:** Plain `git apply --check` failed because neighboring
-  RT718 and TI entries differ. An isolated `git apply --3way --index`
-  succeeded without conflict. Its output was byte-for-byte identical to
-  the reviewed two-line backport and compiled successfully.
-- **6.3 Record:** A path-limited history search and direct inspection
-  found no equivalent local ID fix. The property-based path covers the
-  case where probing has already established wake capability. The early-
-  enumeration case remains exposed.
+- **5.1** No functions change. Only a fixup table entry and a quirk
+  table entry are added.
+- **5.2 / 5.4 Matching:** `snd_hda_pick_fixup()` (auto_parser.c:1023)
+  walks the quirk table in order. Entries flagged `match_codec_ssid` are
+  compared against the codec SSID; the rest are compared against the PCI
+  SSID. The first match wins, and the new entry sits before the 0x3843
+  PCI entry. This only runs at codec probe.
+- **5.3** `snd_hda_gen_add_mute_led_cdev` /
+  `snd_hda_gen_add_micmute_led_cdev` bind the ALSA controls to the
+  audio-mute / audio-micmute LED triggers. In this tree the LED
+  classdevs come from `drivers/platform/x86/lenovo/wmi-hotkey-
+  utilities.c`; its only difference from mainline is a 1-line change.
+- **5.5** The same disambiguation pattern is already used in the table:
+  0x38cf vs 0x3847, 0x38b1 vs 0x3852, and 0x38d5/0x3855 vs 0x3811.
 
-## Phase 7 — Subsystem context
+## Phase 6: Local tree
 
-- **7.1 Record:** **IMPORTANT**, platform-specific. This is Intel
-  SoundWire peripheral enumeration and HDaudio wake routing.
-- **7.2 Record:** The last 20 local SoundWire changes show active
-  maintenance in enumeration, clock handling, bus validation, Intel
-  controller code, and hardware quirks. The wake table itself is an
-  established mechanism.
+- **6.1** The bug exists here. The 0x3843 PCI quirk is at alc269.c:8356,
+  and the Yoga Book 9i dispatch is at lines 4473-4484.
+- **6.2** `git apply --check` succeeds: all three hunks apply, with line
+  offsets of -49, -59 and -74 and no fuzz.
+- **6.3** This tree has no other fix for 17aa:3914.
 
-## Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** The affected population is systems that enumerate an
-  RT766 or RT767 through the Intel SoundWire driver. The verified
-  register-level wake example is Lunar Lake.
-- **8.2 Record:** The trigger is device-number assignment while
-  `slave->prop.wake_capable` is false. Probe ordering can produce that
-  state. I found no field data on its frequency or evidence of a direct
-  unprivileged software trigger.
-- **8.3 Record:** **MEDIUM**, functional loss. The controller can skip
-  the routing needed to recognize a low-power codec wake. The verified
-  failure is the omitted programming. A missed headset event on a
-  particular machine was not documented.
-- **8.4 Record:** **Favorable benefit-to-risk ratio.** The fix gives two
-  supported codecs the routing their hardware requires. Effects on
-  allocation are confined to the existing six-slot wake pool. A full
-  pool can return `-ENOSPC`, but I found no affected topology reporting
-  exhaustion. [Allocator behavior](/home/sasha/linux-cve/lib/idr.c:368)
+HDA Realtek codec driver. It matters to many laptop users, the quirk
+tables change all the time, and quirk additions routinely go to stable.
 
-## Phase 9 — Synthesis
+## Phase 8: Impact and risk
 
-- **9.1 Record:** Evidence for backporting is the exact local ID match,
-  the documented probe-order problem, the verified wake-register path,
-  the successful three-way apply, and the passing object build and
-  callback tests. Limitations are the finite ID pool, absent generic
-  machine routes, and lack of a physical wake test or field report.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+- **8.1 Who is affected:** IdeaPad Pro 5 14IAH10 owners only.
+- **8.2 Trigger:** every boot on that machine.
+- **8.3 Severity:** low to medium. A hardware feature (the mute and mic-
+  mute LEDs) doesn't work. Nothing crashes.
+- **8.4 Benefit vs risk:** the benefit is moderate for that hardware,
+  and the risk is near zero (12 lines, gated by codec SSID, the existing
+  audio chain kept).
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Exact codec IDs verified,
-  driver object compiled, lookup and callback tests passed. Test
-  coverage was software-only. |
-  | Real bug affecting users | PASS | Early enumeration skips wake
-  routing for hardware the codec driver recognizes. |
-  | Important issue | PASS | Loss of peripheral wake is a functional
-  hardware issue covered by the stable quirk rule. |
-  | Small and contained | PASS | Two initializer entries in one file. |
-  | No new feature or API | PASS | Both IDs select an existing
-  controller behavior. |
-  | Applies to this tree | PASS | Verified clean three-way application
-  with exactly two insertions. |
+## Phase 9: Decision
 
-- **9.3 Record:** The applicable exception is a hardware-specific
-  device-ID addition to an existing driver’s quirk table.
-- **9.4 Record:** The existing codec support and independently reachable
-  bus-level fix justify the backport to v7.3.6.
+- **For:** a hardware quirk for an existing driver, tested on the real
+  machine, applied by the maintainer, applies cleanly, follows an
+  established pattern, and comparable quirks are already in 7.3.y.
+- **Against:** the bug is cosmetic and functional (LEDs) rather than a
+  crash.
+- **Stable rules:**
+
+| Rule | Result |
+|---|---|
+| Correct and tested | PASS |
+| Real bug | PASS |
+| Important issue | PASS, under the quirk exception (severity itself is
+low) |
+| Small | PASS (+12 lines) |
+| No new feature or API | PASS |
+| Applies to this tree | PASS |
+
+- **Exception category:** hardware quirk / codec SSID quirk entry.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited Git history. `git show`
-confirmed the author, message, trailers, and commit identity. |
-| 2 | Inspected the full diff, `--numstat`, local codec IDs, lookup,
-allocation, release, and assignment code. Confirmed one hunk and
-`+2/−0`. |
-| 3 | Ran line-limited blame, file and author histories,
-function/subject searches, `git show` on the introducing and related
-commits, and targeted ancestry checks. These established when the
-allocator and codec support appeared and which prerequisites are local.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 and v2
-mailboxes, and checked for newer revisions. Initial archive fetches
-returned 503. The retry recovered the matched thread. Read the replies
-and cover letter, followed the commit link, and searched for bug and
-stable discussion. The canonical stable search remained inaccessible. |
-| 5 | Traced callers and callees in the SoundWire core, codec probe,
-Intel controller, SOF startup, and Lunar Lake wake handler. Checked the
-register writer, status mask, pool constants, and analogous entries. |
-| 6 | Checked `HEAD`, Makefile version, relevant file contents and
-history, plain application, reduced-context application, and isolated
-three-way application. Compared the two successful outputs byte-for-
-byte. Kbuild produced an x86-64 `intel_auxdevice.o`. The checkout’s
-source file was untouched. |
-| 7 | Checked SoundWire and Realtek entries in `MAINTAINERS`, Intel
-driver Kconfig, and the last 20 path-limited SoundWire commits. |
-| 8 | Compiled the actual lookup before and after the change. Across all
-65,536 Realtek part IDs, only `0x766` and `0x767` changed. For those
-parts, every manufacturer ID was checked. All 12 before/after callback
-cases passed for the two codecs and an unlisted control, with the wake
-property both set and clear. ID allocation, release, and register
-programming used test doubles. |
-| 9 | Compared the evidence against the checkout’s stable rules.
-Physical wake behavior, field incidence, and the number of affected
-machines remain unverified. |
+- [Phase 1] `git show 9e4b51e048d2c`: tags are the author SoB, the
+  Takashi Iwai SoB and the Link: only.
+- [Phase 2] Read `alc287_fixup_lenovo_yoga_book_9i()`: any codec SSID
+  other than 0x17aa3881 gets `ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP`.
+- [Phase 2] Read the chain: THINKPAD_HEADSET_JACK → X1_GEN7 →
+  THINKPAD_ACPI. It contains no ideapad LED setup.
+- [Phase 2] Read `ideapad_hotkey_led.c`: it is a no-op unless
+  `CONFIG_IDEAPAD_LAPTOP` is set and LHK2019 or VPC2004 is present.
+- [Phase 2] Confirmed the `ALC269_FIXUP_LENOVO_XPAD_ACPI` precedent
+  (ideapad_acpi chained into thinkpad_acpi).
+- [Phase 3] `git log` on the helper: only the directory move
+  (6014e9021b28e).
+- [Phase 3] Similar codec-SSID quirks are already in v7.3..v7.3.6:
+  04bdd085d674f, 4d7046b68b9cb, a7f0b47d4e5d9.
+- [Phase 4] `b4 dig -a`: v1 and v2 found, v2 applied. v2 changelog:
+  comment added and rebased. Takashi replied "Applied to for-next".
+- [Phase 5] Read the `snd_hda_pick_fixup` matching loop: table order,
+  first match wins, codec SSID checked for `match_codec_ssid` entries.
+- [Phase 5] `git grep`: LED cdevs are provided by `lenovo/wmi-hotkey-
+  utilities.c`; its difference from mainline is a 1-line change.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` is clean
+  (offsets only).
+- [Phase 6] `git describe --contains` = next-20261015.
+- UNVERIFIED: the LED behaviour on v7.3.6 specifically was not tested on
+  hardware. The LED provider and HDA helpers here are essentially the
+  same as mainline (differences of 1 line or none).
 
 **YES**
 
- drivers/soundwire/intel_auxdevice.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/soundwire/intel_auxdevice.c b/drivers/soundwire/intel_auxdevice.c
-index ece5fba7c6b76..608c3d792be76 100644
---- a/drivers/soundwire/intel_auxdevice.c
-+++ b/drivers/soundwire/intel_auxdevice.c
-@@ -73,6 +73,8 @@ static struct wake_capable_part wake_capable_list[] = {
- 	{0x025d, 0x717},
- 	{0x025d, 0x721},
- 	{0x025d, 0x722},
-+	{0x025d, 0x766},
-+	{0x025d, 0x767},
- 	{0x04b3, 0x9356},
- 	{0x0102, 0x5572},
- 	{0x0102, 0x5682},
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 99d7c514281cc..6497bcefa6506 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4410,6 +4410,7 @@ enum {
+ 	ALC295_FIXUP_HP_OMEN,
+ 	ALC285_FIXUP_HP_SPECTRE_X360,
+ 	ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP,
++	ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP_LED,
+ 	ALC623_FIXUP_LENOVO_THINKSTATION_P340,
+ 	ALC255_FIXUP_ACER_HEADPHONE_AND_MIC,
+ 	ALC236_FIXUP_HP_LIMIT_INT_MIC_BOOST,
+@@ -6635,6 +6636,12 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC285_FIXUP_THINKPAD_HEADSET_JACK,
+ 	},
++	[ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP_LED] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc_fixup_ideapad_acpi,
++		.chained = true,
++		.chain_id = ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP,
++	},
+ 	[ALC287_FIXUP_LENOVO_YOGA_PRO7] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc_fixup_yoga_pro7_audio,
+@@ -8453,6 +8460,11 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	HDA_CODEC_QUIRK(0x17aa, 0x38cb, "Lenovo Legion 16IRX9H", ALC287_FIXUP_TAS2781_I2C),
+ 	HDA_CODEC_QUIRK(0x17aa, 0x38cd, "Lenovo Legion 16IRX9H", ALC287_FIXUP_TAS2781_I2C),
+ 	SND_PCI_QUIRK(0x17aa, 0x3842, "ThinkBook X G2 IAH", ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_4_THINKPAD),
++	/* IdeaPad Pro 5 14IAH10 shares PCI SSID 17aa:3843 with Yoga Book 9i;
++	 * use codec SSID to distinguish them
++	 */
++	HDA_CODEC_QUIRK(0x17aa, 0x3914, "Lenovo IdeaPad Pro 5 14IAH10",
++			ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP_LED),
+ 	SND_PCI_QUIRK(0x17aa, 0x3843, "Lenovo Yoga 9i / Yoga Book 9i", ALC287_FIXUP_LENOVO_YOGA_BOOK_9I),
+ 	/* Yoga Pro 7 14IMH9 shares PCI SSID 17aa:3847 with Legion 7 16ACHG6;
+ 	 * use codec SSID to distinguish them
 -- 
 2.53.0
 
