@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DF56075AD7
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE7E61AA313
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=vomnY4A6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pjjib/SB
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=KpXH+iJ2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtTriwzd
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 43B1F605C0;
-	Mon, 21 Dec 2026 18:49:10 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 43B1F605C0
+	by alsa0.perex.cz (Postfix) with ESMTPS id 26007605D4;
+	Mon, 21 Dec 2026 18:49:30 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 26007605D4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875360;
-	bh=HLsDyfzL2evZwy4LOpM+fF5RFmp8SdjLx51ZSyjyHUs=;
+	s=default; t=1797875380;
+	bh=rMzz2sxkXv2xog2YdzoEk+yL4i+dOF2STwpKnh+0gNg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=vomnY4A6SiRrZFeMj2I/EGDaLD9kR7tZ+tbCtWKHT9L0z9cDmI64mEyLTKE5ZkqRy
-	 6ShZrHHDaBE29+22fYBNwcmUEKj7XKkNkxYp1KCAfeIvWtxhG4t3XS2+/dxpziDCse
-	 NcVtHC82foKgvfSglKOG38frl/A7ngUxUxoZVPWs=
+	b=KpXH+iJ2jTks+WTZ6wdwSHXpjGvRJk/IUGt8CWLgLEluEe9DZkDNxxQ/lz+KVCc9A
+	 Ar1KSpaaqxnZMaewCNYHKcbDSrlv6HeYMdqTdLs3uJBMI5KzeLV9b7axa1VqB+cibV
+	 deo4GAfziaqvVDjw22M7UjuLmWPe4f+OxItZx0CI=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C6308F896DE; Mon, 21 Dec 2026 18:38:14 +0100 (CET)
+	id 31CBDF896C7; Mon, 21 Dec 2026 18:38:24 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 9376AF896DD;
-	Mon, 21 Dec 2026 18:38:14 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id DDBC2F89ADB;
+	Mon, 21 Dec 2026 18:38:23 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BBF7FF896B9; Mon, 21 Dec 2026 18:38:08 +0100 (CET)
+	id 5421CF896ED; Mon, 21 Dec 2026 18:38:19 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874687;
-	b=P1THqj9/9EU7idhAQwAWqUi3vrza+9ttQ+VPLAvBLzlSKRmhn+vl9oSJeY5GDgigQoZX
-	 ab3jrlL7BpGkI7Sc2vg+wk6YuJ/MIF6RGkd6iEQCkpoF0On3Bju8G8R+WNqY6ydTN5984
-	 IfsxkhYrGM/BVzMY+AsgCk7BMQPB4QMx3Xd+w3lsGBN2z13Xayeo0hIU8iqtgqks4qxCw
-	 nGIwNVhlfDXxGsD5PAe47gR6Q46cmJMar45elh6Wou2ryS+dhhakQ1XwQ9mjiwB14IJN7
-	 DcdfrbsvDg0eQzRuvf7PEGob4FdRjlFwbVs9iN3DiXnCGau+pBERUJ9XinhSfhAfkvQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874698;
+	b=jWbdW4+hUvzMy5O/+BoKPAofU/tmyjI5xbkPjU/YbhNnO3oEDUqvnvCI4covvIdvRTs9
+	 GxDLtIzvjirBr9JUk96tvQV36Rzhf7sypk36S5vrWmSRDUtH7PZFxx1v8hGrLYJUsOiom
+	 6MPE2v5QyEbEnws+MlL6PdiC7SeuVnJWkmYdl9FN+z8uLAPb7yowYqWWodfzeIl9B12i3
+	 ZTUPkdaYJbS7xgrOT8k9gMwo58PD3wCvCJzqpWkOBjCghumeV51yJwGzz6tZqNjSRgZGm
+	 Kws8lrLD5cl7go7ZoXiXyTg+sX9SF5AUzbf4y3ILCVWp+bdLY1sCt4yj1LU9UDtW7qw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874687;
+	c=relaxed/simple; t=1797874698;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=HLsDyfzL2evZwy4LOpM+fF5RFmp8SdjLx51ZSyjyHUs=;
-	b=gOBnW8XR5pARJ/Q8ZzoL5dBgj4U80jy478DbBYu4BKkNuVvpZRz5x6ae5mgPwNPA7Hs/
-	 L68HkhqKzURGDJbLFSNWh0wWGM8vfcbhWHgeun7Q8gUtgmHXbfJ75xItAwdhmo1nNkraN
-	 F1AuJ6e96Cp5GEOtPUr52JcpMPADITGoy/GlzOetB4ZpksaLodQTTl0EiTplCcRr3AFdR
-	 zu7WZHB4hHpavYyj7hvqU2verlFFh6WreViybLc8a4hFdvKRn3PnHmpnspKeSDeiJACAz
-	 LZEwluJO+d3zvX1AMhm0Xp3UKVh0uD0wyExhyHCins0keDSR3y58ekXsXTdHS/XTuBA==
+	bh=rMzz2sxkXv2xog2YdzoEk+yL4i+dOF2STwpKnh+0gNg=;
+	b=KIdaakMZyTC60+csZFtzcHTuNf8PYl3EhHSDw2CXVxZX1A8jBixwIo9jRLSNdY+3HtgV
+	 CVzaNTl0O1+V0ONwShx4MkM0DxrNX7+eiJO6WLkVP5PTUc652+Gv29N3ox698hnJFWjxg
+	 DItgm+afDz6BgKAtJdKVmYo0iiE/C7wOCZfI7nopVBR6kvEllOOtA4sUD1EQtKSW3W6i8
+	 Ncw7Q5lBw9J4/mlu533CrnpK3tNy8wKC081HRa/MxdrgltS/0RbDyFazopMdnhUrwcZLF
+	 VN4W8v3uunXrZrwi5O0rusk0CStTFYhP6C47JHgujmPc3woyiZYo5HMMR5CwHyTtWJA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="Pjjib/SB";
+ header.s=k20260515 header.b=VtTriwzd;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 05A29F806E1
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:38:06 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 05A29F806E1
+	by alsa1.perex.cz (Postfix) with ESMTPS id AF880F896C7
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:38:16 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz AF880F896C7
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Pjjib/SB
+ header.s=k20260515 header.b=VtTriwzd
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CB23D4569E;
-	Mon, 21 Dec 2026 17:38:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31301F000D9;
-	Mon, 21 Dec 2026 17:38:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7E8A542A47;
+	Mon, 21 Dec 2026 17:38:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647221F000DC;
+	Mon, 21 Dec 2026 17:38:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874684;
-	bh=EI+CmSt1I1sqyHOJ1i8XP0Hj7ZtTW3xu6bfrmN6mYag=;
+	s=k20260515; t=1797874695;
+	bh=hy1DPDLcEHd4yj3axQLBO5aTn/82xb2nSACZZwYMDsQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pjjib/SBKP6aArfVEuKWQhF3XfuXQtY5NDmBiM1XVSTBUQietxNPOfY8S2TgSb0cs
-	 rcCLssnJZo4ifmYdAv4T/uz0xD2bYteVQRFHPHxUAr8K2vNDtLnYneennK1nnOI2EN
-	 o9Nt6OtFBkMWp1ItRfQBDZyfH/SOX6O1LqA2qans2U8Y/d2+NFQo687dqWAGvmzoGB
-	 udojfGDaV7OgOe+rNXUzQPZKCI6EWeyhYMMTkhrvtKaP1hiYw7/IgXpn96wC/ifFMo
-	 4+g6PlmDMn0gYil/m8ZigZTFS0pX7H8B7evWBuArOCJB4aL9ib/AhXRQEtl7sUSUKk
-	 +9wXhtpm0m3ZQ==
+	b=VtTriwzdIURPtaUNGmnLGw0ckRioWi+2KnfSfYM/0ZBWDljF8efF5s6tKd6zuLoyT
+	 DBUEQq0sUFXtcnUUSVJle8AVTVltP1WfDj8EBaHvkYfeG08E4D3CcL/hVWjgR75CKL
+	 35G2/A7AvwGZfdrrJwJZWhYSJqFDZul89flqhyEl+D+BbZpScwipPkV3TxMzCoOsXn
+	 RDPAR8azjohLyTJdxw7QQLr4QpZ0uEhAomGjU6BjIDr4B0a7PEcAMzGhaCYaBrZOwW
+	 +l9gTHnJTIbicnKCcwuDBJ+dwwihG3mADVU0pNF3a9Ai1K5Hl3ZpXa65YNeIgMuBkE
+	 M/wZeoa3gIVLg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Devajith Jijush <devajuice@zohomail.in>,
+Cc: Lianqin Hu <hulianqin@vivo.com>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/conexant: Add quirk for Acer
- TravelLite TL05-41M
-Date: Mon, 21 Dec 2026 12:02:00 -0500
-Message-ID: <20261221171316.1184659-805-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add iface reset and delay
+ quirk for RYDZ Technology Piva AC20
+Date: Mon, 21 Dec 2026 12:02:05 -0500
+Message-ID: <20261221171316.1184659-810-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: SXW73B5A4O3F5OSDYPA7KA3AL2IMBTJR
-X-Message-ID-Hash: SXW73B5A4O3F5OSDYPA7KA3AL2IMBTJR
+Message-ID-Hash: KXXAFSISTQV3UDNXTSH6JHEFPDVDZ7FO
+X-Message-ID-Hash: KXXAFSISTQV3UDNXTSH6JHEFPDVDZ7FO
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/SXW73B5A4O3F5OSDYPA7KA3AL2IMBTJR/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/KXXAFSISTQV3UDNXTSH6JHEFPDVDZ7FO/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,340 +129,295 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Devajith Jijush <devajuice@zohomail.in>
+From: Lianqin Hu <hulianqin@vivo.com>
 
-[ Upstream commit b84bc6835a6b9cfc21b364610734f47b6b4cb36d ]
+[ Upstream commit 031d437699ce693e4008acfca28b5f477839d1b7 ]
 
-The Acer TravelLite TL05-41M (subsystem 0x1558a600) uses a Conexant
-CX11880 codec whose analog output amplifier is enabled by codec GPIO
-bit 1.  The driver has no quirk for this machine, so the line is never
-raised and both the internal speakers and the 3.5 mm combo jack stay
-silent, while the microphone on the same jack, USB and Bluetooth audio
-work normally.
+Setting up the interface when suspended/resuming fails on this card.
+Adding a reset and delay quirk will eliminate this problem.
 
-Add a CXT_FIXUP_GPIO2 fixup that raises GPIO bit 1 for this subsystem
-ID.  The verbs are registered as init verbs, so they are replayed after
-every codec resume, which matters because the codec loses the GPIO
-state on a power transition.
+usb 1-1.4.1: New USB device found, idVendor=0bda, idProduct=8808
+usb 1-1.4.1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+usb 1-1.4.1: Product: Piva AC20.
+usb 1-1.4.1: Manufacturer: RYDZ Technology
+usb 1-1.4.1: SerialNumber: 202511241125
 
-Note that the existing CXT_FIXUP_GPIO1 fixup raises GPIO bit 0, which
-has no effect on this board.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222238
-Signed-off-by: Devajith Jijush <devajuice@zohomail.in>
-Link: https://patch.msgid.link/179397772915.270716.9671410898445846938@zohomail.in
+Signed-off-by: Lianqin Hu <hulianqin@vivo.com>
+Link: https://patch.msgid.link/20261110020058.31037-1-hulianqin@vivo.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b84bc6835a6b` to the checked-out tree,
-`v7.3-rc7-157-g6c59290d62e7d`.** This tree supports the CX11880 codec
-but omits the amplifier setup for the Acer TravelLite TL05-41M. The
-reporter restored both speakers and headphones by raising GPIO bit 1.
-The 12-line patch applies cleanly, and I compiled the patched driver
-object against this checkout. Playback and resume on a laptop running
-the patched kernel remain unverified. [Hardware
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222238)
+**Backport commit `031d437699ce6` to the checked-out Linux v7.3.6
+tree.** The Piva AC20 has a reported suspend/resume interface-setup
+failure. The patch adds its exact USB ID to an existing two-flag
+workaround. It applies cleanly, and a before-and-after build confirmed
+that the compiled quirk table gains exactly the intended entry. Recovery
+on physical hardware remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 1.1 | Record: `ALSA: hda/conexant`, action `Add`. The stated intent is
-to enable the analog output amplifier on one laptop. |
-| 1.2 | Record: Four trailers, in order. `Link` to [Bugzilla
-222238](https://bugzilla.kernel.org/show_bug.cgi?id=222238), `Signed-
-off-by` Devajith Jijush `<devajuice@zohomail.in>`, `Link` to the [v2 sub
-mission](https://patch.msgid.link/179397772915.270716.967141089844584693
-8@zohomail.in), and `Signed-off-by` Takashi Iwai `<tiwai@suse.de>`.
-There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-
-by`, or stable `Cc` trailers. |
-| 1.3 | Record: The amplifier stays off at initialization and loses its
-GPIO state when the codec powers down. The internal speakers and 3.5 mm
-output are silent. The jack microphone, USB audio, and Bluetooth audio
-work. The commit names no affected kernel version. |
-| 1.4 | Record: The subject describes an addition, but the body
-identifies a concrete playback failure on hardware the driver already
-recognizes. |
+| 1.1 | **Subsystem:** `ALSA: usb-audio`. **Action:** Add an interface-
+reset and delay quirk for the RYDZ Technology Piva AC20. |
+| 1.2 | All trailers, in order: `Signed-off-by: Lianqin Hu
+<hulianqin@vivo.com>`, `Link:
+https://patch.msgid.link/20261110020058.31037-1-hulianqin@vivo.com`,
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no reporter,
+tester, reviewer, acknowledgment, `Fixes`, or stable trailers. |
+| 1.3 | Hu reports that interface setup fails across suspend/resume and
+says reset plus delay resolves it. The USB enumeration identifies the
+manufacturer, model, and `0bda:8808`. The message gives no failing
+kernel version, error code, firmware diagnosis, or before-and-after test
+log. |
+| 1.4 | The subject says “Add,” but the body identifies a concrete
+failure on existing hardware. The addition activates a workaround in a
+driver that already handles USB audio. |
 
 ### Phase 2 — Diff
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 2.1 | Record: `sound/hda/codecs/conexant.c`, **+12/−0** across three
-hunks. All changes are driver-local declarations or table entries. No
-function body changes. |
-| 2.2 | Record: Hunk 1 adds the private `CXT_FIXUP_GPIO2` identifier.
-Hunk 2 adds a terminated verb table that writes `0x02` to the GPIO mask,
-direction, and data registers on node `0x01`. Hunk 3 maps subsystem
-`1558:a600` to that table. The affected paths are normal codec
-initialization and resume. |
-| 2.3 | Record: This is a missing board-specific hardware quirk. `0x02`
-enables bit 1, configures it as an output, and drives it high. The
-existing `CXT_FIXUP_GPIO1` uses `0x01` and drives bit 0. |
-| 2.4 | Record: The exact subsystem match and reuse of the existing verb
-mechanism keep regression risk low. The relevant qualification is that
-the three writes supply whole-register values. The report says `0x02`
-alone worked, while the attached working dump records `0x03`, with both
-bits high. The dump corroborates bit 1 being high but does not
-independently isolate it.
-[Report](https://bugzilla.kernel.org/show_bug.cgi?id=222238) · [Hardware
-dump](https://bugzilla.kernel.org/attachment.cgi?id=311384) |
+| 2.1 | One file, `sound/usb/quirks.c`, one hunk, **+2/−0**. The only
+change is an initializer in `quirk_flags_table[]`. No function changes.
+|
+| 2.2 | Before the patch, the built-in table supplies neither flag for
+`0bda:8808`. Afterward, card initialization matches that exact ID and
+sets `QUIRK_FLAG_FORCE_IFACE_RESET` and `QUIRK_FLAG_IFACE_DELAY`. |
+| 2.3 | **Hardware workaround.** On the last stop of a USB OUT endpoint,
+the reset flag marks the endpoint and its interface for setup on the
+next prepare. Preparation can then deselect and reselect the streaming
+alternate setting. The delay flag adds `msleep(50)` after each
+successful `usb_set_interface()` in the endpoint helper. A cached
+alternate-setting match returns before the sleep. |
+| 2.4 | The ID matches the device log, and the same flag pair has local
+precedents. The principal behavioral cost is additional setup latency
+for the matched ID, including ordinary stream restarts. The patch
+changes no shared timing default or public API. |
 
 ### Phase 3 — Git history
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 3.1 | Record: Blame dates the neighboring GPIO1 implementation to
-`4a4370442c996` in 2013. Commit `3f8809499bf02` added codec ID
-`0x14f11f86` under its earlier CX8070 name, first present in `v5.3-rc2`.
-Commit `7f4c540e0859e` renamed it CX11880. These establish driver
-history. No commit introducing a TravelLite regression was identified,
-and the reporter says analog output had never worked on this machine
-under Linux. |
-| 3.2 | Record: No `Fixes` target to follow. An ancestry check
-independently confirmed that the codec-ID addition is in local `HEAD`. |
-| 3.3 | Record: Recent file history includes SN6140 resume handling
-(`7b9b202f15448`) and an HP mute-LED quirk (`191fe151eb85f`). The
-candidate uses neither change as a new interface. The submitted patch
-stands alone. |
-| 3.4 | Record: The path-limited author search through the candidate
-found this submission as Devajith Jijush’s only commit under
-`sound/hda/`. Jijush also filed the hardware report. The local
+| 3.1 | Blame on both sides of the insertion identifies existing entries
+for other products. It cannot date the onset of the AC20 failure. Blame
+and release ancestry date the delay-flag implementation to
+`1f074fe569870` in v5.15 and the OUT-endpoint reset logic to
+`67df411db3f02` in v6.2. Both are ancestors of this checkout. |
+| 3.2 | No `Fixes:` target to follow. Neither implementation commit is
+identified as introducing the AC20 failure. |
+| 3.3 | Local file history includes the same flag pair for the JKY Q2A
+(`8c63f59dcf474`) and Generic USB Headphone (`b5e24d6377f90`). A
+similarly named upstream RYDZ headphone patch (`b4b7f5f8beabe`) covers
+`0124:0c36`, a different ID. |
+| 3.4 | Author-filtered history shows Lianqin Hu regularly contributes
+USB-audio quirks, including the Q2A and XIBERIA K03S changes. The local
 `MAINTAINERS` file lists signatory Takashi Iwai as a SOUND maintainer. |
-| 3.5 | Record: All required elements exist locally, including the codec
-ID, fixup tables, `HDA_FIXUP_VERBS`, subsystem matcher, and resume
-replay. No prerequisite cherry-pick or source adjustment is needed. |
+| 3.5 | The candidate references no prerequisite. The table macro, both
+flags, the lookup, and both endpoint behaviors are present locally. The
+candidate builds as a standalone change. |
 
-### Phase 4 — Mailing lists and hardware report
+### Phase 4 — Mailing-list evidence
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 4.1 | Record: `b4 dig` matched the committed patch by patch ID. It
-found v1 and v2. Iwai asked the author to use the existing verb-table
-pattern and drop the new model string. V2 implements both requests, and
-Iwai accepted it. The retrieved thread contains no outstanding objection
-or stable nomination. [Review of v1](https://lore.kernel.org/linux-
-sound/87h5huowpv.wl-tiwai@suse.de/) · [V2
-reply](https://lore.kernel.org/linux-sound/87ik29yq07.wl-tiwai@suse.de/)
-|
-| 4.2 | Record: The submission went to `linux-sound@vger.kernel.org`,
-copying SOUND maintainers Jaroslav Kysela and Takashi Iwai. The thread
-documents technical feedback from Iwai. |
-| 4.3 | Record: One affected user reported the issue on
-`7.2.15-1-omarchy`. Jack detection and the DAC stream were active during
-silent playback. The reporter says the three `0x02` writes restored both
-outputs immediately and bit 0 alone had no effect. The attachment
-confirms the laptop, codec ID, and PCI subsystem ID. Bugzilla classifies
-the report as P3/normal. [Report and
-comments](https://bugzilla.kernel.org/show_bug.cgi?id=222238) ·
-[Attachment](https://bugzilla.kernel.org/attachment.cgi?id=311384) |
-| 4.4 | Record: V1 and v2 are revisions of one patch. No companion patch
-is required. V1’s author note explicitly distinguishes testing the
-hardware verbs from running a patched kernel. [V1
+| 4.1 | `b4 dig` matched the submission by exact patch ID. Its revision
+search found one standalone v1. The retrieved thread contains two
+messages. Iwai accepted the patch without requesting changes. Neither
+message raises an objection or proposes it for stable. [Original
 submission](https://lore.kernel.org/linux-
-sound/179396062556.127350.15308705935335598574@zohomail.in/) |
-| 4.5 | Record: Stable-archive searches for the model in the subject and
-for the bug number with `conexant` returned no matches. I found no
-stable-specific nomination or objection in those searches. |
-
-### Phase 5 — Code semantics
-
-| Step | Record |
-|---|---|
-| 5.1 | Record: No function is added or modified. The relevant consumers
-are `cx_probe()`, the HDA fixup parser, and `cx_init()`. |
-| 5.2 | Record: `hda_codec_driver_probe()` invokes the Conexant
-`cx_probe()` callback. For the CX11880, its default branch passes
-`cxt5066_fixups` to `snd_hda_pick_fixup()`. The hardware dump confirms
-that the controller’s PCI subsystem matches the new entry exactly.
-[Local probe](</home/sasha/linux-cve/sound/hda/codecs/conexant.c:1279>)
+sound/20261110020058.31037-1-hulianqin@vivo.com/) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87tslpuful.wl-tiwai@suse.de/)
 |
-| 5.3 | Record: At `HDA_FIXUP_ACT_PROBE`, `__snd_hda_apply_fixup()`
-registers the list with `snd_hda_add_verbs()`. During initialization,
-`cx_init()` calls `snd_hda_gen_init()`, which calls
-`snd_hda_apply_verbs()`. `snd_hda_sequence_write()` sends the verbs in
-order. [Registration](</home/sasha/linux-
-cve/sound/hda/common/auto_parser.c:804>) · [Replay](</home/sasha/linux-
-cve/sound/hda/codecs/generic.c:6013>) |
-| 5.4 | Record: Initial control construction invokes codec
-initialization. On runtime resume, `hda_call_codec_resume()` invokes it
-again because the Conexant driver has no custom resume callback. An
-ordinary PCM open can power up the codec. Users with playback access
-therefore encounter the issue without performing any privileged GPIO
-operation. [Resume](</home/sasha/linux-
-cve/sound/hda/common/codec.c:2888>) · [PCM open](</home/sasha/linux-
-cve/sound/hda/common/controller.c:630>) |
-| 5.5 | Record: `CXT_FIXUP_GPIO1` is the direct local precedent for the
-same three writes. A separate Realtek driver also uses `1558:a600` for a
-Clevo machine. It has its own quirk table and does not consume this
-Conexant entry. [GPIO1 precedent](</home/sasha/linux-
-cve/sound/hda/codecs/conexant.c:925>) · [Realtek
-entry](</home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8250>) |
+| 4.2 | The original recipients included both listed SOUND maintainers,
+Jaroslav Kysela and Takashi Iwai, along with `linux-sound`, `linux-
+kernel`, and the author. Iwai’s reply confirms acceptance. The thread
+contains no independent review or hardware-test report. |
+| 4.3 | The linked submission is the device report. Its log identifies
+one AC20. An archive search found no separate report establishing
+failure frequency or the number of affected users. |
+| 4.4 | The submission has no numbered series or companion patch. An
+author-and-model search returned the original submission. |
+| 4.5 | Stable-list searches for `Piva AC20` and `0bda:8808` returned no
+messages. No stable-specific objection or nomination was found. |
 
-### Phase 6 — Local applicability
+### Phase 5 — Code semantics and reachability
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 6.1 | Record: `git describe HEAD` returned
-`v7.3-rc7-157-g6c59290d62e7d`. This checkout contains the CX11880 ID and
-the operative quirk table. That table has no TravelLite, `1558:a600`, or
-GPIO2 entry. |
-| 6.2 | Record: `git apply --check --verbose` passed. Two hunks moved by
-line offset only. I applied the upstream diff to an isolated copy of the
-local `HEAD` file and compiled `conexant.o` with Kbuild. The checkout’s
-saved `.config` has this optional codec disabled, so I enabled the
-relevant codec definitions for the isolated object build. |
-| 6.3 | Record: Inspection of the local table and path-limited history
-found no equivalent Conexant fix. The separate Realtek match cannot
-initialize this codec. |
+| 5.1 | No function is added or modified. The table consumer is
+`snd_usb_init_quirk_flags_table()`. The relevant runtime functions are
+`snd_usb_endpoint_stop()`, `snd_usb_endpoint_prepare()`, and
+`endpoint_set_interface()`. |
+| 5.2 | The default probe path is `usb_audio_probe()` →
+`snd_usb_audio_create()` → `snd_usb_init_quirk_flags()` → table lookup.
+Playback STOP and SUSPEND reach `snd_usb_endpoint_stop()` through
+`stop_endpoints()`. The USB PCM prepare callback prepares the sync
+endpoint when present and the data endpoint. |
+| 5.3 | The lookup ORs the matching flags into `chip->quirk_flags`.
+Endpoint stop marks setup state. Endpoint prepare consumes it and calls
+`endpoint_set_interface()`, which issues the USB request and applies the
+delay. The generic USB suspend handler already marks endpoints for
+preparation, so the evidence does not establish that a missing reset
+alone caused the AC20 failure. |
+| 5.4 | A process with access to the PCM device can reach the prepare
+path through `SNDRV_PCM_IOCTL_PREPARE`. The USB driver propagates an
+error selecting the streaming alternate setting back through PCM
+prepare. This verifies a user-visible failure path. The report does not
+identify the exact failing call on the AC20. |
+| 5.5 | The local table already uses the identical pair for AB13X USB
+Audio, TTGK Technology USB-C Audio, and XIBERIA K03S, among others.
+These are precedents for the implementation. |
 
-### Phase 7 — Subsystem
+### Phase 6 — Applicability to this checkout
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 7.1 | Record: **PERIPHERAL** by impact scope. This is an ALSA HDA
-codec-driver change gated by a specific subsystem ID. |
-| 7.2 | Record: The latest 20 local `sound/hda/` commits show active
-maintenance, including speaker, microphone, and mute-LED quirks
-alongside HDA core fixes. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138e`.
+The driver and both handlers exist. The local table has neither an AC20
+entry nor a `0bda` vendor-wide fallback. The neighboring `0bda:498a`
+entry matches a different product. |
+| 6.2 | `git apply --check --verbose` succeeded with a **−264-line
+offset**. No hunk edits or prerequisite backports are needed. The
+affected object compiled with the original upstream hunk applied. |
+| 6.3 | Searches of local USB-audio code and path-limited history found
+no equivalent AC20 fix. A comparison of the compiled tables
+independently confirmed that the original lacked this ID. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, ALSA USB audio. The driver serves USB audio
+devices, while this change is restricted by vendor and product ID.
+[Local driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13)
+|
+| 7.2 | The subsystem is actively maintained. The 20 most recent local
+`sound/usb/` changes include device quirks, mixer fixes, and
+synchronization fixes. The two mechanisms used here predate that recent
+work. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 8.1 | Record: The demonstrated affected population is TravelLite
-TL05-41M users with the CX11880 and `CONFIG_SND_HDA_CODEC_CONEXANT`
-enabled or loaded. |
-| 8.2 | Record: The failure occurs during ordinary analog playback. The
-reporter also observed that codec power saving discarded a manually
-applied GPIO setting. There is no race or unusual workload prerequisite.
-|
-| 8.3 | Record: **HIGH functional impact on the affected laptop.** Both
-built-in analog playback paths are silent. Microphone capture and
-external USB/Bluetooth audio still work. |
-| 8.4 | Record: **High benefit on the matching hardware, low backport
-risk.** The patch restores a basic device function through an existing
-initialization mechanism. The remaining uncertainty concerns other GPIO
-state on the matching board and end-to-end resume testing. |
+| 8.1 | Affected population is users of `0bda:8808` with `snd-usb-audio`
+enabled or loaded. The workspace’s saved `.config` disables this driver,
+so I explicitly selected it for the isolated object build. |
+| 8.2 | The reported trigger is suspend/resume with the AC20. A process
+with PCM-device access can exercise stream preparation. Trigger
+frequency and an unprivileged way to initiate the reported power
+transition were not established. |
+| 8.3 | **MEDIUM severity.** The reported failure prevents interface
+setup for the affected audio device. The evidence supports a functional
+audio failure, with no reported system crash, corruption, or security
+impact. |
+| 8.4 | **High benefit for affected users, low regression risk.**
+Restoring interface setup matters to AC20 users. The known trade-off is
+an extra alternate-setting cycle when required and 50 ms per successful
+interface change on the matched device. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The case for backporting rests on the reported before-
-and-after hardware test, verified PCI and codec IDs, the local
-initialization and resume paths, clean application, and a successful
-object build. The limitations are one reporting machine, the `0x02`
-versus `0x03` distinction in its evidence, and no verified patched-
-kernel boot or resume test.
-
-**9.2 Record:** The local stable rules explicitly recognize hardware
-quirks as fixes for real bugs. [Stable kernel rules](</home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:18>)
-
-| Criterion | Result |
+| Step | Record: |
 |---|---|
-| Obviously correct and tested | **PASS.** The reporter tested the
-hardware operation, the local code confirms registration and replay, and
-the patched object compiles. End-to-end hardware testing remains
-unverified. |
-| Fixes a real user bug | **PASS.** One owner demonstrated loss and
-restoration of both analog outputs. |
-| Important issue | **PASS.** Complete loss of onboard analog playback
-qualifies under the hardware-quirk rule. |
-| Small and contained | **PASS.** Twelve additions in one codec driver.
-|
-| No new feature or API | **PASS.** Private fixup data and a subsystem
-match. V2 removed the proposed model string. |
-| Applies to this tree | **PASS.** The original diff applies and
-compiles without edits. |
+| 9.1 | **For:** identified hardware, a concrete failure, an exact ID
+match, existing workaround implementations, maintainer acceptance, clean
+application, and a verified compiled entry. **Against:** added setup
+latency on the matched device. **Unresolved:** first affected release,
+failure frequency, and physical before-and-after confirmation. |
+| 9.2 | The six requested criteria are assessed below against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9). |
+| 9.3 | **Hardware-quirk exception applies.** The local rules explicitly
+include hardware quirks among qualifying fixes. |
+| 9.4 | The backport is warranted for this checkout. It supplies the
+missing device-specific workaround without importing driver changes. |
 
-**9.3 Record:** The applicable exception is a **hardware workaround in
-an existing driver**.
-
-**9.4 Record:** The loss of both analog outputs and the verified local
-replay path justify carrying this exact patch in the checked-out tree.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | The exact ID and both
+compiled flag bits were tested against the original build. Physical
+suspend/resume recovery remains unverified. |
+| 2. Fixes a real user-affecting bug | **PASS** | The author reports
+failed interface setup and supplies the device’s USB identification. |
+| 3. Important issue | **PASS** | Device functionality is impaired
+across a power transition. Hardware quirks expressly qualify. |
+| 4. Small and contained | **PASS** | Two added lines in one existing
+table. |
+| 5. No new feature or API | **PASS** | The entry selects two existing
+driver behaviors. |
+| 6. Applies to the local tree | **PASS** | Clean apply check and
+successful patched-object build against v7.3.6. |
 
 ### Verification
 
-- **Phase 1.** Located the exact subject with path-limited Git history
-  and read the commit body, author, committer, and all four trailers.
-- **Phase 2.** Checked the patch, `--numstat`, each hunk, and the
-  existing GPIO1 table. Compared the submitted values with both the
-  report and its raw attachment.
-- **Phase 3.** Blamed the enum, verb table, quirk-table neighbors, and
-  codec ID. Traced the ID across the old and new driver paths with `git
-  log -S`, inspected the addition and rename, and checked release and
-  `HEAD` ancestry. Reviewed file history, author history, and related
-  subjects.
-- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mailbox
-  modes. Direct archive fetches and an initial mailbox request failed
-  with HTTP 403/503. A retry retrieved all four submission and review
-  emails. Read the Bugzilla report, comments, and hardware attachment
-  directly. Corrected an initial archive-client configuration error and
-  verified the stable search with a positive control.
-- **Phase 5.** Traced driver binding, subsystem matching, verb
-  registration, initial control construction, generic initialization,
-  sequence writes, PCM power-up, and the PM callback in local source.
-  Checked neighboring GPIO uses and the separate Realtek match.
-- **Phase 6.** Verified `HEAD` and the Makefile version, inspected the
-  checked-out table, searched both driver paths for an equivalent fix,
-  dry-ran the exact patch, compiled the patched source in isolation, and
-  confirmed the resulting ELF object contains the Conexant probe and
-  fixup tables.
-- **Phase 7.** Checked SOUND ownership in `MAINTAINERS`, codec selection
-  in Kconfig and Kbuild, and the latest 20 local HDA commits.
-- **Phase 8.** Cross-checked the reported playback, capture, and power-
-  saving behavior against the attached IDs and local call paths.
-  **Unverified:** physical playback and suspend/resume with the patched
-  local kernel, independent confirmation of `0x02` alone, and behavior
-  on additional machines.
-- **Phase 9.** Compared the verified scope, hardware evidence, and local
-  applicability with `Documentation/process/stable-kernel-rules.rst`.
+- **Phase 1:** Located the candidate by subject in path-limited history
+  and read the full Git object. Its subject, body, device identifiers,
+  and three trailers match the supplied message.
+- **Phase 2:** Inspected `git show --stat --patch`, the `DEVICE_FLG`
+  definition, the matching loop, and the endpoint handlers. This
+  verified the two-line scope, exact match, reset condition, and 50 ms
+  delay. [Table lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739) ·
+  [Interface change](/home/sasha/linux-cve/sound/usb/endpoint.c:917) ·
+  [OUT-endpoint stop](/home/sasha/linux-cve/sound/usb/endpoint.c:1692)
+- **Phase 3:** Ran line-limited `git blame` on the local table,
+  candidate parent, and flag handlers. Checked release boundaries and
+  local ancestry with `git merge-base --is-ancestor`. Inspected file-,
+  function-, and author-scoped history, sibling diffs, and the SOUND
+  maintainer entry. [Maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25610)
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  archived messages. Direct web retrieval failed. `b4` recovered the
+  thread, and `lei` completed the model, author, and stable-list
+  searches.
+- **Phase 5:** Semcode was unavailable. `git grep` and direct source
+  reads traced probe, suspend, stop, prepare, and the userspace ioctl.
+  The suspend handler independently marks setup state. [Probe-time
+  flags](/home/sasha/linux-cve/sound/usb/card.c:710) · [Endpoint
+  suspend](/home/sasha/linux-cve/sound/usb/endpoint.c:985) · [Endpoint
+  prepare](/home/sasha/linux-cve/sound/usb/endpoint.c:1473) · [PCM
+  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3460)
+- **Phase 6:** Verified the release with `git describe HEAD` and the
+  Makefile. Searched the tree and history for the ID, model, and vendor
+  fallback. Dry-ran the upstream diff, then built `quirks.o` before and
+  after applying it to a temporary copy. `objdump` and `objcopy`
+  verified **203 → 204 rows including the sentinel**, with exactly one
+  added ID `0x0bda8808`, flag mask `0x100800`, and every prior ID/flag
+  pair retained in order. The reviewed checkout remained unmodified.
+- **Phase 7:** Read the USB-audio Kconfig and inspected the 20 latest
+  path-limited subsystem commits to establish driver scope and
+  maintenance activity.
+- **Phase 8:** Checked the saved configuration, PCM error propagation,
+  USB timing code, and attached USB IDs. No AC20 was attached. Hardware
+  recovery, incidence, first affected version, and the device’s internal
+  failure mechanism remain **unverified**.
+- **Phase 9:** Checked the local stable rules and confirmed the
+  candidate is reachable from a mainline release-candidate tag. The
+  decision rests on the reported failure, local implementation, and
+  exact-match test.
 
 **YES**
 
- sound/hda/codecs/conexant.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
-index 88651a36dd337..5f2b0b55ab6ea 100644
---- a/sound/hda/codecs/conexant.c
-+++ b/sound/hda/codecs/conexant.c
-@@ -289,6 +289,7 @@ enum {
- 	CXT_FIXUP_HEADPHONE_MIC_PIN,
- 	CXT_FIXUP_HEADPHONE_MIC,
- 	CXT_FIXUP_GPIO1,
-+	CXT_FIXUP_GPIO2,
- 	CXT_FIXUP_ASPIRE_DMIC,
- 	CXT_FIXUP_THINKPAD_ACPI,
- 	CXT_FIXUP_LENOVO_XPAD_ACPI,
-@@ -1001,6 +1002,15 @@ static const struct hda_fixup cxt_fixups[] = {
- 			{ }
- 		},
- 	},
-+	[CXT_FIXUP_GPIO2] = {
-+		.type = HDA_FIXUP_VERBS,
-+		.v.verbs = (const struct hda_verb[]) {
-+			{ 0x01, AC_VERB_SET_GPIO_MASK, 0x02 },
-+			{ 0x01, AC_VERB_SET_GPIO_DIRECTION, 0x02 },
-+			{ 0x01, AC_VERB_SET_GPIO_DATA, 0x02 },
-+			{ }
-+		},
-+	},
- 	[CXT_FIXUP_ASPIRE_DMIC] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = cxt_fixup_stereo_dmic,
-@@ -1223,6 +1233,8 @@ static const struct hda_quirk cxt5066_fixups[] = {
- 	SND_PCI_QUIRK(0x14f1, 0x0252, "MBX-Z60MR100", CXT_FIXUP_HP_A_U),
- 	SND_PCI_QUIRK(0x14f1, 0x0265, "SWS JS201D", CXT_PINCFG_SWS_JS201D),
- 	SND_PCI_QUIRK(0x152d, 0x0833, "OLPC XO-1.5", CXT_FIXUP_OLPC_XO),
-+	SND_PCI_QUIRK(0x1558, 0xa600, "Acer TravelLite TL05-41M",
-+		      CXT_FIXUP_GPIO2),
- 	SND_PCI_QUIRK(0x17aa, 0x20f2, "Lenovo T400", CXT_PINCFG_LENOVO_TP410),
- 	SND_PCI_QUIRK(0x17aa, 0x215e, "Lenovo T410", CXT_PINCFG_LENOVO_TP410),
- 	SND_PCI_QUIRK(0x17aa, 0x215f, "Lenovo T510", CXT_PINCFG_LENOVO_TP410),
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index bab30b0a4b223..d94422e1b424f 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2565,6 +2565,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_CTL_MSG_DELAY_1M),
+ 	DEVICE_FLG(0x0bda, 0x498a, /* Realtek Semiconductor Corp. */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE | QUIRK_FLAG_MIXER_CAPTURE_MIN_MUTE),
++	DEVICE_FLG(0x0bda, 0x8808, /* RYDZ Technology Piva AC20 */
++		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x0c45, 0x6340, /* Sonix HD USB Camera */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
+ 	DEVICE_FLG(0x0c45, 0x636b, /* Microdia JP001 USB Camera */
 -- 
 2.53.0
 
