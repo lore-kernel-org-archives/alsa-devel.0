@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A11606A337
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B5760A382B
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=U7DzAjHk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXkqdNIK
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Mlwl4AE/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 5063E601FD;
-	Mon, 21 Dec 2026 18:14:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 5063E601FD
+	by alsa0.perex.cz (Postfix) with ESMTPS id 02713601CE;
+	Mon, 21 Dec 2026 18:14:25 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 02713601CE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873259;
-	bh=pzUsuH4BTLi6jsLxh+ZJImRAhjAcXE3hheumBJsFVuU=;
+	s=default; t=1797873275;
+	bh=JESKtjq5HcnebZH7pPHAeNeunmLgRTczN3PYeJc99J8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=U7DzAjHkvXNXrjIGYtA2DD18lOk86OE7k0UuOncSHOIw7oS+t6xRZjf7ADhJRpkac
-	 SywYRX3u6NkjtTQ91iWi7LwzWbMsk27gkQJKz0o2QQ4PBUfdG0PYdQDNuzB6R1dmBH
-	 hMoVP5JZA9oS/lwdKgITjCmwUAR2QYuXwQ6jsxZs=
+	b=Mlwl4AE/+otF+j1jECObnQPzu2Svm61/rJzrZuBHEDTvTHZa36/S0FhzSef6yJ/ew
+	 arDnCdSUBiEp/Fdd/PbE06CS0T5H9fdEhHRemk2MggbN8Ae7wqd8BNkuSZQ7IQl2G6
+	 zZQnD1b30SBPFHNtlCyUSvS3hEYdMRjsaz7oDIgQ=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 963DFF80620; Mon, 21 Dec 2026 18:13:42 +0100 (CET)
+	id 0719FF8068D; Mon, 21 Dec 2026 18:13:51 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 49022F80611;
-	Mon, 21 Dec 2026 18:13:42 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id DA515F8067F;
+	Mon, 21 Dec 2026 18:13:51 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 89480F8053D; Mon, 21 Dec 2026 18:13:36 +0100 (CET)
+	id 72FFBF80636; Mon, 21 Dec 2026 18:13:46 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,67 +38,69 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873212;
-	b=UkxM4yR30lrPez/lle5ToGaVCdlfJKXhdOsOHpwSV/7vJ8L2te5skf7MxjJ8CfLkND/q
-	 UoeS6LrY7R+HmiRIFCYUHQwyYKVzXwaWVJYgZSgNWBNMUpg260wNqLjd+qBR96SjDmDAV
-	 GgmCdAMmnyZ6sTdnqSYW27s6zeQcTCqI2oSQjxLMc1U9yRAAr2VWgxzA6AYBB62AUy8h2
-	 eCDVmA0i+LTkJ/dbjQdo3tSh5ZYsyL+/DhrBK590gvGPpxqvgr1Qobkos7/e+fZvnQbQ4
-	 Xm0sp9YP1JTlcTR5lsjF7lhvUowPJwW42ou/hMWIszGvVbmtXXlh77EsCZvGd9uuCvw==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873224;
+	b=KtE5McIMxy0dm6ibanY8iZs+WySmL40bC6RyRzMYY9SarRo1m61I/s7EZrXxTs9/h6aD
+	 Fu5sxjTqXAlafQBSiLQzHWskZScko6WnDshEQVjpysAmAngeKSdcxBspf2k8pNkHYmco9
+	 S9bTiVYau0KmEWyzte9JLsGTKKYVH91VCeXI706yWfk3iFJRL6enqLNgeL1UCoC4kmcgt
+	 6kNWl1WCfkXS/KNXxet3ZSh6aGc/s0Iyyk2X1wWi057Eoq2T2FHSP+WWhSLG0LwOBTp5/
+	 vjHGr3D1jCKRoqRk95cIkYjXCmps5cemrmFJhIbuCYBRdP+Z6xR4MtiPR5nm6a8aw1w==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873212;
+	c=relaxed/simple; t=1797873224;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=pzUsuH4BTLi6jsLxh+ZJImRAhjAcXE3hheumBJsFVuU=;
-	b=Cv2A3ViHQIUrVRcTBOVYKTohPJlBLxwgStsNdj2OrKPK8FqG5KUpYpWdSq8eGisow6IH
-	 WaJx1o2lH5nofcVn9Ti9Gwx/GLc2FEwCxgju3nB9wFMCxAQ10lDjLJ5mdFh8FbE/PYsd5
-	 vvXRGXg5cL1C9HLotNRMm7SZ203ybV3sAgzml180coM8/B+dYEwPDhxqYY9v59Ajz+TT5
-	 0hyvTN71wRcQb40zQg/rVY0vEtbST4qCSodI1/Q6GRH7JfX5NDtRGBFAOILlsQmYwQ3lL
-	 oxZrmyaTAkSuxNp6nm/IpbXdUP9Z9wa3NAVoIfTxoksIPPKvsn2YbEJZ3fmhwIQlscg==
+	bh=JESKtjq5HcnebZH7pPHAeNeunmLgRTczN3PYeJc99J8=;
+	b=Qesot4wUzHV91TfU4CDpBLQ2ewbqM2hBX9tvoMoWh2uxn1qs/8n3w2fTfmaM1FnGtUfK
+	 bXdMvFKkdfxk2qF9M1GJjQ4MELYXa61qv7KJIupLKCrZF0CIXG9o1lv5+HKBkz1JG3RZj
+	 w4KnosefsJkIVDVAYA0fEmXdvg9DOOAHg6Ukg13UkXXkadPoLt9XvJTu420kov+f9w4WE
+	 0C1y03hV5eZGZ/g6D5UhFheuw8QS8vRjrd92ku+yTRAzOaxsB/JQIEQX7b9spbQGuDTgz
+	 s86l3+kKx3ZkOcGfjeCFfE+iXqtNLtUJntzhyRlmy/nV6zABoTvGWctxWW2TBjRgwdg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=SXkqdNIK;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=ayU7Cj5Y;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 35484F80149
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:13:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 35484F80149
+	by alsa1.perex.cz (Postfix) with ESMTPS id 92E98F80633
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:13:43 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 92E98F80633
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=SXkqdNIK
+ header.s=k20260515 header.b=ayU7Cj5Y
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1B04C44D8B;
-	Mon, 21 Dec 2026 17:13:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11E781F008B4;
-	Mon, 21 Dec 2026 17:13:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 14688621B9;
+	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F691F000DD;
+	Mon, 21 Dec 2026 17:13:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873207;
-	bh=V4yvUpcC6R5bp/FPftQhekhfkHdhvnu3SL1Q6HVGC/A=;
+	s=k20260515; t=1797873220;
+	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SXkqdNIK5Tn+dcfgwOwsBTS+aTOSrfYJ1xwDCDvt5unMvLCtsXn8hj64SSnawqWqk
-	 VLQGdzxTyOk7myYoCxar6TefA/zCP+uoDhPx0fL/1wPu8mxP+axW3rVftknJ3iHZBz
-	 HsLqyU3LxnYNRXiOMK5mpcp7ZInBrcoZAhlMFrTB2B4AHEEvqFUSpKzMIBhaVKnRiV
-	 UOkCkdHnOeAMNjbo3mrJ+1fEgg2Hbld80RR+DIFPNh2QhHWXzDMwiVVBC6M8jDrhd0
-	 GhPLwX3h+SfwSnAcFxfjBy5bBBcyuToRzJ6s4yQUdxf19/rZQmvyI/rouLp4+hqxoh
-	 iClioKRoduP8w==
+	b=ayU7Cj5YLG5xaZMM9EwoEP/KTFw5NR1lpOV4ElyM4egWDJk8Mpgudez3VMAGDYHUM
+	 7Qs/LrnKgxoBG8D3jM5jHu/rREJxSp6qymtVd7Uu3JX3SvsKcT4zaLFMrp9+rx/dQl
+	 B5wOF1ocBF+H8+Dz2TTFfqpHKZgGNaai2p5+pJj9/uaNEUUCiUYMSrNwROUAVBKHQr
+	 YfSI9DfKK+DOfVtKml3vt8lLNB6a0Ty2OPlocDMtZa1+kSrnYX8zh91QTMrLnl3YHI
+	 pkxxsNKu2K++mvNYas1cWfo6fwCnWJogI18Dxfm98lsMy0rAAvruW0H62YkDcGzDuc
+	 q2iy+KrVSj2hA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Add quirk for THUNDEROBOT
- Gravity16G2Pro
-Date: Mon, 21 Dec 2026 11:48:41 -0500
-Message-ID: <20261221171316.1184659-6-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: rt5645: Free the hardware EQ
+ parameters on component remove
+Date: Mon, 21 Dec 2026 11:48:49 -0500
+Message-ID: <20261221171316.1184659-14-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +111,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: PZ6UQACGFAJ6BK3DBVSJWSOD4INSASCV
-X-Message-ID-Hash: PZ6UQACGFAJ6BK3DBVSJWSOD4INSASCV
+Message-ID-Hash: WDZIUQV3VAHUFS3ZD5DIFWLA6TJKTVQR
+X-Message-ID-Hash: WDZIUQV3VAHUFS3ZD5DIFWLA6TJKTVQR
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +124,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/PZ6UQACGFAJ6BK3DBVSJWSOD4INSASCV/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WDZIUQV3VAHUFS3ZD5DIFWLA6TJKTVQR/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,310 +132,340 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 66ffe55a5d3b7d47f372b3c31fa3d9c3f080c6fb ]
+[ Upstream commit 6e7f4c5b30a3b0d47c44be2303d8370e0adfa361 ]
 
-After S3 resume the ALC256 on this model has COEF 0x10 bit 9 set
-(0x0220 instead of 0x0020) and the internal speaker stays silent.
-Reuse ALC256_FIXUP_XIAOMI_PRO15_RESUME, which clears that bit on
-every init, including resume.
+component->dev is the underlying I2C bus device, whose devres lifetime
+follows the physical device's probe/remove rather than the ASoC card's
+bind/unbind. The eq_param array was allocated in rt5645_probe() via
+devm_kcalloc(component->dev, ...) but never released on component remove,
+so it leaked one allocation on every card bind/unbind cycle.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222028
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261118015552.201306-2-zhangheng@kylinos.cn
+Allocate eq_param with plain kcalloc() in rt5645_probe() and free it
+explicitly in rt5645_remove() to keep its lifetime tied to the component.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-21-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `66ffe55a5d3b` to the checked-out v7.3.6 tree.** The
-THUNDEROBOT owner reproduced silent internal speakers after S3 resume.
-The hardware dumps show coefficient `0x10` at `0x0220` while silent and
-`0x0020` after the owner restored sound. The proposed line selects an
-existing fixup that clears exactly the differing bit. The patch applies
-cleanly, and the patched driver object compiles. [Bug
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222028) · [Silent-
-state dump](https://bugzilla.kernel.org/attachment.cgi?id=310861) ·
-[Recovered-state
-dump](https://bugzilla.kernel.org/attachment.cgi?id=310863)
+I recommend backporting `6e7f4c5b30a3` to the checked-out **v7.3.6**
+tree. Each successful card bind allocates a 228-byte hardware EQ array.
+Card unbind leaves that allocation attached to the still-bound I²C
+codec, and the next bind overwrites the driver’s pointer. The patch
+releases the array when its last users are gone. It applies without
+edits, compiles, and passed an isolated test of the patched callbacks.
+RT5645 hardware testing remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ALSA: hda/realtek`, verb `Add`. The intent is
-to restore internal-speaker output after suspend on the THUNDEROBOT
-Gravity16G2Pro. |
-| 1.2 Tags | `Closes:` [kernel Bugzilla
-222028](https://bugzilla.kernel.org/show_bug.cgi?id=222028). `Signed-
-off-by:` Zhang Heng `<zhangheng@kylinos.cn>`. `Signed-off-by:` Takashi
-Iwai `<tiwai@suse.de>`. `Link:` [original submission](https://patch.msgi
-d.link/20261118015552.201306-2-zhangheng@kylinos.cn). These are the
-complete trailers. |
-| 1.3 Body | The author identifies bit 9 of ALC256 coefficient `0x10` as
-set after S3. The internal speaker stays silent. The proposed remedy is
-to clear that bit during codec initialization, including resume. The
-message gives no affected kernel version. |
-| 1.4 Hidden fix | The body explicitly describes a functional failure.
-“Add” refers to the missing machine identifier in the quirk table. |
+- **1.1 Record:** `ASoC: codecs: rt5645` · `Free` · Release the hardware
+  EQ parameters when the audio component is removed.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-21-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. There are no reporter, tester, reviewer,
+  acknowledgment, `Fixes`, or stable trailers.
+- **1.3 Record:** The author identifies two different lifetimes. The
+  sound card can unbind and rebind while the physical codec stays
+  attached to its I²C driver. The symptom is accumulated kernel memory.
+  The message gives no affected version, crash trace, or observed audio
+  failure.
+- **1.4 Record:** This is an explicit resource-leak fix. The message
+  identifies the allocation, the missing release, and the event that
+  causes accumulation.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, one insertion, zero deletions. The sole hunk
-adds a row to `alc269_fixup_tbl[]`. No function changes. [Local quirk
-table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8173) |
-| 2.2 Before and after | Previously the table had no entry for
-`152d:1577`. With the row present, normal probe selects
-`ALC256_FIXUP_XIAOMI_PRO15_RESUME` for that subsystem ID. The selected
-callback then runs during codec initialization. |
-| 2.3 Mechanism | Hardware workaround. On a successful coefficient read,
-the helper writes `value & ~0x0200` to coefficient `0x10` on node
-`0x20`. That converts the observed silent value to the observed working
-value while preserving every other bit. [Fixup](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:3586) · [Masked
-update](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:43) |
-| 2.4 Quality | The match uses the full subsystem device ID. The
-selected fixup has no chained quirk or pin change. Its callback ignores
-the action argument, so it can clear the bit at probe and control-build
-time as well as on resume. The bit operation is idempotent. [Fixup
-definition](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:6718) · [Match
-macro](/home/sasha/linux-cve/include/sound/core.h:435) |
+- **2.1 Record:** One file, `sound/soc/codecs/rt5645.c`, changes by
+  **+7/−4** across two functions.
+- **2.2 Record:** In `rt5645_probe()`, `devm_kcalloc(component->dev, …)`
+  becomes `kcalloc(…)`. The dimensions, zero initialization,
+  `GFP_KERNEL`, and `-ENOMEM` handling are preserved. In
+  `rt5645_remove()`, the driver still resets the codec, then frees
+  `eq_param` and clears the pointer.
+- **2.3 Record:** The bug is an ownership mismatch. Devres retains each
+  allocation until I²C driver detach. Component removal previously
+  performed only a register reset, so each subsequent successful probe
+  stored a new pointer while the prior allocation remained on the
+  device’s resource list.
+- **2.4 Record:** The fix is surgical. After allocation succeeds, the
+  codec probe has no later error return. If subsequent ASoC setup fails,
+  the core invokes component removal for the successfully probed
+  component. The main regression risk is freeing the array while an EQ
+  consumer can still use it. The teardown ordering checked in Phase 5
+  supports the earlier free. [Codec probe and remove](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:3448) · [ASoC probe
+  unwind](/home/sasha/linux-cve/sound/soc/soc-core.c:1493)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame attributes the surrounding rows to driver split
-`aeeb85f26c3b` and the Xiaomi helper to `92a8b5e2eff6`, first present in
-mainline v7.1-rc3. Neither establishes when the THUNDEROBOT first needed
-the workaround. The earliest affected build verified here is the
-reporter’s `7.2.4-3-cachyos-bore-lto`. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The bug report
-identifies no bisected kernel regression. |
-| 3.3 File history | Recent changes include separate speaker quirks for
-Acer and ASUS. The candidate was submitted in a series of machine-
-specific fixes. Its one-line hunk stands independently. |
-| 3.4 Author | Zhang Heng is a recurring HDA contributor. The path-
-limited history includes `81c4b0e35458` for ASUS audio and
-`994cd0af4dcd` for Lenovo DAC binding. Takashi Iwai, the committing
-maintainer, is listed under SOUND. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisite | `git merge-base --is-ancestor` confirmed that
-`92a8b5e2eff6` is in local `HEAD`. The fixup identifier, callback, and
-an existing Xiaomi table entry are all present. No prerequisite backport
-is needed. |
+- **3.1 Record:** Blame attributes the current `devm_kcalloc()` spelling
+  to `a86854d0c599`. The ownership bug goes back to `be77b38a3668`,
+  which introduced speaker HWEQ and allocated the array with
+  `devm_kzalloc(codec->dev, …)` in codec probe. Ancestry places that
+  commit in **v4.4-rc1** and outside v4.3. It is an ancestor of this
+  checkout.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  the original diff establishes the introducing change independently.
+  `79223bf19091` converted the driver to component callbacks and
+  preserved the device-managed allocation.
+- **3.3 Record:** Recent local changes include initial jack detection at
+  probe (`54b279699279`) and button-timer shutdown on I²C removal
+  (`73c282c249ed`). Neither releases the EQ array. The candidate was
+  submitted in a series, but its change to this driver stands alone.
+- **3.4 Record:** Chancel Liu has prior ASoC contributions, including
+  `de27e0cadcce` in `fsl-asoc-card`, and authored related lifetime fixes
+  for RT1011 and RT5677-SPI. `MAINTAINERS` lists Oder Chiou for Realtek
+  codecs and Mark Brown and Liam Girdwood for ASoC. [Realtek
+  entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
+  entry](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate introduces no helper, shared structure,
+  or dependency on another series member. Applying and compiling it
+  alone confirmed that the local tree supplies everything it needs.
 
-### Phase 4 — Mailing list and hardware report
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found v1 patch 2/4 on November 11
-and v2 patch 1/4 on November 18. Both diffs have the same patch ID as
-the commit. V2 was the latest revision found. Takashi Iwai confirmed
-upstream acceptance. The revision addressed feedback on a different
-laptop patch. The retrieved discussion contains no objection or stable
-nomination for this row. [V1](https://lore.kernel.org/linux-
-sound/20261111125637.1046581-2-zhangheng@kylinos.cn/) · [V2 cover
-letter](https://lore.kernel.org/linux-
-sound/20261118015552.201306-1-zhangheng@kylinos.cn/) · [Maintainer
-reply](https://lore.kernel.org/linux-sound/87tslewb78.wl-tiwai@suse.de/)
-|
-| 4.2 Recipients | `b4 dig -w` identified Zhang Heng, both listed sound
-maintainers Takashi Iwai and Jaroslav Kysela, `linux-sound`, and `linux-
-kernel`. Iwai’s reply establishes his disposition. Recipient status
-alone supplies no review endorsement from Kysela. |
-| 4.3 Bug report | One owner, `sbelov020`, reported working speakers
-before S3 and silent direct ALSA playback afterward, even though
-playback completed successfully. Writing `0x0020` restored sound
-immediately. The attachments confirm ALC256, subsystem `152d:1577`, and
-the broken and recovered coefficient values. Zhang suggested testing the
-Xiaomi model override. The report contains no follow-up result for that
-override or for a patched kernel. [Report and
-comments](https://bugzilla.kernel.org/show_bug.cgi?id=222028) |
-| 4.4 Series | The other v2 patches address an HP Pavilion’s speakers, a
-Lenovo Yoga’s bass speaker, and an HP laptop’s mute LEDs. None supplies
-code used by the THUNDEROBOT row. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20261118015552.201306-1-zhangheng@kylinos.cn/) |
-| 4.5 Stable discussion | The stable-list mirror returned zero matches
-for the model and subsystem ID. Direct stable-lore searches returned
-access or server errors, so the complete stable-list history is
-unverified. [Stable-list mirror search](https://www.mail-
-archive.com/search?l=stable%40vger.kernel.org&q=Gravity16G2Pro) |
+- **4.1 Record:** `b4 dig` matched patch 20/21 by patch ID. It found v1
+  on September 21 and v2 on September 23, 2026. Both RT5645 diffs have
+  the same patch ID, and v2 matches the commit. The retrieved threads
+  contained no reply directly referencing either RT5645 submission. Mark
+  Brown acknowledged applying the series upstream. No RT5645-specific
+  objection or stable nomination was visible in those threads. [v1 patch
+  ](https://patch.msgid.link/20260921104640.1941554-21-
+  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
+  3061305.4041197-21-chancel.liu@oss.nxp.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.2 Record:** `b4 dig -w` confirmed that Oder Chiou, Mark Brown,
+  Liam Girdwood, `linux-sound`, and `linux-kernel` were original
+  recipients. Brown signed off. No individual RT5645 `Reviewed-by` was
+  found.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  author explicitly says the RT5645 finding came from code analysis and
+  that repeated hardware bind/unbind testing was performed on
+  **WM8962**. The retrieved material gives no RT5645 user count or
+  hardware test result. [Author’s v2 cover
+  letter](https://lists.openwall.net/linux-kernel/2026/09/23/611)
+- **4.4 Record:** The 21-patch series addresses resource lifetimes
+  across several codecs. The neighboring RT1011 and RT5514-SPI changes
+  touch their own drivers. The v2 changelog identifies no
+  RT5645-specific code revision. [Series and
+  changelog](https://lists.openwall.net/linux-kernel/2026/09/23/611)
+- **4.5 Record:** Stable-list searches produced no verifiable
+  discussion. Direct archive requests returned errors, and indexed
+  searches found no matching result. Stable-list history is therefore
+  **unverified** and carries no weight in the decision.
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and resource lifetime
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The patch changes table data only. The relevant
-existing functions are `alc269_probe()`, `alc269_resume()`,
-`alc_init()`, and `alc256_fixup_xiaomi_pro15_resume()`. |
-| 5.2 Callers | `alc269_probe()` passes the table to
-`snd_hda_pick_fixup()`. The dispatcher invokes the selected
-`HDA_FIXUP_FUNC` callback. The driver registers `alc269_resume` as
-`.resume` and `alc_init` as `.init`. [Probe](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9456) · [Codec
-operations](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9508) |
-| 5.3 Callees | The callback calls only `alc_update_coef_idx()`. That
-resolves to a mutex-protected coefficient read-modify-write and skips
-the write on a failed read. [Helper implementation](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:43) |
-| 5.4 Reachability | On codec resume, the HDA PM path dispatches to
-`alc269_resume()` → `snd_hda_codec_init()` → `alc_init()` →
-`snd_hda_apply_fixup(HDA_FIXUP_ACT_INIT)` → the selected callback. The
-owner reached the failure through ordinary system suspend and wake. [HDA
-PM dispatch](/home/sasha/linux-cve/sound/hda/common/codec.c:2893) ·
-[Realtek resume](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:990) · [INIT
-action](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:782) |
-| 5.5 Similar patterns | Xiaomi `1d72:1905` already uses this exact
-fixup. The Clevo ALC256 workaround clears the same bit but also changes
-microphone pin configuration. Reusing the Xiaomi callback avoids that
-extra hardware change. [Xiaomi row](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:8533) · [Clevo
-callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:3569)
-|
+- **5.1 Record:** The only modified functions are `rt5645_probe()` and
+  `rt5645_remove()`.
+- **5.2 Record:** `rt5645_i2c_probe()` registers
+  `soc_component_dev_rt5645` against `&i2c->dev`. The ASoC component
+  stores that device pointer. Its `.probe` and `.remove` callbacks run
+  through `snd_soc_component_probe()` and `snd_soc_component_remove()`
+  during card setup and teardown. [Codec
+  registration](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:4273) ·
+  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32) · [Callback dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-component.c:328)
+- **5.3 Record:** The array consumers are the `Speaker HWEQ` mixer
+  get/put callbacks and `rt5645_enable_hweq()` on speaker power-up. Card
+  cleanup disconnects ALSA and waits for open files to close, shuts down
+  DAPM, and flushes card delayed work before removing link components.
+  The speaker power-down branch does not read `eq_param`. [EQ
+  controls](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:709) ·
+  [Speaker event](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:1849)
+  · [Teardown order](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
+  [Disconnect semantics](/home/sasha/linux-cve/sound/core/init.c:582)
+- **5.4 Record:** The `cht-bsw-rt5645` machine driver provides a
+  concrete path. Its platform probe registers the card, card bind probes
+  the link components, and managed card unregister invokes card unbind
+  and component removal. The platform card and I²C codec are separate
+  devices. The machine driver exposes the standard owner-write-only
+  bind/unbind interface. [Machine driver](/home/sasha/linux-
+  cve/sound/soc/intel/boards/cht_bsw_rt5645.c:704) · [Card
+  unregister](/home/sasha/linux-cve/sound/soc/soc-core.c:2468) ·
+  [Bind/unbind permissions](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** The local RT1011 driver has an analogous device-
+  managed coefficient allocation in component probe. Its separate series
+  patch is `48f1dfbfe4e5`. A search of RT5645 found one allocation site
+  for `eq_param`. [RT1011 allocation](/home/sasha/linux-
+  cve/sound/soc/codecs/rt1011.c:2056)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The local driver supports ALC256 and lacks the
-`152d:1577` entry. The generic path clears this bit during pre-
-initialization at probe. `alc_init()` repeats pre-initialization for S4
-restore, which explains why the generic operation does not cover
-ordinary S3 resume. [Pre-initialization](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.h:209) · [Resume
-condition](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:765)
-|
-| 6.2 Application | `git apply --check --verbose` succeeded at line 8171
-with a 190-line offset. Applying the same diff to an isolated copy
-required zero fuzz. The patched `alc269.o` compiled against the
-checkout’s v7.3.6 build headers. The checkout’s `.config` disables
-Realtek codecs, so the object was compiled explicitly. |
-| 6.3 Equivalent fixes | Local table inspection and path-limited history
-searches for the model, vendor name, and subsystem ID found no
-equivalent THUNDEROBOT fix. The existing Xiaomi row matches a different
-ID. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The local allocation is at line
+  3491 and the reset-only remove callback at line 3505.
+  [Allocation](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3491) ·
+  [Removal](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3505)
+- **6.2 Record:** Both hunks passed `git apply --check` against the
+  worktree and index. Each applied with a one-line offset and required
+  no edit. An isolated x86-64 Kbuild with `CONFIG_SND_SOC_RT5645=y`
+  compiled the patched `rt5645.o`.
+- **6.3 Record:** Local history includes EQ allocation-failure handling
+  and EQ byte-order changes. The checked-out code still retains the
+  array at component removal. No equivalent lifetime fix was found.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — ALSA Realtek HDA codec support. The
-affected function is the laptop’s internal audio output. |
-| 7.2 Activity | The latest 20 local Realtek-subdirectory commits
-include multiple model-specific audio fixes in November 2026, including
-speaker, microphone, and post-reboot audio repairs. |
+- **7.1 Record:** **PERIPHERAL**, specific to the Realtek RT5645/RT5650
+  I²C audio codec driver. [Kconfig](/home/sasha/linux-
+  cve/sound/soc/codecs/Kconfig:1866)
+- **7.2 Record:** The codec subsystem is active. The latest 20 local
+  codec commits include GPIO, runtime-PM, channel-count, and clocking
+  fixes. The RT5645 file history also shows ongoing maintenance, while
+  the EQ ownership predates that recent work.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the reported ALC256 laptop with subsystem
-`152d:1577` and the Realtek ALC269-family driver enabled. The hardware
-report identifies both the PCI and codec subsystem IDs as `152d:1577`. |
-| 8.2 Trigger | A deep S3 suspend/resume cycle reproduced the failure on
-the reported machine. Failure frequency across other units is unknown.
-The kernel’s direct suspend-control attribute is mode `0644`. The report
-does not establish the user’s suspend authorization policy. [Suspend
-control](/home/sasha/linux-cve/kernel/power/main.c:799) · [Attribute
-mode](/home/sasha/linux-cve/kernel/power/power.h:89) |
-| 8.3 Severity | **MEDIUM** — complete loss of internal-speaker output
-after wake on the affected machine. The reporter verified silence even
-with direct hardware playback. |
-| 8.4 Trade-off | **High benefit on the affected model, very low
-regression risk.** The workaround restores a commonly used hardware
-function. Exposure is limited by an exact subsystem match, and the
-helper preserves all other coefficient bits. |
+- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_RT5645` and
+  instantiate a card with this codec driver. Probe allocates the table
+  regardless of whether anyone uses the EQ control.
+- **8.2 Record:** Accumulation requires repeated component probe/removal
+  while the codec remains bound to I²C. Ordinary playback and mixer
+  writes do not allocate another table. The verified manual trigger
+  requires write access to owner-only driver attributes. No ordinary
+  unprivileged trigger or field frequency was established.
+- **8.3 Record:** **LOW severity per cycle.** Each completed cycle
+  retains 57 four-byte entries, **228 bytes of payload**, plus devres
+  overhead, until codec-driver detach. The retained amount grows with
+  the number of cycles. No crash, OOM, or audio corruption was
+  demonstrated. [Entry count](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:57) · [Entry layout](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5645.c:405) · [Devres
+  lifetime](/home/sasha/linux-cve/drivers/base/devres.c:931)
+- **8.4 Record:** **Modest benefit, low regression risk.** The benefit
+  is recovery of a known allocation on every affected teardown. The
+  change preserves allocation size, initialization, failure handling,
+  and hardware reset order. The compiled driver and isolated callback
+  checks support the fix. Hardware validation is the remaining
+  limitation.
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** matching hardware IDs, reproducible failure,
-measured register difference, immediate recovery, existing helper,
-upstream maintainer acceptance, clean application, and successful object
-compilation. **Limitations:** one documented machine, no confirmed run
-of the exact patched kernel on it, unknown introduction release, and
-incomplete stable-list visibility. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** for the on-device
-corrective operation, verified ID match and resume dispatch, and
-compiled table change. **2. Real user bug — PASS**, demonstrated through
-direct ALSA playback. **3. Important issue — PASS**, loss of speaker
-output qualifies under the hardware-quirk rule. **4. Small and contained
-— PASS**, one table row. **5. No new feature or API — PASS**, existing
-driver behavior is selected by ID. **6. Applies locally — PASS**,
-verified on v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exception | Model-specific hardware workaround in an existing
-driver, explicitly covered by the stable rules. |
-| 9.4 Decision | Include the one-line change in the local v7.3.6 tree.
-It needs no adaptation or companion patch. |
+- **9.1 Record:** The evidence for backporting is the confirmed local
+  leak, a reachable card lifecycle, paired allocation and release, clean
+  application, and successful compile and callback checks. The evidence
+  weighing against urgency is the small allocation and lifecycle-
+  specific trigger. RT5645 hardware behavior, frequency in deployed
+  systems, and complete stable-list history remain unverified.
+- **9.2 Record:** Applying the requested criteria to this checkout
+  yields the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS** | Ownership and teardown
+order checked. Patched object compiled. Isolated callback tests covered
+successful cycles and allocation failure. |
+| 2. Fixes a real user-affecting bug | **PASS** | Kernel memory
+accumulates across supported card lifecycle operations. |
+| 3. Important enough for stable | **PASS** | The per-cycle cost is
+small, but the cumulative leak is deterministic and the correction is
+low risk. |
+| 4. Small and contained | **PASS** | One driver, two callbacks, +7/−4.
+|
+| 5. No new feature or API | **PASS** | Only private allocation
+ownership changes. |
+| 6. Applies to this tree | **PASS** | Both hunks apply unchanged, and
+the patched codec object builds. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary resource-leak fix.
+- **9.4 Record:** Backport the commit unchanged to the checked-out
+  v7.3.6 tree.
 
 ### Verification
 
-- **Phase 1.** Located the upstream commit by a path-limited subject
-  search. `git show` confirmed the author, commit body, and four
-  trailers. The project-specific memory directory had no `memory/`
-  index.
-- **Phase 2.** `git show --numstat` and the full diff confirmed `+1/−0`
-  in one array. Read the match macro, fixup definition, callback, and
-  masked-write implementation.
-- **Phase 3.** Ran range-limited blame, inspected both attributed
-  commits, checked release-tag ancestry of the helper, and searched
-  recent file and author history. Confirmed the helper is an ancestor of
-  local `HEAD` and the candidate is in mainline.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
-  thread and compared patch IDs from both submissions with the commit.
-  Retrieved Bugzilla’s report, comments, and six attachments. The silent
-  and recovered ALSA dumps contain the two coefficient values quoted
-  above. Direct web and lore fetches had access errors, and some `b4`
-  requests returned 503. The saved thread and Bugzilla were recovered.
-  Stable-list mirror searches returned zero matches, while direct
-  stable-lore coverage remains unverified.
-- **Phase 5.** Used source search and direct reads to verify match
-  selection, callback dispatch, PM operations, coefficient access, and
-  sibling quirks. Resolved the codec-init wrapper in
-  `sound/hda/common/hda_local.h`.
-- **Phase 6.** Checked `git describe HEAD`, `HEAD` SHA, Makefile
-  version, source agreement with `HEAD`, and local file history. Ran the
-  applicability check and compiled the patched source in `/tmp`.
-  Hardware execution of that object remains unverified.
-- **Phase 7.** Read the SOUND maintainer entry, driver Kconfig and
-  Makefile, and the latest 20 Realtek-subdirectory commits.
-- **Phase 8.** Checked the reporter’s playback and S3 observations
-  against the hardware IDs and dumps. Inspected the suspend-control
-  permissions and the exact-ID match to bound reachability and
-  regression risk.
-- **Phase 9.** Compared the evidence with the checked-out stable rules.
-  The decision relies on the verified hardware behavior, local code
-  path, and clean application.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, matching project-memory location,
+HEAD, `git describe`, and Makefile. The matching project had no memory
+directory. A path-limited subject search located the commit. `git show`
+confirmed its author, body, and three trailers. |
+| 2 | Inspected `git show --numstat -p`, both complete callbacks, the EQ
+count and entry layout, and both allocator definitions. Confirmed +7/−4,
+zero initialization, the unchanged failure return, and the reset-before-
+free order. |
+| 3 | Ran line-limited `git blame`, inspected the introducing and
+conversion diffs, and used `git merge-base --is-ancestor` against
+release tags and HEAD. Path-limited file, subject, and author histories
+distinguished the original ownership bug from later allocator, error-
+handling, jack, and timer changes. Checked author and maintainer roles
+against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately because this
+b4 version rejects combining them. Compared the two submitted patch IDs
+and searched the retrieved v1 and v2 threads, containing 33 and 28
+messages respectively, for direct replies. Read the cover letter and
+maintainer reply. Direct web/archive requests returned access or server
+errors, including HTTP 403/503. A stable-list query through b4 and
+indexed web searches did not verify additional discussion. |
+| 5 | With no semcode tool available, searched and read the codec,
+machine driver, ASoC core, ALSA disconnect, DAPM, sysfs, and devres
+code. Traced registration, bind, failed-probe unwind, unbind, all direct
+EQ consumers, and the analogous RT1011 allocation. |
+| 6 | Checked the local file against HEAD, inspected recent path
+history, and ran worktree and index apply checks. Applied the patch to a
+temporary copy and built the codec with Kbuild. `file` and `nm`
+confirmed an x86-64 object containing both callbacks. The reviewed
+checkout’s driver file remained unchanged. |
+| 7 | Read codec Kconfig, Makefile, `MAINTAINERS`, and the last 20
+codec-subsystem commits to verify configuration, scope, ownership, and
+activity. |
+| 8 | Checked bind/unbind mode `0200` and physical-device devres
+release. An isolated harness executed the exact patched probe/remove
+bodies with hardware and kernel services stubbed. Four successful cycles
+matched four allocations with four frees, confirmed 228 zeroed bytes per
+allocation, and verified pointer clearing. An injected allocation
+failure returned `-ENOMEM`. No RT5645 hardware run was performed. |
+| 9 | Compared the verified scope, impact, test coverage, and
+applicability against the checkout’s `stable-kernel-rules.rst`. The
+recommendation relies on the local ownership defect and its tested
+correction. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/rt5645.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 6c86ff5441cc4..514f798ca51a9 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8354,6 +8354,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1462, 0xb171, "Cubi N 8GL (MS-B171)", ALC283_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x152d, 0x1082, "Quanta NL3", ALC269_FIXUP_LIFEBOOK),
- 	SND_PCI_QUIRK(0x152d, 0x1262, "Huawei NBLB-WAX9N", ALC2XX_FIXUP_HEADSET_MIC),
-+	SND_PCI_QUIRK(0x152d, 0x1577, "THUNDEROBOT Gravity16G2Pro", ALC256_FIXUP_XIAOMI_PRO15_RESUME),
- 	SND_PCI_QUIRK(0x1558, 0x0353, "Clevo V35[05]SN[CDE]Q", ALC256_FIXUP_SYSTEM76_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1558, 0x1323, "Clevo N130ZU", ALC293_FIXUP_SYSTEM76_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1558, 0x1325, "Clevo N15[01][CW]U", ALC293_FIXUP_SYSTEM76_MIC_NO_PRESENCE),
+diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
+index 3c4354d885093..0042dcb629a59 100644
+--- a/sound/soc/codecs/rt5645.c
++++ b/sound/soc/codecs/rt5645.c
+@@ -3488,10 +3488,8 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 	if (rt5645->pdata.long_name)
+ 		component->card->long_name = rt5645->pdata.long_name;
+ 
+-	rt5645->eq_param = devm_kcalloc(component->dev,
+-		RT5645_HWEQ_NUM, sizeof(struct rt5645_eq_param_s),
+-		GFP_KERNEL);
+-
++	rt5645->eq_param = kcalloc(RT5645_HWEQ_NUM,
++				   sizeof(struct rt5645_eq_param_s), GFP_KERNEL);
+ 	if (!rt5645->eq_param)
+ 		return -ENOMEM;
+ 
+@@ -3504,7 +3502,12 @@ static int rt5645_probe(struct snd_soc_component *component)
+ 
+ static void rt5645_remove(struct snd_soc_component *component)
+ {
++	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
++
+ 	rt5645_reset(component);
++
++	kfree(rt5645->eq_param);
++	rt5645->eq_param = NULL;
+ }
+ 
+ #ifdef CONFIG_PM
 -- 
 2.53.0
 
