@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BABA606A33D
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDE3606DA7C
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:02:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=V1zZc6Zi;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTswlWYO
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=du1QJzV0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 59E05607E5;
-	Mon, 21 Dec 2026 19:01:42 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 59E05607E5
+	by alsa0.perex.cz (Postfix) with ESMTPS id DB9116086C;
+	Mon, 21 Dec 2026 19:02:00 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz DB9116086C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876112;
-	bh=RgDJ4F2cwJmWyiYORW68WRJZ5J0m2hFN3ceQL7gL+/0=;
+	s=default; t=1797876130;
+	bh=vX2CF4GTM+9fDQVvTVDuO5CkpIBkAzTjPl5cQZNNlhg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=V1zZc6ZiESlTNLPYr6pFxUPXOpFmAdJhQWCIYJIIYg5AXQE3YJRuoEUJf/JrLj1Yl
-	 cVTqQP3HacTpxoyrfy8Nh8sb1ETlYLpUueQb7e30tBS2X97U008N/qvt0CoKQxY8fk
-	 yjJ3FZndCQORUfEldu32GzKuSG3Y9laS0hlnXA00=
+	b=du1QJzV0uYBczOda7TYivVFfQXHwznbmXyruw4nJlm1OzR9hKeuxuZfZhcYQv92o2
+	 pC6KHCw+9EpeY2J0BYdC6e9uE1S7ymgziKxgrPadzHudP8u4JFIhXkJgsEUN67NuRO
+	 BxKVNwCpCkkxHiNli+8sowrA3mydqQ9NCbljZ/HY=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BBAA3F80CBE; Mon, 21 Dec 2026 18:47:36 +0100 (CET)
+	id DDF9AF89A5F; Mon, 21 Dec 2026 18:47:57 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 46933F89C70;
-	Mon, 21 Dec 2026 18:47:36 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2FBB6F89A6B;
+	Mon, 21 Dec 2026 18:47:57 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8066BF80C7E; Mon, 21 Dec 2026 18:47:27 +0100 (CET)
+	id 99A0DF898C4; Mon, 21 Dec 2026 18:47:51 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,67 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875245;
-	b=LfKrVxQ/dBTv80FLh/C9C1tLHZ2CivojxeQsMHSGi63KDYqD/Lh4h/hqki0dbgPbdRXc
-	 aFUM1ade0xXvti1LeydZO5dp3ysn8HLKo8kkzIEWy5rQGnbxxem0EENROfP+VZZncP717
-	 TkSLwHXxkxfa9sTLudkkzpX13D62KQUM56SPgmGftusZswE9cOtGGnkCgrVDkS/m33LNB
-	 imRRvh/R+6zmU1hteR8ReBl3fkyL3lfsgVFk3B2eOdz1qNcsYTF6dz2/A0jMmxZSy5wSz
-	 QT/INE+vPE/iNhHzAI04XnQv1UMvEUh0vI8JP7Q5a5pG7irfpnkGLM17iMpWXMRekDA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875270;
+	b=rs5q+XdT3C5UJhmyfuN2Pd1qSjSe1dANFYhboyZ/YtvC6FX8vMtCUv+GGcYmpjdJRoxd
+	 Oe1ESf9e8Bumu5A/QFLlRr9iGa/Ko1/XHLdB2pUAUHKzVeu9MwYxq/8gybDNLGCHoOXF3
+	 C6JkCtA17CfZaZW0gs7BKv0s1LvExZ0jTbfISHuOcg/ysYFH2/7SZputdMNC7uEkzwdcD
+	 pergyNBxJR+fjxydZaIcCQGHe1BPGfSkLE+5T1PjJ8hSXx77we3ylogxKR/1tFTFjoUZt
+	 giBzSAj7lUGLoO3tzAgfwqdCmqMuz007JAPiINPSjMu2YNO2gDc/Gb+Iz88YVc60Wxw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875245;
+	c=relaxed/simple; t=1797875270;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RgDJ4F2cwJmWyiYORW68WRJZ5J0m2hFN3ceQL7gL+/0=;
-	b=gHV1uiGEv432RHM/Jeg5XlW2jdHfGujM6a8IF6jDo6lqyCQpQ5u42xoHS60yLCjlt6XS
-	 A1+NDsa352oH7CvX+OtrSM8DY9BjeBeg3TOU5oXTw4FThDvUTLBle70E/G9dPDKU/t0k6
-	 p2jT/FjUkYtMD4D7lhEEzqF7BsAhwjx1VTCZOREXmNfOU8/l0okvoY6cVlXGHcmtDE4X3
-	 MUksOuMgtbro3mEWnd3KPzwJsC75W2Sv7v+7xo01WwJICpxmGj66BknMM6wFgaENxU2TF
-	 gJpei8OFEmKDctkaGtk7ietMjREL4LY4P3TyZd8r/gRR9tF4fiDX+5Bj/2isd/DlnlA==
+	bh=vX2CF4GTM+9fDQVvTVDuO5CkpIBkAzTjPl5cQZNNlhg=;
+	b=Jgl2c598yvXG0XqCbCxI4iGJnXXo71NZgs1jnhiXXWZ9vHL/4b5M3yH39xr3bcMR+CEH
+	 hnk7fqzt2RVNZd9FuHfKYZlzX43hxsJIEC0eGFTzNoo/5syMHCTAZvMgMc8PX6iVzIuVh
+	 yIE1xkxsVz8xNohlH7IJp6ziDNc8Psb3ixhkJCELeQ4jklmAUHCn6Ot4RshTvnUL4sce1
+	 qtOkyx5EBxYLCTOphBMtzaHF64o9+LCn5PwhmanOHf+6LS3KRoj7rMVgBnliPjlMttxDU
+	 o1RZCg/17kB9lb9T9ntXOwuvDyeqc2tQL9XEVOMat8tJ429wtCOtC8zVFkfUR6PmIQw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=KTswlWYO;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=F1kxMN6w;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 6202FF8062D
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:47:24 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 6202FF8062D
+	by alsa1.perex.cz (Postfix) with ESMTPS id 17F73F80557
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:47:49 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 17F73F80557
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=KTswlWYO
+ header.s=k20260515 header.b=F1kxMN6w
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 308FD4591E;
-	Mon, 21 Dec 2026 17:47:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27E01F000E8;
-	Mon, 21 Dec 2026 17:47:21 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E01C062784;
+	Mon, 21 Dec 2026 17:47:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B6C1F000D9;
+	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875243;
-	bh=cYUoZE/43SfTtajmqQRWHkpeUpfZH7G2Jc0TfM6jO5U=;
+	s=k20260515; t=1797875267;
+	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KTswlWYOh3D+3a/k8z4L9fXaV/NfVYR629z2tuDymHn/ESLOzZfZGzQP/qqPOdcO2
-	 76FWn51LfJTS9NIyPTD9svM7LRzBwi3z8be6MpBTWd/r1kvhu0GanEAIz9BFbC6f3s
-	 faWPsaWtFB1aiiEy77fyclAHYivIkyfWszpnR16Q+cMaban/6tUAKlj7JIde8GXv3w
-	 677hz+2CcLbccWqn15MrOpbxudh9O3Ab/C/LigWhk3mL11w6Ud5rHPZF9KtXuI9twc
-	 3F1uih5anh9Y6D3bQVq4Xhjqb2rMzJC+gy/OArSn6sGvcie3zZBMSoTEyIID+Gbazs
-	 Zl2Cx7ExLH26A==
+	b=F1kxMN6wpSrMExevqxRL+/IMCIaLItjocVAeEc39QZeinyrgTEpSrvC4C4+UZfsEL
+	 NVccs//HaqlKHZJbfpFVcIbWeKA53dcU88blSAqZ6zaPvMkCFSF4c5VUVY41eGfZsI
+	 SuAZmSf7csLBJYOLgXiqTKipLZDHBOLIhxZpUV3BXiTAYyHm2g/IgwGLkfYkG40jB1
+	 8LDk0SqTkf3J+aqLgbxLJ1Jsqaay72BzTzi72kFzAQj7CI1JGgUMdYAQr9IhwqV6eU
+	 o3ZfWDlZJe60hCzRP6cn51m+2P1fSs6nuT/2jceD5PAQ+6um6q9zc8W3Q3WsugY8g8
+	 OEYg7R4pXgSog==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Markus Paltian <paltian@gmx.de>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: acp: Add Lenovo IdeaPad Slim 5 16AKP10
- to ACP70 override table
-Date: Mon, 21 Dec 2026 12:07:11 -0500
-Message-ID: <20261221171316.1184659-1116-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add fixup for Huawei MateBook
+ X Pro 2019 (MACHR-WX9)
+Date: Mon, 21 Dec 2026 12:07:23 -0500
+Message-ID: <20261221171316.1184659-1128-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -107,10 +106,9 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: ABFCSKC4M4HOV5B5FCPE3WW5UJ62J55D
-X-Message-ID-Hash: ABFCSKC4M4HOV5B5FCPE3WW5UJ62J55D
+Message-ID-Hash: MHCBGBHVVXCSUZJMJLFZR32HHCXVMIHS
+X-Message-ID-Hash: MHCBGBHVVXCSUZJMJLFZR32HHCXVMIHS
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ABFCSKC4M4HOV5B5FCPE3WW5UJ62J55D/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/MHCBGBHVVXCSUZJMJLFZR32HHCXVMIHS/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,320 +128,313 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Markus Paltian <paltian@gmx.de>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 655e2421d693b8829da3ce79942be6f1275965c0 ]
+[ Upstream commit 11bdeb33df051f4c3a8504d78e113e1127f97b63 ]
 
-The internal mic of the Lenovo IdeaPad Slim 5 16AKP10 (83HY) is wired to
-the Conexant SN6140 HDA codec, but the BIOS still sets the ACP ACPI config
-flag. Add 83HY to the override table, as for the Lenovo models 83W5, 83V9,
-83HN and 83Q6.
+On the MACHR-WX9 (ALC256, PCI SSID 19e5:3e13) the BIOS pin table
+disables the main speaker pair (pin 0x14), so only the tweeters on
+0x1b play.  Reusing the MACH_WX9 (19e5:3204) pin table restores all
+four speakers.
 
-Signed-off-by: Markus Paltian <paltian@gmx.de>
-Link: https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Pin 0x19 (headset mic) has broken presence detect on this board: it
+reports "plugged" even with the jack empty, so auto-mic routes capture
+to the empty jack and the internal mic goes silent.  Setting NO_PRESENCE
+on 0x19 (0x04a11140) suppresses the false reading.  Chaining to
+ALC269_FIXUP_HEADSET_MODE then infers headset-mic presence from the
+headphone jack (pin 0x21), whose detection works correctly.
+
+Add ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS with the MACH_WX9 pin table,
+chained to ALC269_FIXUP_HEADSET_MODE, registered for PCI SSID 19e5:3e13.
+
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `655e2421d693` to the checked-out Linux v7.3.6 tree.** The
-author tested the change on the Lenovo 83HY and confirmed that the
-unusable ACP capture card disappeared and the internal SN6140 microphone
-worked without blacklisting `snd_acp_pci`. The backport needs one
-context adjustment: insert the seven upstream lines after `83HN`,
-because this tree lacks the neighboring `83Q6` entry. I verified that
-the adjusted patch applies and that the resulting source compiles.
-[Author’s hardware
-test](https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de) ·
-[Verified v7.3.6 patch](/tmp/acp83hy.34Irpg9e/83HY-v7.3.6.patch)
+The local tree is v7.3.6. Upstream commit 11bdeb33df051 (in
+next-20261019, not yet in this tree) is a codec quirk for one laptop
+model. It applies cleanly here and was tested on the real machine.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **Record: 1.1** Subsystem `ASoC: amd: acp`. Action `Add`. The patch
-  adds the IdeaPad Slim 5 16AKP10 to the existing ACP70 firmware-
-  override table.
-- **Record: 1.2** The complete trailer list is `Signed-off-by: Markus
-  Paltian <paltian@gmx.de>`, `Link:
-  https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de`, and
-  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no other
-  trailers. The hardware test appears below the separator in the
-  original email. [Original submission](https://patch.msgid.link/2026112
-  3213153.51026-1-paltian@gmx.de)
-- **Record: 1.3** The commit identifies a wiring mismatch. The BIOS sets
-  the ACP audio configuration flag, while the internal mic connects to
-  the Conexant SN6140 HDA codec. The commit names four Lenovo precedents
-  and gives no affected kernel version. The submission supplies the
-  user-visible symptom and test result. [Original submission](https://pa
-  tch.msgid.link/20261123213153.51026-1-paltian@gmx.de)
-- **Record: 1.4** This is a hardware fix under an “Add” subject. The new
-  entry prevents the legacy ACP driver from exposing a capture device
-  that cannot record this microphone.
+**Step 1.1** Record: [ALSA: hda/realtek] [verb "Add fixup"] Adds a pin-
+config quirk so the Huawei MateBook X Pro 2019 (MACHR-WX9) plays on all
+four speakers and its internal mic works.
 
-### Phase 2 — Diff
+**Step 1.2** Record:
+- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126 (a bug
+  filed by a user)
+- Signed-off-by: Zhang Heng (Kylin, author); Signed-off-by: Takashi Iwai
+  (ALSA maintainer)
+- Link: patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags.
+  That is expected for this review, and the bugzilla shows the reporter
+  tested it.
 
-- **Record: 2.1** One file, one hunk, seven insertions, zero deletions.
-  The only changed object is `acp70_acpi_flag_override_table[]` in
-  `sound/soc/amd/acp-config.c`. No function changes.
-- **Record: 2.2** Before the patch, an 83HY reaches the ACP70 firmware-
-  property lookup. With the entry, matching board vendor `LENOVO` and
-  product name `83HY` makes `snd_amd_acp_find_config()` return zero
-  before reading the property. This happens during normal PCI probe.
-  [ACP configuration selector](/home/sasha/linux-cve/sound/soc/amd/acp-
-  config.c:275)
-- **Record: 2.3** The bug is incorrect driver selection caused by
-  firmware describing the wrong microphone path. The legacy PCI probe
-  accepts only `FLAG_AMD_LEGACY` or `FLAG_AMD_LEGACY_ONLY_DMIC`. A zero
-  result makes it return `-ENODEV` before it initializes hardware or
-  creates audio devices. [Legacy PCI probe](/home/sasha/linux-
-  cve/sound/soc/amd/acp/acp-pci.c:106)
-- **Record: 2.4** The fix reuses the existing override, preserves the
-  table terminator, and changes no shared algorithm or API. Regression
-  risk is low. `DMI_MATCH` uses substring matching, so the precise scope
-  is systems satisfying **both** vendor and product substrings within
-  the ACP70-or-later branch. [DMI matching
-  implementation](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847)
+**Step 1.3** Record:
+- **Bug 1:** the BIOS pin table disables the main speaker pair on pin
+  0x14, so only the tweeters on 0x1b play.
+- **Bug 2:** presence detect on the headset-mic pin 0x19 is broken. It
+  reports "plugged" with the jack empty, so auto-mic moves capture to
+  the empty jack and the internal mic goes silent.
+- **Fix:** reuse the MACH_WX9 pin table, set 0x19 to 0x04a11140 (no
+  presence detect), and chain to ALC269_FIXUP_HEADSET_MODE.
+- **Symptoms:** half the speakers missing and a silent internal mic.
 
-### Phase 3 — Git history
+**Step 1.4** Record: this is a plain hardware quirk, not a fix in
+disguise. It fixes broken audio on one laptop model.
 
-- **Record: 3.1** Blame and release-tag ancestry trace firmware flag
-  selection to `8527ecc6cf25` in v6.8, the legacy probe’s support for
-  the reported PCI revision `0x72` to `a3b0e80428c8` in v6.17, and the
-  override table to `d0426510a9e1` in v7.0. All three are ancestors of
-  local `HEAD`. These dates establish when the code existed. The first
-  kernel on which this laptop exhibited the symptom is unverified.
-- **Record: 3.2** There is no `Fixes:` target to follow. Inspection of
-  the commits identified by blame confirms that the original selector
-  reads the BIOS flag and the later DMI override can bypass it.
-- **Record: 3.3** Local file history contains the same kind of
-  workaround for `83W5` (`fc12cf16df9a`), `83V9` (`9ad4c2331d23`), and
-  `83HN` (`5d35f9be9b54`). The upstream `83Q6` entry, `8f356232d0d5`,
-  supplies patch context only.
-- **Record: 3.4** A path-limited author search through the candidate
-  found this commit as Markus Paltian’s only change under
-  `sound/soc/amd/`. `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC
-  and Mark Brown as an ASoC maintainer. Brown committed the patch. [AMD
-  ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:1048) · [ASoC
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **Record: 3.5** The entry depends on the existing DMI table and its
-  zero-return behavior. Both are present. No sibling laptop quirk needs
-  to be imported.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists and hardware evidence
+**Step 2.1** Record: one file, sound/hda/codecs/realtek/alc269.c,
++20/-0. It adds one enum value, one entry in `alc269_fixups[]` and one
+line in `alc269_fixup_tbl[]`. Scope: a quirk addition in a single file.
 
-- **Record: 4.1** `b4 dig` matched the submission by patch ID. It found
-  one revision, v1. The two-message thread contains the patch and
-  Brown’s application reply. It records no objection, requested change,
-  or reviewer stable nomination. [Patch
-  thread](https://lore.kernel.org/linux-
-  sound/20261123213153.51026-1-paltian@gmx.de/T/)
-- **Record: 4.2** Recipients included Mark Brown, Vijendar Mukunda,
-  Venkata Prasad Potturu, Liam Girdwood, Jaroslav Kysela, Takashi Iwai,
-  `linux-sound`, and `linux-kernel`. Brown’s reply confirms maintainer
-  handling. The thread contains no independent `Reviewed-by` or `Tested-
-  by`. [Patch thread](https://lore.kernel.org/linux-
-  sound/20261123213153.51026-1-paltian@gmx.de/T/)
-- **Record: 4.3** Paltian loaded the patched `snd-acp-config` on a
-  physical 83HY running **7.2.12**. He reported that `snd_acp_pci`
-  stopped binding, `acppdmmach` disappeared, and the SN6140 mic recorded
-  successfully without a blacklist. Separately, Wolfgang Schanz reported
-  silent recordings on an 83HY and identified ACP PCI revision `0x72`.
-  Two forum participants also reported microphone failure on the named
-  laptop. Only Paltian’s report verifies the result of applying this
-  patch. [Hardware
-  test](https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de)
-  · [ALSA bug report](https://lore-kernel.gnuweeb.org/alsa-
-  devel/ecd2f852-10f1-4e17-8e38-ac39bd8cf0c4@schanzis.de/T/) · [User
-  reports](https://bbs.archlinux.org/viewtopic.php?id=309624)
-- **Record: 4.4** `b4 dig -a`, the maintainer’s `[1/1]` reply, and the
-  author/subject archive search identify a standalone submission. [Patch
-  thread](https://lore.kernel.org/linux-
-  sound/20261123213153.51026-1-paltian@gmx.de/T/)
-- **Record: 4.5** Stable-list searches found discussion of the separate
-  SN6140 pin quirk for this laptop. Searches for this ACP patch by
-  subject, message ID, and capture-card terms returned no matching
-  stable-specific discussion.
+**Step 2.2** Record:
+- **Enum:** new ID `ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS`.
+- **Fixup table:** an HDA_FIXUP_PINS entry. It is identical to MACH_WX9
+  except 0x19 = 0x04a11140, and it chains to ALC269_FIXUP_HEADSET_MODE.
+- **Quirk table:** SSID 19e5:3e13 now maps to the new fixup. Before,
+  this SSID only matched the vendor-wide entry
+  `SND_PCI_QUIRK_VENDOR(0x19e5, "Huawei Matebook",
+  ALC255_FIXUP_MIC_MUTE_LED)`.
 
-### Phase 5 — Code semantics
+**Step 2.3** Record: category (h), hardware workaround. It corrects the
+BIOS pin table and disables the false jack detect for one PCI SSID.
 
-- **Record: 5.1** The patch modifies no function. The table’s sole
-  consumer is `snd_amd_acp_find_config()`. [Table
-  lookup](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:289)
-- **Record: 5.2** Source search found twelve callers of the selector,
-  all PCI probes. Six are under AMD ASoC (`acp`, `acp7x`, `ps`,
-  `renoir`, `vangogh`, `yc`) and six under AMD SOF (`acp63`, `acp70`,
-  `acp7x`, `rmb`, `rn`, `vangogh`). The driver observed binding on the
-  83HY uses `acp_pci_probe()`. [Legacy probe
-  registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:273) ·
-  [Hardware report](https://lore-kernel.gnuweeb.org/alsa-
-  devel/ecd2f852-10f1-4e17-8e38-ac39bd8cf0c4@schanzis.de/T/)
-- **Record: 5.3** On ACP70 or later, the selector calls
-  `dmi_check_system()`. A miss leads to
-  `snd_amd_acp_acpi_find_config()`, which reads `acp-audio-config-flag`
-  and defaults to `FLAG_AMD_LEGACY_ONLY_DMIC` when the property cannot
-  be read. A match returns zero immediately. [Selector and firmware
-  lookup](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:263)
-- **Record: 5.4** PCI enumeration invokes `acp_pci_probe()`. When the
-  legacy DMIC flag is accepted and a PDM device is detected,
-  `acp_machine_select()` can register `acp-pdm-mach`. The quirk makes
-  the legacy probe exit before that point. Users encounter the failure
-  when recording through ALSA. [Machine registration](/home/sasha/linux-
-  cve/sound/soc/amd/acp/acp-legacy-common.c:468) · [Recorded
-  symptoms](https://lore-kernel.gnuweeb.org/alsa-
-  devel/ecd2f852-10f1-4e17-8e38-ac39bd8cf0c4@schanzis.de/T/)
-- **Record: 5.5** The local `83HN` entry is a close precedent. Its
-  commit describes an HDA-wired microphone and a nonfunctional ACP PDM
-  capture device. It uses the same two DMI fields. [Local Lenovo
-  entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:47)
+**Step 2.4** Record:
+- The data is obviously correct. The pin values copy the existing
+  MACH_WX9 table, and the 0x100 NO_PRESENCE bit follows the pattern used
+  elsewhere in the file.
+- The chain keeps the mic-mute LED: in this tree
+  ALC269_FIXUP_HEADSET_MODE chains to ALC255_FIXUP_MIC_MUTE_LED (lines
+  4897-4902), so the behaviour the vendor quirk gave before is not lost.
+- Only a machine with PCI SSID 19e5:3e13 can be affected, so regression
+  risk is essentially nil.
 
-### Phase 6 — Applicability to this checkout
+## Phase 3: Git history
 
-- **Record: 6.1** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local tree contains the firmware selector, the
-  relevant PCI revision, and the override table. Its table lacks `83HY`.
-- **Record: 6.2** The upstream diff fails `git apply --check` because
-  its leading context names `83Q6`. A three-way file merge also
-  conflicts. Placing the identical seven-line entry after `83HN` passed
-  `git apply --check`, applied to a scratch copy of the `HEAD` file, and
-  produced the expected source byte for byte. The adapted `acp-config.o`
-  compiled against the checkout’s prepared v7.3.6 headers. [Verified
-  backport patch](/tmp/acp83hy.34Irpg9e/83HY-v7.3.6.patch)
-- **Record: 6.3** Local commit `f7c4968ae3af` already configures SN6140
-  pin `0x1a` for this laptop’s PCI subsystem ID `17aa:38b6`. That fix
-  operates inside the HDA codec. The ACP probe still reads its own
-  firmware flag and can register the unusable capture card. The two
-  fixes address distinct parts of the observed problem. [HDA pin
-  fix](/home/sasha/linux-cve/sound/hda/codecs/conexant.c:849) · [HDA
-  subsystem match](/home/sasha/linux-
-  cve/sound/hda/codecs/conexant.c:1155) · [ACP
-  selection](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:288)
+**Step 3.1** Record: the Huawei entries around the insertion point blame
+to aeeb85f26c3bbe (Takashi Iwai, 2025-07, the codec file split).
+MACH_WX9_PINS goes back to sound/pci/hda/patch_realtek.c (0fbf21c3b36a9
+era). The surrounding code has been stable for a long time.
 
-### Phase 7 — Subsystem and maintainers
+**Step 3.2** Record: there is no Fixes: tag. It is a quirk for a machine
+that never had one.
 
-- **Record: 7.1** AMD ASoC platform audio. **PERIPHERAL** for this
-  change because the behavioral effect is gated by PCI revision and
-  laptop DMI fields.
-- **Record: 7.2** The last 20 local commits under `sound/soc/amd/`
-  include device quirks, DMA rollback fixes, and teardown fixes. Recent
-  changes to `acp-config.c` include comparable ASUS and Dell overrides.
+**Step 3.3** Record:
+- The local file's recent history is all independent quirk additions.
+- The patch is standalone, not part of a series.
+- The later upstream commit f82a447ceebd1 (MateBook X Pro 2020) cites
+  this fixup as the model for its own. It is a separate quirk, not a fix
+  of this one, and is not needed here.
 
-### Phase 8 — Impact and risk
+**Step 3.4** Record: Zhang Heng regularly sends HDA quirks (e.g.
+e23a825dcd530, 763183f76d6bc). Takashi Iwai, the maintainer, applied
+this one.
 
-- **Record: 8.1** The affected population is users of the matching
-  Lenovo laptop with the relevant AMD audio drivers enabled. The
-  checkout’s current build configuration disables `CONFIG_SND_SOC`. The
-  source-tree decision covers configurations that enable it.
-- **Record: 8.2** The trigger is ordinary PCI driver probing on affected
-  hardware. A user with recording access can observe the failure during
-  normal microphone use. The configuration decision requires no timing
-  window or special userspace input.
-- **Record: 8.3** **MEDIUM severity.** Users reported losing usable
-  built-in microphone capture. The hardware test demonstrates a working
-  microphone and removal of the dead capture card after the fix. [Bug
-  report](https://lore-kernel.gnuweeb.org/alsa-
-  devel/ecd2f852-10f1-4e17-8e38-ac39bd8cf0c4@schanzis.de/T/) · [Hardware
-  test](https://patch.msgid.link/20261123213153.51026-1-paltian@gmx.de)
-- **Record: 8.4** **High benefit for affected users, low regression
-  risk.** The fix restores an everyday hardware function without
-  requiring a module blacklist. The change is confined to one
-  vendor/product entry, with the substring-match qualification noted in
-  Phase 2.
+**Step 3.5** Record: no dependencies. Every symbol it uses already
+exists in this tree: ALC269_FIXUP_HEADSET_MODE (line 4120 enum, 4897
+table) and ALC256_FIXUP_HUAWEI_MACH_WX9_PINS (4234 and 4925).
 
-### Phase 9 — Stable criteria and decision
+## Phase 4: Mailing list and bug report
 
-- **Record: 9.1** Evidence for backporting includes a successful test on
-  the exact model, independent failure reports, matching local probe
-  logic, and an existing HDA pin fix that leaves ACP selection to this
-  driver. The integration cost is a seven-line context adjustment.
-  Runtime behavior on physical hardware under exactly v7.3.6 remains
-  unverified.
-- **Record: 9.2** The six requested criteria are assessed below. The
-  local stable rules explicitly include hardware quirks. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+**Step 4.1** Record: `b4 dig -a` found a single revision, v1 on
+2026-10-17, and the committed version is that v1. Takashi replied on
+2026-10-18: "Applied to for-next branch. Thanks." There were no
+objections or NAKs.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Existing override semantics,
-author’s exact-model hardware test, local object compilation |
-| Fixes a real user bug | PASS | Silent microphone reports and a
-verified working SN6140 capture path after patching |
-| Important issue | PASS | Loss of built-in microphone capture qualifies
-as a user-visible hardware quirk |
-| Small and contained | PASS | One table entry, one file, seven added
-lines |
-| No new feature or API | PASS | Reuses existing DMI matching and probe
-behavior |
-| Applies to this tree | PASS | Context-adjusted patch applied
-successfully to v7.3.6 source |
+**Step 4.2** Record: the ALSA maintainer applied it directly.
 
-- **Record: 9.3** Exception category: **model-specific hardware quirk**.
-- **Record: 9.4** The exact-model test and local driver behavior justify
-  backporting the adjusted entry to this checkout.
+**Step 4.3** Record: bugzilla 222126 has 11 comments.
+- The reporter's machine: MACHR-WX9, ALC256, codec SSID 19e5:3223, PCI
+  SSID 19e5:3e13.
+- The reporter tested several variants with a 1 kHz tone recorded
+  through the internal mic and a headset. With only the MACH_WX9 pins,
+  the false "Mic Jack" reading silenced the internal mic.
+- The final patch (attachment 311150) was tested on a 7.0.14 module.
+  Headset mic and internal mic both work, output switches to headphones
+  correctly, and dmesg shows the fixup being picked for SSID 19e5:3e13.
 
-### Verification
+**Step 4.4** Record: standalone patch, no series.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Compared the supplied message with `git show -s --format=fuller`
-for `655e2421d693`. Verified author, committer, subject, body, and all
-three trailers. |
-| 2 | Inspected the parent source, full hunk, and `--numstat`. Confirmed
-`+7/−0`, one table entry, and the unchanged selector. Read `DMI_MATCH`,
-`dmi_matches()`, and `dmi_check_system()` to verify match scope. |
-| 3 | Blamed the table, selector, and `case 0x72`. Inspected the
-originating and sibling commits. Used `git merge-base --is-ancestor` for
-release boundaries and local presence. Checked path-limited file,
-function, and author histories and the applicable `MAINTAINERS` entries.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both messages in the
-resulting mbox, the ALSA report, and its linked forum thread. Direct web
-fetches of some archive URLs failed, including an HTTP 403. The mbox,
-archive mirrors, and list-filtered lore searches supplied the results
-reported above. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to
-identify the sole table consumer and twelve probe callers. Checked the
-legacy probe registration, accepted flags, revision switch, and PDM
-machine registration. |
-| 6 | Checked the Makefile and `git describe HEAD`, searched local sound
-sources and path-limited history, and inspected the Conexant fix and its
-ancestry. Tested the upstream hunk, three-way merge, and adjusted hunk.
-Compiled the adapted object in scratch space and confirmed it contains
-`83HY`. |
-| 7 | Read the AMD and ASoC maintainer entries and the last 20 local AMD
-ASoC commits to verify ownership and activity. |
-| 8 | Cross-checked the reported PCI revision, ALSA capture devices,
-hardware test outcome, Kconfig, Makefiles, and local `.config` against
-the probe logic. Severity and risk are assessments based on those
-observations. |
-| 9 | Checked the candidate’s mainline ancestry and compared the
-verified scope, hardware result, and applicability with the checkout’s
-stable rules. **Unverified:** a physical v7.3.6 runtime test, the first
-affected laptop kernel, and the total affected population. |
+**Step 4.5** Record: I did not search lore/stable for earlier stable
+discussion. A follow-up search upstream for a commit that cites
+11bdeb33df05 as fixed found nothing.
+
+## Phase 5: Code semantics
+
+**Steps 5.1-5.4** Record: no functions change; only data tables do. The
+fixup runs at codec probe through the normal `snd_hda_pick_fixup()` path
+and only when the PCI SSID is 19e5:3e13. It is reached on every boot of
+that laptop.
+
+**Step 5.5** Record: the same pattern (a Huawei pin table plus 0x19
+NO_PRESENCE chained to headset mode) appears in sibling fixups, and
+later upstream in f82a447ceebd1.
+
+## Phase 6: Local tree
+
+**Step 6.1** Record: the driver and every referenced fixup exist in
+v7.3.6. Nothing in the tree matches 0x3e13 or 0x3223 yet, so this
+machine currently gets only the vendor-wide mic-mute-LED quirk and has
+the bug.
+
+**Step 6.2** Record: `git apply --check` against v7.3.6 succeeds. All
+three hunks apply with offsets (-89, -94, -140) and no fuzz or
+conflicts.
+
+**Step 6.3** Record: no earlier or alternative fix for this machine is
+in the tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1** Record: sound/hda Realtek codec driver. PERIPHERAL in
+general, but the most common laptop audio codec family.
+
+**Step 7.2** Record: very active. Quirk additions land constantly and
+routinely go to stable.
+
+## Phase 8: Impact and risk
+
+**Step 8.1** Record: only owners of the Huawei MateBook X Pro 2019 (PCI
+SSID 19e5:3e13) are affected.
+
+**Step 8.2** Record: the bug hits on every boot and needs no special
+trigger.
+
+**Step 8.3** Record: the failure is that two of four speakers are silent
+and the internal mic does not work while the jack is empty. It is a
+functional hardware failure. On the stable-severity scale it is a quirk-
+class hardware enablement fix.
+
+**Step 8.4** Record: benefit is high for the affected users. Risk is
+very low: 20 lines of table data limited to one SSID.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+
+For backporting:
+- It is a classic codec pin quirk, an explicit exception category for
+  stable.
+- It fixes broken speakers and a silent internal mic on a real laptop.
+- The user who filed the bug tested it on the hardware.
+- The ALSA maintainer applied it.
+- It applies cleanly to v7.3.6 with no prerequisites.
+
+Against: nothing found.
+
+Unresolved: I did not search the stable lore archive for earlier
+discussion.
+
+**Step 9.2**
+1. Obviously correct and tested: PASS. The pin table is copied from an
+   existing fixup, and the bugzilla records hardware testing.
+2. Real bug: PASS. Bugzilla 222126.
+3. Important issue: PASS under the quirk exception. Audio hardware does
+   not work properly.
+4. Small and contained: PASS. +20 lines, one file, one SSID.
+5. No new features or APIs: PASS. A quirk entry only.
+6. Applies to the local tree: PASS. Clean apply verified.
+
+**Step 9.3** Record: hardware quirk/workaround (an audio codec quirk in
+the Realtek driver).
+
+**Step 9.4** Decision: YES.
+
+**Why it matters for stable users:** without this fix, owners of this
+laptop get only the tweeters and lose the internal mic unless they
+override the model by hand. The fix is data-only and limited to one PCI
+SSID, so it cannot affect any other machine. It also keeps the mic-mute
+LED that the vendor-wide quirk provided, because HEADSET_MODE chains to
+MIC_MUTE_LED.
+
+## Verification
+- [Phase 1] Read the commit message of upstream 11bdeb33df051: Closes:
+  bugzilla 222126; SoBs from Zhang Heng and Takashi Iwai.
+- [Phase 2] Diff is +20/-0 in alc269.c: an enum, a fixup entry and a
+  quirk line, with no code logic.
+- [Phase 2] Read lines 4890-4945 locally: ALC269_FIXUP_HEADSET_MODE
+  chains to ALC255_FIXUP_MIC_MUTE_LED, so the LED is kept.
+- [Phase 3] `git blame` on the Huawei quirk lines: aeeb85f26c3bbe
+  (2025-07). The MACH_WX9 lineage goes back to patch_realtek.c.
+- [Phase 3] `git log --grep=11bdeb33df05 origin/master`: no upstream
+  follow-up fixes.
+- [Phase 3] f82a447ceebd1 is a later, separate quirk for a different
+  model and not a prerequisite.
+- [Phase 4] `b4 dig -a`: a single v1 revision, matching what was
+  committed.
+- [Phase 4] Thread mbox: Takashi Iwai, "Applied to for-next branch.
+  Thanks."; no objections.
+- [Phase 4] Bugzilla REST API: the reporter tested attachment 311150 on
+  7.0.14 and both internal and headset mic work; the PCI SSID is
+  19e5:3e13.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] grep: all referenced fixups exist, and no existing entry
+  matches 0x3e13 or 0x3223.
+- [Phase 6] `git apply --check`: all three hunks apply cleanly with
+  offsets.
+- [Phase 6] `git merge-base --is-ancestor`: 11bdeb33df051 is not in
+  HEAD.
+- UNVERIFIED: earlier stable-list discussion of this bug (not searched).
+  It does not affect the decision.
 
 **YES**
 
- sound/soc/amd/acp-config.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
-index 841c94824efdf..a5be11e1b1b8f 100644
---- a/sound/soc/amd/acp-config.c
-+++ b/sound/soc/amd/acp-config.c
-@@ -72,6 +72,13 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "83Q6"),
- 		},
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a9de50430f1c8..d33fd33244981 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4304,6 +4304,7 @@ enum {
+ 	ALC255_FIXUP_DUMMY_LINEOUT_VERB,
+ 	ALC255_FIXUP_DELL_HEADSET_MIC,
+ 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
++	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
+@@ -5015,6 +5016,24 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC255_FIXUP_MIC_MUTE_LED
  	},
-+	{
-+		/* Lenovo IdeaPad Slim 5 16AKP10 (Krackan Point, ACP 7.0) */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83HY"),
++	[ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{0x12, 0x90a60130},
++			{0x13, 0x40000000},
++			{0x14, 0x90170110},
++			{0x18, 0x411111f0},
++			{0x19, 0x04a11140}, /* use as headset mic, without its own jack detect */
++			{0x1a, 0x411111f0},
++			{0x1b, 0x90170112},
++			{0x1d, 0x40759a05},
++			{0x1e, 0x411111f0},
++			{0x21, 0x04211020},
++			{ }
 +		},
++		.chained = true,
++		.chain_id = ALC269_FIXUP_HEADSET_MODE
 +	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_VENDOR, "ASUSTeK COMPUTER INC"),
+ 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_huawei_mbx_stereo,
+@@ -8618,6 +8637,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
+ 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
++	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
+ 	SND_PCI_QUIRK(0x1a58, 0x2023, "Razer Blade 16 (2025)",
+ 		      ALC298_FIXUP_RAZER_BLADE16_2025_PINS),
+ 	SND_PCI_QUIRK(0x1a58, 0x300e, "Razer Blade 16 (2025)",
 -- 
 2.53.0
 
