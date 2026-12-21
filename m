@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989A9606BA43
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:52:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FFA607543B
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=iFpqB3FH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwl1rgxW
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=E3s2+4v9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i75xTb3o
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 8AD4A60665;
-	Mon, 21 Dec 2026 18:52:31 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 8AD4A60665
+	by alsa0.perex.cz (Postfix) with ESMTPS id 9B65960666;
+	Mon, 21 Dec 2026 18:52:50 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9B65960666
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875561;
-	bh=nB/XPLpKJcKqmUrUx6QjvV+7rjGSbTgM7I5uwHGBl5M=;
+	s=default; t=1797875580;
+	bh=wPSlp53Ebpi/FHvUmm3vMSMiaPS6hWDvO+CYRFsT+Sg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=iFpqB3FHs39y4eLy1ahQwT08ykFT1Eyl+M5PEIreeJ4M9X00ZS5VK6dc5kLsOu6gs
-	 0uelilgMDB8JgmuqiHbsR5YHLlUGv2s51OB/t8mx2Va0IT4/R33q1QAyLVL92G9tHC
-	 dy6o8LRbb+b77q2c532tU0bb7LFp5g25db7wYlTg=
+	b=E3s2+4v9HlT3haGstuNQzlFN0rFoVc663gE4qcCgnbSAfrritYgZWqhXURGPGDE9e
+	 Sx5HaqDNWxLQ0lrc8KQyvD41OGWzvVJfd0DKus1/Btm+7FiURcmOKUnn/Ey9zKP87R
+	 8M1kSLon4XOhQEydsC+x9roN1NaKmXAq3GueR6l4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 9181BF89941; Mon, 21 Dec 2026 18:41:38 +0100 (CET)
+	id 8E309F89969; Mon, 21 Dec 2026 18:41:46 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 727DFF8994A;
-	Mon, 21 Dec 2026 18:41:38 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 47A4AF89962;
+	Mon, 21 Dec 2026 18:41:46 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 318F2F897C9; Mon, 21 Dec 2026 18:41:31 +0100 (CET)
+	id 48983F89947; Mon, 21 Dec 2026 18:41:40 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,71 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874889;
-	b=arXjtO9xpxTekbigK9O67IR3AmXkYqTcgtoihUL7WZtLhDhGQVfl8sci30/lxv7FfKrY
-	 FoGT3W9bplc+7yxZtE/1Cbhu3hrRkyxM/LZMXr/V4YpO6S/Hiq8aLp846FAii7RZnNqzb
-	 0RFGAW11rdozcVRluV97Sj2SSCoN4oEQWV8O1eQfE6PAVf3kjZ6v0yDIZpJEsTMp0X69/
-	 FRJKg0v3OjHvYdEU4HwZ+D30Ydp96VHVpOyCayDOs+iTpOrS/3N9cnHoMmzr11pu8V1xn
-	 SCE4FCYEcvH87OIifcOYGARZpvlvy9OSLR2pNSyWxjkvJ2pcSBYX0LNELlJvcilPqbQ==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874897;
+	b=bywuUHWUFW4D2nasy+zKEbNycsawjJTg/1AQKGUSkGnqgN6+r411xnWoC+LSMIG0zr0G
+	 LDMaGzvJxm694zEBB0r9XU4AtLZabJboEub/dl/eF76KhH62Wgn0fqTJoy4z4PpEpCDEL
+	 ZFf25bI3WsoMnxB9C9hHf47ml97f/9RH7u3hByjEu425x9eGmJbcEQVYiUO/jdKkcaUtD
+	 sl5yjUL77+Pj4awaTlR1wd8eY7anC2PFwO/7YphaLRIht7EjotH068YrybbNjDbKU7BNg
+	 PI/VFOGuiSHPJlDQJsCVlmyWf066MN+hY9UCNfoCskV1sLagT6uxFuYZthciqqKKnhw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874889;
+	c=relaxed/simple; t=1797874897;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=nB/XPLpKJcKqmUrUx6QjvV+7rjGSbTgM7I5uwHGBl5M=;
-	b=a5tQzVSax9bVS5yJbLnc3AyA8GVhyI0LyKmUDBXekzXCeOI5AcSEw1MpJVSSRMO503ei
-	 n+OLe+ezMU1pelrTUXlfPpJV5Rd3Q60jJHugAEwWMuMonf49ZmOLCY9wY25Feuw/OGxAa
-	 3pBkkvmiSQdcp0oI2UOvA8u51HDt43bqigZCM5gzevHPC4hbDfPoz0qp8MItvc9jfR6oW
-	 ygB5H3y6zbiQNpcMSAvfbuRX7JwOoz/IRRtHDfaZ5+2bJB28UTVh5pKZMZ4FMAWtYiNJK
-	 kd8sjcw3FXNBJVo+SqSb1a8VSvqB70bh+rboywC2OLeHRKecqtgjQyEcFtk1xsps3PA==
+	bh=wPSlp53Ebpi/FHvUmm3vMSMiaPS6hWDvO+CYRFsT+Sg=;
+	b=V2zIQQp/CvuVURscld8RtbiML/tu18qke7Dm2PbpI9YBB25eNWeaqaPeaYSZzeL7KCUV
+	 /ex2XdiDP5QQ+yohfmZwN0In/gw7+IiykLgAp/yvdrkKFDawmitSr66VTkLZdtS9djUpF
+	 MweXf9AdB2aEfSdhMDAp2lpDzoQxCkhfRPHNnZ6lwkulLaiE6gqCwvIZMkL3Hp2whfeZ0
+	 xSx3wXXknqp9+5G0T/LCcINCpNmL/g4HbIJ1Efcjp6i4DG1GBrPe9GHC+fQ/aG7UKc86V
+	 1S0OmqVWbAcxeJU4Ex5wALco104gweSikVoXrRgTz6+ddQ4vPD8cWHfRlK1GNcLNMmQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Cwl1rgxW;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=i75xTb3o;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id C9EE9F897C9
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:41:27 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz C9EE9F897C9
+	by alsa1.perex.cz (Postfix) with ESMTPS id ECDB0F897BE
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:41:35 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz ECDB0F897BE
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Cwl1rgxW
+ header.s=k20260515 header.b=i75xTb3o
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9399545346;
-	Mon, 21 Dec 2026 17:41:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9421F000D9;
-	Mon, 21 Dec 2026 17:41:24 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 005C462367;
+	Mon, 21 Dec 2026 17:41:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38FA1F000DD;
+	Mon, 21 Dec 2026 17:41:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874886;
-	bh=p106KcpDHY99ve6DTmJyoezsPKltYocSte0nhiG50Z8=;
+	s=k20260515; t=1797874894;
+	bh=buAwnLw7QwLP/YW5QdT8VpDBkvUL1oWHi4LviVCpW8o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cwl1rgxW9PXr1epA7JCzJNuy8y34fCR2rkYujUpMoJBsEtS0WVb2koMdG9CuxRSFb
-	 t9hxTuaMWIoqxfDGF+jxV3dHjEM2nV6cEND5S4xajUSL2jJjmuHKB0vw8MmFIKYZWq
-	 +tNgxTC8FOpmvVw1EoBGd0OzElFbddjUcBjGQ9x08IV7vG5JgmS+85DxpPrQePYujr
-	 Q4TjtUpPU7DZU7LIbhyOk3Oqrvo3PDbRXX1NYHfKlyi46kvXgTeKg9Yte4P8tIQ2lB
-	 q1vA1tT3V4fhWEtbeaJ5J1PWFR2POmarehCXtXgyuo/aeFXltqdTX25EnlXMe2cUne
-	 Ti/Y3JH8JIClQ==
+	b=i75xTb3oBt4zrjkcewqptoGuMwaG8BRPXn91ARDn14WMatYCkIQsPgm8peRRdVMzP
+	 7xpgRDzA+sSktNFrXRmurIdunqnpfKoup2IVCgCq766POsfo1AM3VZIy2yQvxa0uyZ
+	 KNoij/5E+25bShPWNqYbbDU5gHCBPxMEBS+Z0P4WqG1VXuKF/ib0jD/ybt+htXka1Z
+	 NHBLaLUPXUUd1HQkKQZK/v0qCOIicelPrwhGwPFLReEhPMnB4/D9+uTnf4/xlOhoYW
+	 JaFircmt5cZhiYIT2kOWzTlBObBN8xNm2v3i4/0+Oy5PFkZh3nNvyQ1Iewadte0NbX
+	 m1Plh6w6Z+8EQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Jonathan Seth Mainguy <jon@soh.re>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8188: Use
- devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:03:53 -0500
-Message-ID: <20261221171316.1184659-918-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: set Roland Capture rate during
+ stream preparation
+Date: Mon, 21 Dec 2026 12:03:58 -0500
+Message-ID: <20261221171316.1184659-923-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -113,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 3VJLHLCACOLJK2FI7H4ED4XQCNDZO2AK
-X-Message-ID-Hash: 3VJLHLCACOLJK2FI7H4ED4XQCNDZO2AK
+Message-ID-Hash: 3ETP3JR6NDXWU7JM4XJI2VIIYHZ5FML4
+X-Message-ID-Hash: 3ETP3JR6NDXWU7JM4XJI2VIIYHZ5FML4
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -126,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3VJLHLCACOLJK2FI7H4ED4XQCNDZO2AK/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3ETP3JR6NDXWU7JM4XJI2VIIYHZ5FML4/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -134,293 +129,511 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Jonathan Seth Mainguy <jon@soh.re>
 
-[ Upstream commit 3167f3ca6c77f51c4e9debc301fd59d1b88df276 ]
+[ Upstream commit bdeed0642157667bd14912241c83ffd50f9fec22 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+Roland OCTA-CAPTURE and QUAD-CAPTURE select their hardware clock with
+a vendor control request. Streaming fails when the hardware clock differs
+from the rate selected for the USB endpoint.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-9-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+During stream preparation, read the hardware rate and send the rate
+request only when it differs from the selected endpoint rate. The control
+transfer can complete before the device reports the new clock rate, so
+poll readback every 25 ms and continue as soon as it matches. Forty
+attempts avoid hammering the control endpoint while bounding an
+unresponsive transition to one second.
+
+Run the transaction from the existing format-setup quirk, after ALSA has
+selected the endpoint rate and before data URBs are submitted. Hold the
+USB-audio device mutex so playback and capture preparation cannot issue
+overlapping clock changes.
+
+Apply the quirk to:
+
+  0582:0120  Roland OCTA-CAPTURE
+  0582:012f  Roland QUAD-CAPTURE
+
+Tested on physical OCTA-CAPTURE and QUAD-CAPTURE units. Rate changes
+followed by full-duplex streaming succeeded at 44.1, 48, 96 and 192 kHz
+on both. External digital clocking on the OCTA-CAPTURE was tested at all
+supported rates: 44.1, 48 and 96 kHz. The OCTA-CAPTURE disables its
+digital input and output at 192 kHz, so external clocking is unavailable
+at that rate.
+
+Signed-off-by: Jonathan Seth Mainguy <jon@soh.re>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20260829005001.534571-5-jon@soh.re
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `3167f3ca6c77` to the checked-out **v7.3.6** tree. The MT8188
-audio driver acquires a reserved-memory assignment during probe and
-leaves it attached after unbind or a later probe failure. On Geralt,
-which assigns a coherent DMA pool to this driver, a subsequent probe of
-the same device can receive `-EBUSY` when it tries to attach the pool
-again. The one-line fix applies cleanly, and both the patched driver
-object and the existing helper compiled for arm64. Hardware runtime
-testing remains unverified.
+This commit should be backported to the checked-out 7.3.y tree. It is a
+self-contained hardware-clock quirk for two Roland USB interfaces that
+are already supported here, and streaming fails on those devices when
+the hardware clock does not match the endpoint rate.
 
-### Phase 1 — Commit message
+The local tree is Linux 7.3.6 (`stable/linux-7.3.y`,
+`VERSION`/`PATCHLEVEL`/`SUBLEVEL` = 7.3.6). The commit is
+`bdeed06421576` on mainline and is not in this tree. `git apply --check`
+succeeds with a 32-line offset.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: mediatek: mt8188:` · **Use** · Switch the audio
-front-end probe to managed reserved-memory initialization. |
-| 1.2 Tags | `Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>`
-· `Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>` · `Signed-off-by:
-Mark Brown <broonie@kernel.org>` · `Link:` [original submission](https:/
-/patch.msgid.link/20260902194712.2003414-9-
-mukesh.ojha@oss.qualcomm.com). The commit has no `Fixes`, `Reported-by`,
-`Tested-by`, `Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies missing cleanup on device removal.
-The message gives no affected version, crash trace, reproducer, or
-observed audio failure. |
-| 1.4 Hidden fix | The subject reads like an API conversion, but the
-original driver has no release operation. The replacement adds teardown
-behavior. |
+## Phase 1: Commit message forensics
 
-### Phase 2 — Diff and fix quality
+**Step 1.1:** Record: [ALSA: usb-audio] [set] [program the Roland OCTA-
+CAPTURE / QUAD-CAPTURE hardware clock during stream preparation so it
+matches the USB endpoint rate].
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, one function, one insertion and one deletion
-in [mt8188_afe_pcm_dev_probe()](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c:3207). |
-| 2.2 Before and after | The old call assigns DT memory region index
-zero. The new call assigns the same region and registers a devres
-release action on success. Both paths log an assignment error at debug
-level and continue probing. |
-| 2.3 Mechanism | Successful assignment allocates an
-`rmem_assigned_device` and links it into the OF global list. Release
-removes the entry, invokes the provider’s release callback, and frees
-the entry. For Geralt’s coherent pool, the callback clears
-`dev->dma_mem`. The physical carveout stays reserved. [OF assignment and
-release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
-[Coherent DMA provider](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
-|
-| 2.4 Quality and risk | The driver acquires the assignment before its
-other managed resources, so reverse-order teardown releases those
-resources first. The helper adds one small allocation that can fail with
-`-ENOMEM`. With reserved-memory support disabled, the debug errno
-changes from `-ENOSYS` to `-EOPNOTSUPP`. Neither error aborts this
-probe. |
+**Step 1.2:** Record: Tags present:
+- `Signed-off-by: Jonathan Seth Mainguy <jon@soh.re>` (author)
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer,
+  applied the series)
+- `Link: https://patch.msgid.link/20260829005001.534571-5-jon@soh.re`
+  (patch 4/4 of the series; message id ends in `-5` because of the cover
+  letter)
+- No `Fixes:`, no `Reported-by:` on this commit, no `Cc: stable`, no
+  `Tested-by:` from a third party. The cover letter and patch 1 carry
+  `Reported-by: Niklas Aldervall` for the related white-noise bug, which
+  this commit does not fix.
+- Absence of `Fixes:` and `Cc: stable` is expected for this review and
+  is not a negative signal.
 
-### Phase 3 — Git history
+**Step 1.3:** Record: [The devices pick their hardware clock with a
+vendor control request. Streaming fails when that clock differs from the
+rate ALSA selected for the endpoint.] [Failure mode: the stream does not
+run, not an oops.] [No version range named. Tested on physical OCTA-
+CAPTURE (`0582:0120`) and QUAD-CAPTURE (`0582:012f`) at 44.1, 48, 96 and
+192 kHz, plus external digital clock on the OCTA-CAPTURE at 44.1, 48 and
+96 kHz.] [Root cause: nothing in the existing driver issues that vendor
+request, so a mismatched device clock is left in place. The control
+write can complete before the device reports the new rate, so the fix
+polls readback.]
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `fd9965235099` added the unmanaged call for audio DMA. It
-is an ancestor of `v6.6-rc1` and local `HEAD`, and is absent from
-`v6.5`. Its first mainline release was v6.6. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow. I
-inspected the blame-identified commit directly. It introduced DT
-`memory-region` support without adding a matching release. |
-| 3.3 File history | `fd67a7a1a22c`, an earlier MT8188 removal fix,
-corrected **clock** teardown order. More recent runtime-resume and PCM
-startup changes also leave reserved-memory ownership untouched. |
-| 3.4 Author | Mukesh Ojha contributed the related MediaTek driver
-conversions and signed off the OF helper. The local `MAINTAINERS` entry
-lists Liam Girdwood and Mark Brown for ASoC. Brown committed this patch.
-|
-| 3.5 Prerequisites | `b71ace1a003e` introduced
-`devm_of_reserved_mem_device_init()` and is an ancestor of local `HEAD`.
-The declaration, GPL export, implementation, and disabled-config stub
-are present. No sibling driver conversion is required. |
+**Step 1.4:** Record: [Not a disguised cleanup. The subject and body
+describe a device-specific clock quirk. It is patch 4/4 of “support
+Roland Capture sample rates”; the other three patches add alternate
+settings and MIDI cables. This patch itself only synchronizes the
+clock.]
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4` identified the July v1 conversion,
-patch 36/42, and the September v2 ASoC submission, patch 8/12. The v2
-cover reports a rebase. The retrieved thread contains no direct
-objection to 8/12. Brown’s requested changes concerned patches 5 and 10.
-[v1 thread](https://lore-kernel.gnuweeb.org/openbmc/20260703193855.11061
-9-1-mukesh.ojha%40oss.qualcomm.com/T/) · [v2 thread](https://lore-
-kernel.gnuweeb.org/linux-
-sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/) |
-| 4.2 Review | `b4 dig -w` confirmed that the recipients included Brown,
-Girdwood, the MediaTek maintainers, `linux-sound`, and `linux-mediatek`.
-Although the commit credits Liviu Dudau, his archived review explicitly
-covers three DRM drivers. I could not verify a separate MT8188
-endorsement from him. [Dudau’s
-review](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-July/109417.html) |
-| 4.3 Bug report | The commit links to the patch submission. I found no
-separate MT8188 incident report, reproducer, affected-user count, or
-hardware test result. |
-| 4.4 Series | Brown’s upstream reply identifies 8/12 by commit
-`3167f3ca6c77`. The other patches convert separate drivers. [Maintainer
-reply](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/113608.html) |
-| 4.5 Stable discussion | Direct lore searches returned access errors.
-The stable archive mirror returned no match for MT8188 plus the helper
-name. A broader query found unrelated SCP memory-region changes. I found
-no stable-specific nomination or technical objection for this fix. |
+**Step 2.1:** Record: [`sound/usb/quirks.c`, +74/−0.] Functions added:
+`roland_capture_read_rate()`, `roland_capture_set_rate()`. Function
+modified: `snd_usb_set_format_quirk()` (two new `USB_ID` cases). Single-
+file, device-specific quirk. Mainline stat is the same 74 insertions.
 
-### Phase 5 — Call paths and reachability
+**Step 2.2:** Record:
+- New read: vendor IN request 3, value `0x0001`, 4 bytes. First three
+  bytes are a 24-bit little-endian rate via `combine_triple()`; the
+  fourth byte is a transition status and is ignored.
+- New set: under `chip->mutex`, read the current rate and return if it
+  already equals `subs->data_endpoint->cur_rate`. Otherwise vendor OUT
+  request 3, value `0x0008`, payload `0x40` plus the 24-bit rate. On a
+  short or failed write, warn and return. Otherwise poll up to 40 times,
+  25 ms apart (about one second), and warn if the readback never
+  matches.
+- `snd_usb_set_format_quirk()` calls this only for `0582:0120` and
+  `0582:012f`.
+- Path: PCM prepare, after `snd_usb_endpoint_prepare()` returns > 0 (the
+  endpoint configuration changed), which is before data URBs are
+  started.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed function | `mt8188_afe_pcm_dev_probe()` is the sole
-modified function. |
-| 5.2 Callers | The driver registers it as its platform `.probe`
-callback for `mediatek,mt8188-afe`. The driver core reaches it through
-`really_probe()` → `call_driver_probe()` → `platform_probe()`. [Driver
-registration](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c:3400) |
-| 5.3 Callees | The managed helper calls the existing OF initializer and
-registers the release with `devres_add()`. Probe failure and driver
-detach both reach `device_unbind_cleanup()` → `devres_release_all()`.
-[Managed helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:799)
-· [Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
-| 5.4 Reachability | A successful assignment followed by a DMA-mask,
-allocation, reset, or other later probe failure reaches the affected
-unwind. Normal driver unbind also reaches it. An administrator can
-initiate detach and rebind through owner-writable sysfs attributes.
-[Bind and unbind handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
-|
-| 5.5 Sibling patterns | The local MT8192 driver already pairs
-successful initialization with a devres release action. The MT8188
-driver has no equivalent action or `.remove` callback. [MT8192
-cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8192/mt8192-afe-
-pcm.c:2192) |
+**Step 2.3:** Record: [Hardware workaround / logic correctness.] The
+driver never programmed these devices’ vendor clock. The quirk writes it
+only when it differs from the endpoint rate and waits until the device
+reports the new rate, because the control transfer completes before the
+clock has switched. Playback and capture prepare share `chip->mutex`, so
+the two directions cannot issue overlapping clock changes.
 
-### Phase 6 — Applicability to this checkout
+**Step 2.4:** Record: [The protocol matches the comment and was tested
+on both units, including the already-supported 44.1 kHz rate. Scope is
+two USB IDs and one existing quirk hook. Failure to program the clock
+warns and continues; prepare is not failed.] Regression risk is low and
+limited to these two devices. The mutex is `struct mutex`
+(`sound/usb/usbaudio.h`), so `msleep()` under it is legal.
+`snd_usb_endpoint_prepare()` takes `chip->mutex` with a function-scoped
+`guard()` and drops it before return; the quirk runs after that return,
+so it does not nest the same mutex. `snd_usb_pcm_prepare()` holds the
+shutdown/autoresume ref (`CLASS(snd_usb_lock)`), not `chip->mutex`, and
+takes that ref first. A failed read still attempts the write; on
+hardware where the request works, a matching rate returns immediately
+and does not write. Worst case when the clock will not move (external
+clock the device will not leave) is a warning plus about one second of
+delay, then streaming proceeds as it does today.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local bug | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The unmanaged call is present at [line
-3216](/home/sasha/linux-cve/sound/soc/mediatek/mt8188/mt8188-afe-
-pcm.c:3216). |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a 14-line offset. An isolated arm64 build of the patched MT8188 object
-and the local OF object succeeded. `nm` confirmed the driver references
-the symbol defined by the OF object. No adjustment is needed. |
-| 6.3 Alternative fix | Path-limited history, the probe error paths,
-driver registration, and platform DMA cleanup showed no existing release
-of this assignment. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1:** Record: [No single “buggy line”. The devices were added by
+`b7f33917bcd99` (2013-06-16, “ALSA: usb-audio: add quirks for Roland
+QUAD/OCTO-CAPTURE”) with the comment “only 44.1 kHz works at the moment”
+and a fixed 44100 `S32_LE` format. `snd_usb_set_format_quirk()` has
+existed since `e5779998bf8b70` (2010).] That quirk table is unchanged in
+this tree: both IDs are still 44100-only.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by affected population. This change
-is confined to the MediaTek MT8188 ASoC audio front end. |
-| 7.2 Activity | The latest 20 local MediaTek ASoC changes include
-active work on probe, runtime PM, and error handling. Blame dates this
-particular omission to 2023. |
+**Step 3.2:** Record: [No `Fixes:` tag. The missing vendor clock program
+dates from the 2013 quirk, which is in this tree. Not applicable as a
+SHA lookup.]
 
-### Phase 8 — Impact and risk
+**Step 3.3:** Record: [This is patch 4/4. The other mainline commits,
+none of which are ancestors of `HEAD`, are:
+- `a13515c7f1d52` OCTA-CAPTURE multirate altsettings, and `S32_LE` →
+  `S24_3LE` (the white-noise bug)
+- `a334881bcb592` OCTA-CAPTURE control MIDI cables
+- `b4801a387ca39` QUAD-CAPTURE multirate altsettings
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_SND_SOC_MT8188` with a
-successfully assigned reserved region. Geralt is a concrete in-tree
-example. Its DT enables the AFE and assigns a 1 MiB `shared-dma-pool`
-marked `no-map`. [Geralt pool](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:189) · [AFE
-assignment](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:210) |
-| 8.2 Trigger | The assignment must succeed, followed by unbind or a
-later probe failure. This is a lifecycle event outside the PCM playback
-path. The verified manual trigger requires owner write access. Field
-frequency and an unprivileged trigger are unverified. |
-| 8.3 Severity | **MEDIUM.** The OF bookkeeping entry survives teardown,
-and Geralt’s coherent pool stays attached to the device. On a subsequent
-probe of that device, `dma_assign_coherent_memory()` returns `-EBUSY`
-while `dev->dma_mem` is set. The AFE logs the error and continues. Audio
-loss, a crash, and exhaustion of the 1 MiB pool were not demonstrated.
-[Coherent assignment check](/home/sasha/linux-
-cve/kernel/dma/coherent.c:87) |
-| 8.4 Trade-off | **Moderate benefit for affected systems, low
-regression risk.** One call-site change restores cleanup on both exit
-paths, using an existing helper. The main added risk is the devres
-allocation during probe. |
+Recent `sound/usb/quirks.c` history in this tree is other device quirks
+(Behringer, Presonus, Logitech, and so on). None of them touch these
+Roland IDs. This commit does not reference symbols those three commits
+add.]
 
-### Phase 9 — Stable rules and decision
+**Step 3.4:** Record: [Jonathan Seth Mainguy’s only `sound/usb` commits
+on `origin/master` are this four-patch series. Takashi Iwai, the ALSA
+maintainer, committed it (`CommitDate: 2026-08-31`) and replied on the
+list “Applied to for-next branch.”]
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a confirmed ownership leak, a board that uses
-the affected path, a concrete rebind consequence, an existing
-prerequisite, clean application, and a successful arm64 object build.
-**Against:** limited trigger frequency in normal use and an extra
-allocation. **Unverified:** hardware behavior, field incidence, and a
-driver-specific independent test or review from Dudau. |
-| 9.2.1 Correct and tested | **PASS** on source inspection and the
-targeted arm64 compile test. Hardware unbind/rebind testing remains
-unverified. |
-| 9.2.2 Real bug | **PASS.** Successful assignment creates state that
-survives driver teardown. |
-| 9.2.3 Important issue | **PASS.** Persistent resource ownership can
-prevent clean DMA-pool reassignment on supported hardware. Severity is
-medium. |
-| 9.2.4 Small and contained | **PASS.** One replaced line in one driver.
-|
-| 9.2.5 No new feature or API | **PASS.** The patch consumes a helper
-already exported by this kernel. |
-| 9.2.6 Applies locally | **PASS.** Both the patch application check and
-targeted compilation succeeded. |
-| 9.3 Exception | None needed. This qualifies as a resource-lifetime
-fix. |
-| 9.4 Decision basis | The verified teardown defect and low integration
-risk justify backporting the standalone change to v7.3.6. |
+**Step 3.5:** Record: [No missing dependency. It uses `combine_triple()`
+(`sound/usb/usbaudio.h`), `snd_usb_ctl_msg()`,
+`subs->data_endpoint->cur_rate` (set in `snd_usb_endpoint_open()` from
+`params_rate()`), `chip->mutex`, `guard(mutex)`, and `usb_audio_warn()`.
+`linux/cleanup.h` is already included; the patch adds `linux/delay.h`.
+`msleep()` is already used later in this file. Standalone.]
 
-### Verification
+## Phase 4: Mailing list
 
-- **Phase 1** — Located the exact subject in path-limited upstream
-  history. `git show` confirmed the commit ID, body, authorship, and all
-  four trailers.
-- **Phase 2** — Checked the diff and `--numstat`. Read the full local
-  probe, OF assignment and release implementations, both configuration
-  branches in the header, and reverse-order devres release.
-- **Phase 3** — Ran line-limited blame on the driver and helper,
-  inspected `fd9965235099`, `fd67a7a1a22c`, and `b71ace1a003e`, checked
-  release ancestry with `merge-base --is-ancestor`, and searched file
-  and author histories with path limits.
-- **Phase 4** — Initial `b4 dig` requests returned HTTP 503. Subsequent
-  `-a`, `-w`, and `-m` lookups recovered revisions, recipients, and the
-  thread. Read the multipart replies, original review, and maintainer’s
-  response. Used the stable archive mirror after direct access failed.
-- **Phase 5** — Traced the platform callback, driver-core probe failure
-  and detach, devres release order, sysfs permissions, and sibling
-  cleanup using local source searches.
-- **Phase 6** — Checked `HEAD`, Makefile version, local history, and
-  patch applicability. The initial `/tmp` build setup exhausted
-  available inodes. The isolated retry succeeded with `CONFIG_ARM64=y`,
-  `CONFIG_OF_RESERVED_MEM=y`, `CONFIG_DMA_DECLARE_COHERENT=y`, and
-  `CONFIG_SND_SOC_MT8188=m`. Checked both objects with `aarch64-linux-
-  gnu-nm` and confirmed a clean tracked checkout.
-- **Phase 7** — Checked MediaTek Kconfig, the ASoC `MAINTAINERS` entry,
-  and the latest 20 path-limited subsystem commits.
-- **Phase 8** — Cross-checked the Geralt DT, AFE binding, coherent
-  provider assignment and release callbacks, and the driver’s handling
-  of assignment errors. The severity assessment uses only consequences
-  established by those paths.
-- **Phase 9** — Compared the results with the [local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:6). The decision does not rely on a reported outage or a
-  hardware test.
+**Step 4.1:** Record: [b4 dig matched `bdeed06421576` to
+https://patch.msgid.link/20260829005001.534571-5-jon@soh.re. One
+revision only (v1, 2026-08-28). Cover letter: “[PATCH 0/4] ALSA: usb-
+audio: support Roland Capture sample rates”. Takashi Iwai’s only reply
+was “Applied to for-next branch. Thanks.” No NAK, no requested changes,
+no `Cc: stable` suggestion. Direct lore fetches returned an anti-bot
+page; the thread was read from the b4 mbox.]
+
+**Step 4.2:** Record: [Recipients from `b4 dig -w`: `linux-
+sound@vger.kernel.org`, `linux-kernel@vger.kernel.org`, Jaroslav Kysela
+(`perex@perex.cz`), Takashi Iwai (`tiwai@suse.com`), and the white-noise
+reporter `niklas@aldervall.se`. The subsystem maintainer applied it.]
+
+**Step 4.3:** Record: [This commit has no `Reported-by`. The series
+closes the Aldervall white-noise report, which patch 1 fixes by
+switching OCTA-CAPTURE to `S24_3LE`. That report is not the bug this
+commit fixes. Severity of this commit’s bug, from the author’s hardware
+tests: full-duplex streaming fails until the vendor clock matches the
+endpoint rate.]
+
+**Step 4.4:** Record: [The other three patches are not required to build
+or run this one. They are required to advertise 48/96/192 kHz. On this
+tree those rates stay unavailable, and `cur_rate` for these IDs stays
+44100. This quirk then forces the hardware clock to 44100 when it is
+something else, which is the failure the commit describes for the only
+rate this tree exposes.]
+
+**Step 4.5:** Record: [The saved thread has no stable discussion. A
+separate stable-list search could not be fetched because lore returned
+an anti-bot page. Nothing in the thread says the patch was rejected for
+stable.]
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: [`roland_capture_read_rate` (new),
+`roland_capture_set_rate` (new), `snd_usb_set_format_quirk` (modified).]
+
+**Step 5.2:** Record: [`snd_usb_set_format_quirk()` has one caller:
+`snd_usb_pcm_prepare()` in `sound/usb/pcm.c`, and only when
+`snd_usb_endpoint_prepare()` returns > 0. That is the PCM prepare
+callback (process context, after `hw_params`), not an interrupt handler.
+`need_prepare` is set when the endpoint is first opened
+(`snd_usb_endpoint_open`) and cleared at the end of a successful
+prepare. The quirk therefore runs when the endpoint is (re)configured,
+which is when `cur_rate` is already stored.]
+
+**Step 5.3:** Record: [Callees: `snd_usb_ctl_msg()` →
+`usb_control_msg()` (sleeps; copies the buffer with `GFP_KERNEL`),
+`msleep()`, `usb_audio_warn()`, `guard(mutex)(&chip->mutex)`.
+`snd_usb_ctl_msg_quirk()` returns immediately unless the request is
+`USB_TYPE_CLASS`. These requests are `USB_TYPE_VENDOR`, so that quirk
+does not add another delay or take `chip->mutex`.]
+
+**Step 5.4:** Record: [Userspace `SNDRV_PCM_IOCTL_PREPARE` / ALSA start
+→ `snd_usb_pcm_prepare` → endpoint prepare → format quirk → vendor
+control transfer. Reachable by any process that can open the PCM device.
+Not a privileged-only or init-only path. On this tree the selected rate
+is always 44100, so the write happens only when the device clock is not
+already 44100.]
+
+**Step 5.5:** Record: [Same hook already programs sample rate for
+Pioneer DJM, Digidesign Mbox 3, and RME Digiface. Mbox 3 does the same
+read-compare-write-readback pattern without the mutex or the poll loop.
+No second copy of the Roland request exists in this tree.]
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: [The buggy devices are present. `sound/usb/quirks-
+table.h` still has `USB_DEVICE(0x0582, 0x0120)` and `USB_DEVICE(0x0582,
+0x012f)` fixed at 44100, comment “only 44.1 kHz works at the moment”.
+`snd_usb_set_format_quirk()` has no Roland case. The limitation has been
+in tree since 2013, long before 7.3 branched (`v7.3` is 2026-10-18; this
+commit is not an ancestor of `v7.3` or of `HEAD`). It went to the sound
+`for-next` branch on 2026-08-31, after 7.3-rc1, and is only on later
+mainline.]
+
+**Step 6.2:** Record: [Clean apply with offset. `git apply --check` of
+`bdeed06421576`: hunks succeed at lines 1888 and 1987, offset 32,
+because later quirk cases were added above the insertion point. The
+switch context (RME Digiface, then the closing brace) matches. No
+rework.]
+
+**Step 6.3:** Record: [`git log --grep="Roland Capture rate" --
+sound/usb` on this tree is empty. No earlier clock quirk for these IDs.]
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: [ALSA USB audio, `sound/usb/`. IMPORTANT for users
+of these interfaces, PERIPHERAL for everyone else. Two specific USB
+device IDs.]
+
+**Step 7.2:** Record: [The USB-audio quirk file is actively maintained
+(many quirk commits on this branch). The Roland entries themselves have
+been stable since 2013 apart from the 2024 `QUIRK_DRIVER_INFO` macro
+conversion (`d79e13f8e8abb5`).]
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: [Driver-specific. Only Roland OCTA-CAPTURE and
+QUAD-CAPTURE. Other USB audio devices do not enter the new switch
+cases.]
+
+**Step 8.2:** Record: [Trigger: PCM prepare when the endpoint needs
+setup and the hardware clock readback is not the endpoint rate. On this
+tree that rate is 44100, so the write runs when the front panel, a
+previous host, or an external clock left the device at another rate.
+Opening the device at an already matching 44100 clock only does one
+vendor read. A process that can open the PCM device can trigger it. Not
+a timing race in the scheduler sense; the poll exists because the device
+updates its reported clock after the control write returns.]
+
+**Step 8.3:** Record: [Failure mode: streaming does not work when the
+clocks differ. Not a panic, deadlock, or memory-safety bug. For these
+devices that is a functional failure of the only mode the driver claims
+to support. Severity: HIGH for owners of these interfaces, LOW for
+everyone else.]
+
+**Step 8.4:** Record: [Benefit: those devices keep working when the
+hardware clock is not already 44100, which is the case the 2013 quirk
+never handled. Risk: low. About 74 lines, two IDs, no API change,
+maintainer-applied, hardware-tested, applies cleanly. The up-to-one-
+second poll holds `chip->mutex` only while a rate change is in progress.
+Benefit outweighs risk.]
+
+The 48/96/192 kHz results in the commit message need the other series
+patches, which this tree does not have. Backporting this commit does not
+enable those rates. It also does not fix the OCTA-CAPTURE white noise
+(`S32_LE` vs packed `S24_3LE`); that is `a13515c7f1d52`. Neither gap
+makes this patch incorrect on the 44100-only descriptions that are
+actually in 7.3.y.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record:
+
+For:
+- Real, hardware-tested streaming failure when the vendor clock does not
+  match the endpoint rate.
+- Devices and the format-quirk hook are in this tree and have been since
+  2013/2010.
+- Same class of fix as the existing Pioneer, Mbox 3, and RME format
+  quirks.
+- Small, USB-ID-scoped, no new userspace API, no new driver.
+- Uses only facilities present in 7.3.6. `git apply --check` succeeds.
+- ALSA maintainer applied it. No review objections.
+- Locking matches existing USB-audio order and does not nest
+  `chip->mutex` with `snd_usb_endpoint_prepare()`.
+
+Against:
+- Patch 4/4 of a feature series. Multi-rate playback is a different
+  commit and is not delivered by this backport.
+- Not a crash, CVE, or data-corruption fix. Impact is “this audio
+  interface does not stream”.
+- A failed clock read still issues a write. That is limited to these two
+  IDs and was tested, including at 44.1 kHz.
+- Holds `chip->mutex` for up to about a second if the device never
+  reports the new rate.
+
+Unresolved:
+- The Aldervall bug-report page was not fetched separately. The series
+  text already attributes white noise to patch 1, not to this commit.
+- lore’s stable archive was blocked by an anti-bot page. The patch
+  thread itself contains no stable nomination and no rejection.
+
+**Step 9.2:** Stable-rules checklist:
+1. Obviously correct and tested? PASS. Straight vendor
+   read/compare/write/poll; both units tested; maintainer applied it;
+   the same pattern already exists for Mbox 3.
+2. Fixes a real bug that affects users? PASS. Streaming fails when the
+   hardware clock and the endpoint rate differ. Those devices are
+   supported in this tree.
+3. Important issue? PASS as a hardware quirk. Severity is a non-working
+   audio device, not a system crash.
+4. Small and contained? PASS. One file, 74 lines, two USB IDs.
+5. No new features or APIs? PASS for this commit. It does not advertise
+   new rates or add a control/sysfs interface. New rates are the other
+   patches.
+6. Can apply to the local tree? PASS. `git apply --check` succeeds with
+   a context offset.
+
+**Step 9.3:** Record: [Hardware quirk / workaround for two devices the
+driver already binds. Not a new device ID, not a DT update, not a build
+fix.]
+
+**Step 9.4:** The clock mismatch is a real functional bug on hardware
+this tree already supports. The fix is small, tested, maintainer-acked,
+and does not need the rest of the series to be correct at the only rate
+7.3.y exposes.
+
+Verification:
+- [Phase 1] Parsed subject and body from the commit shown as
+  `bdeed06421576`. Tags: two Signed-off-by lines and the msgid Link. No
+  Fixes, Reported-by, Cc stable, or Tested-by on this commit.
+- [Phase 2] Diff is `sound/usb/quirks.c` +74. New helpers read/write
+  vendor request 3 and `snd_usb_set_format_quirk` gains `0582:0120` and
+  `0582:012f`.
+- [Phase 2] `snd_usb_endpoint_prepare()` (`sound/usb/endpoint.c`) holds
+  `chip->mutex` only until it returns. `snd_usb_pcm_prepare()` calls the
+  quirk after that return. `chip->mutex` is `struct mutex` in
+  `sound/usb/usbaudio.h`.
+- [Phase 2] `snd_usb_ctl_msg()` in `sound/usb/helper.c` uses
+  `usb_control_msg()` and does not take `chip->mutex`.
+  `snd_usb_ctl_msg_quirk()` ignores non-class requests.
+- [Phase 3] `git blame` on `quirks-table.h`: Roland entries from
+  `b7f33917bcd99` (2013), still 44100-only. Format quirk from
+  `e5779998bf8b70` (2010).
+- [Phase 3] `git merge-base --is-ancestor`: `bdeed06421576`,
+  `a13515c7f1d52`, `a334881bcb592`, and `b4801a387ca39` are not in
+  `HEAD`. Series base `548e7bcd0c54` is an ancestor.
+- [Phase 3] `git log --author=Mainguy -- sound/usb` on `origin/master`:
+  only these four commits.
+- [Phase 4] `b4 dig -c bdeed06421576` found the v1 thread. `b4 dig -a`:
+  single revision. `b4 dig -w`: linux-sound, Iwai, Kysela, Aldervall.
+  Mbox saved; Takashi’s reply is “Applied to for-next branch.”
+- [Phase 4] UNVERIFIED as a separate fetch: lore stable search and the
+  Aldervall bug URL (anti-bot page). The mbox already shows no stable
+  tag and places the white-noise report on patch 1.
+- [Phase 5] `git grep snd_usb_set_format_quirk`: definition in
+  `quirks.c`, only caller `sound/usb/pcm.c:699`. `cur_rate` assigned in
+  `snd_usb_endpoint_open()`. `need_prepare` set there and cleared at the
+  end of endpoint prepare. `combine_triple()` is in `usbaudio.h`, which
+  `quirks.c` includes.
+- [Phase 6] `git describe HEAD` / Makefile: v7.3.6. `git apply --check`
+  of `bdeed06421576` succeeds, offset 32. No existing Roland rate quirk
+  in this tree’s `quirks.c` log.
+- [Phase 8] Failure mode taken from the commit text and the 44100-only
+  quirk table still present in this checkout: stream does not run when
+  the device clock is not 44100. Not a NULL dereference on the prepare
+  path (`snd_BUG_ON(!subs->data_endpoint)` runs first).
 
 **YES**
 
- sound/soc/mediatek/mt8188/mt8188-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/usb/quirks.c | 74 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c b/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
-index 4174ddbb94078..25cd83b938709 100644
---- a/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
-@@ -3213,7 +3213,7 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
- 	struct regmap *infra_ao;
- 	int i, irq_id, ret;
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 902843af119b2..0bfcc9a8b0800 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -3,6 +3,7 @@
+  */
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret)
- 		dev_dbg(dev, "failed to assign memory region: %d\n", ret);
+ #include <linux/cleanup.h>
++#include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/init.h>
+ #include <linux/slab.h>
+@@ -1887,6 +1888,75 @@ static int rme_digiface_set_format_quirk(struct snd_usb_substream *subs)
+ 	return 0;
+ }
+ 
++#define ROLAND_CAPTURE_RATE_REQUEST		3
++#define ROLAND_CAPTURE_RATE_READ_VALUE		0x0001
++#define ROLAND_CAPTURE_RATE_WRITE_VALUE		0x0008
++#define ROLAND_CAPTURE_RATE_WRITE_PREFIX	0x40
++#define ROLAND_CAPTURE_RATE_RETRIES		40
++#define ROLAND_CAPTURE_RATE_POLL_MS		25
++
++/*
++ * OCTA-CAPTURE and QUAD-CAPTURE use the same vendor request for their
++ * hardware clock.  A read returns the 24-bit little-endian rate followed by
++ * a transition-status byte.  A write carries 0x40 followed by the rate.
++ */
++static int roland_capture_read_rate(struct usb_device *dev, u32 *rate)
++{
++	u8 data[4];
++	int err;
++
++	err = snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0),
++			      ROLAND_CAPTURE_RATE_REQUEST,
++			      USB_DIR_IN | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
++			      ROLAND_CAPTURE_RATE_READ_VALUE, 0,
++			      data, sizeof(data));
++	if (err != sizeof(data))
++		return err < 0 ? err : -EIO;
++
++	*rate = combine_triple(data);
++	return 0;
++}
++
++static void roland_capture_set_rate(struct snd_usb_substream *subs)
++{
++	struct snd_usb_audio *chip = subs->stream->chip;
++	struct usb_device *dev = chip->dev;
++	u32 rate = subs->data_endpoint->cur_rate;
++	u32 current_rate;
++	u8 data[4];
++	int err;
++	int i;
++
++	/* Serialize playback and capture endpoint starts during a clock change. */
++	guard(mutex)(&chip->mutex);
++	err = roland_capture_read_rate(dev, &current_rate);
++	if (!err && current_rate == rate)
++		return;
++
++	data[0] = ROLAND_CAPTURE_RATE_WRITE_PREFIX;
++	data[1] = rate;
++	data[2] = rate >> 8;
++	data[3] = rate >> 16;
++	err = snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0),
++			      ROLAND_CAPTURE_RATE_REQUEST,
++			      USB_DIR_OUT | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
++			      ROLAND_CAPTURE_RATE_WRITE_VALUE, 0,
++			      data, sizeof(data));
++	if (err != sizeof(data)) {
++		usb_audio_warn(chip, "cannot set Roland sample rate to %u Hz: %d\n",
++			       rate, err < 0 ? err : -EIO);
++		return;
++	}
++
++	for (i = 0; i < ROLAND_CAPTURE_RATE_RETRIES; i++) {
++		err = roland_capture_read_rate(dev, &current_rate);
++		if (!err && current_rate == rate)
++			return;
++		msleep(ROLAND_CAPTURE_RATE_POLL_MS);
++	}
++	usb_audio_warn(chip, "Roland sample rate did not reach %u Hz\n", rate);
++}
++
+ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
+ 			      const struct audioformat *fmt)
+ {
+@@ -1917,6 +1987,10 @@ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
+ 	case USB_ID(0x2a39, 0x3fa0): /* RME Digiface USB (alternate) */
+ 		rme_digiface_set_format_quirk(subs);
+ 		break;
++	case USB_ID(0x0582, 0x0120): /* Roland OCTA-CAPTURE */
++	case USB_ID(0x0582, 0x012f): /* Roland QUAD-CAPTURE */
++		roland_capture_set_rate(subs);
++		break;
+ 	}
+ }
  
 -- 
 2.53.0
