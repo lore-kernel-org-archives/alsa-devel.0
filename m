@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5003D6192CCA
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC87960D31D5
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fN6wVJ2/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=jmzUqrjn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIvBDbAF
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7C10860565;
-	Mon, 21 Dec 2026 18:47:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7C10860565
+	by alsa0.perex.cz (Postfix) with ESMTPS id 4448C60555;
+	Mon, 21 Dec 2026 18:47:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4448C60555
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875239;
-	bh=aQIGpnwAfV18Y4NcBqH0mkfTmv2lXbpRmszuC6m5BJo=;
+	s=default; t=1797875258;
+	bh=4v0EnEoVNDG4UdXrqyme/8Q1BmFXzhESrNnaucgkWw0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=fN6wVJ2/D72WRnoZqjf2BMNPj11SXQBlerhSRO4CUm23sbDnr4uqSfsDJX9QHsr9z
-	 56Au006OI727KqSnUotmeUgxkcID5oDQwTiMjMdlPinDlzstg5iuh8Rsh8BrWSL15W
-	 /eZ5/W8yrQmDOU1rqvm3i/f5YLK/QR+wBOGFReS8=
+	b=jmzUqrjnOKrDsrqT7urQwDkQVM0KR15RXDqTMOMhKbjXXnnWu8NHsO3FC8DzLW7nV
+	 VcXD7z28ooJ155lDBZNRuCjpi/VuNtQxiP1vMSBJLPGUMGUUZewyKgjDYjVMcYOEgr
+	 d7NxFgwQxecYivy1thtP73QfCXJEB4bV1quPVWsY=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D8CDEF80C75; Mon, 21 Dec 2026 18:37:13 +0100 (CET)
+	id A4DBFF898D5; Mon, 21 Dec 2026 18:37:31 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2C63EF80C97;
-	Mon, 21 Dec 2026 18:37:13 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 33C0DF898D5;
+	Mon, 21 Dec 2026 18:37:31 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F2A62F806FA; Mon, 21 Dec 2026 18:37:03 +0100 (CET)
+	id EC435F80C07; Mon, 21 Dec 2026 18:37:25 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,68 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874622;
-	b=myM5EgL0AWTpVDRSECDZFxO5sSI3QjW9TC4zqevQerfIsCCgFlyrxgvfdMN4OG5oTqE/
-	 qTGKGbd2wOHjtiMw3LvAx1a4a2GbX2kakrJwrqCOvoVMOkforN6XeU1sdfAymYS1bkyMI
-	 hG4UAurzmVEL34/M9HeJxVDAOqPv1Su1wc4UkIPET8NqJTCdmmE0xEl6uzZ9+iAXyFPWk
-	 dGVYSdFHlzvorPUVacBTCE0nkHWqMGem44tQI9nvyqfHHnfdDNXd6DV+DOaEPVlTjvMDW
-	 XsVi9LrM3fjhXmMA4QxynJZcapj+9j3pMb07LxTbyKVFAmUeIwqDjqr27kgfuW5qwoQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874644;
+	b=rXq4u/x6KLMAj0P0bUtZhOteyxHqFJJfwBwf2fisaAzpTCljMabbOlB9tNZpWuxPLQD8
+	 Pvb+ZSRrkaNmvXBls5UBclBhlsVW8yVSZA2zq9CIcu/NVTXLxFkVpf2O67m/LvuSQTI1N
+	 C9hwdexry9Cm8XIZoldI+gxmEY9d7nhAdxKaucVU9mymunlkqlW+2KFHGcrA8Otu2VJ85
+	 1Ikhb/iI/zG9sseeVqcAN5gBcqXB/nL19euafCV+6uxtmpBPcwxn4i14YgvftH7KqNfrm
+	 jsqUF9aPoVx5E1+Fi75HMBedZ37N51Nmk42yV00nGK5UgXEB5R6+rGSMFOUIvJ8U91A==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874622;
+	c=relaxed/simple; t=1797874644;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=aQIGpnwAfV18Y4NcBqH0mkfTmv2lXbpRmszuC6m5BJo=;
-	b=lZRRJ8Qsohcn6zRj5xtGXnUxuvdwGb2E5BBJYXKLm8rxemrVM7XfSJLVDYt/c5Y09D4e
-	 D0GoWxMXwHfd9LbJyEMbtXaKtmgd4z5cBqu7sqmqMgtzAtXo3uubP3hs0oOSZ2OmiF27u
-	 58boTv5h8aWqWwVAc9wZ66LpboWiO9ctCoMyzfe2GCpwfJk8xYcc6RiYNU9GbW2fi2Lfg
-	 XTtTq6c0HqTv331AJQyyYmVZILJcaJqJBaRRXatU9+uQQHc7ggCf6AxC8uVPF3sOR4oqe
-	 0vY1jcQkr+kGZG2zNZW4Rr2VBQ1PMjelQPC9l/TyNS+U4xxT9B3xzjOybarc9gcRR7w==
+	bh=4v0EnEoVNDG4UdXrqyme/8Q1BmFXzhESrNnaucgkWw0=;
+	b=BJwZasXTQPonF7ULEZotm/tkdEFnaYP7lnFWSJkPNnpJVoRAks0b0CUHH72P+LYprrv4
+	 jjh2XFNn6v8rbxoLdsExn6/NCTW8O9frDyP/A66sm6LTHGnvWphtaMcwIHJXUEy7wrNVv
+	 joQYvsAMN0Zv4k+5CwbnaHCyhYWumjsDT4dpQqiw+gOawrTLYq2ooMPsHTlT0tgoxCprR
+	 +0ipvtT4Dzq9cAjyxq5a5KsWkUqxucDFcVOc6TCGb7gBOb1dYbdyoMpMbBlztaEOutt4I
+	 5Oa87yuMyZkLEQ5nsjWf0vho1O3OaO1c3pIaGXH86uxpRWVvLF+Nd+eTZO022FoTLQQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=TSv2ItCd;
+ header.s=k20260515 header.b=GIvBDbAF;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 687ACF805D2
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:37:01 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 687ACF805D2
+	by alsa1.perex.cz (Postfix) with ESMTPS id 0947AF80687
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:37:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 0947AF80687
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=TSv2ItCd
+ header.s=k20260515 header.b=GIvBDbAF
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 75D8262566;
-	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EFF1F00AE7;
-	Mon, 21 Dec 2026 17:36:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 16BE96248A;
+	Mon, 21 Dec 2026 17:37:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E881F000E8;
+	Mon, 21 Dec 2026 17:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874620;
-	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
+	s=k20260515; t=1797874641;
+	bh=qB8ueWkUNInxPSVXQwoor3ZsRiCGsr9RkJNkcM9uJMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TSv2ItCdXIl3HOotaUYmjJ3R+5s3yotEg0sHyJmIS/dEBtC23K5J/3YLsJIYa5fn2
-	 U/PjuPkkVgk+lIRzWwy8SK3o4dcdJWwSdcMnMfbwzd4mP4xFwOaJrqSpdVV7RDhfyL
-	 YeKkAE+ESbXW8CU9d5pe7dijnZCUmufDeiBCzwjp/R8TX5K+2z45lxhsVNQoIW4iKK
-	 MfXlyIwchAzMU9x9tfF7cdAAOHE7CXfNGwDP68x9beU/kHtyvfq+6S+qFxjJ4jIRZE
-	 KW2quESF+MlXOi4PDdX9LnB5vV6gqclO6ujiCb35vABAuMcNLQymXkVUbOaq48O93x
-	 oNZSMUmX/zNQg==
+	b=GIvBDbAFymIUpYEUOmCPRpT+rcNLjyRQq420L4QGCVn3azTw/sDX+SsH66wQP39pI
+	 GCFbYJtVluLMIyD1AOMLOFiBNDl1MPo81WeaQGK3m3x2Xcz1AGU+pfWYQHMoV9yaBd
+	 bwJtOGh5cw7DcpKOYDHhQKQMk1PsA62aRg2m7bR/8ts/4tKWRJ48qkD6w9Lw5VubBI
+	 9m9Cd9IIldhhxv7/m0H4QO8O1F6ZojkKPO061yTOZuXs+FGbo06GJLdfHcjR6Mf7bD
+	 jLBUYOvCxJNTia4xOuWTbM8EqC6O2cFd3Dcwy9vbOw16kUIbJlZ1xM28XbTHLiEEzQ
+	 RNsaaW55M/ZHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Denis Kulikov <dar1knessx@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
+	agross@kernel.org,
+	andersson@kernel.org,
+	yung-chuan.liao@linux.intel.com,
+	linux-arm-msm@vger.kernel.org,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: usb-audio: Rate-limit URB submission
- error at stream start
-Date: Mon, 21 Dec 2026 12:01:23 -0500
-Message-ID: <20261221171316.1184659-768-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soundwire: qcom: cache SCP_ADDRPAGE1/2 to
+ preserve MBQ atomicity
+Date: Mon, 21 Dec 2026 12:01:35 -0500
+Message-ID: <20261221171316.1184659-780-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +111,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: TMI7TVNZJ5ZDE2EAA5JJVP2HDSXB7VB7
-X-Message-ID-Hash: TMI7TVNZJ5ZDE2EAA5JJVP2HDSXB7VB7
+Message-ID-Hash: 5U72364XEYMHWYLNSBB5T2EEPAGVD2HH
+X-Message-ID-Hash: 5U72364XEYMHWYLNSBB5T2EEPAGVD2HH
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +124,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/TMI7TVNZJ5ZDE2EAA5JJVP2HDSXB7VB7/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/5U72364XEYMHWYLNSBB5T2EEPAGVD2HH/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,273 +132,428 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Denis Kulikov <dar1knessx@gmail.com>
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-[ Upstream commit 6b186281a11194be8349d6b14c3d605efcfaf037 ]
+[ Upstream commit eb9ea1a0fa28abe7a511cb67363a0cc835a02f04 ]
 
-When two USB audio devices share a USB 2.0 hub (here a headset and a
-microphone), there may not be enough isochronous bandwidth to start the
-second stream, and usb_submit_urb() fails with -ENOSPC. PipeWire keeps
-retrying to start the stream every ~20 ms, and every attempt logs
+qcom_swrm_xfer_msg() reprograms SCP_ADDRPAGE1/2 before every paged
+transfer, even when the paging window hasn't changed. Besides the
+wasted bus transactions, this breaks the atomicity that SoundWire
+Classic Multi-Byte Quantity (MBQ) writes rely on: the kernel's MBQ
+regmap emits an MBQ pair as two sdw_write_no_pm() calls to bit-13
+aliases sharing the same page, and the intervening PAGE writes
+invalidate the MBQ high-byte staging on Peripherals that observe
+them.  On WCD9378 FU42 Q7.8 Channel Volume this drops the MSB byte
+silently.
 
-  usb 2-1.1: cannot submit urb 0, error -28: not enough bandwidth
+Per SDCA v1.1 sections 12.2.5 and 12.2.8.2.1, MBQ pairs are expected
+to be atomic on the wire.  Cache the last-programmed page values per
+Slave, skip the FIFO write when they match, and invalidate on
+re-attach since SCP_ADDRPAGE1/2 reset to defaults on re-enumeration.
 
-On my desktop this was printed up to 94 times per second and flooded
-the kernel log.
-
-Use usb_audio_err_ratelimited() for this message, as commit
-2db2be5607c4 ("ALSA: usb-audio: Rate limit usb_set_interface error
-reporting") already did for a neighbouring message in the same file.
-
-Tested on that desktop (X79, Linux 7.3) with the headset and the
-microphone on one hub, starting playback and capture on both for 20
-seconds: the stock snd-usb-audio module printed the message 580 times,
-the patched one printed it 50 times and suppressed the rest.
-
-Signed-off-by: Denis Kulikov <dar1knessx@gmail.com>
-Link: https://patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending YES. The change swaps one `usb_audio_err()` for
-`usb_audio_err_ratelimited()`. That stops ordinary user activity from
-flooding the kernel log, and it applies cleanly to the 7.3.6 tree
-checked out here.
+The Qualcomm SoundWire paging path in this 7.3.6 tree rewrites
+`SCP_ADDRPAGE1/2` on every paged transfer. That inserts bus writes
+between the two halves of a Multi-Byte Quantity (MBQ) update and drops
+the high byte. The cache fix is already the form Vinod Koul applied
+upstream, and it applies cleanly here.
 
-## Phase 1: Commit message forensics
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-**Step 1.1:** Record: [ALSA: usb-audio] [Rate-limit] [throttle the
-"cannot submit urb" error printed when a stream fails to start]
+**Step 1.1:** Record: [soundwire: qcom] [cache] [keep SCP_ADDRPAGE1/2
+programmed only when the page changes, so MBQ pairs stay atomic on the
+wire]
 
-**Step 1.2:** Record: tags are:
-- Signed-off-by: Denis Kulikov (author)
-- Link: patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
-- Signed-off-by: Takashi Iwai (ALSA maintainer)
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Srinivas Kandagatla
+  <srinivas.kandagatla@oss.qualcomm.com> (author; Qualcomm SoundWire
+  maintainer)
+- Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
+- Link: https://patch.msgid.link/20260902112838.1369446-1-
+  srinivas.kandagatla@oss.qualcomm.com
+- Signed-off-by: Vinod Koul <vkoul@kernel.org> (SoundWire maintainer,
+  applied the patch)
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable. Absence of Fixes/Cc stable is expected for this review.
 
-There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
-stable tags. The author reported the bug and tested the fix on their own
-machine, and both are described in the body.
+**Step 1.3:** Record: `qcom_swrm_xfer_msg()` programs `SCP_ADDRPAGE1`
+and `SCP_ADDRPAGE2` before every paged message. The MBQ regmap sends one
+logical multi-byte write as two `sdw_write_no_pm()` calls to the same
+page (the data register and its bit-13 alias). The page writes that the
+second call emits land between those two bytes. Peripherals that treat
+an MBQ pair as atomic drop the staged high byte. On WCD9378 function
+unit 42, control Q7.8 Channel Volume, the MSB disappears with no error.
+SDCA v1.1 §§12.2.5 and 12.2.8.2.1 require that pair to be atomic on the
+wire. The fix caches the last page per slave, skips the FIFO write when
+it matches, and clears the cache on re-attach because those registers
+return to their defaults on re-enumeration.
 
-**Step 1.3:** Record:
-- **Bug:** a headset and a microphone share one USB 2.0 hub, and the hub
-  lacks the isochronous bandwidth for both. `usb_submit_urb()` returns
-  -ENOSPC.
-- **Trigger:** PipeWire retries the stream start every ~20 ms, and every
-  attempt logs `cannot submit urb 0, error -28: not enough bandwidth`.
-- **Symptom:** up to 94 messages per second, which floods the kernel
-  log.
-- **Version:** reproduced on Linux 7.3, the same series as this tree.
-- **Testing:** in 20 seconds the message printed 580 times before the
-  fix and 50 times after it.
+**Step 1.4:** Record: This is an explicit protocol bug fix, not a
+cleanup. The "wasted bus transactions" sentence is secondary. The
+failure is a silent wrong register value.
 
-**Step 1.4:** Record: this is not hidden memory-safety work. It is an
-openly described log-flood fix, and the flood comes from normal
-userspace behaviour.
+## PHASE 2: DIFF ANALYSIS
 
-## Phase 2: Diff analysis
+**Step 2.1:** Record: `drivers/soundwire/qcom.c` only. Lore patch:
++28/−10. Functions touched: `qcom_swrm_ctrl` (two `s16` cache arrays),
+`qcom_swrm_set_slave_dev_num()`, `qcom_swrm_xfer_msg()`,
+`qcom_swrm_probe()`. Single-file surgical change.
 
-**Step 2.1:** Record: `sound/usb/endpoint.c`, +3/−3, all in
-`snd_usb_endpoint_start()`. It is a single-hunk surgical change.
+**Step 2.2:** Record:
+- Struct: add `page1_cache[]` / `page2_cache[]`, indexed like the
+  existing `status[]` (`SDW_MAX_DEVICES + 1`), sentinel −1 = unknown.
+- Probe: after `devm_kzalloc()`, `memset` both arrays to `0xff` so each
+  `s16` is −1. `kzalloc` would leave 0, which is a valid page and would
+  skip the first program of page 0.
+- `qcom_swrm_xfer_msg()`: when `msg->page` is set, write `SCP_ADDRPAGE1`
+  only if `page1_cache[dev_num] != addr_page1`, then store the new
+  value; same for page 2. A failed FIFO write returns before the cache
+  update.
+- `qcom_swrm_set_slave_dev_num()`: on `SDW_SLAVE_ATTACHED`, set both
+  cache slots for that device number to −1.
 
-**Step 2.2:** Record: before the change, every failed URB submission in
-the start loop printed through `dev_err`. After it, the same message
-goes through `dev_err_ratelimited`. The control flow is unchanged: the
-`goto __error` and the `shutdown` guard stay as they were.
+**Step 2.3:** Record: Logic/correctness fix on the bus command path. MBQ
+high and low bytes share page bits. `SDW_SDCA_MBQ_CTL(reg)` is `reg |
+BIT(13)`. Page 1 is bits 30:23 and page 2 is bits 22:15
+(`SDW_SCP_ADDRPAGE1_MASK` / `SDW_SCP_ADDRPAGE2_MASK`), so bit 13 does
+not change the page. Both `sdw_write_no_pm()` calls still set
+`msg->page`. Today each call pushes both page registers onto the command
+FIFO before the payload, so the second call's page writes sit between
+the MSB and the LSB. Skipping them when the page is unchanged leaves the
+pair as two data bytes back to back.
 
-**Step 2.3:** Record: category is (g) logic/robustness, specifically an
-unbounded log message on a path that userspace can retry.
+**Step 2.4:** Record: The fix matches the failure. Cache is updated only
+after a successful FIFO write, so a failed page-2 program is retried and
+a successful page-1 program is not repeated. `addr_page1`/`addr_page2`
+are `u8`; the `s16` sentinel −1 matches no page value. Scope is the
+paged branch only. Non-paged transfers never read the cache. Regression
+risk is low: a stale cache would mis-direct later paged accesses, and
+the only invalidation is re-attach. That matches the author's reset
+claim, and the attach path is the one this driver already uses to assign
+device numbers.
 
-**Step 2.4:** Record: the fix is obviously correct.
-`usb_audio_err_ratelimited` already exists (`sound/usb/usbaudio.h:85`)
-and is already used in this file (`endpoint.c:941`). The only behaviour
-change is that repeated messages get suppressed, so the regression risk
-is effectively zero.
+## PHASE 3: GIT HISTORY
 
-## Phase 3: Git history
+**Step 3.1:** Record: `git blame` on `qcom_swrm_xfer_msg()` lines
+978–990 attributes the unconditional page writes to `999f80904763f`
+("soundwire: qcom: add SCP address paging support", Jorijn van der
+Graaf, committed 2026-07-14). The function itself dates to
+`02efb49aa805c` (2020). The bug appeared with paging support, which is
+in this tree (`git merge-base --is-ancestor` exit 0). `name-rev` places
+that commit in `next-20260715`, and it is contained in v7.3
+(2026-10-18).
 
-**Step 3.1:** Record: git blame shows the message's current form came
-from ab574d1629552b (Takashi Iwai, 2023-08-28). The `goto __error` line
-dates back to 2012 (8fdff6a319e7da). The unthrottled message has been in
-the tree for years.
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`999f80904763f`. Its message says pages are programmed on every paged
+message "rather than cached per device" and calls a cache a possible
+follow-up. It also says no mainline peripheral on a Qualcomm bus set
+`paging_support` yet, and names WCD9378 as the first user, verified on a
+Fairphone 6. That follow-up is this patch, and it is a correctness fix,
+not only a traffic cut.
 
-**Step 3.2:** Record: there is no Fixes: tag. The commit cites
-2db2be5607c4 ("Rate limit usb_set_interface error reporting", v6.4 merge
-window), which added `usb_audio_err_ratelimited`, so that helper exists
-in this tree.
+**Step 3.3:** Record: Recent history of `drivers/soundwire/qcom.c` is
+unrelated (mclk property, dynamic `sruntime`, port-exhaustion fix, v3.1
+support). No "patch X/Y". Standalone.
 
-**Step 3.3:** Record: recent changes to the file (dbd9d1cbf9700,
-76a986c980bb5, 69ee44e1a23be and others) don't touch these lines. The
-patch is a standalone v1, not part of a series.
+**Step 3.4:** Record: Srinivas Kandagatla wrote `qcom_swrm_xfer_msg()`
+and is the Qualcomm SoundWire author. Nearby commits from him on this
+driver are controller fixes and version support. Vinod Koul applied this
+patch.
 
-**Step 3.4:** Record: the author has no other commits under `sound/`.
-This is a first contribution, applied by the subsystem maintainer.
+**Step 3.5:** Record: Depends only on the paging block from
+`999f80904763f`, which is already in this checkout. `msg->page`,
+`addr_page1`, and `addr_page2` exist. No other commit is required.
+Upstream commit `eb9ea1a0fa28` is not an ancestor of HEAD.
 
-**Step 3.5:** Record: no prerequisites. The macro and
-`usb_error_string()` are both present here.
+## PHASE 4: MAILING LIST
 
-## Phase 4: Mailing list
+**Step 4.1:** Record: Lore thread https://lore.kernel.org/all/2026090211
+2838.1369446-1-srinivas.kandagatla@oss.qualcomm.com/ (linux-sound,
+2026-09-02). One revision. The author noted the same reprogram-every-
+time pattern in the Cadence and AMD masters and deferred a core-wide
+cache. Vinod Koul replied "Applied, thanks!" and recorded commit
+`eb9ea1a0fa28abe7a511cb67363a0cc835a02f04`. No NAK, no requested
+changes, no Cc: stable from reviewers.
 
-**Step 4.1:** Record: `b4 dig -a` finds a single revision (v1,
-2026-10-26). Takashi Iwai's only reply is "Applied now. Thanks." There
-were no objections and no stable nomination.
+**Step 4.2:** Record: To: Vinod Koul. Cc: Srini, Yung-Chuan Liao,
+Pierre-Louis Bossart, linux-arm-msm, linux-sound, linux-kernel, Faiz
+Nabi Kuchay. The SoundWire maintainer both received and applied it.
 
-**Step 4.2:** Record: Takashi Iwai, Jaroslav Kysela and linux-sound were
-on Cc.
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The
+reproduction is in the commit text: WCD9378 FU42 Q7.8 Channel Volume
+loses its MSB.
 
-**Step 4.3:** Record: there is no separate bug report. The author is the
-reporter, and the commit message carries the reproduction and the
-counts.
+**Step 4.4:** Record: Single patch, not a series. The Cadence/AMD remark
+is explicitly out of scope.
 
-**Step 4.4:** Record: standalone patch, no series.
+**Step 4.5:** Record: The thread has no stable discussion. No reason is
+given for keeping it out of stable.
 
-**Step 4.5:** Record: my lei query of the stable list returned nothing,
-but the query string was malformed, so this check is unverified. The
-precedent commit 2db2be5607c4 does not appear under `~/stable-
-queue/releases`, so it was not shipped to stable.
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
-## Phase 5: Semantic analysis
+**Step 5.1:** Record: `qcom_swrm_xfer_msg`,
+`qcom_swrm_set_slave_dev_num`, `qcom_swrm_probe`.
 
-**Step 5.1:** Record: one function is modified,
-`snd_usb_endpoint_start()`.
+**Step 5.2:** Record: `qcom_swrm_xfer_msg` is `sdw_master_ops.xfer_msg`.
+Callers reach it through `sdw_transfer()` / `sdw_transfer_unlocked()` in
+`drivers/soundwire/bus.c`. Normal slave I/O, including
+`sdw_write_no_pm()`, takes `bus->msg_lock` first.
+`qcom_swrm_set_slave_dev_num()` runs from `qcom_swrm_enumerate()`, which
+the IRQ handler calls on `NEW_SLAVE_ATTACHED` and
+`CHANGE_ENUM_SLAVE_STATUS`.
 
-**Step 5.2:** Record: callers are `sound/usb/pcm.c:291` and `pcm.c:300`,
-which start the data and sync endpoints when a PCM stream starts.
+**Step 5.3:** Record: The paged branch calls
+`qcom_swrm_cmd_fifo_wr_cmd()` (`u8` data, device number,
+`SDW_SCP_ADDRPAGE1` 0x48 / `SDW_SCP_ADDRPAGE2` 0x49). MBQ regmap
+(`regmap_sdw_mbq_write_impl`) issues two separate `sdw_write_no_pm()`
+calls, so each takes and drops `msg_lock`. The page commands of the
+second call are what break the pair. The cache removes those commands
+when the page is unchanged. It does not add a lock across the pair; the
+breakage fixed here is the controller's own inserted writes, which
+happen on every MBQ update, not only under concurrency.
 
-**Step 5.3:** Record: the relevant callees are
-`usb_submit_urb(GFP_ATOMIC)` and the `__error` cleanup.
+**Step 5.4:** Record: Reachable from any slave register write whose
+address is paged. `sdw_fill_msg()` sets `msg->page` for addresses at or
+above `SDW_REG_OPTIONAL_PAGE` (0x10000) when `paging_support` is set.
+SDCA space extends to `SDW_SDCA_MAX_REGISTER` (0x47FFFFFF). Userspace
+volume and mixer controls on such a codec hit this on every MBQ write.
+In this tree, no Qualcomm codec driver sets `paging_support`
+(`wcd937x`/`wcd938x`/`wcd939x` use `devm_regmap_init_sdw` and do not).
+Paging-capable MBQ codecs that do exist (Realtek SDCA, es9356, and
+others) are not wired to `qcom,soundwire` in `arch/arm64/boot/dts/qcom`.
+The reported WCD9378 driver is not in this tree. The controller path is
+live; the in-tree board DTs do not exercise it. Downstream Qualcomm
+codec drivers on this controller do.
 
-**Step 5.4:** Record: the call chain runs from a PCM trigger to stream
-start to `snd_usb_endpoint_start()`. Any user allowed to open the audio
-device can reach it, and a sound server does so automatically.
+**Step 5.5:** Record: Cadence (`cdns_program_scp_addr`) and AMD
+(`amd_program_scp_addr`) also program the page on every paged message.
+This patch does not change them. Group device numbers 12–14 are not used
+as transfer targets anywhere in the tree. `sdw_fill_msg()` rejects
+paging for device 0 and 15. Slave numbers used here are
+1..`SDW_MAX_DEVICES` (11), which fits `page1_cache[SDW_MAX_DEVICES +
+1]`.
 
-**Step 5.5:** Record: the neighbouring `usb_set_interface` error in the
-same file is already rate-limited (line 941). There is another
-unthrottled submit-error message at line 608 on a different path; this
-commit leaves it alone.
+## PHASE 6: THIS TREE
 
-## Phase 6: Local tree
+**Step 6.1:** Record: Tree is Linux 7.3.6 (`Makefile`
+VERSION/PATCHLEVEL/SUBLEVEL, `git describe` → `v7.3.6`, HEAD
+`1a0388846138e`, 2026-11-23). The buggy block is present at
+`drivers/soundwire/qcom.c` lines 978–990. Introduced 2026-07-14, inside
+the 7.3 series (v7.3 tagged 2026-10-18). `page1_cache` is absent.
 
-**Step 6.1:** Record: `git describe` reports v7.3.6. The unthrottled
-message is at `endpoint.c:1645-1647`, and 6b186281a1119 is not an
-ancestor of HEAD.
+**Step 6.2:** Record: Clean apply. The blob of
+`drivers/soundwire/qcom.c` at HEAD is
+`55678a30cd4a1eeea7439ee403d236f0f74eb109`, the patch's preimage. `git
+apply --check` on the lore mbox succeeded.
 
-**Step 6.2:** Record: `git apply --check` of the upstream patch succeeds
-cleanly.
+**Step 6.3:** Record: `git log --grep` on this file finds no earlier
+page-cache or MBQ-atomicity fix. Upstream `eb9ea1a0fa28` is not in HEAD.
 
-**Step 6.3:** Record: no related fix is already in the tree.
+## PHASE 7: SUBSYSTEM
 
-## Phase 7: Subsystem
+**Step 7.1:** Record: `drivers/soundwire/` — Qualcomm SoundWire master.
+Criticality IMPORTANT for Snapdragon audio (every recent qcom
+laptop/phone with this controller), PERIPHERAL relative to the whole
+kernel. The bug is confined to paged transactions.
 
-**Step 7.1:** Record: sound/usb (snd-usb-audio). It is IMPORTANT: a very
-widely used driver covering every USB headset, microphone and DAC.
+**Step 7.2:** Record: The file is actively maintained through 2026 (v3.1
+support, paging, port allocation fixes). Paging itself is new in this
+series, which is why the MBQ interaction showed up now.
 
-**Step 7.2:** Record: the subsystem is actively developed, with many
-endpoint.c fixes in this tree.
+## PHASE 8: IMPACT AND RISK
 
-## Phase 8: Impact and risk
+**Step 8.1:** Record: Driver-specific. Qualcomm SoundWire masters, and
+only slaves that both advertise paging and issue MBQ (or any other back-
+to-back paged pair that must be atomic). Current in-tree qcom codecs do
+not set `paging_support`, so their traffic does not enter the changed
+branch.
 
-**Step 8.1:** Record: affects snd-usb-audio users with several
-isochronous devices on one bandwidth-limited hub, which is a common
-desktop setup.
+**Step 8.2:** Record: Every MBQ write to a paged register. That is the
+normal path for an SDCA volume/gain control, not an error path. An
+unprivileged user who can change the mixer can hit it. It is not timing-
+dependent: the page writes are inserted on every second half of the
+pair.
 
-**Step 8.2:** Record: the trigger is a normal sound-server retry loop.
-No special privilege is needed beyond audio access, and it repeats
-continuously while the condition lasts.
+**Step 8.3:** Record: Silent wrong peripheral register value (high byte
+discarded). No oops, hang, or host-memory corruption. For a channel-
+volume control that is a mis-programmed gain. Severity HIGH for machines
+that actually do paged MBQ on this controller, and not user-visible on
+the in-tree qcom codecs that never page.
 
-**Step 8.3:** Record: the failure mode is a dmesg/journal flood of up to
-~94 lines per second. It wipes out other useful kernel messages, and on
-slow consoles sustained printk floods add latency. Severity is
-LOW–MEDIUM: it is not a crash, but it is a real bug users notice.
+**Step 8.4:** Record: Benefit is high on the paging path this series
+just added: volume and other multi-byte SDCA controls keep both bytes.
+Benefit is nil for non-paging codecs, and their behavior stays the same
+because `msg->page` stays false. Risk is low: about 20 lines, no new
+API, no lock-order change, error returns unchanged, clean apply onto
+this exact file. A stale cache after a reset that did not go through
+`qcom_swrm_set_slave_dev_num()` would be worse than the original bug.
+The attach IRQ and the `clock_stop_not_supported` resume path both run
+`qcom_swrm_enumerate()` (resume waits on `ctrl->enumeration`, which that
+function completes). Clock-stop that keeps the slave context leaves the
+page registers intact, so the cache stays valid.
 
-**Step 8.4:** Record: benefit is moderate and the risk is close to nil
-(a 3-line logging-macro swap), so the ratio favours backporting.
+## PHASE 9: SYNTHESIS
 
-## Phase 9: Synthesis
+**Step 9.1:** Record:
+- For: reproduced silent MSB loss; mechanism matches
+  `regmap_sdw_mbq_write_impl()` plus `qcom_swrm_xfer_msg()`; small;
+  maintainer-applied; paging support that introduced it is in 7.3.6;
+  patch applies with no fuzz; non-paging codecs do not execute the new
+  branch.
+- Against: no in-tree qcom codec sets `paging_support`, and WCD9378
+  itself is not in this tree, so a stock 7.3.6 userspace on in-tree DTs
+  does not hit it. No Fixes: or stable tag (not a reason to reject).
+  Cadence/AMD are left unchanged on purpose.
+- Unresolved: none that affect the verdict. The SDCA section citations
+  were not re-read from the MIPI PDF; the kernel MBQ sequence and the
+  qcom page writes were.
 
-**Step 9.1:**
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. The control flow is local and
+   matches the stated wire sequence. The author hit it on WCD9378
+   volume. Vinod Koul applied it unchanged.
+2. Fixes a real bug that affects users? PASS. Paged MBQ writes on this
+   controller lose the high byte. The paging feature those writes need
+   was merged into this tree for that class of codec.
+3. Important? PASS. Silent corruption of codec control values (channel
+   volume), not a crash. Serious for any device that uses the path;
+   harmless when paging is off.
+4. Small and contained? PASS. One file, +28/−10.
+5. No new features or APIs? PASS. Same `xfer_msg` behavior, fewer FIFO
+   commands when the page is unchanged.
+6. Applies to this tree? PASS. `git apply --check` succeeded; preimage
+   blob matches.
 
-For backporting:
-- The bug was reproduced on the 7.3 series itself.
-- It is triggered by ordinary userspace (PipeWire) on common hardware
-  setups.
-- The fix uses an existing in-file pattern, is applied by the
-  maintainer, was tested with before/after counts, and applies cleanly.
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a contained correctness fix.
 
-Against backporting:
-- It only fixes log spam; there is no crash or corruption.
-- The earlier precedent rate-limit commit was not taken into stable.
-
-Unresolved:
-- My stable-list search was malformed, so I couldn't confirm whether
-  there was any prior stable discussion.
-
-**Step 9.2:**
-1. Obviously correct and tested: PASS (trivial macro swap; tested by the
-   author on 7.3).
-2. Fixes a real bug: PASS (kernel log flooded at up to 94 lines per
-   second).
-3. Important issue: borderline PASS (log flooding that userspace can
-   trigger, not a crash).
-4. Small and contained: PASS (3 lines changed).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (clean apply).
-
-**Step 9.3:** Record: no exception category applies. It is a
-robustness/log-flood fix.
-
-**Step 9.4:** Stable trees regularly take ratelimit fixes for messages
-that userspace can trigger without limit, and this one carries
-essentially no risk. The bug was observed on this exact kernel series,
-during normal desktop use.
+**Step 9.4:** Backport it to this 7.3.6 tree. The broken page
+reprogramming is already shipped here, the repair does not depend on
+anything missing, and devices that never page keep the old command
+stream.
 
 ## Verification
-- [Phase 1] Read the upstream commit 6b186281a1119: the only tags are
-  the author SoB, a Link and the maintainer SoB.
-- [Phase 2] Diff is +3/−3 in `snd_usb_endpoint_start()`.
-  `usb_audio_err_ratelimited` is defined at `usbaudio.h:85` and is the
-  `dev_err_ratelimited` wrapper.
-- [Phase 3] git blame: the message comes from ab574d1629552b (2023), the
-  `goto` from 2012. 2db2be5607c4 is an ancestor and added the macro.
-- [Phase 3] File history: no prerequisite or conflicting changes. The
-  author has no other commits under `sound/`.
-- [Phase 4] `b4 dig -a`: only v1 exists. The thread mbox shows Takashi
-  Iwai's "Applied now. Thanks."
-- [Phase 4] `~/stable-queue/releases` has no entry for the precedent
-  2db2be5607c4.
-- [Phase 5] Callers are `pcm.c:291` and `pcm.c:300` (stream start). The
-  rate-limited neighbour is at `endpoint.c:941`.
-- [Phase 6] HEAD is v7.3.6, the fix is not in the tree, and `git apply
-  --check` passes.
-- UNVERIFIED: the lei query of the stable list was malformed and
-  returned nothing, so whether this was discussed on stable is unknown.
-- UNVERIFIED: no actual soft-lockup or console-latency report was found;
-  the severity claim rests on the log-flood rate the author measured.
+
+- [Phase 1] Parsed the supplied message and the lore original: subject,
+  SOB Kandagatla, Cc Kuchay, Link msgid
+  `20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com`, SOB
+  Vinod Koul. No Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is one file. Confirmed `SDW_SDCA_MBQ_CTL` is `reg |
+  BIT(13)` (`sdw_registers.h:352`), page masks are bits 30:23 and 22:15,
+  and `regmap_sdw_mbq_write_impl()` is two `sdw_write_no_pm()` calls
+  (`regmap-sdw-mbq.c:82-91`). Current `qcom_swrm_xfer_msg()` always
+  writes both page registers when `msg->page` is set (lines 978–990).
+- [Phase 3] `git blame -L 972,990 -- drivers/soundwire/qcom.c` →
+  `999f80904763f`. `git merge-base --is-ancestor 999f80904763f HEAD`
+  exit 0. `git merge-base --is-ancestor eb9ea1a0fa28 HEAD` exit 1. `git
+  show 999f80904763f` describes the uncached page program and names
+  WCD9378 as not yet in mainline.
+- [Phase 4] `curl` of the lore raw message and `t.mbox.gz`: single v1,
+  Vinod Koul "Applied" as `eb9ea1a0fa28`. No other replies.
+- [Phase 5] `xfer_msg` is the only qcom master op (`qcom.c:1148`).
+  `sdw_transfer()` holds `msg_lock` (`bus.c:298`). `paging_support`
+  grep: set by non-qcom codecs and by DisCo `mipi-sdw-paging-supported`;
+  not set in `wcd937x-sdw.c`, `wcd938x-sdw.c`, or `wcd939x-sdw.c`. No
+  `wcd9378` / `WCD9378` driver in the tree. `SDW_MAX_DEVICES` is 11.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `VERSION = 7`,
+  `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git rev-parse
+  HEAD:drivers/soundwire/qcom.c` → `55678a30cd4a1…`, matching the patch
+  index. `git apply --check` on the mbox printed `Checking patch
+  drivers/soundwire/qcom.c` and exited 0.
+- [Phase 7] Subsystem path `drivers/soundwire/qcom.c`; recent log
+  includes paging, v3.1, and port fixes.
+- [Phase 8] Failure mode taken from the commit and matched to the two-
+  write MBQ sequence. Attach invalidation is in the enumerate path used
+  by the slave-status IRQ (`qcom.c:745-754`) and by the reset resume
+  path that waits on `enumeration`.
+- UNVERIFIED: MIPI SDCA PDF text for §§12.2.5 and 12.2.8.2.1 was not
+  fetched. The kernel sequence that inserts page writes between the MBQ
+  bytes was verified in-tree.
 
 **YES**
 
- sound/usb/endpoint.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/soundwire/qcom.c | 38 ++++++++++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
-index 2b2da0d6e674b..02f0049cacf32 100644
---- a/sound/usb/endpoint.c
-+++ b/sound/usb/endpoint.c
-@@ -1645,9 +1645,9 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep)
- 			err = -ENODEV;
- 		if (err < 0) {
- 			if (!atomic_read(&ep->chip->shutdown))
--				usb_audio_err(ep->chip,
--					      "cannot submit urb %d, error %d: %s\n",
--					      i, err, usb_error_string(err));
-+				usb_audio_err_ratelimited(ep->chip,
-+							  "cannot submit urb %d, error %d: %s\n",
-+							  i, err, usb_error_string(err));
- 			goto __error;
- 		}
- 		set_bit(i, &ep->active_mask);
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index c5e48e8a84429..3ee64a7496364 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -221,6 +221,9 @@ struct qcom_swrm_ctrl {
+ 	u32 slave_status;
+ 	u32 wr_fifo_depth;
+ 	bool clock_stop_not_supported;
++	/* Per-Slave SCP_ADDRPAGE1/2 shadow; -1 = unknown. */
++	s16 page1_cache[SDW_MAX_DEVICES + 1];
++	s16 page2_cache[SDW_MAX_DEVICES + 1];
+ };
+ 
+ struct qcom_swrm_data {
+@@ -630,6 +633,10 @@ static void qcom_swrm_set_slave_dev_num(struct sdw_bus *bus,
+ 		mutex_lock(&bus->bus_lock);
+ 		set_bit(devnum, bus->assigned);
+ 		mutex_unlock(&bus->bus_lock);
++
++		/* Re-attach resets SCP_ADDRPAGE1/2 to defaults; invalidate. */
++		ctrl->page1_cache[devnum] = -1;
++		ctrl->page2_cache[devnum] = -1;
+ 	}
+ }
+ 
+@@ -976,17 +983,25 @@ static enum sdw_command_response qcom_swrm_xfer_msg(struct sdw_bus *bus,
+ 	int ret, i, len;
+ 
+ 	if (msg->page) {
+-		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
+-						msg->dev_num,
+-						SDW_SCP_ADDRPAGE1);
+-		if (ret)
+-			return ret;
++		if (ctrl->page1_cache[msg->dev_num] != msg->addr_page1) {
++			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
++							msg->dev_num,
++							SDW_SCP_ADDRPAGE1);
++			if (ret)
++				return ret;
+ 
+-		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
+-						msg->dev_num,
+-						SDW_SCP_ADDRPAGE2);
+-		if (ret)
+-			return ret;
++			ctrl->page1_cache[msg->dev_num] = msg->addr_page1;
++		}
++
++		if (ctrl->page2_cache[msg->dev_num] != msg->addr_page2) {
++			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
++							msg->dev_num,
++							SDW_SCP_ADDRPAGE2);
++			if (ret)
++				return ret;
++
++			ctrl->page2_cache[msg->dev_num] = msg->addr_page2;
++		}
+ 	}
+ 
+ 	if (msg->flags == SDW_MSG_FLAG_READ) {
+@@ -1561,6 +1576,9 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+ 	if (!ctrl)
+ 		return -ENOMEM;
+ 
++	memset(ctrl->page1_cache, 0xff, sizeof(ctrl->page1_cache));
++	memset(ctrl->page2_cache, 0xff, sizeof(ctrl->page2_cache));
++
+ 	data = of_device_get_match_data(dev);
+ 	ctrl->max_reg = data->max_reg;
+ 	ctrl->reg_layout = data->reg_layout;
 -- 
 2.53.0
 
