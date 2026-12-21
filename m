@@ -2,102 +2,105 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01227606CB4F
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8316148070
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Ms48tw+0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J61403gg
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=UjbgSLKA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Itk8/yVQ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id BBF1C60343;
-	Mon, 21 Dec 2026 18:38:59 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BBF1C60343
+	by alsa0.perex.cz (Postfix) with ESMTPS id 570816039B;
+	Mon, 21 Dec 2026 18:39:17 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 570816039B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874749;
-	bh=PJPeMrK4zmUblmoJZX1d6xOLo8pXe7um1V7Jh22GtbA=;
+	s=default; t=1797874767;
+	bh=8rDZaNSqXaRxdNt5zTW41LAVtlkI7SzAZkQm88UGrII=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=Ms48tw+01goM4MR8pExLBn99rmZ/A6RWcIAvuwCScknBbojXAOvWv/aONKW5gG4XY
-	 a1WjfDkBV/i4+U5jSVytL30Amzec+FcXcvLQl9fIA2WVdkt5M8o6YxlZb0fcs/tOxL
-	 qXbXkxstgs4j78VMLaK/C1vYqmdvmzaSZGqPiefA=
+	b=UjbgSLKA7doMY8FEHCcapRM+E/3mWc8s2ZcYMQDgJ1GT0XB91mI380NCeAs5mSy2o
+	 4X7XCzJtEdMdIKuFboX+//b1ooexaYpwPoALGHw8UDLFfw8x3juKxyyhK6nI35KGeY
+	 7IMDEp595su/QHJtYPHrhggs4obGCEzU5DANlmk4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BD31FF898F7; Mon, 21 Dec 2026 18:31:40 +0100 (CET)
+	id AB5C2F89912; Mon, 21 Dec 2026 18:31:49 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 8D2A0F898F7;
-	Mon, 21 Dec 2026 18:31:40 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 7527DF89913;
+	Mon, 21 Dec 2026 18:31:49 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 93F80F806EC; Mon, 21 Dec 2026 18:31:33 +0100 (CET)
+	id 7193AF89728; Mon, 21 Dec 2026 18:31:44 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874292;
-	b=WbDUkfsrlFax4D8vvqxaLWNojqMbKFEYTPxyYPOq47TbFz1MUGEb1LI2OG85nHuSLiJk
-	 OnEXD2pyU4rNrC5axQhmsRxf3rpWaejOsaHZvSq14Dqg2SVFCApVgVd4g0pCcarlOOHnD
-	 g3SdWXpF7Ezmr/dxh9DjPLh7C68e7oMF0+YAwv7vMgqVRFUE5sILjtYfkW/gbOYZ1H98J
-	 tkIWzPtXX9X702aJ1ORPSnIibwltoHyEj2uDgzTkJ4t0D4sKUYyg04krLhvQDHcAuWw1A
-	 kXG7tTaJKF2cDhktDwfVICfUkA+gg60Ijgp+q/NG25bq2aq7+qvj9k6GRKc2O69z5rg==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874302;
+	b=kUmNtis3Zo6z2tkNwyjmy6skjjT/JxNBcrKf1HOpTZfDxVnHwmpqknVODmx5w3fzcWDy
+	 IGle9B/SxgbUK9c7bjgclODdZ484eWdFCazLgLVx6BwmJ0bBexqVzXJaJspEhPcPlVAQp
+	 qkjnBQExQ4RvGmjjA+qGHZ+Ow93KvEu4nn0uiYd5c/iCH9xlcjHW7M6b78k1yBzd/UM9K
+	 3VDuLm6SSulF+9df66LBZIwhk66ek2p0hCTYOrxshI1p+4JpQrKhdH7JUeGeUqHmbqBqq
+	 Vw8OBlKoiOKVDQDKcQwl71yB/IZkDd5pyit1l+LYvOHE4vKLY24QOdNsooYjPsXxqGg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874292;
+	c=relaxed/simple; t=1797874302;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=PJPeMrK4zmUblmoJZX1d6xOLo8pXe7um1V7Jh22GtbA=;
-	b=G8LGWteyXpEE2At/Gi+1EeUQJeGm3xEh5kRoaxNVLO1imQZCrOXWdQZRBjEPG8A7iEta
-	 2vliU+WcbominEC7h9E+94ZdhqlDDRDCOSLzj9Znx7fsrF5lVo55u6qXjkefykUf8LlW9
-	 u2hQH0c2OU9bLnwQd7vZpDXMI/Y942mk/6TlCEkx4bIa8ohx521cHsSMpqNTtkUrE94Hg
-	 eycYaN/lKrGNRj7Y7UCrHyPpGncNW0YwrdWvpYPgOHvotkzGlqVvr/jLoffmmU/4U8MW/
-	 NKnuBtQSwK2k5r8ui0Yx7JfVh0ygZY8JqhakfA1TYl4xuRsXXScm/LkdPZ2Q43g9RMA==
+	bh=8rDZaNSqXaRxdNt5zTW41LAVtlkI7SzAZkQm88UGrII=;
+	b=WpKcU/Bv0chbQmwkU98CQcdk9gso13JLpRZnkaSCPULNr1VsMI9mA1brfh9pcxBAgsSu
+	 lnc+YLoD75ecoSOC5hi0PSMxxhKCAGO/9hY68xlLhRbSiiT4geDCVKDPCBzOw470eChox
+	 rSXfE8Tdw89geQQN3xLpwzP2GuPSItecOTSPf2D698nzuJ1OULnFmPA9aKo78oY6yk200
+	 xAtmEhybfYrEBAbThO0Cf0o093iSRvolsWek/+VVbu2yj5R83XbwPekc7k17+JgK0sS8T
+	 3lf6fVM0iiarwFYsZRGYeczM0RWH04sxTDoNgs0Q/oKNKekxJRUTeyHOAzIjs03TBnA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=J61403gg;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b="Itk8/yVQ";
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id D0BC7F806E7
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D0BC7F806E7
+	by alsa1.perex.cz (Postfix) with ESMTPS id A4A52F80805
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A4A52F80805
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=J61403gg
+ header.s=k20260515 header.b=Itk8/yVQ
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A42D04177F;
-	Mon, 21 Dec 2026 17:31:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 906E91F000D9;
-	Mon, 21 Dec 2026 17:31:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A642262224;
+	Mon, 21 Dec 2026 17:31:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0061F00AE8;
+	Mon, 21 Dec 2026 17:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874289;
-	bh=q1W3zaFihKT1TQ+21JDS0XVikfl6gexrKJuMOayH14s=;
+	s=k20260515; t=1797874300;
+	bh=nyFW/LIDMOzkLqe6kem33KMs4jyj6YygMAaUZlH/nk0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J61403ggXQBFUYfzte0ZeWt+ldjne6W/Kci2Ea2WlqXBVRuivc4KdaXt9/e1UE1ye
-	 E3jII3pliMA3Fjf29rHbfAacEC6NolKOOr1ET3h5L7IWx+zIW5J+EyoZDeUvDpsgef
-	 ZXootdz/D4wfgXIdl8pajTr4hFBsccNgD8YO1LuAsNN/710f5R8t0kkccYafnafzbk
-	 tjWrWYyRh95XZcNo1dokMQAyLX/pTia34/u6V+REJIeGanUuGOrJxXliZDK6+6rQwM
-	 ZhIf8piE7QebAmFGsVwvuvYhctG7YXHqqZo/jK80TC4Rsmw4h1RXnnJHRP/mr8LJeS
-	 nDUcFj41LdURg==
+	b=Itk8/yVQgg7AKJq/V0PT1RcncbpCzGW7jLIK3VLotOMtF/2ZC15VYX5lXU0/7pgY7
+	 /rRO7N99vOQeu7jMH7rnhatwrbiURO4079XFKc5SGQpLQeuj+dNdnabFcMXuTzqMma
+	 pq0lp9vFFp9AagYJOaE8nRcQkSvGgLwOl63Y6z3sZPryVpG7TY6ks+bKJfiNxJuGHR
+	 kfPpi6o842WoO6NE4aIck6iRGGH4JNZJ4Ft11dsMDo6A6tsJJuGLBCiOp3Vjoq2rcn
+	 t0UES/YqBibX+kFAcpQwI30Htpkn9bCeoyWBT37oJ5E4yqHZQ7pGDn6ET8pMIPO0Xk
+	 /3ZSmWutDmEVQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: James Barnette <calmasacow@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Niranjan H Y <niranjan.hy@ti.com>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add generic implicit
- feedback quirk for Elgato XLR Dock
-Date: Mon, 21 Dec 2026 11:58:17 -0500
-Message-ID: <20261221171316.1184659-582-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: amd: acp-legacy-mach: skip dai link
+ for amp reference stream
+Date: Mon, 21 Dec 2026 11:58:23 -0500
+Message-ID: <20261221171316.1184659-588-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +111,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 6FTBFKPWHJNKUFNQVEP3WG5N4R2XGSG2
-X-Message-ID-Hash: 6FTBFKPWHJNKUFNQVEP3WG5N4R2XGSG2
+Message-ID-Hash: UYBIZ6MSUAMFIFNW4QR4EBK3YYYJKDSW
+X-Message-ID-Hash: UYBIZ6MSUAMFIFNW4QR4EBK3YYYJKDSW
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +124,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6FTBFKPWHJNKUFNQVEP3WG5N4R2XGSG2/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/UYBIZ6MSUAMFIFNW4QR4EBK3YYYJKDSW/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,318 +132,382 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: James Barnette <calmasacow@gmail.com>
+From: Niranjan H Y <niranjan.hy@ti.com>
 
-[ Upstream commit 84ea739fa99f55d774817c885fc9deb69355d5c6 ]
+[ Upstream commit 9867312e9fd2a29f69c9b425e10a7be555b773d3 ]
 
-The Elgato XLR Dock (0fd9:00a6) returns digital silence from its
-microphone when the playback stream is started before the capture
-stream. Starting capture first works.
+  Amps can provide reference stream to hosts DSP which
+can be used for input audio proocessing. But legacy AMD soc
+doesn't support such a feature. So skip adding the dai link
+for the same.
 
-Enforcing the generic implicit feedback mode
-(quirk_flags=0fd9:00a6:0x20000) fixes it: with the flag set, capture
-returned valid data in both start orders, while without it every
-playback-first trial captured 0 nonzero samples.
-
-Add a quirk entry for the device.
-
-Suggested-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: James Barnette <calmasacow@gmail.com>
-Link: https://patch.msgid.link/20261123081549.2237366-1-calmasacow@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Niranjan H Y <niranjan.hy@ti.com>
+Suggested-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Link: https://patch.msgid.link/20261006042315.1038-1-niranjan.hy@ti.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `84ea739fa99f` to the checked-out Linux v7.3.6 tree.**
-The Elgato XLR Dock can deliver a recording of the expected length
-containing nothing but zeros when playback starts first. The reporter
-tested both stream orders on the physical dock and found that the
-existing implicit-feedback flag restored microphone audio. The candidate
-enables that flag for one USB ID. It applies cleanly to v7.3.6, and the
-patched `quirks.o` compiles. [Hardware test
-results](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgNZGrAF
-k=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/)
+**Backport `9867312e9fd2a` to the checked-out Linux v7.3.6 tree.** Its
+AMD legacy SoundWire driver creates an ALSA capture device for amplifier
+feedback that the no-DSP machine driver does not support. On the ASUS
+ProArt PX13, whose machine entry is present in this checkout, PipeWire
+probing that device repeatedly produces `-EINVAL` during stream
+preparation. The patch removes the unusable capture device while
+retaining speaker playback and microphone capture. It applies cleanly
+and the patched driver object builds. [PX13 hardware
+measurements](https://github.com/Salamandsome/ASUS-ProArt-PX13-Audio-
+Fix/blob/main/docs/analysis.md#boot-time-bus-corruption) · [Local PX13
+topology](/home/sasha/linux-cve/sound/soc/amd/acp/amd-acp70-acpi-
+match.c:658)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Add`. The stated
-intent is to enable generic implicit feedback for the Elgato XLR Dock. |
-| 1.2 Tags | `Suggested-by: Takashi Iwai <tiwai@suse.de>` · `Signed-off-
-by: James Barnette <calmasacow@gmail.com>` · `Link:` [original submissio
-n](https://patch.msgid.link/20261123081549.2237366-1-
-calmasacow@gmail.com) · `Signed-off-by: Takashi Iwai <tiwai@suse.de>`.
-These are all the trailers. |
-| 1.3 Body | Playback followed by capture produces digital silence.
-Capture followed by playback works. Forcing the flag produced valid
-capture in both orders. The body gives no affected-version range and
-makes no claim about an internal firmware defect. |
-| 1.4 Hidden fix | The subject describes a table addition. The body
-identifies the user-visible bug it corrects: a microphone that stops
-delivering audio during normal duplex use. |
+| 1.1 | **Record:** Subsystem `ASoC: amd: acp-legacy-mach`. Action
+`skip`. The stated intent is to omit the DAI link for amplifier
+reference capture on the AMD legacy audio stack. |
+| 1.2 | **Record:** `Signed-off-by` Niranjan H Y `<niranjan.hy@ti.com>`.
+`Suggested-by` Vijendar Mukunda `<Vijendar.Mukunda@amd.com>`. `Reviewed-
+by` Bard Liao `<yung-chuan.liao@linux.intel.com>` and Vijendar Mukunda
+`<Vijendar.Mukunda@amd.com>`. `Signed-off-by` Mark Brown
+`<broonie@kernel.org>`. The sole `Link` identifies the [original submiss
+ion](https://patch.msgid.link/20261006042315.1038-1-niranjan.hy@ti.com).
+No `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+trailer appears. |
+| 1.3 | **Record:** The author explains that an amplifier can send a
+reference stream to a host DSP for input processing. The legacy stack
+has no such consumer. The message gives no affected release, error log,
+reproduction steps, or board name. |
+| 1.4 | **Record:** This is a hardware-capability correction under a
+neutral subject. The diff changes which capture devices ALSA can expose.
+The runtime symptom is documented independently in Phase 4. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | One file, `sound/usb/quirks.c`, **+2/−0**. One hunk
-adds one initializer to `quirk_flags_table[]`. No function body changes.
-|
-| 2.2 Before and after | At probe, the built-in table previously
-supplied no flag for `0fd9:00a6`. The new `DEVICE_FLG` entry makes the
-existing lookup set `QUIRK_FLAG_GENERIC_IMPLICIT_FB` for that exact
-vendor/product pair. |
-| 2.3 Mechanism | Hardware-specific feedback selection. On the tested
-dock, the active playback feedback source changed from explicit endpoint
-`0x81` to capture endpoint `0x82`. Clearing the override and rebinding
-restored `0x81`. [Reporter’s endpoint
-observations](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgN
-ZGrAFk=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/) |
-| 2.4 Quality | The initializer sets the same bit tested on hardware.
-Its nonzero product ID makes it an exact match. Regression exposure is
-confined to that ID, including operating modes the reporter did not
-test. [Local table lookup](/home/sasha/linux-
-cve/sound/usb/quirks.c:2739) |
+| 2.1 | **Record:** One file, `sound/soc/amd/acp/acp-sdw-legacy-mach.c`,
+**32 insertions, 0 deletions**. Two functions change. Both hunks concern
+card construction during probe. |
+| 2.2 | **Record:** In `create_sdw_dailink()`, the old loop populated a
+codec entry for every endpoint advertising the requested direction. The
+new loop skips AMP endpoints for capture. In
+`soc_card_dai_links_create()`, the old code used the shared parser’s
+counts directly. The new code subtracts each capture-capable amp from
+its group’s capture count and subtracts one card link only when the last
+capture endpoint in that group is removed. |
+| 2.3 | **Record:** The bug is a topology mismatch. The shared codec
+table describes what a codec can do, while the legacy machine driver
+must describe what the platform can use. The existing zero-count check
+skips construction of an amp-only capture link once the count is
+corrected. |
+| 2.4 | **Record:** The two hunks belong together. Allocation, codec-map
+population, and `card->num_links` must agree. The filter leaves playback
+counts intact. One limit is that link identity and CPU count still come
+from the first endpoint and original link mask. I verified the PX13 uses
+a separate amplifier group. The counting test did not validate routing
+for arbitrary mixed groups. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 Blame | Blame on local `HEAD` and the candidate’s parent
-attributes the neighboring Hauppauge and SteelSeries rows to
-`ce47d47e5cc8` and `b98b69c38512`. Neither establishes when the dock
-first needed the missing entry. The enabling flag came from
-`0f1f7a666139`, first present in the v5.19 development cycle and an
-ancestor of local `HEAD`. The first affected kernel is unknown. |
-| 3.2 Fixes target | The commit has no `Fixes:` trailer. The original
-reporter also could not identify a regression. [Original bug
-report](https://lore.kernel.org/linux-
-sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
-ByMudzZ_6E0wQ@mail.gmail.com/) |
-| 3.3 File history | Recent local changes include a Behringer boot-quirk
-correction (`e1fc6021ada9`) and a PreSonus sample-rate quirk
-(`b732d57875d8`). The candidate is a standalone entry. |
-| 3.4 Author | The path-limited author search found this candidate as
-James Barnette’s only `sound/usb` commit through the candidate revision.
-He supplied the hardware tests. Takashi Iwai, who suggested the flag and
-signed the commit, is listed as a sound maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | The macro, flag, table lookup and feedback
-implementation all exist locally. `sound/usb/implicit.c` is identical
-between v7.3.6 and the candidate’s parent. No prerequisite backport was
-identified. |
+| 3.1 | **Record:** `git blame` traces the direction-only filter, per-
+stream codec count, and use of the parser’s link total to
+`2981d9b0789c`, which introduced the legacy driver. Ancestry places it
+after v6.12 and in v6.13-rc1. Its source already had a legacy RT1316
+machine match and a capture-capable RT1316 amplifier descriptor. |
+| 3.2 | **Record:** There is no `Fixes` target. I inspected the
+introduction identified by blame and verified it is an ancestor of local
+`HEAD`. |
+| 3.3 | **Record:** Recent file history includes `d49ecdf327cc` bounding
+DAI iteration, `a1332be2a070` updating the parser call, and
+`27098aaf28b9` correcting link-ID arithmetic. Those changes are present
+locally. The candidate was submitted as one patch. |
+| 3.4 | **Record:** Niranjan H Y has prior TI SoundWire amplifier work,
+including `96384a34dd15` and `5965df0670d9` for TAS2783 devices.
+Vijendar Mukunda is the listed AMD ASoC maintainer and authored the
+original legacy driver. |
+| 3.5 | **Record:** No prerequisite was identified. The local driver
+already has the endpoint lists, per-direction counts, AMP type, and
+zero-count handling the patch uses. The entire file matches the
+candidate parent byte for byte. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and hardware reports
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID and
-found v1 and v2. Iwai requested a resend because the mailer damaged v1’s
-whitespace. V2 corrected the formatting, and Iwai accepted it. Neither
-review reply raised a technical objection or requested stable inclusion.
-[V1 review](https://lore.kernel.org/linux-sound/877bi56zxa.wl-
-tiwai@suse.de/) · [V2 review](https://lore.kernel.org/linux-
-sound/87zeuzdiro.wl-tiwai@suse.de/) |
-| 4.2 Recipients | `b4 dig -w` identified `linux-sound`, Takashi Iwai
-and Jaroslav Kysela. Both maintainers are listed in `MAINTAINERS`. Iwai
-replied. There is no formal `Reviewed-by:` or independent `Tested-by:`
-trailer. |
-| 4.3 Bug report | One dock owner reported repeated desktop microphone
-failures and reproduced them with direct ALSA access. On
-`7.2.5-3-omarchy`, playback-first failed 4/4 times and capture-first
-worked 4/4. In the controlled 48 kHz retest on `7.2.15-1-omarchy`,
-baseline playback-first returned **0/96,000 nonzero samples twice**.
-With the flag it returned **95,993 and 95,990**. Capture-first also
-worked in both flagged trials. [Initial
-report](https://lore.kernel.org/linux-
-sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
-ByMudzZ_6E0wQ@mail.gmail.com/) · [Controlled
-retest](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgNZGrAFk
-=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/) |
-| 4.4 Related patches | V1 and v2 are revisions of one patch. A later
-submission applies the same flag to the Elgato Wave:3, a different
-product (`0fd9:0070`). The dock entry has no dependency on it. [Wave:3
-submission](https://lore.kernel.org/linux-sound/20261124-b4-implicit-
-fb-v1-1-99c0526a01f0@dennis.gg/) |
-| 4.5 Stable discussion | The stable archive returned “No results found”
-for `"XLR Dock" OR "0fd9:00a6"`. No stable-specific nomination or
-objection was found in the messages examined. |
+| 4.1 | **Record:** `b4 dig` matched the exact patch ID. `-a` found a
+single v1. The saved thread contains the submission and Mark Brown’s
+upstream acceptance reply. Neither message records an objection, a
+requested revision, or a stable nomination. [Submission](https://patch.m
+sgid.link/20261006042315.1038-1-niranjan.hy@ti.com) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/10/07/437) |
+| 4.2 | **Record:** `b4 dig -w` confirmed that the recipients included
+`linux-sound`, `linux-kernel`, Vijendar Mukunda, Bard Liao, Mark Brown,
+and Liam Girdwood. The two named reviewers cover AMD ASoC and SoundWire
+respectively. [Original recipients](https://lists.openwall.net/linux-
+kernel/2026/10/06/211) |
+| 4.3 | **Record:** A PX13 owner recorded repeated `SDW1-PIN4-CAPTURE-
+SmartAmp` preparation failures when PipeWire started. Separately,
+Matthew Schwartz reported a failing TAS2783 capture PCM on an ASUS
+RC74XA and identified this exact commit as the reason the unusable PCM
+disappeared in subsequent testing. The RC74XA test included separate
+board-enablement patches. The reports establish two hardware examples.
+The total number of affected users is unknown. [PX13
+measurements](https://github.com/Salamandsome/ASUS-ProArt-PX13-Audio-
+Fix/blob/main/docs/analysis.md#boot-time-bus-corruption) · [RC74XA
+failure report](https://lists.openwall.net/linux-kernel/2026/11/03/3662)
+· [Follow-up test report](https://patchew.org/linux/20261104225803.15748
+49-1-matthew.schwartz@linux.dev/) |
+| 4.4 | **Record:** The candidate is standalone. The later RC74XA series
+dropped its broader SoundWire port-filtering proposal once its author
+confirmed that this commit already addressed the legacy capture failure.
+The local PX13 machine entry exists independently of that series.
+[Series history](https://patchew.org/linux/20261104225803.1574849-1-
+matthew.schwartz@linux.dev/) |
+| 4.5 | **Record:** Stable-list archive searches for the subject phrase
+and the AMD SmartAmp capture symptom returned no matches. A control
+query against the same archive returned the Linux 7.3.6 release
+messages. I found no stable-specific objection or nomination in those
+searches. |
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 Changed functions | None. The changed object is the static quirk
-table. |
-| 5.2 Callers | During USB probe, `usb_audio_probe()` calls
-`snd_usb_audio_create()`. Card creation calls
-`snd_usb_init_quirk_flags()`, which consults
-`snd_usb_init_quirk_flags_table()` on the default configuration path.
-[Card initialization](/home/sasha/linux-cve/sound/usb/card.c:710) |
-| 5.3 Callees | Stream parsing calls
-`snd_usb_audioformat_set_sync_ep()`, which checks the implicit-feedback
-quirk before ordinary explicit-feedback handling. For asynchronous
-playback, the generic helper checks neighboring interfaces for an
-asynchronous isochronous IN endpoint and records the matching endpoint
-in the playback format. [Sync selection](/home/sasha/linux-
-cve/sound/usb/pcm.c:330) · [Endpoint checks](/home/sasha/linux-
-cve/sound/usb/implicit.c:237) |
-| 5.4 Reachability | ALSA PCM hardware-parameter setup finds the
-matching capture format, opens the synchronization endpoint and
-associates it with playback. PCM preparation or trigger starts the
-endpoints. A user with access to the PCM device can encounter the
-failure through ordinary playback and recording, as the reporter
-demonstrated with `aplay` and `arecord`. [PCM setup](/home/sasha/linux-
-cve/sound/usb/pcm.c:506) · [Endpoint startup](/home/sasha/linux-
-cve/sound/usb/pcm.c:283) |
-| 5.5 Similar uses | Local entries for the Yamaha THR5, Steinberg UR22
-and M-Audio Fast Track C400 already use this flag on its own. [Existing
-entries](/home/sasha/linux-cve/sound/usb/quirks.c:2296) |
+| 5.1 | **Record:** The modified functions are
+`soc_card_dai_links_create()` and `create_sdw_dailink()`. Both are
+static to the legacy machine driver. |
+| 5.2 | **Record:** `mc_probe()` calls `soc_card_dai_links_create()`.
+That function calls `create_sdw_dailinks()`, which calls
+`create_sdw_dailink()` for each initialized group. The affected code
+runs at platform-device probe. [Probe call site](/home/sasha/linux-
+cve/sound/soc/amd/acp/acp-sdw-legacy-mach.c:547) |
+| 5.3 | **Record:** The outer function calls the shared endpoint counter
+and parser, allocates the links, and invokes the SoundWire and optional
+DMIC builders. The inner function resolves the CPU pin, builds codec and
+channel maps, and calls `asoc_sdw_init_dai_link()` with `no_pcm = 0`.
+The shared parser increments the link total once per newly populated
+group direction. [Parser accounting](/home/sasha/linux-
+cve/sound/soc/sdw_utils/soc_sdw_utils.c:2174) · [Legacy link
+initialization](/home/sasha/linux-cve/sound/soc/amd/acp/acp-sdw-legacy-
+mach.c:290) |
+| 5.4 | **Record:** After card registration, ASoC creates an ordinary
+ALSA PCM for this link. A process with access to the capture device can
+reach the SoundWire prepare operation through ALSA. The local SoundWire
+code returns `-EINVAL` when the requested data port lacks properties,
+consistent with the reported failure. [PCM creation](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:3023) · [Port-property check](/home/sasha/linux-
+cve/drivers/soundwire/stream.c:150) |
+| 5.5 | **Record:** The AMD SOF sibling also consumes shared direction
+metadata. Keeping the filter in the legacy driver preserves that
+distinction. The local table contains both capture-capable amps such as
+TAS2783 and RT1316 and playback-only amps such as RT1320. [Shared
+TAS2783 descriptor](/home/sasha/linux-
+cve/sound/soc/sdw_utils/soc_sdw_utils.c:237) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 Target and affected code | `git describe HEAD` returned
-**`v7.3.6`**, commit `1a0388846138`. The Makefile agrees. The driver and
-feedback path are present. The local USB-audio sources contain an entry
-for Hauppauge `0fd9:0008` and none for the dock’s `0fd9:00a6`. [Local
-insertion point](/home/sasha/linux-cve/sound/usb/quirks.c:2410) |
-| 6.2 Application and build | `git apply --check --verbose` succeeded at
-line 2409 with a 275-line offset. No edit was needed. The patched
-`quirks.o` compiled against the prepared v7.3.6 tree. The checkout’s
-`.config` disables `CONFIG_SND_USB_AUDIO`, so the isolated object build
-explicitly selected it as a module. |
-| 6.3 Equivalent fixes | The local ID search, path-limited history
-search and feedback code inspection found no equivalent built-in dock
-fix. The existing manual override is how the reporter tested the change.
-|
+| 6.1 | **Record:** `git describe HEAD` returned **`v7.3.6`**, at
+`1a0388846138`. The direction-only filter is present. Local commit
+`399b6fd37a10` supplies the PX13 topology with two TAS2783 speaker
+endpoints and separate RT721 jack and DMIC endpoints. |
+| 6.2 | **Record:** **Clean apply.** Both the local file and the
+candidate parent resolve to blob
+`1a05d4288a46e9f0ff2640858ec0ffa3b5022059`. `git apply --check
+--verbose` passed, and the patched translation unit compiled against the
+checkout’s prepared headers. |
+| 6.3 | **Record:** The local file history and current source show no
+equivalent legacy AMP capture exclusion. The local TAS2783 machine and
+Kconfig changes provide hardware support but still feed the same
+bidirectional descriptor to the builder. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects ALSA USB-
-audio operation for one hardware ID. |
-| 7.2 Activity | The latest 20 local `sound/usb` commits include device
-quirks, mixer fixes and stream-locking fixes. The subsystem is actively
-maintained. |
+| 7.1 | **Record:** **PERIPHERAL** by scope. This is the AMD ACP legacy
+SoundWire machine driver. Kconfig explicitly identifies it as the no-DSP
+path and requires x86, PCI, ACPI, EFI, and SoundWire. [Driver
+Kconfig](/home/sasha/linux-cve/sound/soc/amd/acp/Kconfig:168) |
+| 7.2 | **Record:** The local ACP subsystem is active. Its latest 20
+path-limited commits include TAS2783 configuration fixes, machine-table
+additions, and SoundWire link validation. Blame establishes that the
+affected enumeration policy predates that activity. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 8.1 Population | Users of `0fd9:00a6` on kernels built with
-`CONFIG_SND_USB_AUDIO=y` or `m`. [Driver
-configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13) |
-| 8.2 Trigger | Playback is running when microphone capture starts. The
-reporter observed this during desktop use and reproduced it with direct
-PCM access. Triggering the audio failure requires access to the sound
-device. |
-| 8.3 Severity | **HIGH for affected users.** Recording appears to
-proceed, yet an entire capture can contain only zeros. The reporter
-observed completed USB capture transfers carrying silence. [USB and
-sample measurements](https://lore.kernel.org/linux-
-sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
-ByMudzZ_6E0wQ@mail.gmail.com/) |
-| 8.4 Trade-off | **High benefit for dock users, low backport risk.**
-The controlled test restored a primary device function in the failing
-order and preserved capture-first operation. The two-line change uses
-the existing driver mechanism and matches one product. |
+| 8.1 | **Record:** Affected users have a legacy AMD SoundWire card
+whose amplifier descriptor advertises capture. The PX13 is a verified
+local-tree example. |
+| 8.2 | **Record:** Matching hardware triggers link construction at
+probe. An ordinary audio session with PCM-device access can then
+exercise the bad link. On the documented PX13, this happened repeatedly
+at PipeWire startup. [Observed
+trigger](https://github.com/Salamandsome/ASUS-ProArt-PX13-Audio-
+Fix/blob/main/docs/analysis.md#boot-time-bus-corruption) |
+| 8.3 | **Record:** **MEDIUM.** Userspace sees an unusable capture
+device, and probing it produces recurring SoundWire transport and
+preparation errors. The PX13 report also records intermittent loss of
+one speaker. Whether this patch alone remedies that additional symptom
+is unverified and does not determine the verdict. |
+| 8.4 | **Record:** **Favorable benefit-to-risk ratio.** The benefit is
+removal of a demonstrated, repeatedly failing PCM from a supported
+machine. Regression risk is low and localized to legacy AMP capture. The
+compatibility consideration is that the rule applies to every AMP-typed
+capture endpoint on this driver, so that PCM disappears wherever it was
+previously enumerated. |
 
-### Phase 9 — Decision
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The evidence for backporting is the measured failure and
-recovery, the endpoint change observed on hardware, the exact device
-match, and the clean local application and compile. The remaining
-uncertainty is hardware coverage. The published dock tests used 48 kHz
-on distribution kernels. Dock behavior at 96 kHz, the first affected
-release and a physical run on this exact checkout remain unverified.
+**9.1 Record:** Evidence for backporting includes a hardware failure on
+a topology in this checkout, independent confirmation of the candidate’s
+effect, specialist review, exact source compatibility, and successful
+build and accounting checks. The main limitations are the class-wide AMP
+filter and the lack of a hardware run of this exact v7.3.6 build. The
+prevalence of the issue and the effect on intermittent speaker loss
+remain unverified.
 
 **9.2 Record:**
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — the entry sets bit 17, the
-exact bit verified on the physical dock. |
-| Fixes a real user-visible bug | **PASS** — the reporter reproduced
-silent recordings during ordinary duplex use. |
-| Important issue | **PASS** — complete loss of microphone audio on
-affected starts. Hardware quirks are explicitly covered by the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15). |
-| Small and contained | **PASS** — two added lines in one device table.
-|
-| No new feature or API | **PASS** — selects existing driver behavior
-for one USB ID. |
-| Applies to the local tree | **PASS** — clean apply check and
-successful patched-object compilation. |
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The count and population
+predicates agree. An isolated test of the extracted code passed 10,368
+grouped-endpoint cases. The driver object compiled, and the independent
+hardware report identifies the effect of this commit. |
+| Fixes a real user bug | **PASS** | The PX13 exposes the unusable
+capture PCM and records errors when the audio session probes it. |
+| Important issue | **PASS** | A repeatable hardware malfunction during
+normal audio-session startup qualifies under the local stable rules.
+Severity is medium. |
+| Small and contained | **PASS** | 32 added lines in two functions in
+one machine driver. |
+| No new feature or API | **PASS** | The change corrects the set of
+enumerated PCMs. It adds no interface. |
+| Applies to the local tree | **PASS** | Identical preimage, successful
+dry-run application, and successful object build. |
 
-**9.3 Record:** The hardware-workaround exception applies. The driver
-already supports the dock, and the entry corrects its duplex behavior.
+**9.3 Record:** The applicable exception is a hardware-specific
+workaround in an existing driver. The demonstrated runtime failure also
+satisfies the local real-bug criterion. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:11)
 
 **9.4 Record:** Backport the candidate unchanged to the checked-out
 v7.3.6 tree.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Resolved the exact subject in upstream history. `git show`
-confirmed the author, committer, message and four trailers. |
-| 2 | `git show --stat --numstat` and the full diff confirmed one hunk,
-one exact-ID initializer and +2/−0. Read the `DEVICE_FLG` definition and
-table matching code. |
-| 3 | Blamed the insertion site on both trees and the flag consumer
-locally. Inspected the flag-introduction commit. Ancestry checks placed
-it in local `HEAD` and v5.19-rc1, after v5.18. Examined path-limited
-file, function and author histories, plus `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read both submission
-threads, the original report, the hardware retest, Iwai’s replies and
-the separate Wave:3 submission. Direct web access failed. B4 retrieved
-the messages and the stable archive’s explicit no-results response. |
-| 5 | Semcode was unavailable. Searched local definitions and call sites
-and read USB probe, stream parsing, feedback selection, PCM operations,
-endpoint startup and sibling quirk entries. Confirmed bit 17 is
-`0x20000`. |
-| 6 | Verified `HEAD`, the Makefile version, absence of the dock ID and
-identical `implicit.c` contents. Dry-applied the upstream diff, then
-applied it to a temporary copy of the local driver. A fresh out-of-tree
-configuration was declined because the checkout was already prepared.
-Used its existing v7.3.6 build headers to compile the temporary patched
-object and verified the resulting ELF object. |
-| 7 | Read the sound maintainer entry, USB-audio Kconfig and Makefile,
-and the latest 20 path-limited subsystem commits. |
-| 8 | Cross-checked the sample counts, endpoint addresses and tested
-rate against the reporter’s messages. Local USB enumeration found no
-`0fd9:00a6`, so local verification covers compilation and code paths
-only. |
-| 9 | Checked the six requested criteria against the local stable rules,
-hardware evidence and applicability results. The verdict does not depend
-on an inferred firmware cause, untested sample rate or assumed first
-affected release. |
+- **Phase 1:** Read the supplied message and matched it to `git show`
+  for `9867312e9fd2a`. Compared its subject, body, authorship, and
+  complete trailers with the original submission.
+- **Phase 2:** Compared both Git blobs, inspected both hunks and their
+  enclosing functions, and ran `git show --check`. Confirmed `+32/-0`,
+  the zero-count guard, codec-map population, first-endpoint selection,
+  CPU mask use, and final count checks.
+- **Phase 3:** Ran range-limited blame, path-limited file and author
+  logs, targeted subject searches, `git show` on the driver
+  introduction, and `git merge-base --is-ancestor` against the release
+  boundaries and `HEAD`. Checked the original RT1316 descriptor and
+  machine match, the PX13 introduction, and the relevant `MAINTAINERS`
+  entries.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both messages
+  in the saved thread, the later hardware-test correspondence, and the
+  PX13 measurements. Direct lore HTML requests failed, so I verified the
+  messages through `b4`, the public-inbox query interface, and archive
+  mirrors. The scoped stable searches had no matches, and the control
+  query succeeded.
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  source reads to trace platform matching, probe, parsing, pin
+  selection, link creation, ALSA PCM registration, and stream
+  preparation. Cross-checked the AMD SoundWire manager, TAS2783 codec,
+  shared codec table, SOF sibling, and missing-port error return.
+- **Phase 6:** Checked `git describe HEAD`, Makefile version fields,
+  file blob IDs, recent local file history, and `git apply --check`.
+  Built `acp-sdw-legacy-mach.o` in a temporary directory and confirmed
+  it references the parser, pin helpers, link initializer, and card
+  registration. The reviewed source file has no working-tree change.
+- **Phase 7:** Read the driver’s Kconfig and Makefile and the latest 20
+  commits under `sound/soc/amd/acp`. These establish the configuration
+  boundary and recent subsystem activity.
+- **Phase 8:** Matched the reported PX13 amplifier and jack layout to
+  the local ACPI and codec tables. Checked the PCM preparation path
+  against the hardware logs. Verified that this host’s enumerated sound
+  cards do not include the target legacy SoundWire card.
+- **Phase 9:** Read `Documentation/process/stable-kernel-rules.rst`.
+  Exercised the candidate’s extracted recount loop and endpoint-
+  selection predicates across 10,368 synthetic cases covering amp-only,
+  non-amp, and mixed groups. All expected codec counts, populated
+  entries, and link totals matched. This test covers accounting.
+  Hardware execution of the exact local build remains unverified.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/amd/acp/acp-sdw-legacy-mach.c | 32 +++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 5817f44564dd5..6dfa262ab853d 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2594,6 +2594,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_FIXED_RATE),
- 	DEVICE_FLG(0x0fd9, 0x0008, /* Hauppauge HVR-950Q */
- 		   QUIRK_FLAG_SHARE_MEDIA_DEVICE | QUIRK_FLAG_ALIGN_TRANSFER),
-+	DEVICE_FLG(0x0fd9, 0x00a6, /* Elgato XLR Dock */
-+		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
- 	DEVICE_FLG(0x1038, 0x1294, /* SteelSeries Arctis Pro Wireless */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
+diff --git a/sound/soc/amd/acp/acp-sdw-legacy-mach.c b/sound/soc/amd/acp/acp-sdw-legacy-mach.c
+index 1a05d4288a46e..a8b62817b2344 100644
+--- a/sound/soc/amd/acp/acp-sdw-legacy-mach.c
++++ b/sound/soc/amd/acp/acp-sdw-legacy-mach.c
+@@ -265,6 +265,14 @@ static int create_sdw_dailink(struct snd_soc_card *card,
+ 			if (!soc_end->dai_info->direction[stream])
+ 				continue;
+ 
++			/*
++			 * skip adding reference stream for amp type
++			 * as legacy AMD doesn't use the DSP.
++			 */
++			if (soc_end->dai_info->dai_type == SOC_SDW_DAI_TYPE_AMP &&
++			    stream == SNDRV_PCM_STREAM_CAPTURE)
++				continue;
++
+ 			int link_num = ffs(soc_end->link_mask) - 1;
+ 
+ 			cpus->dai_name = devm_kasprintf(dev, GFP_KERNEL,
+@@ -448,6 +456,30 @@ static int soc_card_dai_links_create(struct snd_soc_card *card)
+ 
+ 	sdw_be_num = ret;
+ 
++	/*
++	 * Legacy AMD has no DSP, so AMP reference capture streams are not
++	 * supported. Subtract them from num_devs so create_sdw_dailink()
++	 * uses the correct count directly, and decrement sdw_be_num when
++	 * all capture endpoints on a DAI are AMP type.
++	 */
++	for (int i = 0; i < num_ends; i++) {
++		struct asoc_sdw_dailink *d = &soc_dais[i];
++		struct asoc_sdw_endpoint *e;
++
++		if (!d->initialised)
++			break;
++		if (!d->num_devs[SNDRV_PCM_STREAM_CAPTURE])
++			continue;
++
++		list_for_each_entry(e, &d->endpoints, list) {
++			if (e->dai_info->direction[SNDRV_PCM_STREAM_CAPTURE] &&
++			    e->dai_info->dai_type == SOC_SDW_DAI_TYPE_AMP)
++				d->num_devs[SNDRV_PCM_STREAM_CAPTURE]--;
++		}
++		if (!d->num_devs[SNDRV_PCM_STREAM_CAPTURE])
++			sdw_be_num--;
++	}
++
+ 	/* enable dmic */
+ 	if (soc_sdw_quirk & ASOC_SDW_ACP_DMIC)
+ 		dmic_num = 1;
 -- 
 2.53.0
 
