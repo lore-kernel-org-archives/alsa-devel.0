@@ -2,104 +2,103 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA18A606A692
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:58:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACAE606A692
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=V6bEsf9V;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfh614Ds
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=m1HUC5Nk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfFVB6y+
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id F000360770;
-	Mon, 21 Dec 2026 18:57:58 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz F000360770
+	by alsa0.perex.cz (Postfix) with ESMTPS id DEDCD60750;
+	Mon, 21 Dec 2026 18:58:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz DEDCD60750
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875889;
-	bh=e9YK9OMd69/XCt4CVokqnpeaiDbLUnLA2asR29mpCbE=;
+	s=default; t=1797875905;
+	bh=4Y512YEeo/tLtNq0o7wttKYIOTikKoz98E6lh7IvSuE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=V6bEsf9VYYzHzqL/FBwD+nMYVsyft5IrfujiFgsEUsB8gfPIsDOTIhUrhFmtnsuql
-	 WSvQv0p2MbJ0u3aamC6Y1xyMkMS9N9Lr0SDty4HFYw2YsTqyOIUpEKwNL/b2jC1jux
-	 Pm3OYN5XKVcy4vXHKHuhroI+n3SgbuDc1SyZlT8Q=
+	b=m1HUC5Nkll7JoeKergcfoMdnMxRMy2rq7x9tRPmZr9kIFLOJGO46R77gmSC2YLuqR
+	 8TsOpV/5PTMcnE9ugGsfBe5T61XBQZSsY1Ho0CE114tTeBKta+x0Gbs2/mkP8sW9gs
+	 9H2DEy0BKQP3l/VHYTd5qQiQT9OV976SZKW0vruw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F0ED1F89C3C; Mon, 21 Dec 2026 18:44:14 +0100 (CET)
+	id 791AFF898A3; Mon, 21 Dec 2026 18:44:43 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 5E884F89C3B;
-	Mon, 21 Dec 2026 18:44:14 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id E0D41F899DA;
+	Mon, 21 Dec 2026 18:44:42 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 1F078F89C1F; Mon, 21 Dec 2026 18:44:08 +0100 (CET)
+	id D427CF89884; Mon, 21 Dec 2026 18:44:15 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875045;
-	b=MV7M2xyeGsXiVhzYXfZZCFtasBa0XwzqJn57XtepK/gXVzCmB0LVtRrsQyXNODNzObPl
-	 SZynA8ATmclanEp4aOPjdOstvmHqvPXY77VFSYPDU3hHqd/+hxapLNuIzJkhSsevJA4Cw
-	 8U6dFEaQnicYZmscCQvU+x/sXJdsuk8UlhR2WSror7UtaWpQ08MttcIDcihUgjBcUvjdH
-	 zpmNLxrTL/kmfUip4G+ivyEerDoOQhk0GGIsthbNh/iHeBZWLkRAUov3/OnbOcX0aGiW/
-	 ZohNwtUnkg1P8GpWmJDyvjjrj+j/UXTOSQVUMmNP9HvzAzR0S1XZmb2KMAHY7gJ8QmA==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875051;
+	b=iqm8GzKI3iS7zfk/5JWdacbzajEKnUu8gyL0gEIALxsUOLvjIKBYaipYqXjY2U9v2cSz
+	 u+r4guOn0NSkBt8h0Nw+9qxHUAASF2wcc7ZNRMs7J2vZzvGe9oVjyDKqzoH2IX0BAu1se
+	 aVv3O+bzDk1mImxaQQ/dtPIyiQTpyw9DOJAlT2rBEpQaAKT1XrStYK4hwCg6ECoakqEgF
+	 Wj6dJjVhoSIuayURJq2P6igxCuS6sfJjexvZyMUuUWvEvFiZRQTW37L+rXZ8HyMwIOXpH
+	 +nH0mowIGNg9YzfNa4IthHAvhagXXXwPS9Obcw/9obl/eV9oxmZr53XzeX+GW7HB0gg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875045;
+	c=relaxed/simple; t=1797875051;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=e9YK9OMd69/XCt4CVokqnpeaiDbLUnLA2asR29mpCbE=;
-	b=jEOgLJ6vcXFFKZPEDEYaNQkpricGm0YOzvHtSNjty+nrywuZJT4Ll85r8LG3vDfzsPZI
-	 18hZO0Urr0IDnE+75ToC59MYrZZbI+pcAjPbvDCkM/5wDeOxYLR7H45TkS0MIHrvxzmLh
-	 R5bD91gYkADUXNc1Ix0kPQbGy43yvBA3iTe89lu3Zo5RY/Op6SYmiaL+Vedcn70VRfWbx
-	 9UXQ4K7eF1YEWGyetCQUqb4HjzGp2WBNw9ovA3Etvr4PhLoTtmDrUhpWexrTD4cZSeLUZ
-	 KOGQX0Jumne6wuH2fULYT9REpDM7mdgjr81HDtk+fRxTlEVmrDFwHmdVXA+cxTupdIg==
+	bh=4Y512YEeo/tLtNq0o7wttKYIOTikKoz98E6lh7IvSuE=;
+	b=pHNzwrNcqUeJo1qNQzTJ5fMHyWiHd6vMfHX730nW1wpd5EPfZwKrkTAMCyXMe6EEXt6n
+	 9hhYdlA/phW2x0oYf9HLJWXyE+wsZkJxudrUHjgiM1GYL7NxjhBTYYhFRRnCaua7qaqcl
+	 e/DJkp7Q3CCr6Mlybbvk0ofbVtDThnqcgWZCoJdyH4kQydryL1OlnZeUXZDnMIwNnjoB0
+	 AnTu9OUGsAj3n7RRyi5IBTqHMVS6LyWdWpp1pxclXO+0LPKMZSTSxAgQ8vSz6X/JrepUD
+	 wJluejpQy1coP9Myz4ZVehbUnCUjmhJaVM0KoCJkfsjkSnIj3B+TYOXE5jp4D0ZGW+w==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Tfh614Ds;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=TfFVB6y+;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 74347F806C6
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:44:04 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 74347F806C6
+	by alsa1.perex.cz (Postfix) with ESMTPS id 1A004F899D2
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:44:09 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1A004F899D2
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Tfh614Ds
+ header.s=k20260515 header.b=TfFVB6y+
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4120742EAD;
-	Mon, 21 Dec 2026 17:44:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F09C51F000D9;
-	Mon, 21 Dec 2026 17:44:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A127062704;
+	Mon, 21 Dec 2026 17:44:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BEA71F000D9;
+	Mon, 21 Dec 2026 17:44:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875043;
-	bh=8Q4Mo8oLD1j3D/wdiFjh+HZ1gUyJ4PalopegyQWuPbQ=;
+	s=k20260515; t=1797875048;
+	bh=MjwJJkaywWehVzWA3R8K8gdjURAUbbmIy02au4Dmlso=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tfh614DsOUWTjBKT3kR3CVM/hQu6KZW7+NDejg9GtSyw1FrtUSZZFFDGt7M6PKVaX
-	 n1rXQ7C5LscmtZdMaKoZIca6+cDuqrGDnUdTkeeWvCgX0g7kyTOSCihGH8qG9rq160
-	 yDb40N49y4Q7zHLbnDyJYCP9WCxsqzSm2UXIcEY8RRuOuGWgRVku2SY5AJ7lkVFJB2
-	 96CpXS8LQpGxs+Plhjsm+tVCCAKI3INgooB9O2HlZDgiz6BISy9qVLUnNCNcnsCWyt
-	 A2KOHYJiybuLPiOx4wBRIy1BygxTdq9QBFimJtHQCGg+tRF3SzgpMet3QHuko5QwKF
-	 XoicHMJEZs7mQ==
+	b=TfFVB6y+TFMSY1hKE1rnqpyGCgnC32gXhmvqdpTceKyuxyPuj9n5gdzGWItSFq5tm
+	 apvPyJUF/cHDuxlvWreDBS4Acwzm5ejqRIL6AwrIuvuAO9mWu4XiTeMRC1ADYOjUq5
+	 BF2JD0OzGhsf9uAY53gas1NVr6f58UjMo6uqM+1ZggSViPD/ZzKNAlF5O3LEB7KKky
+	 vJw77oLenom+zFKehc0pGrQBItXdzmYqR3FZ/USrCwgtUEHA7/V0XtROO8aNo7Zif4
+	 t8Q59gWvrzVA2tQT8PjSsqOA2RM0GOwYNVBTatby8GU59AjFrd4Rgg6U+pIxThOEgC
+	 2I+/uSpFCfWtQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Chancel Liu <chancel.liu@nxp.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
 	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: rt1011: Free the bq/drc
- coefficient arrays on component remove
-Date: Mon, 21 Dec 2026 12:05:23 -0500
-Message-ID: <20261221171316.1184659-1008-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: es8389: Move regulator and mclk
+ acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 12:05:26 -0500
+Message-ID: <20261221171316.1184659-1011-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: O4VNWMDUQCEZZHWKFWA6LLQDHZ6NKAOV
-X-Message-ID-Hash: O4VNWMDUQCEZZHWKFWA6LLQDHZ6NKAOV
+Message-ID-Hash: TSWMHYS2JGGX33GAKKFXNADFMICG2MEF
+X-Message-ID-Hash: TSWMHYS2JGGX33GAKKFXNADFMICG2MEF
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/O4VNWMDUQCEZZHWKFWA6LLQDHZ6NKAOV/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/TSWMHYS2JGGX33GAKKFXNADFMICG2MEF/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -133,372 +132,361 @@ List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
 From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 48f1dfbfe4e5f314ddc3e7cbe13f0bb60a1b4f7f ]
+[ Upstream commit 5ef6e7ff52db85556ef1fcca393366dfdd6452f9 ]
 
 component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. The
-bq_drc_params arrays allocated in the component probe with
-devm_kcalloc(component->dev, ...) therefore leak on every card
+released on physical device removal, not on ASoC card unbind. Getting
+the core regulator supplies and the mclk with devm_*(component->dev, ...)
+in the component probe therefore leaks those references on every card
 bind/unbind cycle.
 
-Allocate the arrays with kcalloc() and free them in the component
-remove callback.
+Move the devm_regulator_bulk_get() and devm_clk_get_optional() into the
+i2c probe so the resources are tied to the physical device lifetime.
 
 Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-20-chancel.liu@oss.nxp.com
+Link: https://patch.msgid.link/20260923061305.4041197-18-chancel.liu@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `48f1dfbfe4e5` to the checked-out v7.3.6 tree.** Each
-completed RT1011 card bind/unbind cycle leaves six allocations attached
-to the codec’s I²C device. On a 64-bit build, that retains 5,160 bytes
-per codec per cycle, before allocator overhead. The patch applies
-cleanly, the patched driver object compiles, and an isolated test of the
-patched callbacks passed both normal teardown and every allocation-
-failure case. RT1011 hardware testing remains unverified.
+Backport `5ef6e7ff52db8` to the checked-out **Linux v7.3.6** tree. Each
+ES8389 card rebind currently acquires fresh regulator consumers and,
+when present, another master-clock reference on the same I²C device. The
+patch makes those acquisitions once per I²C probe. It applies without
+edits, compiles, and passed a mocked callback test covering repeated
+binds and probe failures. ES8389 hardware testing remains unverified.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: |
+- **1.1 Record:** The subsystem is `ASoC: codecs: es8389`. The verb is
+  *Move*. The stated intent is to give regulator and clock acquisition
+  the lifetime of the physical codec.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
+  .4041197-18-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+  <broonie@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
+- **1.3 Record:** The message identifies card unbind/rebind while the
+  I²C codec stays bound as the trigger. The component probe runs again
+  while the previous device-managed acquisitions remain live. The
+  message gives no affected version, stack trace, or observed audio
+  failure. [Original submission](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-18-chancel.liu@oss.nxp.com/)
+- **1.4 Record:** The subject describes code movement, but the body
+  explicitly identifies a recurring resource leak. The local regulator
+  implementation independently confirms how earlier consumer handles are
+  lost.
+
+## Phase 2 — Diff analysis
+
+- **2.1 Record:** One file changes, `sound/soc/codecs/es8389.c`, with 18
+  insertions and 18 deletions. Only `es8389_probe()` and
+  `es8389_i2c_probe()` change.
+- **2.2 Record:** Of the four default-context hunks, the first removes
+  the component probe’s loop variable. The second removes supply-name
+  setup, regulator acquisition, optional-clock acquisition, and their
+  diagnostics from that probe. The third adds the loop variable to I²C
+  probe. The fourth performs both acquisitions after regmap setup and
+  before component registration. Regulator lookup errors now use
+  `dev_err_probe()` and propagate from I²C probe. Clock and regulator
+  *enablement* still occurs at card probe. [Upstream
+  diff](https://git.kernel.org/broonie/sound/c/5ef6e7ff52db)
+- **2.3 Record:** This is a resource-lifetime bug. Bulk regulator devres
+  stores a pointer to the driver’s `core_supply[]` array. A subsequent
+  bulk get clears and repopulates that same array, so older cleanup
+  records lose access to the original consumers. Clock devres stores
+  each acquired handle separately and retains it until device cleanup.
+  Moving the gets prevents both forms of accumulation. [Regulator
+  devres](/home/sasha/linux-cve/drivers/regulator/devres.c:241) · [Bulk
+  regulator get](/home/sasha/linux-cve/drivers/regulator/core.c:5330) ·
+  [Clock devres](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22)
+- **2.4 Record:** Both probes use the same device for lookup. The main
+  behavior change is the timing of failure or deferral when a provider
+  is unavailable. The static-clock fallback and the clock rollback on
+  regulator-enable failure are preserved. One limitation matters here:
+  the local component remove callback does not disable the regulators
+  enabled at card probe. This patch fixes repeated **acquisition**;
+  regulator enable-count balancing remains a separate issue. [Codec
+  probe and remove](/home/sasha/linux-
+  cve/sound/soc/codecs/es8389.c:1059) · [I²C
+  shutdown](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:1167)
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame and release-tag ancestry place component-scoped
+  clock acquisition in the original driver, `0319c26889f79`, first
+  released in v6.16. `59e447ca608bf` added component-scoped bulk
+  regulator acquisition in v7.0. `8ed3311131077` made the clock optional
+  in v7.1. All three commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of those three
+  commits establishes the origin of each affected path independently.
+- **3.3 Record:** Local file history includes `c1e01ea350937`, which
+  addresses clock enable-count underflow, and `e588e2a1bab05`, which
+  reports resume restore errors. Both managed gets remain in component
+  probe. The candidate belongs to a multi-codec series.
+- **3.4 Record:** Author-filtered history shows Chancel Liu is a
+  recurring ASoC contributor, including work on `fsl-asoc-card` and
+  `fsl_sai`, and sibling clock-lifetime fixes for ES8328 and RT5640. The
+  local ASoC maintainer entry lists Liam Girdwood and Mark Brown.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** No prerequisite was identified. The difference between
+  the local ES8389 source and the candidate’s parent is confined to DAI
+  format declarations outside the probes. The candidate applies and
+  compiles independently.
+
+## Phase 4 — Mailing-list research
+
+- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v2, patch
+  17/21**. It found v1 on September 21 and v2 on September 23. For
+  ES8389, v2 removed the unused loop variable flagged by Sashiko. Mark
+  Brown acknowledged application of the series upstream. I found no
+  ES8389-specific objection or stable nomination in the retrieved
+  threads. [v1 patch](https://lore.kernel.org/linux-
+  sound/20260921104640.1941554-18-chancel.liu@oss.nxp.com/) · [v2
+  changelog](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.2 Record:** `b4 dig -w` confirmed that both ASoC maintainers,
+  Jaroslav Kysela, Takashi Iwai, `linux-sound`, and `linux-kernel` were
+  among the recipients. Review tags in replies for sibling codecs do not
+  establish a review of ES8389.
+- **4.3 Record:** The commit links to the patch submission. The cover
+  letter says the author observed the lifetime pattern during repeated
+  WM8962 card binds and identified ES8389 by code inspection. The author
+  explicitly reports no hardware testing for these individual fixes. No
+  ES8389 user report or affected-user count was found. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** Other series members address separate drivers,
+  including ES8316 clock acquisition and WM8985 regulator acquisition.
+  Patch 17 uses no code introduced by those patches.
+- **4.5 Record:** Stable-list searches for ES8389 with the patch subject
+  and with rebind/leak terms returned no matching discussion. This
+  search result carries no weight in the technical verdict.
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** The modified callbacks are `es8389_i2c_probe()` and
+  `es8389_probe()`. The diff’s neighboring `resume` and `shutdown` hunk
+  labels identify context only.
+- **5.2 Record:** `i2c_device_probe()` invokes the ES8389 I²C driver’s
+  `.probe`. ASoC invokes the separate component `.probe` through
+  `snd_soc_component_probe()` from `soc_probe_component()`. The latter
+  serves both linked and auxiliary card components. [I²C
+  dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:593) ·
+  [ASoC dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328)
+- **5.3 Record:** I²C probe allocates codec state, initializes regmap,
+  and registers the component. Registration passes the I²C device
+  through to `snd_soc_component_alloc()`, which assigns `component->dev
+  = dev`. Card probe reads `everest,mclk-src`, enables the clock and
+  supplies, and initializes the codec. [Component
+  registration](/home/sasha/linux-cve/sound/soc/soc-core.c:2796) ·
+  [Device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32)
+- **5.4 Record:** `snd_soc_bind_card()` probes link components.
+  `snd_soc_unbind_card()` cleans up card resources, invokes component
+  removal, and clears the component’s card association. A subsequent
+  bind can therefore reach `es8389_probe()` again without a new I²C
+  probe. A machine-driver rebind is one administrative route. [Card bind
+  and unbind](/home/sasha/linux-cve/sound/soc/soc-core.c:1995) ·
+  [Component removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425)
+- **5.5 Record:** The local ES8326 driver already acquires its optional
+  MCLK in I²C probe. WM8960 likewise gets its bulk supplies in I²C
+  probe. Both provide local examples of the candidate’s placement.
+  [ES8326](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1329) ·
+  [WM8960](/home/sasha/linux-cve/sound/soc/codecs/wm8960.c:1458)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, at
+  `1a0388846138e`. The Makefile agrees. The two affected gets are
+  present at local lines 1072 and 1078. [Local ES8389
+  source](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:1072)
+- **6.2 Record:** `git apply --check --verbose` accepted all four hunks
+  with a nine-line offset. I applied the unmodified patch to a temporary
+  copy of the local source and built `sound/soc/codecs/es8389.o` with
+  ES8389, I²C regmap, regulators, and common-clock support enabled.
+- **6.3 Record:** File-scoped history searches found no equivalent
+  handle-lifetime fix. Direct inspection confirms that the local
+  component still reacquires both resources.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL** under the requested scale. The changed
+  file implements the Everest ES8389 ASoC codec. `CONFIG_SND_SOC_ES8389`
+  depends on I²C. [Kconfig](/home/sasha/linux-
+  cve/sound/soc/codecs/Kconfig:1314)
+- **7.2 Record:** The latest 20 local codec-subsystem commits show
+  active maintenance, including fixes for unbind, powerdown GPIOs, and
+  clock gating. ES8389’s own history establishes the age of this
+  particular bug.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is hardware- and configuration-specific. It
+  concerns cards using a bound ES8389. A clock-provider reference is
+  involved when the optional MCLK exists.
+- **8.2 Record:** The trigger is another card bind while the same codec
+  I²C driver remains bound. It requires no race. The traced sysfs
+  bind/unbind attributes have mode `0200`. I found no unprivileged
+  trigger or evidence establishing how often affected systems rebind.
+  [Driver bind controls](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **8.3 Record:** **MEDIUM** severity. Repeated binds demonstrably
+  accumulate managed acquisitions, and regulator cleanup loses access to
+  earlier consumer handles. No ES8389 crash, OOM, data loss, or playback
+  failure was verified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  removes recurring resource loss for affected devices. Its principal
+  risk is earlier provider lookup during I²C probe. The local build and
+  mock tests cover that change, including deferral and the absent-clock
+  case.
+
+## Phase 9 — Stable rules and decision
+
+- **9.1 Record:** Evidence for backporting is the verified ownership
+  mismatch, a reachable rebind path, clean application, and successful
+  build and callback tests. The limitations are the narrow trigger,
+  earlier probe timing, lack of ES8389 hardware results, and the
+  separate regulator enable-count issue.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Device identity and release
+  paths traced. Patched object built and mocked callbacks passed.
+  Hardware unverified. |
+  | Fixes a real user-affecting bug | PASS | Rebinding a card reacquires
+  resources against the surviving I²C device. |
+  | Important issue | PASS | Repeated resource loss, including
+  overwritten regulator consumer handles. |
+  | Small and contained | PASS | One driver, two callbacks, +18/−18. |
+  | No new features or APIs | PASS | Uses the same supply names, clock
+  name, and existing APIs. |
+  | Applies to this tree | PASS | All hunks applied without edits and
+  the patched driver compiled. |
+
+- **9.3 Record:** No exception is needed. This qualifies as a resource-
+  leak fix.
+- **9.4 Record:** The verified acquisition leak and low-risk, standalone
+  correction justify backporting to this checkout.
+
+## Verification
+
+| Phase | Actions and results |
 |---|---|
-| 1.1 | Subsystem `ASoC: codecs: rt1011`. Action verb `Free`. The stated
-intent is to release the BQ/DRC coefficient arrays when the component is
-removed. |
-| 1.2 | The complete trailers are `Signed-off-by: Chancel Liu
-<chancel.liu@nxp.com>`, the `Link:` to the submission, and `Signed-off-
-by: Mark Brown <broonie@kernel.org>`. There are no reporter, tester,
-reviewer, acknowledgment, `Fixes:`, or stable Cc trailers. [Patch submis
-sion](https://patch.msgid.link/20260923061305.4041197-20-
-chancel.liu@oss.nxp.com) |
-| 1.3 | The author describes a lifetime mismatch. The component
-allocates a fresh set on every card bind, while the I²C device owns the
-allocations and may remain bound across many card lifetimes. The
-reported symptom is accumulating kernel memory. The message gives no
-crash trace, affected version, or measured field impact. |
-| 1.4 | This is an explicit resource-leak fix. The diff also fixes
-partial-allocation cleanup when component probe fails. |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/soc/codecs/rt1011.c`, with 23 insertions and 7
-deletions. Only `rt1011_probe()` and `rt1011_remove()` change. |
-| 2.2 | **Probe success:** Both allocation levels move from
-`devm_kcalloc()` to `kcalloc()`, preserving dimensions, zero
-initialization, and `GFP_KERNEL`. **Probe failure:** Failure of the
-outer allocation still returns `-ENOMEM`. Failure at child `i` now frees
-children `0` through `i-1`, frees the outer array, clears the pointer,
-and returns `-ENOMEM`. **Remove:** After canceling calibration work and
-resetting the codec, the callback frees all five children and the outer
-array, then clears the pointer. |
-| 2.3 | ASoC invokes the codec’s probe during card binding. The old
-remove callback left the allocations in I²C devres, and the next probe
-overwrote the driver’s pointer. Device-driver detach eventually releases
-that devres. Physical unplug is therefore unnecessary to reclaim it, but
-card unbind alone does not reclaim it. [Local codec
-callbacks](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2046) ·
-[Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
-| 2.4 | The unwind bounds match the number of successful allocations.
-ASoC requires the driver to unwind its own failed probe because it calls
-the component remove callback only after successful probe. On normal
-teardown, ASoC synchronously disconnects ALSA users before removing
-components. Those two ordering checks support the new free sites.
-[Component probe and unwind](/home/sasha/linux-cve/sound/soc/soc-
-core.c:1425) · [Card teardown](/home/sasha/linux-cve/sound/soc/soc-
-core.c:1944) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both managed allocations and the original
-remove callback to `d6e65bb7ff0d`, “ASoC: rt1011: Add RT1011 amplifier
-driver.” Ancestry checks place it first in the v5.3 release cycle and
-confirm it is an ancestor of local `HEAD`. |
-| 3.2 | There is no `Fixes:` target. Independently inspecting
-`d6e65bb7ff0d` confirmed that the original driver already had the
-lifetime mismatch. |
-| 3.3 | The last 20 local file changes include resume error handling,
-I²C IDs, DAPM changes, and mixer-control changes. The allocations and
-remove callback still blame to the original driver. The candidate
-belonged to a codec-wide series. |
-| 3.4 | Chancel Liu is an established ASoC contributor. The scoped
-author history includes FSL card, SAI, and codec work, as well as
-neighboring lifetime fixes. Local `MAINTAINERS` names Oder Chiou for
-Realtek audio codecs and Mark Brown and Liam Girdwood for ASoC. [Realtek
-entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
-entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 | No prerequisite was identified. The patch uses existing
-allocator APIs and driver fields. The neighboring series commits modify
-other codec drivers, and the RT1011 patch builds here by itself. |
-
-### Phase 4 — Mailing list
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched v2, patch 19/21. `b4 dig -a` found v1 and v2.
-Both submissions and the commit have the same patch ID, `2d2def003c48`;
-the RT1011 subject gained the `codecs:` prefix. Mark Brown acknowledged
-applying the series upstream. I found no RT1011-specific objection,
-later revision, or stable nomination in the retrieved discussion. [v1](h
-ttps://patch.msgid.link/20260921104640.1941554-20-
-chancel.liu@oss.nxp.com) · [v2](https://patch.msgid.link/20260923061305.
-4041197-20-chancel.liu@oss.nxp.com) · [Maintainer
-reply](https://lore.kernel.org/linux-
-sound/179016644123.322763.10859857651424691180.b4-ty@b4/) |
-| 4.2 | `b4 dig -w` confirmed that Brown, Girdwood, Chiou, the Linux
-sound list, and LKML received the patch. Brown’s sign-off and reply
-establish maintainer handling. The record contains no individual
-`Reviewed-by:` for RT1011. |
-| 4.3 | The author explicitly says this series came from code
-inspection. Hardware confirmation concerned the related WM8962 rebind
-problem. I found no RT1011 hardware test, affected-user count, or
-independent RT1011 bug report. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
-| 4.4 | The cover letter and diffs show per-codec fixes. For example,
-patches 18 and 20 address RT5677 SPI and RT5645 respectively. Neither
-supplies code used by patch 19. |
-| 4.5 | The stable-list-specific archive query returned no matching
-discussion. Direct web access was restricted, so a stable-specific
-nomination or objection elsewhere remains unverified. This did not
-affect the technical assessment. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 | The changed functions are the component callbacks
-`rt1011_probe()` and `rt1011_remove()`. The I²C probe is a separate
-function. [Callback registration](/home/sasha/linux-
-cve/sound/soc/codecs/rt1011.c:2154) |
-| 5.2 | `snd_soc_component_probe()` and `snd_soc_component_remove()`
-dispatch the registered callbacks. ASoC reaches these through its link-
-component or auxiliary-component lifecycle. For RT1011, the local Intel
-SOF machine code provides a concrete DAI-link user. [Callback
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) · [RT1011
-DAI link](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_realtek_common.c:258) |
-| 5.3 | Probe gets the codec’s private data, schedules calibration, and
-allocates the arrays. Remove synchronously cancels that work and calls
-`rt1011_reset()`. The coefficient mixer get/put callbacks access the
-arrays. Inspection found no coefficient-array access in the calibration
-worker. [Mixer callbacks](/home/sasha/linux-
-cve/sound/soc/codecs/rt1011.c:1109) · [Calibration
-worker](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2366) |
-| 5.4 | The SOF machine driver registers the card against its platform
-device. Releasing that registration unbinds the card and removes its
-components. Separately, `rt1011_i2c_probe()` registers the codec against
-`&i2c->dev`. This establishes how an administrative machine-driver
-rebind can repeat component probe while the same codec device remains
-bound. [Machine card registration](/home/sasha/linux-
-cve/sound/soc/intel/boards/sof_rt5682.c:793) · [Card
-release](/home/sasha/linux-cve/sound/soc/soc-core.c:2203) · [Codec
-registration](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2457) |
-| 5.5 | The local RT5645 driver likewise allocates EQ data with
-`devm_kcalloc(component->dev, ...)`. The independent sibling fix is
-`6e7f4c5b30a3`. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-Makefile agrees. Both managed allocations and the missing component
-cleanup are present in this checkout. [Local probe and
-remove](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2056) |
-| 6.2 | `git apply --check --index` passed for the upstream diff.
-Comparing its parent with local `HEAD` found differences in resume and
-DAI-format handling, outside the two callbacks. The patched local source
-compiled to `rt1011.o` without an adjustment. |
-| 6.3 | File history, a path-limited commit-message search, and
-inspection of current probe/remove found no equivalent local fix. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** This is the Realtek RT1011 ASoC amplifier
-driver. Its Kconfig entry depends on I²C. The impact is specific to
-cards using this codec. [Kconfig](/home/sasha/linux-
-cve/sound/soc/codecs/Kconfig:1775) |
-| 7.2 | The codec subsystem is active. The last 20 local
-`sound/soc/codecs` commits include power-management, control, and clock
-fixes. Blame establishes the much longer history of these particular
-RT1011 allocations. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected systems have an RT1011 component bound to an ASoC card.
-The leak scales per codec instance. |
-| 8.2 | Each completed card bind/unbind with the codec’s I²C driver
-still bound retains one allocation set. A failed probe can also retain a
-partial set. The verified manual driver bind/unbind interfaces are
-owner-write-only (`0200`). No ordinary unprivileged trigger or field
-frequency was established. [Driver-core attributes](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 | **MEDIUM.** The verified failure is cumulative kernel-memory
-retention. Five arrays × 128 entries × 8 bytes, plus five 8-byte
-pointers, gives **5,160 requested bytes per codec per completed cycle**
-on 64-bit. No crash, OOM, or corruption was reported for RT1011.
-[Coefficient layout and mode count](/home/sasha/linux-
-cve/sound/soc/codecs/rt1011.h:664) |
-| 8.4 | **Moderate benefit, low regression risk.** The fix eliminates
-repeatable memory growth and handles failed probes. Allocation sizes,
-control interfaces, and register-reset ordering are preserved. Both the
-successful and partial-allocation cleanup paths passed isolated testing.
-|
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** confirmed local leak, correct ownership boundary,
-complete unwind, clean application, successful object build, and passing
-callback tests. **Against:** modest loss per cycle and a hardware-
-specific trigger. **Unresolved:** RT1011 hardware validation, rebind
-frequency in deployed systems, and affected-user count. |
-| 9.2 | The six requested criteria are assessed below. |
-| 9.3 | No exception category is needed. This is a functional resource-
-leak fix. |
-| 9.4 | The deterministic leak and low-risk, independently applicable
-fix justify backporting to this checkout. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Ownership and teardown order
-checked. Patched object compiled. Isolated callback tests covered
-success and all six allocation-failure positions. Hardware testing
-remains unverified. |
-| 2. Fixes a real bug | PASS | The old component remove leaves all six
-allocations owned by the still-bound I²C device. |
-| 3. Important issue | PASS | Repeated card lifecycles cumulatively
-retain kernel memory for the remaining I²C binding lifetime. |
-| 4. Small and contained | PASS | One file, two callbacks, +23/−7. |
-| 5. No new feature or API | PASS | Only allocation ownership, failure
-unwind, and teardown change. |
-| 6. Applies to the local tree | PASS | Exact upstream patch passed the
-indexed apply check and compiled against v7.3.6. |
-
-### Verification
-
-- **Phase 1.** Checked the repository root, local Makefile, and `git
-  describe HEAD`. The matching project directory had no memory index. A
-  file-scoped subject search located the upstream commit on
-  `origin/master`; `git show` verified the author, committer, body, and
-  complete trailers.
-- **Phase 2.** Inspected the full diff, `--numstat`, the coefficient
-  types and enum, and ASoC’s `probed` flag. Verified the allocation
-  counts, unwind bounds, callback ordering, and when component controls
-  become available.
-- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
-  and checked ancestry against `HEAD`, v5.2, v5.3-rc1, and v5.3.
-  Reviewed path-limited driver history, function/subject searches,
-  author history, neighboring commits, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the 28-message v2 mailbox, fetched v1 and the earlier related cover
-  letter, and compared v1, v2, and upstream patch IDs. Direct web
-  fetches failed and some `b4` thread lookups returned HTTP 503. The
-  matching patch, cover letter, recipient list, and maintainer reply
-  were recovered. A stable-specific `b4` query, retried after
-  initializing its configuration, returned HTTP 404. Archive
-  completeness remains unverified.
-- **Phase 5.** Traced the component registration, ASoC bind/unbind
-  dispatch, machine-driver registration, coefficient accesses,
-  calibration worker, and sibling allocation patterns. Confirmed that
-  `snd_card_disconnect_sync()` waits for open ALSA files before
-  component removal. [ALSA disconnect semantics](/home/sasha/linux-
-  cve/sound/core/init.c:580)
-- **Phase 6.** Compared the upstream parent with local `HEAD`, checked
-  ancestry and local history, and ran `git apply --check --index`.
-  Applied the diff to a temporary copy of the local source and built the
-  64-bit object against this checkout. `nm` confirmed both patched
-  callbacks were compiled. The tracked driver source remained unchanged.
-- **Phase 7.** Checked RT1011 Kconfig and Makefile selection, the SOF
-  board integration, and the 20 most recent local codec-subsystem
-  commits.
-- **Phase 8.** Checked driver-core bind/unbind permissions and devres
-  release. Ran the extracted patched callbacks in a userspace harness
-  with allocator, workqueue, and hardware operations stubbed. With
-  address and undefined-behavior sanitizers enabled, **32 normal cycles
-  and 192 injected allocation failures passed**. Each teardown or failed
-  probe left zero outstanding allocations and a cleared pointer. This
-  verifies allocation bookkeeping; physical codec behavior was outside
-  the test.
-- **Phase 9.** Compared the findings with the checkout’s stable rules
-  and verified that the candidate is in the Torvalds `origin/master`
-  history. The recommendation rests on the local code, applicability,
-  and tests. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
+HEAD`, and the Makefile. Located the exact subject in path-limited
+upstream history and checked the full commit message and trailers. |
+| 2 | Inspected `git show`, the diff statistics, both probes, component
+remove, I²C shutdown, regulator bulk get/free, clock devres, and driver-
+core cleanup. Confirmed the array reuse and the distinction between
+acquisition and enablement. |
+| 3 | Blamed the affected lines, inspected the introducing commits, and
+checked ancestry against adjacent release tags and local `HEAD`.
+Reviewed file- and author-scoped logs, later upstream file history, and
+the parent-to-local diff. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v1 and v2
+discussions and searched the stable archive. Direct web access failed
+and direct HTTP returned 403. `b4` retrieved the messages. Initial
+archive-library calls failed during configuration setup and succeeded
+after initialization. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace I²C dispatch, component registration, card bind/unbind, device
+cleanup, and sibling drivers. |
+| 6 | Dry-applied the upstream diff, applied it to a scratch copy, and
+built the patched object. `nm` confirmed references to the real
+regulator and optional-clock APIs in that build. |
+| 7 | Checked `Kconfig`, the codec Makefile, `MAINTAINERS`, the ES8389
+binding, and the 20 most recent codec-subsystem commits. |
+| 8 | Ran the patched probe/remove callback bodies against mocked
+providers. Three binds each with MCLK present and absent produced one
+bulk get and one optional-clock lookup per I²C probe. Separate tests
+passed for regulator deferral, clock deferral, and clock rollback after
+regulator-enable failure. Temporary inode exhaustion interrupted the
+first harness attempt. The rerun passed and both scratch directories
+were removed. |
+| 9 | Checked each criterion against the local rules. **Unverified:**
+ES8389 behavior on physical hardware, field frequency, and user count.
+None is assumed in the verdict. |
 
 **YES**
 
- sound/soc/codecs/rt1011.c | 30 +++++++++++++++++++++++-------
- 1 file changed, 23 insertions(+), 7 deletions(-)
+ sound/soc/codecs/es8389.c | 36 ++++++++++++++++++------------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/sound/soc/codecs/rt1011.c b/sound/soc/codecs/rt1011.c
-index 6e783c3d14aec..fe284d4d9e8e8 100644
---- a/sound/soc/codecs/rt1011.c
-+++ b/sound/soc/codecs/rt1011.c
-@@ -2053,29 +2053,45 @@ static int rt1011_probe(struct snd_soc_component *component)
- 	schedule_work(&rt1011->cali_work);
+diff --git a/sound/soc/codecs/es8389.c b/sound/soc/codecs/es8389.c
+index 7d6d47e3065bf..fcf5db7bfcdfd 100644
+--- a/sound/soc/codecs/es8389.c
++++ b/sound/soc/codecs/es8389.c
+@@ -1058,7 +1058,7 @@ static int es8389_resume(struct snd_soc_component *component)
  
- 	rt1011->i2s_ref = 0;
--	rt1011->bq_drc_params = devm_kcalloc(component->dev,
--		RT1011_ADVMODE_NUM, sizeof(struct rt1011_bq_drc_params *),
--		GFP_KERNEL);
-+	rt1011->bq_drc_params = kcalloc(RT1011_ADVMODE_NUM,
-+					sizeof(struct rt1011_bq_drc_params *),
-+					GFP_KERNEL);
- 	if (!rt1011->bq_drc_params)
- 		return -ENOMEM;
+ static int es8389_probe(struct snd_soc_component *component)
+ {
+-	int ret, i;
++	int ret;
+ 	struct es8389_private *es8389 = snd_soc_component_get_drvdata(component);
  
- 	for (i = 0; i < RT1011_ADVMODE_NUM; i++) {
--		rt1011->bq_drc_params[i] = devm_kcalloc(component->dev,
--			RT1011_BQ_DRC_NUM, sizeof(struct rt1011_bq_drc_params),
--			GFP_KERNEL);
-+		rt1011->bq_drc_params[i] = kcalloc(RT1011_BQ_DRC_NUM,
-+						   sizeof(struct rt1011_bq_drc_params),
-+						   GFP_KERNEL);
- 		if (!rt1011->bq_drc_params[i])
--			return -ENOMEM;
-+			goto err;
+ 	ret = device_property_read_u8(component->dev, "everest,mclk-src", &es8389->mclk_src);
+@@ -1067,22 +1067,6 @@ static int es8389_probe(struct snd_soc_component *component)
+ 		es8389->mclk_src = ES8389_MCLK_SOURCE;
  	}
  
- 	return 0;
-+
-+err:
-+	while (i--)
-+		kfree(rt1011->bq_drc_params[i]);
-+	kfree(rt1011->bq_drc_params);
-+	rt1011->bq_drc_params = NULL;
-+
-+	return -ENOMEM;
- }
- 
- static void rt1011_remove(struct snd_soc_component *component)
+-	for (i = 0; i < ARRAY_SIZE(es8389_core_supplies); i++)
+-		es8389->core_supply[i].supply = es8389_core_supplies[i];
+-	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(es8389_core_supplies), es8389->core_supply);
+-	if (ret) {
+-		dev_err(component->dev, "Failed to request core supplies %d\n", ret);
+-		return ret;
+-	}
+-
+-	es8389->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(es8389->mclk))
+-		return dev_err_probe(component->dev, PTR_ERR(es8389->mclk),
+-			"ES8389 is unable to get mclk\n");
+-
+-	if (!es8389->mclk)
+-		dev_err(component->dev, "%s, assuming static mclk\n", __func__);
+-
+ 	ret = clk_prepare_enable(es8389->mclk);
+ 	if (ret) {
+ 		dev_err(component->dev, "%s, unable to enable mclk\n", __func__);
+@@ -1170,7 +1154,7 @@ static void es8389_i2c_shutdown(struct i2c_client *i2c)
+ static int es8389_i2c_probe(struct i2c_client *i2c_client)
  {
- 	struct rt1011_priv *rt1011 = snd_soc_component_get_drvdata(component);
-+	int i;
+ 	struct es8389_private *es8389;
+-	int ret;
++	int ret, i;
  
- 	cancel_work_sync(&rt1011->cali_work);
- 	rt1011_reset(rt1011->regmap);
+ 	es8389 = devm_kzalloc(&i2c_client->dev, sizeof(*es8389), GFP_KERNEL);
+ 	if (es8389 == NULL)
+@@ -1182,6 +1166,22 @@ static int es8389_i2c_probe(struct i2c_client *i2c_client)
+ 		return dev_err_probe(&i2c_client->dev, PTR_ERR(es8389->regmap),
+ 			"regmap_init() failed\n");
+ 
++	for (i = 0; i < ARRAY_SIZE(es8389_core_supplies); i++)
++		es8389->core_supply[i].supply = es8389_core_supplies[i];
++	ret = devm_regulator_bulk_get(&i2c_client->dev, ARRAY_SIZE(es8389_core_supplies),
++				      es8389->core_supply);
++	if (ret)
++		return dev_err_probe(&i2c_client->dev, ret,
++				     "Failed to request core supplies\n");
 +
-+	if (rt1011->bq_drc_params) {
-+		for (i = 0; i < RT1011_ADVMODE_NUM; i++)
-+			kfree(rt1011->bq_drc_params[i]);
-+		kfree(rt1011->bq_drc_params);
-+		rt1011->bq_drc_params = NULL;
-+	}
- }
- 
- #ifdef CONFIG_PM
++	es8389->mclk = devm_clk_get_optional(&i2c_client->dev, "mclk");
++	if (IS_ERR(es8389->mclk))
++		return dev_err_probe(&i2c_client->dev, PTR_ERR(es8389->mclk),
++				     "ES8389 is unable to get mclk\n");
++
++	if (!es8389->mclk)
++		dev_err(&i2c_client->dev, "%s, assuming static mclk\n", __func__);
++
+ 	ret =  devm_snd_soc_register_component(&i2c_client->dev,
+ 			&soc_codec_dev_es8389,
+ 			&es8389_dai,
 -- 
 2.53.0
 
