@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2613A60B505E
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2883D606B9A8
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=IQBMFcBa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns6X8Slm
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=sXmQaEf2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Laeh9d4O
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id F1FED602E6;
-	Mon, 21 Dec 2026 18:22:34 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz F1FED602E6
+	by alsa0.perex.cz (Postfix) with ESMTPS id 5C51D60306;
+	Mon, 21 Dec 2026 18:22:50 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 5C51D60306
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873765;
-	bh=c/euPvKnOWkRrs/v/bI6WyVYPO6y/jNNNU1CCt0fOk0=;
+	s=default; t=1797873780;
+	bh=aS+NGOF6E95CP8lM0CrpSc48TGeffHrVB0vMrg6y8GA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=IQBMFcBa+x3P0pHaY2n8P4Tg/b6GfW30a9xQ/3j27kEN0CQPx09zMy/v9QkHjL0VV
-	 sWx3lU4OrjITUiticZpxkW5siPUmmxZfs7ZPVwgfeAEAqBC+jPQy1seK33lFNztpqS
-	 cftU4vBUxb3W3BMbn8MlzEPRxlcnnBNq4s5jMmVc=
+	b=sXmQaEf2+m7jDyE6EPSRZJEoZZY7xqLDfoW7hzvgNw/PtnGuNlNEU0fk4h8HMricl
+	 8zGQEjNhwZFGZ13anmNz4ID9KlBHCQGKpo8sPR5VkVufzysC7vhISdbwnUVvSxFTAb
+	 P7An2BVIN5rVw29OGWJ6KNlNo3moMBHJsuKFIHPc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F0A6DF806B0; Mon, 21 Dec 2026 18:20:20 +0100 (CET)
+	id 6118FF806F5; Mon, 21 Dec 2026 18:20:39 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id BADE4F806BB;
-	Mon, 21 Dec 2026 18:20:20 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 2B685F806F8;
+	Mon, 21 Dec 2026 18:20:39 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 2A1EBF80636; Mon, 21 Dec 2026 18:20:15 +0100 (CET)
+	id A6F6AF806B8; Mon, 21 Dec 2026 18:20:33 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,67 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873613;
-	b=PQXajWjdUfzf8Xa5XYZ8CBejh/sydzAfoGfa6NBATNGKmwv1aXO0iE5OeJgFoUF6H9hn
-	 d5a1xnZe6oNLTrNYMuIa0W1oWlfDv5frf1jp3nZbj8KwUVEyX+mtSFiCd/ZlrdEb7u+y4
-	 oiXoAonFbPp57QW4Nf8vmrgjRi9fqogtlc7u8iUjH9mXejk/JM6cYT/itc8XhTIFg3/QU
-	 2G/lzEeXM2Ojrk6PrcqMUVRI+mIlVQ1glvqunIQ135jVdVBzqHIIK+FKtcRTSXM6JN3me
-	 JH7zBdm7zETAVRMGAOxl6OgFG0b5Qmh3/rR3yO9p3D2GfzX8wJ79vH+Im4JnCvltwZw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873631;
+	b=aIw48E00Qj4t5rnE20uYF4PzOB2CrZB+TNS8OE0IGwlSNXuecdO5DRy6lIUTpNsP8uDW
+	 yf4s/bYSsEPYXKT8VOkuSyR3djfoXmKIpV78QoGB34X6naxttiYyNFWjt8YNTw9aUdLyq
+	 BV/YE3zpilZiYrXQzwYuJitqj9xcBA2WtVbV5E7HlbnTauYIevCerxdomKQ2OSaYVF0aH
+	 4ULnuMn+Zq9qcjuLdVc/fsqY8EsanyUkmvnDBEx0R9kDQoZwokSVXIFTqiWVVjiSy1hvX
+	 GatbhvyPuWchJ4r7EJr/JY7wdo2Ol12Qy71+iM0tjoyUi8aOk/1N8c99bitqjW6KEtA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873613;
+	c=relaxed/simple; t=1797873631;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=c/euPvKnOWkRrs/v/bI6WyVYPO6y/jNNNU1CCt0fOk0=;
-	b=X72U2Jt63kOtwD6mqhqnjLPlWih1aAwHSJ4/OF0jiJ/h+SVG5+TUQ+8PZsYaKlb6SvuS
-	 dfbkdF2ZO3ifzW3lLc0YlFr/XSQ+y4Kq7ASqpnQtu/3gj5YiG9vPgGyHk0sBjoUexvF8T
-	 w1vbEkB8EfiCdIF/WR16FFTBBXNcZjFQD6SXeiu4j5g5hUC/6MNbeHs7tMKKnHRGEEZMY
-	 w9YQ2h+k0jJZkhdAZWEwmRAk3RVacTVb6hZRMe8v+ftLoguTFbJGKlHuYQOw1djvGMbn4
-	 xGU0FAzyMUnPuheQNQvd0e+X+Y2WK7CL0e+oWdzScvDk+R0Q2Gf/x7BI64g7Y0BwKxw==
+	bh=aS+NGOF6E95CP8lM0CrpSc48TGeffHrVB0vMrg6y8GA=;
+	b=Cdc/UxYa3+e4F3jfRFM5UypG9lJUQdhPgG7bkTSczoX96NfOCdTwkiwEtZsVoWJpEtpY
+	 10weOkhFAGawhQooAPr6EZGIl49mVEbStl40i7Das4dmyCfKYImAkiSj+a7wu9lt39r4V
+	 F5eN7ONHLvpiyWNeHVRqzqmk5V59j3swLesBU13dZgXsktOPIX607XEw6TMYyuZ+XPXgN
+	 dXPOMIT52ErB7vX4dRdbW45dilAwZ8hpeGNZxKsRvd7phCuNWeRP20mkvGjNidmt2LMb/
+	 sB088I+aUAKaFkG5rZMQxizDWcEY323nEwnJ9sYIbq8+LHMqdO8qdGQ9qUvnc3ZvFkg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Ns6X8Slm;
+ header.s=k20260515 header.b=Laeh9d4O;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 54F10F80636
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:12 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 54F10F80636
+	by alsa1.perex.cz (Postfix) with ESMTPS id 2C2FAF805D2
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:20:30 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 2C2FAF805D2
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Ns6X8Slm
+ header.s=k20260515 header.b=Laeh9d4O
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 63FB762274;
-	Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5CC21F000D9;
-	Mon, 21 Dec 2026 17:20:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2B6FB622A9;
+	Mon, 21 Dec 2026 17:20:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C99E41F00AC4;
+	Mon, 21 Dec 2026 17:20:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873611;
-	bh=FZZBV3KyrcUVBoLHZxhD3ZJpLxz/X5dW9WMGybL3pkc=;
+	s=k20260515; t=1797873628;
+	bh=foe1M4Dgk0bAGO+UVNG7Em0ncCTzlm9NItcJESSGrrQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ns6X8SlmuXwNP4ZuQnZFQU1ET0Et5+26pU6DynU2kCA4aPE4J1Gr/xbdn6/7HvqVh
-	 pKx1VWnULFwSPDBAa4NNwv2r0cn9CZUZwdAdZqKY14/JiL/ulx5AVaQ3Sujgywu9Ut
-	 TXGMQUeIkEQyiIXTr81N2dQqTLW4XO241k9SE6I03sAFfmgwiZTLqRFHwKdVdiY+wD
-	 rPnoSg6UKhFx2JJ6gA0QlPBjNf92bdZEtiaZZ/cFixzStDuXKFvKM/lptedZD8AWfM
-	 7IzxFFT1WvLovgKEulDecFfhS16ThWqH9/H+0nY7ODqIO6cE2AiBAhYYsOtaCYkPcV
-	 szC0JQtsDmdZw==
+	b=Laeh9d4O2Uo+UsZxH4xPMmRztfi+OXlw5WTYVvpIJ37V5ISFIuxLDc24gJ2QcbtVB
+	 eUK3XU+ZU2saYDZGKB5RSvoO2GdX9F+BDnfuJfptN2NC7GiYuhnwN7JxUc3g61v4Ci
+	 ZOa1PCjzkYuo9zR6l5CiHJqfmd2iVbOenBW/1/JWXBs8zHv+Ug5o3ERI7l6t4UPc0i
+	 PjU3ov4ab75UbZBlKHfjC1rq8T46L9P4NbvGu1PzrDTyFU7gpVt9w8htmYHiwOXTA8
+	 Unx6T5YVmgmLagpXc7dBWrOE/ljS0CPZX2GuAolGfA2EtDSR2i/6lO1WTpGzLqYBgE
+	 zdzIQ/fSxkIJg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Liam Girdwood <liam.r.girdwood@intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Razvan Dinculescu <razvandinculescu@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	vkoul@kernel.org,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: soc-compress: Stop running dpcm on free
-Date: Mon, 21 Dec 2026 11:52:19 -0500
-Message-ID: <20261221171316.1184659-224-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/hdmi: Don't share an assigned
+ converter on NVIDIA codecs
+Date: Mon, 21 Dec 2026 11:52:29 -0500
+Message-ID: <20261221171316.1184659-234-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: AJF2PZRPJFVHWYGBFORAH4AR66YR7OLN
-X-Message-ID-Hash: AJF2PZRPJFVHWYGBFORAH4AR66YR7OLN
+Message-ID-Hash: AG4HPPR37BMZUEXPQPTM6YOPSFV7ML4G
+X-Message-ID-Hash: AG4HPPR37BMZUEXPQPTM6YOPSFV7ML4G
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/AJF2PZRPJFVHWYGBFORAH4AR66YR7OLN/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/AG4HPPR37BMZUEXPQPTM6YOPSFV7ML4G/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,334 +129,458 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+From: Razvan Dinculescu <razvandinculescu@gmail.com>
 
-[ Upstream commit fc6b7cfdbcf01f5355ae0f870af78bbc72a73c82 ]
+[ Upstream commit 459e02b74c51cd24ca437da2fa4668806150af1b ]
 
-If the last trigger that the compr device received is a DRAIN then the
-DPCM is left in running state (no stop trigger is sent).
-Before we execute the free we need to send a STOP trigger to make sure that
-both BE and FE is in expected state and prepared for closing.
+All pins of the NVIDIA HDMI/DP codecs share one connection list, so a
+converter can be selected by several pins at once. Unlike the Intel
+codecs (intel_not_share_assigned_cvt()), the NVIDIA ones never move an
+idle pin off the converter that another pin streams on, and the display
+that should play stays silent.
 
-Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Reviewed-by: Liam Girdwood <liam.r.girdwood@intel.com>
-Link: https://patch.msgid.link/20261007084955.1256-8-peter.ujfalusi@linux.intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Seen on an RTX 5090 (codec 0x10de00aa) with a DP monitor on pin 0x04
+and an HDMI TV on pin 0x05. PipeWire probes every PCM at start-up: the
+monitor's PCM got converter 0x08 and kept it selected after closing,
+then the TV's PCM got 0x08 as well when it was opened. With both pins
+on 0x08 the TV played nothing, although its PCM was running and its
+ELD was valid. Opening the monitor's PCM while the TV's was running
+moved the monitor to 0x09 and the TV played at once. Restarting
+PipeWire put both pins back on 0x08.
+
+Implement pin_cvt_fixup for the generic NVIDIA model as Intel does:
+restore the pin's own converter selection, which
+snd_hda_hdmi_generic_pcm_prepare() relies on after the hardware drops
+it, then move every other connected pin that selects the assigned
+converter to an unassigned one. Look the converter up in each pin's
+own connection list instead of assuming the same order on every pin.
+
+Tested on that system with the TV's PCM on 0x08 and the monitor's on
+0x09, both pins then forced onto 0x08 with hda-verb: a prepare on the
+TV's PCM moved the monitor off 0x08, and a prepare on the monitor's
+PCM put it back on 0x09.
+
+Signed-off-by: Razvan Dinculescu <razvandinculescu@gmail.com>
+Link: https://patch.msgid.link/20261102190417.2661176-1-razvandinculescu@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fc6b7cfdbcf0` to the checked-out **Linux 7.3.6** tree. After a
-completed full drain, ALSA can close the compressed stream while Dynamic
-PCM (DPCM) still counts its frontend as running. On a shared backend,
-that stale count can cause DPCM to skip the hardware STOP even when the
-last active frontend stops. I reproduced both state transitions using
-the local kernel functions with mocked hardware callbacks. The patch
-corrected both and applied without modification.
+**Backport commit `459e02b74c51` to the checked-out v7.3.6 tree.** A
+normal PipeWire startup can leave the selected HDMI TV silent on an RTX
+5090 even though ALSA reports a running stream. This tree supports the
+exact codec, has the routing behavior that explains the failure, and
+accepts the upstream diff cleanly. The author verified both parts of the
+fix on the affected hardware. [Hardware report and v2
+test](https://lore.kernel.org/linux-
+sound/20261102190417.2661176-1-razvandinculescu@gmail.com/)
+
+There is one backport adjustment worth making. The upstream diff is 109
+lines with context, nine over the limit in this checkout’s stable rules.
+I verified that shortening one explanatory comment brings it to 99 lines
+with context, preserves every executable line, and still applies
+cleanly. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) · [Verified 99-line
+diff](/tmp/nvhdmi-review.lR2N9lqn/short-comment.patch)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 1.1 Subject | `ASoC: soc-compress`; action verb `Stop`. The intent is
-to stop a running DPCM stream before freeing its compressed frontend. |
-| 1.2 Tags | `Signed-off-by: Peter Ujfalusi
-<peter.ujfalusi@linux.intel.com>`; `Reviewed-by: Liam Girdwood
-<liam.r.girdwood@intel.com>`; `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. The fourth trailer is the [patch submission link]
-(https://patch.msgid.link/20261007084955.1256-8-
-peter.ujfalusi@linux.intel.com). |
-| 1.3 Body | The author identifies a missing STOP between DRAIN and
-free. The local code narrows the trigger to a **completed full drain**.
-Release already sends STOP while ALSA is still `DRAINING`. The message
-gives no affected version, crash trace, or user report. |
-| 1.4 Hidden fix | This is an explicit teardown fix. The less obvious
-consequence, verified below, is that a missing STOP also leaves the
-backend’s active-start count unbalanced. |
+| 1.1 Subject | Subsystem `ALSA: hda/hdmi`. The action is “Don't share”:
+prevent another NVIDIA display pin from retaining the converter assigned
+to the requested output. |
+| 1.2 Tags | `Signed-off-by: Razvan Dinculescu
+<razvandinculescu@gmail.com>` · `Link: https://patch.msgid.link/20261102
+190417.2661176-1-razvandinculescu@gmail.com` · `Signed-off-by: Takashi
+Iwai <tiwai@suse.de>`. These are all the trailers. The test is described
+in the body. |
+| 1.3 Failure and cause | On codec `0x10de00aa`, the DP monitor on pin
+`0x04` retained converter `0x08` after its PCM closed. The HDMI TV on
+pin `0x05` then received `0x08` and stayed silent despite valid display
+audio capabilities (ELD) and a running PCM. Opening the monitor PCM
+moved it to `0x09` and immediately restored TV audio. Restarting
+PipeWire recreated the conflict. The author gave no kernel release or
+crash trace. |
+| 1.4 Hidden fix | The message explicitly describes a playback failure.
+The second part of the fix is important in its own right: a pin whose
+hardware selection has changed must recover its assigned converter on
+its next prepare. |
 
 ### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 2.1 Inventory | One hunk in `sound/soc/soc-compress.c`, **10
-additions, 0 removals**, all in `soc_compr_free_fe()`. Two lines are
-executable. |
-| 2.2 Before and after | Previously, free took the card mutex and
-proceeded to deactivate the frontend and free the backend. The patch
-first invokes the stream’s existing STOP callback if the frontend DPCM
-state is `START`. This changes the normal release path. |
-| 2.3 Mechanism | Full-drain notification sets the ALSA runtime to
-`SETUP`. The DPCM drain handler returns after triggering the component,
-leaving the frontend in `START`. Core release skips STOP in `SETUP`. The
-added call supplies the missing transition. [Drain
-notification](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
-· [Core release](/home/sasha/linux-
-cve/sound/core/compress_offload.c:145) · [DPCM
-trigger](/home/sasha/linux-cve/sound/soc/soc-compress.c:276) |
-| 2.4 Quality and risk | The callback takes the card mutex itself, so
-its placement before the free path acquires that mutex matters. An
-ordinary successful STOP changes the frontend state to `STOP`,
-suppressing a duplicate. The new call ignores a trigger error and
-continues teardown, as core release already does. |
+| 2.1 Inventory | One file, `sound/hda/codecs/hdmi/nvhdmi.c`,
+**+97/−0**. Three new static helpers and one callback assignment in
+`probe_generic()`. |
+| 2.2 Before and after | The first upstream diff hunk adds the routing
+helpers. With a target pin, the callback selects its device entry,
+checks its hardware mux against the saved `mux_idx`, and restores it if
+needed. It then scans other PCM-attached pins for the same converter.
+With no target pin, it scans for the supplied converter ID. The second
+hunk installs the callback in the generic NVIDIA probe. |
+| 2.3 Mechanism | This is a hardware-routing logic bug. Closing a PCM
+releases the software converter assignment while the pin can retain its
+hardware selection. The fix reads each peer’s actual selector, bounds-
+checks it, and looks up a free replacement in **that peer’s** connection
+list. It saves and restores the peer’s device selection around the
+operation. |
+| 2.4 Quality and risk | The scan skips the target pin/device pair,
+invalid device entries, and assigned replacement converters. If no
+reachable free converter exists, it leaves the peer’s route alone. The
+change is confined to one driver, but the callback runs for the generic
+NVIDIA model class, which is broader than the one tested GPU. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 3.1 Blame | `2a99ef0fdb35` introduced compressed DPCM, including the
-drain bypass and free path. Its original source already had the
-mismatch. Ancestry places it first in **v3.14**, and it is an ancestor
-of local `HEAD`. The current backend start-count decrement came later in
-`848aedfdc6ba`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer. I followed
-blame to `2a99ef0fdb35` and checked the historical drain notification
-and release behavior directly. |
-| 3.3 Related history | In the submission series, `c6cf521a0db3`
-supplies a PCM runtime to compressed frontends and `39f013967e15`
-changes frontend/backend trigger ordering. The local file history also
-contains DPCM locking work, including `9a8b202f8cb7`. |
-| 3.4 Author and review | Peter Ujfalusi is listed as a Sound Open
-Firmware maintainer and has other local ASoC fixes. Liam Girdwood, who
-reviewed the patch and authored the original compressed-DPCM
-implementation, and Mark Brown are listed as ASoC maintainers.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Prerequisites | The local tree lacks the two adjacent ASoC
-commits, but its existing callback already triggers the frontend DAI,
-components, and backend. The separate `84aede82dd4e` fixes drain-
-notification timing. The candidate works on a successfully completed
-drain with the local callback and ordering. |
+| 3.1 Blame and age | `384a48d71520` introduced dynamic converter
+assignment and release, first present in v3.1. `e0a911ac8685` added
+explicit support for the reported codec ID in v6.16; that release’s
+NVIDIA path already lacked the fixup. Blame on today’s probe points to
+the later driver split `73cd0490819d` and probe rewrite `ad781b550f9a`.
+The first release on which a user actually observed this failure is
+unverified. |
+| 3.2 Introducing tag | The candidate has no `Fixes:` trailer to follow.
+The history above establishes the allocator’s origin and the reported
+device’s support independently. |
+| 3.3 File history | The local file history contains the vendor split,
+the probe rewrite and `1148bb0c5827`, which restored missing codec IDs
+including `0x10de00aa`. The candidate is a standalone change. |
+| 3.4 Author | The scoped `origin/master` history for `sound/hda`
+returned this candidate as Razvan Dinculescu’s only match. The local
+`SOUND` entry names Jaroslav Kysela and Takashi Iwai as maintainers.
+Iwai is the candidate’s committer and final signatory. |
+| 3.5 Prerequisites | `4846a67eb5a1` introduced `pin_cvt_fixup` and is
+an ancestor of local `HEAD`. The callback signature, per-pin routing
+lists, converter assignment state and HDA selector helpers are all
+present. No prerequisite backport was identified. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and testing
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 4.1 Submission and revisions | `b4` matched the patch by patch ID. I
-recovered v1 through v5 and compared their diffs. All five have the
-committed patch ID, `3054aa2314432715d3095de59bf7f6678398c282`. The
-committed version was **v5 07/28**, the latest version located. None of
-the five retrieved threads has a direct reply to this individual patch.
-[Original submission](https://lore.kernel.org/linux-
-sound/20261007084955.1256-8-peter.ujfalusi@linux.intel.com/) |
-| 4.2 Review | `b4 dig -w` confirmed that recipients included Girdwood,
-Brown, Vinod Koul, Takashi Iwai, Srinivas Kandagatla, Daniel Baluta, and
-`linux-sound`. Girdwood supplied the recorded review. |
-| 4.3 Reports and testing | The `Link:` points to the patch submission.
-There is no separate bug report or affected-user count. The cover letter
-reports Arrow Lake IPC4 playback testing on speakers and headphones with
-MP3, AAC, and Vorbis. It explicitly says NXP’s IPC3 testing did **not**
-exercise STOP after DRAIN. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20261007084955.1256-1-peter.ujfalusi@linux.intel.com/) |
-| 4.4 Series context | The series adds SOF IPC4 compressed playback. The
-author specifically sought Qualcomm and NXP review because this patch
-changes existing compressed-DPCM behavior. In v2 he also explained that
-IPC4 motivated the combined submission. I found no patch-specific NAK or
-Qualcomm hardware result in the retrieved threads. [Author’s series
-discussion](https://lore.kernel.org/linux-
-sound/3a0e5da9-0971-4136-af9c-45e1bca48861@linux.intel.com/) |
-| 4.5 Stable discussion | I found no explicit stable nomination or
-objection in the recovered discussion. Direct stable-archive searches
-returned access or service errors, so a separate stable-list discussion
-remains **unverified** and carries no weight in the verdict. |
+| 4.1 Submission and review | `b4 dig` matched the commit to v2 by patch
+ID. It found v1 and v2, both submitted November 2. Sashiko’s automated
+v1 review identified missing verification of the active pin’s own mux.
+V2 added that check and a targeted hardware test. Iwai replied that he
+had applied v2 upstream. Neither retrieved thread contained a NAK or
+stable nomination. [V1 review](https://lore.kernel.org/linux-
+sound/sashiko-outbox-193962@kernel.org/) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87wlquvuka.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | `b4 dig -w` and the message headers identify Takashi
+Iwai and Jaroslav Kysela as recipients, with `linux-sound` and `linux-
+kernel` copied. Iwai replied. Kysela’s inclusion establishes receipt
+only. |
+| 4.3 Bug report and test | One reporter and one RTX 5090 system are
+documented. V1 survived three successive PipeWire restarts. For v2, the
+author forced both pins onto `0x08`, then verified that preparing the TV
+moved the monitor away and preparing the monitor restored its own
+`0x09`. The author explicitly said the restart test was not repeated on
+v2. [V1 test](https://lore.kernel.org/linux-
+sound/20261102182213.2154560-1-razvandinculescu@gmail.com/) · [V2 test
+and revision notes](https://lore.kernel.org/linux-
+sound/20261102190417.2661176-1-razvandinculescu@gmail.com/) |
+| 4.4 Series | The archive returned two revisions of one patch and their
+replies. V2 is the latest revision found and matches the committed diff.
+There is no companion patch in either submission. |
+| 4.5 Stable discussion | Searches of the stable archive by subject and
+by RTX 5090/converter terms returned no matches. A control query against
+the same archive returned results. I found no stable-specific request,
+objection or technical reason to exclude the fix. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 5.1 Changed function | Only `soc_compr_free_fe()` changes. [Local
-implementation](/home/sasha/linux-cve/sound/soc/soc-compress.c:203) |
-| 5.2 Callers | `snd_soc_new_compress()` assigns `soc_compr_dyn_ops` to
-a dynamic link. Its `.free` callback is `soc_compr_free_fe()` and its
-`.trigger` callback is `soc_compr_trigger_fe()`. ALSA file release
-invokes `.free` in process context. [Operations
-table](/home/sasha/linux-cve/sound/soc/soc-compress.c:522) · [File
-operations](/home/sasha/linux-cve/sound/core/compress_offload.c:1418) |
-| 5.3 Callees | On successful STOP, the local trigger path reaches
-`dpcm_be_dai_trigger()`. It decrements `be_start` and checks the
-remaining active and paused users before issuing a hardware trigger.
-`dpcm_be_dai_hw_free()` skips a backend in `START`. Last-user shutdown
-can nevertheless free and close it, so the demonstrated defect is the
-missed STOP and count imbalance. [Backend STOP](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:2397) · [Hardware free](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:2135) · [Shutdown](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:1787) |
-| 5.4 Reachability | A process with access to a compressed playback
-device can start playback, issue `SNDRV_COMPRESS_DRAIN`, receive
-completion, and close the file. Qualcomm Q6ASM provides a concrete local
-implementation. Its end-of-stream callback calls
-`snd_compr_drain_notify()`, and the DB845c device tree declares a
-compressed frontend. [Q6ASM completion](/home/sasha/linux-
-cve/sound/soc/qcom/qdsp6/q6asm-dai.c:544) · [DB845c
-frontend](/home/sasha/linux-
-cve/arch/arm64/boot/dts/qcom/sdm845-db845c.dts:772) |
-| 5.5 Similar paths | `dpcm_run_update_shutdown()` already orders
-backend STOP before hardware free and shutdown. Core compressed release
-also sends STOP for `RUNNING`, `DRAINING`, and `PAUSED`. [DPCM route
-shutdown](/home/sasha/linux-cve/sound/soc/soc-pcm.c:2672) |
+| 5.1 Functions | `probe_generic()` changes. The new functions are
+`nvhdmi_pin_cvt_fixup()`, `nvhdmi_verify_pin_cvt_connect()` and
+`nvhdmi_not_share_assigned_cvt()`. |
+| 5.2 Callers | `nvhdmi_probe()` dispatches to `probe_generic()`, which
+installs the callback. The generic HDMI wrapper calls it on PCM open and
+prepare, including their no-pin paths, and when valid ELD returns for an
+already configured pin. The other wrapper call is in silent-stream
+setup, which only Intel enables in this checkout. The two new worker
+helpers are private to the NVIDIA callback. |
+| 5.3 Callees | The callback uses existing HDA device-select helpers,
+`AC_VERB_GET_CONNECT_SEL` and cached `AC_VERB_SET_CONNECT_SEL`.
+`get_pin()` and `get_cvt()` access the driver’s existing arrays. The
+patch adds no allocation or lock. The local PCM open and prepare paths
+hold `spec->pcm_lock`. |
+| 5.4 User reachability | `SNDRV_PCM_IOCTL_PREPARE` reaches
+`snd_pcm_prepare()`, the HDA controller’s `azx_pcm_prepare()`,
+`snd_hda_codec_prepare()`, and `snd_hda_hdmi_generic_pcm_prepare()`,
+which invokes the fixup. A process with playback-device access can take
+this path during ordinary audio use. The raw HDA verbs in the report
+were used to validate v2. |
+| 5.5 Sibling implementation | Intel’s `i915_pin_cvt_fixup()` already
+restores the active route and moves peers off the assigned converter.
+The NVIDIA implementation resolves converter IDs against each peer’s own
+mux list, avoiding Intel’s assumption about identical selector ordering.
+[Intel implementation](/home/sasha/linux-
+cve/sound/hda/codecs/hdmi/intelhdmi.c:329) |
 
 ### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile agrees. The checked-out source contains the
-drain bypass and the unguarded frontend free path. The workspace’s build
-configuration disables ASoC, but this kernel tree supports
-configurations and boards that enable it. |
-| 6.2 Backport difficulty | `git apply --check` succeeded against both
-the working tree and index at a **−104-line offset**. I applied the hunk
-to a temporary copy and compiled the patched `soc-compress.o` against
-the local kernel headers with compressed ASoC enabled for that object.
-No source adjustment was required. |
-| 6.3 Equivalent fix | Local file history and direct inspection found no
-equivalent STOP before free. The unpatched control-flow test confirmed
-the omission. |
+| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The ID table maps `0x10de00aa` to `MODEL_GENERIC`. Its
+probe inherits a default ops table with no converter fixup. Local PCM
+close frees the converter and can disable pin output, but leaves the
+connection selector intact. [Codec ID](/home/sasha/linux-
+cve/sound/hda/codecs/hdmi/nvhdmi.c:215) · [PCM close](/home/sasha/linux-
+cve/sound/hda/codecs/hdmi/hdmi.c:1730) |
+| 6.2 Backport difficulty | **Clean apply.** The local NVIDIA file is
+byte-identical to the upstream preimage, blob `94671ad24b5eb`. `git
+apply --check --index` passed. The patched NVIDIA object compiled
+against this checkout’s prepared headers. |
+| 6.3 Equivalent fixes | The local default ops, NVIDIA probe and path-
+limited history show no equivalent correction. The nearby converter-
+count clamp bounds a connection-list copy. It does not reprogram a peer
+that still selects an assigned converter. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 7.1 Criticality | **IMPORTANT, configuration-specific.** This is
-shared ASoC compressed-DPCM infrastructure. The affected callback is
-selected for dynamic compressed links. [ASoC build
-rule](/home/sasha/linux-cve/sound/soc/Makefile:4) |
-| 7.2 Activity | The last 20 local `sound/soc/` commits include SOF,
-codec, power-management, and PCM fixes. The most recent local change to
-`soc-compress.c`, `07c774dd64ba`, changed symmetric-parameter cleanup. |
+| 7.1 Criticality | **PERIPHERAL, driver-specific.** The affected
+subsystem is ALSA HDA display audio on the generic NVIDIA codec path.
+The local configuration symbol is `CONFIG_SND_HDA_CODEC_HDMI_NVIDIA`. |
+| 7.2 Activity | The HDMI codec directory has recent work on ELD,
+converter counts, keep-alive and device quirks. The specific NVIDIA file
+has only the three historical changes identified in step 3.3 on local
+`HEAD`. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 8.1 Population | Users of ASoC compressed offload on a dynamic
-frontend whose driver supports full drain. The DB845c/Q6ASM path
-establishes applicability independently of the new IPC4 feature. |
-| 8.2 Trigger | Ordinary playback followed by full-drain completion and
-close while DPCM still records `START`. The ioctl path has no capability
-check for DRAIN. Device-node access is required. This sequence needs no
-timing race. |
-| 8.3 Severity | **MEDIUM functional teardown defect.** With one
-frontend, the unpatched test reached hardware free with zero STOP
-callbacks and `be_start == 1`. With two active frontends sharing a
-backend, the stale count also suppressed the backend STOP when the
-remaining user stopped. A field-observed audio symptom, crash, or data
-loss was not established. |
-| 8.4 Risk–benefit | **Meaningful benefit, low regression risk.** The
-patched single-user path issued one backend STOP and reached count zero.
-In the shared case it kept the backend running for the other frontend,
-then issued one STOP when that user stopped. The main uncertainty is
-driver-specific handling of the extra frontend STOP after drain. For
-example, local Q6ASM maps STOP to a firmware end-of-stream command.
-[Q6ASM trigger](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6asm-
-dai.c:1018) |
+| 8.1 Population | Confirmed on an RTX 5090 with a DP monitor and HDMI
+TV. The patch covers generic-model NVIDIA HDMI/DP codecs. The legacy
+model follows a separate probe. The number of other affected models is
+unknown. |
+| 8.2 Trigger | Opening and closing the monitor PCM before opening the
+TV PCM lets the allocator reuse a converter that the monitor pin still
+selects. The author reproduced this through PipeWire startup. The
+trigger depends on device access and routing order; it requires no
+privileged operation or timing race. |
+| 8.3 Severity | **MEDIUM, functional failure.** The selected TV loses
+playback entirely while its PCM appears healthy. The report establishes
+loss of audio on that output. It supplies no evidence of a kernel crash,
+corruption or security impact. |
+| 8.4 Trade-off | **High benefit on affected systems, low-to-moderate
+regression risk.** Restoring a silent output during normal operation is
+material. The conditional hardware writes, per-pin lookup and existing
+Intel precedent limit the risk. The main residual uncertainty is
+hardware coverage across the generic NVIDIA model class. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a reachable local defect, an independently
-demonstrated shared-backend consequence, maintainer review, clean
-application, successful compilation, and before/after control-flow
-tests. **Against:** the hardware evidence is series-level, the local
-trigger ordering differs from the series, and STOP errors are ignored
-during close. **Unresolved:** physical Qualcomm behavior after the
-additional STOP and the number of affected users. |
-| 9.2 Stable rules | See the six checks below. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | No device-ID, quirk, device-tree, build, or
-documentation exception applies. This qualifies as a functional fix. |
-| 9.4 Decision | Backport the individual commit to **7.3.6**. The local
-test demonstrates why the change matters even without the IPC4 series. |
+**9.1 Record:** The evidence for backporting is the repeatable loss of
+playback, the exact local codec match, the verified routing mechanism,
+the v2 hardware test, the existing callback and the clean applicability
+check. The evidence against taking the upstream diff verbatim is its
+contextual line count. The principal testing limit is one documented
+hardware configuration.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS.** The state transitions, lock
-placement, object build, and focused callback tests agree. Hardware
-testing coverage is limited as recorded above. |
-| Fixes a real bug affecting users | **PASS.** A supported playback
-operation reaches teardown with an unmatched backend start. |
-| Important issue | **PASS.** A stale count can suppress the last active
-user’s backend STOP. This is a functional hardware-control failure of
-medium severity. |
-| Small and contained | **PASS.** One function, one hunk, two executable
-lines. |
-| No new feature or API | **PASS.** The change reuses the existing STOP
-operation. |
-| Applies to this tree | **PASS.** Clean apply and successful object
-compilation. |
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Correct and tested | PASS | Code inspection confirms both routing
+corrections. The author exercised each on hardware, and the patched
+object compiled locally. |
+| Fixes a real user bug | PASS | An ordinary PipeWire startup left the
+selected TV silent. Changing the conflicting route restored playback
+immediately. |
+| Important issue | PASS | Complete loss of a supported audio output
+qualifies as a user-visible hardware failure. |
+| Small and contained | FAIL as submitted | One driver, +97/−0, but
+**109 lines with context** against a limit of 100. The verified comment-
+only adjustment brings the backport to **99**. |
+| No new feature or API | PASS | Three static helpers implement an
+existing internal callback. |
+| Applies to the local tree | PASS | Both the upstream diff and the
+shortened-comment diff passed the indexed apply check on v7.3.6. |
+
+**9.3 Record:** This qualifies as a hardware routing workaround for an
+already-supported codec.
+
+**9.4 Record:** Backport the tested routing logic to v7.3.6 using the
+comment-only size adjustment. It addresses the sole failed checklist
+item without changing behavior.
 
 ### Verification
 
-| Phase | Verification action and result |
+| Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject and supplied blob IDs to
-`fc6b7cfdbcf01f5355ae0f870af78bbc72a73c82`. Read the full commit
-message, author, committer, and all four trailers. |
-| 2 | Inspected the complete diff, line counts, release switch, drain
-notification, frontend state transitions, and card-mutex acquisition.
-These establish the completed-drain distinction and the placement of
-STOP. |
-| 3 | Ran line-limited blame, inspected the introducing source and
-adjacent commits, checked ancestry, and searched path-limited file and
-author history. Confirmed the introducing commit is absent from v3.13,
-present in v3.14, and present at `HEAD`. Read the relevant maintainer
+| 1 | Located the upstream commit by exact subject and path on
+`origin/master`. Read its full message, author, committer and trailers,
+and compared them with the supplied candidate. |
+| 2 | Inspected the upstream commit diff and both named Git blobs. `git
+diff --numstat` confirmed +97/−0. Counting default-context hunk bodies
+and running `checkpatch.pl` independently produced 109 lines. |
+| 3 | Ran line-limited blame on the NVIDIA probe, codec ID, allocator,
+open, prepare and close paths. Inspected the originating diffs, checked
+release ancestry with `git merge-base --is-ancestor`, and searched path-
+limited file, function and author history. Read the local `SOUND`
+maintainer entry. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read both archived threads,
+including the v1 review and v2 maintainer reply. Direct web and initial
+archive-search requests failed. The thread mboxes and correctly formed
+`liblore` queries supplied the results, including a successful stable-
+archive control search. |
+| 5 | Traced the ALSA prepare ioctl through the HDA controller and codec
+ops. Enumerated the generic fixup call sites, read the ELD and silent-
+stream guards, and compared the NVIDIA diff with the Intel
+implementation and local selector helpers. [Generic HDMI
+callback](/home/sasha/linux-cve/sound/hda/codecs/hdmi/hdmi.c:823) · [PCM
+prepare](/home/sasha/linux-cve/sound/hda/codecs/hdmi/hdmi.c:1643) |
+| 6 | Verified the release using `git describe HEAD` and the Makefile.
+Compared the driver and private header to the candidate’s parent,
+checked the indexed apply, and searched local history for equivalent
+fixes. Built the patched `nvhdmi.o` in a temporary directory and
+verified its new fixup symbol with `nm`. This was an object build
+against prepared headers; the workspace `.config` has HDMI codec support
+disabled. |
+| 7 | Inspected the local codec Kconfig, Kbuild, probe dispatch, ID
+table, `MAINTAINERS`, and the most recent 20 HDMI-directory history
 entries. |
-| 4 | The initial `b4 dig` matched the patch ID but timed out amid
-archive errors. `b4 dig -w` recovered the submission and recipients.
-After `-a` timed out, `b4 mbox` recovered all five revision threads.
-Compared their patch IDs, checked direct replies, and read the cover
-letter, review discussion, and maintainer response. Direct web and
-stable-list lookups were incomplete. |
-| 5 | Traced the ioctl, completion, file-release, operations-table,
-frontend trigger, backend counter, hardware-free, and shutdown paths in
-the checkout. Cross-checked Q6ASM registration and drain handling
-against the DB845c device tree. |
-| 6 | Verified `HEAD`, Makefile version, local configuration, file
-history, and clean patch application. Built a temporary patched object
-with compressed ASoC enabled. The reviewed source files have no working-
-tree changes. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the ASoC Makefile, the last 20
-subsystem commits, and the local history of the affected file. |
-| 8 | Compiled and ran a temporary harness using the local drain-notify,
-core-release, frontend-trigger, frontend-free, and backend-trigger
-functions. Compared original and patched behavior for completed full
-drain, drain in progress, completed partial drain, running close,
-explicit STOP, never-started close, and shared-backend close. All
-assertions passed, including the remaining shared user’s final STOP.
-Hardware callbacks and surrounding kernel services were mocked. |
-| 9 | Compared the results with the checkout’s stable rules.
-**Unverified:** physical-device behavior on patched 7.3.6, field
-incidence, and any separate stable-list discussion. The verdict rests on
-the verified local state and callback behavior. |
+| 8 | Cross-checked the author’s observations against local converter
+allocation, close, prepare and device-access paths. **Unverified:**
+prevalence on other GPUs, the first affected runtime release, and
+independent hardware reproduction on v7.3.6. |
+| 9 | Read the checkout’s stable rules. Compared the shortened diff’s
+source after stripping comments, ran `git apply --check --index`, and
+obtained **0 errors, 0 warnings, 99 lines checked** from
+`checkpatch.pl`. The tracked driver file remained clean. |
 
 **YES**
 
- sound/soc/soc-compress.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ sound/hda/codecs/hdmi/nvhdmi.c | 97 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
 
-diff --git a/sound/soc/soc-compress.c b/sound/soc/soc-compress.c
-index b8402802ae784..e827c41b104e2 100644
---- a/sound/soc/soc-compress.c
-+++ b/sound/soc/soc-compress.c
-@@ -207,6 +207,16 @@ static int soc_compr_free_fe(struct snd_compr_stream *cstream)
- 	struct snd_soc_dpcm *dpcm;
- 	int stream = cstream->direction; /* SND_COMPRESS_xxx is same as SNDRV_PCM_STREAM_xxx */
+diff --git a/sound/hda/codecs/hdmi/nvhdmi.c b/sound/hda/codecs/hdmi/nvhdmi.c
+index 94671ad24b5eb..e61ad1624dfba 100644
+--- a/sound/hda/codecs/hdmi/nvhdmi.c
++++ b/sound/hda/codecs/hdmi/nvhdmi.c
+@@ -66,6 +66,102 @@ static const struct drm_audio_component_audio_ops nvhdmi_audio_ops = {
+ 	.master_unbind = snd_hda_hdmi_acomp_master_unbind,
+ };
  
-+	/*
-+	 * The core will not send a STOP trigger on free if the device is in
-+	 * DRAIN state, but we need to stop BE and FE before we can proceed to
-+	 * free the stream.
-+	 * Run the STOP trigger if the DPCM state is START (DRAIN is not
-+	 * changing the DPCM state).
-+	 */
-+	if (fe->dpcm[stream].state == SND_SOC_DPCM_STATE_START)
-+		cstream->ops->trigger(cstream, SNDRV_PCM_TRIGGER_STOP);
++/*
++ * All pins of these codecs share one connection list, as on Intel.  An idle
++ * pin left selecting the converter that another pin streams on takes that
++ * stream: the display that plays stays silent and the audio goes to the
++ * other display instead.  Seen on GB202 (0x10de00aa) with an HDMI TV and a
++ * DP monitor: whenever the monitor's PCM was opened first (PipeWire probes
++ * every PCM at start-up), its pin kept the converter the TV got next.
++ *
++ * Move every other connected pin off the converter just assigned, to a
++ * converter nobody uses.
++ */
++static void nvhdmi_not_share_assigned_cvt(struct hda_codec *codec,
++					  hda_nid_t pin_nid, int dev_id,
++					  hda_nid_t cvt_nid)
++{
++	struct hdmi_spec *spec = codec->spec;
++	struct hdmi_spec_per_pin *per_pin;
++	struct hdmi_spec_per_cvt *per_cvt;
++	int pin_idx, cvt_idx, mux_idx, curr, dev_id_saved;
 +
- 	snd_soc_card_mutex_lock(fe->card);
++	if (!cvt_nid)
++		return;
++
++	for (pin_idx = 0; pin_idx < spec->num_pins; pin_idx++) {
++		per_pin = get_pin(spec, pin_idx);
++		/* no display on this pin */
++		if (!per_pin->pcm)
++			continue;
++		if (per_pin->pin_nid == pin_nid && per_pin->dev_id == dev_id)
++			continue;
++		if (per_pin->dev_id >=
++		    snd_hda_get_num_devices(codec, per_pin->pin_nid) + 1)
++			continue;
++
++		dev_id_saved = snd_hda_get_dev_select(codec, per_pin->pin_nid);
++		snd_hda_set_dev_select(codec, per_pin->pin_nid, per_pin->dev_id);
++		curr = snd_hda_codec_read(codec, per_pin->pin_nid, 0,
++					  AC_VERB_GET_CONNECT_SEL, 0);
++		if (curr < 0 || curr >= per_pin->num_mux_nids ||
++		    per_pin->mux_nids[curr] != cvt_nid)
++			goto restore;
++
++		for (cvt_idx = 0; cvt_idx < spec->num_cvts; cvt_idx++) {
++			per_cvt = get_cvt(spec, cvt_idx);
++			if (per_cvt->assigned || per_cvt->cvt_nid == cvt_nid)
++				continue;
++			for (mux_idx = 0; mux_idx < per_pin->num_mux_nids; mux_idx++)
++				if (per_pin->mux_nids[mux_idx] == per_cvt->cvt_nid)
++					break;
++			if (mux_idx == per_pin->num_mux_nids)
++				continue;
++			codec_dbg(codec,
++				  "hdmi: move pin 0x%x off cvt 0x%x to cvt 0x%x\n",
++				  per_pin->pin_nid, cvt_nid, per_cvt->cvt_nid);
++			snd_hda_codec_write_cache(codec, per_pin->pin_nid, 0,
++						  AC_VERB_SET_CONNECT_SEL,
++						  mux_idx);
++			break;
++		}
++restore:
++		snd_hda_set_dev_select(codec, per_pin->pin_nid, dev_id_saved);
++	}
++}
++
++/*
++ * The hardware can drop a pin's converter selection, e.g. on a display
++ * reset.  snd_hda_hdmi_generic_pcm_prepare() relies on pin_cvt_fixup() to
++ * restore it, as i915_pin_cvt_fixup() does on Intel.
++ */
++static void nvhdmi_verify_pin_cvt_connect(struct hda_codec *codec,
++					  struct hdmi_spec_per_pin *per_pin)
++{
++	int curr;
++
++	curr = snd_hda_codec_read(codec, per_pin->pin_nid, 0,
++				  AC_VERB_GET_CONNECT_SEL, 0);
++	if (curr != per_pin->mux_idx)
++		snd_hda_codec_write_cache(codec, per_pin->pin_nid, 0,
++					  AC_VERB_SET_CONNECT_SEL,
++					  per_pin->mux_idx);
++}
++
++static void nvhdmi_pin_cvt_fixup(struct hda_codec *codec,
++				 struct hdmi_spec_per_pin *per_pin,
++				 hda_nid_t cvt_nid)
++{
++	if (per_pin) {
++		snd_hda_set_dev_select(codec, per_pin->pin_nid, per_pin->dev_id);
++		nvhdmi_verify_pin_cvt_connect(codec, per_pin);
++		nvhdmi_not_share_assigned_cvt(codec, per_pin->pin_nid,
++					      per_pin->dev_id, per_pin->cvt_nid);
++	} else {
++		nvhdmi_not_share_assigned_cvt(codec, 0, 0, cvt_nid);
++	}
++}
++
+ static int probe_generic(struct hda_codec *codec)
+ {
+ 	struct hdmi_spec *spec;
+@@ -77,6 +173,7 @@ static int probe_generic(struct hda_codec *codec)
+ 	codec->dp_mst = true;
  
- 	snd_soc_dpcm_mutex_lock(fe);
+ 	spec = codec->spec;
++	spec->ops.pin_cvt_fixup = nvhdmi_pin_cvt_fixup;
+ 
+ 	err = snd_hda_hdmi_parse_codec(codec);
+ 	if (err < 0) {
 -- 
 2.53.0
 
