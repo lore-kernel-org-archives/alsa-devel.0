@@ -2,108 +2,104 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAC86072A26
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A25660C9818
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=TDozUybx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+LZaGD/
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qyvvg7kM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SoKDYoiK
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9E2136032F;
-	Mon, 21 Dec 2026 18:24:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9E2136032F
+	by alsa0.perex.cz (Postfix) with ESMTPS id AB8A260230;
+	Mon, 21 Dec 2026 18:24:43 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz AB8A260230
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873871;
-	bh=yYJiPohLtlL+rtllrwCz6sBCjHcoIYczwHhJ5ghLIys=;
+	s=default; t=1797873893;
+	bh=qtbPAJHcYrKcH6vQ0rxJOsu2AUvnC1Zr2L6CJUvNbBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=TDozUybxjgeO1e9H9zhnxD8684snrCbyQhSw5i3B58q7AnRE3d4Yc4RyKEoN9MVN8
-	 Lpzw4cqkUyLXMN8ZzvOr2yL1GTWa9xd5y7EaviAutsLlNdRbgexgZA9jyUYtN49Fnl
-	 Y6SrZPd4hLx8YarDVS1cfaNuoXyQyONCaFuNhSeg=
+	b=qyvvg7kM92TsjPFSYpQinHC3vRm75394ipH1NbFv8hwkio5tcHmTk4LKZEtJP3ssR
+	 Rv1DypT+FFiWD976O3dL5RBqyJ6uNtUneXG9BIdS5YAVrVerJvTH7Z5nyQUKg7eveP
+	 pYeFsCcuQH5nq3uQn5nlLAYQ36VLKwtymTkYOF7w=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5FCFCF806D8; Mon, 21 Dec 2026 18:21:34 +0100 (CET)
+	id DB9B5F80759; Mon, 21 Dec 2026 18:22:04 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 16540F806DD;
-	Mon, 21 Dec 2026 18:21:34 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 7B848F80760;
+	Mon, 21 Dec 2026 18:22:04 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B2AECF80642; Mon, 21 Dec 2026 18:21:29 +0100 (CET)
+	id 765A1F806AF; Mon, 21 Dec 2026 18:21:58 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873688;
-	b=Wj5HT10yw/qeuCwcfA/ixelzjhnNkZ1dy1reqdRMY4SZR9AX8J8CdNSwwWa4mXvRV/aj
-	 07TrXWKjlHPuOOQiyiMlNyEOWWHKhTeRqd604VZ+6oVa8KfbCCvSgaxXUi7n4XFh5E0QW
-	 jKoaDPkWYrGoql+Tz8MI95sV6LEphjkNrnex2l6iy7ErPKDBsLsg6SbwvPVal7OQt5Md+
-	 qdpj20hLa/loxkDllDwS+Wu3nP1j0OBvf/r37NC/J4NShJ+Llo+BgvsEsgTs6jhbOMvsa
-	 nClf6Mh6TrF2h9xYJdq+mMZeneQKVId9XHxPtcR0CIQybxFc+O3j5enM0q6dUpfagVw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873714;
+	b=Ly6YfrD0RBwcse4WQN5DHyM+vFuflg6+0Ks2AeQbT6QAbPLKmRTrwO9mI/EGWxm12AzM
+	 SNrEmkV1RI1RFARhxlOXgomRmY0j7xDniBQUb0VI4LkmZwH2xOrsWCL8tZL+5BockMFM2
+	 cExMTGnFSZsO4IBuNNtxYYo9yh55K28onJriFs/hNYpROjZ/V2sAdO2cFeyDsLpCcCcGc
+	 58+6vKmgMJLtypo7KKzGqhTJ0friZE0Wj/b7gZlhFQe0LuVp8Nsz1Kbct4PIt8pFhrjkK
+	 6TamX+AgdnnL8FrVdiYmdb5PZ/mK9fgxERIsTRvGqrr4akOaSJidOAnfnXICbIucq6g==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873688;
+	c=relaxed/simple; t=1797873714;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=yYJiPohLtlL+rtllrwCz6sBCjHcoIYczwHhJ5ghLIys=;
-	b=sJcuP9zv8pnbI/0gyR8+RURUK8m99bb/VCpcpJ9xrVCffc+BuXYT4DoHQGqrlXkcPRtL
-	 RgK8iudWC7eHwAcQprx39BHkoS3JT4MxjxrHQzgu19IYMZyHuxGWOGYM/6BQr7pBblhj+
-	 ID2X6Bo/MZFdhKiwaVENeLJS5FXlHhLVx1hnJueXXYh9HHVSAFoixxxlVykAUaYq64O8b
-	 TL2m1lEDpgeAKydhE02s9pTk1LD409huRvf1HFHL/mMQ6Pc0/pf9D5ua8f/Ud9k5tzqst
-	 UoN9Hy/W1RxYZAgFV6UQzscJ+KWqzZzIqJxXEaYJL3ME4vZR3JZl9JDkTYWmlVaFusw==
+	bh=qtbPAJHcYrKcH6vQ0rxJOsu2AUvnC1Zr2L6CJUvNbBw=;
+	b=BlRBLdl9XKpNACWGJhGvvXup/GbrvZa4CPbOcq3DSjmYpf4iOTrU4jwR9snv9ZmgCJtc
+	 lVSpulmXRA1hc5liWOA/KJx+hEYTZVTisPJ6B857snuWzkv7AKHGRV/hvlY3bSabXIeZk
+	 B/11m36cjkZQSQM4Go6MNmeLTePbk11Wq+YHaRhypIYvE9yEr+Zl7Lb7Ha5cCWa3te57w
+	 Dbqn3BBJkBdC0zTxFHjmMQ6QGDTmkbke6WX/q+XPhHwLTmJBMnD0fphnaSuurLA2AIT7q
+	 twcPbOeYyRXXQA5eI29Sjtrgc8bv77cAtSsLoh5dKO/Ql7KnWUYeQpnARHtY+8ymuDQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="g+LZaGD/";
+ header.s=k20260515 header.b=SoKDYoiK;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id B1D7AF8060D;
-	Mon, 21 Dec 2026 18:21:25 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B1D7AF8060D
+	by alsa1.perex.cz (Postfix) with ESMTPS id BEC09F8072C
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:21:52 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz BEC09F8072C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=g+LZaGD/
+ header.s=k20260515 header.b=SoKDYoiK
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 875D2416C3;
-	Mon, 21 Dec 2026 17:21:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0B4C1F000DC;
-	Mon, 21 Dec 2026 17:21:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8698E4141B;
+	Mon, 21 Dec 2026 17:21:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E231F000DB;
+	Mon, 21 Dec 2026 17:21:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873684;
-	bh=4auASIgoXVEPkn3t28XlRCmyxpMGdA+o2eLWuSEFZwI=;
+	s=k20260515; t=1797873711;
+	bh=bQVUKLFhMWRMQ4L994WdPOfrAXSPXEFpVNGNExW0jJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g+LZaGD/Pe61Yn9l8Zb6TGBNRPiAlXdertf3Grc5sXTYr8ZU5lQ9+lDplVp42vInM
-	 MFCshVDJTFKjL6Rh844fu1f4DG1ia4K2Ev/QC0g9IIOwxwwVvk0hr+xgFassSQgYPQ
-	 7IEVMBeFAMEU5LWz8MriEblSUkM5TB9u7qgTtgLjw2NFaeUDAcZKkz3iI6UsKB/i2z
-	 ryUWtRpqK3DvHolvF0uyksQA6rMgqb2pRUtjQGZr8iJm4SRD7sdHDYgonSFcAeT7h2
-	 XKCDvvoBQgIQ6cw8NOgFfCC8+87IECgZFbDC5Dvv9f/WAfKtDH5qj9PM1Ad2eaaY4v
-	 dvtU46s7VEsAA==
+	b=SoKDYoiKqEkRXUtqA7VmmVMaTfkB94TXnzLMwgScbvCooWS6LeaQa6chPVs++LR3g
+	 A80Jzi2ic8U6OfJkNN0OLsJjFFetHchiIxTIArJCTkgFjcHZsd2bL8af6GVaN7I4qJ
+	 CaynFd2uDGgdYLXGbOdJzFUVtZP5je2HYAokBR+uCVrJ+8W0Nt1zYQaF7jOwql0EYm
+	 6OnCKhsz2cgCKbQlNqgxEyDXpxR/UKaSJUYZsrTViHpp2txlERZ68nwVrMwk6LHXJF
+	 1Ya35bGWN4THXLp2hZZ8ava8sXk96QiJhWUm0qWEiHUUQnsc/FlLWNedspfZSLvX3Z
+	 yDAW7Ic2QVvBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
+	oder_chiou@realtek.com,
 	lgirdwood@gmail.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	sound-open-firmware@alsa-project.org,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: Intel: Make sure that link and host
- DMA is coupled after use
-Date: Mon, 21 Dec 2026 11:52:59 -0500
-Message-ID: <20261221171316.1184659-264-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5616: Move mclk acquisition
+ to the i2c probe
+Date: Mon, 21 Dec 2026 11:53:14 -0500
+Message-ID: <20261221171316.1184659-279-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -114,8 +110,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: XBQRC2Q3I232ZMY57GG3P7FUMHUOGDZI
-X-Message-ID-Hash: XBQRC2Q3I232ZMY57GG3P7FUMHUOGDZI
+Message-ID-Hash: 6WRYLIYJ2HIPQ72L3KU76OT5CD7E54XR
+X-Message-ID-Hash: 6WRYLIYJ2HIPQ72L3KU76OT5CD7E54XR
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -127,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/XBQRC2Q3I232ZMY57GG3P7FUMHUOGDZI/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6WRYLIYJ2HIPQ72L3KU76OT5CD7E54XR/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -135,374 +131,333 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 0688699b3612ebd44118a033ab3101f087d7a832 ]
+[ Upstream commit b5c9df40ca561ac61df68834c667400640a24f75 ]
 
-Couple the Host and Link DMA when the stream is put.
-When the hda_dsp_stream_hw_free() is called the Link DMA might be still
-locked and we would leave the DMAs decoupled.
-hda_dsp_stream_hw_free() is not called for code loader use or in case of
-probes or trace use for example.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the codec clock with devm_clk_get_optional(component->dev, ...) in the
+component probe therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20261009052942.17346-1-peter.ujfalusi@linux.intel.com
+Move the devm_clk_get_optional() to rt5616_i2c_probe() so the clk
+reference is tied to the physical device lifetime.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-11-chancel.liu@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `0688699b3612` to **v7.3.6** using the author’s first posted
-revision. It applies cleanly and has exactly the same added and removed
-lines as the upstream commit. The fix addresses a reported audio
-failure: after using SOF in DSP mode, switching to DSP-less mode or
-legacy HDA could require a reboot. The author observed this after
-firmware loading alone, without playing audio. [Author’s failure report]
-(https://github.com/thesofproject/linux/pull/5525#issuecomment-
-3271245077) · [Firmware-loader case](https://github.com/thesofproject/li
-nux/pull/5525#discussion_r2334131395)
+**Backport `b5c9df40ca56` to the checked-out v7.3.6 tree.** Each time an
+ASoC card binds while its RT5616 codec stays attached, the current
+driver acquires another managed clock handle. Card unbind leaves that
+handle on the I²C device’s resource list. The patch moves acquisition to
+the callback that owns the resource, applies without modification, and
+passed a driver-object build and a targeted callback test. RT5616
+hardware testing remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: SOF: Intel:`. The action is “Make sure.” The
-intent is to restore host/link DMA coupling when a stream is released. |
-| 1.2 Tags | `Signed-off-by: Peter Ujfalusi
-<peter.ujfalusi@linux.intel.com>` · `Reviewed-by: Bard Liao <yung-
-chuan.liao@linux.intel.com>` · `Link: https://patch.msgid.link/202610090
-52942.17346-1-peter.ujfalusi@linux.intel.com` · `Signed-off-by: Mark
-Brown <broonie@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The author identifies two gaps. PCM hardware cleanup can
-run while the link is still owned. Firmware loading, probes and tracing
-can release streams without calling PCM hardware cleanup at all. The
-message gives no affected version, crash trace or user-visible symptom.
-The SOF project discussion supplies the mode-switch failure. |
-| 1.4 Hidden fix | This is a hardware-state correctness fix. Software
-can mark the host stream free while its hardware channel remains
-decoupled. |
+- **1.1 Record:** Subsystem `ASoC: codecs: rt5616`. Action `Move`. The
+  stated intent is to acquire the optional master clock once per I²C
+  driver binding.
+- **1.2 Record:** The three trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Link:` to the submission below, and `Signed-
+  off-by: Mark Brown <broonie@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+  trailers. [Original submission](https://patch.msgid.link/2026092306130
+  5.4041197-11-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author describes a clock reference retained across
+  card unbind because `component->dev` is the codec’s I²C device. The
+  message identifies repeated binding as the trigger and gives no
+  affected version, crash trace, or observed audio failure.
+- **1.4 Record:** The subject describes a code move, but the body
+  explicitly identifies a resource leak. The local allocation and
+  teardown paths confirm it.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/sof/intel/hda-stream.c`, **19
-insertions and 2 deletions**. Only `_hda_dsp_stream_put()` changes. |
-| 2.2 Before and after | The old loop marked the matching host stream
-closed and continued scanning other streams for DMI L1 compatibility.
-The patch makes the iteration variables loop-local and saves the actual
-match. After the scan, while still holding `bus->reg_lock`, it clears
-that stream’s `PPCTL` bit for an unpaired DSP-mode release if the link
-is free. Saving the match matters because the loop can finish on a
-different stream. |
-| 2.3 Mechanism | Clearing `BIT(hstream.index)` in
-`SOF_HDA_REG_PP_PPCTL` couples that host/link channel. A locked link
-still needs independent operation. If the link is released last, the HDA
-core already checks whether the host is closed and performs the
-coupling. [Local host release](/home/sasha/linux-
-cve/sound/soc/sof/intel/hda-stream.c:292) · [Local link
-release](/home/sasha/linux-cve/sound/hda/core/ext/stream.c:395) |
-| 2.4 Quality | The update uses the same register, mask and lock order
-as local PCM hardware cleanup. The masked helper skips the write when
-the bit is already clear. The guards cover DSP-less mode, paired
-release, a missing match and an owned link. The change adds no
-interface. [Existing PCM cleanup](/home/sasha/linux-
-cve/sound/soc/sof/intel/hda-stream.c:757) · [Masked register
-helper](/home/sasha/linux-cve/sound/soc/sof/ops.c:46) |
+- **2.1 Record:** One file, `sound/soc/codecs/rt5616.c`, with five
+  insertions and five deletions across two probe callbacks. This is a
+  single-driver change.
+- **2.2 Record:** The first hunk removes the clock lookup and error
+  return from `rt5616_probe()`, which still stores the component
+  pointer. The second inserts the lookup and the same error check in
+  `rt5616_i2c_probe()`, after private data is installed and before
+  regmap setup or hardware access. [Component probe](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1221) · [I²C probe](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1336)
+- **2.3 Record:** This is a resource-lifetime bug. With a supplied
+  clock, each successful lookup allocates a clock consumer, takes a
+  clock-core reference, and registers a managed release. A later bind
+  overwrites `rt5616->mclk` while the earlier acquisition remains on the
+  device’s list. With the real managed-clock helper, even an absent
+  optional clock can leave a devres record containing `NULL`. [Clock
+  acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
+  lookup and release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22)
+- **2.4 Record:** The lookup uses the same device and clock name. Its
+  meaningful behavior change is timing: a provider error, including
+  `-EPROBE_DEFER`, now exits I²C probe before component registration. An
+  absent optional clock still succeeds. Clock enable and disable remain
+  in the bias callback. [Optional-clock semantics](/home/sasha/linux-
+  cve/include/linux/clk.h:1251) · [Bias handling](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1178)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `a1d1e266b445` introduced setup that decoupled DMA and a
-host put that only cleared `opened`. It first appeared in the v5.2
-development cycle. `93146bc22f61`, present by v5.3-rc1, added
-conditional coupling at PCM `hw_free`. Both are ancestors of this
-checkout. This dates the release-path omission. The first release with
-the reported mode-switch symptom is unverified. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I followed
-blame to the two commits above and inspected their diffs. |
-| 3.3 Related changes | `89e1d632bb29` introduced the local paired
-get/put helpers. `8834ae896bfe` added shared DMA preparation and
-cleanup. Both paths are present here. `2271de29a097` later added a
-compressed-stream position reset to the upstream context. |
-| 3.4 Author | `MAINTAINERS` lists both Peter Ujfalusi and reviewer Bard
-Liao as SOF maintainers, and Mark Brown as an ASoC maintainer. Peter’s
-local history includes `34d466aaa0d5` on link DMA allocation and
-`dc15652b92a8` on HDA stream state. [SOF maintainers](/home/sasha/linux-
-cve/MAINTAINERS:25691) |
-| 3.5 Dependencies | The candidate is standalone. Neither the position
-reset nor the later compressed-stream ops supply anything the fix uses.
-The author’s v1 diff and the local build independently confirm this. |
+- **3.1 Record:** `76d3204eaa93` introduced managed MCLK acquisition in
+  the codec probe, first released in v4.6. `01f8902fe451` carried it
+  into the component probe. Blame attributes the current optional-get
+  lines to `f76de61ad1eb`, first released in v6.9. That change preserved
+  the original lifetime mismatch. Both clock changes are ancestors of
+  local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target to follow. Blame, the
+  introducing diffs, and release ancestry establish provenance
+  independently.
+- **3.3 Record:** Recent local driver history includes `83a32d22b509`,
+  which propagates a resume cache-sync error, and `910714d4e79b`, which
+  changes I²C ID initializers. Neither changes clock ownership. The
+  submission belongs to a series of codec fixes.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `4c51a83a4fe8` on machine-driver MCLK management, and
+  upstream history includes the corresponding RT5640 fix `e68e66353b8e`.
+  `MAINTAINERS` lists Oder Chiou for Realtek codecs and Mark Brown and
+  Liam Girdwood for ASoC. [Realtek maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:22991) · [ASoC maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The candidate uses an existing private field, helper,
+  and I²C callback. The neighboring series patches modify other codecs.
+  The RT5616 change builds on this checkout independently.
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the upstream patch ID
-to v2. It found v1 on October 8 and v2 on October 9, 2026. Mark Brown
-requested a rebase because v1 did not apply to his tree. Peter
-identified `2271de29a097` as the context change. The retrieved threads
-contain no technical NAK or stable nomination. [v1
-thread](https://lore.kernel.org/linux-
-sound/20261008090045.15008-1-peter.ujfalusi@linux.intel.com/T/) · [v2
-thread](https://lore.kernel.org/linux-
-sound/20261009052942.17346-1-peter.ujfalusi@linux.intel.com/T/) |
-| 4.2 Review | `b4 dig -w` identified Peter Ujfalusi, Liam Girdwood,
-Mark Brown, Kai Vehmanen, Bard Liao, Pierre-Louis Bossart and `linux-
-sound`. In the SOF review, Bard caught the need to retain the matched
-stream after the loop. The posted patch contains that correction.
-[Bard’s review](https://github.com/thesofproject/linux/pull/5525#discuss
-ion_r2303630828) |
-| 4.3 Bug report | The author explicitly reported that switching from
-DSP mode to DSP-less or legacy HDA failed until reboot because channels
-remained decoupled. He described mode switching as an infrequent
-developer use case. I verified one first-hand report. The number of
-additional affected users is unknown. [Failure report](https://github.co
-m/thesofproject/linux/pull/5525#issuecomment-3271245077) · [Frequency as
-sessment](https://github.com/thesofproject/linux/pull/5525#discussion_r2
-381345939) |
-| 4.4 Series and concerns | This was a single patch. Reviewers also
-questioned multi-link amplifier aggregation. The author subsequently
-checked the link-last release case and identified the host side as the
-missing operation. Local HDA core code corroborates that release
-ordering. Physical multi-link validation remains unverified. [Review
-follow-up](https://github.com/thesofproject/linux/pull/5525#discussion_r
-2472853391) |
-| 4.5 Stable discussion | I found no stable-specific technical objection
-or nomination in the retrieved material. Direct stable-archive requests
-and the list-filtered search returned access or server errors, so the
-wider archive result is **unverified**. |
+- **4.1 Record:** `b4 dig` matched v2 patch 10/21 by patch ID. It found
+  v1 on September 21 and v2 on September 23, 2026. The v1 RT5616 diff
+  has the same patch ID as the commit. The cover letter credits Cezary
+  Rojewski with requesting the subject-prefix change. Mark Brown
+  confirmed upstream application. I found no RT5616-specific objection,
+  stable nomination, or newer revision in the retrieved discussion. [v1
+  patch](https://patch.msgid.link/20260921104640.1941554-11-
+  chancel.liu@oss.nxp.com) · [v2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Brown,
+  Girdwood, Chiou, Rojewski, `linux-sound`, and `linux-kernel`. Rojewski
+  reviewed neighboring codec patches. I found no individual review tag
+  for RT5616. [Submission](https://patch.msgid.link/20260923061305.40411
+  97-11-chancel.liu@oss.nxp.com)
+- **4.3 Record:** The author explicitly says the series came from code
+  inspection after observing the pattern during repeated WM8962 card
+  binding. The author did not hardware-test the individual codecs. I
+  found no RT5616-specific user report, affected-user count, or measured
+  memory loss. [Testing account in cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The 21-patch series addresses resources retained
+  across card unbind in several codecs. RT5616 needs no shared
+  infrastructure or sibling fix. [Series](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.5 Record:** Stable-list searches produced no matching discussion
+  in the retrieved subjects. Direct archive access and narrower queries
+  returned HTTP errors, so a separate stable discussion remains
+  unverified. This carries no weight in the verdict.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `_hda_dsp_stream_put()` is the only modified
-function. |
-| 5.2 Callers | Its direct callers are `hda_dsp_stream_put()` and
-`hda_dsp_stream_pair_put()`. The ordinary wrapper serves PCM close,
-probe shutdown, trace release and initialization-error cleanup, plus
-shared data-stream preparation errors and cleanup. The paired wrapper
-serves paired data streams, including SoundWire BPT. |
-| 5.3 Callees | The new operation calls `snd_sof_dsp_update_bits()`,
-which takes `sdev->hw_lock` and performs a masked register update. The
-paired path calls `snd_hdac_ext_stream_release()` after dropping
-`bus->reg_lock`. |
-| 5.4 Reachability | ALSA file release reaches the SOF PCM close
-callback and then host put. DPCM runs front-end hardware cleanup before
-back-end hardware cleanup. Thus the front end can see the link locked,
-and link release can still see the host open. Final host put is where
-both conditions become clear. Separately, `hda_cl_cleanup()` explicitly
-passes `pair=false` to data-stream cleanup, establishing the firmware-
-only path. [DPCM ordering](/home/sasha/linux-cve/sound/soc/soc-
-pcm.c:2176) · [PCM close](/home/sasha/linux-cve/sound/soc/sof/intel/hda-
-pcm.c:345) · [Loader cleanup](/home/sasha/linux-
-cve/sound/soc/sof/intel/hda-loader.c:218) |
-| 5.5 Sibling behavior | Generic HDA host release already couples an
-unused link, and generic link release couples a closed host. Local SOF
-probe and trace teardown call host put directly. Both therefore benefit
-from correcting the common release function. [HDA host
-release](/home/sasha/linux-cve/sound/hda/core/ext/stream.c:386) · [Probe
-shutdown](/home/sasha/linux-cve/sound/soc/sof/intel/hda-probes.c:49) ·
-[Trace release](/home/sasha/linux-cve/sound/soc/sof/intel/hda-
-trace.c:73) |
+- **5.1 Record:** The two modified functions are `rt5616_probe()` and
+  `rt5616_i2c_probe()`. Both already exist locally.
+- **5.2 Record:** `snd_soc_bind_card()` probes link components through
+  `soc_probe_link_components()` → `soc_probe_component()` →
+  `snd_soc_component_probe()`, which dispatches to `rt5616_probe()`. The
+  I²C core separately dispatches to `rt5616_i2c_probe()` through the I²C
+  driver’s `.probe`. [ASoC dispatch](/home/sasha/linux-
+  cve/sound/soc/soc-core.c:1582) · [Component
+  callback](/home/sasha/linux-cve/sound/soc/soc-component.c:328) · [I²C
+  dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:592)
+- **5.3 Record:** RT5616 registers its component using `&i2c->dev`, and
+  `snd_soc_component_alloc()` stores that device in `component->dev`.
+  Card teardown clears `component->card`. RT5616 provides no component
+  `.remove` callback to put the clock. The I²C core releases the
+  client’s managed resources on driver removal or failed probe.
+  [Registration](/home/sasha/linux-cve/sound/soc/codecs/rt5616.c:1383) ·
+  [Device assignment](/home/sasha/linux-cve/sound/soc/soc-
+  component.c:32) · [Card teardown](/home/sasha/linux-cve/sound/soc/soc-
+  core.c:1425) · [I²C cleanup](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:598)
+- **5.4 Record:** The RK3036 Kylin board describes a `simple-audio-card`
+  linked to an RT5616 with a named `mclk`. Its machine driver registers
+  the card on a separate platform device. Driver bind and unbind are
+  reachable through owner-writable sysfs attributes, so an
+  administrative machine-driver rebind can exercise the path while the
+  codec stays attached. [Board wiring](/home/sasha/linux-
+  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [Machine
+  driver](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732) ·
+  [Bind permissions](/home/sasha/linux-cve/drivers/base/bus.c:251)
+- **5.5 Record:** Local `rt5640_probe()` has the same component-device
+  clock lookup. Its separate upstream fix confirms that the series
+  handled the two drivers independently. [RT5640
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/rt5640.c:2671)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and defect | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. Its Makefile independently reports 7.3.6. Its unpaired
-host release clears `opened` and exits without updating the channel’s
-`PPCTL` bit. |
-| 6.2 Backport difficulty | **Context-only adjustment.** `git apply
---check` on the committed diff failed at the absent `s->curr_pos = 0`
-context line. The author’s v1 passed the same check, applied with zero
-fuzz to a copy of the local source, and built as `hda-stream.o` with
-`CONFIG_SND_SOC_SOF_HDA_COMMON=y`. I compared every added and removed
-line between revisions. They are identical. [Applicable v1 patch](https:
-//patch.msgid.link/20261008090045.15008-1-
-peter.ujfalusi@linux.intel.com) |
-| 6.3 Other fixes | Local PCM `hw_free` covers only an idle link at that
-earlier callback. The separate controller-stop fix `83b15cf6a611` stops
-command and position-buffer DMA at teardown. It does not clear the per-
-stream coupling bit. Local source and file history show the host-release
-gap remains. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`; the Makefile independently reports 7.3.6. The affected
+  lookup is present at line 1226. [Local version](/home/sasha/linux-
+  cve/Makefile:2) · [Local lookup](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5616.c:1226)
+- **6.2 Record:** `git apply --check --verbose` succeeded. The second
+  hunk had an 11-line offset and required no edit. I applied the exact
+  diff to a temporary copy and built `sound/soc/codecs/rt5616.o` with
+  RT5616, ASoC, I²C, and the common clock framework enabled.
+- **6.3 Record:** Comparison with the candidate’s parent showed local
+  differences in resume handling and DAI format declarations. Neither
+  changes either probe’s clock handling. Path-limited history and the
+  current code show no equivalent repair.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, platform-specific. This is Intel SOF
-HDA stream management. The local Makefile builds the affected file into
-the SOF Intel HDA common driver. |
-| 7.2 Activity | The last 20 local Intel SOF commits include recent
-fixes to controller teardown, SoundWire BPT shutdown and link DMA
-allocation. The missing host-release operation predates those changes. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification. The
+  patch changes only the Realtek RT5616 ASoC codec driver, behind
+  `CONFIG_SND_SOC_RT5616`, which depends on I²C.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1854)
+- **7.2 Record:** The local codec subsystem is active. Its last 20
+  commits include clock, power, and unbind fixes across several drivers.
+  The RT5616 acquisition itself is long-standing, as established by
+  blame and release ancestry.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of Intel SOF HDA hardware running in DSP mode
-can reach the affected release path. The documented symptom affects the
-narrower group switching that hardware to DSP-less or legacy HDA without
-rebooting. |
-| 8.2 Trigger | Firmware loading alone was sufficient in the author’s
-report. A user with PCM-device access can also reach host release by
-closing a stream. The reported driver-mode switch is a separate
-administrative operation. I found no evidence of an unprivileged system-
-wide failure. |
-| 8.3 Severity | **MEDIUM.** The reported audio-mode transition fails
-and recovery requires a reboot. The evidence establishes a functional
-hardware failure. It does not establish a panic, memory corruption or
-security impact. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The use
-case is infrequent, but the failure and recovery cost are concrete. The
-fix changes one channel bit at final release, under the existing lock,
-after checking both stream identity and link ownership. |
+- **8.1 Record:** Affected users are owners of RT5616-equipped systems
+  whose sound card rebinds while the codec driver remains attached. The
+  Kylin and NanoPC T6 device trees both describe the relevant hardware
+  and clock. [Kylin](/home/sasha/linux-
+  cve/arch/arm/boot/dts/rockchip/rk3036-kylin.dts:334) · [NanoPC
+  T6](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dtsi:561)
+- **8.2 Record:** Each fresh component probe can add another
+  acquisition. Ordinary audio playback does not call that probe. The
+  verified manual trigger requires write access to the driver’s bind
+  controls. Deployment frequency and an unprivileged trigger remain
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** Retained resources grow with
+  successive binds and are reclaimed at codec-driver detach. The code
+  establishes the leak; the available evidence establishes no crash,
+  data loss, or playback failure.
+- **8.4 Record:** **Moderate, targeted benefit and low regression
+  risk.** The fix stops cumulative retention using the same device,
+  clock name, and error handling. Earlier provider lookup is the
+  material change. A userspace harness exercised the patched probe
+  bodies with mocked hardware and provider calls. Present, absent,
+  deferred, and hard-error cases passed. The successful cases made one
+  lookup across three component probes and released the managed state at
+  simulated device teardown.
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** first-hand failure report, reachable firmware
-and PCM paths, confirmed missing register transition, maintainer review,
-equivalent clean backport, successful object build and focused tests.
-**Against:** infrequent trigger and a hardware-register change on a
-shared release path. **Unresolved:** end-to-end testing on affected
-Intel hardware, physical amplifier aggregation and complete stable-list
-history. |
-| 9.2 Stable rules | See the six checks below. |
-| 9.3 Exception | No special exception is needed. This corrects an
-existing driver’s teardown behavior. |
-| 9.4 Decision basis | The local defect explains the reported failure,
-and the tested v1 backport restores the required state without bringing
-in the compressed-audio changes. |
+- **9.1 Record:** Evidence for backporting includes a demonstrable
+  lifetime mismatch, real board wiring, a clean standalone application,
+  and passing build and callback checks. The limitations are the driver-
+  specific rebind trigger, earlier error timing, and lack of RT5616
+  hardware testing. Field frequency and measured impact remain unknown.
+- **9.2 Record:** The six requested checks give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS.** The ownership checks match
-the generic HDA release rule. The patched object compiled, and the
-register-mock tests exercised the release conditions. Hardware
-validation remains unverified. |
-| 2. Real bug affecting users | **PASS.** The author reported an actual
-failed mode switch, including after firmware loading alone. |
-| 3. Important issue | **PASS.** A supported audio-mode transition can
-require a machine reboot. The affected population is limited. |
-| 4. Small and contained | **PASS.** One function, one file, +19/−2. |
-| 5. No new feature or API | **PASS.** The change restores the existing
-channel mode on release. |
-| 6. Applicable to this checkout | **PASS.** The equivalent v1 applies
-with zero fuzz and compiles on v7.3.6. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Device ownership and release
+order verified. Patched driver compiled and callback tests passed.
+Hardware coverage remains unverified. |
+| Fixes a real bug | PASS | A card rebind acquires a new handle while
+the previous acquisition remains attached to the I²C device. |
+| Important issue | PASS | Repeatable cumulative kernel resource
+retention on supported hardware. |
+| Small and contained | PASS | Five lines moved within one driver. |
+| No new feature or API | PASS | Existing clock helper, field,
+callbacks, and clock name. |
+| Applies to this tree | PASS | Exact diff passed the applicability
+check and compiled against v7.3.6. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** The verified leak and low-risk, independently
+  applicable fix justify backporting to this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`
-and the Makefile. Located the candidate with path-limited history on
-`origin/master` and read its full message and trailers with `git show`.
-The local `master` ref predates the candidate. |
-| 2 | Inspected the parent and result blobs, diff and `--numstat`.
-Confirmed the single changed function, match lifetime, lock scope,
-register mask and guard conditions. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-histories, `git show` on the relevant commits, and `git merge-base --is-
-ancestor` against release boundaries and local `HEAD`. Read the SOF and
-ASoC `MAINTAINERS` entries. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and retrieved both three-message
-threads with `b4 mbox`. Read SOF PR #5525, its reviews, comments and
-patch through the GitHub API. The PR head exposed no CI check runs or
-commit statuses. Direct lore access returned 403/503 errors, the stable
-mirror presented a bot challenge, and the list-filtered b4 search
-returned server errors. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg` and source
-inspection to trace PCM, loader, probes, trace, paired SoundWire,
-extended HDA release, MMIO and locking. Verified the front-end/back-end
-callback order and the link-last ownership check. |
-| 6 | Checked both patch revisions against the local file, compared
-their changed lines, applied v1 in isolation and built the patched
-object with an SOF-enabled configuration. The initial sandbox and
-temporary-patch attempts encountered exhausted `/tmp` inodes. The
-successful checks used isolated workspace scratch space. The checkout’s
-source was left untouched. |
-| 7 | Checked Intel SOF Kconfig, Makefile, maintainer entries and the
-last 20 path-limited subsystem commits for driver scope and activity. |
-| 8 | Compiled the actual local release function before and after
-applying v1 and exercised **36 mocked cases per version**. The old
-function left a set bit set on unpaired release. The patched function
-cleared only the matching idle channel. The cases covered DSP-less mode,
-link ownership, paired delegation, absent or closed streams, other
-stream indices and an already-clear bit. This host did not provide the
-affected Intel SOF hardware for an end-to-end test. |
-| 9 | Checked the evidence against the checkout’s stable rules,
-including its provision for an equivalent upstream fix and a backport
-with adjusted context. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7) |
+| 1 | Checked project-memory discovery; the matching project has no
+`memory/` directory. Read the upstream commit with `git show` and
+matched its subject, full message, and trailers to the submission. |
+| 2 | Inspected both diff hunks, blob IDs, diffstat, and whitespace
+check. Read the clock getter, managed cleanup, optional-clock semantics,
+and bias callback. |
+| 3 | Ran line-limited blame on both probes, inspected the three
+historical diffs, checked release and `HEAD` ancestry, and searched
+path-limited file and author histories. Cross-checked contributor roles
+against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved v2 thread,
+checked the v1 patch ID, and searched stable-list results. Direct web
+fetches failed, some lore requests returned 503, and an initial
+uninitialized `b4` library query was rerun successfully. The core
+submission, cover letter, and maintainer reply were recovered. |
+| 5 | Semcode was unavailable. Traced the callbacks and registration,
+allocation, teardown, and sysfs paths in local source. Checked the
+sibling codec and board descriptions. |
+| 6 | Checked `HEAD`, Makefile version, recent driver history,
+candidate-parent differences, and exact patch application. Built the
+patched object in a temporary tree and verified that it references
+`devm_clk_get_optional`. The checkout has no tracked changes. |
+| 7 | Checked driver Kconfig and Makefile selection, subsystem
+ownership, and the 20 most recent local codec changes. |
+| 8 | Checked board clock declarations, bind permissions, reference
+acquisition and release, and probe error handling. Ran all four
+callback-harness cases. No RT5616 device was available for a hardware
+run. |
+| 9 | Compared the verified scope, behavior, applicability, and test
+coverage with the checked-out stable rules. The decision does not depend
+on selection markers, an inferred crash, or a presumed user report. |
 
 **YES**
 
- sound/soc/sof/intel/hda-stream.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ sound/soc/codecs/rt5616.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/sound/soc/sof/intel/hda-stream.c b/sound/soc/sof/intel/hda-stream.c
-index c95230487a1b1..759719cf8ab04 100644
---- a/sound/soc/sof/intel/hda-stream.c
-+++ b/sound/soc/sof/intel/hda-stream.c
-@@ -293,9 +293,8 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+diff --git a/sound/soc/codecs/rt5616.c b/sound/soc/codecs/rt5616.c
+index 73a3d1d008f41..6242deed25c6f 100644
+--- a/sound/soc/codecs/rt5616.c
++++ b/sound/soc/codecs/rt5616.c
+@@ -1222,11 +1222,6 @@ static int rt5616_probe(struct snd_soc_component *component)
  {
- 	const struct sof_intel_dsp_desc *chip_info =  get_chip_info(sdev->pdata);
- 	struct sof_intel_hda_dev *hda = sdev->pdata->hw_pdata;
-+	struct hdac_ext_stream *hext_stream_match = NULL;
- 	struct hdac_bus *bus = sof_to_bus(sdev);
--	struct sof_intel_hda_stream *hda_stream;
--	struct hdac_ext_stream *hext_stream;
- 	struct hdac_ext_stream *link_stream;
- 	struct hdac_stream *s;
- 	bool dmi_l1_enable = true;
-@@ -308,6 +307,9 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
- 	 * that are DMI L1 incompatible.
- 	 */
- 	list_for_each_entry(s, &bus->stream_list, list) {
-+		struct sof_intel_hda_stream *hda_stream;
-+		struct hdac_ext_stream *hext_stream;
+ 	struct rt5616_priv *rt5616 = snd_soc_component_get_drvdata(component);
+ 
+-	/* Check if MCLK provided */
+-	rt5616->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(rt5616->mclk))
+-		return PTR_ERR(rt5616->mclk);
+-
+ 	rt5616->component = component;
+ 
+ 	return 0;
+@@ -1346,6 +1341,11 @@ static int rt5616_i2c_probe(struct i2c_client *i2c)
+ 
+ 	i2c_set_clientdata(i2c, rt5616);
+ 
++	/* Check if MCLK provided */
++	rt5616->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
++	if (IS_ERR(rt5616->mclk))
++		return PTR_ERR(rt5616->mclk);
 +
- 		hext_stream = stream_to_hdac_ext_stream(s);
- 		hda_stream = container_of(hext_stream, struct sof_intel_hda_stream, hext_stream);
- 
-@@ -315,6 +317,7 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
- 			continue;
- 
- 		if (s->direction == direction && s->stream_tag == stream_tag) {
-+			hext_stream_match = hext_stream;
- 			s->opened = false;
- 			found = true;
- 			if (pair)
-@@ -324,6 +327,20 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
- 		}
- 	}
- 
-+	if (!sdev->dspless_mode_selected && !pair && hext_stream_match) {
-+		/*
-+		 * Couple host and link DMA if link DMA is unused
-+		 * In case of channel pair the snd_hdac_ext_stream_release() will
-+		 * take care of coupling te HDA channel.
-+		 */
-+		if (!hext_stream_match->link_locked) {
-+			u32 mask = BIT(hext_stream_match->hstream.index);
-+
-+			snd_sof_dsp_update_bits(sdev, HDA_DSP_PP_BAR,
-+						SOF_HDA_REG_PP_PPCTL, mask, 0);
-+		}
-+	}
-+
- 	spin_unlock_irq(&bus->reg_lock);
- 
- 	/* Enable DMI L1 if permitted */
+ 	rt5616->regmap = devm_regmap_init_i2c(i2c, &rt5616_regmap);
+ 	if (IS_ERR(rt5616->regmap)) {
+ 		ret = PTR_ERR(rt5616->regmap);
 -- 
 2.53.0
 
