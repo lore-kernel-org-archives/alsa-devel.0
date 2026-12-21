@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1453E612A711
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A823F60AF080
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=C9Txu254;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DYGJVQpK
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=uuyhCUHB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5c90PDF
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 6DD34603CE;
-	Mon, 21 Dec 2026 18:35:46 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 6DD34603CE
+	by alsa0.perex.cz (Postfix) with ESMTPS id 0F2F4603ED;
+	Mon, 21 Dec 2026 18:36:06 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 0F2F4603ED
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874556;
-	bh=f02KTIOZWB0OZc759VCRLJLlJaddgLAumzzy8AXUIlU=;
+	s=default; t=1797874576;
+	bh=wDhx/kFcE4e8wxGYgXYU5fgtm7RHEqfd9F48Ji+lJLs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=C9Txu2545Yq9LNfVqZdh++UY5VU7FHKk6aSnkcBVyR/Wwdmt+P17T6eck/fezwQJx
-	 UwrLPD9/IbSVQ7oW02ze1lomvpl9+JAxVNgftdVUtywyu9aiXtfnUcZahifh53Iet7
-	 lHsrivyedraVeUec06hL1Uw/9JP41vA9832kDpL4=
+	b=uuyhCUHB79AsT8e+ylcmKF7NbYtomJK/f06cXHRuBv9M4QaXDipezp248IjOY6u98
+	 /D3Bao+IjVcpWst2vlozxQkcj1egQs1HWP8260deCEKnH1N21LDcXGdvw5G1HEKsNs
+	 ClPmLrzOf+BbuB62Z+XFIW4Y25nrwD/yX2u+Efko=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 1314CF80726; Mon, 21 Dec 2026 18:29:10 +0100 (CET)
+	id 37460F80794; Mon, 21 Dec 2026 18:29:15 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 949C8F806C9;
-	Mon, 21 Dec 2026 18:29:10 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 1A146F80794;
+	Mon, 21 Dec 2026 18:29:15 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 94A6FF80611; Mon, 21 Dec 2026 18:29:04 +0100 (CET)
+	id 5B156F80608; Mon, 21 Dec 2026 18:29:09 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,67 +38,67 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874143;
-	b=bHlD5rG1WgeaFyQjrid3NiPw1mVRJOz30x7rRBmC00gNmT7TgZem9cAfDgf2YG5V6m8U
-	 XGpUPElSdUqIUgbwJZZeEV70l5S2OsLpjqliE/f3+qRhUHItcYCl5zcK5I4iaqlew/CMd
-	 Ki6405Ih77t9fl76IwBNbNeMF3dxRO+FVq0XgbWluiujFmD5iOr46loRqqPeHqv/r+CMy
-	 5tkcuJ8OB2Uxab3yfGS2O+fdk0maU3szLvWuXR1KO7dkhnhjB/jigkrrIBWC4qo572i6c
-	 vgAbZJoW6Mad7e+LBIkzjGkka+SfyLm3mwkb86eUtMTgFoBvmPGKTm8KQ7JvwtOQ/9w==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874147;
+	b=KeDfAX5e2DFRCDUBNXYwR4k7Nb4nu9txuEh0R6huFpkAjFrlZQSqkzueoxF+bgYhNO6Q
+	 EeNj3mvkhVOOXctBsBTzQ+q90BeE6WmRjTTez4Im7VfrQD1NqKdOXrOUSHmS/72V21CJb
+	 ZyfS9BSKbfj6DQy34DztA/4vPf5D0Yqt3MHyXtBfWXlt+H9PmhZEfEDh9GPNmIXqWCJcP
+	 p09ZbcqtaQqJpKC1iJXmrDEI+ADwwve2u07csqpnbmskzOlCwPYcSY58VvcB/ayrADpyW
+	 RplPW4C1Kg/PWH6tkPbgi7FBtN+jNKXfvaXmiIDCNqJo6kQks+2jkVYw8lp4AuWq7Kw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874143;
+	c=relaxed/simple; t=1797874147;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=f02KTIOZWB0OZc759VCRLJLlJaddgLAumzzy8AXUIlU=;
-	b=RyCzzWoGl4RT2TmcKNvCe7WWdHjWfSIQy6GoSkon9P0wtygT4wSabC7Yuh74y7VcDvRj
-	 izz+C6k8oZJ+WJgde6CP2RKKOwggKuPE6r7ypmpMc2Q3/Im4K6D4Sshp5wwmYuMI9Ye2v
-	 XtcZ3rq9u9KBPd6CnzbN94xVFkMec9BGLvCHSoTkIklwZ8apUOjXtEvD+IpWMAvJDdyjd
-	 2DSy9aOnkYUINap5PQFAiK6EiBFOaTmoxi3C/xDYeo+wSE4QbL/9I/ozyvF/cGvHFJad1
-	 54llKXbm2mq17vgKmrIWhcgZIEl1U+ysoEOFQuYzrMLeOA+Q1vU5HSgMFEVMDBIdPZA==
+	bh=wDhx/kFcE4e8wxGYgXYU5fgtm7RHEqfd9F48Ji+lJLs=;
+	b=j24X3H4vgqGDtpZgT3ZFjbG/WtIRrqkxun9V4OLE3edsOOW1LMs3BHfFNqeQbH4I/dao
+	 d+Gn7AX3n29OIzaf1IOHygXWHtPe/RNZu+xNEzT3BoRfmGbDtNQxq3ICbJTlkAC8yvGT6
+	 i1igRxvlb64/KdJPlwS+soF3ANyt1oZVwUenrcJ2h0ukPiZz/5B1CtPV/Wp4TOctPiPmB
+	 XT8le9dGN7lLnpny9BbXq9J3GFzKfWP1mRH6It0zo8Fqd66BAU41fyqxL/g3JvTdIzc7T
+	 +oSOkiQBn44rrZCPJ9YmEd5qBM2aopseNCwCOpYFMzjUzAmv6t6oaCLA6IzkdWpFwrQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DYGJVQpK;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=m5c90PDF;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 2198EF8053D
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:29:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 2198EF8053D
+	by alsa1.perex.cz (Postfix) with ESMTPS id 2E895F80606
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:29:06 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 2E895F80606
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=DYGJVQpK
+ header.s=k20260515 header.b=m5c90PDF
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E841C405EB;
-	Mon, 21 Dec 2026 17:29:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03061F000DB;
-	Mon, 21 Dec 2026 17:28:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0A99062452;
+	Mon, 21 Dec 2026 17:29:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38001F000E7;
+	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874140;
-	bh=XJcw8BiWhy8uitmMxsqtxws5y7Tl+9HlHeq4Tbtxhdg=;
+	s=k20260515; t=1797874144;
+	bh=5ar7r6Bw2bNL04WC/Oef8uU+e4iHIqmduxWqxjcA7HE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DYGJVQpKN80inKoYKHWBFFwd76qyBW2xV0Mj5RKi2OJh6nr8D1Bf49AGI9+TMh4Du
-	 N1WGkewWtpK2Ui7kf5039A+oNpNRAyGySHp4HlqgYJM11AtFI+7C+Na6mfw5xgNP8R
-	 2iNb/JwUCb05xElF6J7ohMh9xsVRlTHCzTL0MCNdiI90DJzQJfml6yK5g8Xcot3aLR
-	 q1FhY8YgJ9m8pYhsVJ97kl2tms8Jg0DDA9TS+i5C/MMul0zuaFVOr6MaTL3sFv3JCM
-	 wljAeI2Tnf+NqSrUngZjelvxv9/gRHAKrKQsLGbBglLwe687X31wmWHFpJK+yuVQMm
-	 sue0FJ1eYjfCw==
+	b=m5c90PDFtFuxSpGtBt91ri+q2aTceNDNRZjlNnBS7dwSbLWRjbgIq30cFgOxdSNwx
+	 XJZnI49rF37xmL6pZ3b56LQEyDHakjc5Eazozy9pMFnqx3KxYZ1J5trTzlphI6xsim
+	 2Y0C/7hHxxbzpbjshLKVsW0Yp6u2Ao4v/Q//+n1hRAy3ufREIfhxGeDI4Tl/XXGS7u
+	 W71Y7zSy+bYNiwQAaFKkyiV1f4mYL1eF5OV+siaArmoaLcTEs3xnvG+WmukMERbymw
+	 D4FyOmU7vmPvSBmqqRqzc/dWqIedZ2S5SSnfTtwbIX1BJGZkucrGVnTbFcVhbGcDCU
+	 M6t+mPFFERooQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Johan den Hollander <johan.den.hollander@finalist.nl>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add GPIO2 low quirk for ASUS
- E5402WHA
-Date: Mon, 21 Dec 2026 11:56:55 -0500
-Message-ID: <20261221171316.1184659-500-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Acer Nitro
+ AN16-41
+Date: Mon, 21 Dec 2026 11:56:57 -0500
+Message-ID: <20261221171316.1184659-502-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: H6PYVJFGPDPGCYNHGOCNA3N7VZGSBKE2
-X-Message-ID-Hash: H6PYVJFGPDPGCYNHGOCNA3N7VZGSBKE2
+Message-ID-Hash: WZBHMHQL6MCZBJVPVIIREBLJSO76XB5V
+X-Message-ID-Hash: WZBHMHQL6MCZBJVPVIIREBLJSO76XB5V
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/H6PYVJFGPDPGCYNHGOCNA3N7VZGSBKE2/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WZBHMHQL6MCZBJVPVIIREBLJSO76XB5V/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,250 +130,296 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>
 
-[ Upstream commit a83a0a662313f85411f6c01d5d117df924817a0c ]
+[ Upstream commit 05998d64426a8f245f267bafee434d8cb00a5cb6 ]
 
-The internal speaker amplifier on the ASUS ExpertCenter AIO E5402WHA
-(ALC256, SSID 1043:3500) is enabled via GPIO2 and is active-low.
-Driving GPIO2 high, as ALC256_FIXUP_ASUS_AIO_GPIO2 does on the ZN270IE,
-keeps the speakers muted. Add a dedicated fixup that drives GPIO2 low
-so the internal speakers work.
+The built-in digital microphone on the Acer Nitro AN16-41 does not work
+with the stock driver on the tested system. Adding a DMI override enables
+the ACP6x microphone card and allows recording.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221938
-Tested-by: Johan den Hollander <johan.den.hollander@finalist.nl>
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261013071255.270131-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Add the board vendor and product name to yc_acp_quirk_table so the existing
+ACP6x driver can register the microphone card on this model.
+
+Signed-off-by: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>
+Link: https://patch.msgid.link/20261105151839.13524-1-detsykvyacheslav@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# ALSA: hda/realtek: Add GPIO2 low quirk for ASUS E5402WHA: backport to
-7.3.6?
+**Backport `05998d64426a8` to the checked-out Linux v7.3.6 tree.** The
+Acer Nitro AN16-41 lacks the DMI entry that selects its built-in
+microphone card. The author verified on hardware that the card was
+absent before the change and captured clear speech afterward. The seven-
+line upstream commit applies cleanly to this checkout, and the patched
+machine-driver object builds with `W=1`. [Original submission and
+hardware test](https://lore.kernel.org/all/20261105151839.13524-1-
+detsykvyacheslav@gmail.com/)
 
-**Recommendation: YES.** This is a hardware quirk that makes the
-internal speakers work on one ASUS all-in-one PC. It touches only one
-subsystem ID, the reporter tested it on stable kernels, and it applies
-cleanly to this tree.
+### Phase 1 — Commit message
 
-**Local tree:** `git describe HEAD` reports v7.3.6 (VERSION 7,
-PATCHLEVEL 3, SUBLEVEL 6). The upstream commit is a83a0a662313f; it
-first appeared in v7.4-rc1 (via next-20261013).
+| Step | Record: |
+|---|---|
+| 1.1 | The subsystem is `ASoC: amd: yc`. The verb is “Add.” The stated
+intent is to select the existing ACP6x microphone card on the Acer Nitro
+AN16-41. |
+| 1.2 | The complete trailers are `Signed-off-by: Viacheslav-Illia
+Detsyk <detsykvyacheslav@gmail.com>`, the submission link, and `Signed-
+off-by: Mark Brown <broonie@kernel.org>`. There are no other trailers.
+[Commit Link trailer](https://patch.msgid.link/20261105151839.13524-1-
+detsykvyacheslav@gmail.com) |
+| 1.3 | The author reports that the built-in digital microphone cannot
+record with the stock driver on the tested laptop. The missing board-
+vendor/product match prevents the existing driver from selecting the
+card through DMI. The commit body gives no affected-version range or
+firmware trace. |
+| 1.4 | The subject describes a table addition, but the body explicitly
+identifies the lost function and its restoration. This is a hardware bug
+fix. |
 
-## Phase 1: Commit message
+### Phase 2 — Diff
 
-- **1.1 Subject:** subsystem `ALSA: hda/realtek`, verb "Add". It adds a
-  hardware quirk so the internal speakers on the ASUS E5402WHA (ALC256,
-  SSID 1043:3500) produce sound.
-- **1.2 Tags:**
-  - `Closes:` bugzilla 221938
-  - `Tested-by:` Johan den Hollander (the reporter)
-  - Author's SoB: Zhang Heng
-  - Maintainer's SoB: Takashi Iwai (ALSA maintainer)
-  - `Link:` patch.msgid
-  - No `Fixes:` or `Cc: stable`, which is expected for this review.
-- **1.3 Body:** The speaker amp is enabled through GPIO2 and is active-
-  low. The existing `ALC256_FIXUP_ASUS_AIO_GPIO2` (used for the ZN270IE)
-  drives GPIO2 high, which keeps the speakers muted. The symptom is no
-  sound from the internal speakers.
-- **1.4 Hidden fix?** It is not hidden. This is a plain hardware quirk
-  that fixes broken speakers.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, seven insertions, zero deletions. The only
+changed object is `yc_acp_quirk_table` in
+`sound/soc/amd/yc/acp6x-mach.c`. No function changes. |
+| 2.2 | Before the patch, the Nitro entries at the insertion point
+recognize ANV15-41 and AN17-41. Afterward, a board vendor containing
+`RB` and a product name containing `Nitro AN16-41` also select
+`&acp6x_card` during machine-driver probe. |
+| 2.3 | The mechanism is a missing hardware quirk. When probe reaches
+the DMI lookup without a card selected, a miss leads to `-ENODEV`. The
+new match supplies the card used by the existing registration call.
+[Local probe](file:///unused) |
+| 2.4 | Regression risk is low. Both DMI fields must match, and the
+entry uses the same card as the adjacent Nitro models. `DMI_MATCH` uses
+substring matching, so a firmware product name with a suffix can also
+match. [DMI matching implementation](/home/sasha/linux-
+cve/drivers/firmware/dmi_scan.c:847) |
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-- **2.1 Scope:** one file, `sound/hda/codecs/realtek/alc269.c`, +19/−0.
-  It adds:
-  - a new function, `alc256_fixup_asus_aio_gpio2_low()`
-  - one enum value
-  - one `alc269_fixups[]` entry
-  - one `SND_PCI_QUIRK` line
-- **2.2 Behaviour:**
-  - Before: SSID 1043:3500 matched no quirk, so no fixup was picked
-    (confirmed by the bugzilla dmesg).
-  - After: in PRE_PROBE, GPIO2 (mask 0x04) is set as an output and its
-    data bit is cleared.
-  - `alc_write_gpio()` (realtek.c:118) then programs mask, dir and data
-    at init. Only that SSID takes this path.
-- **2.3 Category:** (h) hardware workaround, in the quirk table.
-- **2.4 Quality:** It is the same pattern as the existing
-  `alc275_fixup_gpio4_off()` next to it, plus an explicit clear of the
-  data bit. The regression risk is close to zero, because only a machine
-  with PCI SSID 1043:3500 can reach the new code.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the table and lookup to `fa991481b8b22`, first
+present in v5.16. The neighboring ANV15-41 and AN17-41 entries came from
+`7186b81807b4a` and `22728415a9cc8`. Those commits date the mechanism
+and neighboring entries. The first kernel release on which an AN16-41
+user experienced the failure is unverified. |
+| 3.2 | There is no `Fixes:` target to investigate. The evidence
+identifies an omitted model match. |
+| 3.3 | Recent local file history includes the AN17-41 internal-
+microphone quirk and other model-specific additions. An upstream
+cleanup, `cf09d02dc0c49`, removed duplicate entries elsewhere in the
+table. The AN16-41 change works independently of it. |
+| 3.4 | The author search found this candidate as Detsyk’s only commit
+under `sound/soc/amd` in the inspected upstream history. `MAINTAINERS`
+identifies Vijendar Mukunda as AMD ASoC maintainer, Venkata Prasad
+Potturu as reviewer, and Mark Brown as an ASoC maintainer. |
+| 3.5 | The patch references only the existing DMI fields, table, and
+card. File-history searches and the local application and compilation
+checks found no missing prerequisite. |
 
-## Phase 3: Git history
+### Phase 4 — Mailing list and hardware evidence
 
-- **3.1:** The neighbouring GPIO2 quirk for the ZN270IE comes from
-  eeed4cd15ae0a ("Fix speaker support for Asus AiO ZN270IE", 2018). The
-  file was split into `sound/hda/codecs/realtek/` by aeeb85f26c3bb,
-  which this tree already has. The new device was simply never covered;
-  this is not a regression.
-- **3.2:** No `Fixes:` tag; not applicable.
-- **3.3:** Recent churn in the file is all other quirks (8eb707581c179,
-  a2c365819b99d, 99ccb7bc18e87 and others). The patch is standalone, not
-  part of a series.
-- **3.4:** Zhang Heng is a regular contributor of Realtek HDA quirks.
-  Takashi Iwai, the maintainer, applied it.
-- **3.5:** No dependencies. It uses only `struct alc_spec` `gpio_*`
-  fields and `HDA_FIXUP_FUNC`, both present here. `git apply --check`
-  succeeds with offsets only (−34 to −39 lines).
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found one v1.
+The retrieved thread contains the submission and Mark Brown’s acceptance
+reply, with no objection, requested revision, or stable nomination.
+[Maintainer reply](https://lore.kernel.org/all/179422141209.3711751.4109
+815932235536585.b4-ty@b4/) |
+| 4.2 | `b4 dig -w` and the message headers confirm the patch went to
+Mukunda and Brown, with Potturu, Liam Girdwood, `linux-sound`, and
+`linux-kernel` copied. Brown’s reply confirms acceptance. The recipients
+supplied no separate review or test trailers. |
+| 4.3 | The author tested upstream machine-driver sources against Ubuntu
+`7.0.0-38-generic` headers with Ubuntu PCI/DMA drivers. Without the
+entry the card was absent. With it, the author recorded ten seconds
+through PipeWire and verified clear speech by listening. Suspend/resume
+and shutdown/startup also worked with the quirk in the installed Ubuntu
+driver. Those power-cycle tests did not cover the newly built module.
+[Hardware test details](https://lore.kernel.org/all/20261105151839.13524
+-1-detsykvyacheslav@gmail.com/) |
+| 4.4 | The submission is a standalone patch. Brown’s reply identifies
+it as `[1/1]`, and the author/subject search found no companion ASoC
+patch. |
+| 4.5 | The stable-list model search returned Realtek headset-microphone
+context and release mail. I found no stable-specific nomination or
+objection concerning this ACP6x internal-microphone change. [Stable-list
+search](https://lore.kernel.org/stable/?q=AN16-41) |
 
-## Phase 4: Mailing list and bug report
+### Phase 5 — Code semantics
 
-- **4.1:** `b4 dig -a` shows v1 and v2, both posted on 2026-10-13; the
-  applied version is v2. Takashi's only reply was "Applied to for-next
-  branch. Thanks." There were no objections or NAKs.
-- **4.2:** `b4 dig -w`: the patch went to tiwai@suse.com, linux-sound,
-  LKML and the reporter.
-- **4.3:** Bugzilla 221938, "no sound from internal speakers on ASUS
-  ExpertCenter AIO E5402WHA (ALC256, 1043:3500)":
-  - The reporter's kernel was **7.1.9-arch1**; they had been using a
-    `patch=` firmware workaround.
-  - They tested the fixup on **7.2.3** with the module rebuilt and the
-    workaround removed. It "works", and the codec shows GPIO2 enable=1,
-    dir=1, data=0.
-  - So the bug affects real users on stable-series kernels.
-- **4.4:** It is a single patch with no series.
-- **4.5:** I did not search the stable mailing list. Given the evidence
-  above, it would not change the verdict.
+| Step | Record: |
+|---|---|
+| 5.1 | No function is added or modified. `acp6x_probe()` is the sole
+consumer of the changed table. |
+| 5.2 | In PDM mode, `snd_acp6x_probe()` registers the `acp_yc_mach`
+platform device. The platform driver binds it and invokes
+`acp6x_probe()`. The lookup runs during device initialization. [PCI
+registration](/home/sasha/linux-cve/sound/soc/amd/yc/pci-acp6x.c:240) ·
+[Machine-driver binding](/home/sasha/linux-
+cve/sound/soc/amd/yc/acp6x-mach.c:998) |
+| 5.3 | `acp6x_probe()` checks the firmware properties, calls
+`dmi_first_match()`, retrieves the selected card, and passes it to
+`devm_snd_soc_register_card()`. A successfully evaluated `_WOV` of zero
+returns `-ENODEV` before the lookup. The quirk preserves that firmware
+decision. [Probe implementation](/home/sasha/linux-
+cve/sound/soc/amd/yc/acp6x-mach.c:940) |
+| 5.4 | The card has one capture-only `DMIC capture` link connecting the
+PDM DMA driver to `dmic-codec`. An ordinary recording application
+encounters the result of probe through the available capture device. The
+author’s PipeWire test verified that path on hardware. [Capture
+link](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:31) |
+| 5.5 | Both adjacent Nitro quirks use board vendor `RB`, a model-
+specific product string, and `&acp6x_card`. A before/after table check
+selected the new card for AN16-41, preserved both neighboring matches,
+and rejected the tested wrong-vendor and wrong-model controls. |
 
-## Phase 5: Code semantics
+### Phase 6 — Applicability to this checkout
 
-- **5.1:** One new function, `alc256_fixup_asus_aio_gpio2_low`.
-- **5.2:** It is reached only through `alc269_fixups[]`, which runs at
-  codec probe when the SSID matches 1043:3500.
-- **5.3:** It only modifies `spec->gpio_mask/dir/data`.
-  `alc_write_gpio()` then calls `snd_hda_codec_set_gpio()`.
-- **5.4:** It runs on every boot of this one machine. It cannot be
-  reached on any other device.
-- **5.5:** Similar active-low GPIO handling already exists in
-  `alc275_fixup_gpio4_off`.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports **v7.3.6**, commit `1a0388846138e`.
+The local driver has the card and DMI fallback but lacks the AN16-41
+entry. The inspected source file matches its `HEAD` blob. |
+| 6.2 | The upstream commit’s normal diff passes `git apply --check
+--index` with a seven-line offset. The supplied 20-line-context
+rendering fails a strict check because it includes unrelated Lenovo
+entries absent locally. It passes with `-C3`. No code adjustment or
+Lenovo prerequisite is needed. |
+| 6.3 | The local AMD sound source and path-limited history searches
+found no equivalent match. The tree does have an AN16-41 Realtek quirk
+for a **headset** microphone. That entry does not register the ACP6x
+built-in microphone card. [Realtek quirk](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:7369) |
 
-## Phase 6: Local tree
+### Phase 7 — Subsystem context
 
-- **6.1:** `ALC256_FIXUP_ASUS_AIO_GPIO2` (line 4218), the fixup entry
-  (5546), the ZN270IE quirk (8078), and the 0x3391/0x3501 neighbours
-  (8087–8088) are all present. Nothing currently matches 0x1043:0x3500,
-  and there is no vendor-wide 0x1043 entry.
-- **6.2:** It applies cleanly.
-- **6.3:** No earlier fix for this device exists in this tree.
+| Step | Record: |
+|---|---|
+| 7.1 | AMD Yellow Carp ASoC machine driver. Criticality is
+**PERIPHERAL** by affected population. For the matching laptop, the lost
+function is built-in microphone capture. |
+| 7.2 | The last 20 local commits under `sound/soc/amd/yc` show active
+maintenance, including microphone quirks, a DMA close-path fix, and a
+resume fix. |
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-HDA Realtek codec driver. It is important (widely used) but this change
-is peripheral to it. The file is very active, with routine quirk
-additions that regularly go to stable.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is hardware- and configuration-specific.
+`CONFIG_SND_SOC_AMD_YC_MACH` depends on AMD ACP6x support and ACPI.
+[Kconfig](/home/sasha/linux-cve/sound/soc/amd/Kconfig:105) |
+| 8.2 | The failure occurs when the machine driver probes the affected
+laptop and reaches the DMI fallback without a selected card. It requires
+no recording-time race. A user with audio access encounters the missing
+capture device when trying to record. |
+| 8.3 | **MEDIUM** overall severity, with complete loss of the built-in
+microphone on the reported system. The hardware evidence establishes
+functional loss and recovery on one laptop. |
+| 8.4 | **High benefit for affected users, low regression risk.** The
+patch restores a demonstrated use case through an existing registration
+path. The residual scope concern is firmware variants sharing both DMI
+substrings. |
 
-## Phase 8: Impact and risk
+### Phase 9 — Stable rules and decision
 
-- **Affected:** owners of the ASUS E5402WHA.
-- **Trigger:** every boot.
-- **Failure without the fix:** internal speakers are silent. That is a
-  total loss of a hardware function: MEDIUM-HIGH for those users.
-- **Risk:** very low; 19 lines, all behind an SSID match.
+**9.1 Record:** The evidence for backporting is the before/after
+hardware test, the missing local match, the established sibling quirks,
+and the successful local apply and object-build checks. The limits are
+the single reported laptop and lack of a recording test on this exact
+checkout. I found no conflicting local fix or technical dependency.
 
-## Phase 9: Synthesis
+**9.2 Record:**
 
-**For backporting:**
-- It is a hardware quirk, which stable rules explicitly allow.
-- It was reported on and tested against stable-series kernels.
-- The maintainer applied it.
-- It applies cleanly and only affects one SSID.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Two-field match follows the
+sibling pattern. The author verified audible capture, and the patched
+local object compiled. |
+| Fixes a real user-visible bug | PASS | The microphone card was absent
+before the quirk on the tested laptop. |
+| Important issue | PASS | An entire built-in input device is unusable.
+The stable rules explicitly include hardware quirks. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15) |
+| Small and contained | PASS | Seven added lines in one static table. |
+| No new feature or API | PASS | Selects an existing capture card
+without changing an interface. |
+| Applies to the local tree | PASS | The standard upstream diff passes
+the index check without edits. |
 
-**Against:** nothing substantive. Takashi queued it for for-next rather
-than for-linus, but that is routine for quirks.
+**9.3 Record:** The applicable exception is a model-specific hardware
+quirk in an existing driver.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (Tested-by from the reporter)
-2. Fixes a real bug: PASS (bugzilla 221938)
-3. Important issue: PASS (a hardware quirk that makes speakers work,
-   which is the exception category)
-4. Small and contained: PASS (+19 lines)
-5. No new features or APIs: PASS
-6. Applies to the local tree: PASS
+**9.4 Record:** Backport the upstream commit as written to v7.3.6.
 
-**Exception category:** hardware quirk (audio codec quirk).
+### Verification
 
-## Verification
-- [Phase 1] Read the commit message of a83a0a662313f with `git show`;
-  the tags are as listed above.
-- [Phase 2] Read `alc_setup_gpio`, `alc_write_gpio` and
-  `alc_fixup_gpio4` in realtek.c (lines 91–163). Confirmed the existing
-  GPIO2 fixup drives the line high and the new one leaves it low.
-- [Phase 3] `git log -S"ASUS ZN270IE"` gives eeed4cd15ae0a as the origin
-  of the existing quirk. `git blame` shows the gpio4_off helper dates
-  from 2018.
-- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1.
-- [Phase 4] `b4 dig -a` found v1 and v2; `-w` gave the recipients; `-m`
-  saved the thread, where the maintainer's only reply is "Applied to
-  for-next".
-- [Phase 4] Bugzilla REST API: the report is from 7.1.9, and the
-  reporter tested on 7.2.3 with GPIO2 data=0 and working speakers.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `grep` found all the
-  context present and no existing 1043:3500 entry. `git apply --check`
-  applies cleanly with offsets.
-- UNVERIFIED: whether any other ASUS model shares SSID 1043:3500.
-  Upstream maps that SSID to this model only.
-- UNVERIFIED: I did not search lore/stable for prior requests to
-  backport this.
+- **Phase 1.** Path-limited subject searches located `05998d64426a8` on
+  `origin/master`. `git show` verified the authorship, message, and
+  complete trailers.
+- **Phase 2.** `git show --numstat --patch`, `git diff --check`, and
+  inspection of the DMI implementation verified the seven-line change,
+  both substring predicates, and their combined matching semantics.
+- **Phase 3.** Line-range blame, path-limited file/function/author logs,
+  `git show`, `MAINTAINERS`, and `git merge-base --is-ancestor` verified
+  the driver history, sibling entries, maintainer roles, and presence of
+  the original driver in v5.16 and local `HEAD`.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch ID
+  match, revision, recipients, and two-message thread. Direct web
+  fetches failed. The `b4` mbox supplied both original messages, and
+  `lei` retrieved the archive search results and stable-list context.
+- **Phase 5.** `git grep` and source inspection traced PCI registration,
+  platform probe, DMI matching, ASoC registration, and the capture-only
+  link. Five before/after DMI cases passed.
+- **Phase 6.** `git describe`, Makefile version fields, blob hashes,
+  ancestry and path-history checks, and both patch-context checks
+  established local applicability. I applied the patch to a temporary
+  copy and compiled `acp6x-mach.o` against the checkout’s prepared
+  x86-64 headers with `W=1`. The resulting object contains all three
+  Nitro strings. The tracked driver file remained clean.
+- **Phase 7.** The AMD ASoC `MAINTAINERS` entry and the last 20 YC
+  commits verified subsystem ownership and activity.
+- **Phase 8.** Kconfig, the YC Makefile, the probe branches, and the
+  author’s listening test support the population, trigger, and severity
+  assessment.
+- **Phase 9.** I checked the six criteria against the local stable
+  rules, upstream ancestry, hardware report, diff, and local apply/build
+  results. **Unverified:** the first affected AN16-41 release, behavior
+  across all firmware variants, and runtime recording on this exact
+  v7.3.6 checkout. The local test was an object build, not a hardware
+  boot.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 2c03c9eeee4bb..99d7c514281cc 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -2828,6 +2828,19 @@ static void alc275_fixup_gpio4_off(struct hda_codec *codec,
- 	}
- }
- 
-+static void alc256_fixup_asus_aio_gpio2_low(struct hda_codec *codec,
-+					    const struct hda_fixup *fix,
-+					    int action)
-+{
-+	struct alc_spec *spec = codec->spec;
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
-+		spec->gpio_mask |= 0x04;
-+		spec->gpio_dir |= 0x04;
-+		spec->gpio_data &= ~0x04;
-+	}
-+}
-+
- /* Quirk for Thinkpad X1 7th and 8th Gen
-  * The following fixed routing needed
-  * DAC1 (NID 0x02) -> Speaker (NID 0x14); some eq applied secretly
-@@ -4274,6 +4287,7 @@ enum {
- 	ALC256_FIXUP_ASUS_HEADSET_MODE,
- 	ALC256_FIXUP_ASUS_MIC,
- 	ALC256_FIXUP_ASUS_AIO_GPIO2,
-+	ALC256_FIXUP_ASUS_AIO_GPIO2_LOW,
- 	ALC233_FIXUP_ASUS_MIC_NO_PRESENCE,
- 	ALC233_FIXUP_EAPD_COEF_AND_MIC_NO_PRESENCE,
- 	ALC233_FIXUP_LENOVO_MULTI_CODECS,
-@@ -5608,6 +5622,10 @@ static const struct hda_fixup alc269_fixups[] = {
- 		/* Set up GPIO2 for the speaker amp */
- 		.v.func = alc_fixup_gpio4,
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index baaf9d0a46a97..9fe154de2ec69 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -416,6 +416,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV15-41"),
+ 		}
  	},
-+	[ALC256_FIXUP_ASUS_AIO_GPIO2_LOW] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc256_fixup_asus_aio_gpio2_low,
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN16-41"),
++		}
 +	},
- 	[ALC233_FIXUP_ASUS_MIC_NO_PRESENCE] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -8162,6 +8180,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x31e1, "ASUS B5605CCA", ALC294_FIXUP_ASUS_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x31f1, "ASUS B3605CCA", ALC294_FIXUP_ASUS_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x3391, "ASUS PM3606CKA", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x1043, 0x3500, "ASUS E5402WHA", ALC256_FIXUP_ASUS_AIO_GPIO2_LOW),
- 	SND_PCI_QUIRK(0x1043, 0x3501, "ASUS PM3606CHA", ALC256_FIXUP_ASUS_SPEAKER_COEFS),
- 	SND_PCI_QUIRK(0x1043, 0x3601, "ASUS PM5406CGA", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x1043, 0x3611, "ASUS PM5606CGA", ALC287_FIXUP_CS35L41_I2C_2),
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
