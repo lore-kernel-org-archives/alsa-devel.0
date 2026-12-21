@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55962606A670
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:04:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649A9606A665
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:05:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=kK1AaBQi;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaUaQo0D
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=jSZTm1+3;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHJjFDHw
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id CD40E60941;
-	Mon, 21 Dec 2026 19:04:45 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz CD40E60941
+	by alsa0.perex.cz (Postfix) with ESMTPS id BCD36608DE;
+	Mon, 21 Dec 2026 19:05:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BCD36608DE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876295;
-	bh=JoENI3vKk5wm0vqUMOnO5GeOF5wfwEJ+nT6KVLtr93Y=;
+	s=default; t=1797876312;
+	bh=7z5MFmrWCSdMpFYDc5KVLrYcKiR6DXL5QIv2mBwzJeA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=kK1AaBQiRcqZ2tlgxzJ5H1hncg73GD81kKHmDPUOQhBQe18pll9FLMQtyFenfO9zM
-	 o37uZoDcvy+qh9Wgw7IX5RXhnZv0P/uwUfPxjV/LFayHf+aRrxavK4C1d3vvy26Hqt
-	 zA0rL/F9U69IQud3MQgK4l2ksd4s4e+CBEF0RuD4=
+	b=jSZTm1+3MDjxqXHSlqiIt3Qbv7DRehhSMw5lmMlGEB16USLh8hXnv3eo41R6D0VI4
+	 cGbN+yKIiZPZ3AmUevm0y0g4mPy3jt1nqYxJ0nbiAYtIuk3rfm1KXYSNZnfZPCM2H5
+	 45EMoS3PGb8AKwhCRDL8JMmu2Hj+/39QdZnSfvAc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B2293F89D0E; Mon, 21 Dec 2026 18:49:37 +0100 (CET)
+	id C8204F89AD4; Mon, 21 Dec 2026 18:50:03 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4F3D9F89D11;
-	Mon, 21 Dec 2026 18:49:37 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 77821F89AD1;
+	Mon, 21 Dec 2026 18:50:03 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 0F2E0F896CC; Mon, 21 Dec 2026 18:49:33 +0100 (CET)
+	id D0134F8072D; Mon, 21 Dec 2026 18:49:56 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,67 +38,73 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875371;
-	b=ZMCKH132jEWBwsRtu/jQslGdmjnlAW85mPglHXs6wZLMZfWciw/+H703oilU4bTAP0F0
-	 +yBqS4aFNBpYQqLaaC+TaEMca4fWleZkqYkVuj16TWxJKNvfeVw3i47WknUdEst3Zg0jb
-	 neiTatby9cyZ9gN9wAKDspkLS4XJw7krN1CismiOHuf7Bfp7oxTN1tAcjOZkJ4/2i/oMK
-	 IgryK4f2cjjnWjA8/kf9rFGgxlmpMMdWNRuzxphXlJNmjc4Mtd9Dw45hMzcRx5WGfshGm
-	 Qq6TE6DX81hl+/P/H7Cv35nDkUIFD8NROE0VhZomwjoH6qr5tJtuHwrta7cB37/bB7Q==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875395;
+	b=Pw8LGNnU4zjwD19L7wxkghr6FJ9u0jIb+RChY60fXRo+xexk3WLyxO1EzVqWS2Ny+un0
+	 Dl2jZvQemvw5ASxE9OOvGRvTbQqeTVvYKAtthZY21lr7vnsyu63oxLJS9c09sMIa3pX0z
+	 gcZ2CFAEvG6qLhfA98qwxpljt2CWVS1IKSPlzoUsOKr5uNUHkqaytGhQcIv1VaM0JbjYi
+	 ss6Fpu8TfY+6CSJDS6AWENThkBFPqVWeMPxQijhS06BsqHBz1c/Sca5Qs5o9JoJNtEKkP
+	 dF77ibshjtNU3SXlcwp1+lnhF7OO16ZX9OEvlJ/oc2Xkcro6EC90/wY5bRcaqIhTOKQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875371;
+	c=relaxed/simple; t=1797875395;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=JoENI3vKk5wm0vqUMOnO5GeOF5wfwEJ+nT6KVLtr93Y=;
-	b=hi28j9IC/SwdX1lebXWmunoYPTXLJx1unH2YyoRXF/wlu5oerlO71HEUAEJa9Wz+Q3XX
-	 EIDAXUaOEB9EFmAkRFgDy0mHrGeD8mciLdAB2JPx/+XoQ7SZLiljrOKGbcccsamNim0IR
-	 VRI/REdfDHJWlUny6R0hBy5UqNKY4XReDoiv+Ptopahoxfxm17x6JX4o6/F+Xir5UldQZ
-	 fEejGT3aazW1wIrDMu47M/GLLfn8iQm/kC912bZ4vVLkpVSRQjYaV4DbgkqQazm0wMdqi
-	 z5FOJCdhFRcHbHvBuq0CPSo3QHX8lDgczjOgZReedk5/4OMxNtr/tv6DHjIgxseaRuQ==
+	bh=7z5MFmrWCSdMpFYDc5KVLrYcKiR6DXL5QIv2mBwzJeA=;
+	b=DL19b+vJX6rYrRKcdJnWSb2xspU5dzRDjeOSEzJrAKRghcE2Rt6dh4Jl43FxcKiq13TH
+	 ee+vY5b4LfTAQ6DvTPLsSi3FQ59y0Jk7bmiNFgy63gkX4aExuG0WG5guFIfiIe2XFocnl
+	 HgOM/aoekUEQzaBFseJiTUK6eRJjc3eR/EBqxnazr84XSAM7I9jZ7rnrhPCOUE958ihVZ
+	 mMA7wCZVhcrCLNdgDL5AaFawbmXsq6Ci7eqRCxNAV96ofpj1wu9wyLFQCNzwOOMmSYNJZ
+	 QgrjIQz8iXMqiGHJ8Ow5RjW/f0HP1aWn15PTu4gjvyVuFefYEa56bScISrPLRgTl5zg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=WaUaQo0D;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=OHJjFDHw;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 550F6F8968A
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:49:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 550F6F8968A
+	by alsa1.perex.cz (Postfix) with ESMTPS id EB6E2F804E5
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:49:53 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz EB6E2F804E5
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=WaUaQo0D
+ header.s=k20260515 header.b=OHJjFDHw
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C94EB43AEC;
-	Mon, 21 Dec 2026 17:49:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2FC1F000DD;
-	Mon, 21 Dec 2026 17:49:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id BF42A62805;
+	Mon, 21 Dec 2026 17:49:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0F51F000D9;
+	Mon, 21 Dec 2026 17:49:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875368;
-	bh=TQ2x3rphMEDnQ374zNyfWQ1ogc/ZLHlz86llo0/p/gs=;
+	s=k20260515; t=1797875392;
+	bh=ug/+nt1nMOM/nLSSmUDGQ3p/XM7GmEoigSdcFCzZ1Zs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WaUaQo0D46tnCNSYBTtfun0BzhRkMZlVNT4j9o/U76RuDWZrQTnKJaUSgyMonF6+g
-	 E7ssNJXHf6lpkp6cDCbi8exLcF1g7lKTTA1t9YDkDFFlSI8HR6d6+4khbP4rXpj9UA
-	 caP3Zq8DDQtDayUmnSli+H9ss8RaVUvM0OklA9BrP+dzdMf8Mr5LYvy4lxrb8TkhGm
-	 Sahlhxch0VhZouXOQ3AX5soqmOolSkDct6+PSSQi7JnW5QJE6Fke+ATcQ+WSlCQJSN
-	 6exSycwL46/I5zmscbGn/mNjtER/JlTtjZObbvvhI8gPST4HzDpszTACDmEhYOZ2EW
-	 pgKgGV1AgVFRA==
+	b=OHJjFDHwVuDlPbH1ZCmUF8Cd7KuONxdwKwi5pW65eaT5UJMeMNsW/ChRXPCAFxbSt
+	 2v0PJ5yTIJVbv15gxe1qtuoOahRe62ZQ8rZq6j0152X0CJvA7c8hwwcaNQD9okiKwX
+	 KdDBoTiEX5X2tTDM3U4b/ptl90CQr8+uqc+Ex0xddRendqA+3lmRiKd6kK4yQxfrvr
+	 /N1KY76fM/JYRcCbmKpQsXOTkxbZEWjnU6kE3J3XrUZm9lAPFrmLkYsO9YIHAfYX6Y
+	 vVTnGBaF8pXQZWr+WdEAjHyCK/CKTTJ/2HYJsQGg/MOoqvUH1JzzseV6Gbq39CNPSa
+	 Di5zwCBZMltjg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
+	pierre-louis.bossart@linux.intel.com,
+	liam.r.girdwood@linux.intel.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: acp: Add Lenovo Legion 5 15AGP11 to
- ACP70 override table
-Date: Mon, 21 Dec 2026 12:08:18 -0500
-Message-ID: <20261221171316.1184659-1183-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: intel: boards: Switch to use
+ acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 12:08:29 -0500
+Message-ID: <20261221171316.1184659-1194-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +115,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: SSBRRO24HZAIU7OKWKX4HW3S3PA2UYER
-X-Message-ID-Hash: SSBRRO24HZAIU7OKWKX4HW3S3PA2UYER
+Message-ID-Hash: YMOB2UBCYSOC6JZQ3ADS3ROXBLDWRPT6
+X-Message-ID-Hash: YMOB2UBCYSOC6JZQ3ADS3ROXBLDWRPT6
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +128,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/SSBRRO24HZAIU7OKWKX4HW3S3PA2UYER/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YMOB2UBCYSOC6JZQ3ADS3ROXBLDWRPT6/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,304 +136,454 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 8f356232d0d563b82f201d75167a84f6c75a4554 ]
+[ Upstream commit e1aee48abfaeed1fe1a88018066d2f06c98c065f ]
 
-The internal DMIC on this ACP 7.0 laptop ("83Q6") captures a constant
-minimum sample value with no signal. Add the DMI entry so the ACP70
-ACPI flag override is applied.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222230
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261109022621.56376-1-zhangheng@kylinos.cn
-Signed-off-by: Mark Brown <broonie@kernel.org>
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
+
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Acked-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Acked-by: Mark Brown <broonie@kernel.org>
+Link: https://patch.msgid.link/15844908.tv2OnDr8pf@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8f356232d0d5` to the checked-out Linux v7.3.6 tree.** The
-Lenovo Legion 5 15AGP11 exposes an ACP microphone that records a
-constant minimum value. The owner tested the proposed `83Q6` entry and
-confirmed that the unusable capture device disappeared and the internal
-microphone recorded normally through the Realtek ALC257 codec. The exact
-upstream patch applies cleanly to v7.3.6, and the patched source
-compiles. [Hardware
-test](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
+**Backport `e1aee48abfaee` to the checked-out Linux v7.3.6 tree.** All
+six affected sites still use a physical-device pointer after ACPI
+releases the lock that protects the lookup. The replacement helper
+already exists in this tree and takes the device reference while holding
+that lock. The patch applies without edits, and all six patched objects
+compiled. Hardware runtime behavior remains unverified.
 
-### Phase 1 — Commit message
+### Phase 1 — Commit message forensics
 
-- **1.1 — Record:** Subsystem `ASoC: amd: acp:`. Action `Add`. The
-  intent is to select the existing ACP70 configuration override for the
-  Lenovo Legion 5 15AGP11.
-- **1.2 — Record:** The complete trailers are `Closes:
-  https://bugzilla.kernel.org/show_bug.cgi?id=222230`, `Signed-off-by:
-  Zhang Heng <zhangheng@kylinos.cn>`, `Link:
-  https://patch.msgid.link/20261109022621.56376-1-zhangheng@kylinos.cn`,
-  and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There is no
-  formal `Tested-by` trailer. The reporter documented the test in
-  Bugzilla. [Original submission](https://patch.msgid.link/2026110902262
-  1.56376-1-zhangheng@kylinos.cn) · [Test
-  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
-- **1.3 — Record:** The message identifies ACP revision 7.0, product
-  `83Q6`, and signal-free capture. It attributes the failure to missing
-  model coverage in the override table. It gives no kernel release,
-  stack trace, or exact firmware property value.
-- **1.4 — Record:** This is an explicit functional fix despite the verb
-  “Add.” The new entry corrects the driver choice for hardware with a
-  demonstrated recording failure.
+| Step | Record: |
+|---|---|
+| 1.1 | **ASoC: intel: boards**. The action is “Switch.” The claimed
+intent is to acquire a reference as part of locating the codec or
+amplifier device. |
+| 1.2 | `Signed-off-by` Rafael J. Wysocki
+`<rafael.j.wysocki@intel.com>`. `Acked-by` Cezary Rojewski
+`<cezary.rojewski@intel.com>` and Mark Brown `<broonie@kernel.org>`.
+There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or
+stable `Cc` tags. The sole `Link` identifies the [original submission](h
+ttps://patch.msgid.link/15844908.tv2OnDr8pf@rafael.j.wysocki). |
+| 1.3 | The author describes a potential use-after-free if the physical
+device disappears after `acpi_get_first_physical_node()` releases
+`physical_node_lock`. The message gives no observed crash, stack trace,
+reproducer, or affected release. |
+| 1.4 | This is a lifetime fix behind an API-migration subject. Moving
+the reference acquisition under the lock closes a specific interval in
+which the returned pointer can become stale. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 — Record:** One hunk adds seven lines and removes none in
-  `sound/soc/amd/acp-config.c`. It adds one initializer to
-  `acp70_acpi_flag_override_table`. No function changes.
-- **2.2 — Record:** Before the patch, `83Q6` falls through to
-  `snd_amd_acp_acpi_find_config()`, which reads `acp-audio-config-flag`
-  and defaults to `FLAG_AMD_LEGACY_ONLY_DMIC`. With the entry,
-  `snd_amd_acp_find_config()` returns `0` before that lookup. This
-  decision happens during PCI probe. [Local configuration
-  logic](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:263)
-- **2.3 — Record:** The bug is a missing hardware quirk. The legacy ACP
-  probe accepts either of two nonzero legacy flags. Returning `0` makes
-  it exit with `-ENODEV` before it can register the unusable capture
-  device. [Legacy probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
-  pci.c:106)
-- **2.4 — Record:** The entry follows the adjacent Lenovo entries and
-  uses both board vendor `LENOVO` and product name `83Q6`. Both fields
-  match the reporter’s firmware data. The residual matching risk is
-  narrow: `DMI_MATCH` uses substrings, so another product would also
-  match if both strings occurred in its corresponding fields. [Reported
-  DMI
-  data](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2170513) ·
-  [Local DMI matcher](/home/sasha/linux-
-  cve/drivers/firmware/dmi_scan.c:847)
+**2.1–2.2 Record:** The seven hunks change six files under
+`sound/soc/intel/boards`, with **11 insertions and 12 deletions**. Every
+change affects device discovery during probe or card setup.
+
+| Local file and changed function | +/− | Before and after |
+|---|---:|---|
+| [bytcht_es8316.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/bytcht_es8316.c:604),
+`snd_byt_cht_es8316_mc_probe` | 2/2 | Previously took a reference after
+the lookup and `acpi_dev_put(adev)`. Now stores the reference returned
+by the lookup in `priv->codec_dev`. |
+| [bytcr_rt5640.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/bytcr_rt5640.c:1747),
+`snd_byt_rt5640_mc_probe` | 2/2 | Makes the same ownership transfer on
+the successful ACPI path. A missing ACPI physical device still takes the
+existing Android-tablet I²C fallback. |
+| [bytcr_rt5651.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/bytcr_rt5651.c:963),
+`snd_byt_rt5651_mc_probe` | 2/2 | Stores the already-referenced codec. A
+missing device still defers probe. |
+| [cht_bsw_rt5645.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/cht_bsw_rt5645.c:587), `snd_cht_mc_probe` |
+2/3 | Removes the old declaration and borrowed-reference comment. The
+replacement local owns a reference across both `rt5645_components()`
+calls and releases it on function exit via `__free(put_device)`. |
+| [sof_cirrus_common.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_cirrus_common.c:171),
+`cs35l41_compute_codec_conf` | 1/1 | Replaces
+`get_device(acpi_get_first_physical_node(adev))` with one locked lookup
+per amplifier. The old nested expression still called `get_device()`
+*after* the inner function unlocked. |
+| [sof_es8336.c](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_es8336.c:705), `sof_es8336_probe` | 2/2 |
+Transfers the lookup reference to `priv->codec_dev`. The existing error
+and remove paths continue to release it. |
+
+| Step | Record: |
+|---|---|
+| 2.3 | **Reference acquisition race with potential use-after-free.**
+Both helpers select the same first physical node. Only
+`acpi_bus_get_primary_device()` executes `get_device()` under
+`physical_node_lock`. `acpi_unbind_one()` removes the node under that
+same lock and subsequently drops its device reference. The separate
+reference to `adev` protects the ACPI companion. [ACPI lookup
+helpers](/home/sasha/linux-cve/drivers/acpi/bus.c:778) · [ACPI
+unbind](/home/sasha/linux-cve/drivers/acpi/glue.c:324) · [Companion
+reference handling](/home/sasha/linux-cve/include/acpi/acpi_bus.h:934) |
+| 2.4 | The four private-pointer paths retain their existing release
+sites. RT5645’s scoped release is appropriate because
+`rt5645_components()` reads the device and returns a static string
+buffer. Cirrus retains one reference per successful lookup in both
+versions and stores `dev_name()` pointers. Its helper has no matching
+`put_device()` for that reference, a pre-existing lifetime concern
+outside this change. [RT5645 component handling](/home/sasha/linux-
+cve/sound/soc/codecs/rt5645.c:3979) · [Cirrus
+configuration](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_cirrus_common.c:157) |
 
 ### Phase 3 — Git history
 
-- **3.1 — Record:** Blame traces the ACP70 ACPI selection and legacy-
-  DMIC default to `8527ecc6cf254`, first released in v6.8.
-  `d0426510a9e1` introduced the override table in v7.0. Both are
-  ancestors of local `HEAD`. These dates establish the history of the
-  mechanism. The first kernel on which this particular laptop failed is
-  unknown.
-- **3.2 — Record:** There is no `Fixes:` trailer to follow. The report
-  establishes a model-specific omission without identifying a regression
-  commit.
-- **3.3 — Record:** Local file history includes the same override for
-  Lenovo Legion 7 `83V9` (`9ad4c2331d23`) and Yoga Pro 7 `83HN`
-  (`5d35f9be9b54`). The new entry is independent of their behavior.
-- **3.4 — Record:** Zhang Heng is a repeat AMD audio contributor. Local
-  history includes the `83HN` fix and ASUS ACP70 quirk `de0be324fcb9`.
-  `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC and Mark Brown for
-  the broader ASoC layer. [AMD ASoC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:1047) · [ASoC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 — Record:** The required table, DMI macros, and zero-flag
-  handling all exist in v7.3.6. No prerequisite commit or companion
-  patch is needed.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame, introduction diffs, and release-tag ancestry trace the
+borrowed lookup to `d3409eb20d3ed` for ES8316, RT5640, and RT5651
+(v5.15-rc1), `42302b205f03c` for SOF ES8336 (v5.18-rc1), `1ca726424a129`
+for Cirrus (v6.1-rc1), and `f87b4402163be` for CHT RT5645 (v6.8-rc1).
+All four commits are ancestors of this checkout. |
+| 3.2 | There is no `Fixes` target to follow. Examining the introduction
+diffs distinguished the original borrowed lookups from later changes to
+`acpi_dev_put()` and the RT5640 fallback. |
+| 3.3 | Recent file history includes clock-error fixes and board quirks.
+`058924644f959` added a missing-device check to the Cirrus helper, but
+retained its unlocked `get_device()`. `1b41beaa7a584` fixed delayed-work
+cancellation in SOF ES8336 removal, a separate lifetime issue. |
+| 3.4 | Rafael J. Wysocki is the ACPI maintainer and authored both the
+replacement helper and related ACPI consumer conversions. The two
+acknowledgments cover Intel ASoC and the ASoC core. [ACPI
+maintainers](/home/sasha/linux-cve/MAINTAINERS:278) · [Intel ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:12988) · [ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 | The functional prerequisite is `72530e1f72b05`, which introduced
+and exported `acpi_bus_get_primary_device()`. It is an ancestor of
+`HEAD`. The local tree also defines `__free(put_device)`. The series-
+wide header change is addressed below. [Helper and
+export](/home/sasha/linux-cve/drivers/acpi/bus.c:801) · [Cleanup
+definition](/home/sasha/linux-cve/include/linux/device.h:1369) |
 
-### Phase 4 — Mailing list and hardware report
+### Phase 4 — Mailing-list investigation
 
-- **4.1 — Record:** `b4 dig` found an exact patch-ID match. Its revision
-  search found one standalone v1, submitted November 9, 2026. The two-
-  message thread contains the submission and Mark Brown’s acceptance. It
-  contains no objection, requested change, or stable nomination. [Submis
-  sion](https://patch.msgid.link/20261109022621.56376-1-
-  zhangheng@kylinos.cn) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  sound/179427225317.3711751.17308143655014772269.b4-ty@b4/)
-- **4.2 — Record:** `b4 dig -w` and the message headers identify Mark
-  Brown as the direct recipient, with `linux-sound`, `linux-kernel`, and
-  Zhang Heng copied. Brown’s reply confirms maintainer acceptance.
-- **4.3 — Record:** One hardware owner, Jake Worden, documented the
-  failure on two Ubuntu kernel builds. Direct ALSA capture with PipeWire
-  stopped produced `-32768` in every 16-bit sample. After applying the
-  same entry, `arecord` captured real audio through the ALC257 and the
-  `acp-pdm-mach` card disappeared. The test used an Ubuntu kernel based
-  on 7.0.14 and retained the reporter’s HDA options. The Bugzilla patch
-  attachment has the same patch ID as the candidate. [Original
-  report](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0) ·
-  [Before-and-after
-  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
-- **4.4 — Record:** The submission and maintainer reply identify a
-  single patch, `[1/1]`. Archive searches for the author, model, and bug
-  number found the same thread.
-- **4.5 — Record:** The archive searches returned no stable-list
-  discussion for `83Q6` or `15AGP11`. Some direct archive requests
-  failed, so this establishes only what the searches found. The decision
-  rests on the hardware test and local code.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v1 15/17**, posted
+September 21, 2026. Its revision search found only v1. The two replies
+to patch 15 were acknowledgments. Neither requested changes, raised an
+objection, or nominated it for stable. [Patch thread](https://lore.kerne
+l.org/all/15844908.tv2OnDr8pf@rafael.j.wysocki/) |
+| 4.2 | Original recipients included `linux-acpi`, `linux-sound`, LKML,
+Cezary Rojewski, Mark Brown, and the Intel ASoC maintainers. Both
+acknowledgments were confirmed in the replies. [Rojewski’s reply](https:
+//lore.kernel.org/all/eda00412-92f6-4fce-b5d9-95e278aca04c@intel.com/) ·
+[Brown’s
+reply](https://lore.kernel.org/all/arI6QPLCu5zU0N3j@sirena.co.uk/) |
+| 4.3 | The commit link leads to the patch submission. The thread and
+targeted archive search yielded no independent Intel-board crash report,
+sanitizer trace, affected-user count, or hardware test result. |
+| 4.4 | The cover letter identifies patch 1, `e7280ab196ba4`, as
+preparation for exposing the helper with `CONFIG_ACPI=n`. That commit is
+absent from local ancestry. Every affected machine-driver configuration
+here requires ACPI, including the SSP amplifier driver that selects the
+Cirrus helper. With ACPI enabled, the local header already supplies the
+declaration. Patch 15 therefore builds independently. [Series cover lett
+er](https://lore.kernel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) ·
+[Local ACPI include](/home/sasha/linux-cve/include/linux/acpi.h:30) ·
+[Board Kconfig](/home/sasha/linux-
+cve/sound/soc/intel/boards/Kconfig:466) |
+| 4.5 | A stable-list search specific to Intel ASoC and the helper found
+no patch-specific discussion. The broader search found general review
+traffic. No technical objection or independent stable nomination was
+identified. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 — Record:** The only changed symbol is the table. Its direct
-  consumer is `snd_amd_acp_find_config()`.
-- **5.2 — Record:** A source search found 12 direct callers, all PCI
-  probes. Six are in AMD ASoC drivers for generic ACP, ACP7x, PS,
-  Renoir, Vangogh, and YC. Six are in AMD SOF drivers for ACP63, ACP70,
-  ACP7x, Rembrandt, Renoir, and Vangogh. The reporter identified the
-  generic legacy `snd_acp_pci` driver on this machine.
-- **5.3 — Record:** For revision `0x70`, the selector calls
-  `dmi_check_system()`. A match returns `0`; a miss invokes the ACPI
-  helper. Downstream, `acp_machine_select()` can register `acp-pdm-mach`
-  when the legacy-DMIC flag and PDM-device condition are set.
-  [Selector](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:275) ·
-  [Machine registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
-  legacy-common.c:467)
-- **5.4 — Record:** PCI probe selects the configuration before creating
-  the ACP platform and machine devices. Users encounter the resulting
-  fault by recording from the exposed ALSA PCM device. The reporter
-  demonstrated that path with direct hardware capture. [Probe and device
-  creation](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:180) ·
-  [Hardware
-  report](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
-- **5.5 — Record:** Local entries for `83W5`, `83V9`, and `83HN` use the
-  same `LENOVO` board-vendor and product-name pattern. [Neighboring
-  entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:48)
+| Step | Record: |
+|---|---|
+| 5.1 | The changed functions are the five platform probes and one
+Cirrus configuration helper listed in Phase 2. |
+| 5.2 | Each of the five probes is registered as its platform driver’s
+`.probe`. For Cirrus, the verified chain is `sof_ssp_amp_probe()` →
+`sof_card_dai_links_create()` → `cs35l41_set_dai_link()` →
+`cs35l41_compute_codec_conf()`, on the `CODEC_CS35L41` branch. [Platform
+probe dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481) ·
+[SSP amplifier caller](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_ssp_amp.c:98) · [Cirrus helper
+caller](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_cirrus_common.c:190) |
+| 5.3 | The four private-pointer probes look up the ACPI companion and
+use the physical device during card setup. RT5645 reads codec
+configuration through `rt5645_get_pdata()`. Cirrus reads the physical
+device name for the DAI link and codec configuration. |
+| 5.4 | The competing removal path exists in this tree. ACPI removal can
+lead to I²C client unregister. Device deletion invokes ACPI unbinding,
+and the I²C client release callback frees the client when the last
+reference goes away. A platform probe can also be initiated through the
+owner-write-only driver `bind` attribute. Direct unprivileged triggering
+was not established. [I²C ACPI removal](/home/sasha/linux-
+cve/drivers/i2c/i2c-core-acpi.c:500) · [Device
+unregister](/home/sasha/linux-cve/drivers/base/core.c:4005) · [I²C
+client release](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:661) ·
+[Driver binding](/home/sasha/linux-cve/drivers/base/bus.c:258) |
+| 5.5 | The two AMD ES83xx ASoC paths in this checkout already use the
+reference-taking helper. All six Intel sites still use the borrowed
+lookup. [AMD ES8336 example](/home/sasha/linux-cve/sound/soc/amd/acp-
+es8336.c:201) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-- **6.1 — Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local tree contains the affected probe and
-  override table, and the table lacks `83Q6`. The workspace `.config`
-  disables `CONFIG_SND_SOC`, so that particular build configuration does
-  not exercise the driver.
-- **6.2 — Record:** `git apply --check --verbose` accepted the exact
-  upstream diff against the checkout. I also applied it to an isolated
-  copy of the local source and compiled `acp-config.o` with the
-  checkout’s v7.3.6 Kbuild headers. The resulting x86-64 object contains
-  `83Q6`. No adjustment was needed.
-- **6.3 — Record:** Searches for `83Q6` and `15AGP11` in local sound
-  code and the target file’s history found no equivalent ACP fix. The
-  existing sibling entries do not match the reported product name.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138e`.
+All six vulnerable call sites are present at the local source lines
+linked in Phase 2. |
+| 6.2 | `git apply --check --verbose` succeeded for all six files. The
+RT5651 hunk applied with a 17-line offset caused by a Chuwi Hi8 DMI
+entry elsewhere in the file. No edits were required. All six patched
+objects compiled with the affected drivers configured as modules. |
+| 6.3 | Direct source inspection and path-limited history found no
+equivalent fix at these sites. The existing Cirrus NULL check cannot
+protect a non-NULL pointer whose lifetime has ended. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 — Record:** **PERIPHERAL** under the requested scale. The change
-  concerns AMD ASoC driver selection for a specific laptop model. [AMD
-  ASoC ownership](/home/sasha/linux-cve/MAINTAINERS:1047)
-- **7.2 — Record:** The last 20 local changes under `sound/soc/amd/`
-  include hardware quirks, DMA cleanup fixes, and probe/remove fixes.
-  The subsystem and its quirk tables are actively maintained.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL**, in the requested impact classification. These
+are Intel ASoC machine drivers and an amplifier helper. The patch
+changes no shared ACPI or driver-core implementation. |
+| 7.2 | The last 20 commits under `sound/soc/intel/boards/` show active
+maintenance, including board quirks, codec support, and error-path
+fixes. The introduction history establishes that this lifetime issue
+predates that recent activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 — Record:** The affected population is users of matching Lenovo
-  hardware running the ACP audio drivers. The reported device is PCI
-  `1022:15e2`, revision `0x70`. [Hardware
-  inventory](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
-- **8.2 — Record:** Probe establishes the bad device selection.
-  Recording exposes it under ordinary use, both after cold boot and
-  after resume on the reported machine. A user with access to the
-  capture device can observe it through ALSA. No timing race is
-  involved.
-  [Reproduction](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
-- **8.3 — Record:** **MEDIUM severity.** The advertised microphone input
-  delivers no usable audio. The owner confirmed restoration of normal
-  recording. [Test
-  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
-- **8.4 — Record:** **High benefit for affected users, low regression
-  risk.** The change removes a demonstrated recording failure through an
-  existing, hardware-tested override. The main residual risk is the two-
-  field substring match described in step 2.4.
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is hardware- and configuration-specific. It covers the
+listed Bay Trail/Cherry Trail codec drivers, SOF ES8336/ES8326 boards,
+and the SOF SSP amplifier path using CS35L41. |
+| 8.2 | The timing condition is physical-device removal during probe-
+time lookup or use. The code establishes both sides of that race. Its
+frequency on deployed hardware and unprivileged reachability are
+unverified. |
+| 8.3 | **HIGH severity** if triggered. A stale `struct device` can be
+used to acquire a reference or read codec properties. The evidence
+establishes a potential kernel use-after-free. I found no confirmed
+Intel-board crash or privilege escalation. |
+| 8.4 | **High benefit on exposed systems, low regression risk.** The
+fix acquires the reference while ACPI still guarantees the device is on
+the protected list. It changes 23 source lines, preserves the existing
+missing-device handling, and introduces no public interface. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable-rule decision
 
-- **9.1 — Record:** Evidence for backporting includes direct hardware
-  reproduction, a successful same-entry retest, verified DMI values, an
-  existing local implementation, a clean apply, and a successful object
-  build. The limitations are the substring match and the absence of a
-  hardware run using this exact v7.3.6 build. The precise BIOS property
-  value and total affected population remain unverified.
-- **9.2 — Record:** The six requested criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+**9.1 Record:** The strongest evidence for backporting is the verified
+lookup/removal race, the presence of the required helper, and a clean
+six-object build. The limits are the narrow hardware scope, unknown
+incidence, and lack of a hardware runtime test. The pre-existing Cirrus
+reference retention does not change the benefit of acquiring that
+reference safely.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Reported DMI fields match, the
-owner verified recording, and the patched local object compiles. |
-| Fixes a real user bug | PASS | Direct hardware capture returned one
-constant value before the change. |
-| Important issue | PASS | A hardware quirk restores usable internal
-microphone capture. |
-| Small and contained | PASS | Seven additions in one table, with zero
-deletions. |
-| No new feature or API | PASS | Uses the existing override and driver-
-selection interface. |
-| Applies to this tree | PASS | The upstream diff passes `git apply
---check` on v7.3.6. |
+**9.2 Record:**
 
-- **9.3 — Record:** The applicable stable exception is a hardware-
-  specific quirk in an existing driver.
-- **9.4 — Record:** The hardware evidence and local applicability
-  support taking the commit unchanged.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** The shared mutex establishes
+the lifetime guarantee. All six patched objects compiled. Testing was
+compile-only. |
+| Fixes a real bug | **PASS.** The local lookup and teardown paths
+permit a physical-device pointer to outlive its reference. |
+| Important issue | **PASS.** Potential kernel use-after-free during
+device probe. |
+| Small and contained | **PASS.** Six Intel board files, seven hunks,
++11/−12, or 77 source lines including standard diff context. |
+| No new features or APIs | **PASS.** Uses an existing exported helper
+and existing cleanup support. |
+| Applies to the local tree | **PASS.** Clean application and successful
+compilation against v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+memory-safety fix.
+
+**9.4 Record:** Apply the candidate by itself to this checkout.
 
 ### Verification
 
-| Phase | Verification actions and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Identified the checkout with `git describe`, `git rev-parse`, and
-the Makefile. A path-limited subject search located the commit on
-`origin/master`; `git show` verified its body and trailers. The project-
-specific memory directory had no `memory/` index. |
-| 2 | `git show --numstat` and the diff confirmed `+7/−0`. Read the
-local selector, ACPI helper, flag constants, `DMI_MATCH` definition, and
-DMI matcher to verify the before-and-after behavior. |
-| 3 | Ran line-limited `git blame`, inspected the origin and sibling
-commits, and used `git merge-base --is-ancestor` against `HEAD` and
-release tags. Path-limited file, function, and author histories
-established the prerequisites and contributor record. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
-saved thread. Read Bugzilla, its comments and patch attachment, and the
-linked Launchpad DMI inventory. Compared attachment and commit with `git
-patch-id --stable`; both produced `316a51cb103c`. Direct web requests
-encountered access errors, and an initial archive API query failed to
-initialize. The saved thread, direct Bugzilla requests, and subsequent
-archive searches supplied the evidence. Stable-specific model searches
-returned 404 or no hits; a control query returned stable-list mail. |
-| 5 | Semcode was unavailable. Used `git grep`, Kconfig, and source
-inspection to enumerate the 12 probe callers, trace legacy machine
-registration and ALSA capture, and compare neighboring entries. |
-| 6 | Verified the target file matched `HEAD`, checked recent history
-and model-name searches, ran the clean-apply check, and compiled the
-patched translation unit in isolation. Two archive build-error hits
-referred to a different CI merge, `d986a3c94d54`; the local patched
-object compiled successfully. |
-| 7 | Read the relevant `MAINTAINERS` entries and the last 20 path-
-limited AMD ASoC commits. |
-| 8 | Cross-checked the reporter’s PCI revision, DMI fields, capture
-samples, and post-patch device selection against the local probe
-conditions. The hardware retest was on the reporter’s Ubuntu build.
-Runtime behavior on a physical 83Q6 running this exact checkout remains
-unverified. |
-| 9 | Compared the evidence with the checkout’s stable rules.
-`checkpatch.pl` reported zero errors and zero warnings. |
+| 1 | Checked repository identity, `git describe HEAD`, Makefile version
+fields, and the upstream commit message. Located `e1aee48abfaee` on
+`origin/master` and verified its ancestry there. |
+| 2 | Inspected `git show`, `--numstat`, each hunk, the board
+error/remove paths, both ACPI lookup implementations, unbinding, and the
+cleanup definition. Counted seven hunks and 77 source lines with three
+lines of context. |
+| 3 | Ran line-range `git blame` on all six files, path-limited `git log
+-S`, introduction diffs, author and related-fix searches, and `git
+merge-base --is-ancestor` against release boundaries and `HEAD`. Checked
+maintainer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The installed version
+required the latter modes as separate invocations. Direct web access
+failed and raw HTTP returned 403. `b4` recovered the 38-message thread,
+including the cover letter and both replies. Used `lei` for targeted
+revision, bug-report, and stable-list searches. [Retrieved
+thread](/tmp/asoc-736-review.wFZZYKa9/thread.mbox) |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace platform probe dispatch, the Cirrus caller chain,
+codec access, ACPI/I²C removal, physical-device release, and sibling
+ASoC users. |
+| 6 | Compared `HEAD` with the candidate parent, checked application
+against the checkout, then applied the patch to an isolated copy of the
+v7.3.6 sources. The checkout’s saved config had ASoC disabled, so I
+enabled the relevant drivers in the temporary build config. Initial
+snapshot/build attempts lacked build inputs. After restoring those
+inputs from `HEAD`, all six objects compiled. `nm -u` confirmed every
+object references the replacement helper and RT5645 references
+`put_device`. [Successful build
+log](/tmp/asoc-736-review.wFZZYKa9/compile3.log) |
+| 7 | Inspected board Kconfig and Makefile selections, `MAINTAINERS`,
+and the last 20 path-limited board commits. |
+| 8 | Checked the trigger against probe registration, ACPI notification,
+I²C unregister and release, and driver-bind permissions. Hardware
+incidence, an observed Intel crash, and unprivileged triggering remain
+**unverified**. |
+| 9 | Compared the findings with the checked-out stable rules. Verified
+the reviewed source files have no tracked changes from this
+investigation. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6) |
 
 **YES**
 
- sound/soc/amd/acp-config.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/soc/intel/boards/bytcht_es8316.c     | 4 ++--
+ sound/soc/intel/boards/bytcr_rt5640.c      | 4 ++--
+ sound/soc/intel/boards/bytcr_rt5651.c      | 4 ++--
+ sound/soc/intel/boards/cht_bsw_rt5645.c    | 5 ++---
+ sound/soc/intel/boards/sof_cirrus_common.c | 2 +-
+ sound/soc/intel/boards/sof_es8336.c        | 4 ++--
+ 6 files changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
-index 22ab20802f995..841c94824efdf 100644
---- a/sound/soc/amd/acp-config.c
-+++ b/sound/soc/amd/acp-config.c
-@@ -65,6 +65,13 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "83HN"),
- 		},
- 	},
-+	{
-+		/* Lenovo Legion 5 15AGP11 (ACP 7.0) */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83Q6"),
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_VENDOR, "ASUSTeK COMPUTER INC"),
+diff --git a/sound/soc/intel/boards/bytcht_es8316.c b/sound/soc/intel/boards/bytcht_es8316.c
+index ea387dc742738..4d8d1d176a49f 100644
+--- a/sound/soc/intel/boards/bytcht_es8316.c
++++ b/sound/soc/intel/boards/bytcht_es8316.c
+@@ -601,11 +601,11 @@ static int snd_byt_cht_es8316_mc_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	codec_dev = acpi_get_first_physical_node(adev);
++	codec_dev = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!codec_dev)
+ 		return -EPROBE_DEFER;
+-	priv->codec_dev = get_device(codec_dev);
++	priv->codec_dev = codec_dev;
+ 
+ 	/* override platform name, if required */
+ 	byt_cht_es8316_card.dev = dev;
+diff --git a/sound/soc/intel/boards/bytcr_rt5640.c b/sound/soc/intel/boards/bytcr_rt5640.c
+index 40da3eea5fa72..c84b9a0fe65a0 100644
+--- a/sound/soc/intel/boards/bytcr_rt5640.c
++++ b/sound/soc/intel/boards/bytcr_rt5640.c
+@@ -1744,11 +1744,11 @@ static int snd_byt_rt5640_mc_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	codec_dev = acpi_get_first_physical_node(adev);
++	codec_dev = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 
+ 	if (codec_dev) {
+-		priv->codec_dev = get_device(codec_dev);
++		priv->codec_dev = codec_dev;
+ 	} else {
+ 		/*
+ 		 * Special case for Android tablets where the codec i2c_client
+diff --git a/sound/soc/intel/boards/bytcr_rt5651.c b/sound/soc/intel/boards/bytcr_rt5651.c
+index c9b1053205de5..fbfaf0b351c9f 100644
+--- a/sound/soc/intel/boards/bytcr_rt5651.c
++++ b/sound/soc/intel/boards/bytcr_rt5651.c
+@@ -960,11 +960,11 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	codec_dev = acpi_get_first_physical_node(adev);
++	codec_dev = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!codec_dev)
+ 		return -EPROBE_DEFER;
+-	priv->codec_dev = get_device(codec_dev);
++	priv->codec_dev = codec_dev;
+ 
+ 	/*
+ 	 * swap SSP0 if bytcr is detected
+diff --git a/sound/soc/intel/boards/cht_bsw_rt5645.c b/sound/soc/intel/boards/cht_bsw_rt5645.c
+index 249be121be157..4f20928a3604a 100644
+--- a/sound/soc/intel/boards/cht_bsw_rt5645.c
++++ b/sound/soc/intel/boards/cht_bsw_rt5645.c
+@@ -529,7 +529,6 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
+ 	const char *platform_name;
+ 	struct cht_mc_private *drv;
+ 	struct acpi_device *adev;
+-	struct device *codec_dev;
+ 	bool sof_parent;
+ 	bool found = false;
+ 	bool is_bytcr = false;
+@@ -583,8 +582,8 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	/* acpi_get_first_physical_node() returns a borrowed ref, no need to deref */
+-	codec_dev = acpi_get_first_physical_node(adev);
++	struct device *codec_dev __free(put_device) = acpi_bus_get_primary_device(adev);
++
+ 	acpi_dev_put(adev);
+ 	if (!codec_dev)
+ 		return -EPROBE_DEFER;
+diff --git a/sound/soc/intel/boards/sof_cirrus_common.c b/sound/soc/intel/boards/sof_cirrus_common.c
+index 88fc6cb2bfd49..a4ecb1f9a6154 100644
+--- a/sound/soc/intel/boards/sof_cirrus_common.c
++++ b/sound/soc/intel/boards/sof_cirrus_common.c
+@@ -168,7 +168,7 @@ static int cs35l41_compute_codec_conf(void)
+ 				 cs35l41_name_prefixes[uid]);
+ 			continue;
+ 		}
+-		physdev = get_device(acpi_get_first_physical_node(adev));
++		physdev = acpi_bus_get_primary_device(adev);
+ 		acpi_dev_put(adev);
+ 		if (!physdev) {
+ 			pr_devel("Cannot find physical node for HID %s UID %u (%s)\n", CS35L41_HID,
+diff --git a/sound/soc/intel/boards/sof_es8336.c b/sound/soc/intel/boards/sof_es8336.c
+index f1e62c2e79fef..d40f10c6ae54a 100644
+--- a/sound/soc/intel/boards/sof_es8336.c
++++ b/sound/soc/intel/boards/sof_es8336.c
+@@ -702,11 +702,11 @@ static int sof_es8336_probe(struct platform_device *pdev)
+ 		return -ENOENT;
+ 	}
+ 
+-	codec_dev = acpi_get_first_physical_node(adev);
++	codec_dev = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!codec_dev)
+ 		return -EPROBE_DEFER;
+-	priv->codec_dev = get_device(codec_dev);
++	priv->codec_dev = codec_dev;
+ 
+ 	ret = snd_soc_fixup_dai_links_platform_name(&sof_es8336_card,
+ 						    mach->mach_params.platform);
 -- 
 2.53.0
 
