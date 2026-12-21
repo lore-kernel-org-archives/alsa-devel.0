@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDE3606DA7C
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3ACE606A33D
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=du1QJzV0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=LLtidtyF;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i035GeCY
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id DB9116086C;
-	Mon, 21 Dec 2026 19:02:00 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz DB9116086C
+	by alsa0.perex.cz (Postfix) with ESMTPS id 27C2460695;
+	Mon, 21 Dec 2026 19:02:18 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 27C2460695
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876130;
-	bh=vX2CF4GTM+9fDQVvTVDuO5CkpIBkAzTjPl5cQZNNlhg=;
+	s=default; t=1797876148;
+	bh=8vuVY5V9HJWCKmh0Rpl3gmA9nwQJ99UnByUFGdr/Z1U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=du1QJzV0uYBczOda7TYivVFfQXHwznbmXyruw4nJlm1OzR9hKeuxuZfZhcYQv92o2
-	 pC6KHCw+9EpeY2J0BYdC6e9uE1S7ymgziKxgrPadzHudP8u4JFIhXkJgsEUN67NuRO
-	 BxKVNwCpCkkxHiNli+8sowrA3mydqQ9NCbljZ/HY=
+	b=LLtidtyFj0Zz9ZlV2AXOm/e7VqqhYeVaTwreFTYqgUTNvMhXiJXO+3LFyWMk8hFGy
+	 xfCGd6RlVJ0ukmY3mQib0ergsQjKaECbKndbJtZvNsKSOoV7ucVjahC1m3RvRBVNrc
+	 2w/euN00D1u/iRWomJyMXnGnexCTYxvLVV89YyC4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DDF9AF89A5F; Mon, 21 Dec 2026 18:47:57 +0100 (CET)
+	id 64D26F89A70; Mon, 21 Dec 2026 18:48:15 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2FBB6F89A6B;
-	Mon, 21 Dec 2026 18:47:57 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 19EE7F89A6D;
+	Mon, 21 Dec 2026 18:48:15 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 99A0DF898C4; Mon, 21 Dec 2026 18:47:51 +0100 (CET)
+	id E1E96F89614; Mon, 21 Dec 2026 18:48:07 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,76 +39,81 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875270;
-	b=rs5q+XdT3C5UJhmyfuN2Pd1qSjSe1dANFYhboyZ/YtvC6FX8vMtCUv+GGcYmpjdJRoxd
-	 Oe1ESf9e8Bumu5A/QFLlRr9iGa/Ko1/XHLdB2pUAUHKzVeu9MwYxq/8gybDNLGCHoOXF3
-	 C6JkCtA17CfZaZW0gs7BKv0s1LvExZ0jTbfISHuOcg/ysYFH2/7SZputdMNC7uEkzwdcD
-	 pergyNBxJR+fjxydZaIcCQGHe1BPGfSkLE+5T1PjJ8hSXx77we3ylogxKR/1tFTFjoUZt
-	 giBzSAj7lUGLoO3tzAgfwqdCmqMuz007JAPiINPSjMu2YNO2gDc/Gb+Iz88YVc60Wxw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875285;
+	b=jhOjVMyUva3DiUsViJt8zTeOdWH2Aw+9z2UIDdt/NemNEIH0nqF5rx6hmwMUXTv/E0/a
+	 RJKDXqMwrt/4bnNoH8QeCSZ44E9Ky92vVCShZxy4kqsWhdnNU8DjN2BHPiNqyewmZhCXp
+	 BYxXOVVX2TFnEqhUScq+JIbX2bj4VMnGGjtRcUu/qdgWYupyvXyrXjZHx9EHmlJOhqc2c
+	 WUJRs09Zk4Z0nAnB75/91wHHAObAqEHKjLsIjVOO+vgWh4mncKgmpQAyoWY6A/sVolInP
+	 pdux4pA2bklsf3AcRK0rmZSXhJ7V4yRpIpPK6hqY60ygyJ7RZM3y7ADwKTK32UMtHOQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875270;
+	c=relaxed/simple; t=1797875285;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=vX2CF4GTM+9fDQVvTVDuO5CkpIBkAzTjPl5cQZNNlhg=;
-	b=Jgl2c598yvXG0XqCbCxI4iGJnXXo71NZgs1jnhiXXWZ9vHL/4b5M3yH39xr3bcMR+CEH
-	 hnk7fqzt2RVNZd9FuHfKYZlzX43hxsJIEC0eGFTzNoo/5syMHCTAZvMgMc8PX6iVzIuVh
-	 yIE1xkxsVz8xNohlH7IJp6ziDNc8Psb3ixhkJCELeQ4jklmAUHCn6Ot4RshTvnUL4sce1
-	 qtOkyx5EBxYLCTOphBMtzaHF64o9+LCn5PwhmanOHf+6LS3KRoj7rMVgBnliPjlMttxDU
-	 o1RZCg/17kB9lb9T9ntXOwuvDyeqc2tQL9XEVOMat8tJ429wtCOtC8zVFkfUR6PmIQw==
+	bh=8vuVY5V9HJWCKmh0Rpl3gmA9nwQJ99UnByUFGdr/Z1U=;
+	b=AgPwTHXtQ9/i3NnilOzvqZkpM/FcRo46VbmF+UOLeCEngQKvYUW12vfRXKnZx7JtRk8b
+	 OnN3ea5ob5tqUWNGe2No6t3yrFStFpk5pM8pC8QriBlL2OQQ2QU7lFOqugquEUIk9WJwo
+	 mVCRX4IULoutLYaX3ba7uNckGvjth6aFeFUTQT01bQgOXkfPzRHbr3Tbkm7JrGV4b14pf
+	 Z4JgSTeqYFTcA5Xtxi+CPhLBfeN4UvDJBWvPtSmgoUBktudALfuTgO8O4NNB/qWt99dMG
+	 Aj3H5Lq3uwEl68LndYwNgYFIoUMKDUZcw4Ayoac8eLCZDglY+rpxv7EYkA5C7D03LJA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=F1kxMN6w;
+ header.s=k20260515 header.b=i035GeCY;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 17F73F80557
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:47:49 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 17F73F80557
+	by alsa1.perex.cz (Postfix) with ESMTPS id 7787DF80715
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:48:04 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7787DF80715
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=F1kxMN6w
+ header.s=k20260515 header.b=i035GeCY
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E01C062784;
-	Mon, 21 Dec 2026 17:47:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B6C1F000D9;
-	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7E891627AF;
+	Mon, 21 Dec 2026 17:48:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6251F000E8;
+	Mon, 21 Dec 2026 17:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875267;
-	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
+	s=k20260515; t=1797875283;
+	bh=RfctOxao90nu/tWuvog51JyjcbHh2LnhY/MxLQ3YVfE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F1kxMN6wpSrMExevqxRL+/IMCIaLItjocVAeEc39QZeinyrgTEpSrvC4C4+UZfsEL
-	 NVccs//HaqlKHZJbfpFVcIbWeKA53dcU88blSAqZ6zaPvMkCFSF4c5VUVY41eGfZsI
-	 SuAZmSf7csLBJYOLgXiqTKipLZDHBOLIhxZpUV3BXiTAYyHm2g/IgwGLkfYkG40jB1
-	 8LDk0SqTkf3J+aqLgbxLJ1Jsqaay72BzTzi72kFzAQj7CI1JGgUMdYAQr9IhwqV6eU
-	 o3ZfWDlZJe60hCzRP6cn51m+2P1fSs6nuT/2jceD5PAQ+6um6q9zc8W3Q3WsugY8g8
-	 OEYg7R4pXgSog==
+	b=i035GeCYAl41jNhyo1dyyI1hUA9GEIRNQpmegFHKvTDP3yZqVfJogbnm8idK1eJbK
+	 Bld403EJDubd6/iTqi6jL8NI9xz6/DRjFOx6CZR+GXxGIEkW7Xnb/78FRglhW50cNY
+	 dn7QbqvUSqG9DNpiCWAPtFOmpPSFhDCPapMATeYHjO4xYyOjMkVVj0o0LXOhSMY2BK
+	 GrVlcU+5wYUsehVJVktSFSDJ/Jeh0MKO6wZbp/rhiqETb9CHdCbgKsxNmfEhHkibk3
+	 nS4y55+dgSedWEHDebDUnz+pMuugvB4apkNDWcn8Ze0QWfQGZ0f0PqEqt38WpilQH7
+	 SIeOA6hCRwo4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	orsonzhai@gmail.com,
+	zhang.lyra@gmail.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add fixup for Huawei MateBook
- X Pro 2019 (MACHR-WX9)
-Date: Mon, 21 Dec 2026 12:07:23 -0500
-Message-ID: <20261221171316.1184659-1128-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: sprd: Use
+ devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 12:07:30 -0500
+Message-ID: <20261221171316.1184659-1135-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: MHCBGBHVVXCSUZJMJLFZR32HHCXVMIHS
-X-Message-ID-Hash: MHCBGBHVVXCSUZJMJLFZR32HHCXVMIHS
+Message-ID-Hash: H3TIT6ER7OQPO6DK5G6K4XHESZ7ATAFJ
+X-Message-ID-Hash: H3TIT6ER7OQPO6DK5G6K4XHESZ7ATAFJ
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +125,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/MHCBGBHVVXCSUZJMJLFZR32HHCXVMIHS/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/H3TIT6ER7OQPO6DK5G6K4XHESZ7ATAFJ/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,313 +133,312 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 11bdeb33df051f4c3a8504d78e113e1127f97b63 ]
+[ Upstream commit e88fd9fe81d729992e270c055bf108a48ec52dea ]
 
-On the MACHR-WX9 (ALC256, PCI SSID 19e5:3e13) the BIOS pin table
-disables the main speaker pair (pin 0x14), so only the tweeters on
-0x1b play.  Reusing the MACH_WX9 (19e5:3204) pin table restores all
-four speakers.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup — the driver has no remove function. Also drop the
+now-unused local variable np.
 
-Pin 0x19 (headset mic) has broken presence detect on this board: it
-reports "plugged" even with the jack empty, so auto-mic routes capture
-to the empty jack and the internal mic goes silent.  Setting NO_PRESENCE
-on 0x19 (0x04a11140) suppresses the false reading.  Chaining to
-ALC269_FIXUP_HEADSET_MODE then infers headset-mic presence from the
-headphone jack (pin 0x21), whose detection works correctly.
-
-Add ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS with the MACH_WX9 pin table,
-chained to ALC269_FIXUP_HEADSET_MODE, registered for PCI SSID 19e5:3e13.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-13-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6. Upstream commit 11bdeb33df051 (in
-next-20261019, not yet in this tree) is a codec quirk for one laptop
-model. It applies cleanly here and was tested on the real machine.
+**Backport `e88fd9fe81d7` to the checked-out Linux v7.3.6 tree.** A
+successful Spreadtrum audio probe creates a reserved-memory assignment
+that survives driver unbind. The same assignment leaks if audio
+component registration fails later in probe. With a coherent DMA pool,
+the stale assignment can make the next probe warn because the pool is
+still attached. The patch applies cleanly, and v7.3.6 already provides
+the managed helper it needs.
 
-## Phase 1: Commit message
+## Phase 1 — Commit message
 
-**Step 1.1** Record: [ALSA: hda/realtek] [verb "Add fixup"] Adds a pin-
-config quirk so the Huawei MateBook X Pro 2019 (MACHR-WX9) plays on all
-four speakers and its internal mic works.
+- **1.1 Record:** `ASoC: sprd` is the subsystem prefix. The verb is
+  “Use.” The stated intent is to release the audio platform device’s
+  reserved-memory assignment on removal.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
+  .2003414-13-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of Dudau’s
+  public review is qualified in phase 4.
+- **1.3 Record:** The author identifies an unmatched initialization call
+  and the absence of a remove callback. The message gives no affected
+  version, user report, crash trace, or reproduction procedure.
+  [Original submission](https://patch.msgid.link/20260902194712.2003414-
+  13-mukesh.ojha@oss.qualcomm.com)
+- **1.4 Record:** The API-conversion subject understates the change. The
+  body explicitly identifies a cleanup bug, and the local code confirms
+  that a successful assignment allocates persistent bookkeeping.
 
-**Step 1.2** Record:
-- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126 (a bug
-  filed by a user)
-- Signed-off-by: Zhang Heng (Kylin, author); Signed-off-by: Takashi Iwai
-  (ALSA maintainer)
-- Link: patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags.
-  That is expected for this review, and the bugzilla shows the reporter
-  tested it.
+## Phase 2 — Diff
 
-**Step 1.3** Record:
-- **Bug 1:** the BIOS pin table disables the main speaker pair on pin
-  0x14, so only the tweeters on 0x1b play.
-- **Bug 2:** presence detect on the headset-mic pin 0x19 is broken. It
-  reports "plugged" with the jack empty, so auto-mic moves capture to
-  the empty jack and the internal mic goes silent.
-- **Fix:** reuse the MACH_WX9 pin table, set 0x19 to 0x04a11140 (no
-  presence detect), and chain to ALC269_FIXUP_HEADSET_MODE.
-- **Symptoms:** half the speakers missing and a silent internal mic.
+- **2.1 Record:** One hunk changes `sprd_soc_platform_probe()` in
+  `sound/soc/sprd/sprd-pcm-dma.c`, with **1 insertion and 2 deletions**.
+- **2.2 Record:** The old probe passes `pdev->dev.of_node` and index `0`
+  to `of_reserved_mem_device_init_by_idx()`. The new probe calls
+  `devm_of_reserved_mem_device_init()`, which uses the same node and
+  index and registers a release callback on success. The local `np`
+  becomes unnecessary. Both versions warn on initialization failure,
+  continue to component registration, and return its result. [Local
+  probe](/home/sasha/linux-cve/sound/soc/sprd/sprd-pcm-dma.c:460) ·
+  [Managed helper](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** This is a resource-lifetime bug. Successful assignment
+  allocates an `rmem_assigned_device` and puts it on a global list.
+  Release removes the device’s entries, calls each provider’s release
+  operation when present, and frees the records. The established leak is
+  the assignment record and attached provider state.
+  [Assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
+  [Release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778)
+- **2.4 Record:** Cleanup order is correct. The probe registers the
+  audio component after the memory assignment, and devres runs callbacks
+  in reverse order. The component therefore unregisters before the pool
+  detaches. The helper adds one small allocation that can fail with
+  `-ENOMEM`, in which case the driver takes its existing warning-and-
+  continue path. [Component registration](/home/sasha/linux-
+  cve/sound/soc/soc-devres.c:29) · [Devres release
+  order](/home/sasha/linux-cve/drivers/base/devres.c:540)
 
-**Step 1.4** Record: this is a plain hardware quirk, not a fix in
-disguise. It fixes broken audio on one laptop model.
+## Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame identifies Baolin Wang’s `1587a061ef56` (“ASoC:
+  sprd: Add reserved DMA memory support”) as the introduction of the
+  unmatched call. Ancestry checks place it after v5.1 and in v5.2-rc1,
+  v5.2, and local `HEAD`. Its first mainline release was **v5.2**.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified commit directly. It added the assignment to provide a
+  shared pool for audio DMA buffers. The subsequent local file history
+  contains no matching release.
+- **3.3 Record:** The relevant intervening changes include
+  `ba447289fd06`, which converted PCM buffer allocation, and
+  `595201d39108`, which removed redundant error messages. Neither
+  releases the OF assignment. The candidate was submitted in a series
+  but is independently applicable.
+- **3.4 Record:** Mukesh Ojha authored parallel conversions in MediaTek
+  and SOF audio drivers and signed off on the OF helper. The local ASoC
+  maintainer entry names Liam Girdwood and Mark Brown. Brown signed off
+  on this commit. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662)
+- **3.5 Record:** The prerequisite is `b71ace1a003e` (“of: reserved_mem:
+  Introduce devres-managed initialization function”). It is an ancestor
+  of local `HEAD`. The tree contains the declaration, GPL export, and
+  configuration-disabled stub. No other series patch is required.
 
-**Step 2.1** Record: one file, sound/hda/codecs/realtek/alc269.c,
-+20/-0. It adds one enum value, one entry in `alc269_fixups[]` and one
-line in `alc269_fixup_tbl[]`. Scope: a quirk addition in a single file.
+## Phase 4 — Mailing lists
 
-**Step 2.2** Record:
-- **Enum:** new ID `ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS`.
-- **Fixup table:** an HDA_FIXUP_PINS entry. It is identical to MACH_WX9
-  except 0x19 = 0x04a11140, and it chains to ALC269_FIXUP_HEADSET_MODE.
-- **Quirk table:** SSID 19e5:3e13 now maps to the new fixup. Before,
-  this SSID only matched the vendor-wide entry
-  `SND_PCI_QUIRK_VENDOR(0x19e5, "Huawei Matebook",
-  ALC255_FIXUP_MIC_MUTE_LED)`.
+- **4.1 Record:** `b4 dig` matched the upstream patch by patch ID. It
+  found v1 as patch 42/42 and v2 as patch 12/12. Mark Brown’s v1
+  feedback concerned splitting the broad conversion series and landing
+  the helper first. V2 was rebased. Brown’s v2 reply identifies the
+  exact Spreadtrum commit. I found no later revision or Spreadtrum-
+  specific objection in the retrieved discussion. [V1
+  patch](https://marc.info/?l=openbmc&m=178329450504389&w=2) · [V1 feedb
+  ack](https://lore.kernel.org/all/ceeca378-3c76-4b2c-81b4-
+  0ff1bb1e99be@sirena.org.uk/) · [V2 cover
+  letter](https://lists.openwall.net/linux-kernel/2026/09/02/2774)
+- **4.2 Record:** `b4 dig -w` confirmed that both ASoC maintainers,
+  Spreadtrum binding maintainers Orson Zhai, Baolin Wang and Chunyan
+  Zhang, and `linux-sound` were included. **Dudau’s archived review
+  explicitly names HDLCD, Komeda and Mali-DP.** I found no separate
+  Spreadtrum review from him and give that trailer no driver-specific
+  weight. [Dudau’s
+  reply](https://lore.kernel.org/all/akzliqtjZVwNw594@e142607/) ·
+  [Spreadtrum binding maintainers](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/sound/sprd,pcm-platform.yaml:9)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  thread and targeted archive searches supplied no affected-user count,
+  hardware test, or independent bug report.
+- **4.4 Record:** The other eleven v2 patches change other audio
+  drivers. Review comments on two sibling patches concerned an error
+  message and subject wording. Neither requires a change to the
+  Spreadtrum patch. [Series and file
+  inventory](https://lists.openwall.net/linux-kernel/2026/09/02/2774)
+- **4.5 Record:** Stable-list searches returned no matching discussion
+  of this conversion or the underlying cleanup bug. Direct archive
+  access was intermittent, so this establishes only what the searches
+  found.
 
-**Step 2.3** Record: category (h), hardware workaround. It corrects the
-BIOS pin table and disables the false jack detect for one PCI SSID.
+## Phase 5 — Code semantics and reachability
 
-**Step 2.4** Record:
-- The data is obviously correct. The pin values copy the existing
-  MACH_WX9 table, and the 0x100 NO_PRESENCE bit follows the pattern used
-  elsewhere in the file.
-- The chain keeps the mic-mute LED: in this tree
-  ALC269_FIXUP_HEADSET_MODE chains to ALC255_FIXUP_MIC_MUTE_LED (lines
-  4897-4902), so the behaviour the vendor quirk gave before is not lost.
-- Only a machine with PCI SSID 19e5:3e13 can be affected, so regression
-  risk is essentially nil.
+- **5.1 Record:** `sprd_soc_platform_probe()` is the only modified
+  function. The patch adds no function.
+- **5.2 Record:** The sole driver reference installs it as
+  `sprd_pcm_driver.probe`. The platform bus invokes it for a matching
+  device. Its execution context is driver binding, outside the PCM
+  playback and interrupt paths. [Driver registration](/home/sasha/linux-
+  cve/sound/soc/sprd/sprd-pcm-dma.c:476) · [Platform
+  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** The probe calls reserved-memory initialization,
+  conditionally warns, then calls `devm_snd_soc_register_component()`.
+  That last call can fail after the memory assignment succeeds. The
+  driver core reaches `device_unbind_cleanup()` on both probe failure
+  and detach, and that function runs devres. [Probe
+  failure](/home/sasha/linux-cve/drivers/base/dd.c:764) ·
+  [Detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Common
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** Userspace can request detach through the owner-write-
+  only sysfs `unbind` attribute. Its handler calls
+  `device_driver_detach()`. The platform remove wrapper invokes a driver
+  callback only if one exists, and this driver supplies none. No
+  ordinary PCM operation or unprivileged trigger was established. [Sysfs
+  handler and mode](/home/sasha/linux-cve/drivers/base/bus.c:235) ·
+  [Platform remove](/home/sasha/linux-cve/drivers/base/platform.c:1519)
+- **5.5 Record:** Spreadtrum has no second cleanup site. A local sibling
+  driver, MediaTek MT8183, explicitly registers
+  `of_reserved_mem_device_release()` as a devres action after successful
+  initialization. [MT8183 implementation](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798)
 
-## Phase 3: Git history
+## Phase 6 — Local applicability
 
-**Step 3.1** Record: the Huawei entries around the insertion point blame
-to aeeb85f26c3bbe (Takashi Iwai, 2025-07, the codec file split).
-MACH_WX9_PINS goes back to sound/pci/hda/patch_realtek.c (0fbf21c3b36a9
-era). The surrounding code has been stable for a long time.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The unmatched call is present at [sprd-pcm-
+  dma.c:465](/home/sasha/linux-cve/sound/soc/sprd/sprd-pcm-dma.c:465).
+- **6.2 Record:** `git apply --check` succeeded. The local driver file
+  is byte-identical to the candidate’s parent blob. Applying the patch
+  to an isolated copy produced the exact upstream result blob,
+  `2d5ffbe17e814`. The patched driver and OF implementation both
+  compiled for arm64 with `CONFIG_ARCH_SPRD=y`, `CONFIG_SND_SOC_SPRD=m`,
+  and `CONFIG_OF_RESERVED_MEM=y`.
+- **6.3 Record:** The local probe, driver callbacks, platform DMA
+  cleanup, and path-limited history show no equivalent repair. The
+  earlier managed PCM-buffer conversion handles a different allocation.
 
-**Step 3.2** Record: there is no Fixes: tag. It is a quirk for a machine
-that never had one.
+## Phase 7 — Subsystem
 
-**Step 3.3** Record:
-- The local file's recent history is all independent quirk additions.
-- The patch is standalone, not part of a series.
-- The later upstream commit f82a447ceebd1 (MateBook X Pro 2020) cites
-  this fixup as the model for its own. It is a separate quirk, not a fix
-  of this one, and is not needed here.
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  changed code belongs to the Spreadtrum ASoC PCM DMA platform driver.
+  Its Kconfig option is `CONFIG_SND_SOC_SPRD`.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/sprd/Kconfig:4)
+- **7.2 Record:** The driver directory receives periodic maintenance.
+  Its local history includes 2026 fixes for compressed-buffer sizing and
+  probe diagnostics. Blame still attributes this assignment to its
+  original 2019 commit.
 
-**Step 3.4** Record: Zhang Heng regularly sends HDA quirks (e.g.
-e23a825dcd530, 763183f76d6bc). Takashi Iwai, the maintainer, applied
-this one.
+## Phase 8 — Impact and risk
 
-**Step 3.5** Record: no dependencies. Every symbol it uses already
-exists in this tree: ALC269_FIXUP_HEADSET_MODE (line 4120 enum, 4897
-table) and ALC256_FIXUP_HUAWEI_MACH_WX9_PINS (4234 and 4925).
+- **8.1 Record:** The affected population is systems using this driver
+  that successfully attach a reserved-memory region. I found no
+  `sprd,pcm-platform` node in the in-tree board DTS/DTSI files. The
+  binding example omits `memory-region`, so it cannot establish which
+  shipping boards exercise this path. [Binding
+  example](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/sound/sprd,pcm-platform.yaml:41)
+- **8.2 Record:** The trigger is successful assignment followed by
+  unbind or later probe failure. It requires no race. A missing region
+  takes the warning path before an assignment record is created.
+- **8.3 Record:** **MEDIUM severity.** The old code leaves kernel
+  bookkeeping and provider state attached. With a coherent pool, rebind
+  of the same device can get `-EBUSY` because `dev->dma_mem` is still
+  set, producing the driver’s warning. With a CMA pool, another
+  successful initialization can add another record. A crash, loss of
+  audio, or exhaustion of the entire reserved region was not verified.
+  [Coherent-pool busy check](/home/sasha/linux-
+  cve/kernel/dma/coherent.c:87) · [Coherent-pool
+  release](/home/sasha/linux-cve/kernel/dma/coherent.c:358) · [CMA
+  callbacks](/home/sasha/linux-cve/kernel/dma/contiguous.c:493)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  restores the resource lifetime on two concrete paths. It changes one
+  call in probe, preserves the region selection and warning policy, and
+  has the prerequisite already available locally.
 
-## Phase 4: Mailing list and bug report
+## Phase 9 — Synthesis
 
-**Step 4.1** Record: `b4 dig -a` found a single revision, v1 on
-2026-10-17, and the committed version is that v1. Takashi replied on
-2026-10-18: "Applied to for-next branch. Thanks." There were no
-objections or NAKs.
+- **9.1 Record:** The evidence for backporting is the unmatched
+  allocation, the provider-specific rebind consequence, correct teardown
+  order, clean application, and successful targeted tests. The
+  limitations are narrow hardware exposure, one additional devres
+  allocation, and lack of a hardware runtime result. The deployed-board
+  population remains unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
-**Step 4.2** Record: the ALSA maintainer applied it directly.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified callback order, arm64
+  compilation, and six mocked probe/teardown cases. |
+  | Fixes a real bug | PASS | A successful assignment creates a list
+  entry that the old teardown leaves behind. |
+  | Important issue | PASS | Persistent resource leak and a concrete
+  coherent-pool reassignment failure. |
+  | Small and contained | PASS | One function, one insertion, two
+  deletions. |
+  | No new feature or API | PASS | The driver adopts an existing
+  exported helper. |
+  | Applies to this tree | PASS | Exact preimage match, clean apply
+  check, and successful compilation. |
 
-**Step 4.3** Record: bugzilla 222126 has 11 comments.
-- The reporter's machine: MACHR-WX9, ALC256, codec SSID 19e5:3223, PCI
-  SSID 19e5:3e13.
-- The reporter tested several variants with a 1 kHz tone recorded
-  through the internal mic and a headset. With only the MACH_WX9 pins,
-  the false "Mic Jack" reading silenced the internal mic.
-- The final patch (attachment 311150) was tested on a 7.0.14 module.
-  Headset mic and internal mic both work, output switches to headphones
-  correctly, and dmesg shows the fixup being picked for SSID 19e5:3e13.
-
-**Step 4.4** Record: standalone patch, no series.
-
-**Step 4.5** Record: I did not search lore/stable for earlier stable
-discussion. A follow-up search upstream for a commit that cites
-11bdeb33df05 as fixed found nothing.
-
-## Phase 5: Code semantics
-
-**Steps 5.1-5.4** Record: no functions change; only data tables do. The
-fixup runs at codec probe through the normal `snd_hda_pick_fixup()` path
-and only when the PCI SSID is 19e5:3e13. It is reached on every boot of
-that laptop.
-
-**Step 5.5** Record: the same pattern (a Huawei pin table plus 0x19
-NO_PRESENCE chained to headset mode) appears in sibling fixups, and
-later upstream in f82a447ceebd1.
-
-## Phase 6: Local tree
-
-**Step 6.1** Record: the driver and every referenced fixup exist in
-v7.3.6. Nothing in the tree matches 0x3e13 or 0x3223 yet, so this
-machine currently gets only the vendor-wide mic-mute-LED quirk and has
-the bug.
-
-**Step 6.2** Record: `git apply --check` against v7.3.6 succeeds. All
-three hunks apply with offsets (-89, -94, -140) and no fuzz or
-conflicts.
-
-**Step 6.3** Record: no earlier or alternative fix for this machine is
-in the tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1** Record: sound/hda Realtek codec driver. PERIPHERAL in
-general, but the most common laptop audio codec family.
-
-**Step 7.2** Record: very active. Quirk additions land constantly and
-routinely go to stable.
-
-## Phase 8: Impact and risk
-
-**Step 8.1** Record: only owners of the Huawei MateBook X Pro 2019 (PCI
-SSID 19e5:3e13) are affected.
-
-**Step 8.2** Record: the bug hits on every boot and needs no special
-trigger.
-
-**Step 8.3** Record: the failure is that two of four speakers are silent
-and the internal mic does not work while the jack is empty. It is a
-functional hardware failure. On the stable-severity scale it is a quirk-
-class hardware enablement fix.
-
-**Step 8.4** Record: benefit is high for the affected users. Risk is
-very low: 20 lines of table data limited to one SSID.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-
-For backporting:
-- It is a classic codec pin quirk, an explicit exception category for
-  stable.
-- It fixes broken speakers and a silent internal mic on a real laptop.
-- The user who filed the bug tested it on the hardware.
-- The ALSA maintainer applied it.
-- It applies cleanly to v7.3.6 with no prerequisites.
-
-Against: nothing found.
-
-Unresolved: I did not search the stable lore archive for earlier
-discussion.
-
-**Step 9.2**
-1. Obviously correct and tested: PASS. The pin table is copied from an
-   existing fixup, and the bugzilla records hardware testing.
-2. Real bug: PASS. Bugzilla 222126.
-3. Important issue: PASS under the quirk exception. Audio hardware does
-   not work properly.
-4. Small and contained: PASS. +20 lines, one file, one SSID.
-5. No new features or APIs: PASS. A quirk entry only.
-6. Applies to the local tree: PASS. Clean apply verified.
-
-**Step 9.3** Record: hardware quirk/workaround (an audio codec quirk in
-the Realtek driver).
-
-**Step 9.4** Decision: YES.
-
-**Why it matters for stable users:** without this fix, owners of this
-laptop get only the tweeters and lose the internal mic unless they
-override the model by hand. The fix is data-only and limited to one PCI
-SSID, so it cannot affect any other machine. It also keeps the mic-mute
-LED that the vendor-wide quirk provided, because HEADSET_MODE chains to
-MIC_MUTE_LED.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver resource-leak fix.
+- **9.4 Record:** Backport the commit unchanged to the checked-out tree.
 
 ## Verification
-- [Phase 1] Read the commit message of upstream 11bdeb33df051: Closes:
-  bugzilla 222126; SoBs from Zhang Heng and Takashi Iwai.
-- [Phase 2] Diff is +20/-0 in alc269.c: an enum, a fixup entry and a
-  quirk line, with no code logic.
-- [Phase 2] Read lines 4890-4945 locally: ALC269_FIXUP_HEADSET_MODE
-  chains to ALC255_FIXUP_MIC_MUTE_LED, so the LED is kept.
-- [Phase 3] `git blame` on the Huawei quirk lines: aeeb85f26c3bbe
-  (2025-07). The MACH_WX9 lineage goes back to patch_realtek.c.
-- [Phase 3] `git log --grep=11bdeb33df05 origin/master`: no upstream
-  follow-up fixes.
-- [Phase 3] f82a447ceebd1 is a later, separate quirk for a different
-  model and not a prerequisite.
-- [Phase 4] `b4 dig -a`: a single v1 revision, matching what was
-  committed.
-- [Phase 4] Thread mbox: Takashi Iwai, "Applied to for-next branch.
-  Thanks."; no objections.
-- [Phase 4] Bugzilla REST API: the reporter tested attachment 311150 on
-  7.0.14 and both internal and headset mic work; the PCI SSID is
-  19e5:3e13.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] grep: all referenced fixups exist, and no existing entry
-  matches 0x3e13 or 0x3223.
-- [Phase 6] `git apply --check`: all three hunks apply cleanly with
-  offsets.
-- [Phase 6] `git merge-base --is-ancestor`: 11bdeb33df051 is not in
-  HEAD.
-- UNVERIFIED: earlier stable-list discussion of this bug (not searched).
-  It does not affect the decision.
+
+- **Phase 1:** Located the upstream object on `origin/master`, confirmed
+  ancestry there, and compared its subject, body, and trailers with the
+  supplied candidate.
+- **Phase 2:** Inspected `git show --numstat --patch`, both OF
+  initialization APIs, the assignment list, the release routine, the
+  ASoC devres wrapper, and reverse-order callback execution.
+- **Phase 3:** Ran bounded blame, inspected `1587a061ef56` and
+  `b71ace1a003e`, checked ancestry with `git merge-base --is-ancestor`,
+  and reviewed file-, directory-, and author-limited history.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. The initial lookup returned HTTP 503. A retry found the patch.
+  I read the 16-message v2 thread and relevant v1 replies. Direct web
+  requests also encountered access errors. Mailing-list mirrors and
+  `lei` searches supplied the additional results reported above.
+- **Phase 5:** Semcode was unavailable. Source searches and direct reads
+  traced the platform callback, sysfs detach, probe-failure cleanup,
+  devres release, provider callbacks, and MT8183 comparison.
+- **Phase 6:** Checked the release tag and Makefile version, compared
+  Git blobs, ran `git apply --check`, cross-compiled both objects, and
+  used `nm` to confirm that the driver references the symbol defined by
+  the OF object.
+- **Phase 7:** Checked the driver Kconfig, Makefile, maintainer entry,
+  binding, and last 20 directory commits.
+- **Phase 8:** Checked the coherent and CMA provider implementations,
+  sysfs permissions, and board DTS/DTSI files. A host harness using the
+  patched probe and actual managed-wrapper bodies passed normal
+  teardown, rebind, component-registration failure, absent region, and
+  both devres-allocation failure cases. The harness mocked the providers
+  and devres machinery.
+- **Phase 9:** Compared those results with the local stable rules.
+  **Unverified:** execution on Spreadtrum hardware, field incidence, and
+  any separate driver-specific test or review by Dudau. The decision
+  rests on the local code and verified backport behavior.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ sound/soc/sprd/sprd-pcm-dma.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a9de50430f1c8..d33fd33244981 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4304,6 +4304,7 @@ enum {
- 	ALC255_FIXUP_DUMMY_LINEOUT_VERB,
- 	ALC255_FIXUP_DELL_HEADSET_MIC,
- 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
-+	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
- 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
- 	ALC295_FIXUP_HP_X360,
- 	ALC295_FIXUP_HP_PAVILION_X360,
-@@ -5015,6 +5016,24 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC255_FIXUP_MIC_MUTE_LED
- 	},
-+	[ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = (const struct hda_pintbl[]) {
-+			{0x12, 0x90a60130},
-+			{0x13, 0x40000000},
-+			{0x14, 0x90170110},
-+			{0x18, 0x411111f0},
-+			{0x19, 0x04a11140}, /* use as headset mic, without its own jack detect */
-+			{0x1a, 0x411111f0},
-+			{0x1b, 0x90170112},
-+			{0x1d, 0x40759a05},
-+			{0x1e, 0x411111f0},
-+			{0x21, 0x04211020},
-+			{ }
-+		},
-+		.chained = true,
-+		.chain_id = ALC269_FIXUP_HEADSET_MODE
-+	},
- 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc298_fixup_huawei_mbx_stereo,
-@@ -8618,6 +8637,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
- 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
-+	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
- 	SND_PCI_QUIRK(0x1a58, 0x2023, "Razer Blade 16 (2025)",
- 		      ALC298_FIXUP_RAZER_BLADE16_2025_PINS),
- 	SND_PCI_QUIRK(0x1a58, 0x300e, "Razer Blade 16 (2025)",
+diff --git a/sound/soc/sprd/sprd-pcm-dma.c b/sound/soc/sprd/sprd-pcm-dma.c
+index f509a4601de25..2d5ffbe17e814 100644
+--- a/sound/soc/sprd/sprd-pcm-dma.c
++++ b/sound/soc/sprd/sprd-pcm-dma.c
+@@ -459,10 +459,9 @@ static const struct snd_soc_component_driver sprd_soc_component = {
+ 
+ static int sprd_soc_platform_probe(struct platform_device *pdev)
+ {
+-	struct device_node *np = pdev->dev.of_node;
+ 	int ret;
+ 
+-	ret = of_reserved_mem_device_init_by_idx(&pdev->dev, np, 0);
++	ret = devm_of_reserved_mem_device_init(&pdev->dev);
+ 	if (ret)
+ 		dev_warn(&pdev->dev,
+ 			 "no reserved DMA memory for audio platform device\n");
 -- 
 2.53.0
 
