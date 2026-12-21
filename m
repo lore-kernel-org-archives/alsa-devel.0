@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829C660C70F8
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34E8608792E
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=SwlQBEPS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZWG5s1W
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=c7TBGeeA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHbWpOP3
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id A424060464;
-	Mon, 21 Dec 2026 18:43:11 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A424060464
+	by alsa0.perex.cz (Postfix) with ESMTPS id 19A6460464;
+	Mon, 21 Dec 2026 18:43:29 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 19A6460464
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875001;
-	bh=mHBVozdhRbEkcaiNPHOF8Xw8GWsTfxslvmM9DSR/MZo=;
+	s=default; t=1797875019;
+	bh=GdDDa1N9q/zlcdXFls/DrX+QKliFXOryDvB+wtEXIH0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=SwlQBEPS6givdUGe3QKBVhJpxJuY3wf8U/UH1Fxg/mv1VeUZekyFbn5R74cJiUrgX
-	 t19HdAlzkyQQdH6wM0OXCviJ4k6PaJWLq+o1N4ZA7w6vuOheXBRTnEqmGvSQ55Z0v+
-	 rIUj8ivM/fZyBXZiKj2gDxb+X1Imbmi02CCmKOAw=
+	b=c7TBGeeAzS8B3ubC7Dnd2AGIP0WcIv1z2puzfKnYrnoMcNhAEPSZFAv+Y7osAdtIi
+	 HYQzweEQggrwda7J/Kixqg0r5DYqcgM+2AipbD6+jFadrO3aZ8sWRxtqDyfUtKRtqr
+	 bzGKgzgUp7feBsr1E/tv4dGzdmA5vQSImt1+yRjo=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 141C2F89863; Mon, 21 Dec 2026 18:34:45 +0100 (CET)
+	id 00E9AF805E3; Mon, 21 Dec 2026 18:34:49 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id AB2F5F89869;
-	Mon, 21 Dec 2026 18:34:45 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 1C639F899A5;
+	Mon, 21 Dec 2026 18:34:49 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id EC2F3F8984F; Mon, 21 Dec 2026 18:34:40 +0100 (CET)
+	id F3824F80633; Mon, 21 Dec 2026 18:34:42 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874476;
-	b=XdSjNYjGJXFh19d4KA8JsCFa93FTdq7WI1kLd55k2wm9IYmD/2usXKXSaGS3M/kcYmog
-	 3mtp/WiTao0TpHkHwb4O8ldqtuo3e/zYA8hhZchze5/ZQaYG7RAfbvumPPTMNOynF6lxs
-	 KzxeFVLqemsw9G48zEGehHflfzmsvIpYcyAkFiFtDDzbhymr7LYVv7CkNmiCy/6kJ8c6X
-	 mXyDkXo0/w9yWbMC3RuDv7BrQstIKzxftNEcpj2CmSlmhs8kH5YH1jS0QCvYNowoSMG3p
-	 7O2MYtE56BGv4YWFgQbQv44hc0MCPAKxAkourVjSh8LmlmTotdgA2OQ9rGl+gqx1Ptw==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874481;
+	b=mjC6Jkv73Bs/2pzLIbZGPoH2PfysQH86zLSKTxs+2UC8TjXOvYEJljfUjNT6n83Eoxu+
+	 LlrALlr3WyLQYjioDVpZG2EgCdz5dTZ51X7+oQjsrBcfP9LmBs6OJfdGq/Gfek7D7jLW9
+	 36ohacKjIpQRc5G3hbAW3+3ODt7o1TBjoNzTs925K1qpceAixgUNufBkgWeu8Q92YhEtL
+	 soCYYgC4IENZrqVl0uro8HVcURN4izTks34wQfwMF9pesvAuDLMAZxldYXH/No7jcZDRU
+	 K1Sj8I9UnXFNHvzsmwoXoVsGaTSW6NshpHIkrw5Rddw9RokYCz/b+HzFbRDbz/SV39Q==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874476;
+	c=relaxed/simple; t=1797874481;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=mHBVozdhRbEkcaiNPHOF8Xw8GWsTfxslvmM9DSR/MZo=;
-	b=Yw62Y8zGR6NIuWMk+ts9ZewJdKlb0JMeRc0ho9rf6ERS8GydxnZeuIVpMazmlTnMYNs8
-	 w22WHPSa0s6i0L5TQe/QatLKLGrOsIxcWACpQlyqc7QY7RX6SaZTArbDFV1WPpO+fXtv+
-	 Z/OSeZWmnBWTp764H4rmHUmHp7ZIyiXAS7oJTz5dHl5A+sOUH7wPMRyZlYcIxZ5XHMKpW
-	 g+RECJ/J4lO7DChTrasiRrr2yYZnL9XQA4m2kRAPyAjPA9S1msMjppQ5LdxXnvPGNipXB
-	 MQ5tnZvmbxSavMyNCk4OdMAA1Q7wutpUj4Ujb7wYuK5RUpA/pXpLKAIo1CQ754gthBQ==
+	bh=GdDDa1N9q/zlcdXFls/DrX+QKliFXOryDvB+wtEXIH0=;
+	b=qWn0MTjEMyu5oIW0ab3bCv9XU5RZ/LmNnQpeqeBFbwS3gPvVjB353QREX8aAtl5yPbYh
+	 NXm5ZM2+CRo7wLNWBJBe5DqJpoSc5QYhGqNKfq+ugZ/ZTB65i6DHluyilgjpn5a85l9L/
+	 3rr0PXZzM/4jVgs44zl8N+0etXZC3yyDAKkuFM0WC4GoR5oHQAmnKeLH37lCKoc9Xcowe
+	 SjNfaIV+1tNjNPyUOxZ0Lu91/Ki2W7TMvHxf+SKNOSbjhbR/+pJgh1yemm1w2hcZm5BIu
+	 cZ5um9nkBHHbkFyLqh/RXfjV85oDzQ5bXngnYEKnmVnaPNQKyMziwAjEkmRgkpPZgpQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=lZWG5s1W;
+ header.s=k20260515 header.b=VHbWpOP3;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 83B0FF80149
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:35 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 83B0FF80149
+	by alsa1.perex.cz (Postfix) with ESMTPS id 55D90F80149
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:40 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 55D90F80149
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=lZWG5s1W
+ header.s=k20260515 header.b=VHbWpOP3
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4E3E44031E;
-	Mon, 21 Dec 2026 17:34:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365CD1F000D9;
-	Mon, 21 Dec 2026 17:34:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 244E6436FA;
+	Mon, 21 Dec 2026 17:34:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E761F000D9;
+	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874474;
-	bh=PwvhpjjtqdYHd8Vc9Z3szWuoXCiRoqUBzzYn45j+7r0=;
+	s=k20260515; t=1797874479;
+	bh=1odoVhd9ELlZ3J+IrEd1jn39gs2tUTU3r3lek17dO2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lZWG5s1WNt8fF/Alnyi8cQ24X54SNxc69S2vOqT3vFjkAlyIhGCfSO2Hk3rdZAGme
-	 xDs5Y4+ev5fD15WSfHSB9WdNMaqWnPCurj+Vz8h/RFcQ/GQqUd4g+SVtajH+I8sP8A
-	 IyWjenlMGDAafnz9pb1k2RNYkVOiMu1bTMqHgmZYRRDkuwYcmphTJHYuu9q+5E4iqO
-	 /xzP7kIDM4ox8Pdl3gsXQdidmZ0pEyg5+iNnnpBua+52Tyi0t9MZmDVtGOF7oAw5UZ
-	 3A5TFDCTBaFmn0pPvNPxdk9ZmhBXxUxrvTpNpTNnVGAQAHiVP6nM46IZJ7nJofFS8w
-	 G4ujjJkeVmt9w==
+	b=VHbWpOP3Msg5oK9y1NGm2HPx9DZOXWvIs6ypa/yd0XsxffpCv3pSKKfIzaDKa4Gzq
+	 hTfxK/QVQaJH/DNu+uh1CEkQQsGH2HHuS+7QzOQeF8+/Jmxtv4TgC5ThI1BzaVUnDI
+	 fK627YRtjDvSUn40yumpBP+xyXnzUeL+Dw2T6Wyvi1U99zK6QeEulZcIYTgld3+idg
+	 NdvlxkqepljtOAy/ue+7h4wNMgftHvPLwIujH2hYxujc0s51phkyEHQfZWyK+BYkEm
+	 5LStCOuCMTYWFUmPc36EDaTyrOZMI04nj0gv1G1bLvRpf8ltU5tnGAOjGYkGuQWRFE
+	 OUIMWcxe+8TmQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aayush Kumar <aayushkmx@gmail.com>,
+Cc: Philip van der Matten <kernel@reeltoreel.nl>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix speaker and mic mute LEDs
- on IdeaPad Pro 5 14IAH10
-Date: Mon, 21 Dec 2026 12:00:01 -0500
-Message-ID: <20261221171316.1184659-686-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add mute LED quirk for HP
+ OmniBook 5 16-ag1xxx
+Date: Mon, 21 Dec 2026 12:00:04 -0500
+Message-ID: <20261221171316.1184659-689-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: FZVWEC3XOQUY4RMOKA57LWQIW7DAVIOB
-X-Message-ID-Hash: FZVWEC3XOQUY4RMOKA57LWQIW7DAVIOB
+Message-ID-Hash: N4UJ3E5FO2ONBCPHXV2GGEPOG3D4VHJU
+X-Message-ID-Hash: N4UJ3E5FO2ONBCPHXV2GGEPOG3D4VHJU
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FZVWEC3XOQUY4RMOKA57LWQIW7DAVIOB/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/N4UJ3E5FO2ONBCPHXV2GGEPOG3D4VHJU/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,256 +129,328 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Aayush Kumar <aayushkmx@gmail.com>
+From: Philip van der Matten <kernel@reeltoreel.nl>
 
-[ Upstream commit 9e4b51e048d2c402ae8954080bc45576d23a20dd ]
+[ Upstream commit 44223fae126a4bdc39fed9d4462d3da2ed0eb2e4 ]
 
-The speaker and microphone mute LEDs on the IdeaPad Pro 5 14IAH10
-do not follow the ALSA mute state. This machine has an ALC287 codec
-with SSID 17aa:3914, but shares PCI SSID 17aa:3843 with the Yoga
-Book 9i and currently gets its fixup.
+The HP OmniBook 5 Laptop 16-ag1xxx (board 8DF4, ALC245, subsystem ID
+103c:8df4) has no quirk entry, so the speaker mute LED (F5) and the
+mic mute LED (F8) are not driven.
 
-Add a codec SSID quirk that runs the IdeaPad ACPI LED fixup. Chain
-the existing bass speaker amp fixup so the audio setup is retained.
+ALC245_FIXUP_HP_X360_MUTE_LEDS matches the hardware: the mute LED is
+controlled by COEF 0x0b bits 3:2 and the mic mute LED by GPIO 0x04.
 
-Tested on the IdeaPad Pro 5 14IAH10: muting and unmuting the
-headphone sink toggled the physical speaker mute LED. Muting both
-microphone controls changed the ALSA mic LED state from 0 to 1.
+Tested on kernel 7.3.5 with "options snd-hda-intel model=,103c:8756",
+which selects the same fixup: both LEDs work. This patch itself has
+not been build-tested.
 
-Signed-off-by: Aayush Kumar <aayushkmx@gmail.com>
-Link: https://patch.msgid.link/20261014072505.60358-1-aayushkmx@gmail.com
+The register layout was found and this patch was prepared with the help
+of an AI assistant (Claude); the LEDs were verified on the machine by
+the submitter.
+
+Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>
+Link: https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this commit (upstream 9e4b51e048d2c) to v7.3.6.
-It is a small hardware quirk for one Lenovo laptop, it applies cleanly,
-and it cannot change behaviour on any other machine.
+The mute and microphone LEDs on the HP OmniBook 5 16-ag1xxx stay dark
+because this 7.3.6 tree has no quirk for subsystem ID `103c:8df4`. The
+patch adds one line that selects an existing fixup, and that fixup is
+already in this tree.
 
-**Tree:** `git describe HEAD` gives v7.3.6 (Makefile 7.3.6). The
-upstream commit first appears in next-20261015.
+## Phase 1: Commit message forensics
 
----
+**Step 1.1.** Record: [ALSA: hda/realtek] [Add] [mute LED quirk for HP
+OmniBook 5 16-ag1xxx]. The verb is an ID-table addition, which for this
+driver is a hardware quirk.
 
-## Phase 1: Commit message
+**Step 1.2.** Tags present:
+- `Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>` (author)
+- `Link:
+  https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl`
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer, who
+  committed it upstream)
+- No `Fixes:`, no `Reported-by:`, no `Tested-by:` from a second person,
+  no `Reviewed-by:`, no `Cc: stable`. Absence of `Fixes:` and `Cc:
+  stable` is expected for this review and is not a reason to reject.
 
-- **1.1 Subject:** `ALSA: hda/realtek:` with the verb "Fix". It fixes
-  the speaker and mic mute LEDs on the IdeaPad Pro 5 14IAH10.
-- **1.2 Tags:**
-  - Signed-off-by: Aayush Kumar (author).
-  - Signed-off-by: Takashi Iwai (the HDA maintainer, who applied it).
-  - Link: patch.msgid.link/20261014072505.60358-1-aayushkmx@gmail.com.
-  - There are no Reported-by, Fixes or Cc: stable tags, which is
-    expected for this review.
-- **1.3 Body:**
-  - The machine has an ALC287 codec with codec SSID 17aa:3914. It shares
-    PCI SSID 17aa:3843 with the Yoga 9i / Yoga Book 9i, so it currently
-    gets their fixup, and that fixup does not wire up the IdeaPad ACPI
-    LEDs.
-  - Symptom: the physical mute and mic-mute LEDs don't follow the ALSA
-    state.
-  - The author tested it on the real hardware.
-- **1.4 Hidden fix?** No. It is an explicit hardware quirk fix for a
-  mis-matched machine.
+**Step 1.3.** Record: On the OmniBook 5 Laptop 16-ag1xxx (board 8DF4,
+ALC245, PCI subsystem `103c:8df4`) the speaker mute LED (F5) and the mic
+mute LED (F8) are never driven, because `alc269_fixup_tbl[]` has no
+entry. The author says `ALC245_FIXUP_HP_X360_MUTE_LEDS` matches the
+hardware: mute LED on COEF `0x0b` bits 3:2, mic mute LED on GPIO `0x04`.
+They verified both LEDs on kernel 7.3.5 by forcing that same fixup with
+`options snd-hda-intel model=,103c:8756`. They state the patch itself
+was not build-tested. The register map was found with an AI assistant;
+the submitter checked the LEDs on the machine. No stack trace, no crash,
+no version range beyond the 7.3.5 test.
 
-## Phase 2: Diff
+**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
+hardware-quirk entry for a laptop whose mute LEDs do not work.
 
-- **2.1** One file, +12 lines:
-  - one new enum value;
-  - one new `hda_fixup` entry (`alc_fixup_ideapad_acpi`, chained to the
-    existing `ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP`);
-  - one `HDA_CODEC_QUIRK(0x17aa, 0x3914, ...)` table entry.
-- **2.2 Before:** the PCI SSID match on 0x3843 gives
-  `ALC287_FIXUP_LENOVO_YOGA_BOOK_9I`. Its function,
-  `alc287_fixup_lenovo_yoga_book_9i()`, picks
-  `ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP` for any codec SSID other than
-  0x17aa3881. That chain is s740 coef → THINKPAD_HEADSET_JACK → X1_GEN7
-  → THINKPAD_ACPI. It has no ideapad LED hookup, and thinkpad_acpi
-  doesn't exist on an IdeaPad.
-- **2.2 After:** the codec SSID 0x17aa3914 matches first. It runs
-  `hda_fixup_ideapad_acpi`, which registers the mute and micmute LED
-  cdevs, then continues into exactly the same chain the machine ran
-  before. Audio setup is unchanged.
-- **2.3 Category:** hardware quirk / SSID-collision disambiguation
-  (category h).
-- **2.4 Quality and risk:**
-  - The fix is obviously correct.
-  - `hda_fixup_ideapad_acpi` is a no-op without `CONFIG_IDEAPAD_LAPTOP`,
-    or when `is_ideapad()` fails (it requires vendor 0x17aa plus an
-    LHK2019 or VPC2004 ACPI device).
-  - Chaining ideapad_acpi in front of a thinkpad_acpi chain already
-    exists in this tree: `ALC269_FIXUP_LENOVO_XPAD_ACPI`
-    (alc269.c:5117).
-  - Regression risk is limited to codec SSID 17aa:3914.
+## Phase 2: Diff analysis
+
+**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, +1 line, in
+`alc269_fixup_tbl[]`. Single-file, one-line quirk. Upstream commit
+`44223fae126a` has the same stat.
+
+**Step 2.2.** Record: Before, PCI SSID `103c:8df4` misses every specific
+entry and falls through. After, that SSID selects
+`ALC245_FIXUP_HP_X360_MUTE_LEDS`. The path is codec probe, not an error
+path.
+
+**Step 2.3.** Record: Hardware quirk. The existing fixup, already in
+this tree, does what the message claims:
+
+```7172:7177:sound/hda/codecs/realtek/alc269.c
+        [ALC245_FIXUP_HP_X360_MUTE_LEDS] = {
+                .type = HDA_FIXUP_FUNC,
+                .v.func = alc245_fixup_hp_mute_led_coefbit,
+                .chained = true,
+                .chain_id = ALC245_FIXUP_HP_GPIO_LED
+        },
+```
+
+`alc245_fixup_hp_mute_led_coefbit()` sets coefficient index `0x0b`, mask
+`3 << 2` (bits 3:2). The chained `alc245_fixup_hp_gpio_led()` calls
+`alc_fixup_hp_gpio_led(codec, action, 0, 0x04)`, and that helper treats
+the last argument as the mic-mute GPIO mask. SSID `103c:8756` ("HP ENVY
+Laptop 13-ba0xxx") already maps to this same fixup, so the module option
+the author used selects this function. A closely related product, HP
+Pavilion Laptop 16-ag0xxx (`103c:8cbc`), already uses it too.
+
+**Step 2.4.** Record: The change is obviously correct for a one-SSID
+quirk: it only names an existing enum in an existing sorted table,
+between `0x8df1` and `0x8df7`. It does not change behavior for any other
+machine. Regression risk is limited to this laptop if the fixup were
+wrong; the author checked both LEDs on that machine with this fixup. A
+one-line use of an existing symbol does not need a separate build test
+to be safe to compile.
 
 ## Phase 3: Git history
 
-- **3.1** The 0x3843 Yoga Book 9i quirk and the ideapad LED helper are
-  both present in this tree. The helper has been unchanged since the
-  codecs were moved into `sound/hda/codecs` (6014e9021b28e).
-- **3.2** No Fixes: tag. The mis-match has existed for as long as the
-  0x3843 PCI quirk has, and that quirk is in this tree.
-- **3.3** The commit is standalone, not part of a series. Codec-SSID
-  quirks added around the same time are already in v7.3.y:
-  - 04bdd085d674f ThinkBook X G2 IAH
-  - 4d7046b68b9cb Acer AL16-31P
-  - a7f0b47d4e5d9 Minisforum V3
-- **3.4** This is the author's only sound/ commit. The patch went
-  through the subsystem maintainer.
-- **3.5** No dependencies. `alc_fixup_ideapad_acpi`,
-  `ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP` and the `HDA_CODEC_QUIRK` /
-  `match_codec_ssid` support all exist in this tree.
+**Step 3.1.** Record: In tag `v7.3.6` the file and the table exist, and
+`0x8df4` is absent. Neighbors `0x8df1` and `0x8df7` are present, so the
+insertion point is already there. `ALC245_FIXUP_HP_X360_MUTE_LEDS` is
+present (definition and several users, including `0x8756` and `0x8cbc`).
+The string first appears in this file's history in the Realtek codec
+split `aeeb85f26c3bb`, then in the ENVY 13-ba0xxx quirk `793b008cd3951`.
+The 16-ag0xxx entry was added by `7d1051ad68df` (2026-05-15).
+
+**Step 3.2.** Record: No `Fixes:` tag. Nothing to follow. The missing
+entry is an omission for a new board ID, not a regression from a single
+earlier commit.
+
+**Step 3.3.** Record: Recent history of this file in `v7.3.6` is a long
+series of the same kind of one-line HP/Realtek LED and pin quirks. This
+commit is standalone, not "patch X/Y".
+
+**Step 3.4.** Record: No earlier commits by Philip van der Matten under
+`sound/hda/codecs/realtek/` in `v7.3.6`. Takashi Iwai applied the patch
+upstream on 2026-12-01 (`44223fae126a`). He is the subsystem maintainer.
+
+**Step 3.5.** Record: No prerequisite commit.
+`ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`,
+and `alc245_fixup_hp_gpio_led()` are all in `v7.3.6`. The patch can be
+applied on its own. `44223fae126a` is not an ancestor of `v7.3.6` (tag
+date 2026-11-23, commit date 2026-12-01).
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` found two versions:
-  - v1: 20261013183742.56071-1-aayushkmx@gmail.com. Takashi replied, and
-    v2 was then posted.
-  - v2: changelog "Add a comment about the conflicting PCI SSID; rebase
-    onto sound.git for-next". Takashi replied "Applied to for-next
-    branch now. Thanks."
-  - The applied version is v2, the latest.
-- **4.2** Reviewed and applied by Takashi Iwai, the HDA maintainer.
-- **4.3** There is no separate bug report; the author owns the affected
-  hardware.
-- **4.4** Single patch, no series.
-- **4.5** No stable-specific discussion found, and no objections in
-  either thread.
+**Step 4.1.** Record: `b4 dig` matched patch-id
+`9de3ae35e9ee6d9df4b467cc814645c28bc524cf` to
+https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl.
+Only v1. The saved thread has two messages: the patch, and Takashi
+Iwai's reply "Applied now. Thanks." (2026-12-01). No NAK, no requested
+changes, no stable nomination in the thread.
 
-## Phase 5: Code semantics
+**Step 4.2.** Record: Original recipients were `tiwai@suse.com`,
+`perex@perex.cz`, `linux-sound@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`. The maintainer who applies ALSA patches was the
+To: address and applied it.
 
-- **5.1** No functions change. Only a fixup table entry and a quirk
-  table entry are added.
-- **5.2 / 5.4 Matching:** `snd_hda_pick_fixup()` (auto_parser.c:1023)
-  walks the quirk table in order. Entries flagged `match_codec_ssid` are
-  compared against the codec SSID; the rest are compared against the PCI
-  SSID. The first match wins, and the new entry sits before the 0x3843
-  PCI entry. This only runs at codec probe.
-- **5.3** `snd_hda_gen_add_mute_led_cdev` /
-  `snd_hda_gen_add_micmute_led_cdev` bind the ALSA controls to the
-  audio-mute / audio-micmute LED triggers. In this tree the LED
-  classdevs come from `drivers/platform/x86/lenovo/wmi-hotkey-
-  utilities.c`; its only difference from mainline is a 1-line change.
-- **5.5** The same disambiguation pattern is already used in the table:
-  0x38cf vs 0x3847, 0x38b1 vs 0x3852, and 0x38d5/0x3855 vs 0x3811.
+**Step 4.3.** Record: No separate bug tracker, syzbot report, or
+`Reported-by`. The submitter is the user who hit the dead LEDs and
+verified the fixup on the laptop.
 
-## Phase 6: Local tree
+**Step 4.4.** Record: Single patch, not a series. No dependent patches.
 
-- **6.1** The bug exists here. The 0x3843 PCI quirk is at alc269.c:8356,
-  and the Yoga Book 9i dispatch is at lines 4473-4484.
-- **6.2** `git apply --check` succeeds: all three hunks apply, with line
-  offsets of -49, -59 and -74 and no fuzz.
-- **6.3** This tree has no other fix for 17aa:3914.
+**Step 4.5.** Record: UNVERIFIED whether `stable@` discussed it.
+`WebFetch` and `curl` to lore.kernel.org both returned 403. The patch
+thread itself does not mention stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1.** Record: No function body changes. The only modified object
+is the static table `alc269_fixup_tbl[]`.
+
+**Step 5.2.** Record: `alc269_probe()` passes that table to
+`snd_hda_pick_fixup()`. `alc269_probe` is the codec `probe` callback. It
+runs when the Realtek ALC269-family driver binds, which is normal boot
+for this laptop. `snd_hda_pick_fixup()` returns immediately if a fixup
+is already chosen, then matches PCI subsystem ID. The later vendor table
+is only consulted if nothing matched. Today every HP machine with no
+specific entry gets `ALC269_FIXUP_HP_MUTE_LED`, which only attaches a
+VREF mute LED when DMI contains `HP_Mute_LED_<pol>_<pin>`. That path
+does not program COEF `0x0b` or GPIO `0x04`. Adding the specific entry
+selects the coef-plus-GPIO fixup first and stops the vendor fallback for
+this SSID only.
+
+**Step 5.3.** Record: The selected fixup calls
+`alc245_fixup_hp_mute_led_coefbit()` and then
+`alc245_fixup_hp_gpio_led()` → `alc_fixup_hp_gpio_led()` with mute mask
+0 and mic-mute mask `0x04`, which registers the LED class devices. No
+allocation, no new lock.
+
+**Step 5.4.** Record: Reachable at probe for PCI ID `103c:8df4` when
+`CONFIG_SND_HDA_CODEC_ALC269` is enabled (default `y`, depends on
+`INPUT`). Not a syscall an unprivileged user invokes directly; it runs
+automatically for owners of this laptop.
+
+**Step 5.5.** Record: The same fixup is already bound to several HP
+SSIDs in `v7.3.6`, including the previous 16-ag0xxx Pavilion (`0x8cbc`)
+and the ENVY ID the author used as the model alias (`0x8756`). No second
+`0x8df4` entry exists in `v7.3.6`.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: Checked-out tree is Linux 7.3.6 (`Makefile`
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`; `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`; tag `v7.3.6` is `1a0388846138`,
+2026-11-23). `sound/hda/codecs/realtek/alc269.c` exists at `v7.3.6`. The
+fixup exists. The SSID `0x8df4` does not. The author tested on 7.3.5,
+which is this series. The missing LEDs are present on this tree.
+
+**Step 6.2.** Record: Clean apply. Context lines in the submitted diff
+(`0x8da8`, `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8df0`, `0x8df1`, `0x8df7`,
+`0x8e0d`, `0x8e2c`) are all in `v7.3.6`. No rework.
+
+**Step 6.3.** Record: `git grep 0x8df4 v7.3.6 --
+sound/hda/codecs/realtek/alc269.c` finds nothing. No earlier fix for
+this board is in this tree. `44223fae126a` is not an ancestor of
+`v7.3.6`.
 
 ## Phase 7: Subsystem
 
-HDA Realtek codec driver. It matters to many laptop users, the quirk
-tables change all the time, and quirk additions routinely go to stable.
+**Step 7.1.** Record: ALSA HD-audio, Realtek codec driver. Important for
+users of that hardware, peripheral for everyone else.
+`CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
+
+**Step 7.2.** Record: The quirk table is actively maintained. The last
+15 commits on this file in `v7.3.6` are almost all laptop-specific LED
+and pin quirks.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** IdeaPad Pro 5 14IAH10 owners only.
-- **8.2 Trigger:** every boot on that machine.
-- **8.3 Severity:** low to medium. A hardware feature (the mute and mic-
-  mute LEDs) doesn't work. Nothing crashes.
-- **8.4 Benefit vs risk:** the benefit is moderate for that hardware,
-  and the risk is near zero (12 lines, gated by codec SSID, the existing
-  audio chain kept).
+**Step 8.1.** Record: One laptop model, HP OmniBook 5 16-ag1xxx,
+subsystem `103c:8df4`, and only when the Realtek ALC269 codec driver is
+built.
 
-## Phase 9: Decision
+**Step 8.2.** Record: Trigger is driver probe on that SSID, so every
+boot of that laptop. Not an unprivileged-user security trigger. The
+failure is deterministic, not a race.
 
-- **For:** a hardware quirk for an existing driver, tested on the real
-  machine, applied by the maintainer, applies cleanly, follows an
-  established pattern, and comparable quirks are already in 7.3.y.
-- **Against:** the bug is cosmetic and functional (LEDs) rather than a
-  crash.
-- **Stable rules:**
+**Step 8.3.** Record: Speaker mute LED and mic mute LED stay off.
+Severity is a real hardware-function bug, not a panic, hang, or data
+corruption. Stable rules list a hardware quirk as a class of fix that is
+accepted. It does not meet the crash/security bar, and it does meet the
+quirk bar.
 
-| Rule | Result |
-|---|---|
-| Correct and tested | PASS |
-| Real bug | PASS |
-| Important issue | PASS, under the quirk exception (severity itself is
-low) |
-| Small | PASS (+12 lines) |
-| No new feature or API | PASS |
-| Applies to this tree | PASS |
+**Step 8.4.** Record: Benefit is those two LEDs working on that laptop,
+using a fixup already shipped and already used by sibling HP models.
+Risk is one line, one SSID, no API change, no locking change. The ratio
+favors taking it.
 
-- **Exception category:** hardware quirk / codec SSID quirk entry.
+## Phase 9: Synthesis
 
-## Verification
+Evidence for backporting:
+- One-line `SND_PCI_QUIRK` for an existing fixup, which stable rules and
+  this driver's history treat as a hardware quirk.
+- The fixup's coefficient and GPIO programming match the commit message,
+  and that code is already in 7.3.6.
+- The author verified both LEDs on a 7.3.5 kernel by selecting this
+  exact fixup.
+- Takashi Iwai applied it with no review objections.
+- The insertion point and every symbol exist in `v7.3.6`; the SSID does
+  not.
 
-- [Phase 1] `git show 9e4b51e048d2c`: tags are the author SoB, the
-  Takashi Iwai SoB and the Link: only.
-- [Phase 2] Read `alc287_fixup_lenovo_yoga_book_9i()`: any codec SSID
-  other than 0x17aa3881 gets `ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP`.
-- [Phase 2] Read the chain: THINKPAD_HEADSET_JACK → X1_GEN7 →
-  THINKPAD_ACPI. It contains no ideapad LED setup.
-- [Phase 2] Read `ideapad_hotkey_led.c`: it is a no-op unless
-  `CONFIG_IDEAPAD_LAPTOP` is set and LHK2019 or VPC2004 is present.
-- [Phase 2] Confirmed the `ALC269_FIXUP_LENOVO_XPAD_ACPI` precedent
-  (ideapad_acpi chained into thinkpad_acpi).
-- [Phase 3] `git log` on the helper: only the directory move
-  (6014e9021b28e).
-- [Phase 3] Similar codec-SSID quirks are already in v7.3..v7.3.6:
-  04bdd085d674f, 4d7046b68b9cb, a7f0b47d4e5d9.
-- [Phase 4] `b4 dig -a`: v1 and v2 found, v2 applied. v2 changelog:
-  comment added and rebased. Takashi replied "Applied to for-next".
-- [Phase 5] Read the `snd_hda_pick_fixup` matching loop: table order,
-  first match wins, codec SSID checked for `match_codec_ssid` entries.
-- [Phase 5] `git grep`: LED cdevs are provided by `lenovo/wmi-hotkey-
-  utilities.c`; its difference from mainline is a 1-line change.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` is clean
-  (offsets only).
-- [Phase 6] `git describe --contains` = next-20261015.
-- UNVERIFIED: the LED behaviour on v7.3.6 specifically was not tested on
-  hardware. The LED provider and HDA helpers here are essentially the
-  same as mainline (differences of 1 line or none).
+Evidence against:
+- Not a crash, leak, or security bug. Impact is indicator LEDs on one
+  new laptop.
+- The patch file itself was not compiled by the author before
+  submission.
+- No second reporter and no `Cc: stable` in the thread.
+
+Those do not outweigh the quirk. The uncompiled patch cannot fail to
+build here: it only adds a use of `ALC245_FIXUP_HP_X360_MUTE_LEDS`,
+which `v7.3.6` already defines. Nothing else in the file has to change.
+
+Stable-rules checklist:
+1. Obviously correct and tested? PASS. Existing fixup, maintainer
+   applied it, LEDs verified on the machine via the SSID alias that
+   selects this fixup.
+2. Fixes a real bug that affects users? PASS. Mute and mic-mute LEDs are
+   not driven on this laptop.
+3. Important issue? PASS as a hardware quirk (the rules name that
+   category explicitly). Not a crash or security fix.
+4. Small and contained? PASS. One line, one file.
+5. No new features or APIs? PASS. No new fixup, no new UAPI.
+6. Can apply to this tree? PASS. Table, neighbors, and fixup are in
+   `v7.3.6`; `0x8df4` is not.
+
+Exception category: audio codec hardware quirk for an existing driver.
+
+Verification:
+- [Phase 1] Parsed the message from `git show 44223fae126a` and the
+  local candidate. Tags are the two `Signed-off-by` lines and the msgid
+  `Link`. No `Fixes:`, `Reported-by`, or `Cc: stable`.
+- [Phase 2] `git show --stat 44223fae126a`:
+  `sound/hda/codecs/realtek/alc269.c` +1. Read
+  `ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`
+  (coef `0x0b`, mask `3 << 2`), and `alc245_fixup_hp_gpio_led()` →
+  `alc_fixup_hp_gpio_led(..., 0, 0x04)`. Confirmed `0x8756` uses the
+  same fixup.
+- [Phase 3] `git grep` on `v7.3.6`: fixup and neighbors
+  `0x8df1`/`0x8df7` present; `0x8df4` absent. `git log --reverse -S
+  ALC245_FIXUP_HP_X360_MUTE_LEDS v7.3.6 --
+  sound/hda/codecs/realtek/alc269.c` starts at `aeeb85f26c3bb`. `git
+  merge-base --is-ancestor 44223fae126a v7.3.6` is false. No commits by
+  this author on that path in `v7.3.6`.
+- [Phase 4] `b4 dig -c 2c13e1c0998bf -a/-w` and the mbox at
+  `/tmp/omnibook-led.mbox`: v1 only; To/Cc includes Takashi and linux-
+  sound; reply is "Applied now. Thanks."
+- [Phase 4] UNVERIFIED: lore stable search returned HTTP 403.
+- [Phase 5] `alc269_probe()` calls `snd_hda_pick_fixup()` on
+  `alc269_fixup_tbl`. `snd_hda_pick_fixup()` bails out if a fixup is
+  already set, then matches PCI SSID. Vendor fallback
+  `ALC269_FIXUP_HP_MUTE_LED` only handles a DMI `HP_Mute_LED_*` VREF
+  LED. `CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  `Makefile` is 7.3.6. Tag date 2026-11-23. Diff context IDs `0x8da8`,
+  `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8e0d`, `0x8e2c` are in `v7.3.6`.
+- [Phase 8] Failure mode is dead mute and mic-mute LEDs on one SSID at
+  probe, not an oops.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 99d7c514281cc..6497bcefa6506 100644
+index fd728ff58075d..883a1afb7863f 100644
 --- a/sound/hda/codecs/realtek/alc269.c
 +++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4410,6 +4410,7 @@ enum {
- 	ALC295_FIXUP_HP_OMEN,
- 	ALC285_FIXUP_HP_SPECTRE_X360,
- 	ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP,
-+	ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP_LED,
- 	ALC623_FIXUP_LENOVO_THINKSTATION_P340,
- 	ALC255_FIXUP_ACER_HEADPHONE_AND_MIC,
- 	ALC236_FIXUP_HP_LIMIT_INT_MIC_BOOST,
-@@ -6635,6 +6636,12 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC285_FIXUP_THINKPAD_HEADSET_JACK,
- 	},
-+	[ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP_LED] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc_fixup_ideapad_acpi,
-+		.chained = true,
-+		.chain_id = ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP,
-+	},
- 	[ALC287_FIXUP_LENOVO_YOGA_PRO7] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc_fixup_yoga_pro7_audio,
-@@ -8453,6 +8460,11 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	HDA_CODEC_QUIRK(0x17aa, 0x38cb, "Lenovo Legion 16IRX9H", ALC287_FIXUP_TAS2781_I2C),
- 	HDA_CODEC_QUIRK(0x17aa, 0x38cd, "Lenovo Legion 16IRX9H", ALC287_FIXUP_TAS2781_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x3842, "ThinkBook X G2 IAH", ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_4_THINKPAD),
-+	/* IdeaPad Pro 5 14IAH10 shares PCI SSID 17aa:3843 with Yoga Book 9i;
-+	 * use codec SSID to distinguish them
-+	 */
-+	HDA_CODEC_QUIRK(0x17aa, 0x3914, "Lenovo IdeaPad Pro 5 14IAH10",
-+			ALC287_FIXUP_IDEAPAD_BASS_SPK_AMP_LED),
- 	SND_PCI_QUIRK(0x17aa, 0x3843, "Lenovo Yoga 9i / Yoga Book 9i", ALC287_FIXUP_LENOVO_YOGA_BOOK_9I),
- 	/* Yoga Pro 7 14IMH9 shares PCI SSID 17aa:3847 with Legion 7 16ACHG6;
- 	 * use codec SSID to distinguish them
+@@ -8088,6 +8088,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8def, "HP EliteBook 660 G12", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8df0, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8df1, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x8df4, "HP OmniBook 5 Laptop 16-ag1xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x8df7, "HP Z66 G6", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8dfb, "HP EliteBook 6 G1a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+ 	SND_PCI_QUIRK(0x103c, 0x8dfc, "HP EliteBook 645 G12", ALC236_FIXUP_HP_GPIO_LED),
 -- 
 2.53.0
 
