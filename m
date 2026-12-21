@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B5D6118489
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA2861193B7
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CxSBhJL0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOva8N5J
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=fPpcWal7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XUmhUOLG
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 73F6A602DD;
-	Mon, 21 Dec 2026 18:33:47 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 73F6A602DD
+	by alsa0.perex.cz (Postfix) with ESMTPS id 240EE60306;
+	Mon, 21 Dec 2026 18:34:03 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 240EE60306
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874437;
-	bh=yMA55MYn9Q24iXkqBrKLzVPAkpGe7sXhMqMQ4ek3sM0=;
+	s=default; t=1797874453;
+	bh=y+puz8zKUBncxBWJn9P2orUjbMy05pwwgueUWBbOapA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=CxSBhJL0MoeLE15CujQRiMXUJsOpt0nTyEqz/8Q9YN8PW87nYbgBH7ihAVhRZyqXI
-	 xdQR+dA5TRv7IM5Q7jTjhP40ydIJzSgrAr05FqGgW83vsOUU5V7FPwLLzckEM5HePB
-	 YzdGztXl1fzBqlKvWC4GQ2gn9D1OCgq+1O8kc2ZM=
+	b=fPpcWal7yd1w4SNYjzCWforpp/+5BxH6UxX/pNVI6AiMS/8qZl4U1RRJIrR6vby8c
+	 weFzn5UcBo/4Ai4e/49TxELj0pbCPN7cks4IQAcNTeQP4L//Wab1VV4AIGP6O8Ec4X
+	 SoxOmX7AqLoRLl9vyTL6YucWmtOEd5T9kdEgmGwc=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id A9C64F89821; Mon, 21 Dec 2026 18:28:06 +0100 (CET)
+	id 11A9BF80617; Mon, 21 Dec 2026 18:28:13 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 31AA7F89823;
-	Mon, 21 Dec 2026 18:28:06 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 96CD0F8983A;
+	Mon, 21 Dec 2026 18:28:13 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 61644F89804; Mon, 21 Dec 2026 18:28:01 +0100 (CET)
+	id 326DAF89825; Mon, 21 Dec 2026 18:28:07 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,56 +38,56 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874078;
-	b=CtOccQURQp0aYhWhhZjMi4lbnfazNZ3BQpefwA7DSfn1SrrDF0gtgwPSGfpeL1a/mhtL
-	 vGY7972wXMPojmdkS0PwRPlrOj8ruRnlRvOKp5WOQF558tT0rYXw7PvsexpncSRoHkxEj
-	 8bdRAY632nnikaa7fo5UeHhBLcXMH7WXQ7GbMO7zgS945psSQDypO0nqVXgM2vbPn/NdN
-	 xXPKCCzIBc0bOHi5fnz8Fyoeu/qmI8M006MgZcqbSSfcUwhNQwftf4qnMO/c02BrInqhX
-	 vX1U7AOdv+zRMvHyCCXwWp1CuKoOlMAbhQfIw8ar3ft3zhTw4JfRqWWtk/sZUk6sUIA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874084;
+	b=DOAsd7xm+mpWkIXwx6lgKv1kaLXN5sUuqxGtyLKqjPmoFEWSeZ5vy0hTq2Dkmu1cYWAe
+	 UW+/9vLLaZHSypIsVcqs9AtUybzgMYR+eoTUQgUs09r45YNaVgQ14wNdb9VazJxk9klDc
+	 ZR7oGtE9vXrdlmvQAXmpwF62NITR9qjeotePely8e6fQGypd/v8k3c9e8ZyWeKAJMjBry
+	 /8KqTH+kv71sVWj0QjM5+cXk2PZwGNBa4dMscCqlOt0nUgmPaHgVQgOErq3ZT1+ysUY8l
+	 P7EKet/nIEuDHQMemtW8pNCWmRcS0U9ENrofjENUvSG46ePIE+Q/iD/KPY8pPPQ7Sqg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874078;
+	c=relaxed/simple; t=1797874084;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=yMA55MYn9Q24iXkqBrKLzVPAkpGe7sXhMqMQ4ek3sM0=;
-	b=M2mRUUfD1qeXdxj3FpAHhbtg2qOWHTtkwNaFJg8LREephE27rJSZEiM12JSZU/qeIcD+
-	 7n4sIGbLcZ+tVtVv35v13a+1JCi2Vofo4F6UHU3rNP7Uay9g+v67FJ8jW6607dVecN7GB
-	 agmDvbtm5aydqV2fR7U1/m2MufF1wtj3ST1uPbRgkTcnF181d9s9jN5j+gwz6GF5yWv/6
-	 ROazY+po9LiMARWXtPbwO8W6uXetmhQD1Y8om4eUBS4TcK8W5IS+A2d6SdVV0TSSxyFaM
-	 ujD9S8ht1YJraZTwMQOGHyVUInn4kotusmjw9aDglAM6wbxeIc4plF5zmxQ0I/FpFMA==
+	bh=y+puz8zKUBncxBWJn9P2orUjbMy05pwwgueUWBbOapA=;
+	b=eR7dTUuX/MTvRE17tQYYB3WRUxdv4d/HxNXu9V8U+WodRkuLEr35HGDptqloBTWxNb7p
+	 uxseNSTWMx4/FuDT2Fu/M0vYSyj+l/Jund9G6w/kot1NlOV/GlhhyBL0pyRoisND11sBs
+	 NjVcN3Q6rBfO0G1tZfqVRL/rFZu8R1xUxprm3X+PMt1Gy3dU36/s0OBBST1S5nasTz37/
+	 ifzWMfp90CnPPhoWpke2jdMhNJBUToLnKR16fwmNh/vrHGfmnEDHafvlI00kPJI588SDi
+	 DXPdFCbgnmJFk1xeCke+5/gfXfkXsHWj13dA7ZpG6jLEcD9mmoOkJ54/n2sVCtYaNtQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=VOva8N5J;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=XUmhUOLG;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id A24B1F806B3
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:27:57 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A24B1F806B3
+	by alsa1.perex.cz (Postfix) with ESMTPS id EF065F8980C
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:28:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz EF065F8980C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=VOva8N5J
+ header.s=k20260515 header.b=XUmhUOLG
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AFC146242A;
-	Mon, 21 Dec 2026 17:27:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5761E1F000DA;
-	Mon, 21 Dec 2026 17:27:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BE9CC45436;
+	Mon, 21 Dec 2026 17:28:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956EE1F000DB;
+	Mon, 21 Dec 2026 17:28:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874076;
-	bh=u+TiyTX2X6CZInCJry1DuUY6z8v2Xl8z7aH+6f0ZWio=;
+	s=k20260515; t=1797874081;
+	bh=T2poLZgTHBt1qXlSGyMel9dy3jHCH6Me1UJih8rEi2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VOva8N5JAYWMo9A73Xt7Ns5iMRQRnYbUE65Xdh2bgmbLnlRy1wjWi0XAiwXEDL5cB
-	 MkIH3pQL/TCzZCxIABbfRluO8bs78E4zQCaulez21QiJOeuFlnKiSEDblVDmyG9NP2
-	 m9zI1Iexc70/W+zwY8veHRGuD1b5HI+ZZfmiqJkQSHJRduRqRzGSKQYH7qlTQ2tpcG
-	 U+oc9QXi/3RHOVld8PvDb36q6sYvxe/6aZLkiR8ULvRC9G3W12DhWBzuhuUn5HOpCa
-	 M1p8RjmElNdC17n8/tX6PwZ1KB5ORFID7AqXweGN/jMJbCcQizYZnE792jl2isLqbE
-	 cgf7xXX+ZNBow==
+	b=XUmhUOLGSrtM0kUiY2DC0QwXEqfyzhu1KHjEFuUHNQ1TvXgtIWAXJwoEFdnhEH89C
+	 6RZhrqNZULwUR2wqgsHjfQ/5QTQ0QkrxJsDKOBWgnFyVI7NYM3KRi4VuJR+Y83+sQr
+	 rHy519muEf9EYsyYmpCQnzk/iAoztUVMPGNf8x/2HD8hBw5jrr4mgNu2uixaF+Y9Hh
+	 98o7NSgy9se/8XT4dUCIGxQnSCpa6QD+xrb8fC8Ua536c2Aq+U5SHGNZMGn7JdZWPu
+	 CqsL14edSpAu9KaKok7SorN9I6+sRen7oilznAzGEhdIDKQOzHsA9xZtOA5WrV+QbO
+	 /5FkVij3JsAdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andrey Starostin <ndrstrstn@gmail.com>,
+Cc: Zhang Yi <zhangyi@everest-semi.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	lgirdwood@gmail.com,
@@ -95,10 +95,10 @@ Cc: Andrey Starostin <ndrstrstn@gmail.com>,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI entry for Acer Extensa
- 215-23
-Date: Mon, 21 Dec 2026 11:56:21 -0500
-Message-ID: <20261221171316.1184659-466-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: ES8389: Fix the issue of hpf_freq
+ keep increasing
+Date: Mon, 21 Dec 2026 11:56:24 -0500
+Message-ID: <20261221171316.1184659-469-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: OQ74BCAPVFFDXX23JKSMWYS75Z2BB3BR
-X-Message-ID-Hash: OQ74BCAPVFFDXX23JKSMWYS75Z2BB3BR
+Message-ID-Hash: JXSTW4PUW5CZGBYH2LQJIARBAQKX5V3W
+X-Message-ID-Hash: JXSTW4PUW5CZGBYH2LQJIARBAQKX5V3W
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/OQ74BCAPVFFDXX23JKSMWYS75Z2BB3BR/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/JXSTW4PUW5CZGBYH2LQJIARBAQKX5V3W/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,331 +130,358 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Andrey Starostin <ndrstrstn@gmail.com>
+From: Zhang Yi <zhangyi@everest-semi.com>
 
-[ Upstream commit 846c8076334f9b3da56a0c2e1e5e48f69a5976b6 ]
+[ Upstream commit a34544701067e82f00ac643cbf584c6daece1e8a ]
 
-The Acer Extensa 215-23 has an internal digital microphone connected to
-the AMD ACP6x audio coprocessor, but its BIOS does not expose the DMIC
-through ACPI (_WOV / AcpDmicConnected). acp6x_probe() therefore falls
-back to the DMI quirk table, finds no match and returns -ENODEV, so no
-DMIC sound card is created and the internal microphone is unusable.
+The problem is that on repeated stream runs the value of hpf_freq will keep on
+getting updated and drift away from the original setting.
+Until hpf_freq increases to a value higher than 1020, find_best_hpf_freq will return false.
 
-Add a DMI entry for this model.
-
-Assisted-by: LLM
-Signed-off-by: Andrey Starostin <ndrstrstn@gmail.com>
-Link: https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com
+Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
+Link: https://patch.msgid.link/20261030021312.2027-1-zhangyi@everest-semi.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Acer Extensa 215-23 quirk belongs in this tree. The Yellow Carp DMIC
-driver is already here, the internal microphone stays dead without a DMI
-match, and the change is a seven-line table entry that the reporter
-tested on 7.3.6.
+Backport `a34544701067` to the checked-out **Linux v7.3.6** tree. With
+the driver’s default 16 Hz high-pass filter setting and a supported 16
+kHz capture rate, the fourth capture setup returns `-EINVAL`. I
+reproduced that failure with the local driver’s HPF code. With the patch
+applied, ten consecutive setups succeeded, preserved the 16 Hz setting,
+and selected the same coefficients each time.
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the Acer
-Extensa 215-23 internal DMIC is created].
+- **1.1 Record:** `ASoC: codecs: ES8389` is the subsystem prefix. The
+  verb is “Fix.” The stated intent is to stop repeated stream runs from
+  changing the saved HPF frequency.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Zhang Yi
+  <zhangyi@everest-semi.com>`, `Link:
+  https://patch.msgid.link/20261030021312.2027-1-zhangyi@everest-
+  semi.com`, and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There
+  are no reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
+  trailers. [Original submission](https://patch.msgid.link/2026103002131
+  2.2027-1-zhangyi@everest-semi.com)
+- **1.3 Record:** The author describes frequency drift followed by a
+  failed lookup. The code clarifies which value exceeds 1020. The saved
+  table entry can reach at most 1020, but rescaling that entry for the
+  next capture can produce a larger lookup target. The message gives no
+  affected version or stack trace.
+- **1.4 Record:** This is an explicit functional fix. The diff also
+  validates mixer writes against the control’s published 0–1020 Hz
+  range.
 
-**Step 1.2:** Tags on the upstream commit
-`846c8076334f9b3da56a0c2e1e5e48f69a5976b6`:
-- Author: Andrey Starostin `<ndrstrstn@gmail.com>`
-- Committer: Mark Brown `<broonie@kernel.org>` (ASoC maintainer)
-- `Assisted-by: LLM`
-- `Signed-off-by: Andrey Starostin`
-- `Link:
-  https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com`
-- `Signed-off-by: Mark Brown`
-- No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no `Tested-by`
-  trailer. The absence of `Fixes:` and `Cc: stable` is expected for a
-  commit in this review. The hardware test is in the mail, below the
-  `---` line.
+## Phase 2 — Diff
 
-**Step 1.3:** Record: The laptop’s digital mic is wired to the AMD ACP6x
-coprocessor. The BIOS does not publish it through ACPI (`_WOV` /
-`AcpDmicConnected`). `acp6x_probe()` consults `yc_acp_quirk_table`,
-misses, and returns `-ENODEV`, so no `acp6x` card is registered and the
-internal microphone is unusable. The fix adds one DMI row. No version
-range is named in the message body. The root cause is a missing quirk,
-not a logic error in the probe.
+- **2.1 Record:** One file, `sound/soc/codecs/es8389.c`, changes by **7
+  insertions and 10 deletions**. The three affected functions are
+  `find_best_hpf_freq()`, `es8389_hpf_set()`, and
+  `es8389_pcm_hw_params()`. [Commit
+  diff](https://gitorious.ti.com/cgit/ti-linux-kernel/ti-linux-
+  kernel/commit/sound?id=a34544701067e82f00ac643cbf584c6daece1e8a)
+- **2.2 Record:** The first two hunks remove the helper’s frequency
+  output parameter and its `*out = f` assignment. The mixer-setter hunk
+  rejects out-of-range input with `-EINVAL`, saves the requested value
+  after a successful active or idle write, and removes the debug message
+  about the rounded value. The final hunk updates capture setup to
+  obtain only the two hardware coefficients.
+- **2.3 Record:** This is a state-management bug. The driver used
+  `hpf_freq` for both the requested cutoff and a rounded table value
+  normalized to 48 kHz. The next setup multiplied that rounded value by
+  `48000 / capture_rate` again. The patch keeps the request in
+  `hpf_freq` and the coefficient choices in `hpfl` and `hpfr`. [Local
+  lookup and mixer code](/home/sasha/linux-
+  cve/sound/soc/codecs/es8389.c:102)
+- **2.4 Record:** The coefficient table, nearest-entry search, tie
+  handling, register masks, and scaled-target limit are preserved. The
+  intentional user-visible changes are stable mixer readback and
+  explicit rejection of values outside the advertised range. Regression
+  risk is low.
 
-**Step 1.4:** Record: This is a hardware quirk, not a disguised cleanup.
-The subject and body describe a real device that does not work.
+## Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Local blame attributes the writeback and both callers
+  to `87592da1a490` (“ASoC: codecs: ES8389: Add private members about
+  HPF”). Ancestry checks place its first mainline release in **v7.3**.
+  It was absent from v7.2, present in v7.3-rc1, and is an ancestor of
+  this checkout.
+- **3.2 Record:** There is no `Fixes:` trailer. Inspecting the blame-
+  identified commit directly confirmed that it added the mixer control,
+  the `*out = f` assignment, and both uses of `&es8389->hpf_freq`.
+- **3.3 Record:** The intervening local changes include `acc414eda8e9`,
+  which removed a redundant unsigned comparison, `c1e01ea35093`, which
+  addressed clock underflow, and `e588e2a1bab0`, which addressed resume
+  errors. The frequency writeback survived all three.
+- **3.4 Record:** Zhang Yi authored the original HPF implementation and
+  other ES8389 clock, initialization, and mixer changes. Mark Brown is a
+  listed ASoC maintainer. [Local maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** All required fields, register definitions, and callers
+  exist locally. The candidate references no companion commit, and the
+  unmodified diff passes the local application check.
 
-**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/0. One new
-element in `yc_acp_quirk_table`. Single-file, surgical.
+## Phase 4 — Mailing-list review
 
-**Step 2.2:** Record: Before, an Acer system whose `product_name` is
-`Extensa 215-23` does not match the table. After, that vendor/product
-pair sets `driver_data` to `&acp6x_card`, the same card pointer every
-other row uses. The path affected is `acp6x_probe()`’s DMI fallback
-during platform probe.
+- **4.1 Record:** `b4 dig` matched the commit by patch ID. It found v1
+  on October 23 and v2 on October 30, 2026. Mark Brown asked for
+  `-EINVAL` on out-of-range mixer input. Zhang Yi agreed and made that
+  change in v2. Brown then accepted v2 upstream. The retrieved threads
+  contain no outstanding objection or reviewer stable nomination. [v1
+  review](https://lore.kernel.org/linux-
+  sound/179330025628.62540.5715888103847414987.b4-review@b4/) · [v2
+  thread](https://lore.kernel.org/linux-
+  sound/20261030021312.2027-1-zhangyi@everest-semi.com/T/)
+- **4.2 Record:** `b4 dig -w` and the message headers identify `linux-
+  sound@vger.kernel.org` and Mark Brown as direct recipients, with
+  Takashi Iwai and Zhang Yi copied. Brown’s substantive review is
+  visible in the v1 thread.
+- **4.3 Record:** The commit link leads to the patch submission. A lore
+  search for the author’s drift description returned the two patch
+  threads. I found no separate user report, hardware test result, or
+  affected-user count.
+- **4.4 Record:** The fix was submitted as a single patch in both
+  revisions. The earlier six-patch driver series contained the original
+  HPF implementation, which is present locally. [Original HPF submission
+  ](https://patch.msgid.link/20260630072311.8427-6-zhangyi@everest-
+  semi.com)
+- **4.5 Record:** A stable-archive search for ES8389 returned nine
+  distinct ES8389 subjects. None mentioned HPF, capture, or drift.
+  Narrower archive queries returned HTTP 404. I found no stable-specific
+  technical objection or nomination in the material retrieved.
 
-**Step 2.3:** Record: [Hardware workaround / DMI quirk].
-`DMI_MATCH(DMI_SYS_VENDOR, "Acer")` plus `DMI_MATCH(DMI_PRODUCT_NAME,
-"Extensa 215-23")`. `DMI_MATCH` stores a substring
-(`include/linux/device-id/dmi.h`); `dmi_matches()` uses `strstr()`
-(`drivers/firmware/dmi_scan.c`). That is the same matching the rest of
-this table already uses.
+## Phase 5 — Code semantics and reachability
 
-**Step 2.4:** Record: Obviously correct and minimal. It does not change
-locking, APIs, or the probe’s control flow. A hit only assigns the
-existing card and lets registration proceed. Mismatch risk is limited to
-Acer boards whose product string contains `Extensa 215-23`. The reporter
-published the machine’s DMI strings (`sys_vendor: Acer`, `product_name:
-Extensa 215-23`, `board_vendor: MDC`, `board_name: HerbagEX_MDU`) and
-confirmed capture works.
+- **5.1 Record:** All three modified functions are private to the codec
+  driver. The existing mixer getter, capture teardown, and capture
+  unmute path establish how the saved state is read, retained, and
+  programmed.
+- **5.2 Record:** The lookup has exactly two local callers, the HPF
+  mixer setter and capture `hw_params`. The setter is the `put` callback
+  for `ADC HPF Freq Select`. The PCM callback is registered in
+  `es8389_ops.hw_params`. [Mixer registration](/home/sasha/linux-
+  cve/sound/soc/codecs/es8389.c:376) · [DAI
+  registration](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:913)
+- **5.3 Record:** The helper searches the upper triangle of `hpf_table`
+  and returns two register coefficients. An active mixer write programs
+  them through `regmap_update_bits()`. Capture setup caches them for
+  capture unmute. `es8389_pcm_hw_free()` clears `capture_rate` and
+  leaves `hpf_freq` in place for the next run. [Capture setup and
+  teardown](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:790) ·
+  [Capture unmute](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:898)
+- **5.4 Record:** The normal userspace capture path runs from
+  `SNDRV_PCM_IOCTL_HW_PARAMS` through `snd_pcm_hw_params()`, ASoC PCM
+  setup, and `snd_soc_dai_hw_params()` to the codec callback. A negative
+  codec return propagates to the PCM request. Mixer writes reach the
+  setter through `SNDRV_CTL_IOCTL_ELEM_WRITE`. [PCM
+  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3444) · [ASoC
+  codec dispatch](/home/sasha/linux-cve/sound/soc/soc-pcm.c:1243) ·
+  [Control ioctl](/home/sasha/linux-cve/sound/core/control.c:2057)
+- **5.5 Record:** Searching the local codec drivers found both uses of
+  this helper in ES8389. A search of neighboring Everest drivers found
+  no additional instance of this HPF calculation.
 
-## Phase 3: Git history
+## Phase 6 — Local applicability
 
-**Step 3.1:** Record: The driver and quirk table were introduced by
-`fa991481b8b22` (`ASoC: amd: add YC machine driver using dmic`,
-2021-10-18), named `tags/5.16-rc-ksmbd-fixes~49^2~2^2^2~43^2~1`. `git
-blame` shows the surrounding Acer/Lecoo rows come from later quirk
-additions. The Extensa lines in this checkout are from the candidate
-commit `0b5e4dbe853d8`. They are absent from its parent `c3b949eeb28a`
-and from tag `v7.3.6`.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local mixer setter and capture setup both pass
+  `&es8389->hpf_freq` to the lookup. [Local capture
+  call](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:793)
+- **6.2 Record:** The exact upstream diff passed `git apply --check
+  --verbose`. It also applied to a temporary copy of the local driver,
+  and Kbuild compiled the patched `es8389.o` against the checkout.
+  Backport difficulty is **clean apply**.
+- **6.3 Record:** A path-limited HPF history search and inspection of
+  the current function bodies found no equivalent fix. The temporary
+  build and test left the tracked driver untouched.
 
-**Step 3.2:** Record: No `Fixes:` tag. Nothing to follow. The behavior
-being corrected is the original “no DMI match means `-ENODEV`” probe,
-which is still the behavior in `v7.3.6`.
+## Phase 7 — Subsystem context
 
-**Step 3.3:** Record: `git log --oneline -30 --
-sound/soc/amd/yc/acp6x-mach.c` is a long series of one-model DMI
-additions, plus `c1418abd81f5a` (`Fall back to DMI quirk table when _WOV
-returns 0`). This patch is a single standalone commit, not “patch X/Y”.
-The author’s 7.3.6 test shows this laptop already reaches the DMI table
-when the ACPI method read fails, which `v7.3.6` already does (`goto
-check_dmi_entry` on `ACPI_FAILURE`). The `_WOV == 0` fallback is not
-required for this machine.
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is the Everest ES8389 ASoC codec. `CONFIG_SND_SOC_ES8389` depends
+  on I²C and controls the driver’s inclusion.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1314) ·
+  [Build rule](/home/sasha/linux-cve/sound/soc/codecs/Makefile:586)
+- **7.2 Record:** The last 20 local `sound/soc/codecs` commits include
+  codec power, clock, mixer, and channel-count fixes. The subsystem is
+  active, and the file-specific history identifies the HPF defect’s
+  origin independently.
 
-**Step 3.4:** Record: Andrey Starostin has this one commit under
-`sound/soc/amd/yc/`. He is a user of the hardware. Mark Brown committed
-it. AMD ASoC maintainer Vijendar Mukunda was the addressee.
+## Phase 8 — Impact and risk
 
-**Step 3.5:** Record: No prerequisite commit. The diff only references
-`acp6x_card`, `DMI_MATCH`, and `yc_acp_quirk_table`, all present in
-`v7.3.6` and in this checkout. `git merge-base --is-ancestor` shows
-upstream `846c8076334f` is in `v7.4`, `v7.4-rc7`, and `next-20261208`
-through `next-20261210`. It is not in `v7.4-rc1`, `v7.3.6`, `v7.3.7`, or
-`v7.3.10`.
+- **8.1 Record:** The affected population is users recording through an
+  ES8389 on a system configured with this driver. The failing branch is
+  specific to capture.
+- **8.2 Record:** Ordinary capture setup is sufficient for a user with
+  access to the PCM device. The driver initializes the cutoff to 16 Hz
+  and advertises 16 kHz capture. At that rate, repeated setup and
+  teardown trigger the defect deterministically without a mixer write or
+  timing race. [Default cutoff](/home/sasha/linux-
+  cve/sound/soc/codecs/es8389.h:109) · [Probe
+  initialization](/home/sasha/linux-cve/sound/soc/codecs/es8389.c:1099)
+  · [16 kHz clock coefficients](/home/sasha/linux-
+  cve/sound/soc/codecs/es8389.c:556)
+- **8.3 Record:** **MEDIUM severity**, a repeatable loss of recording
+  functionality. The compiled logic test produced the following results.
+  The fourth original lookup rejects **1104**, while the saved mixer
+  value is still **368**.
 
-## Phase 4: Mailing list
+  | Capture setup at 16 kHz | Original lookup target | Original mixer
+  readback | Original result | Patched result |
+  |---|---:|---:|---|---|
+  | 1 | 48 | 45 Hz | Success | Success, 16 Hz |
+  | 2 | 135 | 136 Hz | Success | Success, 16 Hz |
+  | 3 | 408 | 368 Hz | Success | Success, 16 Hz |
+  | 4 | 1104 | 368 Hz | `-EINVAL` | Success, 16 Hz |
 
-**Step 4.1:** Record: `b4 dig -c 846c8076334f` found the resend at
-https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com
-(also an earlier submission,
-`20260914131610.46732-1-ndrstrstn@gmail.com`). `b4 dig -a` shows one
-applied revision: `[PATCH RESEND]` dated 2026-12-07. The body says an
-earlier apply to `for-7.3` (`581289734a6d`, 2026-09-15) was dropped when
-that branch was rebuilt, and that the author knows of no report against
-it. The resend was tested on the laptop on 7.2.3 and 7.3.6: before,
-binding `acp_yc_mach.0` failed with `-ENODEV`; after, the log says
-`Enabling ACP DMIC support via DMI`, card `acp6x` appears, and
-`arecord`/PipeWire record from the internal mic. HDA speaker output
-stayed working. Mark Brown applied it to `broonie/sound.git for-7.4` as
-`846c8076334f`. No NAK.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch restores repeatable capture with the default cutoff.
+  A genuinely unrepresentable frequency at a given rate still takes the
+  existing error path, and the first valid setup selects the same
+  coefficients before and after the change.
 
-**Step 4.2:** Record: `b4 dig -w` recipients: Vijendar Mukunda, Venkata
-Prasad Potturu, Mark Brown, Liam Girdwood, `linux-
-sound@vger.kernel.org`, `linux-kernel@vger.kernel.org`. That matches
-`MAINTAINERS` for `sound/soc/amd/` (Mukunda maintainer, Potturu
-reviewer, `linux-sound`).
+## Phase 9 — Synthesis
 
-**Step 4.3:** Record: No separate bugzilla or syzbot report. The
-reporter is the affected user. Severity is a dead internal microphone on
-this model. WebFetch of lore returned HTTP 403; the thread was read from
-the `b4` mbox instead.
+- **9.1 Record:** The local failure, passing patched test, clean
+  application, successful object build, and resolved maintainer feedback
+  favor backporting. The user-visible trade-off is that mixer readback
+  now consistently reports the requested cutoff. Physical-device
+  behavior and field prevalence remain unverified.
+- **9.2 Record:** The six requested criteria give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.4:** Record: One patch, not a series. The September mail is the
-same change, resent after it was dropped from `for-7.3`.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Removing the writeback
+  preserves the request. Repeated-setup and mixer-boundary tests passed.
+  |
+  | Fixes a real user-visible bug | PASS | A supported capture
+  configuration reaches `-EINVAL` on the fourth setup. |
+  | Important issue | PASS | Normal recording setup fails with the
+  driver default. |
+  | Small and contained | PASS | One codec file, three private
+  functions, +7/−10. |
+  | No new feature or API | PASS | Uses the existing mixer control, DAI
+  callback, and register fields. |
+  | Applies to the local tree | PASS | Exact diff applies cleanly and
+  the patched object compiles. |
 
-**Step 4.5:** Record: No stable-list discussion in the saved thread.
-Sashiko’s only note was that `Assisted-by: LLM` fails `checkpatch.pl`
-after `Assisted-by` was removed from the process docs. That is a trailer
-issue, not a code issue. Tool-use disclosure is also below the `---`
-line.
+- **9.3 Record:** No exception is needed. This qualifies as a driver
+  correctness fix.
+- **9.4 Record:** The verified capture failure and the small,
+  independently applicable correction justify backporting this commit to
+  v7.3.6.
 
-## Phase 5: Code paths
+## Verification
 
-**Step 5.1:** Record: The only modified function-level object is the
-static table `yc_acp_quirk_table`. The consumer is `acp6x_probe()`.
-
-**Step 5.2:** Record: `acp6x_probe` is the `.probe` of platform driver
-`acp_yc_mach` (`module_platform_driver`). The only caller is device core
-on probe. `snd_acp6x_probe()` in `sound/soc/amd/yc/pci-acp6x.c`
-registers the `acp_yc_mach` platform device when the ACP PCI revision is
-Yellow Carp / Rembrandt (`0x60`, `0x6f`, `0x62`) and the pin config is a
-PDM mode (not the HDA-only configs that `break` before device
-registration).
-
-**Step 5.3:** Record: On a match, `acp6x_probe()` calls
-`dmi_first_match()`, `platform_set_drvdata()`, and
-`devm_snd_soc_register_card()`.
-
-**Step 5.4:** Record: Reachable at boot on this laptop when
-`CONFIG_SND_SOC_AMD_YC_MACH` is built (`depends on SND_SOC_AMD_ACP6x &&
-ACPI`). An unprivileged user does not trigger a fault. The user-visible
-result is whether the DMIC card exists. The reporter’s bind/`arecord`
-test is that path.
-
-**Step 5.5:** Record: The file is a list of the same `driver_data =
-&acp6x_card` plus two `DMI_MATCH` lines. `v7.3.6` already has 127 such
-rows; this checkout has 138. One `Extensa 215-23` row. No sibling driver
-needs the same string.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`
-(`Makefile`: `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`). `v7.3.6`
-is an ancestor of `HEAD`; `v7.3.7`, `v7.3.10`, and `v7.4` are not.
-`sound/soc/amd/yc/acp6x-mach.c` and `acp6x_probe()`’s “no card →
-`-ENODEV`” path are in `v7.3.6` and in `HEAD`. `Extensa 215-23` is
-absent from `v7.3.6` and from `v7.3.10`. The bug has been present for
-the whole life of the quirk table.
-
-**Step 6.2:** Record: Clean apply. The hunk inserts one struct after the
-Aspire AG14-22P row. The table layout in this tree matches that context.
-No API change to reconcile.
-
-**Step 6.3:** Record: No other Extensa 215-23 fix in `v7.3.6` or
-`v7.3.10`. `git grep` shows a single match in the current file.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: [sound/soc/amd, Yellow Carp machine driver]
-[PERIPHERAL]. It matters to owners of this laptop, not to every system.
-
-**Step 7.2:** Record: Actively extended. The recent history of
-`acp6x-mach.c` is almost entirely new DMI rows for other laptops, which
-is how this driver enables mics the BIOS hides.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and config-specific
-(`CONFIG_SND_SOC_AMD_YC_MACH`). One Acer model.
-
-**Step 8.2:** Record: Every boot on that model, when the ACP6x machine
-device is created. The reporter reproduced it by binding
-`acp_yc_mach.0`. Not a privilege or memory-safety trigger.
-
-**Step 8.3:** Record: [Internal microphone never appears] [MEDIUM as a
-failure mode, and explicitly in the stable rules as a hardware quirk].
-No oops, hang, or data corruption.
-
-**Step 8.4:** Record: Benefit is high for users of this laptop (the mic
-works) and zero for everyone else. Risk is very low: seven lines, the
-same pattern as the existing table, maintainer-applied, and tested on
-7.3.6, which is the base of this tree. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real missing microphone; tested on the hardware on
-7.2.3 and 7.3.6; applied by Mark Brown; in mainline `v7.4`; seven lines;
-quirk table and `-ENODEV` fallback already in this tree; identical to
-quirks this driver has carried for years. Against: narrow user
-population; failure is loss of one device rather than a crash; an
-earlier copy was once dropped from `for-7.3` during a branch rebuild,
-with no functional complaint. The resend is what landed in `v7.4`.
-Unresolved: lore could not be fetched directly (HTTP 403); the thread
-contents come from `b4`.
-
-**Step 9.2:** Stable checklist:
-1. Obviously correct and tested? PASS. Same table pattern; reporter’s
-   before/after capture test on 7.3.6; Mark Brown applied it.
-2. Fixes a real bug that affects users? PASS. DMIC card is not created;
-   mic is unusable.
-3. Important issue? PASS as a hardware quirk.
-   `Documentation/process/stable-kernel-rules.rst` accepts a real bug or
-   “just add a device ID”, and lists a hardware quirk among the problems
-   that qualify. Severity of the failure itself is loss of the
-   microphone, not a crash.
-4. Small and contained? PASS. +7 lines, one file.
-5. No new features or APIs? PASS. New match row for an existing card.
-6. Can apply to this tree? PASS. Table and probe exist in `v7.3.6` and
-   here; context matches.
-
-**Step 9.3:** Record: Hardware quirk for an existing driver. Same class
-as the DMI entries already in `yc_acp_quirk_table`.
-
-**Step 9.4:** This tree has the Yellow Carp machine driver and the DMI
-fallback that returns `-ENODEV` when the BIOS hides the mic. The entry
-is in mainline `v7.4` and not in the 7.3.6–7.3.10 tags. It is the right
-fix for this checkout.
-
-Verification:
-- [Phase 1] Parsed subject and tags from `git log -1 --format=fuller
-  846c8076334f` and the local patch text. No `Fixes:` or `Cc: stable`.
-- [Phase 2] `git show 0b5e4dbe853d8` and the supplied diff: +7 lines,
-  one `yc_acp_quirk_table` element. Current table read at
-  `sound/soc/amd/yc/acp6x-mach.c` lines 47–68 and probe at 1018–1074.
-- [Phase 2] `DMI_MATCH` is `{ .slot = a, .substr = b }` in
-  `include/linux/device-id/dmi.h`. `dmi_matches()` uses `strstr()` at
-  `drivers/firmware/dmi_scan.c:869`.
-- [Phase 3] `git blame -L 47,75 sound/soc/amd/yc/acp6x-mach.c`: Extensa
-  lines are `0b5e4dbe853d8`. Driver origin `fa991481b8b22` (2021-10-18).
-- [Phase 3] `git merge-base --is-ancestor 0b5e4dbe853d8 HEAD` exit 0.
-  Parent `c3b949eeb28a` has no `Extensa 215-23`.
-- [Phase 3] `git merge-base --is-ancestor 846c8076334f` : in `v7.4` and
-  `v7.4-rc7` and `next-20261208`..`next-20261210`; not in `v7.4-rc1`,
-  `v7.3.6`, `v7.3.7`, `v7.3.10`, or `HEAD`.
-- [Phase 3] `c1418abd81f5a` (`_WOV == 0` fallback) is in `HEAD` and not
-  in `v7.3.6`. `v7.3.6` probe already jumps to `check_dmi_entry` on ACPI
-  method failure. Author tested the DMI-only change on 7.3.6.
-- [Phase 3] `git log --oneline --author="Andrey Starostin" -10 --
-  sound/soc/amd/yc/` returns only this commit.
-- [Phase 4] `b4 dig -c 846c8076334f`, `-a`, and `-w`. Thread saved with
-  `b4 dig -m` and read from `/tmp/extensa-thread.mbox`: test report, DMI
-  strings, Mark Brown “Applied to for-7.4”, Sashiko checkpatch note on
-  `Assisted-by`.
-- [Phase 4] WebFetch of lore.kernel.org returned HTTP 403. Thread
-  content is from `b4`, not from WebFetch.
-- [Phase 5] `acp6x_probe` is the platform `.probe`. `snd_acp6x_probe()`
-  registers `acp_yc_mach` for PDM pin configs (`pci-acp6x.c` around
-  lines 162–252). `CONFIG_SND_SOC_AMD_YC_MACH` in
-  `sound/soc/amd/Kconfig`.
-- [Phase 6] `git describe HEAD` → `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`. `v7.3.6` is an ancestor of `HEAD`; `v7.3.7` and `v7.4` are
-  not. `git grep Extensa 215-23` on `v7.3.6` and `v7.3.10`: no match.
-  `v7.3.6` quirk count 127 `driver_data` rows; probe returns `-ENODEV`
-  when the table misses.
-- [Phase 7] `MAINTAINERS` “AMD ASoC DRIVERS”: Vijendar Mukunda, reviewer
-  Venkata Prasad Potturu, list `linux-sound`.
-- [Phase 8] Failure mode taken from the commit message and the
-  reporter’s bind/`arecord` test, not from a crash trace.
-- UNVERIFIED: No independent second-user report beyond the author. No
-  stable-list thread was readable via WebFetch.
+| Phase | Verification action and result |
+|---|---|
+| 1 | Matched the supplied subject against path-limited history and read
+the full commit message and trailers with `git show`. |
+| 2 | Checked the complete changed-file list, `--numstat`, all four diff
+hunks, `git diff --check`, and the surrounding local code. Confirmed one
+file and +7/−10. |
+| 3 | Ran line-range `git blame`, inspected the introducing commit and
+the later comparison change, checked release ancestry with `git merge-
+base --is-ancestor`, and searched file, author, and helper history with
+path limits. |
+| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m` separately after
+the installed version rejected combined modes. Read all three v1
+messages, both v2 messages, and the earlier HPF review. Direct web
+fetches were inaccessible. `b4` retrieved the threads, and a broader
+archive query supplied the stable subjects after narrow searches failed.
+|
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to verify both helper callers, callback registration, ioctl
+dispatch, error propagation, teardown, unmute, and neighboring codec
+patterns. |
+| 6 | Checked `git describe`, the Makefile version, local HPF history,
+exact patch application, and tracked-file status. Kbuild produced the
+patched x86-64 object, and `nm` confirmed the mixer setter and PCM
+callback were compiled. |
+| 7 | Read `MAINTAINERS`, Kconfig, the codec Makefile, and the last 20
+path-limited codec commits. |
+| 8 | Compiled and ran the original and patched table lookup, getter,
+setter, capture HPF block, and teardown in a userspace harness with
+hardware I/O stubbed. Confirmed the fourth-run failure, ten successful
+patched runs, stable coefficients, active and idle mixer writes, range
+endpoints, invalid inputs, and rate-dependent rejection. |
+| 9 | Compared those results with the local stable rules. Verification
+covers the driver object and HPF logic. A physical ES8389 capture test,
+the number of affected users, and independent hardware testing remain
+unverified. |
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/soc/codecs/es8389.c | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 2d5772370aaa2..d2faa67c472b6 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
+diff --git a/sound/soc/codecs/es8389.c b/sound/soc/codecs/es8389.c
+index fcf5db7bfcdfd..9e275516e619f 100644
+--- a/sound/soc/codecs/es8389.c
++++ b/sound/soc/codecs/es8389.c
+@@ -99,7 +99,7 @@ static const u32 hpf_table[10][10] = {
+ 	{496, 244, 121, 60, 31, 17, 11, 8, 0, 0}
+ };
+ 
+-static bool find_best_hpf_freq(u32 target_hz, u8 *hpf1, u8 *hpf2, u32 *out)
++static bool find_best_hpf_freq(u32 target_hz, u8 *hpf1, u8 *hpf2)
+ {
+ 	int best_row = -1, best_col = -1;
+ 	u32 min_diff = U32_MAX;
+@@ -118,7 +118,6 @@ static bool find_best_hpf_freq(u32 target_hz, u8 *hpf1, u8 *hpf2, u32 *out)
+ 				min_diff = diff;
+ 				best_row = i;
+ 				best_col = j;
+-				*out = f;
+ 			}
  		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Extensa 215-23"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+ 	}
+@@ -147,27 +146,25 @@ static int es8389_hpf_set(struct snd_kcontrol *kcontrol,
+ 	u32 freq;
+ 	bool hpf;
+ 
++	if ((ucontrol->value.integer.value[0] > 1020) || (ucontrol->value.integer.value[0] < 0))
++		return -EINVAL;
++
+ 	if (es8389->hpf_freq == ucontrol->value.integer.value[0])
+ 		return 0;
+ 
+ 	if (es8389->capture_rate) {
+ 		freq = (ucontrol->value.integer.value[0] * 48000) / es8389->capture_rate;
+ 
+-		hpf = find_best_hpf_freq(freq, &es8389->hpfl, &es8389->hpfr, &es8389->hpf_freq);
++		hpf = find_best_hpf_freq(freq, &es8389->hpfl, &es8389->hpfr);
+ 		if (!hpf)
+ 			return -EBUSY;
+ 
+-		if (es8389->hpf_freq != ucontrol->value.integer.value[0])
+-			dev_dbg(component->dev, "At the %u Hz sampling rate, %ld Hz could not be obtained."
+-				"the frequency has been set to the closest value, %u Hz\n",
+-				es8389->capture_rate, ucontrol->value.integer.value[0], es8389->hpf_freq);
+-
+ 		regmap_update_bits(es8389->regmap, ES8389_ADC_HPF1, 0x0f, es8389->hpfl);
+ 		regmap_update_bits(es8389->regmap, ES8389_ADC_HPF2, 0x0f, es8389->hpfr);
+ 	} else {
+-		es8389->hpf_freq = ucontrol->value.integer.value[0];
+ 		dev_dbg(component->dev, "PCM_STREAM_CAPTURE is not active.retain the input frequency\n");
+ 	}
++	es8389->hpf_freq = ucontrol->value.integer.value[0];
+ 
+ 	return 1;
+ }
+@@ -790,7 +787,7 @@ static int es8389_pcm_hw_params(struct snd_pcm_substream *substream,
+ 	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
+ 		es8389->capture_rate = params_rate(params);
+ 		freq = (es8389->hpf_freq * 48000) / params_rate(params);
+-		hpf = find_best_hpf_freq(freq, &es8389->hpfl, &es8389->hpfr, &es8389->hpf_freq);
++		hpf = find_best_hpf_freq(freq, &es8389->hpfl, &es8389->hpfr);
+ 		if (!hpf) {
+ 			dev_err(component->dev, "The HPF frequency is invalid\n");
+ 			return -EINVAL;
 -- 
 2.53.0
 
