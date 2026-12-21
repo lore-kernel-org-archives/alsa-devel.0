@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16901606DA6F
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FE7606A671
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=P/l9eQIo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maBRnqpd
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=SF61DWJz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IweEUeXJ
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 3E6B260284;
-	Mon, 21 Dec 2026 18:16:14 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 3E6B260284
+	by alsa0.perex.cz (Postfix) with ESMTPS id 7854860220;
+	Mon, 21 Dec 2026 18:16:30 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7854860220
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873384;
-	bh=I+tYE2pQleLhCaCG/Z/iD7amA7V+xncC0anBuMLqHbc=;
+	s=default; t=1797873400;
+	bh=SWlnHvgLQOZEWylmlfUMNa5cLlgn22qJxSRt9st2VU0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=P/l9eQIoFlJAH4MWVDXbvvx6fu3OU1hnxY82wcmAp9yPjifcI/2NagG64MbyvlttK
-	 6zPmeG8YUz2528+zcSWdnLC41uCzXqlB4h2ht7VIyOcp/vqhsxCzAi+mACd4B3YmGJ
-	 cC+yjjSYYbojxDt5Lal9U9rZm6/7IX1qxB387K/w=
+	b=SF61DWJzbiH9eL6eklKetgpB6h4Y/6GZKokF9SZajMIWgoKf8a3Z6SLe6K6CoRO8S
+	 cDcE4eal7SJF6opBYy9iEtGAQ0r9H1Sp60107BTeD4Rxjo3aMlBWh9k/FeU/3uwpYQ
+	 dE6hpIwKPJG9odFk3onHCUGTMxODQqbcW76y8yPI=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D9693F806B3; Mon, 21 Dec 2026 18:15:19 +0100 (CET)
+	id DBAF8F806CB; Mon, 21 Dec 2026 18:15:27 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id A52B4F80656;
-	Mon, 21 Dec 2026 18:15:19 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 8C454F806CB;
+	Mon, 21 Dec 2026 18:15:27 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8E977F8060C; Mon, 21 Dec 2026 18:15:14 +0100 (CET)
+	id 02261F80654; Mon, 21 Dec 2026 18:15:22 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,64 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873312;
-	b=XeaZwSGiGdYa+JjuiaskT9UvFYVBmjcF/FZgsAaW92bRHQTh0gme9hSQxafZ6j4nNKPB
-	 lhFyLaqQ3PJtKsW9c7Fr9T+DZFFFrKJLJSjWT1tNmY61XZn57KBGOk697BMHZ7IlWagqp
-	 bBFylBYL0cGfmmrdBFKDb3nmMWbR/FEWqzu0GluhS6HaWR3i81kBXUvQmyVO/CKb7OrDC
-	 uK775oiM0gbKk6SD0xQ7sFE3vcPYjx1kFqFtVANmNOcvJF/LgjOaJBtcijUAO/h/He7t9
-	 bbYRQ10E8udR5b7DC6tMoXKp+W1SAybKsWCyHski+A4hrMOdqtvK3oX6Gag3EihU0KQ==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873320;
+	b=XcH4d6Q83kTsDsr1gT5kG/6+JyybcXnyI761bZ/rZ9nKS4i8baa4q2k1R+YNodM1EULd
+	 pkOZtihPoLt1vZrv9x1ezPZNNGoP9oh/1ZomhLKJ/bCb5/nwWperS7E5g5BBEtqWNKQzb
+	 vVGyZqHWIkNBSjqcGKbNIpQ6GwLNVhvdEDr+8ZtErt/+jPysKvshIVFUA0aZtqJDctS50
+	 2dovxlk3CMGRnxrsFzk84pOl75ZkWh/kjN0Zr4frCUv+dd6ip5axLurGXVB9A+s1eGvOz
+	 V5Rt0uWKq2VPg271hrumFNMQjydbvc408GNrqOhO9MXb/7Zzll+9fP0/E60TlNWsOEA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873312;
+	c=relaxed/simple; t=1797873320;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=I+tYE2pQleLhCaCG/Z/iD7amA7V+xncC0anBuMLqHbc=;
-	b=arbVBVD78kH3dR88vGPGvgWAF2GHHJlH/7zObd++58Pyj56LV854jp2tHK5m6ljDyeZ7
-	 B2bq9C7NZGi/J1xcACW6MqRGgMbShjGWqweLDfX6lqq5TiBmgqd4pGLim0lUen4W7bU81
-	 E9WCL0unEgJXEvZJHR8QWSYPH8vhXl6v4+CTuVDo4pOqGxxUTbrOvnN6/U+DnD28EEEv5
-	 nZi9Ts/HIHDwYD5t56imU4Zm7KkIDPW1gjvJzLQgg5ineFsC1YRTwi2t9X0UI9gcqHaCj
-	 QEp+t7ruqLCOjSlwZVEcpjzE4OYIME0puC1ql1pHXLfVnx3jeB5WcekYE1fP0GjRjFg==
+	bh=SWlnHvgLQOZEWylmlfUMNa5cLlgn22qJxSRt9st2VU0=;
+	b=qZCxxEeuAV4Fl4Rl0DvJnOr3kRYdUACIE7Tr8b59Rt/cdkRrXmggBJpH1+SdbKckENie
+	 pIgSPpxuLv9zoMWTjOfnmRHmP4inWVLv4IdA5vn/V6rPrEnCJtXtZCTmv1xDt9IrZBilC
+	 +a1afemS+67EuFz70SG+XoUfe6xZgBYm9OzuHvKTx70hOWyxiL59l8Ybk7Qrk/E7RmaMW
+	 W5/ZMGHxg4IIHcXNoH/fQ5Jki9lLVX02BGR9kPMgJ8YzMZVotvKF8vO6SpMfkowBccSL/
+	 3NS8hN2wmCruj18t/cGI4SeuaYWhP/RrZng+9uk2l+SsFRAAhmssRrJ8NObDCQURk9A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=maBRnqpd;
+ header.s=k20260515 header.b=IweEUeXJ;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 180C1F80610
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:15:10 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 180C1F80610
+	by alsa1.perex.cz (Postfix) with ESMTPS id 01107F8068E
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:15:18 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 01107F8068E
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=maBRnqpd
+ header.s=k20260515 header.b=IweEUeXJ
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9A4EA62206;
-	Mon, 21 Dec 2026 17:15:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418011F000DD;
-	Mon, 21 Dec 2026 17:15:08 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C9B1A621F5;
+	Mon, 21 Dec 2026 17:15:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91CD91F000DA;
+	Mon, 21 Dec 2026 17:15:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873309;
-	bh=bDeEOIHVe5UccgAp7FuQUugY4F2n6JD80NyAFu8WKUQ=;
+	s=k20260515; t=1797873317;
+	bh=JfKLeX4SlkOonVRiOXOKLri7LLkxW/V4ggEe7p6kb/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=maBRnqpdubH9PkZhOniwQwFUldsrSn0jT5ziairEM2A0fAPphhR+1XDU3OFxzh8vW
-	 65djUMMQhl4qHYgiN3NwKL8Qk3QYmSBvaXI3bSVXcILNepCghKwEpoJj63ozxMlIgT
-	 1OW9W3tfOXhVMWvCSljZlBfMnCDzEcm6QP3kP4o6ig6nu1zjYUcxcJLSblLuo7d7Zf
-	 0ULw5ePmzd0d9bEy1Dq9I6WRlvO/hStqKtDxvNR9jW12uSRYHtwJwtVHvR2Gh8pn7k
-	 f1/PMRujJ7o3Mvtlv/Slish4+iYo8T1B7FKO44Zk2ORinw3D0DP33aTmSx3P+1whth
-	 wixr19CCGpCDw==
+	b=IweEUeXJAhwVmsA3yJE1Xe4HkO6geN3V2Znr7XcAGJdpwHWxkkGA3WikRMpBY3WHf
+	 dbHkezZYsBqPJJXt/ZOXWDUbcJb410CWm04g34QDBaiRWUnW+J4BYgZg0TmVlQfapt
+	 lYscY5a4Ty78zE2k17bb7wOH0iesXClsdyNqJQigk+D/M+UeYzcz28bBQcOjscYxxx
+	 Q3ZbNN4x3TW3JdvdigbUs/dsoflOJfVI/HiYbAI/jFIC9M/s0SzL2J8CdKH1mMEITS
+	 dfhtycL6BoJOKhoBQZmcj6I8pPZFP8iKsrdnjxD1hhfVhy2MW4wER7xW/2bbyoqrXi
+	 X3k05opPjCjZw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stefan Binding <sbinding@opensource.cirrus.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Correct Boost values for
- several laptops with overridden ACPI
-Date: Mon, 21 Dec 2026 11:49:36 -0500
-Message-ID: <20261221171316.1184659-61-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: rawmidi: Add a proper disconnect
+ handling
+Date: Mon, 21 Dec 2026 11:49:40 -0500
+Message-ID: <20261221171316.1184659-65-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +107,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: QQ34PQHRTWKWAWS7EOO43QGYHMYPOIMM
-X-Message-ID-Hash: QQ34PQHRTWKWAWS7EOO43QGYHMYPOIMM
+Message-ID-Hash: XKV7WISRFLMPVCM45RMGB5LVSQCVO4PS
+X-Message-ID-Hash: XKV7WISRFLMPVCM45RMGB5LVSQCVO4PS
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QQ34PQHRTWKWAWS7EOO43QGYHMYPOIMM/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/XKV7WISRFLMPVCM45RMGB5LVSQCVO4PS/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,284 +128,461 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Stefan Binding <sbinding@opensource.cirrus.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 2aa774d278af74143e979ceaafe2f5dad9aba06f ]
+[ Upstream commit 4c4e4be4edd5dbf5f7f6a3ef4fc0c243f2d01b3c ]
 
-Four laptops have incorrect Peak Boost values:
-- 103C8CDD
-- 103C8CDE
-- 103C8E60
-- 103C8F07
+The rawmidi core detaches only exposed devices at disconnection, but
+it doesn't deal with the pending bytes or gate the further unexpected
+accesses, leaving naively to each driver dealing with such situations.
 
-Update the values to the correct settings.
+Let's try to restrict it in the core side for more safety: introduce
+the disconnected flag to each substream, set it at disconnection call,
+then trigger down & cancel the pending event work.
 
-Signed-off-by: Stefan Binding <sbinding@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261118120932.61495-1-sbinding@opensource.cirrus.com
+Link: https://patch.msgid.link/20260903150816.1917831-1-tiwai@suse.de
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2aa774d278af` to the checked-out **v7.3.6** tree for
-`103C8CDD` and `103C8CDE`. Both boards have an active CS35L41 override
-that programs the wrong boost-converter peak current. The correction is
-4000 mA for each. The other two upstream board entries are absent from
-this driver table. The [two-row backport](/tmp/cs35l41-stable-
-review.zF1fhro8/cs35l41-7.3.6.patch) passes `git apply --check --index`
-against the checkout.
+The rawmidi disconnect change belongs in this tree. v7.3.6 still has the
+old disconnect path, and the patch stops an open MIDI stream before the
+driver tears the device down.
 
-## Verification
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Step 1.1.** Record: [ALSA rawmidi] [Add] [core disconnect handling: a
+per-substream `disconnected` flag, trigger-down, and cancellation of
+pending input event work].
 
-- **1.1 Record:** `git show` identified the subsystem as `ALSA: hda:
-  cs35l41` and the action as “Correct.” The stated intent is to correct
-  peak boost values on four laptops with overridden ACPI properties.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Stefan
-  Binding <sbinding@opensource.cirrus.com>`, the `Link` to the
-  submission, and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There
-  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
-  or stable `Cc` trailers. [Original submission](https://patch.msgid.lin
-  k/20261118120932.61495-1-sbinding@opensource.cirrus.com)
-- **1.3 Record:** Binding identifies incorrect settings for four
-  specific board IDs. The message gives no audible symptom, hardware
-  measurement, crash, reproducer, or affected version.
-- **1.4 Record:** This is an explicit hardware configuration fix. The
-  diff changes the values the author identifies as incorrect.
+**Step 1.2.** Tags present:
+- `Link:
+  https://patch.msgid.link/20260903150816.1917831-1-tiwai@suse.de`
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (author; ALSA
+  maintainer)
 
-### Phase 2 — Diff analysis
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
+or `Cc: stable`. Absence of those tags is expected for this review.
 
-- **2.1 Record:** `git show --numstat` reports four insertions and four
-  deletions in `sound/hda/codecs/side-codecs/cs35l41_hda_property.c`.
-  All edits are in `cs35l41_config_table[]`. No function changes.
-- **2.2 Record:** The upstream diff makes the following changes. The
-  last row also loses a stray leading space.
+**Step 1.3.** Record: On card disconnect the core only detaches the
+device node and wakes sleepers. It does not stop an active trigger, does
+not drop pending input work, and does not block later trigger, receive,
+or drain calls. Each driver is left to survive that window on its own.
+Symptom is post-unplug access to a stream that is still logically
+running, including close-time drain and active-sensing output. No kernel
+version or stack trace is named. Root cause, as stated by the author, is
+that disconnect handling lives only in drivers.
 
-| ACPI subsystem ID | Upstream change | Verified override in v7.3.6 |
-|---|---:|---|
-| `103C8CDD` | 4100 → 4000 mA | Present at 4100 mA |
-| `103C8CDE` | 3900 → 4000 mA | Present at 3900 mA |
-| `103C8E60` | 4000 → 3500 mA | Absent |
-| `103C8F07` | 3900 → 4000 mA | Absent |
+**Step 1.4.** Record: This is a bug fix written as a safety change.
+"Gate further unexpected accesses" and "trigger down and cancel the
+pending event work" are missing shutdown steps on a path that already
+runs for every sound-card removal.
 
-- **2.3 Record:** The edited field is `boost_peak_milliamp`. Both old
-  local values pass the driver's range check, so probe can succeed while
-  programming a limit 100 mA too high on one board and 100 mA too low on
-  the other. [Field and local rows](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda_property.c:29) ·
-  [Register programming](/home/sasha/linux-
-  cve/sound/soc/codecs/cs35l41-lib.c:1060)
-- **2.4 Record:** The adapted diff changes only those two integer
-  literals. Both replacements are representable exactly in the
-  hardware's 50 mA steps. The board-specific electrical targets come
-  from Binding's submission. [CS35L41 binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/sound/cirrus,cs35l41.yaml:42)
+## Phase 2: Diff analysis
 
-### Phase 3 — Git history
+**Step 2.1.** Record: `include/sound/rawmidi.h` (+1),
+`sound/core/rawmidi.c` (+12/−6 in the submitted diff). Functions
+touched: `snd_rawmidi_output_trigger`, `snd_rawmidi_input_trigger`,
+`snd_rawmidi_drain_output`, `close_substream`, `snd_rawmidi_receive`,
+`snd_rawmidi_dev_disconnect`. Scope: single-subsystem, surgical.
 
-- **3.1 Record:** `git blame` and `git show` trace both local values to
-  `33e5e648e631`. Release-tag inspection found them absent at v6.8 and
-  present at v6.9-rc1. `git merge-base --is-ancestor` confirms the
-  introducing commit is in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. A path-limited
-  history search across the old and current filenames found no
-  intervening correction to either local value.
-- **3.3 Record:** The local file history includes the directory move
-  `6014e9021b28`, the separate HP Dragonfly boost-type fix
-  `6389dbd5c4a2`, and Lenovo quirks. Upstream, `e72cc359a603` introduced
-  the `103C8E60` override at 4500 mA and `85ef6509bfc1` introduced
-  `103C8F07` at 3900 mA. `e0f6c0c60adc` subsequently changed `103C8E60`
-  to 4000 mA and changed only indentation on the `103C8F07` row. All
-  three commits failed the ancestry test against local `HEAD`.
-- **3.4 Record:** The property file credits Binding as its author. Path-
-  limited author history confirms he added the original local entries
-  and contributed other CS35L41 board fixes. `get_maintainer.pl`
-  identifies Takashi Iwai and Jaroslav Kysela as sound maintainers.
-- **3.5 Record:** The two local corrections need no prerequisite. Each
-  replaces an existing upstream-identical row. The later commits account
-  for the two inapplicable edits.
+**Step 2.2.** Before → after:
+- Output and input trigger return immediately when `disconnected` is
+  set, so they no longer call `ops->trigger`.
+- `snd_rawmidi_drain_output` returns `-EINVAL` if the substream is
+  already disconnected, before taking a buffer reference or sleeping.
+- `close_substream` skips trigger-down, active-sensing
+  `snd_rawmidi_kernel_write()`, and drain when `disconnected` is set. It
+  still clears `opened`, calls `ops->close`, and frees the runtime.
+- `snd_rawmidi_receive` returns `-EBADFD` once disconnected, under
+  `substream->lock`, so it cannot enqueue `event_work` after the flag is
+  visible.
+- `snd_rawmidi_dev_disconnect` sets `disconnected` under the substream
+  lock, then, if a runtime exists, calls `ops->trigger(substream, 0)`
+  directly, `cancel_work_sync()` on `event_work`, and wakes
+  `runtime->sleep`. The direct `ops->trigger` call is required because
+  the helpers would now return without touching the driver.
 
-### Phase 4 — Mailing-list evidence
+**Step 2.3.** Record: Logic and lifecycle fix on the card-disconnect
+path. The flag is the gate. Trigger-down runs while the driver is still
+inside `snd_card_disconnect()` and has not freed its URBs or chip data.
+Cancelling `event_work` drops a sequencer callback
+(`snd_midi_input_event`) that would otherwise run after the port is
+dead. Receive is the only site that schedules that work, and it does so
+under the same lock that publishes the flag.
 
-- **4.1 Record:** `b4 dig -c 2aa774d278af` matched the submission by
-  exact patch ID. `b4 dig -a` found one revision, v1. The thread
-  retrieved with `b4 dig -m` contains the patch and Iwai's reply
-  accepting it. There was no objection, revision request, or stable
-  nomination in that thread. [Patch](https://patch.msgid.link/2026111812
-  0932.61495-1-sbinding@opensource.cirrus.com) · [Maintainer
-  reply](https://lore.kernel.org/linux-sound/87pkw2wb2v.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` lists Binding, Kysela, Iwai, `linux-
-  sound`, `linux-kernel`, and the Cirrus patches list. Iwai replied. The
-  thread records no independent hardware test.
-- **4.3 Record:** The commit's link leads to the patch submission. A
-  November lore search for CS35L41 and “Peak Boost” returned the
-  submission and its reply. A separate user report, affected-user count,
-  and playback symptom remain unverified.
-- **4.4 Record:** The submission is a single patch. An author-and-
-  subsystem archive search also found separate suspend/resume work. The
-  matching thread and diff establish no dependency on that series.
-- **4.5 Record:** Direct web retrieval failed, raw HTTP requests
-  encountered access errors, and a `lei` query timed out. A subsequent
-  successful archive search returned “No results found” on the stable
-  list for the patch subject and for a November search on the four IDs.
-  A control query on the same archive returned results.
+**Step 2.4.** Record: The change is small and matches the existing
+close-time trigger-down. `trigger(0)` and `cancel_work_sync()` under
+`open_mutex` are already what `close_substream()` does. `runtime` cannot
+be freed concurrently because both disconnect and close hold
+`rmidi->open_mutex`, and `opened` and `runtime` stay paired under that
+mutex. The new `bool` is kernel-internal (`include/sound/rawmidi.h`),
+not a userspace ABI. Residual risk: an in-flight `ops->trigger(1)` can
+still overlap `ops->trigger(0)`; drivers that already race there still
+need their own lock. `ops->close` still runs at file release, which may
+be after the driver has freed hardware.
 
-### Phase 5 — Code semantics
+## Phase 3: Git history
 
-- **5.1 Record:** No functions were edited. The changed table's reader
-  is `generic_dsd_config()`, identified by source search.
-- **5.2 Record:** `cs35l41_hda_read_acpi()` calls
-  `cs35l41_add_dsd_properties()`. Its model table maps `CSC3551` plus
-  either local subsystem ID to `generic_dsd_config()`. When the override
-  succeeds, the driver bypasses firmware `_DSD` parsing. [Model
-  matches](/home/sasha/linux-cve/sound/hda/codecs/side-
-  codecs/cs35l41_hda_property.c:512) · [ACPI
-  handling](/home/sasha/linux-cve/sound/hda/codecs/side-
-  codecs/cs35l41_hda.c:1938)
-- **5.3 Record:** For internal boost, `generic_dsd_config()` copies the
-  field into `hw_cfg->bst_ipk`. `cs35l41_hda_apply_properties()` calls
-  `cs35l41_init_boost()`, which passes it to `cs35l41_boost_config()`
-  for encoding and a masked write to `CS35L41_BSTCVRT_PEAK_CUR`.
-  [Configuration copy](/home/sasha/linux-cve/sound/hda/codecs/side-
-  codecs/cs35l41_hda_property.c:350) · [Boost
-  initialization](/home/sasha/linux-
-  cve/sound/soc/codecs/cs35l41-lib.c:1140)
-- **5.4 Record:** The I²C and SPI probe functions call the common HDA
-  probe. The local Realtek fixup for these two boards selects two I²C
-  amplifiers. The incorrect value is reached during normal device
-  initialization, without a userspace action. [Board
-  fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:3821) ·
-  [Probe applies properties](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:2052)
-- **5.5 Record:** Nearby HP entries already use 4000 mA with the same
-  inductor and capacitor values. This confirms the setting is supported.
-  The evidence for choosing it on these two IDs is the vendor author's
-  correction. [Nearby configurations](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda_property.c:78)
+**Step 3.1.** Record: `snd_rawmidi_dev_disconnect` has only woken
+`runtime->sleep` since `0914f7961bab` (Takashi Iwai, 2012-10-16). The
+`opened` checks in the trigger helpers date to `219df32faec9` (2008).
+`event_work` cancellation on input trigger-down dates to `b3c705aa9e91`
+(2011). The gap is long-standing and is present in this checkout.
 
-### Phase 6 — Local applicability
+**Step 3.2.** No `Fixes:` tag. Not applicable.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile agrees. `git grep` found both affected
-  local rows and both model matches. The other IDs do appear in the
-  Realtek codec table, but neither has a CS35L41 current override in
-  this checkout. [CS35L41 rows](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda_property.c:86) · [Realtek
-  board table](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:7837)
-- **6.2 Record:** `git apply --check` rejected the full upstream diff
-  because rows in its hunk are missing here. I generated a two-row diff
-  from the exact upstream replacements, checked it against the working
-  tree and index, and applied it to a temporary copy. The resulting file
-  matched the expected contents byte for byte. [Verified
-  backport](/tmp/cs35l41-stable-review.zF1fhro8/cs35l41-7.3.6.patch)
-- **6.3 Record:** Path-limited history searches and inspection of `HEAD`
-  found no equivalent current correction. The reviewed source file
-  matches `HEAD`.
+**Step 3.3.** Record: Recent history on these files in this tree
+includes `b8824d0fb9e51` ("ALSA: rawmidi: Drain input work before
+freeing the runtime"), which adds a second `cancel_work_sync()` in
+`close_substream()` after `opened` is cleared. That commit is already
+applied here. It fixes a different race (receive re-queues work during
+close and the work then uses a freed runtime). It does not set a
+disconnect flag or stop the stream at `dev_disconnect`. This patch is
+standalone. v1→v2 on the list only added the `snd_rawmidi_receive()`
+check.
 
-### Phase 7 — Subsystem and maintainers
+**Step 3.4.** Record: Takashi Iwai is the rawmidi and ALSA maintainer.
+Nearby commits of his in this tree are the lockdep workarounds
+`9c04742e73b32` and `58c1c30074a8d`, plus the state checks in
+`463a20fd3481d`.
 
-- **7.1 Record:** **Peripheral.** This is the ALSA HDA side-codec driver
-  for a Cirrus smart amplifier. The local Realtek table identifies
-  `103C8CDD` as HP Spectre and `103C8CDE` as HP OmniBook Ultra Flip
-  Laptop 14t. Those are the model names supported by this checkout.
-  [Local model names](/home/sasha/linux-
-  cve/sound/hda/codecs/realtek/alc269.c:7837)
-- **7.2 Record:** The last 20 path-limited side-codec commits show
-  active maintenance, including CS35L41 probe cleanup and TAS2781 fixes.
-  Blame establishes that the two current settings themselves are
-  longstanding.
+**Step 3.5.** Record: No prerequisite commit. The helpers,
+`guard()`/`scoped_guard()` locking, and `event_work` all exist here. The
+patch applies as a unit.
 
-### Phase 8 — Impact and risk
+## Phase 4: Mailing list
 
-- **8.1 Record:** The local impact is limited to the two matching board
-  IDs with the CS35L41 HDA driver enabled. The driver Kconfig and
-  Realtek fixups confirm the relevant I²C configuration.
-- **8.2 Record:** A successful amplifier probe on either matching board
-  selects the value deterministically. The value is a static board
-  property. No direct unprivileged control of it was identified in the
-  traced path.
-- **8.3 Record:** **Medium hardware-correctness issue.** I compiled the
-  local configuration table and boost-programming function with a mock
-  register map. The original code wrote `0x42` for `103C8CDD` and `0x3e`
-  for `103C8CDE`. With the backport, both wrote `0x40`, the encoding of
-  4000 mA. Physical measurements, audible effects, and hardware damage
-  are unverified.
-- **8.4 Record:** The benefit is a demonstrably corrected register
-  setting on two supported boards. Regression risk is low because the
-  patch changes two board-specific constants through an existing, tested
-  encoding path. The hardware test gap limits what can be claimed about
-  the listening experience.
+**Step 4.1.** Record: Lore thread is
+https://lore.kernel.org/all/20260903150816.1917831-1-tiwai@suse.de/ (v2,
+3 Sep 2026). v1 is https://lore.kernel.org/linux-
+sound/20260903103728.1807281-1-tiwai@suse.de/. The only revision note is
+"v1→v2: cover the forgotten `snd_rawmidi_receive()`, too". No replies,
+NAKs, or stable nomination on the thread. The 7.4 sound pull
+(https://lore.kernel.org/linux-sound/87ecdgc246.wl-tiwai@suse.de/, 23
+Oct 2026) lists "ALSA: rawmidi: Add a proper disconnect handling" and
+summarizes it as "RawMIDI: proper disconnect handling". v7.3 was
+released 18 Oct 2026, so this missed 7.3 and went into 7.4.
 
-### Phase 9 — Synthesis and stable rules
+**Step 4.2.** Record: Sent to `linux-sound@vger.kernel.org` and `linux-
+kernel@vger.kernel.org`. Author is the subsystem maintainer. No separate
+reviewer Ack is on the thread.
 
-- **9.1 Record:** Evidence for backporting is the two live, incorrect
-  overrides, the original driver's author's correction, maintainer
-  acceptance, and the verified register writes. The upstream diff needs
-  a small adaptation. Physical validation and the user-visible severity
-  remain open.
-- **9.2 Record:** I checked the requested criteria against the local
-  stable rules, which explicitly include hardware quirks and allow
-  adjusted backports. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+**Step 4.3.** Record: No `Reported-by` and no syzbot link on this patch.
+The concrete failure mode is the disconnect ordering in drivers such as
+`bcd2000_disconnect()`: `snd_card_disconnect()` then
+`bcd2000_free_usb_related_resources()` then
+`snd_card_free_when_closed()`. File release still runs
+`close_substream()` after the URBs are freed. With `active_sensing` set
+by the params ioctl, that close issues `snd_rawmidi_kernel_write()` of
+`0xfe` (which triggers output up) and `snd_rawmidi_drain_output()` (up
+to 10 seconds, then `ops->drain`). A related driver-local race, "ALSA:
+bcd2000: Fix race between rawmidi and disconnect", was assigned
+CVE-2026-98316. That CVE fix is separate and does not add this core
+gate.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Exact upstream replacements.
-Before-and-after register test passed with mocked I/O. Physical hardware
-testing is unverified. |
-| Fixes a real bug | PASS | The normal probe path programs the two
-incorrect current limits. |
-| Important issue | PASS | A board-specific boost-converter current
-limit is a hardware operating parameter covered by the quirk rule. |
-| Small and contained | PASS | Two insertions and two deletions in one
-local data table. |
-| No new features or APIs | PASS | Only existing integer initializers
-change. |
-| Applies to the local tree | PASS | The supplied two-row backport
-passes the index and working-tree application checks. |
+**Step 4.4.** Record: Single patch, not a series. Later rawmidi commits
+in the 7.4 pull ("give up draining output when the device stops
+draining", "Drain input work before freeing the runtime") are
+independent. The drain-work UAF fix is already in this tree. Nothing in
+the later discussion reverts or amends the disconnect patch.
 
-- **9.3 Record:** The applicable exception is a hardware-specific
-  correction to an existing driver quirk.
-- **9.4 Record:** Carry the two 4000 mA replacements on v7.3.6. They
-  correct every affected override present in this checkout without
-  requiring the later board-support commits.
+**Step 4.5.** Record: No stable-list objection turned up for this
+subject. It was not in 7.3.6.
+
+## Phase 5: Code paths
+
+**Step 5.1.** Record: `snd_rawmidi_output_trigger`,
+`snd_rawmidi_input_trigger`, `snd_rawmidi_drain_output`,
+`close_substream`, `snd_rawmidi_receive`, `snd_rawmidi_dev_disconnect`.
+The new field is `snd_rawmidi_substream.disconnected`.
+
+**Step 5.2.** Record:
+- `snd_rawmidi_dev_disconnect` is the `dev_disconnect` callback invoked
+  from `snd_device_disconnect_all()` inside `snd_card_disconnect()`.
+- `snd_rawmidi_receive` is called from USB MIDI completions and from
+  many PCI, ISA, and Firewire MIDI drivers, often in completion or
+  interrupt context.
+- Trigger helpers are internal. Callers include `close_substream`,
+  `snd_rawmidi_drop_output`, `snd_rawmidi_drain_output`,
+  `snd_rawmidi_kernel_read` (which forces input trigger up), and the
+  read/write file operations.
+- `close_substream` runs from `snd_rawmidi_release` and from
+  `snd_rawmidi_kernel_release_nested` (sequencer unsubscribe). After
+  `snd_card_disconnect()` swaps `file->f_op` to `snd_shutdown_f_ops`,
+  release still reaches `close_substream`.
+- `event_work` runs `snd_rawmidi_input_event_work` → `runtime->event`,
+  which the sequencer sets to `snd_midi_input_event`.
+
+**Step 5.3.** Record: Disconnect's new callees are
+`ops->trigger(substream, 0)` and
+`cancel_work_sync(&runtime->event_work)`. The work callback calls
+`snd_rawmidi_kernel_read` → `snd_rawmidi_input_trigger(substream, 1)`
+and `snd_seq_kernel_client_dispatch`. `snd_rawmidi_kernel_read` does not
+take `open_mutex` or rawmidi's `register_mutex`. Once `disconnected` is
+set, that trigger-up returns before `ops->trigger`. `register_mutex` in
+`sound/core/rawmidi.c` is only taken by lookup, register, and
+disconnect.
+
+**Step 5.4.** Record: Reachable from userspace by opening
+`/dev/snd/midi*` (or the OSS MIDI node), and from the sequencer via
+`midisynth_subscribe` / `midisynth_use`. The failing window is card
+removal while that open is still held: USB unplug, or any other
+`snd_card_disconnect()`. `snd_card_file_add()` fails new opens once
+`card->shutdown` is set. Existing opens still release afterwards.
+Sequencer devices are disconnected before rawmidi (`SNDRV_DEV_SEQUENCER`
+is higher than `SNDRV_DEV_RAWMIDI`, and disconnect walks the device list
+in reverse), so a sequencer subscription is closed while the driver is
+still alive. A direct rawmidi fd is not.
+
+**Step 5.5.** Record: PCM already forces `SNDRV_PCM_STATE_DISCONNECTED`
+in `snd_pcm_dev_disconnect`. USB MIDI (`sound/usb/midi.c`) has its own
+`umidi->disconnected` checks in the output trigger and drain. Drivers
+without that check rely on the core. `snd_rawmidi_transmit` is
+intentionally left ungated; it only moves bytes in the ring buffer. The
+hardware stop is `ops->trigger(0)`.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is v7.3.6 (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`, `git describe HEAD` → `v7.3.6`).
+`sound/core/rawmidi.c` `snd_rawmidi_dev_disconnect()` only calls
+`wake_up(&s->runtime->sleep)`. There is no `disconnected` field in
+`include/sound/rawmidi.h`. The bug is present.
+
+**Step 6.2.** Record: `git apply --check` of the v2 diff exits 0. The
+receive and disconnect hunks land 3 lines lower because `b8824d0fb9e51`
+added a `cancel_work_sync()` in `close_substream()`. The `if (cleanup)`
+hunk matches the current function. Clean apply. The extra close-time
+cancel stays in place and still runs when cleanup is skipped, so a work
+item queued before the flag was set is still drained before `ops->close`
+and `snd_rawmidi_runtime_free()`.
+
+**Step 6.3.** Record: No `disconnected` flag and no other rawmidi
+disconnect rewrite in this tree. `b8824d0fb9e51` is a close-path UAF
+fix, not this disconnect fix.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: ALSA core rawmidi (`sound/core/rawmidi.c`).
+Criticality: IMPORTANT. It sits under every kernel MIDI driver (USB
+audio, bcd2000, mpu401, Firewire, PCI, ISA).
+
+**Step 7.2.** Record: The file is still actively fixed (drain UAF,
+lockdep, params error return all landed in this series). The disconnect
+gap itself dates from 2012.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Users who have a rawmidi port open across card
+removal. The common case is unplugging a USB MIDI device, or hot-
+removing any card that registered a rawmidi device. Config:
+`CONFIG_SND_RAWMIDI`, which USB-audio MIDI and the sequencer MIDI port
+use.
+
+**Step 8.2.** Record: Trigger is device removal while the substream is
+open (`runtime != NULL`). Not every boot. Unprivileged users who can
+open the MIDI device node can hold that fd. The window is ordinary
+unplug-while-open, not a tight theoretical race only.
+
+**Step 8.3.** Record: After `snd_card_disconnect()` returns, drivers
+free URBs and chip state, then file release runs `close_substream()`.
+That close still triggers the stream, writes an active-sensing byte when
+params enabled it, and drains output for up to 10 seconds, calling
+`ops->drain` / `ops->trigger` on hardware that is already gone. Failure
+mode is a hang in close and a use-after-free in the driver trigger or
+URB submit. Severity: HIGH (UAF or multi-second blocked close on
+unplug). Input `event_work` can also still be queued from
+`snd_rawmidi_receive()` and run `snd_midi_input_event` after the port is
+dead.
+
+**Step 8.4.** Record: Benefit is high for that unplug path: the stream
+is stopped while driver resources still exist, pending input work is
+cancelled, and the later close does not drain or trigger the dead
+device. Risk is low: about 19 lines, no userspace API, same lock context
+close already uses, and the patch has been in mainline since the 7.4
+merge with no revert on the list. It does not replace driver-level
+locking for a trigger callback that is already running.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real unplug UAF/hang in a core ALSA path; maintainer-
+written; v2 fixed a hole the author found (receive); merged for 7.4;
+tiny; the buggy disconnect code is in this tree; applies cleanly on top
+of the close-path work cancel that 7.3.6 already has. Against: no
+dedicated bug report on this patch, `ops->close` can still run after the
+driver frees hardware, and an in-flight trigger callback can still race
+the new trigger-down. Those limits are the same class of gap PCM's
+disconnect state does not fully close either, and they do not erase the
+window this patch does close.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. The flag, trigger-down, and work
+   cancel follow the existing close path. v2 added the missing receive
+   gate. In mainline since the 7.4 pull. No separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Open MIDI across
+   `snd_card_disconnect()` still drains and triggers after the driver
+   has freed its resources.
+3. Important issue? PASS. Use-after-free or a blocked close on device
+   unplug. Severity HIGH.
+4. Small and contained? PASS. Two files, one internal `bool`, the
+   disconnect and the gates that make it effective.
+5. No new features or APIs? PASS. Internal structure field only.
+6. Can apply to the local tree? PASS. `git apply --check` succeeded,
+   with a 3-line offset from the already-backported close-path cancel.
+
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport it to this 7.3.6 tree. The core leaves a running
+rawmidi stream up across card disconnect, and the following close still
+talks to hardware the driver is freeing. The fix is the same shape as
+PCM's disconnect state, it is small, and it applies here.
+
+Verification:
+- [Phase 1] Parsed the supplied message: only Link and Iwai's Signed-
+  off-by. No Fixes, Reported-by, Cc stable, or syzbot tag.
+- [Phase 1] Body describes missing trigger-down, pending work
+  cancellation, and access gating at disconnect.
+- [Phase 2] Diff inventory matches the lore v2 patch: +1 field,
+  trigger/drain/close/receive gates, disconnect sets the flag then
+  `ops->trigger(0)`, `cancel_work_sync`, `wake_up`.
+- [Phase 2] Read `close_substream`, `snd_rawmidi_receive`,
+  `snd_rawmidi_drain_output`, and `snd_rawmidi_input_event_work` in this
+  tree. Receive schedules `event_work` only while holding
+  `substream->lock`.
+- [Phase 3] `git blame` on `snd_rawmidi_dev_disconnect`: wake-only loop
+  is `0914f7961bab` (2012). Trigger `opened` checks are `219df32faec9`
+  (2008).
+- [Phase 3] `git log --oneline -30 -- sound/core/rawmidi.c
+  include/sound/rawmidi.h`: no disconnect-flag commit. `b8824d0fb9e51`
+  is the separate close-path UAF fix and is already applied.
+- [Phase 3] `git log -1 --format=%B 463a20fd3481d`: opened and runtime
+  are paired under `substream->lock`.
+- [Phase 4] Fetched v2 from lore
+  (`20260903150816.1917831-1-tiwai@suse.de`). v1 note is the added
+  receive check. Thread has no replies.
+- [Phase 4] 7.4 pull `87ecdgc246.wl-tiwai@suse.de` lists this commit.
+  `git log -1 --format='%ci' v7.3` is 2026-10-18, before that pull
+  (2026-10-23).
+- [Phase 4] Read `bcd2000_disconnect`: `snd_card_disconnect` then free
+  USB resources then `snd_card_free_when_closed`. CVE-2026-98316 mail is
+  the separate bcd2000 locking fix.
+- [Phase 4] "give up draining output" (2026-09-20) is an independent
+  syzbot drain-timeout fix, not a fixup of this patch.
+- [Phase 5] `snd_card_disconnect` calls `snd_device_disconnect_all`
+  after swapping file ops. `snd_device_disconnect_all` walks devices in
+  reverse. `SNDRV_DEV_SEQUENCER` is disconnected before
+  `SNDRV_DEV_RAWMIDI`.
+- [Phase 5] `snd_midi_input_event` calls `snd_rawmidi_kernel_read`,
+  which calls `snd_rawmidi_input_trigger(1)` and does not take
+  `open_mutex`. `register_mutex` in `rawmidi.c` is only used by
+  lookup/register/disconnect.
+- [Phase 5] `active_sensing` is cleared in `open_substream` and set in
+  `snd_rawmidi_output_params` when `no_active_sensing` is clear. Close
+  then writes `0xfe` through `snd_rawmidi_kernel_write`.
+- [Phase 5] `snd_card_file_add` returns `-ENODEV` when `card->shutdown`
+  is set. Read and write loops also bail out on `card->shutdown`.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `SUBLEVEL = 6`.
+  Grep found no `disconnected` in `rawmidi.c` or `rawmidi.h`.
+- [Phase 6] `git apply --check` on the v2 diff: exit 0. Hunks for
+  receive and disconnect applied at offset 3.
+- [Phase 8] Failure mode verified from `close_substream` plus
+  `bcd2000_disconnect` ordering: drain/trigger/active sensing run at
+  release after URBs are freed. UNVERIFIED: no public stack trace
+  attached to this specific core patch; the UAF is inferred from that
+  ordering and from the driver-level CVE, not from a KASAN report naming
+  `snd_rawmidi_dev_disconnect`.
+- [Phase 8] UNVERIFIED: did not trace every sequencer subscriber
+  callback that `snd_seq_kernel_client_dispatch` can invoke while
+  `cancel_work_sync` runs under `open_mutex`. The direct event-work
+  callees do not take that mutex, and close already cancels this work
+  under the same mutex.
 
 **YES**
 
- sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ include/sound/rawmidi.h |  1 +
+ sound/core/rawmidi.c    | 18 ++++++++++++------
+ 2 files changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-index 46744457b8550..2dabc8dc9a7e6 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-@@ -83,18 +83,18 @@ static const struct cs35l41_config cs35l41_config_table[] = {
- 	{ "103C8C4F", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
- 	{ "103C8C50", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
- 	{ "103C8C51", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
--	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
--	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
-+	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "103C8E11", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "103C8E12", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "103C8E13", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "103C8E3A", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "103C8E3B", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
--	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-+	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3500, 24 },
- 	{ "103C8E61", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "103C8E62", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "103C8E75", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
-- 	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
-+	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "103C8F57", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
- 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
- 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+diff --git a/include/sound/rawmidi.h b/include/sound/rawmidi.h
+index 4154035af4142..d812f70725bdd 100644
+--- a/include/sound/rawmidi.h
++++ b/include/sound/rawmidi.h
+@@ -86,6 +86,7 @@ struct snd_rawmidi_substream {
+ 	bool opened;			/* open flag */
+ 	bool append;			/* append flag (merge more streams) */
+ 	bool active_sensing;		/* send active sensing when close */
++	bool disconnected;		/* already disconnected */
+ 	unsigned int framing;		/* whether to frame input data */
+ 	unsigned int clock_type;	/* clock source to use for input framing */
+ 	int use_count;			/* use counter (for output) */
+diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
+index 9ef2c0e95b673..3124a272abf06 100644
+--- a/sound/core/rawmidi.c
++++ b/sound/core/rawmidi.c
+@@ -208,14 +208,14 @@ static int snd_rawmidi_runtime_free(struct snd_rawmidi_substream *substream)
+ 
+ static inline void snd_rawmidi_output_trigger(struct snd_rawmidi_substream *substream, int up)
+ {
+-	if (!substream->opened)
++	if (!substream->opened || substream->disconnected)
+ 		return;
+ 	substream->ops->trigger(substream, up);
+ }
+ 
+ static void snd_rawmidi_input_trigger(struct snd_rawmidi_substream *substream, int up)
+ {
+-	if (!substream->opened)
++	if (!substream->opened || substream->disconnected)
+ 		return;
+ 	substream->ops->trigger(substream, up);
+ 	if (!up)
+@@ -254,7 +254,8 @@ int snd_rawmidi_drain_output(struct snd_rawmidi_substream *substream)
+ 
+ 	scoped_guard(spinlock_irq, &substream->lock) {
+ 		runtime = substream->runtime;
+-		if (!substream->opened || !runtime || !runtime->buffer)
++		if (!substream->opened || !runtime || !runtime->buffer ||
++		    substream->disconnected)
+ 			return -EINVAL;
+ 		snd_rawmidi_buffer_ref(runtime);
+ 		runtime->drain = 1;
+@@ -537,7 +538,7 @@ static void close_substream(struct snd_rawmidi *rmidi,
+ 	if (--substream->use_count)
+ 		return;
+ 
+-	if (cleanup) {
++	if (cleanup && !substream->disconnected) {
+ 		if (substream->stream == SNDRV_RAWMIDI_STREAM_INPUT)
+ 			snd_rawmidi_input_trigger(substream, 0);
+ 		else {
+@@ -1154,7 +1155,7 @@ int snd_rawmidi_receive(struct snd_rawmidi_substream *substream,
+ 	struct snd_rawmidi_runtime *runtime;
+ 
+ 	guard(spinlock_irqsave)(&substream->lock);
+-	if (!substream->opened)
++	if (!substream->opened || substream->disconnected)
+ 		return -EBADFD;
+ 	runtime = substream->runtime;
+ 	if (!runtime || !runtime->buffer) {
+@@ -2066,8 +2067,13 @@ static int snd_rawmidi_dev_disconnect(struct snd_device *device)
+ 		struct snd_rawmidi_substream *s;
+ 
+ 		list_for_each_entry(s, &rmidi->streams[dir].substreams, list) {
+-			if (s->runtime)
++			scoped_guard(spinlock_irq, &s->lock)
++				s->disconnected = true;
++			if (s->runtime) {
++				s->ops->trigger(s, 0);
++				cancel_work_sync(&s->runtime->event_work);
+ 				wake_up(&s->runtime->sleep);
++			}
+ 		}
+ 	}
+ 
 -- 
 2.53.0
 
