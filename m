@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F602615AE98
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50969615E54B
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=kemw6nm8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IAjK2Rqc
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=KSSV1N2o;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WiZoODTM
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 8C0A46049B;
-	Mon, 21 Dec 2026 18:41:13 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 8C0A46049B
+	by alsa0.perex.cz (Postfix) with ESMTPS id 915DF604BB;
+	Mon, 21 Dec 2026 18:41:27 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 915DF604BB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874883;
-	bh=XM6ZHNlXG1X/y11wngX6rFoDX7+sVTvI3MnEDirxwUs=;
+	s=default; t=1797874897;
+	bh=1x79GtsuS2Jmzvh09O30mQYfeGHVEVcHvbWNuSJT16o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=kemw6nm8sONyM+3DFOpiLeQaThlQmU0Vzb5SnDLB4oiAGi1oybuDU/0e8uCqcpSh+
-	 i+vNZXlZosWcsLPYMoO/91dlMI2wzWKEqQJvFJWx1167h+FRxQKmxqxQxVTu9QdEsN
-	 6Bdbgdj8sy/69m/c6VbUDG313/GlybnPe34aniHs=
+	b=KSSV1N2oSkz9X1Qn5+VvrcayQ0dFpCS96OWk8TWV9wFne6CCn9lqH7/jxvlKKhGI2
+	 gs4um7uYzSY6rW9nVV7fNe6NuIY0mWZxtzU5Llr8zXkKkSeucWvUBYjbRpuHH+eEWG
+	 yV4Td7LN00oTS6grYpaJFaKXgIf0OHnf04ATRMfg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 66866F89980; Mon, 21 Dec 2026 18:32:57 +0100 (CET)
+	id C56B6F897DF; Mon, 21 Dec 2026 18:33:12 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2E77CF897CC;
-	Mon, 21 Dec 2026 18:32:57 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 4BA2AF89983;
+	Mon, 21 Dec 2026 18:33:12 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 3ADDAF80792; Mon, 21 Dec 2026 18:32:52 +0100 (CET)
+	id ED313F897C3; Mon, 21 Dec 2026 18:33:07 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,72 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874370;
-	b=BTNnLO7yjknR4fz+NQQYVS+2NECsm0vpDMsCCYSfhC8f8Mw6aR4kKEvdzmx1LXMft8T+
-	 tJoDHhKnfjmpisVpPA7GsoEjDVd/GRBpDZLhOQtz2eSTog3POM6VH9hJZIFYi+BCMco5F
-	 29w3YXlkcl8s41HchkdpElk6KnNhLaUu9aM6zOUaH+OQxmz81EiitvduL/qM/8141ACr2
-	 jMZTKP3maIkCnk3vOM4uU4yVcdC14nqp47CgMy+4A5qlB0N5eUQmrQ80ftqPd0+QCiZbp
-	 e/bvn1FyLn7uTQz6CvwmdbKIq7IHf4OZwaeWMDwolIrDK2r1NIXfi6u8wBRQ35FuxUQ==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874386;
+	b=lWbqMe0tvo9AVfqCsA98JIyzvXt9U4tX2D68V3w6VYSOc8Km3Zxw1m3/gBNKBmYIoAQs
+	 zE0pmcyuJPVu0PP32Rkar+DH8iPAJoVIB/8iiwrScSZaJfbuPA8BMfhmI3iY/YEKDCBJO
+	 jomBt4gADz68Vizck3zWYQpeCvuusTMg/vuVcArIh2f1VOVJDU0gfwKF7rgqRtCvccULS
+	 1wOQVEh6cJviFlE0go1i8grsF4YMxmlMLUaW8dHN8xrDNH1pz3862S9sWb/C4ElLT3NBK
+	 SWQL1DWvDCrrADf6R4ikEaEjkBELD6CBAdkurjuMny5NdIglvx2WW/RQXrGR6SbdeCA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874370;
+	c=relaxed/simple; t=1797874386;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=XM6ZHNlXG1X/y11wngX6rFoDX7+sVTvI3MnEDirxwUs=;
-	b=gFaB6abuaHE1C0LKqYAi4I25YscsFjo3X6HmwJnpey3ChL+0rnRsQiVTX1548EKcJBh8
-	 +g/NWewaKju+czv4+Gpg3yRln2NLXgXg4uXTGNeACt/6430xc439L9wJwWyPasZEGu44b
-	 D+fpYNn/5AI34RFyaC2N6DtCAQ1eznJHZVhbgYcOXkElzsglUC8RQwXdtNG4RBjP83eOH
-	 scvkrQbqpYQSOrekVrOoW+Q+XBAI5VvZc8C5NyWKw+Fo7mQFCDqMiCryM0DXvh/L3rZfj
-	 j65IuWQLovrgCqdY0jPJgxaus9DnvLw5b/AZNYZWu8zJCVS7id57uRVzMAWNQXnB6ow==
+	bh=1x79GtsuS2Jmzvh09O30mQYfeGHVEVcHvbWNuSJT16o=;
+	b=nMb9v/PU48mtOH8l1KoVi+Vih237RgvfOMHhn+oxKQnArjuyPY3+fe4s7fzPmZFNsNVO
+	 Zj6Qfx71hwxoZUDoA2UwYiV/naZYxYNw2pAHcXhxoeVLROFBaytdE6XpnX1wSeczKwQlI
+	 q4J11QFy1TbuJ4njMIOKoqy3ICZIpbPfaeI1KNjjpe4SkbUiMiQTD5h33hcCxEb8A/Ufy
+	 quuISPhrbefx3HID7+gDYWuCE4WP71XBArs1C/Ge5FkX2weDoWtOvEpqrxu06JUIJlCUH
+	 P5K/op7XhkAM+XregO+pDEPIEYi7JJviQajVYjlkFSt/ymKoQKqnLc/BXQNwBXJXf/Q==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=IAjK2Rqc;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=WiZoODTM;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 63101F897B3
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:32:49 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 63101F897B3
+	by alsa1.perex.cz (Postfix) with ESMTPS id 1EA0FF80724
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:33:05 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1EA0FF80724
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=IAjK2Rqc
+ header.s=k20260515 header.b=WiZoODTM
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 72C6062383;
-	Mon, 21 Dec 2026 17:32:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA9C1F000D9;
-	Mon, 21 Dec 2026 17:32:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E24D445365;
+	Mon, 21 Dec 2026 17:33:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D4A1F000DD;
+	Mon, 21 Dec 2026 17:33:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874368;
-	bh=hDPEToKFCa9W4BhxbOvCv7pruthEKHcgD4hcU9WHceM=;
+	s=k20260515; t=1797874383;
+	bh=OzhYxff3zfLnAMinJNyonajdITfnOFK/lnT2VYC4P78=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IAjK2Rqcvjx1hRAqEHnl/FAHDATle8jv1a5rzjJnMF0wwL4ydZqyqVDzpwAafhtHI
-	 5+r8ON1TsrsuJVyFUCu3JJegorIbpNN/SoSmC/Q958PkbGNP8jwCtmN+CfjEUMq4Av
-	 1bBaXcZSUZQ5aFmWIZ5+jKB1gjGmk1W211cSIzx9SyB/ixQUowtZ4Os/KO3oHH48bb
-	 DuDUM+DjWG4SehhQCqL0BCCkh+H67JRIVO+rUwnReHHduR8TsJwf/98SF1OufLYNnL
-	 zweZ4cztAiga11OrZK2vIXs7OsfNptV8vraPG5eZYrzWu+yWSTWxrJRg7XBS3uiFfk
-	 igczfldGECNpQ==
+	b=WiZoODTMsmbivG6Nr09DGVkfS5K0FELRGRbF0R9n5L2mu5/VMvE0Ttn41gGewvLH/
+	 Z6CzEYmWjdYa31G1QA2lCd+oM5Ebta1/IsDENcxc44zrdt/oyX1dJc7Ov4Eb0rVGws
+	 KXJ/etjYIyAOXu8SHzX5HvGscrTgrkPrrVKkAbOyRnNGgt6Dewdu85rGgaiiFJQlk+
+	 rqizlVIZqU1y5bDzeFLM3v7UMhm3JSoXuQVgY7KYW5ufevTdS7tjFfVqktrluCsFCJ
+	 Vy84zQH5G5YzPmhgyOGJswV2zqvakETD8kp3Q+pNKv53CaYddYmcAKhqwKspH3prYS
+	 dt5I8nxANvA6w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Justin Bacle <justin.bacle@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	cezary.rojewski@intel.com,
+	pierre-louis.bossart@linux.intel.com,
+	liam.r.girdwood@linux.intel.com,
+	peter.ujfalusi@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: add sample-rate quirk for
- Yamaha 01V96i
-Date: Mon, 21 Dec 2026 11:58:59 -0500
-Message-ID: <20261221171316.1184659-624-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: Intel: soc-acpi-intel-rpl-match: add
+ rt722 l0 support
+Date: Mon, 21 Dec 2026 11:59:07 -0500
+Message-ID: <20261221171316.1184659-632-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +114,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: LYOA7VKBX54OM3TOJSIOH2YCJ2YT2FBX
-X-Message-ID-Hash: LYOA7VKBX54OM3TOJSIOH2YCJ2YT2FBX
+Message-ID-Hash: 6ONZYCGXNVEYQZYV32CLVC75YIUYX2T4
+X-Message-ID-Hash: 6ONZYCGXNVEYQZYV32CLVC75YIUYX2T4
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +127,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/LYOA7VKBX54OM3TOJSIOH2YCJ2YT2FBX/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6ONZYCGXNVEYQZYV32CLVC75YIUYX2T4/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,334 +135,403 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Justin Bacle <justin.bacle@gmail.com>
+From: Bard Liao <yung-chuan.liao@linux.intel.com>
 
-[ Upstream commit 6f4cbf5f913fc1c01de3776147ced4fb7680f29b ]
+[ Upstream commit 003443a318c76f1558ac18eb3426b174c941a900 ]
 
-The Yamaha 01V96i exposes its audio streaming interfaces as
-vendor-specific USB class 0xff and ships no class-specific endpoint
-descriptor.  parse_uac_endpoint_attributes() therefore returns no
-attributes for the device, and without UAC_EP_CS_ATTR_SAMPLE_RATE the
-driver never issues the SET_CUR sampling-frequency request the hardware
-needs to start its USB audio stream.  The playback and capture PCMs are
-reported as RUNNING and their pointers advance, but the mixer passes no
-audio in either direction.
+Add a match table entry for the RPL platforms that have a single
+rt722 SDCA codec on SoundWire link 0:
 
-The vendor (Yamaha Steinberg) driver on Windows sends this request at
-startup; the generic driver does not.  Add the 01V96i to
-snd_usb_audioformat_attributes_quirk() to force the attribute on, so the
-stream is initialised the same way.
+  link 0 mfg_id 0x025d part_id 0x0722 version 0x3
 
-Confirmed against a usbmon capture of the Windows vendor driver: SET_CUR
-CS_SAMPLING_FREQ_CONTROL to endpoints 0x07 and 0x86 is the only
-non-standard control transfer it issues that completes successfully.
-
-Verified on a mainline 7.2.9 kernel with a loopback test: playing a
-440 Hz tone on USB channels 1/2 and recording USB channels 9/10 returns
-the tone unchanged at 44100, 48000, 88200 and 96000 Hz.
-
-Tested-by: Justin Bacle <justin.bacle@gmail.com>
-Signed-off-by: Justin Bacle <justin.bacle@gmail.com>
-Link: https://patch.msgid.link/20261004192102.59312-1-justin.bacle@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+Link: https://patch.msgid.link/20261210055136.3908364-1-yung-chuan.liao@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `6f4cbf5f913f` to the checked-out **v7.3.6** tree. The Yamaha
-01V96i can appear to play and record normally while passing no audio.
-This tree already recognizes the mixer and implements the sample-rate
-request it needs. The patch enables that request for USB ID `0499:5500`.
-It applies cleanly, and the patched source compiles. The author verified
-playback and capture together at four sample rates. [Hardware test and
-patch](https://lists.openwall.net/linux-kernel/2026/10/04/915)
+The RPL SoundWire match table in this 7.3.6 tree has no entry for a
+single rt722 on link 0. That codec and the `sof_sdw` driver are already
+supported here; this commit only adds the ACPI match so those machines
+get a driver. It should be backported.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** `ALSA: usb-audio` is the subsystem. The verb is *add*.
-  The intent is to start audio streaming on an already-recognized mixer
-  by correcting its endpoint attributes.
-- **1.2 Record:** The complete trailers are `Tested-by: Justin Bacle
-  <justin.bacle@gmail.com>`, `Signed-off-by: Justin Bacle
-  <justin.bacle@gmail.com>`, `Link: https://patch.msgid.link/20261004192
-  102.59312-1-justin.bacle@gmail.com`, and `Signed-off-by: Takashi Iwai
-  <tiwai@suse.de>`. Bacle is both author and tester. There are no
-  `Fixes`, `Reported-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-  trailers.
-- **1.3 Record:** Bacle reports that both PCMs reach `RUNNING` and their
-  pointers advance, yet neither direction carries audio. The mixer omits
-  the class-specific endpoint descriptor. Linux therefore skips the
-  sampling-frequency `SET_CUR` that Bacle observed the Windows vendor
-  driver send to endpoints `0x07` and `0x86`. On kernel 7.2.9, he played
-  a 440 Hz tone on channels 1/2 and recovered it on channels 9/10 at
-  44.1, 48, 88.2, and 96 kHz. [Original test
-  report](https://lists.openwall.net/linux-kernel/2026/10/04/915)
-- **1.4 Record:** Despite the verb *add*, this fixes loss of the
-  device’s existing playback and capture functionality. The loopback
-  result verifies audio delivery beyond the PCM status that previously
-  gave a false impression of success.
+**Step 1.1**
+Record: [ASoC: Intel / `soc-acpi-intel-rpl-match`] [add] [match-table
+entry for one rt722 SDCA codec on Raptor Lake SoundWire link 0].
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Tags present:
+- Reviewed-by: Kai Vehmanen `<kai.vehmanen@linux.intel.com>`
+- Link: `https://patch.msgid.link/20261210055136.3908364-1-yung-
+  chuan.liao@linux.intel.com`
+- Signed-off-by: Bard Liao `<yung-chuan.liao@linux.intel.com>`
+- Signed-off-by: Mark Brown `<broonie@kernel.org>`
 
-- **2.1 Record:** One hunk changes one function,
-  `snd_usb_audioformat_attributes_quirk()`, in `sound/usb/quirks.c`. It
-  adds 15 lines and removes zero. Twelve added lines are a comment.
-  [Local quirk function](/home/sasha/linux-cve/sound/usb/quirks.c:2119)
-- **2.2 Record:** Previously, the Yamaha ID passed through the switch
-  with the parsed attributes. The new case sets `fp->attributes |=
-  UAC_EP_CS_ATTR_SAMPLE_RATE` and breaks. It applies during normal
-  format initialization for both directions and preserves every other
-  attribute bit.
-- **2.3 Record:** This is a hardware descriptor workaround. With no
-  usable descriptor, the local parser returns zero. With the rate bit
-  clear, `set_sample_rate_v1()` returns success before issuing a
-  transfer. With the bit set, it sends the selected rate to
-  `fmt->endpoint`. [Descriptor fallback](/home/sasha/linux-
-  cve/sound/usb/stream.c:609) · [Rate check and
-  transfer](/home/sasha/linux-cve/sound/usb/clock.c:478)
-- **2.4 Record:** The exact-ID match and existing request implementation
-  limit regression risk. One concrete side effect is that the existing
-  routine can also try `GET_CUR` after a successful write. A failed
-  readback is nonfatal, and the driver stops trying after three read
-  errors. [Readback handling](/home/sasha/linux-
-  cve/sound/usb/clock.c:495)
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag. The
+original mail also lists `Deep.Harsora@Dell.com` (a Dell address) on Cc.
+Single-patch subject (`[PATCH]`, not `X/Y`).
 
-### Phase 3 — Git history
+**Step 1.3**
+Record: The body describes a missing machine match, not a crash.
+Platforms whose only SoundWire device is rt722 (mfg `0x025d`, part
+`0x0722`, version `0x3`) on link 0 are not in
+`snd_soc_acpi_intel_rpl_sdw_machines[]`. No stack trace, no version
+range, no stated root-cause commit.
 
-- **3.1 Record:** Blame traces Yamaha vendor-interface autodetection to
-  `aafe77cc45a5`, first present in v3.11. At that commit, a missing
-  descriptor already produced zero attributes and the rate setter
-  already skipped the request. `ceb18f511bee`, first present in v4.17,
-  moved existing attribute quirks into the present helper. These dates
-  establish the code history. The first release on which someone
-  observed this particular mixer fail is unverified.
-- **3.2 Record:** There is no `Fixes` target to follow. Neither the
-  helper move nor the later parser error-path refactoring establishes a
-  device-specific regression.
-- **3.3 Record:** The local file history includes sample-rate readback
-  quirks for PreSonus (`b732d57875d8`) and M-Audio (`b3be0e5bed8a`).
-  Those address other devices and the read side of the transaction.
-  Neither supplies a prerequisite.
-- **3.4 Record:** The path-limited author search found only this commit
-  by Justin Bacle in the upstream `sound/usb` history searched. The
-  evidence establishes his role as the hardware tester. The local
-  `MAINTAINERS` file lists Takashi Iwai and Jaroslav Kysela for sound.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **3.5 Record:** The patch references no prerequisite commit. The USB
-  match, quirk hook, attribute bit, and UAC1 request implementation all
-  exist in this checkout. The change stands alone.
+**Step 1.4**
+Record: This is not a hidden bugfix disguised as cleanup. It is an
+explicit hardware-ID addition. The failure it removes is real: those
+boards never bind `sof_sdw`.
 
-### Phase 4 — Mailing list
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` matched v1 by patch ID. Its revision search
-  identified v2, the revision linked by the commit. Iwai asked for a
-  proper description on v1. Bacle added the diagnosis and test results
-  in v2. Both revisions have the same patch ID, and Iwai accepted v2 for
-  his upstream `for-next` branch. The retrieved replies contain no
-  technical objection or stable nomination. [v1 discussion](https://lore
-  .kernel.org/all/20261004184618.56779-1-justin.bacle@gmail.com/) · [v2
-  maintainer reply](https://lore.kernel.org/all/87qzi4saoe.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
-  Kysela as recipients, with `linux-sound` and `linux-kernel` copied.
-  Iwai replied. The thread supplies no review or test endorsement from
-  Kysela.
-- **4.3 Record:** The linked submission is the firsthand bug and test
-  report. The archive search also found a 2016 proposal for this model.
-  Its author explicitly said he had descriptor output and needed
-  hardware testing. I found one confirmed tester for the present fix.
-  [2016
-  proposal](https://lore.kernel.org/all/5752D40A.6080302@gmail.com/) ·
-  [Bacle’s report](https://lists.openwall.net/linux-
-  kernel/2026/10/04/915)
-- **4.4 Record:** V1 and v2 are revisions of a single patch. The
-  revision and author searches found no companion patch or later
-  revision.
-- **4.5 Record:** I found no stable-specific nomination or objection.
-  The stable archive search returned HTTP 404 for the model, although a
-  control query found the v7.3.6 announcement. An exhaustive negative is
-  unverified and carries no weight in the decision.
+**Step 2.1**
+Record: `sound/soc/intel/common/soc-acpi-intel-rpl-match.c`, +45/−0. New
+data only: `rt722_endpoints[]`, `rt722_0_single_adr[]`,
+`rpl_rt722_only[]`, and one `snd_soc_acpi_intel_rpl_sdw_machines[]` row
+(`drv_name = "sof_sdw"`, `sof_tplg_filename = "sof-rpl-rt722-l0.tplg"`,
+`link_mask = BIT(0)`). Single-file static table. No function logic, no
+API, no Kconfig.
 
-### Phase 5 — Code semantics
+**Step 2.2**
+Record:
+- Before: an RPL machine with only that rt722 address walks the table,
+  misses every ADR check, and is not selected.
+- After: `rpl_rt722_only` matches link 0 and selects `sof_sdw` with
+  `sof-rpl-rt722-l0.tplg`.
+- The new row sits after the 4-link and 3-link rows and before `rpl_rvp`
+  / `rpl_sdca_rvp` (both link 0, different codecs). Probe path only.
 
-- **5.1 Record:** `snd_usb_audioformat_attributes_quirk()` is the only
-  modified function.
-- **5.2 Record:** Its sole direct caller is
-  `snd_usb_get_audioformat_uac12()`, immediately after endpoint-
-  attribute parsing. The local Yamaha vendor/class match selects
-  `QUIRK_AUTODETECT`. Its PCM path accepts an isochronous endpoint with
-  the expected streaming-format descriptors and enters the standard
-  audio parser. The missing *endpoint* descriptor does not prevent that
-  match. [Yamaha match](/home/sasha/linux-cve/sound/usb/quirks-
-  table.h:444) · [PCM autodetection](/home/sasha/linux-
-  cve/sound/usb/quirks.c:219) · [Direct caller](/home/sasha/linux-
-  cve/sound/usb/stream.c:848)
-- **5.3 Record:** The new case calls no function, allocates no memory,
-  and takes no lock. The downstream UAC1 rate setter calls
-  `snd_usb_ctl_msg()` with `UAC_SET_CUR`, endpoint recipient,
-  `fmt->endpoint`, and a three-byte rate. [Rate
-  setter](/home/sasha/linux-cve/sound/usb/clock.c:471)
-- **5.4 Record:** The driver initializes the rate during interface
-  setup. Userspace can also reach rate setup through
-  `SNDRV_PCM_IOCTL_PREPARE`, the USB playback or capture `.prepare`
-  callback, and endpoint preparation. The latter programs the rate when
-  the endpoint needs it. [Interface setup](/home/sasha/linux-
-  cve/sound/usb/stream.c:1252) · [PCM ioctl](/home/sasha/linux-
-  cve/sound/core/pcm_native.c:3460) · [USB PCM
-  prepare](/home/sasha/linux-cve/sound/usb/pcm.c:689) · [Endpoint rate
-  setup](/home/sasha/linux-cve/sound/usb/endpoint.c:1448)
-- **5.5 Record:** The adjacent Creative SB Audigy 2 NX and M-Audio
-  Audiophile USB cases set the identical bit for hardware that supports
-  the request despite omitting the attribute. This gives the Yamaha case
-  a direct local precedent. [Sibling cases](/home/sasha/linux-
-  cve/sound/usb/quirks.c:2130)
+**Step 2.3**
+Record: [hardware ID / board match] The ADR `0x000030025D072201` decodes
+with the in-tree masks (`include/linux/soundwire/sdw.h`) to link 0,
+version 3, mfg `0x025d`, part `0x722`. Three endpoints (0, 1, 2) match
+the existing rt722 DAI set: jack, amp, dmic. Same shape as the MTL and
+LNL `rt722_0_single_adr` entries already in this tree.
 
-### Phase 6 — Local applicability
+**Step 2.4**
+Record: Obviously correct and minimal.
+`snd_soc_acpi_sdw_link_slaves_found()` requires mfg, part, link, and
+`sdw_version` to match, so rt711/rt714/cs42l43 rows cannot select this
+entry and this entry cannot select them. Regression risk is limited to
+boards that actually enumerate this ADR. No locking, no refcount, no
+userspace ABI.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138`. The missing-descriptor fallback, Yamaha autodetection,
-  and UAC1 rate setter are present. Those three function bodies are
-  identical between the author’s tested v7.2.9 source and local `HEAD`.
-  [Local kernel version](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** `git apply --check --index --verbose` succeeded with a
-  211-line offset, including with the wider supplied context. No edit is
-  necessary. I also applied the patch to a temporary copy of the local
-  source and compiled `quirks.o` successfully.
-- **6.3 Record:** Searches by exact model, product ID, and commit
-  subject found no equivalent local fix. The similarly named `01V96`
-  entry has product ID `0x5008`. The candidate targets the `01V96i` at
-  `0x5500`. [Existing 01V96 entry](/home/sasha/linux-
-  cve/sound/usb/quirks-table.h:432)
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1**
+Record: The file was added by `5f3db54cfbc2` (2022-08-16, “add ACPI
+matching tables for Raptor Lake”). At `v7.3.6` the link-0 sentinel is
+still `rpl_rvp` (`5f3db54cfbc2` / later tplg rename). There has never
+been an rt722 row on this table. The gap is as old as the RPL table.
 
-- **7.1 Record:** ALSA USB audio is an **IMPORTANT** driver subsystem.
-  This patch affects one mixer model. [Driver
-  configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13)
-- **7.2 Record:** The last 20 local `sound/usb` commits include device
-  quirks, mixer fixes, and synchronization fixes. The subsystem is
-  actively maintained, and the particular path involved here is
-  longstanding.
+**Step 3.2**
+Record: No Fixes: tag. Nothing to follow. The missing row was never
+introduced by a later buggy commit; the configuration was simply never
+listed.
 
-### Phase 8 — Impact and risk
+**Step 3.3**
+Record: Recent history of this file is older match additions
+(`rt711-l0-rt1316-l12`, cs42l43, “add missing empty item”). Upstream
+`003443a318c7` is one standalone patch. The local range-diff against
+that commit changes only the commit message. It applies as +45 on
+`v7.3.6`.
 
-- **8.1 Record:** The affected population is users of Yamaha `0499:5500`
-  with `CONFIG_SND_USB_AUDIO` built in or loaded as a module. The
-  workspace’s current `.config` disables that driver. The source-tree
-  verdict covers supported configurations that enable it.
-- **8.2 Record:** Ordinary playback or capture on the mixer reaches the
-  affected setup. A user with permission to open the PCM device can
-  encounter it. The failure requires neither a race nor an exceptional
-  error path.
-- **8.3 Record:** **HIGH functional severity for this device.** Its USB
-  audio input and output are both silent, even though the application
-  sees a running stream. The author’s loopback exercises both directions
-  in one test. [Hardware report](https://lists.openwall.net/linux-
-  kernel/2026/10/04/915)
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The fix restores the mixer’s USB audio function through a
-  single exact-ID match. The principal verification limit is that no
-  `0499:5500` device was attached here for a v7.3.6 loopback.
+**Step 3.4**
+Record: Bard Liao is a regular Intel SoundWire/ASoC author (also
+reviewed the 2023 MTL rt722 match). Kai Vehmanen reviewed this patch.
+Mark Brown applied it. No sibling RPL rt722 patches sit next to it.
 
-### Phase 9 — Decision
+**Step 3.5**
+Record: No prerequisite commit. `v7.3.6` already has
+`SND_SOC_RT722_SDCA_SDW`, `rt722-sdca.c`, and `soc_sdw_utils.c` entry
+`part_id = 0x722`, `version_id = 3`, `dai_num = 3`. `pci-tgl.c` already
+points `rpl_desc` and `rpls_desc` at
+`snd_soc_acpi_intel_rpl_sdw_machines`. Standalone.
 
-**9.1 Record:** The evidence for backporting is the two-direction
-failure, four-rate hardware test, verified local call path, identical
-rate-setting code, clean application, and successful object build. The
-outstanding limits are the lack of local hardware testing, an exact
-first affected release, and exhaustive stable-list history. None
-identifies a missing dependency or a conflicting local fix.
+## Phase 4: Mailing list
 
-**9.2 Record:**
+**Step 4.1**
+Record: `b4 dig` found one revision, v1, applied as `003443a318c7`.
+Thread: https://patch.msgid.link/20261210055136.3908364-1-yung-
+chuan.liao@linux.intel.com. Mark Brown applied it to `broonie/sound.git
+for-7.4`. No NAK, no requested changes, no stable nomination in the
+thread.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The bit enables the request
-observed in the vendor trace. The author verified four rates by
-loopback. |
-| Fixes a real user bug | PASS | PCM playback and capture run silently
-on the affected mixer. |
-| Important issue | PASS | Users lose both USB audio directions. |
-| Small and contained | PASS | One device ID, one function, 15 additions
-including 12 comment lines. |
-| No new feature or API | PASS | Uses the existing format attribute and
-control request. |
-| Applies to the local tree | PASS | Clean apply against the index and
-successful compilation of the patched object. |
+**Step 4.2**
+Record: To: Mark Brown, Takashi Iwai. Cc: `linux-sound`, Bard Liao,
+Peter Ujfalusi, Deep Harsora (Dell). Maintainer path is the normal ASoC
+one. The Dell Cc is the only product hint in the thread.
 
-**9.3 Record:** The documented **hardware quirk** category applies.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9)
+**Step 4.3**
+Record: No bugzilla, syzbot, or Reported-by. The report is the patch
+itself: this link-0 rt722 configuration has no machine row.
 
-**9.4 Record:** The technical evidence supports taking the commit as
-written for v7.3.6.
+**Step 4.4**
+Record: Not a series. `b4 dig -a` shows only v1. No companion patch is
+required for the match table.
 
-### Verification
+**Step 4.5**
+Record: The saved thread has no stable discussion. A lore stable search
+returned HTTP 403, so a separate stable-list thread was not read.
 
-| Phase | Checks performed and results |
-|---|---|
-| 1 | Matched the subject in path-limited upstream history. Read the
-full commit, author, trailers, and original v2 test report. |
-| 2 | Inspected the upstream hunk, `--numstat`, `--check`, the local
-switch, descriptor fallback, `SET_CUR`, and `GET_CUR` handling.
-Confirmed one file, +15/−0, and exact-ID scope. |
-| 3 | Ran line-limited blame on the hook, parser, rate gate, and Yamaha
-match. Read the historical code and checked release boundaries with
-`merge-base --is-ancestor`. Searched file history, author, subject, and
-helper name with path limits. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read both
-submissions and replies and compared patch IDs. Direct lore web requests
-failed, and a separate v2 mailbox fetch returned 503. The `b4` results
-and a mailing-list mirror supplied the messages. Archive queries
-recovered the 2016 email. Its linked patch text and exhaustive stable-
-list coverage remain unverified. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace USB probe, format parsing, the sole quirk caller, PCM ioctl
-dispatch, endpoint preparation, and sibling device cases. |
-| 6 | Checked `HEAD`, Makefile version, ancestry, exact device ID, and
-local history. Compared three function bodies with the tested source.
-Ran both clean-apply checks and built the patched x86-64 object in a
-temporary directory. |
-| 7 | Checked `MAINTAINERS`, USB audio Kconfig and Makefile entries, and
-20 local subsystem commits. |
-| 8 | Checked the local `.config` and attached USB IDs. No matching
-mixer was attached. The hardware test and USB capture are author-
-reported. The local build verified compilation only. |
-| 9 | Compared the verified scope, impact, tests, and applicability with
-this checkout’s `Documentation/process/stable-kernel-rules.rst`. |
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: No function bodies change. Data added to
+`snd_soc_acpi_intel_rpl_sdw_machines[]`.
+
+**Step 5.2**
+Record: That array is `alt_machines` for Raptor Lake and Raptor Lake-S
+in `sound/soc/sof/intel/pci-tgl.c`. `hda_machine_select()` calls
+`hda_sdw_machine_select()` when I2S did not match, no external HDA codec
+is present, and ALH/SoundWire is enabled. Probe path, every boot on that
+hardware.
+
+**Step 5.3**
+Record: On a hit, SOF binds `sof_sdw` and requests `sof-rpl-
+rt722-l0.tplg`. Codec DAIs come from the existing rt722 row in
+`soc_sdw_utils.c` (`rt722-sdca-aif1/2/3`).
+
+**Step 5.4**
+Record: Reachable from normal RPL probe, not from an unprivileged
+syscall. RPL/RPL-S chip info is `SOF_INTEL_CAVS_2_5` (`tgl_chip_info` /
+`adls_chip_info`). `hda_sdw_machine_select()` returns NULL for anything
+older than `SOF_INTEL_ACE_2_0` when no static row matches, so the Lunar
+Lake-and-later function-topology fallback does not cover RPL. The log
+path is “No SoundWire machine driver found” and then “No matching ASoC
+machine driver found”.
+
+**Step 5.5**
+Record: The same three-endpoint, single-codec rt722 row already exists
+for MTL (`ed99878462cc`, 2023) and LNL (`7fa43af5b4cc`, 2024), both
+present in `v7.3.6`. ARL and PTL have different rt722-plus-amp rows,
+also already in this tree.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile `7.3.6`
+(`Baby Opossum Posse`). `v7.3.6` has the RPL file and no `rt722` string
+in it. Upstream `003443a318c7` is in `v7.4` (2026-12-20) and not in
+`v7.3` through `v7.3.10`. The table this commit edits is the one in this
+tree.
+
+**Step 6.2**
+Record: Clean apply. `git diff v7.3.6` for this change is the same +45
+lines. Surrounding `rpl_rvp` context matches the hunk. No backport edit
+required.
+
+**Step 6.3**
+Record: No other RPL rt722 match in `v7.3.6` or in `v7.3.10`. Nothing
+else in this tree implements the same ID.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: [ASoC Intel SOF / ACPI machine match] [IMPORTANT]. It affects
+Raptor Lake machines with this codec, not every user.
+
+**Step 7.2**
+Record: The RPL match file has been stable for years (origin 2022, last
+pre-existing touch 2024). rt722 support on newer Intel platforms has
+been in-tree since 2023. This is a missing ID on a mature table, not a
+new subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Platform- and codec-specific. Raptor Lake / Raptor Lake-S,
+SoundWire link 0, single rt722 SDCA version 3, no I2S codec and no
+external HDA codec. Dell was on the submission Cc list.
+
+**Step 8.2**
+Record: Every boot of that hardware. Not a race. Not triggerable by an
+unprivileged user as an attack; the machine simply never binds.
+
+**Step 8.3**
+Record: [no SoundWire audio; probe does not find a machine driver] [HIGH
+for those machines, not a panic or corruption]. `CAVS_2.5` cannot use
+the ACE 2.0+ default machine, so there is no in-kernel substitute.
+
+**Step 8.4**
+Record: Benefit is high for those boards (audio binds through the driver
+that already knows rt722). Risk is very low: 45 lines of const data,
+unique ADR, placed after more-specific multi-link rows. The topology
+name is firmware, same as every other row in this table.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: existing codec driver and `sof_sdw` profile; RPL has no generic
+fallback; unique address; same pattern as MTL/LNL already shipped in
+7.3.6; reviewed and applied by the ASoC maintainer; present in mainline
+v7.4; applies cleanly; Dell Cc.
+
+Against: not a crash, leak, or CVE. It adds support rather than
+repairing a logic error. No user bug report beyond the patch. The
+firmware file `sof-rpl-rt722-l0.tplg` is not in this kernel tree.
+
+Unresolved: whether that topology filename is already in the firmware
+package distros ship (not verifiable here). That does not change the
+kernel match; every neighboring row has the same split.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Static copy of the in-tree
+   MTL/LNL rt722 row; ADR fields decode to the stated
+   link/version/mfg/part; maintainer applied it with no review changes.
+2. Fixes a real bug that affects users? PASS. Those RPL boards do not
+   bind `sof_sdw`, so the rt722 codec never comes up.
+3. Important issue? PASS as device-ID / board enablement. Severity is
+   lost audio on that hardware, not a crash or corruption.
+4. Small and contained? PASS. +45 in one file, under the 100-line stable
+   limit.
+5. No new features or APIs? PASS. No new driver, syscall, parameter, or
+   structure. New ID row only.
+6. Applies to this tree? PASS. Identical +45 against `v7.3.6`;
+   dependencies are already in `v7.3.6`.
+
+**Step 9.3**
+Record: Device-ID / ACPI machine-match addition for a driver that
+already exists (`sof_sdw` + rt722 SDCA). Same class as the other Intel
+SoundWire match rows stable kernels already carry.
+
+**Step 9.4**
+This 7.3.6 tree already probes RPL SoundWire through
+`snd_soc_acpi_intel_rpl_sdw_machines` and already drives rt722 version 3
+on other platforms. Without this row, a link-0-only rt722 board stops in
+`hda_sdw_machine_select()` because RPL is `SOF_INTEL_CAVS_2_5`. The
+patch is the ID that table is missing. It does not alter any other
+match.
+
+Verification:
+- [Phase 1] Parsed subject and tags from `003443a318c7` / local
+  `342a6c4176a01`. Reviewed-by Kai Vehmanen; Link msgid
+  `20261210055136.3908364-1`; no Fixes, Reported-by, or Cc: stable.
+- [Phase 1] `b4` mbox shows Cc `Deep.Harsora@Dell.com`.
+- [Phase 2] `git show --numstat 003443a318c7`: 45 insertions, 0
+  deletions, one file. ADR `0x000030025D072201` matches `SDW_*` masks:
+  link 0, version 3, mfg `0x025d`, part `0x722`.
+- [Phase 3] File added in `5f3db54cfbc2` (2022-08-16). `git blame
+  v7.3.6` shows the insertion point still the 2022 `rpl_rvp` row. No
+  Fixes target.
+- [Phase 3] `v7.3.6` already has `part_id = 0x722` / `version_id = 3` in
+  `sound/soc/sdw_utils/soc_sdw_utils.c`, `SND_SOC_RT722_SDCA_SDW` in
+  Kconfig, and `alt_machines = snd_soc_acpi_intel_rpl_sdw_machines` in
+  `pci-tgl.c`.
+- [Phase 3] Range-diff of upstream vs the prepared commit: code hunks
+  identical.
+- [Phase 4] `b4 dig -c 003443a318c7`: single v1, lore msgid above. `b4
+  dig -a`: no later revision. `b4 dig -w`: Brown, Iwai, linux-sound,
+  Ujfalusi, Dell. Mark’s apply reply targets `for-7.4`. No NAK.
+- [Phase 4] Lore stable search: HTTP 403, not read.
+- [Phase 5] Callers: `hda_machine_select()` → `hda_sdw_machine_select()`
+  in `sound/soc/sof/intel/hda.c`. RPL `hw_ip_version` is
+  `SOF_INTEL_CAVS_2_5` (`sound/soc/sof/intel/tgl.c`, `shim.h`). Fallback
+  at `hda.c` returns NULL when `hw_ip_version < SOF_INTEL_ACE_2_0`.
+- [Phase 5] MTL rt722 match `ed99878462cc` (2023-11-27) and LNL
+  `7fa43af5b4cc` (2024-02-08) are the same three-endpoint pattern.
+- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`. `git grep rt722 v7.3.6 --
+  sound/soc/intel/common/soc-acpi-intel-rpl-match.c`: no match. Same for
+  `v7.3.10`. `git merge-base --is-ancestor 003443a318c7 v7.4`: ancestor.
+  Not an ancestor of `v7.4-rc1` or of `v7.3.6`.
+- [Phase 6] `git diff --stat v7.3.6 <commit> -- soc-acpi-intel-rpl-
+  match.c`: +45, context matches.
+- [Phase 8] Failure mode verified in `hda.c`: unmatched RPL SoundWire
+  logs “No SoundWire machine driver found” and does not build the
+  default machine.
+- UNVERIFIED: Whether `sof-rpl-rt722-l0.tplg` is already published in
+  the SOF firmware repo. Not present in this kernel tree; not used as a
+  reason to reject the match.
 
 **YES**
 
- sound/usb/quirks.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../intel/common/soc-acpi-intel-rpl-match.c   | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index b9e441778c1ef..a69a7904a8c96 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2255,6 +2255,21 @@ void snd_usb_audioformat_attributes_quirk(struct snd_usb_audio *chip,
- 					  int stream)
- {
- 	switch (chip->usb_id) {
-+	case USB_ID(0x0499, 0x5500): /* Yamaha 01V96i */
-+		/*
-+		 * The 01V96i declares its audio streaming interfaces as
-+		 * vendor-specific (class 0xff) and provides no class-specific
-+		 * endpoint descriptor.  parse_uac_endpoint_attributes() therefore
-+		 * returns no attributes, and the driver never issues the SET_CUR
-+		 * sampling-frequency request the hardware needs to engage its USB
-+		 * stream: playback and capture PCMs report RUNNING, but the desk
-+		 * passes no audio.
-+		 *
-+		 * Force the attribute on so the stream is initialised the same way
-+		 * the Windows driver does it.
-+		 */
-+		fp->attributes |= UAC_EP_CS_ATTR_SAMPLE_RATE;
-+		break;
- 	case USB_ID(0x0a92, 0x0053): /* AudioTrak Optoplay */
- 		/* Optoplay sets the sample rate attribute although
- 		 * it seems not supporting it in fact.
+diff --git a/sound/soc/intel/common/soc-acpi-intel-rpl-match.c b/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
+index b83ac2e6337cf..e798e88da8f3c 100644
+--- a/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-rpl-match.c
+@@ -57,6 +57,27 @@ static const struct snd_soc_acpi_endpoint cs42l43_endpoints[] = {
+ 	},
+ };
+ 
++static const struct snd_soc_acpi_endpoint rt722_endpoints[] = {
++	{
++		.num = 0,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	{
++		.num = 1,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	{
++		.num = 2,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++};
++
+ static const struct snd_soc_acpi_adr_device cs42l43_0_adr[] = {
+ 	{
+ 		.adr = 0x00003001FA424301ull,
+@@ -192,6 +213,15 @@ static const struct snd_soc_acpi_adr_device rt714_3_adr[] = {
+ 	}
+ };
+ 
++static const struct snd_soc_acpi_adr_device rt722_0_single_adr[] = {
++	{
++		.adr = 0x000030025D072201ull,
++		.num_endpoints = ARRAY_SIZE(rt722_endpoints),
++		.endpoints = rt722_endpoints,
++		.name_prefix = "rt722"
++	}
++};
++
+ static const struct snd_soc_acpi_link_adr rpl_cs42l43_l0[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -373,6 +403,15 @@ static const struct snd_soc_acpi_link_adr rpl_sdw_rt1316_link12_rt714_link0[] =
+ 	{}
+ };
+ 
++static const struct snd_soc_acpi_link_adr rpl_rt722_only[] = {
++	{
++		.mask = BIT(0),
++		.num_adr = ARRAY_SIZE(rt722_0_single_adr),
++		.adr_d = rt722_0_single_adr,
++	},
++	{}
++};
++
+ static const struct snd_soc_acpi_link_adr rpl_sdca_rvp[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -545,6 +584,12 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_rpl_sdw_machines[] = {
+ 		.drv_name = "sof_sdw",
+ 		.sof_tplg_filename = "sof-rpl-rt711-l2-rt1316-l01.tplg",
+ 	},
++	{
++		.link_mask = BIT(0),
++		.links = rpl_rt722_only,
++		.drv_name = "sof_sdw",
++		.sof_tplg_filename = "sof-rpl-rt722-l0.tplg",
++	},
+ 	{
+ 		.link_mask = 0x1, /* link0 required */
+ 		.links = rpl_rvp,
 -- 
 2.53.0
 
