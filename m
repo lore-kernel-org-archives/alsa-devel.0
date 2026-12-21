@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1376116891
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:33:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B5D6118489
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=knTYtPtT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFtYMToC
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=CxSBhJL0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOva8N5J
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id E00B96030D;
-	Mon, 21 Dec 2026 18:33:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz E00B96030D
+	by alsa0.perex.cz (Postfix) with ESMTPS id 73F6A602DD;
+	Mon, 21 Dec 2026 18:33:47 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 73F6A602DD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874418;
-	bh=oqDRamV5rWWUGVJ7gauge2mMrfNiIajlb+Wa2KFRrco=;
+	s=default; t=1797874437;
+	bh=yMA55MYn9Q24iXkqBrKLzVPAkpGe7sXhMqMQ4ek3sM0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=knTYtPtT2qAf3tuhrm5/LQ05mXRe3cmY5haAzGnwb4m3ns3v8MZXWQLXdjrMln2Xg
-	 XhtKwX6XC/Cvg8/XnGJZ4KfNaugfnqpRcejr1R5WeYr7rkzbTrqrS7iYTr2gDUtoVx
-	 jfdjh82KJB/tQVROzFyYhj7S27EQjNk0IM6N1uYI=
+	b=CxSBhJL0MoeLE15CujQRiMXUJsOpt0nTyEqz/8Q9YN8PW87nYbgBH7ihAVhRZyqXI
+	 xdQR+dA5TRv7IM5Q7jTjhP40ydIJzSgrAr05FqGgW83vsOUU5V7FPwLLzckEM5HePB
+	 YzdGztXl1fzBqlKvWC4GQ2gn9D1OCgq+1O8kc2ZM=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 28F7DF80878; Mon, 21 Dec 2026 18:28:00 +0100 (CET)
+	id A9C64F89821; Mon, 21 Dec 2026 18:28:06 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 76B47F897EF;
-	Mon, 21 Dec 2026 18:28:00 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 31AA7F89823;
+	Mon, 21 Dec 2026 18:28:06 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 3B5E1F806B9; Mon, 21 Dec 2026 18:27:56 +0100 (CET)
+	id 61644F89804; Mon, 21 Dec 2026 18:28:01 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,67 +39,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874074;
-	b=lCfqUbXgrc3rX+px2PHJLX6t6+T2PRBSt8Hw6xrVCmc5nudL7Yel7HPcNWDM2LkzMfX0
-	 IH4ABwX9NgR25jr8/brmnyyMy1D83YizDVPUqffzOqTiqtRJyCEES7S1ISh5f6hg3pkXP
-	 EbtjB2aoXm/vDFBQXJYCxm3shyknSylZ9GK8pU1m5JuyrXP/uRTM5x4ux1HdpRdwWtdKs
-	 o+JIAHvZC3D85NkELLh/HH0RInpw7Hr4Yy7nCPIqHmEY0bigtcaNGak9igsHXQbfPAJez
-	 GndkGT+TX7KefxazGA5oJFY48i/ZZaMRjDTVz4WkSSq3o5kWo1AE5oEnlFZwWVJbHog==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874078;
+	b=CtOccQURQp0aYhWhhZjMi4lbnfazNZ3BQpefwA7DSfn1SrrDF0gtgwPSGfpeL1a/mhtL
+	 vGY7972wXMPojmdkS0PwRPlrOj8ruRnlRvOKp5WOQF558tT0rYXw7PvsexpncSRoHkxEj
+	 8bdRAY632nnikaa7fo5UeHhBLcXMH7WXQ7GbMO7zgS945psSQDypO0nqVXgM2vbPn/NdN
+	 xXPKCCzIBc0bOHi5fnz8Fyoeu/qmI8M006MgZcqbSSfcUwhNQwftf4qnMO/c02BrInqhX
+	 vX1U7AOdv+zRMvHyCCXwWp1CuKoOlMAbhQfIw8ar3ft3zhTw4JfRqWWtk/sZUk6sUIA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874074;
+	c=relaxed/simple; t=1797874078;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=oqDRamV5rWWUGVJ7gauge2mMrfNiIajlb+Wa2KFRrco=;
-	b=fr+4eKFU5og3UBX1zOK4l8NMZMPfcHEm/kwO0nF7nUr15zi5Sb5hXQsXxwq42xvzGmI2
-	 s4snpMZqxGNUdJ6FQY+Xh41lyDsoFDuEFACAIsPnjhDySdJwulbZOmvGgVleHfvlpOB/z
-	 LZBZhI0odPOkf3hlQasPXZI6wh6LRPZrWc3s5twAkX2jx8MKNiURbeDrHqq8MFiLaPVrv
-	 wan2V2PlB+XgPWkJj1Zvwg3BXSnFRGGwDzRmd3fj3hDdbKiU1SZ0eCsyBP74/zvLih4h0
-	 BR7dSqoYpYKN1gqq5NACa4mfkRqMrnkMKMIg/RrWyeGOLVRll3dAf7V5lL+4GJAEfiA==
+	bh=yMA55MYn9Q24iXkqBrKLzVPAkpGe7sXhMqMQ4ek3sM0=;
+	b=M2mRUUfD1qeXdxj3FpAHhbtg2qOWHTtkwNaFJg8LREephE27rJSZEiM12JSZU/qeIcD+
+	 7n4sIGbLcZ+tVtVv35v13a+1JCi2Vofo4F6UHU3rNP7Uay9g+v67FJ8jW6607dVecN7GB
+	 agmDvbtm5aydqV2fR7U1/m2MufF1wtj3ST1uPbRgkTcnF181d9s9jN5j+gwz6GF5yWv/6
+	 ROazY+po9LiMARWXtPbwO8W6uXetmhQD1Y8om4eUBS4TcK8W5IS+A2d6SdVV0TSSxyFaM
+	 ujD9S8ht1YJraZTwMQOGHyVUInn4kotusmjw9aDglAM6wbxeIc4plF5zmxQ0I/FpFMA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=LFtYMToC;
+ header.s=k20260515 header.b=VOva8N5J;
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 8C7EFF8071D
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:27:53 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8C7EFF8071D
+	by alsa1.perex.cz (Postfix) with ESMTPS id A24B1F806B3
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:27:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A24B1F806B3
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=LFtYMToC
+ header.s=k20260515 header.b=VOva8N5J
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9543162425;
-	Mon, 21 Dec 2026 17:27:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22A391F000DA;
-	Mon, 21 Dec 2026 17:27:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AFC146242A;
+	Mon, 21 Dec 2026 17:27:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5761E1F000DA;
+	Mon, 21 Dec 2026 17:27:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874072;
-	bh=GdvqOLtqp+DQ4e+uXVMbjfziSCWyM8LKOpWX5E3LM3w=;
+	s=k20260515; t=1797874076;
+	bh=u+TiyTX2X6CZInCJry1DuUY6z8v2Xl8z7aH+6f0ZWio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LFtYMToCL0v66wM5qfW5/huHXmo6KhhE4wPZ+EKZ4igGXaDUJy97Q21t6WwanF9W6
-	 x3/17A1M8BohlyS0gFE4uyiQpuEJrS14aCqtqIYN5NOmmUH4YNezmbKw5gx4TIq4Wi
-	 11UX1YqBZVDnHIkIOIJo2qxSJ8OAjcLwL4r/9IvfElB06K7yCaORK5e8QRo8OJ1zPg
-	 IzpeOug10rfA88xNKH6Pu3SIAVQXN4Y275bImBb9N5yWBa7qDYG2dh5+mhiXIdSZKN
-	 wxcw+Cv+KPzYyxysFW75z00hijqLsnePbD07eiXKjrfBFx1cLo4UbpDOGQ6CtT00eP
-	 vYGNNe5m9DVXA==
+	b=VOva8N5JAYWMo9A73Xt7Ns5iMRQRnYbUE65Xdh2bgmbLnlRy1wjWi0XAiwXEDL5cB
+	 MkIH3pQL/TCzZCxIABbfRluO8bs78E4zQCaulez21QiJOeuFlnKiSEDblVDmyG9NP2
+	 m9zI1Iexc70/W+zwY8veHRGuD1b5HI+ZZfmiqJkQSHJRduRqRzGSKQYH7qlTQ2tpcG
+	 U+oc9QXi/3RHOVld8PvDb36q6sYvxe/6aZLkiR8ULvRC9G3W12DhWBzuhuUn5HOpCa
+	 M1p8RjmElNdC17n8/tX6PwZ1KB5ORFID7AqXweGN/jMJbCcQizYZnE792jl2isLqbE
+	 cgf7xXX+ZNBow==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jack Yu <jack.yu@realtek.com>,
+Cc: Andrey Starostin <ndrstrstn@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
 	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: rt712-sdca: extend settling time in PLL2
- clock patch
-Date: Mon, 21 Dec 2026 11:56:19 -0500
-Message-ID: <20261221171316.1184659-464-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI entry for Acer Extensa
+ 215-23
+Date: Mon, 21 Dec 2026 11:56:21 -0500
+Message-ID: <20261221171316.1184659-466-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: LXQKYHACHOMBIEHXBH34JXK6DGLKNCKR
-X-Message-ID-Hash: LXQKYHACHOMBIEHXBH34JXK6DGLKNCKR
+Message-ID-Hash: OQ74BCAPVFFDXX23JKSMWYS75Z2BB3BR
+X-Message-ID-Hash: OQ74BCAPVFFDXX23JKSMWYS75Z2BB3BR
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/LXQKYHACHOMBIEHXBH34JXK6DGLKNCKR/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/OQ74BCAPVFFDXX23JKSMWYS75Z2BB3BR/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,386 +130,331 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Jack Yu <jack.yu@realtek.com>
+From: Andrey Starostin <ndrstrstn@gmail.com>
 
-[ Upstream commit 3dc8e38d1bf0989a671f936fe9f4c5ab78df41ce ]
+[ Upstream commit 846c8076334f9b3da56a0c2e1e5e48f69a5976b6 ]
 
-The 1 ms waits in rt712_sdca_clk_patch() are not long enough for the
-root clock and PLL2 to settle on some platforms, so the DC calibration
-can still time out. Extend the settling time for it.
+The Acer Extensa 215-23 has an internal digital microphone connected to
+the AMD ACP6x audio coprocessor, but its BIOS does not expose the DMIC
+through ACPI (_WOV / AcpDmicConnected). acp6x_probe() therefore falls
+back to the DMI quirk table, finds no match and returns -ENODEV, so no
+DMIC sound card is created and the internal microphone is unusable.
 
-Signed-off-by: Jack Yu <jack.yu@realtek.com>
-Link: https://patch.msgid.link/20261208072555.3733015-1-jack.yu@realtek.com
+Add a DMI entry for this model.
+
+Assisted-by: LLM
+Signed-off-by: Andrey Starostin <ndrstrstn@gmail.com>
+Link: https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 1 ms PLL2 waits in `rt712_sdca_clk_patch()` are already in this
-7.3.6 tree, and they still leave DC calibration able to time out on
-24.576 MHz platforms. Extending those waits is a small hardware timing
-fix and should be backported here.
+The Acer Extensa 215-23 quirk belongs in this tree. The Yellow Carp DMIC
+driver is already here, the internal microphone stays dead without a DMI
+match, and the change is a seven-line table entry that the reporter
+tested on 7.3.6.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [ASoC: rt712-sdca] [extend] [lengthen PLL2 / root-clock settling
-delays in `rt712_sdca_clk_patch()`]. The verb is “extend”; the body
-describes a timeout that the existing waits fail to prevent.
+**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the Acer
+Extensa 215-23 internal DMIC is created].
 
-**Step 1.2**
-Record:
-- Author Signed-off-by: Jack Yu `<jack.yu@realtek.com>`
-- Link: `https://patch.msgid.link/20261208072555.3733015-1-
-  jack.yu@realtek.com`
-- Signed-off-by: Mark Brown `<broonie@kernel.org>` (ASoC maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-  stable tag. That absence is expected for this review and is not
-  treated as a reason to reject the change.
-- Upstream object `3dc8e38d1bf0989a671f936fe9f4c5ab78df41ce` matches
-  this diff (stable patch-id
-  `ff2fa49883b7f5223725337c8ff20ae791db8185`).
+**Step 1.2:** Tags on the upstream commit
+`846c8076334f9b3da56a0c2e1e5e48f69a5976b6`:
+- Author: Andrey Starostin `<ndrstrstn@gmail.com>`
+- Committer: Mark Brown `<broonie@kernel.org>` (ASoC maintainer)
+- `Assisted-by: LLM`
+- `Signed-off-by: Andrey Starostin`
+- `Link:
+  https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com`
+- `Signed-off-by: Mark Brown`
+- No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no `Tested-by`
+  trailer. The absence of `Fixes:` and `Cc: stable` is expected for a
+  commit in this review. The hardware test is in the mail, below the
+  `---` line.
 
-**Step 1.3**
-Record: On some platforms the 1 ms delays are too short for the root
-clock and PLL2 to settle, so headphone/Class-D DC calibration still
-times out. The author lengthens the existing sleeps and inserts one more
-wait after the PLL2 divider writes. No stack trace, no named kernel
-version, no reproduction steps beyond that failure mode.
+**Step 1.3:** Record: The laptop’s digital mic is wired to the AMD ACP6x
+coprocessor. The BIOS does not publish it through ACPI (`_WOV` /
+`AcpDmicConnected`). `acp6x_probe()` consults `yc_acp_quirk_table`,
+misses, and returns `-ENODEV`, so no `acp6x` card is registered and the
+internal microphone is unusable. The fix adds one DMI row. No version
+range is named in the message body. The root cause is a missing quirk,
+not a logic error in the probe.
 
-**Step 1.4**
-Record: This is a direct bug fix, not a disguised cleanup. It is a
-hardware settling-time workaround for a calibration timeout the previous
-PLL2 sequence did not fully close.
+**Step 1.4:** Record: This is a hardware quirk, not a disguised cleanup.
+The subject and body describe a real device that does not work.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: `sound/soc/codecs/rt712-sdca.c`, +5/−4, one function
-(`rt712_sdca_clk_patch`). Single-file surgical change.
-`rt712_sdca_clk_patch2()` is left at 1 ms.
+**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/0. One new
+element in `yc_acp_quirk_table`. Single-file, surgical.
 
-**Step 2.2**
-Record:
-- After writing root clock `0x03`: `usleep_range(1000, 1100)` becomes
-  `usleep_range(20000, 21000)`.
-- After writing root clock `0x02`: same, 1 ms becomes 20 ms.
-- After programming `RT712_PLL2_CONF1` to `0x0001`, a new
-  `usleep_range(10000, 11000)` runs before the root clock is written
-  back to `0x03`.
-- The wait after that write, and the wait after the PLL2 enable writes,
-  grow from 1 ms to 10 ms.
-Register values and order are unchanged. The path is codec init and the
-DC-calibration retry, both already sleepable (`usleep_range` is already
-used).
+**Step 2.2:** Record: Before, an Acer system whose `product_name` is
+`Extensa 215-23` does not match the table. After, that vendor/product
+pair sets `driver_data` to `&acp6x_card`, the same card pointer every
+other row uses. The path affected is `acp6x_probe()`’s DMI fallback
+during platform probe.
 
-**Step 2.3**
-Record: Hardware timing workaround. The 24.576 MHz PLL2 reconfiguration
-sequence runs before the analog clocks are stable, so
-`RT712_DAC_DC_CALI_TRIGGER` can stay set until
-`rt712_sdca_calibration()` logs `calibration time-out!` and returns
-`-ETIMEDOUT`. Callers log `calibration failed!` and continue, so the
-jack and Class-D paths come up without a finished DC calibration.
+**Step 2.3:** Record: [Hardware workaround / DMI quirk].
+`DMI_MATCH(DMI_SYS_VENDOR, "Acer")` plus `DMI_MATCH(DMI_PRODUCT_NAME,
+"Extensa 215-23")`. `DMI_MATCH` stores a substring
+(`include/linux/device-id/dmi.h`); `dmi_matches()` uses `strstr()`
+(`drivers/firmware/dmi_scan.c`). That is the same matching the rest of
+this table already uses.
 
-**Step 2.4**
-Record: The change is obvious and minimal. Extra time is about 66 ms (4
-ms total before, about 70 ms after) and only when this sequence runs. It
-cannot invert the register program. Regression risk is a slightly longer
-SoundWire attach/init on 24.576 MHz parts. `linux/delay.h` is already
-included. No new API, no lock, no change to userspace ABI.
+**Step 2.4:** Record: Obviously correct and minimal. It does not change
+locking, APIs, or the probe’s control flow. A hit only assigns the
+existing card and lets registration proceed. Mismatch risk is limited to
+Acer boards whose product string contains `Extensa 215-23`. The reporter
+published the machine’s DMI strings (`sys_vendor: Acer`, `product_name:
+Extensa 215-23`, `board_vendor: MDC`, `board_name: HerbagEX_MDU`) and
+confirmed capture works.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: `git blame -L 76,100 v7.3.6 -- sound/soc/codecs/rt712-sdca.c`
-attributes every line of `rt712_sdca_clk_patch()`, including the 1 ms
-waits, to `d56fe35c1bce1` (Jack Yu, 2026-09-09), subject “ASoC:
-rt712-sdca: reconfigure PLL2 to fix calibration time-out”. That commit
-is an ancestor of `v7.3.6` (`git merge-base --is-ancestor` exit 0). `git
-describe --contains` names `next-20260914~181^2~2`, so it landed in
-linux-next in September 2026 and is in 7.3.
+**Step 3.1:** Record: The driver and quirk table were introduced by
+`fa991481b8b22` (`ASoC: amd: add YC machine driver using dmic`,
+2021-10-18), named `tags/5.16-rc-ksmbd-fixes~49^2~2^2^2~43^2~1`. `git
+blame` shows the surrounding Acer/Lecoo rows come from later quirk
+additions. The Extensa lines in this checkout are from the candidate
+commit `0b5e4dbe853d8`. They are absent from its parent `c3b949eeb28a`
+and from tag `v7.3.6`.
 
-**Step 3.2**
-Record: No Fixes: tag. The insufficient waits come from `d56fe35c1bce1`,
-which is in this tree. Its message says the PLL2 sequence was added to
-fix calibration timeout and to support a 24.576 MHz MCLK. This commit is
-the follow-up because those 1 ms waits are still too short.
+**Step 3.2:** Record: No `Fixes:` tag. Nothing to follow. The behavior
+being corrected is the original “no DMI match means `-ENODEV`” probe,
+which is still the behavior in `v7.3.6`.
 
-**Step 3.3**
-Record: Recent history of this file includes the PLL2 sequence, a
-duplicate-reset fix, JD2 pull-up, and (only after `v7.3.6`)
-`d43a041c25fc5` “ASoC: rt712: add GPIOs for LED control”. That GPIO
-commit inserts code after `rt712_sdca_clk_patch2()` and does not change
-`rt712_sdca_clk_patch()`. It is not a prerequisite. This patch is a
-single v1, not “patch X/Y”. No later commit in `40043e70aa27a..HEAD`
-touches this file.
+**Step 3.3:** Record: `git log --oneline -30 --
+sound/soc/amd/yc/acp6x-mach.c` is a long series of one-model DMI
+additions, plus `c1418abd81f5a` (`Fall back to DMI quirk table when _WOV
+returns 0`). This patch is a single standalone commit, not “patch X/Y”.
+The author’s 7.3.6 test shows this laptop already reaches the DMI table
+when the ACPI method read fails, which `v7.3.6` already does (`goto
+check_dmi_entry` on `ACPI_FAILURE`). The `_WOV == 0` fallback is not
+required for this machine.
 
-**Step 3.4**
-Record: Jack Yu is the Realtek author of both the PLL2 sequence and this
-delay fix. Other recent commits of his on this file are codec bug fixes
-(`d56fe35c1bce1`, `dfb8bc1d286fd`). Mark Brown applied the patch.
+**Step 3.4:** Record: Andrey Starostin has this one commit under
+`sound/soc/amd/yc/`. He is a user of the hardware. Mark Brown committed
+it. AMD ASoC maintainer Vijendar Mukunda was the addressee.
 
-**Step 3.5**
-Record: No referenced prerequisite commit. `usleep_range`, the PLL2
-registers, `RT712_CLK_FREQ_24_576MHZ` (value 3, matching the `0x03`
-root-clock write), and both call sites exist in `v7.3.6`. The pre-change
-context strings are present in `v7.3.6:sound/soc/codecs/rt712-sdca.c`,
-and `usleep_range(20000, 21000)` is absent there. The patch applies on
-its own.
+**Step 3.5:** Record: No prerequisite commit. The diff only references
+`acp6x_card`, `DMI_MATCH`, and `yc_acp_quirk_table`, all present in
+`v7.3.6` and in this checkout. `git merge-base --is-ancestor` shows
+upstream `846c8076334f` is in `v7.4`, `v7.4-rc7`, and `next-20261208`
+through `next-20261210`. It is not in `v7.4-rc1`, `v7.3.6`, `v7.3.7`, or
+`v7.3.10`.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: `b4 dig -c 3dc8e38d1bf0989a671f936fe9f4c5ab78df41ce` found one
-revision:
-https://patch.msgid.link/20261208072555.3733015-1-jack.yu@realtek.com
-`b4 dig -a` shows only v1 (2026-12-08, Jack Yu). The saved mbox has two
-messages: the patch, and Mark Brown’s apply reply the same day (“Applied
-to … sound.git for-7.4”, commit `3dc8e38d1bf0`). No NAK, no requested
-changes, no reviewer demand for a stable tag. WebFetch of lore returned
-403; the mbox from `b4 dig -m` is the discussion source.
+**Step 4.1:** Record: `b4 dig -c 846c8076334f` found the resend at
+https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com
+(also an earlier submission,
+`20260914131610.46732-1-ndrstrstn@gmail.com`). `b4 dig -a` shows one
+applied revision: `[PATCH RESEND]` dated 2026-12-07. The body says an
+earlier apply to `for-7.3` (`581289734a6d`, 2026-09-15) was dropped when
+that branch was rebuilt, and that the author knows of no report against
+it. The resend was tested on the laptop on 7.2.3 and 7.3.6: before,
+binding `acp_yc_mach.0` failed with `-ENODEV`; after, the log says
+`Enabling ACP DMIC support via DMI`, card `acp6x` appears, and
+`arecord`/PipeWire record from the internal mic. HDA speaker output
+stayed working. Mark Brown applied it to `broonie/sound.git for-7.4` as
+`846c8076334f`. No NAK.
 
-**Step 4.2**
-Record: `b4 dig -w` recipients: Mark Brown, Liam Girdwood, alsa-devel,
-Lars-Peter Clausen, and Realtek codec developers (Shuming Fan, the
-driver author, plus Oder Chiou, Derek Fang, flove). The subsystem
-maintainer applied it.
+**Step 4.2:** Record: `b4 dig -w` recipients: Vijendar Mukunda, Venkata
+Prasad Potturu, Mark Brown, Liam Girdwood, `linux-
+sound@vger.kernel.org`, `linux-kernel@vger.kernel.org`. That matches
+`MAINTAINERS` for `sound/soc/amd/` (Mukunda maintainer, Potturu
+reviewer, `linux-sound`).
 
-**Step 4.3**
-Record: No Reported-by and no bugzilla/syzbot link. The only problem
-statement is the vendor commit text: DC calibration still times out when
-the 1 ms waits are used.
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The
+reporter is the affected user. Severity is a dead internal microphone on
+this model. WebFetch of lore returned HTTP 403; the thread was read from
+the `b4` mbox instead.
 
-**Step 4.4**
-Record: Standalone patch. No companion patches in the thread.
+**Step 4.4:** Record: One patch, not a series. The September mail is the
+same change, resent after it was dropped from `for-7.3`.
 
-**Step 4.5**
-Record: A lore stable search for `rt712-sdca settling` did not find this
-patch or a rejection. The hits were unrelated stable announcements.
-Nothing on the list argues against backporting it.
+**Step 4.5:** Record: No stable-list discussion in the saved thread.
+Sashiko’s only note was that `Assisted-by: LLM` fails `checkpatch.pl`
+after `Assisted-by` was removed from the process docs. That is a trailer
+issue, not a code issue. Tool-use disclosure is also below the `---`
+line.
 
 ## Phase 5: Code paths
 
-**Step 5.1**
-Record: Only `rt712_sdca_clk_patch()` is modified. No semcode tools are
-available; callers were found with git grep.
+**Step 5.1:** Record: The only modified function-level object is the
+static table `yc_acp_quirk_table`. The consumer is `acp6x_probe()`.
 
-**Step 5.2**
-Record: In `v7.3.6` the function is called from:
-- `rt712_sdca_calibration()` when the DC-cal trigger is still set after
-  100 × 10 ms polls and the root clock read is
-  `RT712_CLK_FREQ_24_576MHZ` (lines 157–159 at the tag)
-- `rt712_sdca_vb_io_init()` whenever that same clock value is read
-  (lines 1851–1853)
-`rt712_sdca_calibration()` is called from version-A and version-B io
-init. Both io-init paths are called from `rt712_sdca_io_init()`, which
-`rt712_sdca_update_status()` runs when the SoundWire slave is attached
-and `hw_init` is false (boot, resume, re-attach). The calibration call
-holds `calibrate_mutex`. The version-B pre-cal call does not.
-`rt712_sdca_jack_init()` also takes that mutex, so a longer retry only
-delays jack setup during init.
+**Step 5.2:** Record: `acp6x_probe` is the `.probe` of platform driver
+`acp_yc_mach` (`module_platform_driver`). The only caller is device core
+on probe. `snd_acp6x_probe()` in `sound/soc/amd/yc/pci-acp6x.c`
+registers the `acp_yc_mach` platform device when the ACP PCI revision is
+Yellow Carp / Rembrandt (`0x60`, `0x6f`, `0x62`) and the pin config is a
+PDM mode (not the HDA-only configs that `break` before device
+registration).
 
-**Step 5.3**
-Record: The function writes vendor index `0x65`, `RT712_SDW_ROOT_CLK`
-(reg `0x004d`), and `RT712_PLL2_CONF1/2/3` (`0x2f3a`, `0x2f3d`,
-`0x2f41`), then sleeps. No allocation and no new lock.
+**Step 5.3:** Record: On a match, `acp6x_probe()` calls
+`dmi_first_match()`, `platform_set_drvdata()`, and
+`devm_snd_soc_register_card()`.
 
-**Step 5.4**
-Record: Reachable on every attach of an RT712 SDCA SoundWire codec whose
-root clock is 24.576 MHz (version B always runs the patch; version A
-runs it on the calibration retry). `SND_SOC_RT712_SDCA_SDW` depends on
-`SOUNDWIRE`. This is the laptop codec init path, not a direct
-unprivileged syscall.
+**Step 5.4:** Record: Reachable at boot on this laptop when
+`CONFIG_SND_SOC_AMD_YC_MACH` is built (`depends on SND_SOC_AMD_ACP6x &&
+ACPI`). An unprivileged user does not trigger a fault. The user-visible
+result is whether the DMIC card exists. The reporter’s bind/`arecord`
+test is that path.
 
-**Step 5.5**
-Record: `rt712_sdca_clk_patch2()` still uses 1 ms waits. The commit text
-limits the change to `rt712_sdca_clk_patch()`. No sibling driver in this
-diff needs the same edit for the fix to work.
+**Step 5.5:** Record: The file is a list of the same `driver_data =
+&acp6x_card` plus two `DMI_MATCH` lines. `v7.3.6` already has 127 such
+rows; this checkout has 138. One `Extensa 215-23` row. No sibling driver
+needs the same string.
 
 ## Phase 6: This tree
 
-**Step 6.1**
-Record: Checked-out tree is `v7.3.6-9106-gd1461b6bd0c5b`; Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Tag `v7.3.6` is
-`1a0388846138e` (2026-11-23). The 1 ms sequence and both call sites are
-in that tag. The driver file has been in-tree since `6c39710da75ca`
-(2023-02-09). The bug being fixed was introduced in 7.3 by
-`d56fe35c1bce1`.
+**Step 6.1:** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`
+(`Makefile`: `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`). `v7.3.6`
+is an ancestor of `HEAD`; `v7.3.7`, `v7.3.10`, and `v7.4` are not.
+`sound/soc/amd/yc/acp6x-mach.c` and `acp6x_probe()`’s “no card →
+`-ENODEV`” path are in `v7.3.6` and in `HEAD`. `Extensa 215-23` is
+absent from `v7.3.6` and from `v7.3.10`. The bug has been present for
+the whole life of the quirk table.
 
-**Step 6.2**
-Record: Clean apply to `v7.3.6`. The three pre-change context blocks are
-in the tag blob. The GPIO commit that sits only on the later autosel
-history does not touch this function. `git apply --check --reverse` of
-the upstream diff succeeds on current HEAD, confirming the committed
-diff matches the source that already contains the longer waits.
+**Step 6.2:** Record: Clean apply. The hunk inserts one struct after the
+Aspire AG14-22P row. The table layout in this tree matches that context.
+No API change to reconcile.
 
-**Step 6.3**
-Record: No other commit in this tree replaces these delays. `v7.3.6`
-still has the 1 ms waits. A path-limited log shows no follow-up after
-this change.
+**Step 6.3:** Record: No other Extensa 215-23 fix in `v7.3.6` or
+`v7.3.10`. `git grep` shows a single match in the current file.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: ASoC / Realtek SoundWire codec (`sound/soc/codecs`).
-Criticality: IMPORTANT for machines with this codec, peripheral relative
-to the whole kernel. It is a production codec driver, not staging.
+**Step 7.1:** Record: [sound/soc/amd, Yellow Carp machine driver]
+[PERIPHERAL]. It matters to owners of this laptop, not to every system.
 
-**Step 7.2**
-Record: The file is actively maintained (calibration, jack, reset, and
-clock fixes through late 2026). The bug is in code that entered this
-stable series with 7.3, not in a brand-new subsystem missing from the
-tree.
+**Step 7.2:** Record: Actively extended. The recent history of
+`acp6x-mach.c` is almost entirely new DMI rows for other laptops, which
+is how this driver enables mics the BIOS hides.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific and clock-specific. Affected users are systems
-with the RT712 SDCA SoundWire codec running a 24.576 MHz root clock,
-which is the case the September PLL2 patch added support for. Version B
-runs the short waits on every io init; both versions run them again if
-DC calibration times out.
+**Step 8.1:** Record: Driver-specific and config-specific
+(`CONFIG_SND_SOC_AMD_YC_MACH`). One Acer model.
 
-**Step 8.2**
-Record: Trigger is device attach/init (and the calibration retry), not a
-rare error injection. “Some platforms” still miss the 1 ms window. A
-local user does not invoke it through a syscall; the SoundWire core does
-when the codec attaches.
+**Step 8.2:** Record: Every boot on that model, when the ACP6x machine
+device is created. The reporter reproduced it by binding
+`acp_yc_mach.0`. Not a privilege or memory-safety trigger.
 
-**Step 8.3**
-Record: Failure mode is `calibration time-out!` / `-ETIMEDOUT`. Init
-continues with HP and Class-D DC calibration unfinished. That is a real
-functional failure of the audio device (offset, pop, or a path that
-never comes up cleanly). Severity: HIGH for those machines. It is not an
-oops, deadlock, or memory-safety bug.
+**Step 8.3:** Record: [Internal microphone never appears] [MEDIUM as a
+failure mode, and explicitly in the stable rules as a hardware quirk].
+No oops, hang, or data corruption.
 
-**Step 8.4**
-Record: Benefit is high for the affected laptops: the vendor’s own
-earlier timeout fix remains incomplete in 7.3.6 until these waits are
-long enough. Risk is very low: nine lines, same register sequence, sleep
-in a context that already sleeps, about 66 ms extra during init. Benefit
-outweighs risk.
+**Step 8.4:** Record: Benefit is high for users of this laptop (the mic
+works) and zero for everyone else. Risk is very low: seven lines, the
+same pattern as the existing table, maintainer-applied, and tested on
+7.3.6, which is the base of this tree. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: real calibration timeout; buggy sequence is in `v7.3.6`; vendor
-author of that sequence wrote the follow-up; ASoC maintainer applied it;
-tiny, no API change; hardware timing workaround; applies cleanly.
-Against: no independent Tested-by, no user report beyond the vendor
-statement, failure is a logged timeout rather than a crash, and only
-24.576 MHz platforms hit it.
-Unresolved: no third-party test report in the thread. That does not
-outweigh the vendor mechanism and the code already in this tree.
+**Step 9.1:** For: real missing microphone; tested on the hardware on
+7.2.3 and 7.3.6; applied by Mark Brown; in mainline `v7.4`; seven lines;
+quirk table and `-ENODEV` fallback already in this tree; identical to
+quirks this driver has carried for years. Against: narrow user
+population; failure is loss of one device rather than a crash; an
+earlier copy was once dropped from `for-7.3` during a branch rebuild,
+with no functional complaint. The resend is what landed in `v7.4`.
+Unresolved: lore could not be fetched directly (HTTP 403); the thread
+contents come from `b4`.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS — delay-only change to a sequence
-   that already sleeps; maintainer applied the only submitted revision.
-   No separate Tested-by.
-2. Fixes a real bug that affects users? PASS — DC calibration still
-   times out when PLL2 has not settled.
-3. Important issue? PASS — device init leaves headphone and Class-D DC
-   calibration incomplete. Severity HIGH for that hardware, covered by
-   the hardware-workaround exception.
-4. Small and contained? PASS — one function, +5/−4.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS — pre-change code is in `v7.3.6` and the
-   context matches.
+**Step 9.2:** Stable checklist:
+1. Obviously correct and tested? PASS. Same table pattern; reporter’s
+   before/after capture test on 7.3.6; Mark Brown applied it.
+2. Fixes a real bug that affects users? PASS. DMIC card is not created;
+   mic is unusable.
+3. Important issue? PASS as a hardware quirk.
+   `Documentation/process/stable-kernel-rules.rst` accepts a real bug or
+   “just add a device ID”, and lists a hardware quirk among the problems
+   that qualify. Severity of the failure itself is loss of the
+   microphone, not a crash.
+4. Small and contained? PASS. +7 lines, one file.
+5. No new features or APIs? PASS. New match row for an existing card.
+6. Can apply to this tree? PASS. Table and probe exist in `v7.3.6` and
+   here; context matches.
 
-**Step 9.3**
-Record: Hardware quirk / timing workaround for an existing codec driver.
-The driver and the PLL2 sequence are already in this tree; only the
-settle times change.
+**Step 9.3:** Record: Hardware quirk for an existing driver. Same class
+as the DMI entries already in `yc_acp_quirk_table`.
 
-**Step 9.4**
-This 7.3 tree contains the short waits and the calibration path that
-depends on them. The patch gives the root clock and PLL2 time to lock
-before DC calibration, without changing programming or adding an
-interface. It belongs in this stable tree.
+**Step 9.4:** This tree has the Yellow Carp machine driver and the DMI
+fallback that returns `-ENODEV` when the BIOS hides the mic. The entry
+is in mainline `v7.4` and not in the 7.3.6–7.3.10 tags. It is the right
+fix for this checkout.
 
 Verification:
-- [Phase 1] Commit message tags parsed from `git show -s
-  --format=fuller` of upstream
-  `3dc8e38d1bf0989a671f936fe9f4c5ab78df41ce`: Jack Yu author, Mark Brown
-  committer, msgid link, no Fixes/Reported-by/Cc stable.
-- [Phase 1] Stable patch-id of upstream and of the diff under review are
-  both `ff2fa49883b7f5223725337c8ff20ae791db8185`.
-- [Phase 2] Diff is `sound/soc/codecs/rt712-sdca.c` +5/−4 inside
-  `rt712_sdca_clk_patch()`: 1 ms waits become 20/20/10/10/10 ms, plus
-  one new 10 ms wait after `RT712_PLL2_CONF1`.
-- [Phase 2] `linux/delay.h` is included; `rt712_sdca_clk_patch2()` still
-  uses `usleep_range(1000, 1100)`.
-- [Phase 3] `git blame -L 76,100 v7.3.6` shows the 1 ms function was
-  added entirely by `d56fe35c1bce1`.
-- [Phase 3] `git merge-base --is-ancestor d56fe35c1bce1 v7.3.6` exit 0.
-  `git describe --contains` → `next-20260914~181^2~2`.
-- [Phase 3] `d43a041c25fc5` (GPIO) is not an ancestor of `v7.3.6` (exit
-  1) and its hunk starts after `rt712_sdca_clk_patch2()`.
-- [Phase 3] `git log --oneline --author='Jack Yu' -15 --
-  sound/soc/codecs/rt712-sdca.c` shows this author owns the PLL2 timeout
-  work.
-- [Phase 4] `b4 dig -c 3dc8e38d1bf0` found v1 only; `b4 dig -w` lists
-  Brown, Girdwood, alsa-devel, and Realtek maintainers.
-- [Phase 4] mbox `/tmp/rt712-thread.mbox`: patch plus Mark Brown
-  “Applied to for-7.4” on 2026-12-08. No NAK.
-- [Phase 4] WebFetch of lore returned 403. Stable lore search via curl
-  for `rt712-sdca settling` returned no matching patch thread.
-- [Phase 5] `git grep` on `v7.3.6`: calls at `rt712-sdca.c:158` and
-  `:1852`; `rt712_sdca_io_init` called from `rt712_sdca_update_status()`
-  in `rt712-sdca-sdw.c`.
-- [Phase 5] Header: `RT712_CLK_FREQ_24_576MHZ = 3`, `RT712_SDW_ROOT_CLK
-  0x004d`, PLL2 regs `0x2f3a/0x2f3d/0x2f41`.
-- [Phase 5] Calibration holds `calibrate_mutex`; on timeout it logs
-  `calibration time-out!` and returns `-ETIMEDOUT`. io_init logs
-  `calibration failed!` and continues. Kconfig `SND_SOC_RT712_SDCA_SDW`
-  depends on `SOUNDWIRE`.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`. Tag date 2026-11-23.
-- [Phase 6] Python search of the `v7.3.6` blob: all three pre-change
-  snippets FOUND; `usleep_range(20000, 21000)` absent.
-- [Phase 6] `git apply --check --reverse` of the upstream diff succeeded
-  on HEAD.
-- [Phase 6] `git log 40043e70aa27a..HEAD --
-  sound/soc/codecs/rt712-sdca.c` is empty.
-- [Phase 8] Failure mode taken from the calibration and io_init source,
-  not from an external bug report. No separate user count was found.
+- [Phase 1] Parsed subject and tags from `git log -1 --format=fuller
+  846c8076334f` and the local patch text. No `Fixes:` or `Cc: stable`.
+- [Phase 2] `git show 0b5e4dbe853d8` and the supplied diff: +7 lines,
+  one `yc_acp_quirk_table` element. Current table read at
+  `sound/soc/amd/yc/acp6x-mach.c` lines 47–68 and probe at 1018–1074.
+- [Phase 2] `DMI_MATCH` is `{ .slot = a, .substr = b }` in
+  `include/linux/device-id/dmi.h`. `dmi_matches()` uses `strstr()` at
+  `drivers/firmware/dmi_scan.c:869`.
+- [Phase 3] `git blame -L 47,75 sound/soc/amd/yc/acp6x-mach.c`: Extensa
+  lines are `0b5e4dbe853d8`. Driver origin `fa991481b8b22` (2021-10-18).
+- [Phase 3] `git merge-base --is-ancestor 0b5e4dbe853d8 HEAD` exit 0.
+  Parent `c3b949eeb28a` has no `Extensa 215-23`.
+- [Phase 3] `git merge-base --is-ancestor 846c8076334f` : in `v7.4` and
+  `v7.4-rc7` and `next-20261208`..`next-20261210`; not in `v7.4-rc1`,
+  `v7.3.6`, `v7.3.7`, `v7.3.10`, or `HEAD`.
+- [Phase 3] `c1418abd81f5a` (`_WOV == 0` fallback) is in `HEAD` and not
+  in `v7.3.6`. `v7.3.6` probe already jumps to `check_dmi_entry` on ACPI
+  method failure. Author tested the DMI-only change on 7.3.6.
+- [Phase 3] `git log --oneline --author="Andrey Starostin" -10 --
+  sound/soc/amd/yc/` returns only this commit.
+- [Phase 4] `b4 dig -c 846c8076334f`, `-a`, and `-w`. Thread saved with
+  `b4 dig -m` and read from `/tmp/extensa-thread.mbox`: test report, DMI
+  strings, Mark Brown “Applied to for-7.4”, Sashiko checkpatch note on
+  `Assisted-by`.
+- [Phase 4] WebFetch of lore.kernel.org returned HTTP 403. Thread
+  content is from `b4`, not from WebFetch.
+- [Phase 5] `acp6x_probe` is the platform `.probe`. `snd_acp6x_probe()`
+  registers `acp_yc_mach` for PDM pin configs (`pci-acp6x.c` around
+  lines 162–252). `CONFIG_SND_SOC_AMD_YC_MACH` in
+  `sound/soc/amd/Kconfig`.
+- [Phase 6] `git describe HEAD` → `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `7.3.6`. `v7.3.6` is an ancestor of `HEAD`; `v7.3.7` and `v7.4` are
+  not. `git grep Extensa 215-23` on `v7.3.6` and `v7.3.10`: no match.
+  `v7.3.6` quirk count 127 `driver_data` rows; probe returns `-ENODEV`
+  when the table misses.
+- [Phase 7] `MAINTAINERS` “AMD ASoC DRIVERS”: Vijendar Mukunda, reviewer
+  Venkata Prasad Potturu, list `linux-sound`.
+- [Phase 8] Failure mode taken from the commit message and the
+  reporter’s bind/`arecord` test, not from a crash trace.
+- UNVERIFIED: No independent second-user report beyond the author. No
+  stable-list thread was readable via WebFetch.
 
 **YES**
 
- sound/soc/codecs/rt712-sdca.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/sound/soc/codecs/rt712-sdca.c b/sound/soc/codecs/rt712-sdca.c
-index a4b3dd11d36bb..7ef8e25385cf2 100644
---- a/sound/soc/codecs/rt712-sdca.c
-+++ b/sound/soc/codecs/rt712-sdca.c
-@@ -77,20 +77,21 @@ static void rt712_sdca_clk_patch(struct rt712_sdca_priv *rt712)
- {
- 	rt712_sdca_index_write(rt712, RT712_VENDOR_REG, 0x65, 0x0000);
- 	regmap_write(rt712->regmap, RT712_SDW_ROOT_CLK, 0x03);
--	usleep_range(1000, 1100);
-+	usleep_range(20000, 21000);
- 	regmap_write(rt712->regmap, RT712_SDW_ROOT_CLK, 0x02);
--	usleep_range(1000, 1100);
-+	usleep_range(20000, 21000);
- 	regmap_update_bits(rt712->regmap, RT712_PLL2_CONF2, 0x0080, 0x0000);
- 	regmap_update_bits(rt712->regmap, RT712_PLL2_CONF2, 0x001f, 0x0017);
- 	regmap_update_bits(rt712->regmap, RT712_PLL2_CONF3, 0x0010, 0x0000);
- 	regmap_update_bits(rt712->regmap, RT712_PLL2_CONF1, 0x0081, 0x0001);
-+	usleep_range(10000, 11000);
- 	regmap_write(rt712->regmap, RT712_SDW_ROOT_CLK, 0x03);
--	usleep_range(1000, 1100);
-+	usleep_range(10000, 11000);
- 	regmap_update_bits(rt712->regmap, RT712_PLL2_CONF1, 0x0081, 0x0081);
- 	regmap_update_bits(rt712->regmap, RT712_PLL2_CONF2, 0x0080, 0x0080);
- 	regmap_update_bits(rt712->regmap, RT712_PLL2_CONF2, 0x001f, 0x0000);
- 	regmap_update_bits(rt712->regmap, RT712_PLL2_CONF3, 0x0010, 0x0010);
--	usleep_range(1000, 1100);
-+	usleep_range(10000, 11000);
- 	rt712_sdca_index_write(rt712, RT712_VENDOR_REG, 0x65, 0x0081);
- }
- 
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 2d5772370aaa2..d2faa67c472b6 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Extensa 215-23"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
