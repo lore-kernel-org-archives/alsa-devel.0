@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D5D61244B3
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F05AD61273F6
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=FiuMwFGA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WbdXbbMI
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=I9BwR6T6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCBfE9+z
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 2162460378;
-	Mon, 21 Dec 2026 18:35:12 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2162460378
+	by alsa0.perex.cz (Postfix) with ESMTPS id 72EA660253;
+	Mon, 21 Dec 2026 18:35:33 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 72EA660253
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874522;
-	bh=q7o0cBx4jhDo7WDrSa1nrcwh8Gq+6FcH+myzBPNFQKM=;
+	s=default; t=1797874543;
+	bh=0ovAVv5Nl0i5wKDA9wBRZq1koUaNPIpN2bG9qPri+UA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=FiuMwFGAi7UeTamUrM9h/noxGOH8RX2kX1qn8vAPc5df9DHOK00oO20OejUV7PNs7
-	 UXgaHLyDwPKhpvPhDwvH5l4IyPCpjPkPFUkjizsqC61db+jWQv/vwh9rDya3EGR/kD
-	 3cl6gETuZewIUS+Bx8hGzQ2Weu2HpAnBQSHgapLQ=
+	b=I9BwR6T6QbLoOfe/K/BUcX1fbO3JEmf9QFh8HMHnSuOzF9ZPexc8n5PAmkA9lu4vg
+	 tl2QnYo/+DTc6J4IQLAGL2/nTsgTxM2ef0T2eLGsUbYpdxLKdgJde/6lWAQeYz7oeX
+	 bYw/ow0rEQOQLjTjNuhfm+hba0sxpgv2wed2WCT4=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C1D9EF8989B; Mon, 21 Dec 2026 18:28:30 +0100 (CET)
+	id ECE91F898C1; Mon, 21 Dec 2026 18:28:33 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 7C280F898A4;
-	Mon, 21 Dec 2026 18:28:30 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id C0549F898BF;
+	Mon, 21 Dec 2026 18:28:33 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 9684DF80C6E; Mon, 21 Dec 2026 18:28:25 +0100 (CET)
+	id 34B15F80C72; Mon, 21 Dec 2026 18:28:29 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,70 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874101;
-	b=MEsSrUi/F4JOMUmjka0mWrJcr2N6MnoQtYEd+78lB8MA7n1bXD7LHh19Aqz41MAflnRh
-	 3ZsuMj6danw8D5iIFXiWTJmodWloQyFRIBrikE3mGFSCnO3fk3FX79S0EjruMQDLxs3Sh
-	 O1bWvW3yVI5NogeQgelppQp0aOPHUa2i4tWpvA6WpJExPwNJR8HX8II8nnP+mBhVPPRIh
-	 ILnsnZ2B57tHazbethn7yAsOU6M2SCV2rVfaL/vNinjNFZKMlQAhGLWNVG6oSJzLwzPN4
-	 LZAyARYQWxa5uRZ34aCDnm2l9gKeBj34UY12vQPEIwJ6KfOZn4pM5AvnkAXes0uqDtA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874108;
+	b=TS6eut1kOdyV65Tv2UBCUNooGHkBm0ZAk01YT6fttjfAdAMnv5neAHffy08Ri0pmQfsk
+	 H5UAX0tSFtMa83fpRGE1E0nUIqYEu4GPDj3WSSsOsxnkqbSQaU54mO/IbP/BmzBmLaCXk
+	 Gtysr2LxjQT3rQPEyUwo0tyIM0XhhFQSHLiviV//ac3emrcNNk8yNEOmYDYWO2BZH4evI
+	 FWYjDBbKMiPw4htMN0KOde7dI2wNL037ZWM2FojDisVTIxEGuYiJ3o7I9JzHHk4Dp2y9S
+	 acx9mTc+XCb+n4Qr8unEyl/IHy8MscHJb6cyvV86Y833Qn70JlsLH3GnJCgAVqmFrLQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874101;
+	c=relaxed/simple; t=1797874108;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=q7o0cBx4jhDo7WDrSa1nrcwh8Gq+6FcH+myzBPNFQKM=;
-	b=JKuMwvi0WedeuEtTDu6ta7z/CW1wP+GzyBhS1bo9Q3inUSt9mYxYrS/K/3l9LGuuWcoZ
-	 4gyGfJkx0ZSO77V4px2lWUXrKbCzqyZNpDC/GG6yRWCGk5Osmh5R/QcPLMsVzIUyJ6tRg
-	 biAAZW2jqkmOelT80vVhRdlQkR+9IkMhyUZm6ROq4nazqd8m+POQtJV7xZgSIPfBzk+1P
-	 yYNzY+GRlByCwNfmc9/a5/Fx9BQE9TmKRHMtaf9rQkloCNQW6XzlPTJ5CL2GIIn8Xzq97
-	 Z3i6SVhEYEZw+LmO2SwW2YaqVQl4A0ZkqVk+7E95Awk8BWMvJuQP6t/7mSr1o3xXJhg==
+	bh=0ovAVv5Nl0i5wKDA9wBRZq1koUaNPIpN2bG9qPri+UA=;
+	b=ZuQhz2oIjvf7JkaME8iXxvWdtjOIz5g/hEMmKiDt0njDqCS0DGSMFlhatPw+QLQ0aAUk
+	 GluS48gGP0xzvgTqP0ous43bYNTMoKt212OWuYsaT4PH4V71CgjvGMF2/tebXH8m24Pcj
+	 zgJH7Txnqs3tC/anjHbRKSbWHs9tl8axpoeSUIoiulCuo8c5SNZYIo37dZ1qciTskJ0dM
+	 4v0DYkzhI6Pkr+IPP/EfIftsFCL8LzjjZB2Ei01X+tOgMKgsqkHtqjDrOYPK/K5kQ6geJ
+	 NvXZ9aZk/95mYtTQV8GzPwZe7pW78c9L7zU2bFiA0R4ZkliiiHXOYIPPrB2Q8lNx11g==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=WbdXbbMI;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=fCBfE9+z;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id D78F5F89874
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:28:19 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D78F5F89874
+	by alsa1.perex.cz (Postfix) with ESMTPS id D4175F89885
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:28:26 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D4175F89885
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=WbdXbbMI
+ header.s=k20260515 header.b=fCBfE9+z
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7827944948;
-	Mon, 21 Dec 2026 17:28:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 094C01F000DB;
-	Mon, 21 Dec 2026 17:28:16 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EC6406241B;
+	Mon, 21 Dec 2026 17:28:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC2CE1F000DA;
+	Mon, 21 Dec 2026 17:28:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874098;
-	bh=nrzuIFZuOnkcUM7OcPoBkDleAcQFoO/zAC2M3Z/Pxa4=;
+	s=k20260515; t=1797874105;
+	bh=UzmMm/UZ4RkJPOm4AoxZanzxPHuAGUaq8ZCgfPss4cA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WbdXbbMIbMtpH5XOQf97aDvY4VN/3eGNnpcCcIEa6Ww0WJ9+mpAwzFaJMNkKeOFn4
-	 L8Gl1wnvIU+VDBHuuWDCZkZwXTYpmpF6yIxPw1hyukF18eScWv20YAJETl94HK6XSF
-	 hrMPEbEku/qivHcepM3sF8HOiiO/rIj84vGNLGcf2kGN7NsHpXp8X/ZmL+GWFpODPE
-	 3cAxS7n3+eD0a0fI3RdWlA/CzBQxdS37isXbZs1c+en6qI/JnC+vr0VRSwXXymDBge
-	 MFyBuaKKskZaAaLX7QrIgvcN+YvlKKzaXq+RpeFHnV5szISnVrtaRYTXIkoNpwlFqD
-	 TokzILcdnO8Rw==
+	b=fCBfE9+zNTAnlJaEcPXYGiDnOp+xxNYYpz+kTD1ihufCvsDCEQq8QWLvbkdtR8Xf2
+	 0gVuX4LEBgg4ETov9/VPNhCIw4o9WfnAcRcTwAXEAb4MMHtTK6Irx8dTCqSjrCu9/Z
+	 Ov4B09/yfPiW6w1oijS6lmrU8z3z0FHRXi6gm7MN4cRCJTn4GWhxqudpL/FoDWWR/D
+	 6dXQKWq8omVyK830/TL6hLpgmjrPlxeC4ofKqkvUfmT1+nKECCZihnqpxzky6vv4J8
+	 mtiALACZbjegUJz9ltgL+WEzrW0+ZEX7AVi3Mk/cnbtkuY9QhiFVRsI+Zd0+NOCgJh
+	 o/W/txyO+4dMw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stefano Radaelli <stefano.r@variscite.com>,
-	Alexander Herfurtner <alexander.h@variscite.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Volodymyr Lurin <volodymyr.iurin@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	patches@opensource.cirrus.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: wm8904: Enable FLL when switching an
- active SYSCLK to FLL
-Date: Mon, 21 Dec 2026 11:56:34 -0500
-Message-ID: <20261221171316.1184659-479-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda/realtek: Add mute LEDs quirk for
+ HP Pavilion Plus 14-EW1XXX.
+Date: Mon, 21 Dec 2026 11:56:38 -0500
+Message-ID: <20261221171316.1184659-483-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -112,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: WKZOFY23QPT2I766CRPQYBVAW4RNIF67
-X-Message-ID-Hash: WKZOFY23QPT2I766CRPQYBVAW4RNIF67
+Message-ID-Hash: XZANZTDWHMUK64WDTC4DGL4EJMBMKXFS
+X-Message-ID-Hash: XZANZTDWHMUK64WDTC4DGL4EJMBMKXFS
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -125,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WKZOFY23QPT2I766CRPQYBVAW4RNIF67/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/XZANZTDWHMUK64WDTC4DGL4EJMBMKXFS/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -133,303 +129,236 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Stefano Radaelli <stefano.r@variscite.com>
+From: Volodymyr Lurin <volodymyr.iurin@gmail.com>
 
-[ Upstream commit b3f452ff17788e4b4acfdbb11c55f3dbafd3602e ]
+[ Upstream commit 75bed736620f70f7a719da5637191f9d7b745b99 ]
 
-When switching SYSCLK from MCLK to FLL, DAPM may keep SYSCLK powered
-and skip the PRE_PMU event that normally enables the FLL. This leaves
-SYSCLK sourced from a disabled FLL and can cause playback to fail.
+The HP Pavilion Plus 14-ew1xxx with subsystem ID 103c:0x8c31 needs the
+ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT bit LED quirk to control speaker
+mute LED and ALC245_FIXUP_HP_GPIO_LED quirk to control mic mute LED.
 
-Enable FLL_OSC_ENA and FLL_ENA before selecting FLL as the SYSCLK
-source when WM8904_CLK_SYS_ENA is already set.
+Define new ALC245_FIXUP_HP_PAVILION_14_EW1XXX_LEDS fixup that combine
+existing COEF(ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT) and
+GPIO (ALC245_FIXUP_HP_GPIO_LED) fixups. Add the missing quirk entry.
 
-On VAR-SOM-MX8X, playing audio at 48 kHz followed immediately by
-8 kHz reproduced an I/O error when switching from MCLK to FLL.
-With this change, playback succeeds.
+Tested on the affected hardware: both the mute and mic-mute key
+LEDs respond correctly to the keyboard hotkeys after this change.
 
-Co-developed-by: Alexander Herfurtner <alexander.h@variscite.com>
-Signed-off-by: Alexander Herfurtner <alexander.h@variscite.com>
-Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261104155832.57738-1-stefano.r@variscite.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Based on tests, to control mute LED, it is sufficient to
+flip coef bit #3. While ALC245_FIXUP_HP_X360_MUTE_LEDS works too
+(combines ALC245_FIXUP_HP_MUTE_LED_COEFBIT and ALC245_FIXUP_HP_GPIO_LED),
+it also flip coef bit #2, and side effect of this "flip" is not clear.
+So separate chained quirk introduced to be of safe side.
+
+Signed-off-by: Volodymyr Lurin <volodymyr.iurin@gmail.com>
+Link: https://patch.msgid.link/20261022023839.504841-1-volodymyr.iurin@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b3f452ff1778` to the checked-out Linux 7.3.6 tree.** The
-local WM8904 driver can switch a powered SYSCLK to a disabled frequency-
-locked loop (FLL). On VAR-SOM-MX8X, the author reproduced a playback I/O
-error by following 48 kHz audio immediately with 8 kHz audio and
-verified that the patch restored playback. The patch applies unchanged,
-and the patched codec object compiles against the local tree. [Original
-submission and hardware test](https://patch.msgid.link/20261104155832.57
-738-1-stefano.r@variscite.com)
+Upstream commit 75bed736620f7 (in v7.4-rc5) should go into this 7.3.6
+tree: it is a quirk-table entry for one HP laptop, it adds 8 lines, and
+it applies cleanly.
+
+## Phase 1: Commit message
+
+- **1.1 Subject.** Subsystem "ALSA: hda/realtek", verb "Add", a mute-LED
+  quirk for the HP Pavilion Plus 14-ew1xxx (SSID 103c:8c31).
+  Record: [ALSA hda/realtek] [Add] [make the mute and mic-mute LEDs work
+  on 103c:8c31]
+- **1.2 Tags.** Signed-off-by Volodymyr Lurin (author) and Takashi Iwai
+  (ALSA maintainer). Link:
+  patch.msgid.link/20261022023839.504841-1-volodymyr.iurin@gmail.com.
+  Record: no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
+  stable tags, which is expected for this kind of quirk.
+- **1.3 Body.** On this laptop the mute LED and the mic-mute LED do not
+  respond to their hotkeys. The fix combines the existing COEF V2 fixup
+  (speaker mute LED, coef 0x0b bit 3) with the existing GPIO fixup (mic-
+  mute LED). The author tested it on the real hardware.
+  The author deliberately did not reuse ALC245_FIXUP_HP_X360_MUTE_LEDS.
+  That fixup also flips coef bit 2, and its side effect on this machine
+  is unknown, so they took the narrower option.
+  Record: [Broken LED hotkeys on one HP model] [Symptom: LEDs never
+  light] [Tested on the device]
+- **1.4 Hidden bug fix?** Not hidden. This is plainly a hardware quirk.
+  Record: hardware enablement quirk, an exception category.
+
+## Phase 2: Diff analysis
+
+- **2.1 Inventory.** One file, `sound/hda/codecs/realtek/alc269.c`,
+  +8/-0. It adds one enum value, one entry in the `alc269_fixups[]`
+  table and one SND_PCI_QUIRK line.
+  Record: single-file, surgical change.
+- **2.2 Before and after.** Before, 103c:8c31 matched no SSID quirk, so
+  no LED classdev was registered. After, it gets
+  `alc245_fixup_hp_mute_led_v2_coefbit` (PRE_PROBE: idx 0x0b, mask and
+  on value both 1<<3), chained to ALC245_FIXUP_HP_GPIO_LED.
+  Record: only machines with SSID 103c:8c31 are affected.
+- **2.3 Mechanism.** Category (h), a hardware workaround / quirk table
+  entry.
+  Record: [Quirk] [New combination of two existing fixups]
+- **2.4 Quality.** The fix is obviously correct. Both building blocks
+  already exist and are already used together the same way:
+  ALC245_FIXUP_HP_X360_MUTE_LEDS chains its COEF fixup to the same GPIO
+  fixup.
+  Record: regression risk is essentially zero outside this one SSID.
+
+## Phase 3: Git history
+
+- **3.1 Blame.** The prerequisites are all in this tree:
+  - `alc245_fixup_hp_mute_led_v2_coefbit` at alc269.c:1669
+  - `ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT` at alc269.c:4391
+  - `[ALC245_FIXUP_HP_GPIO_LED]` at alc269.c:6695
+  - 0x8c31 has no existing entry.
+
+  Record: everything the patch builds on is present.
+- **3.2 Fixes: tag.** None, so there is nothing to follow.
+- **3.3 File history.** The recent 7.3.y history of this file is a run
+  of LED and quirk backports of the same kind, for example 40ce3ee67f232
+  (HP ENVY 16 8be5, upstream ed7995e4ec37) and 8eb707581c179 (HP ENVY
+  17-cr1xxx, upstream dd83323e4d5e).
+  Record: the patch stands alone and is not part of a series.
+- **3.4 Author.** This is the author's only commit under `sound/` in
+  mainline. Takashi Iwai, the subsystem maintainer, applied it.
+- **3.5 Dependencies.** None.
+  Record: the patch applies standalone.
+
+## Phase 4: Mailing list
+
+- **4.1** `b4 dig -a` finds a single v1, "[PATCH 1/1]", dated
+  2026-10-21. The thread also contains a reply from Takashi Iwai
+  (87o6cka6f6.wl-tiwai@suse.de), presumably the "applied" note. I did
+  not read its text.
+- **4.2** `b4 dig -w` shows the patch went to Jaroslav Kysela, Takashi
+  Iwai and linux-sound@vger.kernel.org, which are the right people and
+  list.
+- **4.3** There is no separate bug report. The author is the affected
+  user.
+- **4.4** No related series.
+- **4.5** I did not search the stable list. For a single-ID quirk it is
+  not needed.
+
+## Phase 5: Code semantics
+
+- **5.1–5.3** The fixup function runs at PRE_PROBE from the realtek
+  codec probe, through `snd_hda_pick_fixup` and `snd_hda_apply_fixup`.
+  It sets coef LED parameters and registers an LED classdev via
+  `snd_hda_gen_add_mute_led_cdev`.
+- **5.4** It is reached only when the codec's PCI SSID equals 103c:8c31.
+- **5.5** The same COEF-plus-GPIO pattern is already used by
+  ALC245_FIXUP_HP_X360_MUTE_LEDS, and the V2 COEF fixup is already used
+  by 88eb, 8a3d and others.
+
+## Phase 6: Local tree
+
+- **6.1** `git describe` gives v7.3.6. The file and every referenced
+  symbol exist here.
+- **6.2** `git apply --check` succeeds, with all three hunks applying at
+  offsets of -102, -144 and -162 lines.
+  Record: clean apply.
+- **6.3** No entry for 8c31 exists in this tree.
+
+## Phase 7: Subsystem
+
+- **7.1** HDA Realtek codec driver. This is PERIPHERAL code in general,
+  but it runs on very many laptops.
+- **7.2** The file is very active, with 34 upstream commits to it
+  between v7.3 and this one, most of them quirks.
+
+## Phase 8: Impact and risk
+
+- **8.1** Only owners of the HP Pavilion Plus 14-ew1xxx are affected.
+- **8.2** Users see the problem every time they press the mute or mic-
+  mute hotkey.
+- **8.3** The failure is LOW to MEDIUM severity: the LEDs give no
+  indication of mute state. It is a real hardware-usability bug.
+- **8.4** The benefit is real for those users. The risk is close to nil
+  because the change only matters on one SSID.
+
+## Phase 9: Synthesis
+
+- **For:**
+  - It is a classic quirk addition that only reuses existing fixups.
+  - It was tested on the hardware and applied by the maintainer.
+  - It is 8 lines and applies cleanly.
+  - Same-pattern LED quirks are routinely taken into 7.3.y.
+- **Against:** it is not a crash or security fix, but quirks are an
+  explicit exception.
+- **Unresolved:** I did not read the text of Takashi Iwai's reply.
+
+Stable rules checklist:
+1. Correct and tested: PASS (the author tested it on the affected
+   hardware).
+2. Real bug: PASS (the LEDs do not work).
+3. Important: PASS under the hardware-quirk exception.
+4. Small: PASS (+8 lines).
+5. No new features: PASS (it adds a quirk table entry, not an API).
+6. Applies to this tree: PASS (checked with `git apply --check`).
+
+Exception category: hardware quirk (audio codec SSID quirk).
 
 ## Verification
-
-### Phase 1 — Commit message
-
-- **1.1 Record:** The subject prefix is `ASoC: wm8904` and the action is
-  `Enable`. The intended change is to start the FLL before switching a
-  running codec system clock to it.
-- **1.2 Record:** A file-scoped `git log` search located the exact
-  subject on `origin/master`. The commit has six trailers, in order:
-  `Co-developed-by: Alexander Herfurtner <alexander.h@variscite.com>`,
-  `Signed-off-by: Alexander Herfurtner <alexander.h@variscite.com>`,
-  `Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>`,
-  `Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>`, the
-  `Link` below, and `Signed-off-by: Mark Brown <broonie@kernel.org>`.
-  There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
-  stable `Cc` trailers. The hardware test is documented in the body.
-  [Commit’s Link trailer](https://patch.msgid.link/20261104155832.57738-
-  1-stefano.r@variscite.com)
-- **1.3 Record:** The author explains that Dynamic Audio Power
-  Management (DAPM) can keep SYSCLK powered between streams. Without a
-  new power-up event, the driver misses the event that normally starts
-  the FLL. The body identifies the board, rate sequence, I/O error, and
-  successful retest. It gives no tested kernel version or stack trace.
-  [Original submission](https://patch.msgid.link/20261104155832.57738-1-
-  stefano.r@variscite.com)
-- **1.4 Record:** This is an explicit functional fix despite the subject
-  verb. The same playback operation failed before the change and
-  succeeded afterward on the reported hardware.
-
-### Phase 2 — Diff and fix quality
-
-- **2.1 Record:** `git show --numstat` and the diff show one hunk in
-  `wm8904_configure_clocking()`, with **14 insertions and zero
-  deletions** in `sound/soc/codecs/wm8904.c`. [Local clock configuration
-  function](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:314)
-- **2.2 Record:** The MCLK branch clears both FLL enable bits. The old
-  FLL branch sets the source-selection bit without starting the FLL. The
-  new branch checks the saved `WM8904_CLK_SYS_ENA` bit, then sets
-  `WM8904_FLL_OSC_ENA` followed by `WM8904_FLL_ENA` before the final
-  source-register update. An inactive SYSCLK still gets its FLL startup
-  from DAPM. [Local source-selection logic](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8904.c:325)
-- **2.3 Record:** This is a hardware clock-sequencing defect on the
-  normal stream-configuration path. DAPM returns early when a supply’s
-  power state is unchanged, so the missing startup follows directly from
-  the local code. [DAPM power-state check](/home/sasha/linux-
-  cve/sound/soc/soc-dapm.c:2205)
-- **2.4 Record:** The two masked updates use the same registers, masks,
-  and order as the codec’s existing `PRE_PMU` handler. The guard also
-  runs when reconfiguring an already active FLL source. In that case it
-  requests the same enabled bit values. The patch adds no lock, delay,
-  allocation, or interface. Like the existing handler, it does not
-  propagate errors from these register updates. [Existing FLL startup
-  sequence](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:660)
-
-### Phase 3 — Git history
-
-- **3.1 Record:** `git blame` on the source-selection and DAPM lines,
-  followed by inspection of the original file, traces the sequence to
-  `a91eb199e4dc`, *ASoC: Initial WM8904 CODEC driver*. Ancestry checks
-  place it after v2.6.33 and in v2.6.34-rc1, v2.6.34, and local `HEAD`.
-  **v2.6.34** was the first final release containing the logic.
-- **3.2 Record:** The candidate has no `Fixes` target to follow. The
-  introduction above was established independently from blame, original
-  source, and tag ancestry.
-- **3.3 Record:** The 20-entry local file history and the candidate-
-  parent comparison showed no prerequisite series. The parent differs
-  from the local driver in DAI format advertisement and a DRC allocation
-  expression. Neither difference touches the clock function.
-- **3.4 Record:** An author-filtered `sound/soc` history search found
-  Stefano Radaelli’s earlier `d075cef4af63`, a simple-card SYSCLK
-  ordering change. This establishes prior work on ASoC clock
-  configuration. Local `MAINTAINERS` lists Liam Girdwood and Mark Brown
-  for ASoC. [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** A file-scoped FLL/SYSCLK history search found
-  `13409d27cb39`, which added automatic clock selection, and
-  `2a0bda276c64`, which handles a zero-frequency request. Both are in
-  the local history. Neither supplies the missing active-FLL enable
-  sequence. All identifiers used by the candidate already exist locally.
-  [Local clock and register definitions](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8904.h:13)
-
-### Phase 4 — Mailing list and review
-
-- **4.1 Record:** `b4 dig -c b3f452ff1778` matched the submission by
-  exact patch ID. `-a` found **v1, 1/1**. `-m` retrieved three messages:
-  the submission, Charles Keepax’s review, and Mark Brown’s upstream
-  application notice. The thread contains no objection, requested
-  revision, or stable nomination. Direct web and HTML fetches failed,
-  but the complete thread was readable through `b4`. [Submission](https:
-  //patch.msgid.link/20261104155832.57738-1-stefano.r@variscite.com) · [
-  Review](https://patch.msgid.link/autcy3Wqks3Q2WXv@opensource.cirrus.co
-  m)
-- **4.2 Record:** `b4 dig -w` confirmed that both ASoC maintainers,
-  Charles Keepax, `linux-sound`, `linux-kernel`, and the Cirrus patches
-  list were included. Keepax personally supplied the `Reviewed-by`.
-- **4.3 Record:** A lore query for the codec, board, and playback
-  symptom returned the submission and its quoted review. The evidence
-  establishes one tested board. The review adds no independent hardware
-  test or affected-user count.
-- **4.4 Record:** The revision listing, original subject, and maintainer
-  reply all identify a single-patch submission. Author searches also
-  found separate WM8904 board-support work. The clock fix has no series
-  companion.
-- **4.5 Record:** Stable-list public-inbox searches for the exact
-  subject and for `wm8904` with `VAR-SOM-MX8X` returned “No results
-  found.” A broader `wm8904` query returned other stable messages,
-  confirming the archive was responding. I found no stable-specific
-  technical objection or nomination in those searches.
-
-### Phase 5 — Code semantics and reachability
-
-- **5.1 Record:** Semcode was unavailable. Diff inspection identified
-  one modified function, `wm8904_configure_clocking()`.
-- **5.2 Record:** `git grep` found two direct callers,
-  `wm8904_hw_params()` and `wm8904_set_sysclk()`. Both are registered
-  codec DAI callbacks. [Hardware-parameters caller](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8904.c:1399) · [Clock-selection
-  caller](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:1913) · [DAI
-  operations](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2029)
-- **5.3 Record:** The function reads `WM8904_CLOCK_RATES_2`, updates
-  masked clock-control bits, and records the resulting rate. In
-  automatic mode, `wm8904_set_sysclk()` selects the FLL when the
-  requested clock differs from MCLK. `wm8904_set_fll()` programs the FLL
-  and restores its *previous* enable state, which can be off after MCLK
-  use. [FLL state restoration and automatic
-  selection](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:1854)
-- **5.4 Record:** The PCM `HW_PARAMS` ioctl reaches the ASoC hardware-
-  parameters handler, which dispatches to the codec DAI and then
-  `wm8904_hw_params()`. The simple-card link callback can also set the
-  codec SYSCLK from the requested sample rate. These are ordinary PCM
-  operations available to a process with access to the playback device.
-  [PCM ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3444) ·
-  [ASoC dispatch](/home/sasha/linux-cve/sound/soc/soc-pcm.c:1243) ·
-  [Simple-card clock selection](/home/sasha/linux-
-  cve/sound/soc/generic/simple-card-utils.c:499)
-- **5.5 Record:** Searching the local driver for both enable bits found
-  the analogous oscillator-first sequence in `sysclk_event()` and the
-  saved-state restoration in `wm8904_set_fll()`. The former establishes
-  the expected startup order. The latter explains why programming a
-  frequency alone does not repair this transition.
-
-### Phase 6 — Applicability to the local tree
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, `make -s
-  kernelversion` returned `7.3.6`, and `HEAD` was `1a0388846138`. The
-  checked-out FLL branch selects the clock without enabling it.
-  [Affected line in this checkout](/home/sasha/linux-
-  cve/sound/soc/codecs/wm8904.c:341)
-- **6.2 Record:** The exact upstream diff passed `git apply --check
-  --index --verbose`. I applied it to a temporary copy of the local
-  driver and compiled `wm8904.o` against the checkout’s prepared x86-64
-  build tree. The compile succeeded without a backport adjustment.
-- **6.3 Record:** The local source, recent file history, and targeted
-  clock-fix search showed no equivalent fix. I also tested the original
-  and patched local function with mocked register I/O. With SYSCLK
-  active, the original selected FLL with both enable bits clear. The
-  patched function issued the two enables in order and had both bits set
-  at selection. With SYSCLK inactive, both versions deferred startup.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL**, specific to the ASoC WM8904-family I²C
-  codec driver. Kconfig and the codec Makefile gate it on
-  `CONFIG_SND_SOC_WM8904`. [Kconfig](/home/sasha/linux-
-  cve/sound/soc/codecs/Kconfig:2659) · [Build rule](/home/sasha/linux-
-  cve/sound/soc/codecs/Makefile:853)
-- **7.2 Record:** The last 20 local `sound/soc/codecs` commits showed
-  active maintenance, including October clock-gating and power-down
-  fixes. The WM8904 sequence itself is longstanding, as established by
-  blame.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is users of this codec driver
-  on systems that switch from MCLK to FLL while SYSCLK remains powered.
-  The hardware report confirms VAR-SOM-MX8X.
-- **8.2 Record:** The observed trigger was immediate 48 kHz → 8 kHz
-  playback. The driver opts into delayed playback power-down, and ASoC
-  can queue that power-down, consistent with SYSCLK remaining active
-  between streams. The trigger requires ordinary PCM device access. Its
-  frequency across installations is unknown. [Codec power-down
-  setting](/home/sasha/linux-cve/sound/soc/codecs/wm8904.c:2255) · [ASoC
-  delayed playback stop](/home/sasha/linux-cve/sound/soc/soc-
-  dapm.c:4681)
-- **8.3 Record:** **MEDIUM severity.** The affected playback operation
-  fails with an I/O error. The report establishes loss of audio for that
-  operation and successful playback after the change. [Hardware report](
-  https://patch.msgid.link/20261104155832.57738-1-
-  stefano.r@variscite.com)
-- **8.4 Record:** **High benefit for affected systems, low regression
-  risk.** The patch restores a demonstrated playback operation using the
-  driver’s established power-up order. The active-clock guard, clean
-  application, successful object build, and register-order test support
-  that assessment.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes the reproduced
-  hardware failure and recovery, matching local defect, independent code
-  review, clean application, and successful local checks. The regression
-  consideration is an additional pair of masked updates on active FLL
-  configurations. **Unverified:** the reporter’s exact kernel build,
-  prevalence beyond the reported board, and physical playback on local
-  7.3.6 hardware. The local checks covered compilation and register
-  sequencing.
-- **9.2 Record:** The candidate is an ancestor of the local
-  `origin/master` mainline ref. I checked the six requested criteria
-  against the checkout’s stable rules. [Local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Existing startup order, author’s
-hardware retest, local register-order test |
-| Fixes a real user bug | PASS | Reproduced playback I/O error |
-| Important issue | PASS | An ordinary playback request fails completely
-on affected hardware |
-| Small and contained | PASS | 14 added lines, one function, one driver
-|
-| No new features or APIs | PASS | Uses existing clock bits and register
-API |
-| Applies to the local tree | PASS | Exact diff passed the index and
-working-tree check, and the patched object compiled |
-
-- **9.3 Record:** No exception is needed. This corrects the existing
-  driver’s clock sequencing and qualifies as an ordinary user-visible
-  bug fix.
-- **9.4 Record:** Backport the upstream change unchanged to this
-  checkout.
+- [Phase 1] Read the commit message. Tags are author SoB, Iwai SoB and
+  Link:; the body states it was tested on the hardware.
+- [Phase 2] `git show --stat 75bed736620f7`: 1 file, 8 insertions.
+- [Phase 3] grep of alc269.c: `alc245_fixup_hp_mute_led_v2_coefbit`
+  (1669), the V2 enum (4391), the `[ALC245_FIXUP_HP_GPIO_LED]` entry
+  (6695) and the X360 COEF+GPIO chain (6966) are all present; no 0x8c31
+  entry.
+- [Phase 3] `git log -- alc269.c`: 40ce3ee67f232 and 8eb707581c179 are
+  LED-quirk backports already in 7.3.y.
+- [Phase 3] `git log --author=Lurin origin/master -- sound/`: only this
+  commit.
+- [Phase 4] `b4 dig -a`: single v1 [PATCH 1/1], plus one reply from
+  Iwai.
+- [Phase 4] `b4 dig -w`: Kysela, Iwai and linux-sound were on the
+  original recipients.
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check`: all 3
+  hunks apply.
+- [Phase 6] `git describe --contains` = next-20261026; the commit is in
+  origin/master (v7.4-rc5).
+- UNVERIFIED: the exact wording of Takashi Iwai's reply in the thread.
 
 **YES**
 
- sound/soc/codecs/wm8904.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/sound/soc/codecs/wm8904.c b/sound/soc/codecs/wm8904.c
-index 9e5782e50f475..c2b3da5cf249e 100644
---- a/sound/soc/codecs/wm8904.c
-+++ b/sound/soc/codecs/wm8904.c
-@@ -338,6 +338,20 @@ static int wm8904_configure_clocking(struct snd_soc_component *component)
- 		dev_dbg(component->dev, "Using %dHz FLL clock\n",
- 			wm8904->fll_fout);
- 
-+		/* The SYSCLK may already be on; if source changes to FLL, ensure
-+		 * FLL is enabled before selecting it as SYSCLK source.
-+		 */
-+		if (clock2 & WM8904_CLK_SYS_ENA) {
-+			snd_soc_component_update_bits(component,
-+						      WM8904_FLL_CONTROL_1,
-+						      WM8904_FLL_OSC_ENA,
-+						      WM8904_FLL_OSC_ENA);
-+			snd_soc_component_update_bits(component,
-+						      WM8904_FLL_CONTROL_1,
-+						      WM8904_FLL_ENA,
-+						      WM8904_FLL_ENA);
-+		}
-+
- 		clock2 |= WM8904_SYSCLK_SRC;
- 		rate = wm8904->fll_fout;
- 		break;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 91b7071006d2a..03f4f0fbe54b9 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4485,6 +4485,7 @@ enum {
+ 	ALC245_FIXUP_HP_MUTE_LED_V1_COEFBIT,
+ 	ALC245_FIXUP_HP_MUTE_LED_V2_COEFBIT,
+ 	ALC245_FIXUP_HP_X360_MUTE_LEDS,
++	ALC245_FIXUP_HP_PAVILION_14_EW1XXX_LEDS,
+ 	ALC287_FIXUP_THINKPAD_I2S_SPK,
+ 	ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_THINKPAD,
+ 	ALC287_FIXUP_CS35L41_I2C_4_THINKPAD_ACPI,
+@@ -7102,6 +7103,12 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC245_FIXUP_HP_GPIO_LED
+ 	},
++	[ALC245_FIXUP_HP_PAVILION_14_EW1XXX_LEDS] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc245_fixup_hp_mute_led_v2_coefbit,
++		.chained = true,
++		.chain_id = ALC245_FIXUP_HP_GPIO_LED
++	},
+ 	[ALC287_FIXUP_THINKPAD_I2S_SPK] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc287_fixup_bind_dacs,
+@@ -7939,6 +7946,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8c2d, "HP Victus 15-fa1xxx (MB 8C2D)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8c2f, "HP Victus 15-fb2xxx", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8c30, "HP Victus 15-fb1xxx", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
++	SND_PCI_QUIRK(0x103c, 0x8c31, "HP Pavilion Plus Laptop 14-ew1xxx", ALC245_FIXUP_HP_PAVILION_14_EW1XXX_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x8c3f, "HP Victus 15-fa1xxx (MB 8C3F)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8c46, "HP EliteBook 830 G11", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8c47, "HP EliteBook 840 G11", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
 -- 
 2.53.0
 
