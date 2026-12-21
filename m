@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214F260777BE
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DD960987DF
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=umOhvPfg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+BLXEnN
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=itXmijJc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIeG/ZsF
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 2EC1960277;
-	Mon, 21 Dec 2026 18:19:40 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2EC1960277
+	by alsa0.perex.cz (Postfix) with ESMTPS id A3969602C4;
+	Mon, 21 Dec 2026 18:19:53 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A3969602C4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873590;
-	bh=W77p06eLq/DFO3yIfEJEnCB858p4uAarFN+V1QjgdxE=;
+	s=default; t=1797873603;
+	bh=ctJGAp1roi4kvRvDY9tyggIsVM1Qxel/DUts+lGZ1Yw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=umOhvPfgeKBhAvSOQyalVEPo55Od57e2SIH41JBDXDMUPJZMFudVuk5ZsmiTt5Wnk
-	 8RXfI3zanU9lTGkL+d6bpIIGaB98ebtzpM+DNDMG3bPr3Q1dlEvtqF9QT75B7ipXxq
-	 wc7+U2hyS5Y8L8/fslhjptAVS0uluE/4uNfwawYI=
+	b=itXmijJcrCMxGD0wZbfufc2hXz0GRdT3UxwQqYynhLzjCkQ6/4F0W8kzFkh0RztO3
+	 8WpVk97ciOz/aVasbLb+yMg02tX03i+3eygkSlU+ZaoVtJtYMCtKyq0G4btVWpx/0H
+	 QZCwVUIRjE6eveRnkDMBLfSxc1mA6yQskvIkSpFM=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C361AF8080B; Mon, 21 Dec 2026 18:17:48 +0100 (CET)
+	id D7CD4F805B2; Mon, 21 Dec 2026 18:18:13 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 4C71DF80815;
-	Mon, 21 Dec 2026 18:17:48 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 8EB76F806B7;
+	Mon, 21 Dec 2026 18:18:13 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 20A20F80612; Mon, 21 Dec 2026 18:17:42 +0100 (CET)
+	id 82E12F8067B; Mon, 21 Dec 2026 18:18:07 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,72 +39,67 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873460;
-	b=icNAU5XWpIklm96c1iZ2fQhW6PElzmKskRMuW/4eLjTNgd4QxsOLuXn4w4AHut+2iJhp
-	 JJcZJJUe3PvlthSNEpW1N+ZfFPn5y+v+MijeJ2agYDhzDdY8qmFOwZCsynjUWRvkd0Plo
-	 55vjKR2p5oueq9wOZLHrlBdp9h/vpbRZTZFPYo4kKMQveWUKeuJBQONB8bCu5snjYOBlV
-	 n9UC9uH8N3Y/Qr1DWsKAHdCvDMAY57t0NFIohoLc26J713DpmnwNc3IcKxF4GR5QZUrFr
-	 i1L5DhjwiIbLK/nrAgRPUfppUiPwi11627GnT8O29HBx//ymGFU1+zib9WfKISdA64g==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873485;
+	b=R+U0NU0iiiZMETPaQ1+U1NF1kLV+ry3gbixxHg22XwagFKiy9+o6R6ocuSQwh+YgR/E5
+	 bx1lLb1CpXdSwQf7olo9gb4jhCbQh4QlPrArxhGP8gg3fsc22EjvHv0Y2or0v/5yG7poX
+	 SKyqfDmhg87U+we+T8HwuZ8ds6MQCH9VPnT7gjYwzENwZNy07PACpdj1WnnXOtfj3dqlk
+	 NAbHnE+EAXTrHT+H3gdR2NlO1waraRKMm3J08d1mERdIkLInuruLTaNwfH0KV1fvfIShD
+	 FNf5CwHr7j1OUzmKuTDldqhJwKgyqlJS8zgQcOmSuaaa03ppcFvJwx4huXCA3lvue0g==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873460;
+	c=relaxed/simple; t=1797873485;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=W77p06eLq/DFO3yIfEJEnCB858p4uAarFN+V1QjgdxE=;
-	b=Mi6CgGRFo4jAnIFwyIG4yqabIM0/Fljp8RA0OKbTUEo7jdgFGjYabfjJoXM55qXJez2A
-	 EbcJdTKZ8yJfehb6IOK4eMm6X1q9yLWVIG7MXfkOB32yLOoCYlgbDfXcMeCuhOmYrfuvG
-	 UZlMWtjQDr2qhn2GLmMZHacQPl8w8sI92F/htjG+iP9N+A6KvPIbZ95hZAfqzUPZhHCRz
-	 R8kE2IkP9wdfjLsjteKAInTMAE4QnKTi1oSDk+hLU4jgf58I5GnMEPSDOsPQZqUpZkMt8
-	 yJtNm6fAu2sD5LmrMlNO1hXNpCnvfW3s8JJtmdL++o5UT+NpGMYAB9qzim3Nai2wR6A==
+	bh=ctJGAp1roi4kvRvDY9tyggIsVM1Qxel/DUts+lGZ1Yw=;
+	b=MPYR8sjo14fu3EQUXDsmnJ+jDS2UcjfoRLJGLrBwUgJmIDloa0F8yMNqImsqJZkSrVru
+	 9LbDYJjDtZSbDufrkdcXK5e+7RblQtb8FctDzQ4oiJsgwC51YaGwV3uZHgAje7Gwy90oP
+	 K80ZwpOLDiWnRE/2u2MlgSQWvlbGnQHMHBKE/vyAo1b2Wc4TFIbQV+mFCJVL3zu0ZggsN
+	 x/f8ZnflxrlGjBcKK/dyV2HMWRWP/1uzo8ApKgSXrDttkQMr3M9la+6a4fg5GZCtyykQa
+	 SRiDIJcUwLxnZvmsR0wCQfUBu6qnKwmYfQt++ojLvA/9ImHwwNNbd8lPaQ4b2dcXKZw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=f+BLXEnN;
+ header.s=k20260515 header.b="bIeG/ZsF";
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 12973F8060C
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:17:39 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 12973F8060C
+	by alsa1.perex.cz (Postfix) with ESMTPS id 13CF8F80671
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:18:04 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 13CF8F80671
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=f+BLXEnN
+ header.s=k20260515 header.b=bIeG/ZsF
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DBE6B6224F;
-	Mon, 21 Dec 2026 17:17:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FAAF1F000DA;
-	Mon, 21 Dec 2026 17:17:36 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1F30362263;
+	Mon, 21 Dec 2026 17:18:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A3271F000DA;
+	Mon, 21 Dec 2026 17:18:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873457;
-	bh=AGLpUZwIkShfuxEW3UE+RYEKYn7OsGZgFfRTVQRSAH8=;
+	s=k20260515; t=1797873482;
+	bh=SoXcXfTm7dX6FwQHBe028SLoGjmvVXYoUze8ugYbNHg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f+BLXEnN/QZRf5gcLVmL5omDNgCNhiWRyMnG6B8nQWpuVw+ppIHOcrYAcuXU4gFwU
-	 aHjsuBQrBbmroJga3g11UP6dAnzE7ibJUesvrgyz1TlrzBcISr5M43Q2Tgsyc8aKPj
-	 fPFgWla3+YEe64XoVxLZ561cILJvypEipaHBabiaqgX88/BtaJ2N2WQA/OaoHYVW5i
-	 cwZkWCHYPX8jbORuwbwk7bIpKyTRlLeyA1WcT6EXhuIgN6oBzDpa1p7aeN5TkoWbvf
-	 0s1ozYKBnea9uW5Xq0hywZ8yv3tZa8+wqmH/Hka72R69cTD8WdLMBqDXtNka0lRkqG
-	 NNqPpbXnxUyrg==
+	b=bIeG/ZsFBj1/GtKFV/kJJGuZ8H0N3Y77BLnGWzJsEe3ufwFO+ZoHURuRU+SIr+pK/
+	 9zNHO+krPu/A24Eu9Qi+B9/frcQaKQgCSPulGI1xMsH5CNoMePEZTslRUXP9XW7eJv
+	 X5bmrzb0eIIiF1ZaUUt2QcvoYbTY1OCLjX3Kbwo1JTEnO+c75/U4V7z0tYo7IohkEN
+	 8wL3fF3qXBvzdwq77eGjRXlyeL3UjttosJ1aiIpg0rqpCyMIEtzBjUMIL8IF3j0w4w
+	 C+R7MG1kSnv+Ts0alGEEuxhSzAesRzaphw9nVu5EXkW1ruf3eURQKlgFpVfgx+LlIY
+	 dvZcp6jOKUwwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: JJ Gault <jgault87@gmail.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
+Cc: Jack Yu <jack.yu@realtek.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	cezary.rojewski@intel.com,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	peter.ujfalusi@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: Intel: soc-acpi-intel-arl-match: Add RT713
- + dual RT1320 support
-Date: Mon, 21 Dec 2026 11:50:54 -0500
-Message-ID: <20261221171316.1184659-139-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: rt1320: make SRAM registers readable
+ to stop being cached
+Date: Mon, 21 Dec 2026 11:51:08 -0500
+Message-ID: <20261221171316.1184659-153-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -115,8 +110,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 7RBEPJRJESMD6FC6RNZWUTMP76W4ZCMQ
-X-Message-ID-Hash: 7RBEPJRJESMD6FC6RNZWUTMP76W4ZCMQ
+Message-ID-Hash: DENUNIN2LY4WV6JKLZX3RKUS6SEXXNTQ
+X-Message-ID-Hash: DENUNIN2LY4WV6JKLZX3RKUS6SEXXNTQ
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -128,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/7RBEPJRJESMD6FC6RNZWUTMP76W4ZCMQ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DENUNIN2LY4WV6JKLZX3RKUS6SEXXNTQ/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -136,312 +131,336 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: JJ Gault <jgault87@gmail.com>
+From: Jack Yu <jack.yu@realtek.com>
 
-[ Upstream commit 51dc835b59caca983ed27065233be4b81cd8ac14 ]
+[ Upstream commit eb169cc54b87fc2c633c2343c6060c5955efb69d ]
 
-Add a SoundWire machine-driver match entry for boards with an RT713
-(SDCA "VB" jack/dmic variant) on link 0 and two RT1320 speaker amps
-sharing link 2 (distinguished by unique_id 0/1, left/right).
+rt1320_volatile_register() marks the SRAM ranges 0x10000000-0x10008fff
+and 0x1000c000-0x1000dfff as volatile, but regmap only honors that flag
+for a readable register and these ranges were missing from
+ rt1320_readable_register(). They were therefore cached at probe and
+replayed over SoundWire on every runtime resume, delaying the
+first PCM open after autosuspend by about a second.
 
-This exact codec pairing is already supported on Panther Lake
-(ptl_sdw_rt713_vb_l2_rt1320_l13) and Lunar Lake
-(lnl_sdw_rt713_vb_l2_rt1320_l13); Arrow Lake was missing the
-corresponding entry, so affected boards fell back to the generic
-skl_hda_dsp_generic driver and only exposed HDMI outputs.
+Make the ranges readable so the volatile flag takes effect and the SRAM
+is no longer cached. Exclude 0x1000d000-0x1000d7ff from both callbacks,
+since rt1320_rae_load() deliberately caches that tuning-tool window.
 
-Confirmed on an MSI Raider 16 Max HX B2WI (MS-2651): the kernel now
-correctly identifies the hardware and no longer falls back to the
-generic HDA driver.
-
-No dedicated topology has been built for this link0/link2 layout yet,
-so sof_tplg_filename is set to a placeholder ("sof-arl-dummy.tplg")
-rather than pointing at an existing but unrelated topology, per review
-feedback.
-
-Signed-off-by: JJ Gault <jgault87@gmail.com>
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Link: https://patch.msgid.link/20261002011532.3468261-3-yung-chuan.liao@linux.intel.com
+Signed-off-by: Jack Yu <jack.yu@realtek.com>
+Link: https://patch.msgid.link/20260924020510.3551163-1-jack.yu@realtek.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this commit to 7.3.6 (**YES**). It adds one ACPI
-match-table entry for an existing driver, so it falls under the device-
-ID/quirk exception. Without it, the MSI Raider 16 Max HX B2WI has no
-speakers, headphone jack or mic on this tree. Every symbol and helper
-the entry uses already exists here, and the patch applies cleanly on its
-own.
+**Backport `eb169cc54b87` to the checked-out v7.3.6 tree.** Its RT1320
+driver caches firmware SRAM writes and can replay them over SoundWire
+while an application waits for audio to open. The author reports about
+one second of delay on the first PCM open after autosuspend. The patch
+applies cleanly, the patched driver object builds, and a local test
+confirmed that all 2,048 tuning-tool addresses retain their intended
+cache behavior. I verified the cache mechanism locally. The timing comes
+from the [original patch report](https://lore.kernel.org/alsa-
+devel/20260924020510.3551163-1-jack.yu@realtek.com/).
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Record: subsystem is `ASoC: Intel: soc-acpi-intel-
-  arl-match`; the verb is "Add"; it adds a SoundWire machine match for
-  RT713 (VB) on link 0 plus two RT1320 amps on link 2 for Arrow Lake.
-- **1.2 Tags.** Record: SoB from JJ Gault (author), Bard Liao (Intel
-  SoundWire/SOF developer) and Mark Brown (ASoC maintainer); `Link:` to
-  patch.msgid.link `20261002011532.3468261-3`. There are no Reported-by,
-  Tested-by, Fixes or Cc: stable tags.
-- **1.3 Body.** Record: ARL boards with this codec pairing fall back to
-  `skl_hda_dsp_generic` and expose only HDMI outputs. The same pairing
-  is already supported on PTL and LNL. The author confirmed the fix on
-  an MSI Raider 16 Max HX B2WI (MS-2651). The topology name is a "dummy"
-  placeholder, per review feedback.
-- **1.4 Hidden fix?** Record: yes, in effect. It is phrased as "add
-  support", but it is the same kind of change as a device-ID or quirk
-  addition: audio is missing on a shipping laptop.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: rt1320`. The action is “make SRAM registers
+readable” so regmap honors their volatile classification. |
+| 1.2 Tags | `Signed-off-by: Jack Yu <jack.yu@realtek.com>` · `Link:
+https://patch.msgid.link/20260924020510.3551163-1-jack.yu@realtek.com` ·
+`Signed-off-by: Mark Brown <broonie@kernel.org>`. These are the complete
+trailers. |
+| 1.3 Body | The author attributes the PCM-open delay to replay of SRAM
+writes cached during hardware initialization. The message identifies
+autosuspend as the trigger and the RAE tuning window as an intentional
+exception. It gives no affected kernel version or timing trace. |
+| 1.4 Hidden fix | The subject describes a register-table change. The
+underlying bug is a mismatch between the driver’s declared volatility
+and regmap’s effective cache policy, with a reported user-visible delay.
+|
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff analysis
 
-- **2.1 Inventory.** Record: one file, about 70 lines added, nothing
-  removed. It adds data only: the `jack_dmic_endpoints[]`,
-  `rt713_vb_0_adr[]`, `rt1320_2_lr_adr[]` and
-  `arl_rt713_vb_l0_rt1320_l2[]` tables and one `snd_soc_acpi_mach`
-  entry. No functions change.
-- **2.2 Before and after.** Record: before, SOF's machine select finds
-  no match and the board falls back to HDA generic (HDMI only). After,
-  the board matches the `sof_sdw` entry, but only if a device in the
-  RT712-VB family is present (`machine_check`).
-- **2.3 Category.** Record: (h) hardware enablement through a match-
-  table entry.
-- **2.4 Quality.** Record: it mirrors the existing LNL
-  `lnl_sdw_rt713_vb_l2_rt1320_l13` and PTL entries. Two things limit
-  mis-matching on other boards:
-  - Matching needs all four conditions: link 0 and link 2 present, RT713
-    at 0x713 on link 0, RT1320 with uid 0 and uid 1 on link 2, and the
-    VB `machine_check`.
-  - The new entry sits before `arl_rt722_l0_rt1320_l2`, but RT722 boards
-    cannot match it because their part ID differs.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/rt1320-sdw.c`, with **5
+insertions and 3 deletions** across two existing callbacks. |
+| 2.2 Hunk behavior | `rt1320_readable_register()` replaces two narrow
+entries with `0x10000000–0x10008fff`, `0x1000c000–0x1000cfff`, and
+`0x1000d800–0x1000dfff`. All eight previously readable addresses remain
+covered. `rt1320_volatile_register()` splits its upper range around the
+tuning window at `0x1000d000–0x1000d7ff`. |
+| 2.3 Mechanism | On this map, `regmap_volatile()` returns false for an
+unreadable register before consulting the driver’s volatile callback.
+`regcache_write()` then caches the value. Making firmware SRAM readable
+lets its volatile classification take effect. The tuning window remains
+cacheable. [Regmap volatility check](/home/sasha/linux-
+cve/drivers/base/regmap/regmap.c:147) · [Cache write
+path](/home/sasha/linux-cve/drivers/base/regmap/regcache.c:326) |
+| 2.4 Quality and risk | The change is confined to address
+classification. The local test covered both ends of every range, the
+gaps, the old readable entries, and the entire tuning window. One
+concrete side effect is that a regmap debugfs dump can issue hardware
+reads for newly readable SRAM. I did not test such a dump on hardware.
+[Debugfs read path](/home/sasha/linux-cve/drivers/base/regmap/regmap-
+debugfs.c:257) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** Record: not applicable, nothing is modified. The file
-  has existed since ARL support was added and has had many similar entry
-  additions (`f193fb888d1da`, `242200c297030`, `25b905940832c`).
-- **3.2 Fixes: tag.** Record: none, so there is no target to follow.
-- **3.3 Related commits.** Record: this is patch 2/2. Patch 1/2 ("add
-  rt712 on link 0 config", `d25ac9e30cab5`) is an independent entry. The
-  upstream commit is `51dc835b59cac`, found in linux-next/master.
-- **3.4 Author.** Record: an external contributor, submitted through
-  Bard Liao (Intel) and applied by Mark Brown.
-- **3.5 Dependencies.** Record: every symbol the patch uses exists in
-  this tree:
-  - `spk_l_endpoint`, `spk_r_endpoint`, `sof_sdw_get_tplg_files`
-  - `snd_soc_acpi_intel_sdca_is_device_rt712_vb`
-  - the SDCA VB quirk, which covers part ID 0x713
-  - `sof_sdw` codec info for rt713
-  - SOF "dummy" topology handling, from `99c159279c6df` (already here)
+| Step | Record: |
+|---|---|
+| 3.1 Origin | Blame and the original driver source trace the mismatch
+to `bad0a07a7e61`, first released in v6.11. The original lower volatile
+range ended at `0x10007fff`. RT1321 support in `7bf9e646af9a` extended
+it to `0x10008fff`. Both commits are ancestors of local `HEAD`. |
+| 3.2 Fixes tag | There is no `Fixes:` trailer to follow. Inspection of
+the original driver independently confirmed the missing readable ranges,
+SRAM writes, and resume-time cache sync. |
+| 3.3 Related history | `22937af75abb` introduced RAE parameter loading
+and its deliberate tuning-window caching. `39dadd459c88` added sync-
+error handling. Local `598f4ba4f38a` changed when initialization presets
+run. All three leave the relevant cache classification intact. |
+| 3.4 Author | Jack Yu is a recurring Realtek codec contributor. His
+local RT1320 history includes base-clock support (`ef9c8eb30704`) and
+gain handling (`2603ea46ce5c`). `MAINTAINERS` lists Oder Chiou for
+Realtek codecs, and Liam Girdwood and Mark Brown for ASoC. |
+| 3.5 Prerequisites | The callbacks, RT1321 version-register
+definitions, RAE exception, and regmap behavior all exist locally. The
+candidate needs no companion change. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list research
 
-- **4.1 Thread.** Record: `b4 dig -a` finds a single revision (v1,
-  2026-10-02). Mark Brown's b4-ty reply says it was applied to
-  `broonie/sound for-7.4`. The thread has no objections.
-- **4.2 Reviewers.** Record: the patch went through the Intel SoundWire
-  developer (Bard Liao) and the ASoC maintainer (Mark Brown).
-- **4.3 Bug report.** Record: no separate report; the hardware
-  confirmation is in the commit message. The author has no posts on
-  lore, so the earlier review the message mentions is unverified.
-- **4.4 Series.** Record: 2/2 does not depend on 1/2.
-- **4.5 Stable list.** Record: `lei` finds no prior discussion of this
-  patch on the stable list.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched v2 by exact patch ID. It
+found v1 on September 21 and v2 on September 24, 2026. Mark Brown
+spotted that v1 would stop caching the RAE window. Jack Yu agreed and
+excluded it in v2. Brown accepted v2. Neither thread contains an
+outstanding objection or a stable nomination. [v1 review
+exchange](https://lore.kernel.org/alsa-
+devel/30dee5ebf4bc4594be6655f3f1587dd7@realtek.com/) · [v2
+acceptance](https://lore.kernel.org/alsa-
+devel/179027477362.149798.6244485054542986808.b4-ty@b4/) |
+| 4.2 Recipients | `b4 dig -w` confirmed Brown, Girdwood, Oder Chiou,
+`alsa-devel`, Lars-Peter Clausen, and Realtek developers were included.
+Brown’s reply establishes his technical review. The recipient list alone
+establishes only delivery. |
+| 4.3 Bug report | The author’s submission reports the one-second delay.
+I found no independent timing trace or affected-user count. A separate
+search hit describes a mute delay while a stream is already open and
+supplies no corroboration for SRAM replay. [Author’s
+report](https://lore.kernel.org/alsa-
+devel/20260924020510.3551163-1-jack.yu@realtek.com/) · [Separate mute
+report](https://lists.openwall.net/linux-kernel/2026/04/29/243) |
+| 4.4 Series | v1 and v2 are revisions of one patch. The maintainer’s
+reply identifies v2 as `[1/1]`. |
+| 4.5 Stable discussion | The stable-list mirror returned no exact-
+subject match. A broader symptom search returned release and review
+threads. I found no stable-specific nomination, objection, or technical
+reason to withhold this fix. [Stable archive search](https://lore-
+kernel.gnuweeb.org/stable/?q=s%3A%22make+SRAM+registers+readable%22) |
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1–5.3 Functions and callees.** Record: no functions change. The
-  table is `alt_machines` for both `arl_desc` and `arl_s_desc`
-  (`sound/soc/sof/intel/pci-mtl.c:64,94`) and is walked in
-  `sound/soc/sof/intel/hda.c:1348-1380`.
-- **5.4 Reachability.** Record: the table is read at boot during SOF
-  probe on ARL. ARL uses `mtl_chip_info` with `SOF_INTEL_ACE_1_0`. The
-  generic SoundWire machine fallback only runs on `ACE_2_0` and later
-  (`hda.c:1400-1401`), so on ARL this table entry is the only way the
-  board gets SoundWire audio.
-- **5.5 Similar patterns.** Record: the same pairing already exists for
-  LNL (`soc-acpi-intel-lnl-match.c:654,803`) and PTL (`ptl-
-  match.c:346,469`).
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The changed functions are `rt1320_readable_register()`
+and `rt1320_volatile_register()`. |
+| 5.2 Callers | Both are callbacks on the codec’s 8-bit SoundWire
+regmap. Regmap invokes them when determining read and cache eligibility.
+The 16-bit MBQ map has a separate configuration. [Driver regmap
+configurations](/home/sasha/linux-
+cve/sound/soc/codecs/rt1320-sdw.c:1044) |
+| 5.3 Callees and data flow | The callbacks only switch on the address
+and return a boolean. On SoundWire attachment, `rt1320_io_init()` can
+run a preset and `rt1320_load_mcu_patch()` writes firmware bytes through
+regmap. Separately, `rt1320_rae_load()` explicitly enables caching for
+tuning writes. [MCU loader](/home/sasha/linux-
+cve/sound/soc/codecs/rt1320-sdw.c:1786) · [Tuning-window
+handling](/home/sasha/linux-cve/sound/soc/codecs/rt1320-sdw.c:2025) |
+| 5.4 User reachability | A PCM device open reaches `__soc_pcm_open()`,
+which acquires runtime PM references for the participating components
+via `pm_runtime_get_sync()`. The codec’s resume callback calls
+`regcache_sync()`. **Replay requires a dirty cache**. A clean cache
+exits early, so the code establishes the trigger without implying that
+every resume incurs the delay. [ASoC open](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:966) · [Component PM](/home/sasha/linux-
+cve/sound/soc/soc-component.c:1224) · [Codec resume](/home/sasha/linux-
+cve/sound/soc/codecs/rt1320-sdw.c:3642) · [Cache
+sync](/home/sasha/linux-cve/drivers/base/regmap/regcache.c:415) |
+| 5.5 Similar patterns | A search of sibling Realtek SoundWire codec
+files found these exact SRAM ranges only in `rt1320-sdw.c`. The local
+example requiring different treatment is the RAE tuning window. |
 
-## Phase 6: Local tree
+### Phase 6 — Local applicability
 
-- **6.1 Code present?** Record: yes, the tree is v7.3.6 and the file and
-  all prerequisites exist.
-- **6.2 Apply.** Record: `git apply --check` succeeds; hunk 4 lands with
-  a -9 line offset because the absent 1/2 and SN624x entries shift it.
-- **6.3 Already fixed?** Record: no; this entry is not in the tree.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and bug presence | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138`. The Makefile agrees. The local driver has the
+narrow readable entries and broad volatile ranges that cause the
+mismatch. [Readable entries](/home/sasha/linux-
+cve/sound/soc/codecs/rt1320-sdw.c:893) · [Volatile
+entries](/home/sasha/linux-cve/sound/soc/codecs/rt1320-sdw.c:998) |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
+local driver differs from the candidate’s parent by one unrelated
+comment spelling. The patched `rt1320-sdw.o` built successfully against
+the checkout. No adjustment is needed. |
+| 6.3 Other fixes | The local history and live callback behavior show
+that the mismatch persists. In particular, the advanced-mode
+initialization fix changes the condition for running presets and leaves
+both callbacks intact. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1–7.2** Record: ASoC Intel SOF match tables, a peripheral area
-  that is actively developed and regularly gains board entries.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, specific to the Realtek
+RT1320/RT1321 SoundWire audio driver. The common regmap layer explains
+the behavior, but the patch changes only the codec driver. |
+| 7.2 Activity | The last 20 local codec-subsystem commits include
+runtime-PM, audio routing, and hardware fixes. The affected driver also
+has recent initialization and sync-error changes. Blame establishes that
+this particular mismatch predates them. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1–8.3 Who is affected and how badly.** Record: owners of this ARL
-  laptop. Built-in speakers, headphone jack and mic do not work; only
-  HDMI audio does. Severity is medium-high for those users, since it is
-  a functional hardware failure rather than a crash.
-- **8.4 Risk.** Record: very low. It is data only, and the strict match
-  conditions keep it off other boards.
-  - One edge case: if the installed sof-firmware is so old that it has
-    no function topologies at all, the "dummy" name gives "Function
-    topology is required, please upgrade sof-firmware". That is the same
-    behaviour as mainline, and the SOF code for it is already in this
-    tree.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_SND_SOC_RT1320_SDW` with a
+matching RT1320 or RT1321 SoundWire device. The driver supports both
+IDs. The timing report does not distinguish hardware revisions.
+[Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1826) · [Device
+IDs](/home/sasha/linux-cve/sound/soc/codecs/rt1320-sdw.c:3619) |
+| 8.2 Trigger | SRAM writes entered the cache during initialization, the
+codec autosuspended, and a subsequent resume synchronizes a dirty cache.
+An ordinary application with permission to open the PCM device can
+encounter this through normal audio use. The driver configures a 3,000
+ms autosuspend delay. [Autosuspend setup](/home/sasha/linux-
+cve/sound/soc/codecs/rt1320-sdw.c:3572) |
+| 8.3 Severity | **MEDIUM.** The documented failure is a perceptible
+delay at audio startup. The evidence establishes a synchronous I/O
+latency issue. The author reports its approximate duration. |
+| 8.4 Risk versus benefit | **Meaningful benefit for affected users, low
+backport risk.** The fix removes unnecessary SoundWire transfers from a
+path that can block PCM open. Its main compatibility constraint,
+preserving the tuning-tool cache, was identified in review and verified
+address by address. |
 
-## Phase 9: Synthesis
+### Phase 9 — Decision
 
-- **Evidence for:** it fixes non-working internal audio on real hardware
-  and is confirmed on the device; it is an exception-category table
-  entry; the infrastructure is present; it applies cleanly; the
-  maintainer applied it.
-- **Evidence against:** it is not a crash fix; it relies on users having
-  a reasonably current sof-firmware; it was queued for 7.4 rather than
-  the fixes branch.
-- **Stable rules checklist:**
-  1. Obviously correct and tested: PASS (mirrors LNL/PTL, confirmed on
-     hardware).
-  2. Fixes a real bug: PASS (audio missing on a shipping laptop).
-  3. Important: PASS, as a hardware-enablement exception.
-  4. Small and contained: PASS (about 70 lines of data, one file).
-  5. No new features or APIs: PASS (table entry only).
-  6. Applies to this tree: PASS.
-- **Exception category:** hardware match/quirk entry for an existing
-  driver.
+**9.1 Record:** The evidence for backporting is the locally verified
+cache-policy error, its reachability from normal audio use, the author’s
+latency report, the reviewed tuning exception, and a clean application
+and build. The evidence weighing against it is limited to hardware-
+specific scope, broader eligibility for direct register reads, and the
+lack of an independent hardware timing test. The actual delay across
+device revisions and the number of affected users remain unverified.
 
-## Verification
+**9.2 Record:**
 
-- [Phase 1] Read the commit message from `git show 51dc835b59cac`. No
-  Reported-by, Tested-by, Fixes or Cc: stable tags.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Listed the file's history;
-  `3f17f5a1e2b2b` (function topology by default) is in the tree.
-- [Phase 3] Grepped the file: `spk_l_endpoint`, `spk_r_endpoint`,
-  `rt1320_2_single_adr` and the `rt712_vb` `machine_check` all exist.
-- [Phase 3] Located the upstream commit on linux-next/master, together
-  with sibling `d25ac9e30cab5`.
-- [Phase 4] `b4 dig -a`: one revision. Mbox reviewed: cover letter plus
-  Mark Brown's "Applied … for-7.4"; no objections.
-- [Phase 4] `lei` searches for the author's address and on the stable
-  list both returned 0 matches.
-- [Phase 5] `sdca_device.c:65-68`: the RT712_VB quirk accepts part ID
-  0x713. `soc_sdw_utils.c:385` has the rt713 codec info.
-- [Phase 5] `hda.c:1348-1401` (machine select): every listed device must
-  be present, and the generic fallback is limited to `ACE_2_0` and
-  later. `pci-mtl.c` and `mtl.c` show ARL is `ACE_1_0`.
-- [Phase 5] `topology.c:2528-2560` and `fw-file-profile.c:72` handle
-  "dummy" topology names; `99c159279c6df` is an ancestor of HEAD.
-- [Phase 6] `git apply --check` of the upstream diff succeeds (offset -9
-  on hunk 4).
-- UNVERIFIED: the earlier review feedback the commit message refers to,
-  and which sof-firmware version ships the needed function topologies
-  for this exact layout.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The patched object builds. A
+compiled before-and-after test exercised the actual callbacks over all
+affected addresses and adjacent gaps. |
+| Fixes a real user-visible bug | **PASS** | Firmware writes can enter a
+cache that is replayed during synchronous PCM startup. The author
+reports the resulting delay. |
+| Important issue | **PASS** | A roughly one-second delay on an ordinary
+audio open is a material interactivity problem. The underlying register-
+classification error is independently verifiable. |
+| Small and contained | **PASS** | Five lines added and three removed in
+two address switches in one driver. |
+| No new feature or API | **PASS** | The diff corrects register metadata
+for existing hardware. |
+| Applies to this tree | **PASS** | Clean apply check and successful
+patched-object build on v7.3.6. |
+
+**9.3 Record:** No exception category is needed. This is an ordinary
+driver correctness fix.
+
+**9.4 Record:** The checked-out tree has the defect and all
+prerequisites. Backport the reviewed v2 change as written.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit with a path-limited subject search. `git show`
+confirmed the author, committer, body, and all three trailers. |
+| 2 | Inspected both hunks, `--numstat`, RT1321 register definitions,
+and the regmap read, write, volatility, and debugfs paths. The compiled
+callback test found **43,008** addresses in the three firmware ranges,
+**43,000** newly effectively volatile, and **2,048** tuning addresses
+still cacheable. These are address counts, not measured bus
+transactions. |
+| 3 | Used targeted `git blame`, original source and diffs, path-limited
+file and author history, and `git merge-base --is-ancestor`. Verified
+the original mismatch, its first release, the RT1321 extension, and the
+local RAE implementation. |
+| 4 | Ran `b4 dig -c eb169cc54b87`, `-a`, and `-w`. Read both revision
+threads and the separate mute report. Direct lore web queries returned
+HTTP 403, and the first standalone b4-library lookup lacked
+configuration. The initialized b4 client recovered both threads, and the
+public-inbox mirror supplied the archive search results. |
+| 5 | Semcode was unavailable. Source searches traced ALSA open,
+component runtime PM, SoundWire attachment, firmware writes, dirty-cache
+sync, Maple cache writeback, and SoundWire bus writes. A mistaken
+`drivers/soundwire/driver.c` lookup was corrected by searching the
+SoundWire directory and PM core. |
+| 6 | Checked Git identity and Makefile version, compared the
+candidate’s parent to `HEAD`, inspected related local fixes, dry-applied
+the candidate, and built a temporary patched copy. A final `git diff
+--exit-code` confirmed the checkout’s driver source was untouched. |
+| 7 | Read `MAINTAINERS`, the driver ID table, Kconfig and Makefile
+entries, and the latest 20 path-limited codec commits. |
+| 8 | Verified autosuspend configuration, the PCM-open call path, and
+the dirty-cache guard. The host exposed no enumerated SoundWire device.
+**Unverified on hardware:** before-and-after latency, per-revision
+behavior, and actual tuning-tool operation. |
+| 9 | Checked the six criteria against the [local stable-kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). Verified mainline ancestry and local applicability
+separately. The initial sandbox launcher failed before running commands
+because `/tmp` had exhausted its inodes. The checkout and verification
+commands were rerun successfully. |
 
 **YES**
 
- .../intel/common/soc-acpi-intel-arl-match.c   | 68 +++++++++++++++++++
- 1 file changed, 68 insertions(+)
+ sound/soc/codecs/rt1320-sdw.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/intel/common/soc-acpi-intel-arl-match.c b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-index 5a088005b2219..7cb5100cef7f3 100644
---- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-@@ -70,6 +70,23 @@ static const struct snd_soc_acpi_endpoint jack_amp_g1_dmic_endpoints[] = {
- 	},
- };
- 
-+static const struct snd_soc_acpi_endpoint jack_dmic_endpoints[] = {
-+	/* Jack Endpoint */
-+	{
-+		.num = 0,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+	/* DMIC Endpoint */
-+	{
-+		.num = 1,
-+		.aggregated = 0,
-+		.group_position = 0,
-+		.group_id = 0,
-+	},
-+};
-+
- static const struct snd_soc_acpi_adr_device cs35l56_2_lr_adr[] = {
- 	{
- 		.adr = 0x00023001FA355601ull,
-@@ -301,6 +318,35 @@ static const struct snd_soc_acpi_adr_device rt1320_2_single_adr[] = {
- 	}
- };
- 
-+/*
-+ * MSI Raider 16 Max HX B2WI (MS-2651): RT713 (jack/dmic, "VB" SDCA variant)
-+ * on link 0, two RT1320 speaker amps sharing link 2 (unique_id 0 = left,
-+ * unique_id 1 = right).
-+ */
-+static const struct snd_soc_acpi_adr_device rt713_vb_0_adr[] = {
-+	{
-+		.adr = 0x000030025D071301ull,
-+		.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
-+		.endpoints = jack_dmic_endpoints,
-+		.name_prefix = "rt713"
-+	}
-+};
-+
-+static const struct snd_soc_acpi_adr_device rt1320_2_lr_adr[] = {
-+	{
-+		.adr = 0x000230025D132001ull,
-+		.num_endpoints = 1,
-+		.endpoints = &spk_l_endpoint,
-+		.name_prefix = "rt1320-1"
-+	},
-+	{
-+		.adr = 0x000231025D132001ull,
-+		.num_endpoints = 1,
-+		.endpoints = &spk_r_endpoint,
-+		.name_prefix = "rt1320-2"
-+	}
-+};
-+
- static const struct snd_soc_acpi_link_adr arl_n_mrd_es9356_link1[] = {
- 	{
- 		.mask = BIT(1),
-@@ -454,6 +500,20 @@ static const struct snd_soc_acpi_link_adr arl_rt711_l0_rt1316_l3[] = {
- 	{}
- };
- 
-+static const struct snd_soc_acpi_link_adr arl_rt713_vb_l0_rt1320_l2[] = {
-+	{
-+		.mask = BIT(0),
-+		.num_adr = ARRAY_SIZE(rt713_vb_0_adr),
-+		.adr_d = rt713_vb_0_adr,
-+	},
-+	{
-+		.mask = BIT(2),
-+		.num_adr = ARRAY_SIZE(rt1320_2_lr_adr),
-+		.adr_d = rt1320_2_lr_adr,
-+	},
-+	{}
-+};
-+
- static const struct snd_soc_acpi_link_adr arl_rt722_l0_rt1320_l2[] = {
- 	{
- 		.mask = BIT(0),
-@@ -569,6 +629,14 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_arl_sdw_machines[] = {
- 		.sof_tplg_filename = "sof-arl-cs42l43-l0-cs35l56-l2.tplg",
- 		.get_function_tplg_files = sof_sdw_get_tplg_files,
- 	},
-+	{
-+		.link_mask = BIT(0) | BIT(2),
-+		.links = arl_rt713_vb_l0_rt1320_l2,
-+		.drv_name = "sof_sdw",
-+		.machine_check = snd_soc_acpi_intel_sdca_is_device_rt712_vb,
-+		.sof_tplg_filename = "sof-arl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{
- 		.link_mask = BIT(0) | BIT(2),
- 		.links = arl_rt722_l0_rt1320_l2,
+diff --git a/sound/soc/codecs/rt1320-sdw.c b/sound/soc/codecs/rt1320-sdw.c
+index 444a91755be98..0d96b0a2ae434 100644
+--- a/sound/soc/codecs/rt1320-sdw.c
++++ b/sound/soc/codecs/rt1320-sdw.c
+@@ -890,8 +890,9 @@ static bool rt1320_readable_register(struct device *dev, unsigned int reg)
+ 	case 0xf01e:
+ 	case 0xf717 ... 0xf719:
+ 	case 0xf720 ... 0xf723:
+-	case 0x1000cd91 ... 0x1000cd96:
+-	case RT1321_PATCH_MAIN_VER ... RT1321_PATCH_BETA_VER:
++	case 0x10000000 ... 0x10008fff:
++	case 0x1000c000 ... 0x1000cfff:
++	case 0x1000d800 ... 0x1000dfff:
+ 	case 0x1000f008:
+ 	case 0x1000f021:
+ 	case 0x20003000 ... 0x2000300f:
+@@ -996,7 +997,8 @@ static bool rt1320_volatile_register(struct device *dev, unsigned int reg)
+ 	case 0xf717 ... 0xf719:
+ 	case 0xf720 ... 0xf723:
+ 	case 0x10000000 ... 0x10008fff:
+-	case 0x1000c000 ... 0x1000dfff:
++	case 0x1000c000 ... 0x1000cfff:
++	case 0x1000d800 ... 0x1000dfff:
+ 	case 0x1000f008:
+ 	case 0x1000f021:
+ 	case 0x2000300e ... 0x2000300f:
 -- 
 2.53.0
 
