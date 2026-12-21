@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF9D606A688
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1278607959A
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:00:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=P3UyVWsc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tcozs6p1
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=GnJFdc/v;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkVZ8/6M
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 36E5460803;
-	Mon, 21 Dec 2026 19:00:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 36E5460803
+	by alsa0.perex.cz (Postfix) with ESMTPS id 5B9A86080F;
+	Mon, 21 Dec 2026 19:00:38 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 5B9A86080F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876031;
-	bh=xI0gRjLerfwSitXZtT4By2FKjXL0oMwX2BMJF7uvCS4=;
+	s=default; t=1797876048;
+	bh=iM0WmqFT6B7pukurXWWYaMuIrEGilCiw1bw55EHVqZk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=P3UyVWschNFGdatcX0DNcEJpZCzrCjLyhY1i/Do4JCDWzAqf27eWWS5a+cppw56JQ
-	 A9y1Oka6a1am07VBUkW634dn+FlrKFY4NoJRsXAXH7hoYCczKnIceB+ne1rwOkLe39
-	 axSKkagcsz6v60L8pv3Cq6AMDOFHMVhyfw4F97e4=
+	b=GnJFdc/vNjKzIvUm10XRteJBED22GZ8OGiL0Vn9wqgNVflhS7Vve9HDiPFQ8WvxNQ
+	 2RSzJKu/0kxKOCQoA0fs3C4V5gUkVq1wfEdnUAGxcBZL0sVSSGgxoIzEFlggmnepk/
+	 4H5lU0oanW1+tLdINykewbyXpYKL3UnLDkAehADw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8F77EF89A3F; Mon, 21 Dec 2026 18:46:38 +0100 (CET)
+	id 790A2F80C74; Mon, 21 Dec 2026 18:46:59 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 6159DF89A35;
-	Mon, 21 Dec 2026 18:46:38 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 317D6F80C76;
+	Mon, 21 Dec 2026 18:46:59 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 4F4FCF89A28; Mon, 21 Dec 2026 18:46:33 +0100 (CET)
+	id 6203EF806D5; Mon, 21 Dec 2026 18:46:53 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,64 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875191;
-	b=S1mpcwALq0lGv/LbiqRDS1LP0SuFYKLCr5Ef22/P/zyGovGi9kvgPYX516FVxIYl4hOJ
-	 qaNx00uA0hfZycvyewKFfrMgEvS61wu3ehwjUtUTe1VTM6j44GZsZ1u6u6idjM0omsTq4
-	 HhK6SeVqt60fYtDBOhX+nGygcm/I/qxiCDuDFq4H/2Qjp//kfHEe3DxKflPoMSvIZPiRF
-	 cJEv+qsVFLcZ0eWQKvOw56hA9DvR7iVdK5E0M01IPY5Ip+UQuFCEN1xMcHhtf7fMAeqcD
-	 KFhXLO6F2PEGhMsuooxjFMzKIdYmfC0I/J3GGS6v1BNDnT8UUuY3XPjdPhM6dq1XGSg==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875209;
+	b=nmdFIUNMJWPO5c7lSlzgBQzSEJbDeEaktdw6D1XTZ2vShZsimFrNCBQjwu/j0+1Gx54a
+	 3TgUuT1yxA2rVnXwxg0dhKkGQGTEIoyxY21uyN90DcOKjYmLsWlhlJnRLSECMBvh+KuFB
+	 HCBcNoahYqfRXcNOwbu6w7pWGpAhE9INTIQJi6Ina11InC5z7GwZhvCHlwERtFIdHWxHm
+	 Qt4GzhSFFev7+eEUQgqx8VUBLy5mDm70hP73fZqiYcOfx1PUBBBcDIfMsl3ikN+q/l9xQ
+	 YchM44M81DoskHCM9MaZZ7mIcdexEXpQip1Tnc44SnKYo6JDSXi7j3abKmTUNXhbeHg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875191;
+	c=relaxed/simple; t=1797875209;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xI0gRjLerfwSitXZtT4By2FKjXL0oMwX2BMJF7uvCS4=;
-	b=aNtAquN4c6amitlkpLlgOmMJbDoA9gG5xMDWcVXcQ5znizdNfPiN9yUEc09/HJYTC0n+
-	 rIktglWV+ayJ3uwH6S5YL+rGNxE1Jxq9Em/1np/ZxS7VfxaE2aCsBgeboyLx6qJhrlmOR
-	 ufOHh/en0G7SichM+z3BvkzNwmQ5yNx7Y6rbH1KkqbtGxHNdB/EBaOoTMZIeVreEa51jG
-	 C8DFh1bOC7j+SLFIOl+A6uAg0paMuApmm4p25SJVgxkp4ljhtS4D5WYleY6IQKuFHfg2i
-	 cSIR4tcXXc7l46I+WldWrWMAbeoucNHeSjnxPE6z5oUYOOnacDIePfU3cwPtLMhrRFg==
+	bh=iM0WmqFT6B7pukurXWWYaMuIrEGilCiw1bw55EHVqZk=;
+	b=fI098FpuMFwaNPz4RYzRyg+9L0xtV9jmRywC1rWmkjVZ1oWE2T1l6pRAUzFFE8PlK9ho
+	 QEFd84W3QOP72Knjt6jFNt8dAX2O0eMBJFt1qfyMQ+9JCtLwkkWQZrW0uQrOVfV1Ev25t
+	 U/TtcHQYEV65eOdkeZpU0LSCvOuKJqXpfAa1FA486QytJJUj535ekgmJFAzeiXdo99U81
+	 /hS7R8RSbaL09vsUyX7UxZv7Dokjfj4MEqMnOfXwqjPVjGj8XEHBrH8EOqRQIyNgRbPes
+	 5k2OD3dncqvJh/y7RvhKulzarjIGNsTzK/ApHMkUzIdMOGt4F5NAhX1idDZTlB3HCNQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Tcozs6p1;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b="kkVZ8/6M";
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id D4859F80897
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:46:29 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D4859F80897
+	by alsa1.perex.cz (Postfix) with ESMTPS id E1C3CF806B7
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:46:47 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz E1C3CF806B7
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Tcozs6p1
+ header.s=k20260515 header.b=kkVZ8/6M
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D888762260;
-	Mon, 21 Dec 2026 17:46:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77461F000DC;
-	Mon, 21 Dec 2026 17:46:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B677F43605;
+	Mon, 21 Dec 2026 17:46:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A51B11F000DA;
+	Mon, 21 Dec 2026 17:46:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875188;
-	bh=UmukmQP14bnwR7bgibAL3rHmM3jK3Rhxxi9KE7ypJxM=;
+	s=k20260515; t=1797875206;
+	bh=aigJWO/2GlzJ+XQR6vtOn3T5tVJQWB3A6uKOI3PG8lI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tcozs6p1POSaS20n98KnEg5vozgdxVihr3EI8F6IzdgWtcIVZUaQPqdDu81Ke86Uv
-	 RKUKUGkSyeP8gT1zVNFyaWJbtS+PtGI1s0xKX9Ygcn9xnSOKhGNaUE5fn/JWEMVRrI
-	 xlaNWqvitO1WZw5BuLVTiBfVHQtvVyljBHzPJ3eKyflGrO4Z6XvwW15GiOc/kmavyW
-	 Sf9i1miaQR52Gc/l+VJy0C3/MH4ynj1RDmlt5BebBtXNb+6RXXSoMr0ExZVl4xoDRD
-	 YDYQWHTdPPeiPm5wVbjUYgTSoZsh8lm1ODPyMSSpih+JtPDLs6nsnPVXARclI4h6mE
-	 4xqItb5TPRTGw==
+	b=kkVZ8/6MLxR11yUoHGb6Jfr+/G1/mLFH+5enPG5sAg0y5tztS6pIJymgH0pjpkpXB
+	 qZJV5hDuGXft+xRWHA2BUZ2nz8TkFIjejl3FE/vn+SlBRn53z07WNf+PIFoWzCSP22
+	 zZtd52slyReLQVBHBoDR7kKTpdGF0a/1lYEQ9xu0dViIAws6my6W7j9tUEh7tbCX6G
+	 7pCcuomTZtEyeYz0lIhaXzjmxnxPpSNkm1CqVm3opB1KDosqBr9vpCjf+Y3Qd3uk/g
+	 0M5V5ueV0KS+XtI0rhp9Z1CVHf9TRsXmpoqvFihC3kwMPnZ7/fkHDzq4ASuX+0yl1l
+	 yXG8hx/GCj97A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: mips: n64: Handle card removal properly
-Date: Mon, 21 Dec 2026 12:06:45 -0500
-Message-ID: <20261221171316.1184659-1090-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add quirk for HP Pavilion AiO
+ 24 (ALC225)
+Date: Mon, 21 Dec 2026 12:06:53 -0500
+Message-ID: <20261221171316.1184659-1098-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: WAGS36NHHZ3LXI6LFBCPWESWBTJRYDWT
-X-Message-ID-Hash: WAGS36NHHZ3LXI6LFBCPWESWBTJRYDWT
+Message-ID-Hash: WOZ47WAROW7P4VKD5XBQBWIL5DHPHUDH
+X-Message-ID-Hash: WOZ47WAROW7P4VKD5XBQBWIL5DHPHUDH
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -119,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WAGS36NHHZ3LXI6LFBCPWESWBTJRYDWT/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WOZ47WAROW7P4VKD5XBQBWIL5DHPHUDH/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -127,409 +129,193 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit e81f85fd3ca663eb005fba7ce34080180e94ae53 ]
+[ Upstream commit fd47de58575a27869357a5ca2435f9b58c01b643 ]
 
-The remove callback for snd-n64 is completely missing by some reason,
-so let's add it for consistency.  Along with it, clean up the error
-handling at probe by replacing as well by the devres-managed card
-object and auto-cleanup.
+The HP Pavilion AIO 24-xa0xxx (codec SSID 103c:84ee) uses the ALC225
+codec. The internal speakers produce no sound without a
+machine-specific fixup.
 
+Add a HDA_CODEC_QUIRK for this codec SSID using
+ALC225_FIXUP_HP_AIO_SPK so the speaker output works correctly.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=221616
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261022031113.163632-1-zhangheng@kylinos.cn
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261003105719.1070427-4-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e81f85fd3ca6` to the checked-out **Linux v7.3.6** tree. The
-strongest reason is a use-after-free on failed probe. Once the N64
-driver has requested its shared IRQ, a card-registration error frees the
-memory containing the IRQ handler’s private data. The driver core
-releases the IRQ afterward. With `CONFIG_DEBUG_SHIRQ=y`, IRQ teardown
-itself calls the handler, which immediately reads that freed data. The
-patch keeps the allocation alive through IRQ release. I verified the
-ordering in source and cross-compiled the patched driver. [N64
-probe](/home/sasha/linux-cve/sound/mips/snd-n64.c:333) · [IRQ
-teardown](/home/sasha/linux-cve/kernel/irq/manage.c:1951) · [ALSA card
-destruction](/home/sasha/linux-cve/sound/core/init.c:601)
+I recommend YES for v7.3.6. The patch is a one-line hardware quirk that
+makes the internal speakers work on the HP Pavilion AiO 24-xa0xxx. It
+applies cleanly here, and the fixup it reuses is already in this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1** Record: [ALSA: hda/realtek] [Add] [quirk entry so the HP
+  Pavilion AiO 24-xa0xxx (codec SSID 103c:84ee) gets the existing
+  ALC225_FIXUP_HP_AIO_SPK fixup].
+- **1.2** Record: tags are `Link:` bugzilla #221616, the author's SoB
+  (Zhang Heng, kylinos), `Link:` patch.msgid, and the maintainer's SoB
+  (Takashi Iwai). There is no Fixes:, Reported-by:, Tested-by: or Cc:
+  stable tag, which is expected for a candidate here.
+- **1.3** Record: without a machine-specific fixup the internal speakers
+  are silent. The fix adds a codec-SSID quirk pointing at an existing
+  fixup. No versions are named.
+- **1.4** Record: this is not a disguised fix. It is an ordinary quirk-
+  table entry, which is an explicit stable exception category.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **ALSA: mips: n64**. The verb is **Handle**. The stated intent
-is to give the N64 sound card a removal path. |
-| 1.2 | The complete trailers are `Signed-off-by: Takashi Iwai
-<tiwai@suse.de>` and `Link:
-https://patch.msgid.link/20261003105719.1070427-4-tiwai@suse.de`. There
-are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
-trailers. |
-| 1.3 | Iwai identifies missing removal handling and proposes managed
-card allocation plus automatic probe-error cleanup. The message gives no
-affected version, user symptom, crash trace, or test result. [Original s
-ubmission](https://patch.msgid.link/20261003105719.1070427-4-
-tiwai@suse.de) |
-| 1.4 | There is a hidden fix. Changing how the card is allocated
-changes when its embedded IRQ data can be freed. The commit message does
-not discuss that lifetime. |
+## Phase 2: Diff analysis
+- **2.1** Record: one file, `sound/hda/codecs/realtek/alc269.c`, +1/-0.
+  The only change is one entry in the `alc269_fixup_tbl[]` table.
+  Surgical.
+- **2.2** Record: before, a machine with codec SSID 103c:84ee had no
+  fixup (speakers silent). After, it gets ALC225_FIXUP_HP_AIO_SPK, an
+  HDA_FIXUP_VERBS fixup that writes COEF 0x10 = 0x0220 on vendor widget
+  0x20.
+- **2.3** Record: category is (h) hardware workaround, a quirk table
+  entry.
+- **2.4** Record: obviously correct. `snd_hda_pick_fixup()`
+  (`sound/hda/common/auto_parser.c:1022-1035`) scans the table in order,
+  and a `match_codec_ssid` entry only matches on the codec SSID. The odd
+  position (between 0x8e43 and 0x8e60) therefore only matters for
+  machines with this exact codec SSID. Nothing else in the tree uses
+  0x84ee. The regression risk is essentially limited to this one
+  machine.
 
-### Phase 2 — Diff analysis
+## Phase 3: Git history
+- **3.1** Record: the fixup `ALC225_FIXUP_HP_AIO_SPK` (alc269.c:4256,
+  5851) was added by 763183f76d6bc ("Add quirk for HP Pavilion AiO 24
+  speaker", 103c:85ba). That commit is an ancestor of v7.3, so it is in
+  this tree.
+- **3.2** Record: no Fixes: tag. The bug is missing hardware support,
+  not a regression.
+- **3.3** Record: the upstream commit is fd47de58575a2, first in
+  next-20261026 and present in origin/master (v7.4-rc5). It is
+  standalone. The only prerequisite, 763183f76d6bc, is in this tree.
+- **3.4** Record: Zhang Heng is a frequent realtek quirk contributor. He
+  also wrote the prerequisite and other HP/Acer quirks here.
+- **3.5** Record: no other dependencies. `git apply --check` on v7.3.6
+  succeeds (hunk at offset -170, no fuzz).
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/mips/snd-n64.c`, **28 insertions and 33
-deletions**. The patch adds `n64audio_free()` and changes
-`n64audio_probe()`. |
-| 2.2 | **Hunk 1** adds a destructor that frees the 32 KiB coherent DMA
-ring if allocated. **Hunk 2** switches to `snd_devm_card_new()` and
-gives the local card pointer an `snd_card_free` scope cleanup. **Hunk
-3** installs the destructor and converts DMA, mapping, and PCM creation
-errors to direct returns. **Hunk 4** converts IRQ and card-registration
-errors to direct returns, clears the local pointer on success, and
-removes the old cleanup labels. The error codes are preserved. |
-| 2.3 | **Memory lifetime.** In v7.3.6, `priv` resides inside the
-unmanaged card allocation. On registration failure, `snd_card_free()`
-ultimately frees that allocation while the managed IRQ still retains
-`priv`. With a managed card, ALSA still disconnects and destroys card
-resources on the error return, but leaves the backing allocation to
-devres. The IRQ was acquired later, so devres releases it first. [Card
-allocation](/home/sasha/linux-cve/sound/core/init.c:243) · [Private
-data](/home/sasha/linux-cve/sound/core/init.c:300) · [Reverse devres
-release](/home/sasha/linux-cve/drivers/base/devres.c:540) |
-| 2.4 | The destructor uses the same device, size, CPU address, and DMA
-address as the allocation. The null guard covers allocation failure.
-Clearing the local pointer preserves successful probe, and ALSA’s
-`releasing` guard handles subsequent cleanup calls. The change is
-confined to initialization and teardown. [ALSA release
-guard](/home/sasha/linux-cve/sound/core/init.c:665) |
+## Phase 4: Mailing list and external research
+- **4.1** Record: `b4 dig` found it as `[PATCH 2/2]` (v1, 2026-10-22),
+  the only revision. Takashi Iwai replied "Applied both patches now."
+  Patch 1/2 is an unrelated ASUS VivoBook X509JB mic quirk, so this one
+  stands alone. There were no NAKs or objections.
+- **4.2** Record: the subsystem maintainer (Takashi Iwai) applied it.
+- **4.3** Record: bugzilla #221616 (REST API):
+  - Comment 0: on an untainted kernel the internal speakers only pop and
+    give no audio.
+  - Comment 5: the author suggested the COEF 0x10 = 0x220 verb.
+  - Comment 8: the reporter confirmed that "the two commands thankfully
+    allow for speaker output."
+  - Comment 16: the author submitted "the patch that restores the
+    speakers".
+  - Later comments discuss a separate boot/shutdown pop.
+- **4.4** Record: a later series (2026-10-29) proposed a depop rework of
+  this fixup plus an `alc225_shutup` change. Takashi questioned the 1/2
+  because it affects every ALC225 device. The author said he would
+  rework it into one quirk-specific patch. None of it is in
+  origin/master as of v7.4-rc5. That work targets a separate pop-noise
+  issue and does not affect whether this patch makes the speakers work.
+- **4.5** Record: a lei search of the stable list for "Pavilion AiO 24"
+  found nothing.
 
-### Phase 3 — Git history
+## Phase 5: Code semantic analysis
+- **5.1** Record: no functions are modified, only table data.
+- **5.2–5.4** Record: the table is used by `snd_hda_pick_fixup()` during
+  realtek codec probe. The fixup's verbs are applied at codec init and
+  resume. It runs only on the matching machine, at probe and resume, and
+  is not reachable from userspace.
+- **5.5** Record: the sibling entry `HDA_CODEC_QUIRK(0x103c, 0x85ba, "HP
+  Pavilion AiO 24", ALC225_FIXUP_HP_AIO_SPK)` already exists in this
+  tree (line 7565), so this is the same fix on a sister SKU.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the original source identify `1448f8acf4cc6` (`sound:
-Add n64 driver`). It already requested a managed shared IRQ before card
-registration and freed the unmanaged card on error. The commit is an
-ancestor of local `HEAD` and v5.12-rc1, and is absent from v5.11. The
-first mainline release was v5.12. |
-| 3.2 | No `Fixes:` target was supplied. I inspected the introducing
-commit directly and checked the intervening file history. |
-| 3.3 | `c88fb897c1fb5` corrected MMIO error checks, `be471fe332f7f`
-checked IRQ resource lookup, and `a544684b790f3` switched to
-`platform_get_irq()`. Later changes addressed strings and locking. All
-retain the card/IRQ release order under review. |
-| 3.4 | `MAINTAINERS` lists Takashi Iwai as a sound maintainer. His
-local MIPS audio history includes `b10b93d1930b1`, an N64 locking
-conversion. He also reviewed the original N64 driver. [SOUND
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 | The relevant cleanup-helper commit, `f1d565dc92955`, is an
-ancestor of `HEAD`. Both `snd_devm_card_new()` and
-`DEFINE_FREE(snd_card_free, ...)` are present. The N64 patch builds
-independently of the other driver conversions. [Local ALSA
-declarations](/home/sasha/linux-cve/include/sound/core.h:311) |
+## Phase 6: The local tree
+- **6.1** Record: the tree is v7.3.6. The file, the fixup enum and its
+  definition all exist, so the bug (no quirk for 103c:84ee) is present.
+- **6.2** Record: clean apply was verified with `git apply --check`.
+- **6.3** Record: the candidate is not in HEAD (`merge-base --is-
+  ancestor` fails), and no 0x84ee entry exists.
 
-### Phase 4 — Mailing-list evidence
+## Phase 7: Subsystem context
+- **7.1** Record: sound/hda realtek codec driver, rated IMPORTANT
+  (widely used laptop and desktop audio). The change itself is machine-
+  specific.
+- **7.2** Record: very active. Quirk additions land almost daily and
+  routinely go to stable.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID to **v1, patch 3/9**, posted
-October 3, 2026. The retrieved thread contained the cover letter and
-nine patches. It contained no review reply, objection, test report, or
-stable nomination. `b4 dig -a` found only v1.
-[Patch](https://patch.msgid.link/20261003105719.1070427-4-tiwai@suse.de)
-· [Cover
-letter](https://patch.msgid.link/20261003105719.1070427-1-tiwai@suse.de)
-|
-| 4.2 | `b4 dig -w` identified Takashi Iwai and `linux-
-sound@vger.kernel.org`. The mail headers confirm submission to the sound
-list. Independent review was unverified. |
-| 4.3 | The `Link:` points to the patch submission. The archive search
-for N64 card removal or use-after-free returned the patch itself. I
-found no separate incident report or affected-user count. |
-| 4.4 | The cover letter describes a cleanup series. Its other eight
-patches convert other sound drivers, including HAL2 and SGI O2. None
-changes the shared helper or the N64 file. |
-| 4.5 | Searches of the stable archive and a stable-list-filtered
-archive query returned “No results found” for the N64 removal/UAF terms.
-I found no stable-specific technical objection. |
+## Phase 8: Impact and risk
+- **8.1** Record: affects owners of the HP Pavilion AiO 24-xa0xxx only.
+- **8.2** Record: triggers on every boot for those users.
+- **8.3** Record: internal speakers give no sound output, a total loss
+  of a core device function. Severity is MEDIUM–HIGH for affected users
+  (not a crash).
+- **8.4** Record: benefit is high for affected users. Risk is very low:
+  one table line, an existing fixup already used for the sister SKU, and
+  matching limited to one codec SSID.
 
-### Phase 5 — Code semantics and reachability
+## Phase 9: Synthesis
+- **9.1** For: real user bug with reporter confirmation, maintainer-
+  applied, a one-line quirk, the prerequisite fixup is already in v7.3,
+  clean apply, and the sister SKU already uses the same fixup. Against:
+  no Tested-by on the commit itself, although the reporter tested the
+  exact verbs. A separate boot/shutdown pop remains unfixed upstream,
+  but that does not hurt this fix.
+- **9.2** Stable rules:
+  1. Obviously correct and tested: PASS (reporter tested the verbs,
+     maintainer applied).
+  2. Real bug: PASS.
+  3. Important: PASS (non-working speakers; hardware quirk exception).
+  4. Small: PASS (+1 line).
+  5. No new features or APIs: PASS.
+  6. Applies to the local tree: PASS (verified).
+- **9.3** Record: exception category is hardware quirk (audio codec
+  quirk).
+- **9.4** Decision: backport.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The affected functions are `n64audio_probe()` and the new
-`n64audio_free()`. The existing `n64audio_isr()` establishes why the
-lifetime matters. |
-| 5.2 | `n64audio_init()` passes the probe to `platform_driver_probe()`
-for synchronous binding. ALSA calls the new destructor through
-`card->private_free` during `snd_card_do_free()`. The IRQ subsystem
-calls `n64audio_isr()` with the `priv` pointer supplied by probe. |
-| 5.3 | Probe creates the card, DMA ring, MMIO mappings, and PCM, then
-requests the shared IRQ and calls `snd_card_register()`. Registration
-can fail in `device_add()`, including on allocation failure. The ISR
-accesses `priv->mi_reg_base` before it can decide whether the interrupt
-belongs to the audio device. [Registration](/home/sasha/linux-
-cve/sound/core/init.c:899) · [Device allocation](/home/sasha/linux-
-cve/drivers/base/core.c:3606) · [ISR](/home/sasha/linux-
-cve/sound/mips/snd-n64.c:108) |
-| 5.4 | A failed probe reaches `device_unbind_cleanup()`, then
-`devres_release_all()`, then the IRQ resource’s `free_irq()`. With
-shared-IRQ debugging enabled and ordinary unthreaded handling,
-`__free_irq()` invokes the registered handler. For an early card-
-registration failure this establishes a read through the stale pointer
-without requiring active playback, a hardware interrupt at a particular
-instant, or a userspace removal operation. [Driver-core
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) · [Managed IRQ
-release](/home/sasha/linux-cve/kernel/irq/devres.c:19) · [Handler
-invocation](/home/sasha/linux-cve/kernel/irq/manage.c:1951) |
-| 5.5 | The local HAL2 and SGI O2 drivers explicitly free their cards at
-removal. Within `sound/mips`, N64 is the driver that combines the
-managed IRQ request with this unmanaged card-error path. |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-Its N64 source blob is `f17e63f2ff5a6`, the exact patch preimage. The
-affected cleanup is present. |
-| 6.2 | `git apply --check --verbose` passed without adjustment. In an
-isolated build, the exact patched source compiled into a big-endian
-MIPS-III object with `CONFIG_MACH_NINTENDO64=y`, `CONFIG_SND_N64=y`, and
-`CONFIG_DEBUG_SHIRQ=y`. |
-| 6.3 | The local source and path-limited history show no equivalent
-lifetime fix. The probe still frees the card before returning the
-registration error. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** — the ALSA driver for the Nintendo 64. `SND_N64`
-is a boolean requiring `MACH_NINTENDO64` and built-in ALSA.
-[Kconfig](/home/sasha/linux-cve/sound/mips/Kconfig:27) |
-| 7.2 | The N64 file has six commits in local history, including its
-introduction. The wider MIPS audio directory continued to receive
-maintenance, including `3d481c056453f`, an SGI O2 IRQ cleanup fix. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is limited to kernels built with N64 audio support. The
-board registers the audio device during initialization. [Board
-registration](/home/sasha/linux-cve/arch/mips/n64/init.c:105) |
-| 8.2 | The verified trigger is a card-registration failure after IRQ
-acquisition. Its field frequency is unknown. Ordinary removal has little
-weight here: the driver is built in, the platform helper suppresses
-sysfs bind/unbind, and the driver core excludes such drivers from its
-debug remove/reprobe test. No unprivileged trigger was verified.
-[Platform probe policy](/home/sasha/linux-
-cve/drivers/base/platform.c:1062) · [Remove-test
-condition](/home/sasha/linux-cve/drivers/base/dd.c:653) |
-| 8.3 | **HIGH** for the affected error path. The verified failure is a
-kernel read through freed memory. No observed panic, corruption, or
-exploit is claimed. |
-| 8.4 | The benefit is narrow but concrete. Regression risk is low: the
-patch uses existing ALSA lifetime machinery, preserves error returns,
-and leaves PCM operations unchanged. The cross-build reduces integration
-uncertainty. Runtime behavior on an N64 remains untested here. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** Evidence for backporting is the verified stale IRQ
-pointer, a kernel configuration that invokes the handler during
-teardown, correct release ordering after the change, an exact source
-match, and a successful target build. Evidence against is the limited
-platform and error-path exposure, the cover letter’s cleanup-only
-rationale, and the lack of an independently reported runtime test. Field
-incidence and actual crash outcomes remain unverified.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS at source-review and cross-build
-level.** The managed allocation outlives the IRQ. Hardware runtime
-testing is unverified. |
-| Fixes a real bug affecting users | **PASS.** Failed initialization can
-leave IRQ teardown accessing a freed card allocation. |
-| Important issue | **PASS.** Kernel use-after-free, with a concrete
-call path in this tree. |
-| Small and contained | **PASS.** One driver, 61 changed lines. The
-default three-context diff has 105 hunk-body lines. The identical edits
-with one line of context produce a 96-line complete diff that also
-passes `git apply --check`. |
-| No new feature or API | **PASS.** The patch uses existing ALSA and
-devres interfaces and adds one driver-private destructor. |
-| Applies to the local tree | **PASS.** Exact preimage, clean
-applicability check, and successful N64 object build. |
-
-**9.3 Record:** No device-ID, quirk, DT, build-fix, or documentation
-exception applies.
-
-**9.4 Record:** The failed-probe use-after-free warrants the backport to
-v7.3.6 independently of the stated removal rationale.
-
-### Verification
-
-- **Phase 1:** Located the exact subject in path-limited upstream
-  history and read the complete commit body and trailers.
-- **Phase 2:** Inspected all four diff hunks and `--numstat`. Traced
-  private storage, managed allocation, the destructor, and the repeat-
-  release guard in local ALSA core.
-- **Phase 3:** Ran line-limited blame, inspected the original driver and
-  intervening fixes, checked release and prerequisite ancestry with
-  `merge-base --is-ancestor`, and searched file, author, and function
-  history with path limits.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read the ten-
-  message mbox. The installed `b4` required separate revision and
-  recipient queries. Direct archive-page requests failed, and two
-  intermediate `b4` requests returned HTTP 503. The mbox retrieval
-  succeeded. Public-inbox searches returned the original patch for the
-  general query and no matches for the stable queries.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace platform probe, ALSA registration and
-  destruction, failed-bind cleanup, reverse devres release, IRQ callback
-  invocation, and sibling drivers.
-- **Phase 6:** Checked `HEAD`, Makefile version, source blob IDs, local
-  history, and patch applicability. Verified the compiled source hash
-  equals the candidate’s postimage, `8cc001c58d5e6`. `file` identified
-  the MIPS-III object, and `llvm-nm` confirmed `n64audio_free` and the
-  reference to `snd_devm_card_new`.
-- **Phase 7:** Checked `MAINTAINERS`, N64 Kconfig and Makefile
-  selection, and the last 20 MIPS audio history entries.
-- **Phase 8:** Checked board registration, bind-attribute suppression,
-  the driver-core remove-test condition, and shared-IRQ teardown. The
-  isolated build configuration confirmed that N64 audio and shared-IRQ
-  debugging can be enabled together.
-- **Phase 9:** Compared the candidate with the local stable rules,
-  counted the context-inclusive diff, and checked the shorter-context
-  form. **Unverified:** runtime behavior on hardware, field frequency,
-  independent testing, and any unprivileged trigger. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+## Verification
+- [Phase 1] Read the full upstream commit fd47de58575a2 with `git show`.
+  Tags match the candidate.
+- [Phase 2] Confirmed `ALC225_FIXUP_HP_AIO_SPK` is a COEF 0x10 = 0x0220
+  verb fixup (alc269.c:5851-5858). Read `snd_hda_pick_fixup()` to
+  confirm linear, codec-SSID-specific matching.
+- [Phase 3] `git log -S` traced the fixup to 763183f76d6bc. `git merge-
+  base --is-ancestor 763183f76d6bc v7.3` succeeds, so the prerequisite
+  is in the base release.
+- [Phase 3] `git describe --contains fd47de58575a2` gives next-20261026.
+  The commit is in origin/master (v7.4-rc5).
+- [Phase 4] `b4 dig -a`: single v1 revision, PATCH 2/2. A lei thread
+  fetch shows Takashi's "Applied both patches now".
+- [Phase 4] Bugzilla 221616 REST comments: the reporter confirmed
+  speaker output with the COEF verbs (comment 8).
+- [Phase 4] Read the later depop series and Takashi's concern about it.
+  `git grep` of origin/master shows the fixup is still the static verb
+  table, so no follow-up has landed.
+- [Phase 4] lei search of the stable list: no prior discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeds. The candidate is not in HEAD and no 0x84ee entry exists.
 
 **YES**
 
- sound/mips/snd-n64.c | 61 ++++++++++++++++++++------------------------
- 1 file changed, 28 insertions(+), 33 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/mips/snd-n64.c b/sound/mips/snd-n64.c
-index f17e63f2ff5a6..8cc001c58d5e6 100644
---- a/sound/mips/snd-n64.c
-+++ b/sound/mips/snd-n64.c
-@@ -273,6 +273,15 @@ static const struct snd_pcm_ops n64audio_pcm_ops = {
- 	.close =	n64audio_pcm_close,
- };
- 
-+static void n64audio_free(struct snd_card *card)
-+{
-+	struct n64audio *priv = card->private_data;
-+
-+	if (priv->ring_base)
-+		dma_free_coherent(card->dev, 32 * 1024, priv->ring_base,
-+				  priv->ring_base_dma);
-+}
-+
- /*
-  * The target device is embedded and RAM-constrained. We save RAM
-  * by initializing in __init code that gets dropped late in boot.
-@@ -280,14 +289,14 @@ static const struct snd_pcm_ops n64audio_pcm_ops = {
-  */
- static int __init n64audio_probe(struct platform_device *pdev)
- {
--	struct snd_card *card;
-+	struct snd_card *card __free(snd_card_free) = NULL;
- 	struct snd_pcm *pcm;
- 	struct n64audio *priv;
- 	int err, irq;
- 
--	err = snd_card_new(&pdev->dev, SNDRV_DEFAULT_IDX1,
--			   SNDRV_DEFAULT_STR1,
--			   THIS_MODULE, sizeof(*priv), &card);
-+	err = snd_devm_card_new(&pdev->dev, SNDRV_DEFAULT_IDX1,
-+				SNDRV_DEFAULT_STR1,
-+				THIS_MODULE, sizeof(*priv), &card);
- 	if (err < 0)
- 		return err;
- 
-@@ -296,29 +305,24 @@ static int __init n64audio_probe(struct platform_device *pdev)
- 	spin_lock_init(&priv->chan.lock);
- 
- 	priv->card = card;
-+	card->private_free = n64audio_free;
- 
- 	priv->ring_base = dma_alloc_coherent(card->dev, 32 * 1024, &priv->ring_base_dma,
- 					     GFP_DMA|GFP_KERNEL);
--	if (!priv->ring_base) {
--		err = -ENOMEM;
--		goto fail_card;
--	}
-+	if (!priv->ring_base)
-+		return -ENOMEM;
- 
- 	priv->mi_reg_base = devm_platform_ioremap_resource(pdev, 0);
--	if (IS_ERR(priv->mi_reg_base)) {
--		err = PTR_ERR(priv->mi_reg_base);
--		goto fail_dma_alloc;
--	}
-+	if (IS_ERR(priv->mi_reg_base))
-+		return PTR_ERR(priv->mi_reg_base);
- 
- 	priv->ai_reg_base = devm_platform_ioremap_resource(pdev, 1);
--	if (IS_ERR(priv->ai_reg_base)) {
--		err = PTR_ERR(priv->ai_reg_base);
--		goto fail_dma_alloc;
--	}
-+	if (IS_ERR(priv->ai_reg_base))
-+		return PTR_ERR(priv->ai_reg_base);
- 
- 	err = snd_pcm_new(card, "N64 Audio", 0, 1, 0, &pcm);
- 	if (err < 0)
--		goto fail_dma_alloc;
-+		return err;
- 
- 	pcm->private_data = priv;
- 	strscpy(pcm->name, "N64 Audio");
-@@ -331,28 +335,19 @@ static int __init n64audio_probe(struct platform_device *pdev)
- 	strscpy(card->longname, "N64 Audio");
- 
- 	irq = platform_get_irq(pdev, 0);
--	if (irq < 0) {
--		err = -EINVAL;
--		goto fail_dma_alloc;
--	}
-+	if (irq < 0)
-+		return -EINVAL;
-+
- 	if (devm_request_irq(&pdev->dev, irq, n64audio_isr,
--				IRQF_SHARED, "N64 Audio", priv)) {
--		err = -EBUSY;
--		goto fail_dma_alloc;
--	}
-+				IRQF_SHARED, "N64 Audio", priv))
-+		return -EBUSY;
- 
- 	err = snd_card_register(card);
- 	if (err < 0)
--		goto fail_dma_alloc;
-+		return err;
- 
-+	card = NULL; /* probe succeeded, don't release as error */
- 	return 0;
--
--fail_dma_alloc:
--	dma_free_coherent(card->dev, 32 * 1024, priv->ring_base, priv->ring_base_dma);
--
--fail_card:
--	snd_card_free(card);
--	return err;
- }
- 
- static struct platform_driver n64audio_driver = {
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 0f72a19ed1c3e..ff7ca083fc4c8 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8056,6 +8056,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8e3a, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8e43, "HP Laptop 15-fd2xxx", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
++	HDA_CODEC_QUIRK(0x103c, 0x84ee, "HP Pavilion AiO 24", ALC225_FIXUP_HP_AIO_SPK),
+ 	SND_PCI_QUIRK(0x103c, 0x8e60, "HP OmniBook 7 Laptop 16-bh0xxx", ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8e61, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e62, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
 -- 
 2.53.0
 
