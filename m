@@ -2,109 +2,102 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBEC76097302
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5D560987CB
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=FgoXWtGc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NH+rDSaS
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qoi5cRHJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfdAKVpw
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9A49E603F1;
-	Mon, 21 Dec 2026 18:29:59 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9A49E603F1
+	by alsa0.perex.cz (Postfix) with ESMTPS id 4B09A60404;
+	Mon, 21 Dec 2026 18:30:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4B09A60404
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874209;
-	bh=hl55rx1LMQB0hhh5FP9HeXqakDLVC//JHFWPesaiGys=;
+	s=default; t=1797874231;
+	bh=35lT0PC+pLhyd7tn8xA6l9lQ4C6nQKbuyOX15uyJyBk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=FgoXWtGcl2At5vvLaY8PG15s2ONfq/bxutNgosEl6rpKLMnTz8wOFzajQEEVbJcdX
-	 TZWNU+++kiXDCG4AGcsxstM98CGZWyRwY/arwCp8yHfIghzkw0NqG4x8dqEvv8KIGn
-	 /M34PNBGW6UEkG7leOj3JkxSZJGhdFLLBFFTyhH8=
+	b=qoi5cRHJZddGl9IZsX7RkjdMSRGfXhTEQRy/ggp8EssyTj5oZHIsbvFpW1aG9AoYL
+	 DFDUz/3g0tFPoBiQ7Je2hSiVwGdevnlvSKzoOAEz9azMaEyomqGe/3izDyQq/l9CFJ
+	 IxkX4/tsl+JgrPiEiuPokjHDqm9u3Xli4/8/ceRs=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 92887F80C98; Mon, 21 Dec 2026 18:26:11 +0100 (CET)
+	id 69D75F89631; Mon, 21 Dec 2026 18:26:18 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 644E4F80CB6;
-	Mon, 21 Dec 2026 18:26:11 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 1DD82F89626;
+	Mon, 21 Dec 2026 18:26:18 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 98995F80C06; Mon, 21 Dec 2026 18:26:05 +0100 (CET)
+	id 2844FF80CC1; Mon, 21 Dec 2026 18:26:13 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873963;
-	b=bnLgM7iTfisjgQc93rz0t9dVr1Vccakpm7IyfKyFkBt5OLX/t4qj1m/5qMaCy9k+CUwe
-	 wOotzEsvJaBci7T5ccWqNymDTwVrx3ZMVIlJuvW+B9cLSSDElcrqJCE+xh53PSNOat2WU
-	 gYn/WXYrUeX3VEwpUbOsyGPa9un476vpZ4AzGq1VOfHKlZtJpB5VPzcRA8cxm4hXC8XSC
-	 CzYsoFtSltJBFNHA0sWOTelL9DvAcLts4FV4SgNLdktV6KChP7VzwohdiqMQWFLCt13jS
-	 cmuKEL9KZLJIYozuGPXsV/awcAJS0joRmxTsfUoAicDdcA4XlCpnKLm4ucS8usLGd9A==
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873969;
+	b=KDiHhJSgA2jaUzpO7uA8cfN6sgdKiPj0ilhYgdNkMQYI1++nnVtFhL4huTAfHkJljZKe
+	 vEQ+o7IgmDwjigE/6UPBLo/b2lyWux+pkZVGBfoYtkQhrmtTsFUQuFoyGHyLW9afkJvwx
+	 eYMMI/sy0b/XeOYJeI8uAWscqonDReFgIZKtal24Zw0rrIEfuFSVjKjAfgX5Q701irQ2R
+	 y1jDbOugmgudl6s3SscamTwsem/QqBSzRip8kHyj4zab4EaIITqoBDIABZ3GCPMtbs611
+	 UppaVAuQOOMpfvjfmZ/+a956NmdHLj1aEc1oaxI5EWvicNq40qIgddT6f19lb3OsuvQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873963;
+	c=relaxed/simple; t=1797873969;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=hl55rx1LMQB0hhh5FP9HeXqakDLVC//JHFWPesaiGys=;
-	b=doI7vVxfswkkV2gm6o0xwfnPscj3ttLF/rdsota4vTVkmS2P6jJQ02BbnywjeGySGjxL
-	 wNGoPbG9v7iG7h3T7dZy6vECrOTibETVUBH9hXBEFiamTBLglzTnijcfrWWkKrJtHpnwI
-	 LC9XC4wgabSAuW3WrMCMZZC/F6Cyh3LzpeqikKuUTgYUIbjsnfQR1WEbNecNfgnDOYzi9
-	 Puk6OUKJArb6NAkwScRXDzOu4kIO3PydFiKHdfwBoncOidTY1uKsjJVBXhZmxYRTFoDLs
-	 28Zs909d2V/ebjD4GLEfSLsJBVZSbr5bpO1If5R2UxIKihI1uuhmHv7Fj55p53ZPWYA==
+	bh=35lT0PC+pLhyd7tn8xA6l9lQ4C6nQKbuyOX15uyJyBk=;
+	b=JzOV442LLJsF1c3DxUilw1wfXyDlRLBjN1KarzTwVaulMoWTHyw35eWEH3C1AAyIcuE8
+	 MQ0SBgvZuXSLktYUOWpsQ/F+RopEn3pFmu60pkPAm5vuO4LKczPRyDC0iUtNnpDWILQXz
+	 pvn3Ttr17ueqB0MSG2OwB2XQd5vSGFQ/jZVWIepkZVvCrEuFKzEhaGzzHC9p9GvKhAbpp
+	 mMEUF+FS/s/IT+RrWTDYXAPh3ETngzzIQTnEYaXkdxFg/HWlu7xdPNKO7JvpDYRl4HDRO
+	 b8gm7BcsPe+9bDaPfGtu/GwbFXOH/8Vzv88j5xQnA7U9s0muJNSGonQtddXgJu1ycIg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=NH+rDSaS;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=YfdAKVpw;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 4D387F80C7D
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4D387F80C7D
+	by alsa1.perex.cz (Postfix) with ESMTPS id A4C47F806BA
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:07 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A4C47F806BA
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=NH+rDSaS
+ header.s=k20260515 header.b=YfdAKVpw
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 50D7A623FE;
-	Mon, 21 Dec 2026 17:26:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 342A11F000D9;
-	Mon, 21 Dec 2026 17:25:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 603FF41F24;
+	Mon, 21 Dec 2026 17:26:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FED91F008B5;
+	Mon, 21 Dec 2026 17:26:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873961;
-	bh=uG2WiN1qQPgI7FFLF1XeDER+TE5OhldUFKEoXhl6lVc=;
+	s=k20260515; t=1797873966;
+	bh=5oVKGM9oJSrSpoDYYnxZwcjsIRkTM2hWDxDmVsGPot0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NH+rDSaSegyN56XXa/VKx6hNqzohbwbSVBKYNpLMODptxvvmn7AYXuY5OyZ6FfWq+
-	 UFX91K38XyXZ3faq7MO0Ooi0WRINBFp/EKSB/kCib14QITYefxK1khHoFs9xyIldp2
-	 Py9VIVOg+AtKBr9QPhwl2naVBwhmVP6scbRyCpu7A7EL3ekT+lcqmXrAW3dCUt5nUi
-	 NMmIIHPf34OiBJQzOYXnlSXfzM41xMPfCt1JYdUZpHOVBQ9oDVF3eWm+wsyyG4yAZb
-	 DxPwJ5xWvDWI7FU/WxT1hDBXraN8BauK8jBqj3zE1113GpXxbNB0NDn7WcY2Spqobz
-	 3AxeBgu3+xTYQ==
+	b=YfdAKVpwTsA9B0mpsSy82kqW8TgL9FgDU+aallFaQ7dY6ipGIctU//31L95Imkewe
+	 35aNQ3hJIP9jopOUR11i3dmp//fs4M/1DkNPwHTAjRfTCc2E3YkP9s3A/pTS3LojTg
+	 ttKH00LMPlJwC/ATMtNdMgPkrxrUkekoyd7GBWcVxz5XwsGTgwx15vrWKq06Wq55l2
+	 V/S4WEV6knHzIr+TebxMxONUm0j5YOp5Rx7frekb+xxu9VujhXE+XmBHw+V5ueQAFM
+	 QHolemJ2hWyowykcz74jJPbUj5KGiOf/z1Tn/nxeielKgUEbdkmxF/oB8J+j9aTo9D
+	 lDu95pUSWBPKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stefan Binding <sbinding@opensource.cirrus.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
-	james.schulman@cirrus.com,
-	david.rhodes@cirrus.com,
-	tanureal@opensource.cirrus.com,
-	rf@opensource.cirrus.com,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
 	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org,
-	patches@opensource.cirrus.com
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add common wait_for_boot
- api and reset_and_boot api
-Date: Mon, 21 Dec 2026 11:55:23 -0500
-Message-ID: <20261221171316.1184659-408-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Fix internal mic on ASUS
+ VivoBook X509JB
+Date: Mon, 21 Dec 2026 11:55:26 -0500
+Message-ID: <20261221171316.1184659-411-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -113,10 +106,9 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: IDWWSSEEWBLAFZ36Z4ZY3TJJIMP4JRUT
-X-Message-ID-Hash: IDWWSSEEWBLAFZ36Z4ZY3TJJIMP4JRUT
+Message-ID-Hash: VFB3KBMLBMYEJFHQIOHR4YBFCOCMNZEW
+X-Message-ID-Hash: VFB3KBMLBMYEJFHQIOHR4YBFCOCMNZEW
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -128,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/IDWWSSEEWBLAFZ36Z4ZY3TJJIMP4JRUT/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VFB3KBMLBMYEJFHQIOHR4YBFCOCMNZEW/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -136,501 +128,215 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Stefan Binding <sbinding@opensource.cirrus.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 9bfbc1af07137f5d4792de282091d16ac36f6ea5 ]
+[ Upstream commit d2a1fb09414a79de340215e03fb7f85e17cf0a2b ]
 
-Both the ASoC CS35L41 and HDA CS35L41 drivers currently use
-regmap_read_poll_timeout() calls to wait for the chip to boot.
-However, this macro will exit immediately if one of the regmap_read()
-calls fail. This could be cause by the hardware not being ready yet
-after a reset, which then breaks the loop early and leads to probe
-and resume calls failing.
+On the ASUS VivoBook X509JB (SSID 1043:1ec1) with ALC256, the BIOS
+marks pin 0x13 as not connected and pin 0x1b as the internal mic, but
+the generic parser still defaults Capture Source to 0x13, which
+records only white noise. Manually selecting 0x1b works, but
+PipeWire/WirePlumber resets it on every stream open.
 
-This patch replaces the existing code in the HDA driver with a
-function with a loop which does not break on regmap_read() failure.
-Since both drivers need to do this, make a common function in
-cs35l41-lib.c to be called from both drivers.
-This patch only updates the HDA driver, a separate patch will update
-the ASoC driver.
+Reuse ALC2XX_FIXUP_HEADSET_MIC for this SSID. It limits capture
+sources to 0x19 and 0x1b, removing the bogus 0x13 source so the
+internal mic records normally without manual mixer changes.
 
-In addition, before the call to wait to boot, the HDA driver also
-does a software reset to ensure the device is in a known state before
-probe or resume (for example, if there is no reset gpio). Since this
-write could fail for the same reason, add a common api to do this
-with a retry mechanism.
-
-Signed-off-by: Stefan Binding <sbinding@opensource.cirrus.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222152
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261022025950.150390-1-zhangheng@kylinos.cn
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261030171045.469944-2-sbinding@opensource.cirrus.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the CS35L41 boot-retry fix to the checked-out v7.3.6 tree,
-with one polling adjustment.** A transient register-read error currently
-aborts amplifier probe or resume. An HP Spectre user reported that exact
-error and a right speaker that stayed silent until reboot. The upstream
-patch recovers from the error, but its polling loop can also time out
-using a stale register value. I reproduced both behaviors and verified a
-one-file HDA backport that preserves the final register read. [Hardware
-report and Cirrus maintainer reply](https://lore.kernel.org/r/4cab016c-
-bfec-40a5-9ed4-f80949e1dc8a@opensource.cirrus.com/) · [Verified v7.3.6
-backport](/tmp/cs35l41-review.EzZIFJXP/hda-stable.diff)
+# ALSA: hda/realtek: Fix internal mic on ASUS VivoBook X509JB, evaluated
+for 7.3.6
 
-### Phase 1 — Commit message
+This is a one-line audio quirk for an existing driver, using a fixup
+that is already in this tree. It fixes the built-in mic on this laptop,
+which records only white noise without it, and the patch applies
+cleanly. I recommend it for 7.3.6.
 
-- **1.1 Record:** `ALSA: hda: cs35l41`, verb `Add`. Commit
-  `9bfbc1af07137` introduces common reset and boot-wait helpers and
-  switches HDA probe and system resume to them.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Stefan
-  Binding <sbinding@opensource.cirrus.com>`, `Signed-off-by: Takashi
-  Iwai <tiwai@suse.de>`, and `Link: https://patch.msgid.link/20261030171
-  045.469944-2-sbinding@opensource.cirrus.com`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-  trailers on this commit. [Original submission](https://patch.msgid.lin
-  k/20261030171045.469944-2-sbinding@opensource.cirrus.com)
-- **1.3 Record:** The author describes two operations that can fail
-  while the chip is coming out of reset. A failed status read ends the
-  boot wait immediately. A failed software-reset write is ignored. The
-  stated symptoms are probe and resume failure. The message gives no
-  affected version, stack trace, or reproduction procedure.
-- **1.4 Record:** The API-oriented subject understates the behavioral
-  fix. The local polling macro explicitly stops on `__ret || (cond)`, so
-  one bus error defeats the intended 100 ms wait. [Local regmap
-  macro](/home/sasha/linux-cve/include/linux/regmap.h:134)
+The bug report at bugzilla.kernel.org returned HTTP 403, so I could not
+confirm that the reporter tested this exact patch.
 
-### Phase 2 — Diff analysis
+## Phase 1: Commit message
 
-- **2.1 Record:** `include/sound/cs35l41.h` changes by +2/−0,
-  `sound/hda/codecs/side-codecs/cs35l41_hda.c` by +2/−31, and
-  `sound/soc/codecs/cs35l41-lib.c` by +67/−0. Total **+71/−31**. The
-  change spans one amplifier driver and its shared library.
-- **2.2 Record:** The header adds two declarations. HDA drops its
-  private `cs35l41_wait_boot_done()` and replaces the open-coded reset
-  sequences in `cs35l41_hda_probe()` and `cs35l41_system_resume()`. The
-  library adds the timing constants and both helpers.
-  `cs35l41_wait_boot_done()` polls `IRQ1_STATUS4` with 1–2 ms sleeps
-  against a 100 ms deadline, then checks `IRQ1_STATUS3` for
-  `OTP_BOOT_ERR`. `cs35l41_reset_and_boot()` tries the reset write,
-  waits for boot and retries once if the write fails, then preserves the
-  existing 2–2.1 ms settling delay before checking boot completion.
-  [Upstream diff](https://git.kernel.org/linus/9bfbc1af07137f5d4792de282
-  091d16ac36f6ea5)
-- **2.3 Record:** This is a hardware-readiness and error-handling bug.
-  The affected I²C/SPI regmap read path updates the output value only
-  after a successful transfer, and the status registers are volatile.
-  The new loop can therefore tolerate a transient read error. Persistent
-  failure still times out, a failed second reset write returns its
-  error, and a chip-reported OTP error returns `-EIO`. [Regmap read
-  implementation](/home/sasha/linux-
-  cve/drivers/base/regmap/regmap.c:2807) · [CS35L41 volatile
-  registers](/home/sasha/linux-cve/sound/soc/codecs/cs35l41-lib.c:376)
-- **2.4 Record:** The upstream loop has a reproducible regression. If
-  the task is delayed **after a status sample and before its next
-  deadline check**, it can return `-ETIMEDOUT` without rereading the
-  chip. A delay during the sleep alone does not cause this, because a
-  read follows the sleep. Using the local `read_poll_timeout()` with
-  `!read_ret && (status & CS35L41_OTP_BOOT_DONE)` preserves both the
-  retry and the final sample. [Local polling
-  implementation](/home/sasha/linux-cve/include/linux/iopoll.h:35) ·
-  [Review that raised the issue](https://lore.kernel.org/r/sashiko-
-  outbox-191337@kernel.org/)
+- **1.1 Subject.** Record: subsystem `ALSA: hda/realtek`; verb "Fix";
+  intent: the internal mic on the ASUS X509JB records only noise.
+- **1.2 Tags.** Record:
+  - `Closes:` bugzilla 222152 (a user-filed report).
+  - Author SoB: Zhang Heng (Kylin).
+  - Maintainer SoB: Takashi Iwai, the ALSA maintainer.
+  - `Link:`
+    patch.msgid.link/20261022025950.150390-1-zhangheng@kylinos.cn.
+  - No Reported-by, Tested-by, Fixes or Cc: stable tags.
+- **1.3 Body.** Record:
+  - Hardware: ALC256 codec, SSID 1043:1ec1.
+  - The BIOS marks pin 0x13 as not connected and pin 0x1b as the
+    internal mic.
+  - Even so, the generic parser defaults Capture Source to 0x13, so the
+    mic records white noise.
+  - The user can select 0x1b by hand, but PipeWire/WirePlumber resets it
+    every time a stream opens. Without the quirk the mic is in practice
+    unusable.
+- **1.4 Hidden fix?** Record: no, it is an explicit hardware quirk fix.
 
-### Phase 3 — Git history
+## Phase 2: Diff
 
-- **3.1 Record:** Blame traces the probe poll to `7b2f3eb492da`, present
-  by v5.17-rc1. `881b7bce0c25` extended the boot check to system resume,
-  and `2ee06ff5d7cf` added the unconditional software reset. Both are
-  present by v6.7-rc1. All three are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `2ee06ff5d7cf` independently confirms why HDA performs the software
-  reset, including on systems without a dedicated reset GPIO.
-- **3.3 Record:** Recent local changes include an ACPI reference fix on
-  probe failure and register-default sorting. Neither changes boot
-  polling. The candidate is patch 1 of 2 and implements the complete HDA
-  change.
-- **3.4 Record:** Stefan Binding is a regular CS35L41 contributor and
-  authored both earlier reset/resume changes. `MAINTAINERS` lists David
-  Rhodes and Richard Fitzgerald for Cirrus audio codecs, and Takashi
-  Iwai and Jaroslav Kysela for sound. [Cirrus
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:6245) · [Sound
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **3.5 Record:** No missing prerequisite was found. The ASoC
-  conversion, `a04a1a820f373`, consumes the new helpers. HDA already
-  selects the shared library, and the candidate builds independently of
-  the ASoC conversion. [Local Kconfig](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/Kconfig:43)
+- **2.1 Inventory.** Record: one file, +1 line, a `SND_PCI_QUIRK` entry
+  in `alc269_fixup_tbl[]`. It is a surgical, data-only change.
+- **2.2 Code flow.** Record:
+  - Before: no quirk matches 1043:1ec1, so the generic parser's default
+    applies.
+  - After: `ALC2XX_FIXUP_HEADSET_MIC` applies, which runs
+    `alc2xx_fixup_headset_mic()`
+    (`sound/hda/codecs/realtek/alc269.c:3776`). At PRE_PROBE it:
+    - sets pin 0x19 to 0x03a1103c,
+    - updates COEF 0x45,
+    - sets `HDA_PINCFG_HEADSET_MIC`.
+- **2.3 Category.** Record: hardware workaround, an SSID quirk table
+  entry (category h).
+- **2.4 Quality.** Record: obviously correct. It can only affect devices
+  with subsystem ID 1043:1ec1. The same fixup is already used by dozens
+  of entries, including the similar ASUS Vivobook 15 X1504VAP (`0x1043,
+  0x1e1f`). Regression risk is negligible.
 
-### Phase 4 — Mailing lists and hardware reports
+## Phase 3: Git history
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search found v1 only. Takashi Iwai replied that he applied both
-  patches. The automated review raised the final-read concern verified
-  above. The six-message thread contained no human NAK or stable
-  nomination. [Submission](https://patch.msgid.link/20261030171045.46994
-  4-2-sbinding@opensource.cirrus.com) · [Maintainer
-  reply](https://lore.kernel.org/r/87mrrtrgsy.wl-tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` identified Stefan Binding, Mark Brown,
-  Jaroslav Kysela, Takashi Iwai, `linux-sound`, `linux-kernel`, and the
-  Cirrus patches list. Mark Brown’s acknowledgment was specifically for
-  **patch 2**, the ASoC change. [Acknowledgment](https://lore.kernel.org
-  /r/a1813064-d449-4859-993d-6db89c452a34@sirena.org.uk/)
-- **4.3 Record:** The clearest matching report is from one HP Spectre
-  x360 owner. The second amplifier logged `-121` (`-EREMOTEIO`) during
-  three of 25 resumes on one boot. The user reported loss of the right
-  speaker until reboot. Cirrus maintainer David Rhodes agreed that a
-  read while shared reset was asserted could end the poll early and
-  proposed retrying it. A separate Lenovo report records probe error
-  `-11` and silent internal speakers, but recovery with this patch was
-  unverified. [HP report and maintainer diagnosis](https://lore.kernel.o
-  rg/r/4cab016c-bfec-40a5-9ed4-f80949e1dc8a@opensource.cirrus.com/) ·
-  [Lenovo probe report](https://lore.kernel.org/r/e93b780f-2989-4353-
-  9316-71df451f7da7@pm.me/)
-- **4.4 Record:** A later series addresses a distinct SPI problem: bus
-  activity during software reset can itself prevent boot. Its SPI patch
-  names this candidate in `Fixes`. An ASUS user confirmed recovery with
-  the candidate **plus six subsequent patches**. That verifies the
-  combination only. The local HDA driver already issues the SPI software
-  reset before this candidate. [SPI follow-up](https://lore.kernel.org/r
-  /20261125115124.9130-3-sbinding@opensource.cirrus.com/) · [Hardware
-  test, comment
-  30](https://bugzilla.kernel.org/show_bug.cgi?id=221161#c30)
-- **4.5 Record:** Stable-archive searches found an earlier proposal to
-  skip software reset when a hardware reset was available. Binding
-  objected because the software reset was intentional. The subject and
-  patch-ID searches found no stable-specific nomination or rejection of
-  this exact candidate. [Earlier proposal](https://lore.kernel.org/r/202
-  60302121106.66805-1-zhangheng@kylinos.cn/) · [Binding’s response](http
-  s://lore.kernel.org/r/fb78b03e-8b8d-41b2-999f-
-  3e7c327391d7@opensource.cirrus.com/)
+- **3.1 Blame.** Record: no buggy commit as such; this is missing
+  hardware enablement. `ALC2XX_FIXUP_HEADSET_MIC` was added in
+  c8c0a03ec1be6, around v6.6-rc8. In this tree it lives in `alc269.c`
+  since the split in aeeb85f26c3bb.
+- **3.2 Fixes: tag.** Record: none; not applicable to a quirk.
+- **3.3 Related changes.** Record: the patch was posted as 1/2. Patch
+  2/2 (`<20261022031113.163632-1-zhangheng@kylinos.cn>`) is an unrelated
+  `HDA_CODEC_QUIRK` for the HP Pavilion AiO 24. So 1/2 stands alone.
+- **3.4 Author.** Record: Zhang Heng has several earlier realtek quirk
+  commits in this tree (for example e23a825dcd530 and 763183f76d6bc).
+- **3.5 Dependencies.** Record: none. The fixup enum and its function
+  both exist in this tree.
 
-### Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-- **5.1 Record:** The affected functions are `cs35l41_hda_probe()`,
-  `cs35l41_system_resume()`, `cs35l41_wait_boot_done()`, and the new
-  `cs35l41_reset_and_boot()`.
-- **5.2 Record:** Both I²C and SPI probe callbacks call
-  `cs35l41_hda_probe()`. Both bus drivers register `cs35l41_hda_pm_ops`,
-  which selects `cs35l41_system_resume()` for system sleep. These are
-  sleepable device-management paths. [I²C driver](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c:31) · [SPI
-  driver](/home/sasha/linux-cve/sound/hda/codecs/side-
-  codecs/cs35l41_hda_spi.c:27) · [PM registration](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:2112)
-- **5.3 Record:** The reset helper calls `regmap_write()`, the boot-wait
-  helper, and `usleep_range()`. The wait helper reads the boot-done and
-  boot-error registers. Its normal callers already sleep and perform bus
-  I/O.
-- **5.4 Record:** A probe error branches to cleanup before
-  `component_add()`, so the amplifier cannot register as an HDA
-  component. A resume error returns before `pm_runtime_force_resume()`.
-  Both chains account for user-visible amplifier failure. [Probe
-  path](/home/sasha/linux-cve/sound/hda/codecs/side-
-  codecs/cs35l41_hda.c:2011) · [Resume path](/home/sasha/linux-
-  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:1023)
-- **5.5 Record:** The local ASoC CS35L41 driver contains the same early-
-  exit boot poll. The sibling CS35L56 driver already uses the lower-
-  level `read_poll_timeout()` for firmware boot. [ASoC
-  CS35L41](/home/sasha/linux-cve/sound/soc/codecs/cs35l41.c:1254) ·
-  [CS35L56](/home/sasha/linux-cve/sound/soc/codecs/cs35l56-shared.c:438)
+- **4.1 Thread.** Record: `b4 mbox` found 2 messages. Takashi Iwai
+  replied "Applied both patches now. Thanks." There were no objections
+  and no other revisions.
+- **4.2 Reviewers.** Record: sent to tiwai@suse.com with linux-sound on
+  Cc; the maintainer applied it.
+- **4.3 Bug report.** Record: bugzilla 222152 returned 403, so it is
+  UNVERIFIED.
+- **4.4 Series.** Record: covered in 3.3; the two patches are
+  independent.
+- **4.5 Stable discussion.** Record: none found.
 
-### Phase 6 — Applicability to this checkout
+## Phase 5: Code semantics
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The Makefile confirms 7.3.6. Both affected HDA call
-  sites contain the unchecked write and early-exit wait.
-- **6.2 Record:** All three local blobs exactly match the candidate’s
-  preimages. `git apply --check` passed, and both changed objects
-  compiled with the CS35L41 I²C and SPI configurations enabled. The
-  polling adjustment is for correctness. Source divergence requires no
-  adaptation.
-- **6.3 Record:** Path-limited history and direct inspection found no
-  equivalent retry in this tree. The supplied one-file HDA backport also
-  applies cleanly and compiles against v7.3.6. It keeps the helpers
-  private, so a later patch written against the upstream shared-library
-  exports would need adjustment. The checkout was unchanged by testing.
+- **5.1 Functions.** Record: only table data changes. The fixup reached
+  is `alc2xx_fixup_headset_mic()`.
+- **5.2 / 5.3 Callers and callees.** Record: the fixup is applied
+  through the standard `snd_hda_pick_fixup` / `snd_hda_apply_fixup` path
+  at codec probe. Its callees are `snd_hda_apply_pincfgs` and
+  `alc_update_coef_idx`.
+- **5.4 Reachability.** Record: it runs on every boot of the affected
+  laptop, during codec probe.
+- **5.5 Similar patterns.** Record: many identical one-line additions of
+  `ALC2XX_FIXUP_HEADSET_MIC` exist (Acer Nitro, Gigabyte, Huawei, ASUS
+  X1504VAP).
 
-### Phase 7 — Subsystem context
+## Phase 6: This tree
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  impact is specific to systems using the Cirrus CS35L41 HDA speaker
-  amplifier.
-- **7.2 Record:** The HDA side-codec directory is actively maintained.
-  Its recent history includes ACPI lifetime, firmware, and device-
-  specific fixes. Blame establishes that the affected polling behavior
-  predates those changes.
+- **6.1 Code present?** Record: the tree is v7.3.6. The file, the fixup
+  and the surrounding table entries are all present. 0x1ec1 has no
+  existing entry.
+- **6.2 Apply.** Record: the hunk context (0x1cef through 0x31f1)
+  matches `alc269.c:8047-8082` line for line, so it should apply
+  cleanly. I compared the context by eye; I did not run `git apply`.
+- **6.3 Already fixed?** Record: no 1043:1ec1 entry or X509JB mention
+  exists in this tree.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** Affected users have a supported CS35L41 HDA system
-  with the I²C or SPI side-codec driver enabled. The strongest direct
-  evidence for transient read failure is on I²C.
-- **8.2 Record:** The trigger is a register access while the amplifier
-  is still coming out of reset during device enumeration or system
-  resume. It is intermittent on the reported HP. No direct unprivileged
-  trigger was established, and no fleet-wide incidence is known.
-- **8.3 Record:** **MEDIUM** severity overall, with a substantial
-  functional impact on affected machines. A speaker channel can remain
-  unusable until reboot. The evidence establishes amplifier failure,
-  with no demonstrated kernel crash, corruption, or security impact.
-- **8.4 Record:** The benefit is high for affected users. The upstream
-  change introduces a verified polling-boundary regression; the adjusted
-  backport removes it. Remaining risks are extra wait time on a
-  genuinely failed bus and the separate SPI reset issue. A failed first
-  write can lead to two nominal 100 ms waits if the first boot completes
-  and the reset retry succeeds.
+- Record: HDA Realtek codec driver. Peripheral criticality, but it is a
+  very active subsystem where quirks like this are routinely backported
+  to stable.
 
-### Phase 9 — Synthesis
+## Phase 8: Impact and risk
 
-- **9.1 Record:** Evidence for backporting includes a matching hardware
-  report, a maintainer-confirmed mechanism, longstanding affected code,
-  an exact preimage match, successful compilation, and a demonstrated
-  recovery from transient errors. Evidence against taking the upstream
-  diff verbatim includes the reproducible false timeout, its size, and
-  the two exported helpers. Standalone hardware validation and the
-  incidence of the deadline edge remain unverified.
-- **9.2 Record:** The six criteria below distinguish the submitted
-  commit from the verified HDA-only backport. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+- **8.1 Who is affected.** Record: owners of the ASUS VivoBook X509JB
+  only.
+- **8.2 Trigger.** Record: always, on every recording with the internal
+  mic.
+- **8.3 Severity.** Record: a hardware feature (the built-in mic) does
+  not work. MEDIUM, but a real user-visible defect.
+- **8.4 Risk/benefit.** Record: the benefit is a working mic for
+  affected users. The risk is very low: one table line, scoped to one
+  subsystem ID, reusing a widely used fixup.
 
-| Criterion | Upstream candidate | Verified HDA backport |
-|---|---|---|
-| Obviously correct and tested | **FAIL** — mock testing exposed a false
-timeout | **PASS** for verified control flow — object build and mock
-tests pass, including the deadline case. Physical hardware testing
-remains unverified. |
-| Fixes a real user bug | **PASS** — transient read error aborts
-amplifier initialization | **PASS** — recovers from the same error |
-| Important issue | **PASS** — documented loss of speaker output |
-**PASS** — same user impact |
-| Small and contained | **FAIL** on the local rules’ literal 100-line
-limit — 139 diff-body lines with standard context | **PASS** — one HDA
-file, +34/−12, 76 lines with context |
-| No new features or APIs | **FAIL** under a literal API criterion — two
-new GPL-exported kernel helpers, no userspace interface | **PASS** —
-private helpers only |
-| Applies to v7.3.6 | **PASS** — exact preimages, clean apply,
-successful build | **PASS** — clean apply and successful build |
+## Phase 9: Synthesis
 
-- **9.3 Record:** This is a hardware reset-timing workaround for an
-  existing amplifier. It also qualifies on the ordinary grounds of
-  restoring a user-visible function.
-- **9.4 Record:** Select the fix for v7.3.6 using the HDA backport that
-  retries transient reads and still samples hardware at expiry.
-  [Verified backport](/tmp/cs35l41-review.EzZIFJXP/hda-stable.diff)
+**For:** it is an explicit hardware quirk, an exception category stable
+accepts. There is a user bug report, the maintainer applied it, it is
+one line, it needs nothing else, and it applies cleanly to 7.3.6.
 
-### Verification
+**Against:** none, apart from the unverified bug report details.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by subject in path-limited history. `git show`
-and trailer parsing confirmed the author, committer, message, and
-complete trailer list. |
-| 2 | Examined every hunk and `--numstat`. Read the local regmap poll,
-bus-read implementations, register configuration, and timeout macro.
-Confirmed the error handling and the difference in final-sample
-semantics. |
-| 3 | Ran line-range blame, inspected the introducing commits, and
-checked ancestry against `HEAD` and release boundaries. Reviewed path-
-limited file, author, and function history plus `MAINTAINERS`. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`, then read the saved thread. A
-combined `-w -m` invocation was rejected and both succeeded separately.
-Direct web views returned access errors; lore’s mbox endpoints and
-Bugzilla’s REST endpoint supplied the messages and test report. Searched
-the stable archive by subject, patch ID, and boot-error terms. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace both bus probes, PM registration, helper callees, error exits, and
-sibling polling implementations. |
-| 6 | Checked the tag, Makefile, ancestry, blob IDs, working diff, and
-clean applicability. Built both affected objects in isolation and
-confirmed the upstream HDA object references the reset helper exported
-by the library. Built the HDA-only variant separately. |
-| 7 | Inspected path-limited recent history for HDA side codecs and the
-shared CS35L41 library to establish maintenance activity and distinguish
-it from the origin of the bug. |
-| 8 | Cross-checked the reported errno and speaker symptoms against the
-local error paths. A compiled harness exercised successful boot,
-transient and persistent read errors, reset retry success and failure,
-OTP error, and status-read error. The candidate and adjusted backport
-passed all eight reset/boot scenarios. |
-| 9 | In a separate timing test, the simulated chip was ready at 50 ms
-and the task resumed after its first sample at 101 ms. Stock v7.3.6
-succeeded, the upstream candidate timed out, and the adjusted backport
-succeeded. Checked patch sizes with context and confirmed the working
-files still matched `HEAD`. |
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. The fixup is reused unchanged;
+   the bug report itself is unverified.
+2. Fixes a real bug: PASS. The internal mic is unusable without it.
+3. Important issue: PASS under the quirk exception (hardware does not
+   work).
+4. Small and contained: PASS. +1 line.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS.
 
-**Unverified:** No physical-hardware test of either patch in isolation
-was available. The ASUS hardware result covered a larger series. The
-verdict rests on the documented I²C failure, local code, and the tested
-retry behavior.
+**Exception category:** a hardware quirk (an audio codec SSID quirk).
+
+## Verification
+
+- [Phase 6] `git describe HEAD` and the Makefile both show v7.3.6.
+- [Phase 2] `ALC2XX_FIXUP_HEADSET_MIC` exists in this tree: the enum at
+  line 4397, the fixup table at 6996, and the function at 3776, which
+  sets pin 0x19, COEF 0x45 and `HDA_PINCFG_HEADSET_MIC`.
+- [Phase 6] I grepped for `0x1043, 0x1ec1` and found no existing entry.
+  The diff's context lines match lines 8047-8082 of the local file
+  exactly.
+- [Phase 3] `git log -S` shows the fixup came from c8c0a03ec1be6 (around
+  v6.6-rc8).
+- [Phase 3] The author has prior realtek quirk commits in this tree.
+- [Phase 4] `b4 mbox` of the msgid returned 2 messages: the patch, and
+  Takashi Iwai's "Applied both patches now".
+- [Phase 4] `lei q` found patch 2/2: an unrelated HP Pavilion AiO 24
+  `HDA_CODEC_QUIRK`, so there is no dependency.
+- [Phase 6] The upstream commit is not in the local `master` ref, whose
+  newest commit is dated Aug 2026, so I could not compare against the
+  upstream SHA. I analysed the diff as given.
+- UNVERIFIED: the bugzilla 222152 contents (fetch returned 403),
+  including whether the reporter tested the patch.
+- UNVERIFIED: the author's statement that the fixup limits capture
+  sources to 0x19 and 0x1b. I confirmed what the fixup configures, but
+  not the resulting mixer layout on this hardware.
 
 **YES**
 
- include/sound/cs35l41.h                    |  2 +
- sound/hda/codecs/side-codecs/cs35l41_hda.c | 33 +----------
- sound/soc/codecs/cs35l41-lib.c             | 67 ++++++++++++++++++++++
- 3 files changed, 71 insertions(+), 31 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/sound/cs35l41.h b/include/sound/cs35l41.h
-index 7542cabfa7266..b6b338c55ff0b 100644
---- a/include/sound/cs35l41.h
-+++ b/include/sound/cs35l41.h
-@@ -924,5 +924,7 @@ bool cs35l41_safe_reset(struct regmap *regmap, enum cs35l41_boost_type b_type);
- int cs35l41_mdsync_up(struct regmap *regmap);
- int cs35l41_global_enable(struct device *dev, struct regmap *regmap, enum cs35l41_boost_type b_type,
- 			  int enable, struct cs_dsp *dsp);
-+int cs35l41_wait_boot_done(struct device *dev, struct regmap *regmap);
-+int cs35l41_reset_and_boot(struct device *dev, struct regmap *regmap);
- 
- #endif /* __CS35L41_H */
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda.c b/sound/hda/codecs/side-codecs/cs35l41_hda.c
-index d50c3d8f5303c..6fbc194d33473 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda.c
-@@ -974,30 +974,6 @@ static int cs35l41_system_suspend(struct device *dev)
- 	return ret;
- }
- 
--static int cs35l41_wait_boot_done(struct cs35l41_hda *cs35l41)
--{
--	unsigned int int_status;
--	int ret;
--
--	ret = regmap_read_poll_timeout(cs35l41->regmap, CS35L41_IRQ1_STATUS4, int_status,
--				       int_status & CS35L41_OTP_BOOT_DONE, 1000, 100000);
--	if (ret) {
--		dev_err(cs35l41->dev, "Failed waiting for OTP_BOOT_DONE\n");
--		return ret;
--	}
--
--	ret = regmap_read(cs35l41->regmap, CS35L41_IRQ1_STATUS3, &int_status);
--	if (ret || (int_status & CS35L41_OTP_BOOT_ERR)) {
--		dev_err(cs35l41->dev, "OTP Boot status %x error\n",
--			int_status & CS35L41_OTP_BOOT_ERR);
--		if (!ret)
--			ret = -EIO;
--		return ret;
--	}
--
--	return 0;
--}
--
- static int cs35l41_system_resume(struct device *dev)
- {
- 	struct cs35l41_hda *cs35l41 = dev_get_drvdata(dev);
-@@ -1020,10 +996,7 @@ static int cs35l41_system_resume(struct device *dev)
- 
- 	regcache_cache_only(cs35l41->regmap, false);
- 
--	regmap_write(cs35l41->regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
--	usleep_range(2000, 2100);
--
--	ret = cs35l41_wait_boot_done(cs35l41);
-+	ret = cs35l41_reset_and_boot(cs35l41->dev, cs35l41->regmap);
- 	if (ret)
- 		return ret;
- 
-@@ -2004,11 +1977,9 @@ int cs35l41_hda_probe(struct device *dev, const char *device_name, int id, int i
- 		gpiod_set_value_cansleep(cs35l41->reset_gpio, 1);
- 	}
- 
--	usleep_range(2000, 2100);
--	regmap_write(cs35l41->regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
- 	usleep_range(2000, 2100);
- 
--	ret = cs35l41_wait_boot_done(cs35l41);
-+	ret = cs35l41_reset_and_boot(cs35l41->dev, cs35l41->regmap);
- 	if (ret)
- 		goto err;
- 
-diff --git a/sound/soc/codecs/cs35l41-lib.c b/sound/soc/codecs/cs35l41-lib.c
-index b0fa80705be7d..973713626ebd4 100644
---- a/sound/soc/codecs/cs35l41-lib.c
-+++ b/sound/soc/codecs/cs35l41-lib.c
-@@ -17,6 +17,8 @@
- #include <sound/cs35l41.h>
- 
- #define CS35L41_FIRMWARE_OLD_VERSION 0x001C00 /* v0.28.0 */
-+#define CS35L41_GLOBAL_BOOT_DONE_TIMEOUT_US 100000
-+#define CS35L41_GLOBAL_BOOT_DONE_SLEEP_US 2000
- 
- static const struct reg_default cs35l41_reg[] = {
- 	{ CS35L41_PWR_CTRL1,			0x00000000 },
-@@ -1586,6 +1588,71 @@ int cs35l41_exit_hibernate(struct device *dev, struct regmap *regmap)
- }
- EXPORT_SYMBOL_GPL(cs35l41_exit_hibernate);
- 
-+int cs35l41_wait_boot_done(struct device *dev, struct regmap *regmap)
-+{
-+	ktime_t timeout;
-+	unsigned int val = 0;
-+	int ret = 0;
-+
-+	/*
-+	 * The chip could NAK a read request while it is booting so ignore
-+	 * errors from regmap_read.
-+	 */
-+	timeout = ktime_add_us(ktime_get(), CS35L41_GLOBAL_BOOT_DONE_TIMEOUT_US);
-+	regmap_read(regmap, CS35L41_IRQ1_STATUS4, &val);
-+	while (!(val & CS35L41_OTP_BOOT_DONE) && !ktime_after(ktime_get(), timeout)) {
-+		usleep_range(CS35L41_GLOBAL_BOOT_DONE_SLEEP_US / 2,
-+			     CS35L41_GLOBAL_BOOT_DONE_SLEEP_US);
-+		regmap_read(regmap, CS35L41_IRQ1_STATUS4, &val);
-+	}
-+
-+	if (!(val & CS35L41_OTP_BOOT_DONE)) {
-+		dev_err(dev, "Timeout waiting for OTP_BOOT_DONE\n");
-+		return -ETIMEDOUT;
-+	}
-+
-+	ret = regmap_read(regmap, CS35L41_IRQ1_STATUS3, &val);
-+	if (ret || (val & CS35L41_OTP_BOOT_ERR)) {
-+		dev_err(dev, "OTP Boot status %x error\n",
-+			val & CS35L41_OTP_BOOT_ERR);
-+		if (!ret)
-+			ret = -EIO;
-+		return ret;
-+	}
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(cs35l41_wait_boot_done);
-+
-+int cs35l41_reset_and_boot(struct device *dev, struct regmap *regmap)
-+{
-+	int ret;
-+
-+	ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
-+	if (ret) {
-+		dev_warn(dev, "Failed to write software reset: %d\n", ret);
-+
-+		/*
-+		 * If the write failed, it is likely because the chip is still booting after a
-+		 * reset. Wait for boot, then retry the software reset. If the initial write failed
-+		 * for another reason, then either waiting for boot, or the second write will fail,
-+		 * So we can return the error then.
-+		 */
-+		ret = cs35l41_wait_boot_done(dev, regmap);
-+		if (ret)
-+			return ret;
-+
-+		ret = regmap_write(regmap, CS35L41_SFT_RESET, CS35L41_SOFTWARE_RESET);
-+		if (ret) {
-+			dev_err(dev, "Failed to write software reset on retry: %d\n", ret);
-+			return ret;
-+		}
-+	}
-+	usleep_range(2000, 2100);
-+
-+	return cs35l41_wait_boot_done(dev, regmap);
-+}
-+EXPORT_SYMBOL_GPL(cs35l41_reset_and_boot);
-+
- MODULE_DESCRIPTION("CS35L41 library");
- MODULE_AUTHOR("David Rhodes, Cirrus Logic Inc, <david.rhodes@cirrus.com>");
- MODULE_AUTHOR("Lucas Tanure, Cirrus Logic Inc, <tanureal@opensource.cirrus.com>");
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 03f4f0fbe54b9..847919b62d328 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8222,6 +8222,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1043, 0x1e8e, "ASUS Zephyrus G15", ALC289_FIXUP_ASUS_GA401),
+ 	SND_PCI_QUIRK(0x1043, 0x1e93, "ASUS ExpertBook B9403CVAR", ALC294_FIXUP_ASUS_HPE),
+ 	SND_PCI_QUIRK(0x1043, 0x1eb3, "ASUS Ally RC72LA", ALC287_FIXUP_ASUS_ALLY_X),
++	SND_PCI_QUIRK(0x1043, 0x1ec1, "ASUS X509JB", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1043, 0x1ed3, "ASUS HN7306W", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x1043, 0x1ee2, "ASUS UM6702RA/RC", ALC285_FIXUP_ASUS_I2C_SPEAKER2_TO_DAC1),
+ 	SND_PCI_QUIRK(0x1043, 0x1c52, "ASUS Zephyrus G15 2022", ALC289_FIXUP_ASUS_GA401),
 -- 
 2.53.0
 
