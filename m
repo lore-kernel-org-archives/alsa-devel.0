@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF2760FF26B
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80D36102353
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=nz7StGr/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHOuJaF
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=sjJe/CxY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Saorm4Ub
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 1FD9460261;
-	Mon, 21 Dec 2026 18:30:37 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 1FD9460261
+	by alsa0.perex.cz (Postfix) with ESMTPS id D2A736026F;
+	Mon, 21 Dec 2026 18:30:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D2A736026F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874247;
-	bh=UR6CQyHsnqxatfPie0OHKWS7/LYaPZ2tehxMLjxMoNA=;
+	s=default; t=1797874267;
+	bh=3IRG7OauiwT8zeyFToy2cqy0l93a8JtXE9u8nrOumfE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=nz7StGr/r4s0LYTFOIlR02UMUjYPuIW7OVZ4YBaNwW3tdEa0rRC2EieyW1sRtM0MD
-	 hIOe7tOjsh5FomEkXBGwofuTuecBLNkeOuUPY0HxwyRkPRyVMFbZfWZzMe83EVV2gi
-	 rTIgJ+tkZ+MrEFpM10LnahPkrA0FZqb7xIsgRaSY=
+	b=sjJe/CxYLBKFoWwuGsC29U/3T07yr/jwjg87JyMjjBe3628hfBocL+9R+wWnhGsjV
+	 DOtOOVFC/AKN3TvYpSbbwLelffjxr56y5yUhrYPlx6PbOXb2GKoanJDGU7V6jS780C
+	 ghI/N20WIkw6jHQmvyTBU5McGUdBA2uQtOF3PNzw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 0229DF896DE; Mon, 21 Dec 2026 18:26:21 +0100 (CET)
+	id 1A35DF89709; Mon, 21 Dec 2026 18:26:36 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id BC28AF896B9;
-	Mon, 21 Dec 2026 18:26:21 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 3415AF8970C;
+	Mon, 21 Dec 2026 18:26:36 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7C0E3F80CB8; Mon, 21 Dec 2026 18:26:15 +0100 (CET)
+	id 44696F896EA; Mon, 21 Dec 2026 18:26:31 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,66 +39,64 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873973;
-	b=jFxO2JD529SIT5C4H57ysVdaBfyFqJOkIpmXKR8CVIDO9ddC6Ja5T1VPd/9O7aAZTmvR
-	 CiQf1DDJ/EVJz8S7dvu22G4UoSwDJfLVLjqlPclKZIMObb8Jub1vWICXiDjbXqXU3UCa/
-	 N2ShvhHpgQZYSuDuvz1jYIXPbtAVufnCBOLgs6xEHgBWEdQEXSG4XHmbWmKQFkes8sTLU
-	 80YW/LepcxB/fNDByQutSsaMw9fW5q+VzxlF/QUvSKjaxvgzo5ymZWwqcyqPiLhyrvCpm
-	 TmkIvOBx71zWincN+Moqb3A7H+MaUhKeczKOHD5V/9uNNw6Ls8nJOF9WquNRf7JKs5g==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873989;
+	b=WJW1iInvLcE8AuqVQmiNzWdrU21292MFhj6+fdbqR7+O+UsY5ihNgNn+Qq9Y/VlEQtUa
+	 wyGhTQPxU6QNq7TUuE58I2V7m4rWCTphN70TuN1MdVJ8+fIqib2+TNtt+u6q8CcPmkO2U
+	 jXLEzKLdSkNNdeLXqEui0nLf/1ILT2V6wcfYUrGezz9yaI25fJUa0pX0B4nJOgSMUL2mo
+	 Uq+PHYxgqLrVQjZV7uZQ4DnE8joD2BGmqTXVUutxIqUb2cuF7JYPRIdc1zZ0FVFlksrlZ
+	 2IcZOpikJ/RLtBkEo6EIJ/v4AuedoSOFw3lXqm86SGBG+vBw8vhj5FGH/+rGaaXLY+A==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873973;
+	c=relaxed/simple; t=1797873989;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=UR6CQyHsnqxatfPie0OHKWS7/LYaPZ2tehxMLjxMoNA=;
-	b=FcnVuM2dzbC3C9qrg87xUJez9Wda1M6IMkyAMcxDA2oqxWl8NVVy+zx9CX2I2Iex/01k
-	 HfG8uImhYn9yXaITn2f9tkBHR1OjgppPcZGVm0df/toF4WIbHKptscORB/9WbZI/ClkoT
-	 Bft7EJnVFRjsUaGWuFS9c+ssnlpjnw8UlRTLbBqT1UImsJkjpwAnvOCePIJQ7RHWa7+Ze
-	 zHoeF2TgI187pWU3q9DB6H/K2IMiF+fGflf2YMHqYA4AP4cHJwWs0hsqCp7ScROjAK8Mb
-	 xkpGxW0c+tDqX77Tw248H4sIxSGg4eC+a0Jkkx3l/Om5KCa6gENcwRiJIJtHTdewn3g==
+	bh=3IRG7OauiwT8zeyFToy2cqy0l93a8JtXE9u8nrOumfE=;
+	b=pDFhY5R19c+oiJq6MwXKk/Il+pY7asvuOSioszcp4R9wF2VjEuKlF7uomYyHRznXtGaq
+	 RByA4Mxf9roZO+X504mM/rTr0do5Vdrk7+4AN1H0r+B1ZVnja3teKP/n1H48ZG5K0G559
+	 ueLNRz1AVjp47uoSJkmiXqdhcHscGUmCsnZbhkdTMou6YU4S5Fso5lEHdyCSHQhBxN2Iy
+	 MMjaQrFwyZyyb0TEkGlaRm76Z7TryQ3DOhD18sTI5R1td2Dj9I7GkCqvLTBDj6wYCTGQb
+	 Z7I8VrupKELVNqfv5KveQyQMtvRqPO5PMdU7iN/98fTd4C6/JJeT/RXC8kgYZBLzGrw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=bwHOuJaF;
+ header.s=k20260515 header.b=Saorm4Ub;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 98042F806BA
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:12 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 98042F806BA
+	by alsa1.perex.cz (Postfix) with ESMTPS id 229DBF896E3
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:26:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 229DBF896E3
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=bwHOuJaF
+ header.s=k20260515 header.b=Saorm4Ub
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5FEAC4380A;
-	Mon, 21 Dec 2026 17:26:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CBEC1F000DA;
-	Mon, 21 Dec 2026 17:26:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F14234045B;
+	Mon, 21 Dec 2026 17:26:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D11D21F000DA;
+	Mon, 21 Dec 2026 17:26:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873971;
-	bh=LuPnOyoWpluL3JAj8r5HQn1OYGKMm+CwXIj/CJJV3mY=;
+	s=k20260515; t=1797873986;
+	bh=zo+m8C8GkeNqttt9wsX/J9ocrcx0CIFQyy89b4IjcFc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bwHOuJaFOn2R/hEPL0acOD7JgeZ7LcvTX/+bPou9mZD3Ui6Z0Lf1NBSHvIdmQfdZO
-	 d0pnCrodR97nO9hmfJgCr+PGVHNcUTQhby7dx6DO/LAgqCQkpjKPwL/Hxg4GukPdsc
-	 1s1EIoZHfxsOGTUTJUHX0WZ/VDq4I339vcVLo6MTA0YyBK1bv9w9RMKMjAw9ntoNqB
-	 YoWtkv4zfVgzbR4dtTtyFlVVarx/ehj7Y1lm+5chuIicDrW320joqHi0sBKRAdY3I2
-	 ZYc9+rsZYCgN12jNWnSYP0SFAmx+r/qLglU+IeG2zRkwF1cpin4K8ei5DS/twUvmt9
-	 HsUjI9EcFIVcw==
+	b=Saorm4UbIskr8+tClgRLzat6KCxSqtjg0Xr4QLLSyKksPO9WhpY952yU27y/e65nS
+	 AN23vLIz+rOGxrvaOnXqujnT2orzo17vg1cCI1HlMUVTMpaJa4t1LKR67D0TlNAkIo
+	 SgkjFJUE8RhEsTwMFeDLf1ZdP+GTJSg55oNnbaCrFSDvW3b8J+G/7Ldckz3tIDUNUN
+	 m+QBcdLM44dc+ii440X9nHirWx4Cpw9rfmu0P+MXWxaH9sZNPrrfVoXqflogDKr/DD
+	 x9gEjt4TA4yEYu0G+3m6YhRMFNAvo1c6b3NSb8XrocAtaOkeqDe4h+GuN9w5iUHupK
+	 jJw1RHrckemXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
 Cc: Takashi Iwai <tiwai@suse.de>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: hda: Stop unsol events and
- jack polling before codec removal
-Date: Mon, 21 Dec 2026 11:55:28 -0500
-Message-ID: <20261221171316.1184659-413-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: seq: Don't lose partial read failure
+Date: Mon, 21 Dec 2026 11:55:35 -0500
+Message-ID: <20261221171316.1184659-420-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -109,8 +107,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: URBJMM5LZSVHGEDNLTU2YHCF2AFGRE7E
-X-Message-ID-Hash: URBJMM5LZSVHGEDNLTU2YHCF2AFGRE7E
+Message-ID-Hash: BETY6ZPSI66WTTHPS74YZ2IK6YQEK7EK
+X-Message-ID-Hash: BETY6ZPSI66WTTHPS74YZ2IK6YQEK7EK
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -122,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/URBJMM5LZSVHGEDNLTU2YHCF2AFGRE7E/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/BETY6ZPSI66WTTHPS74YZ2IK6YQEK7EK/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -132,342 +130,310 @@ List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
 From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit f2c6e4f4575ff5318865c77da0153eb64809e8b8 ]
+[ Upstream commit 7e1f297fcef8fc3376774ed40e5f2b5ad9098e43 ]
 
-The ASoC HD-audio codec driver has the same race as the legacy HDA
-codec driver unbind: hda_codec_remove() calls the codec's remove
-callback that releases the driver resources, followed by
-snd_hda_codec_cleanup_for_unbind(), while the unsolicited event work
-and the jack polling work may still run concurrently and access the
-released resources, leading to a UAF.
+snd_seq_read() returns an error even if one or more events have been
+successfully read before the error (except for -EAGAIN case), but this
+rather doesn't follow the POSIX standard that wants the processed
+bytes.  Change the behavior to return the processed bytes when it's
+positive, instead.
 
-Apply the same fix as done for the legacy driver: call
-snd_hdac_device_disable_unsol() and cancel jackpoll_work at the
-beginning of hda_codec_remove(), and clear the unsol_disabled flag
-again at hda_codec_probe() so that the events get delivered after the
-codec is re-registered.
-
-Assisted-by: LLM
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de
+Link: https://patch.msgid.link/20261007172533.14667-8-tiwai@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f2c6e4f4575f` to the checked-out **v7.3.6** tree. ASoC can
-remove a sound card while its HDA codec device remains bound. That path
-bypasses the tree’s existing device-detach protection and can free codec
-state while a jack callback is still using it. The seven-line patch
-closes that gap, applies exactly, and compiled with the affected driver
-enabled. Hardware runtime validation remains unverified.
+**Backport `7e1f297fcef8` to the checked-out `v7.3.6` tree.**
+`snd_seq_read()` can return `-EFAULT` after it has copied a complete
+event to userspace and removed that event from the FIFO. The caller
+loses the byte count, and retrying cannot recover the consumed event. In
+a focused test, the original function returned `-EFAULT` after one
+28-byte event. The patched function returned `28` and left the failed
+event available for retry. The patch applies cleanly, and the patched
+kernel object builds.
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: codecs: hda`. Action **Stop**. The
-stated intent is to stop unsolicited events and jack polling before
-codec removal. |
-| 1.2 Tags | The complete commit trailers are `Assisted-by: LLM`,
-`Signed-off-by: Takashi Iwai <tiwai@suse.de>`, and `Link:
-https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de`. There
-are no reporter, tester, reviewer, acknowledgement, `Fixes`, or stable
-trailers in the commit. A review was posted separately. |
-| 1.3 Body | The author identifies a possible use-after-free. The codec
-driver releases resources before common cleanup, while two asynchronous
-workers can still access them. The message gives no affected version,
-crash trace, or observed user symptom. |
-| 1.4 Hidden fix | This is an explicit lifetime fix. The probe change
-also restores event delivery when a removed component is registered
-again. |
-
-### Phase 2 — Diff
+### Phase 1. Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/hda.c`, **+7/−0**. Two
-existing functions change, with three executable statements in total. |
-| 2.2 Before and after | **Probe:** immediately before the codec
-driver’s probe callback, clear `unsol_disabled`. The event worker still
-requires `registered`. **Remove:** after `pm_runtime_forbid()` and
-before DAI teardown or the codec driver’s remove callback, disable and
-drain unsolicited events, then synchronously cancel `jackpoll_work`. |
-| 2.3 Mechanism | The bus worker releases `reg_lock` before invoking the
-event callback. The helper sets the per-codec flag under that lock,
-drops the lock, then flushes the bus work. This covers a callback that
-already passed the flag check. Jack polling uses a separate delayed work
-item and needs its own synchronous cancellation. [HDA bus worker and
-helper](/home/sasha/linux-cve/sound/hda/core/bus.c:166) |
-| 2.4 Quality and risk | The ordering addresses both workers before the
-first resource teardown. Reprobe restores delivery through the existing
-registration check. The principal cost is that removal can wait for bus
-work already in progress. The patch adds no interface and changes no PCM
-operation. |
+| 1.1 Subject | `ALSA: seq:` is the subsystem. “Don’t lose” means
+preserve the count of bytes successfully read before a later error. |
+| 1.2 Tags | `Reported-by: Sashiko <sashiko-bot@kernel.org>` · `Signed-
+off-by: Takashi Iwai <tiwai@suse.de>` · `Link:
+https://patch.msgid.link/20261007172533.14667-8-tiwai@suse.de`. These
+are the complete trailers. |
+| 1.3 Body | The author identifies the existing `-EAGAIN` exception and
+explains that other errors can hide completed reads. The message gives
+no affected version, crash trace, or runtime test. POSIX explicitly
+requires a byte count when a signal interrupts a read after progress.
+The concrete ALSA copy-fault case is verified independently below.
+[Original submission](https://patch.msgid.link/20261007172533.14667-8-
+tiwai@suse.de) · [POSIX `read()`](https://pubs.opengroup.org/onlinepubs/
+9799919799/functions/read.html) |
+| 1.4 Hidden fix | This is an explicit user-visible correctness fix. The
+evidence is the mismatch between the return value and events already
+consumed. |
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `b5df2a7dca1c` introduced this ASoC
-driver with `patch_ops.free()` before
-`snd_hda_codec_cleanup_for_unbind()`. Ancestry places it after v5.19 and
-in v6.0-rc1, making **v6.0** the first final release with this ordering.
-`6bf917e9aacc` and `691351de3168` account for the current remove-
-callback spelling and guard. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The introducing
-commit was identified from blame, its original diff, and release
-ancestry. |
-| 3.3 Related changes | `e7255c00b10e` added the unregistered-codec
-event check. Local `e651c7dea72b` supplied the unsolicited-event helper.
-Local `4709c30bf793` moved the protection ahead of extended-bus device
-detach. The ASoC component remove callback still has its original
-ordering. |
-| 3.4 Author | `MAINTAINERS` lists Takashi Iwai as a SOUND maintainer.
-His path-limited history includes the companion HDA unbind, shutdown,
-and extended-bus detach fixes. |
-| 3.5 Prerequisites | Upstream patch 1, `f3607b6952ca`, introduced the
-helper and flag. Their implementation is present locally through
-`e651c7dea72b`. The candidate can be applied alone to this checkout. |
-
-### Phase 4 — Mailing list
+### Phase 2. Diff
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v1,
-patch 2/3**, posted October 7, 2026. The revision lookup found only v1.
-Cezary Rojewski suggested consolidating synchronization in common
-cleanup and accepted fixing the ordering first. The retrieved thread
-contains no NAK or stable nomination. [Original submission](https://lore
-.kernel.org/r/20261007215650.159871-3-tiwai@suse.de) · [Review discussio
-n](https://lore.kernel.org/r/8a57e670-2b8f-480f-b313-
-850561bc9090@intel.com) |
-| 4.2 Reviewers | The original message went to `linux-sound`, with
-`linux-kernel` copied. Rojewski, the original driver author and a listed
-Intel ASoC maintainer, explicitly said he reviewed the first two patches
-and supplied `Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>`.
-[Reviewer’s reply](https://lore.kernel.org/r/eba0472e-5bf0-471d-beb2-
-bcc0bdc13a7d@intel.com) |
-| 4.3 Bug report | The cover letter attributes the original legacy-
-driver finding to Sashiko and says the ASoC case was identified while
-developing that fix. When asked about reproduction, Iwai described the
-issue as hypothetical. I found no independent ASoC crash report,
-sanitizer trace, or affected-user count. [Cover
-letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
-· [Author’s reply](https://lore.kernel.org/r/87bj945rkv.wl-
-tiwai@suse.de) |
-| 4.4 Series | Patch 1 supplies the required HDA support. Patch 3,
-`af027278d8d9`, separately converts `registered` from a bitfield to a
-plain `bool`. The candidate precedes patch 3 and builds with the local
-bitfield. [Series cover
-letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
+| 2.1 Inventory | One file, one function, one hunk, **3 additions and 3
+deletions** in `snd_seq_read()`. [Local source](/home/sasha/linux-
+cve/sound/core/seq/seq_clientmgr.c:480) |
+| 2.2 Before and after | Before, only `-EAGAIN` yielded to a positive
+`result`. After, any positive `result` is returned. With zero completed
+bytes, a negative error is returned, or zero if there was no error. The
+existing call to put back the current cell still runs before the return
+decision. |
+| 2.3 Mechanism | A successful iteration frees its cell and counts its
+bytes. A later header or payload copy can fail with `-EFAULT`. The old
+return discarded the only count of those completed events. A partly
+copied event is excluded from that count. [Read loop](/home/sasha/linux-
+cve/sound/core/seq/seq_clientmgr.c:447) · [Payload
+copy](/home/sasha/linux-cve/sound/core/seq/seq_memory.c:147) |
+| 2.4 Quality | The change is confined to the return decision. The
+regression risk is the intentional difference a caller sees after
+partial progress. Event layout, locking, and FIFO ownership follow the
+same code on both sides of the patch. |
+
+### Phase 3. Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both the `-EAGAIN` exception and the error-first return
+trace to `1da177e4c3f41`, the `v2.6.12-rc2` Git import. I verified both
+lines in that snapshot. This establishes a lower bound on the bug’s age.
+Its pre-Git origin is unverified. |
+| 3.2 Introducing commit | There is no `Fixes:` target to follow. The
+import containing the behavior is an ancestor of local `HEAD`. |
+| 3.3 File history | Nearby changes include `705dd6dcbc0ea`, which
+cleared a variable-event pointer on read, and `c2c2489fb5dc4`, which
+changed `clientptr()` RCU handling. The local file still has the
+original return logic. |
+| 3.4 Author | Takashi Iwai is a listed SOUND maintainer. His local
+sequencer history includes the compat-ioctl fix `1c1967f098cf7` and the
+`clientptr()` change. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The entire local `seq_clientmgr.c` and the
+candidate’s parent version have the same Git blob, `ba5619d0b0b0b`. The
+patch uses only existing variables and helpers. It stands alone. |
+
+### Phase 4. Mailing-list and external research
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched v3 patch 7/7. The read
+fix was v1 patch 5/5 and v2 patch 7/7. All three submissions have the
+same patch ID. Cezary Rojewski questioned whether the final `err < 0`
+test was redundant and explicitly called that concern nonblocking. Iwai
+preferred the explicit check at the userspace return boundary. No later
+revision appeared in the searches. [Submission](https://patch.msgid.link
+/20261007172533.14667-8-tiwai@suse.de) · [Review
+exchange](https://lore.kernel.org/linux-sound/87cxtk5rnq.wl-
+tiwai@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify Iwai,
+`linux-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+Rojewski participated in review. The commit carries no formal review or
+test trailer. |
+| 4.3 Report | Sashiko is the credited reporter. The linked message is
+the patch submission. The archive search did not establish a separate
+runtime report, a reporter severity rating, or an affected-user count. |
+| 4.4 Series | The six siblings address a compat ioctl, PCM test driver
+issues, proc/card cleanup, and loopback control flow. The cover letter
+attributes revision changes to those patches, and the read fix’s
+identical patch IDs confirm its diff stayed constant. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20261007172533.14667-1-tiwai@suse.de/) |
+| 4.5 Stable discussion | The original thread contained no stable
+nomination or objection. Exact-subject and broader stable-list searches
+found no substantive discussion of this fix. The broader hits were
+release material matching unrelated text. |
+
+### Phase 5. Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | `snd_seq_read()` is the sole changed function.
 |
-| 4.5 Stable discussion | Targeted stable-archive searches found the
-related extended-device-detach patch. I found no candidate-specific
-nomination or objection. [Related stable discussion](https://lore.kernel
-.org/r/20261118150345.115291142@linuxfoundation.org) |
+| 5.2 Callers | `snd_seq_f_ops.read` points to `snd_seq_read()`. The
+sequencer registers these operations on its character device. VFS
+invokes the callback for `read()` and through its `readv()` fallback.
+[Registration](/home/sasha/linux-
+cve/sound/core/seq/seq_clientmgr.c:2681) · [VFS read
+dispatch](/home/sasha/linux-cve/fs/read_write.c:572) · [Vectored
+dispatch](/home/sasha/linux-cve/fs/read_write.c:848) |
+| 5.3 Callees | `snd_seq_fifo_cell_out()` dequeues a cell.
+`copy_to_user()` and `snd_seq_expand_var_event()` transfer its contents.
+`snd_seq_cell_free()` releases a completed cell. On error,
+`snd_seq_fifo_cell_putback()` restores the current cell to the head when
+it still belongs to the active pool. [FIFO
+implementation](/home/sasha/linux-cve/sound/core/seq/seq_fifo.c:150) ·
+[Cell release](/home/sasha/linux-cve/sound/core/seq/seq_memory.c:233) |
+| 5.4 Reachability | `read()` → `ksys_read()` → `vfs_read()` →
+`snd_seq_read()`. Opening `/dev/snd/seq` for input creates a client
+FIFO. The path is reachable by an unprivileged process with device read
+access. [Syscall](/home/sasha/linux-cve/fs/read_write.c:705) ·
+[Sequencer open](/home/sasha/linux-
+cve/sound/core/seq/seq_clientmgr.c:305) |
+| 5.5 Similar code | The native sequencer write path and the OSS
+sequencer read path already give a positive transfer count precedence
+over a later error. [Native write](/home/sasha/linux-
+cve/sound/core/seq/seq_clientmgr.c:1116) · [OSS read](/home/sasha/linux-
+cve/sound/core/seq/oss/seq_oss_rw.c:75) |
 
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `hda_codec_probe()` and `hda_codec_remove()`. |
-| 5.2 Callers | `hda_hdev_attach()` installs both as ASoC component
-callbacks. The ASoC core invokes them through
-`snd_soc_component_probe()` and `snd_soc_component_remove()` during card
-or component lifecycle operations. [Callback
-registration](/home/sasha/linux-cve/sound/soc/codecs/hda.c:344) · [ASoC
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
-| 5.3 Callees and shared state | A concrete example is the ALC262
-driver. Its event handler dispatches jack callbacks, including generic
-headphone auto-mute on applicable pins. Auto-mute reads `codec->spec`,
-and the driver’s remove callback frees that same allocation. Polling can
-dispatch the same jack callbacks. [ALC262 operations](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc262.c:182) · [Auto-mute
-callback](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4564) ·
-[Resource release](/home/sasha/linux-
-cve/sound/hda/codecs/generic.c:6047) · [Jack polling](/home/sasha/linux-
-cve/sound/hda/common/jack.c:768) |
-| 5.4 Reachability | `snd_soc_unregister_card()` →
-`snd_soc_unbind_card()` → `soc_cleanup_card_resources()` →
-`soc_remove_link_components()` → component removal →
-`hda_codec_remove()`. This path does not pass through
-`hda_codec_driver_remove()`. Card disconnection sets `card->shutdown`,
-which an incoming event handler checks, but it does not wait for a
-callback already past that check. The ASoC delayed-work flush covers PCM
-runtime work; it does not drain either HDA worker. [Card
-teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [ASoC work
-flush](/home/sasha/linux-cve/sound/soc/soc-core.c:612) · [HDA shutdown
-check](/home/sasha/linux-cve/sound/hda/common/bind.c:42) |
-| 5.5 Similar patterns | The local HDA device remove and probe-error
-paths already use the same disable-and-cancel pair. Common codec cleanup
-clears `registered` and cancels polling, but ASoC reaches it **after**
-the driver has released its resources. [HDA device
-removal](/home/sasha/linux-cve/sound/hda/common/bind.c:159) · [Common
-cleanup](/home/sasha/linux-cve/sound/hda/common/codec.c:758) |
-
-### Phase 6 — Local applicability
+### Phase 6. Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Its component removal calls `driver->ops->remove(codec)`
-before common cleanup, with neither worker drained at that boundary.
-[Local removal sequence](/home/sasha/linux-
-cve/sound/soc/codecs/hda.c:267) |
-| 6.2 Backport difficulty | **Clean apply.** The local file and the
-upstream patch’s input have the identical Git blob `237b0b060457`. `git
-apply --check` passed. Applying the patch in an isolated checkout
-produced the exact upstream result, `5188c9d74c8b`. |
-| 6.3 Existing coverage | Local `4709c30bf793` protects physical codec-
-driver detach, `f0c4e3f2a25b` covers HDA error and shutdown paths, and
-`a74e097b78b8` checks for a missing driver pointer. None drains
-callbacks at independent ASoC card removal. |
+| 6.1 Bug present | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
+The old `-EAGAIN` exception and error-first return are present at lines
+483–487. [Local return path](/home/sasha/linux-
+cve/sound/core/seq/seq_clientmgr.c:483) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
+succeeded with the upstream diff. The complete patched `seq_clientmgr.c`
+also compiled to a kernel object using this checkout’s configuration and
+headers. |
+| 6.3 Equivalent fix | The path-limited history search found no
+equivalent partial-read fix. The old code and the observed `-EFAULT`
+result independently confirm the bug remains in this checkout. |
 
-### Phase 7 — Subsystem
+### Phase 7. Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, driver- and configuration-specific.
-`CONFIG_SND_SOC_HDA` enables this driver. The Intel AVS HDA machine
-driver selects it and registers an ASoC card using it. [Codec
-Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1367) · [AVS
-machine Kconfig](/home/sasha/linux-
-cve/sound/soc/intel/avs/boards/Kconfig:43) |
-| 7.2 Activity | The last 20 local `sound/soc/codecs` commits include
-runtime-PM, teardown, and driver fixes. The target file’s own history
-retains the remove-before-cleanup ordering from its introduction. |
+| 7.1 Criticality | **IMPORTANT** for ALSA sequencer clients. This is
+the native sequencer’s userspace read interface. Its build is controlled
+by `CONFIG_SND_SEQUENCER`, enabled in the local configuration.
+[Sequencer Makefile](/home/sasha/linux-cve/sound/core/seq/Makefile:19) |
+| 7.2 Activity | The 20 most recent local sequencer commits include
+compat, locking, timer, and teardown fixes. Blame establishes that this
+particular return rule predates that recent work. |
 
-### Phase 8 — Impact and risk
+### Phase 8. Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users running the ASoC HDA codec driver on matching
-hardware, including Intel AVS HDA configurations. |
-| 8.2 Trigger | Component teardown must overlap an active unsolicited-
-event callback or jack polling. Polling requires a nonzero
-`jackpoll_interval`. Administrative driver unbind is a userspace entry
-point. An unprivileged trigger and the frequency of the overlap are
-unverified. |
-| 8.3 Severity | **HIGH.** The code permits a kernel use-after-free
-involving codec-private state. No observed crash or privilege escalation
-was established. |
-| 8.4 Trade-off | **High benefit for affected systems, low backport
-risk.** The fix protects a demonstrated resource lifetime boundary, uses
-synchronization already present in this tree, and restores events on
-reprobe. The remaining uncertainty is hardware behavior and teardown
-latency under load. |
+| 8.1 Affected users | Applications reading multiple events from the
+native ALSA sequencer in one call. |
+| 8.2 Trigger | At least one event completes, then a later event
+encounters a non-`EAGAIN` error such as a user-copy fault. This requires
+no timing race. An undersized variable-event payload buffer returns
+`-EAGAIN`, a case the old code already handled after progress. Field
+frequency is unverified. [Payload size check](/home/sasha/linux-
+cve/sound/core/seq/seq_memory.c:183) |
+| 8.3 Severity | **MEDIUM.** The application receives an error with no
+count for events it already consumed. Those events cannot be read again.
+The verified consequence is loss of sequencer input from the
+application’s perspective. |
+| 8.4 Trade-off | **Moderate benefit, very low regression risk.** The
+test distinguished the two behaviors on later copy faults and confirmed
+the existing results for first-event faults, `-EAGAIN`, zero-length
+reads, and successful reads. |
 
-### Phase 9 — Synthesis
+### Phase 9. Synthesis
 
-**9.1 Record:** The strongest evidence for backporting is the
-independent card-removal path, the verified shared allocation, the
-satisfied prerequisite, the driver author’s review, and the successful
-build. The evidence limiting confidence is the timing-dependent trigger
-and lack of a hardware runtime test. Incidence and observed user impact
-remain unquantified.
-
-**9.2 Record:** Applying the requested checklist and the [local stable
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** demonstrable loss of the completed-event
+count, a long-standing reachable path, matching ALSA precedent,
+maintainer review discussion, a clean apply, a successful object build,
+and focused tests. **Limitations:** the trigger is narrow, field
+incidence is unknown, and testing used a harness with simulated FIFO and
+user-copy operations. |
+| 9.2 Stable rules | Results below. The local rules include user-visible
+correctness defects among qualifying issues. [Stable kernel
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8):
+rules.rst:9) |
+| 9.3 Exceptions | None applies. The ordinary bug-fix criteria cover
+this change. |
+| 9.4 Decision | The demonstrated loss of completed input justifies
+applying the upstream patch unchanged to this checkout. |
 
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **FAIL** on demonstrated runtime
-testing. The synchronization order was verified and the affected objects
-compiled. Neither the thread nor this review establishes a hardware
-unbind/rebind test. |
-| 2. Fixes a real bug affecting users | **PASS.** The enabled driver has
-a reachable teardown path that can free state still accessible to a
-worker. |
-| 3. Important issue | **PASS.** Kernel memory safety, with a possible
-use-after-free. |
-| 4. Small and contained | **PASS.** Seven additions in two callbacks in
-one file. |
-| 5. No new feature or API | **PASS.** The patch uses existing fields,
-work items, and interfaces. |
-| 6. Applies to this tree | **PASS.** Exact input and output blobs,
-successful apply check, and successful targeted compilation. |
-
-**9.3 Record:** No exception category applies. This is an ordinary
-memory-safety fix.
-
-**9.4 Record:** The verified callback lifetime and the narrow, build-
-checked change support backporting to v7.3.6 despite the outstanding
-runtime validation.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The return follows the
+completed-event counter. Ten focused cases ran on each version, and the
+patched object built. |
+| Fixes a real user-visible bug | **PASS** | A copy fault after one
+complete event produced `-EFAULT` on the local code and `28` on the
+patched code. |
+| Important issue | **PASS** | The consumed event cannot be recovered by
+retrying. Severity is medium. |
+| Small and contained | **PASS** | Three lines added, three removed, one
+function. |
+| No new feature or API | **PASS** | Corrects the result of the existing
+read operation. |
+| Applies to this tree | **PASS** | Identical preimage and successful
+indexed apply check. |
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the commit in `origin/master` with a file-limited subject
-search. Read its full message and trailers with `git show` and compared
-them with the supplied text. |
-| 2 | Inspected the upstream diff, stat, both local callback bodies, the
-bus helper and worker, and the workqueue cancellation implementation.
-Confirmed both hunks and the synchronization order. |
-| 3 | Used bounded `git blame`, the original driver diff, path-limited
-file and author histories, `MAINTAINERS`, and `git merge-base --is-
-ancestor`. Verified introduction, release boundary, author role,
-mainline ancestry, and local prerequisite. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all nine messages in
-the matched thread. Direct web access failed and some `b4` lookups
-returned HTTP 503. The saved thread contained the submission and quoted
-review exchanges. Read-only `lei` searches checked the sound and stable
-archives for revisions, reports, and related discussion. |
-| 5 | Semantic MCP tools were unavailable. Source searches traced
-component registration and dispatch, AVS card release, both HDA workers,
-the shutdown guard, jack callbacks, and codec resource release. Searches
-using obsolete source paths were repeated against the paths in this
-checkout. |
-| 6 | Verified `HEAD` and the Makefile version, compared Git blobs, ran
-`git apply --check`, and applied the candidate in an isolated checkout.
-The first temporary checkout exhausted `/tmp` inodes, and the initial
-sparse build omitted a host-tool header. Retrying on disk with that
-header present succeeded. With `CONFIG_SND_SOC_HDA=y`, `hda.o`, `bus.o`,
-`codec.o`, and `bind.o` compiled. `nm` confirmed the helper reference
-and definition. |
-| 7 | Checked codec and AVS Kconfig entries, the machine driver,
-maintainer entries, and the last 20 local subsystem commits. |
-| 8 | Checked card shutdown and disconnect semantics, the polling
-interval condition, driver-unbind permissions, and the worker’s access
-to released state. Trigger frequency, unprivileged reachability,
-hardware runtime behavior, and an observed crash remain **unverified**.
-|
-| 9 | Checked the six criteria against the local rules, removed the
-temporary build and mail directories, and verified the reviewed files
-still match local `HEAD`. |
+| 1 | Checked `HEAD`, the exact tag, and Makefile version. Located the
+candidate with a path-limited subject search and read its full commit
+message and trailers. |
+| 2 | Inspected `git show`, `--numstat`, the entire read loop, and the
+payload-copy helper. Confirmed the single hunk and the ordering of copy,
+cell release, accounting, and error return. |
+| 3 | Ran line-limited blame, inspected the Git import, checked
+ancestry, and searched file and author history with path limits.
+Compared the local and upstream-parent blob IDs and checked Iwai’s
+maintainer entry. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the saved
+review thread and cover letter, and computed the patch ID from each
+archived revision. Direct lore web requests returned HTTP 403, so I used
+`b4` and the public-inbox mirror to check the discussion and stable
+searches. Retrieved the POSIX text directly. [Archived
+thread](https://lore.kernel.org/linux-
+sound/20261007172533.14667-8-tiwai@suse.de/) |
+| 5 | Used `git grep` and source inspection for the callback,
+registration, syscall dispatch, FIFO operations, payload handling, and
+sibling return conventions. Semcode was unavailable. |
+| 6 | Ran `git apply --check --index`, checked local and subsequent file
+history, and built the patched translation unit with Kbuild in a
+temporary directory. The final tracked worktree check was clean. |
+| 7 | Inspected Kconfig, Makefiles, the local configuration,
+`MAINTAINERS`, and 20 path-limited subsystem commits. |
+| 8 | Compiled both versions of the actual read function in a userspace
+harness. Fixed-event and variable-payload copy faults after one event
+changed from `-EFAULT` to `28`. The other eight cases gave identical
+results, and retry assertions passed. The initial harness compile needed
+the kernel header’s `__packed` definition. There was no `/dev/snd/seq`
+for a live-device test. |
+| 9 | Checked the results against the local stable rules. A sandbox
+space error interrupted the final read-only checks. The retries
+completed and confirmed the `readv()` path, exact tag, clean tracked
+worktree, and built object. |
 
 **YES**
 
- sound/soc/codecs/hda.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/core/seq/seq_clientmgr.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/hda.c b/sound/soc/codecs/hda.c
-index 237b0b060457e..5188c9d74c8be 100644
---- a/sound/soc/codecs/hda.c
-+++ b/sound/soc/codecs/hda.c
-@@ -218,6 +218,9 @@ static int hda_codec_probe(struct snd_soc_component *component)
- 		goto err;
+diff --git a/sound/core/seq/seq_clientmgr.c b/sound/core/seq/seq_clientmgr.c
+index ff33f6d727288..38b823338cc56 100644
+--- a/sound/core/seq/seq_clientmgr.c
++++ b/sound/core/seq/seq_clientmgr.c
+@@ -480,11 +480,11 @@ static ssize_t snd_seq_read(struct file *file, char __user *buf, size_t count,
+ 	if (err < 0) {
+ 		if (cell)
+ 			snd_seq_fifo_cell_putback(fifo, cell);
+-		if (err == -EAGAIN && result > 0)
+-			err = 0;
  	}
  
-+	/* unsol events are still blocked until registered */
-+	codec->core.unsol_disabled = false;
-+
- 	ret = driver->ops->probe(codec, codec->preset);
- 	if (ret < 0) {
- 		dev_err(&hdev->dev, "codec init failed: %d\n", ret);
-@@ -276,6 +279,10 @@ static void hda_codec_remove(struct snd_soc_component *component)
- 	/* Don't allow any more runtime suspends */
- 	pm_runtime_forbid(&hdev->dev);
+-	return (err < 0) ? err : result;
++	if (result > 0)
++		return result;
++	return err < 0 ? err : 0;
+ }
  
-+	/* stop asynchronous jack handling before freeing driver resources */
-+	snd_hdac_device_disable_unsol(hdev);
-+	cancel_delayed_work_sync(&codec->jackpoll_work);
-+
- 	hda_codec_unregister_dais(codec, component);
  
- 	if (driver->ops->remove)
 -- 
 2.53.0
 
