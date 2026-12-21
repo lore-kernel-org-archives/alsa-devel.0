@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B82760A380D
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16901606DA6F
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=b2KRxVoO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=P/l9eQIo;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=maBRnqpd
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id BC35F601FE;
-	Mon, 21 Dec 2026 18:15:56 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BC35F601FE
+	by alsa0.perex.cz (Postfix) with ESMTPS id 3E6B260284;
+	Mon, 21 Dec 2026 18:16:14 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 3E6B260284
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873366;
-	bh=dNL2TB05+poiP4wim3QjC1YdvorzboxZtJdQJ9fyXUI=;
+	s=default; t=1797873384;
+	bh=I+tYE2pQleLhCaCG/Z/iD7amA7V+xncC0anBuMLqHbc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=b2KRxVoORh0SYBvQaSVmgjijMqoiqorO6TJnvWBtRxv6DwIGRvOCWwHHRb4OXY1BV
-	 rFqB4NomMicko5N8lGvh3CnyjpYl1gDKSVgz1l5j6zKg42PUD11NRHS3hgmeMSNEVN
-	 h3RIpbt/a1ZMxy0eeMjwyC+xoZirOUMiCNXfMhS0=
+	b=P/l9eQIoFlJAH4MWVDXbvvx6fu3OU1hnxY82wcmAp9yPjifcI/2NagG64MbyvlttK
+	 6zPmeG8YUz2528+zcSWdnLC41uCzXqlB4h2ht7VIyOcp/vqhsxCzAi+mACd4B3YmGJ
+	 cC+yjjSYYbojxDt5Lal9U9rZm6/7IX1qxB387K/w=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 17078F806B1; Mon, 21 Dec 2026 18:14:57 +0100 (CET)
+	id D9693F806B3; Mon, 21 Dec 2026 18:15:19 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id C5C01F806B1;
-	Mon, 21 Dec 2026 18:14:56 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id A52B4F80656;
+	Mon, 21 Dec 2026 18:15:19 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5179BF80611; Mon, 21 Dec 2026 18:14:51 +0100 (CET)
+	id 8E977F8060C; Mon, 21 Dec 2026 18:15:14 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,73 +38,66 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873289;
-	b=NQDsMhIYLBp9C4H64IYICuJgwdwZWm0WQ7H4e6avbHAVW/pOc0ifOli8jzSEF/+FYpLN
-	 eOdAdponMpb83S54vovTMkbRk7Lo/VAkc7At+ZW0Ha4hlts57iydREfx4cNPNFmUrpnP5
-	 1maZ6a8p13ULTdslS2hLtA89WrPjOqNW5p1R1dZ7rycH8hGL9Wpv43KfeR73A+2qOLPsD
-	 iy5gXUZatU6v4a9PBaR0mHmN5mJjunJNN1DLtkTKTzaRG5KXPRQC1wFGDF7cehjl1rqmb
-	 1ZoeGO/COoZ5Pvktnj72PqCaleBKFLeo613amDgMWzvpplxKgzXKheqGq9E/hccqgaw==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873312;
+	b=XeaZwSGiGdYa+JjuiaskT9UvFYVBmjcF/FZgsAaW92bRHQTh0gme9hSQxafZ6j4nNKPB
+	 lhFyLaqQ3PJtKsW9c7Fr9T+DZFFFrKJLJSjWT1tNmY61XZn57KBGOk697BMHZ7IlWagqp
+	 bBFylBYL0cGfmmrdBFKDb3nmMWbR/FEWqzu0GluhS6HaWR3i81kBXUvQmyVO/CKb7OrDC
+	 uK775oiM0gbKk6SD0xQ7sFE3vcPYjx1kFqFtVANmNOcvJF/LgjOaJBtcijUAO/h/He7t9
+	 bbYRQ10E8udR5b7DC6tMoXKp+W1SAybKsWCyHski+A4hrMOdqtvK3oX6Gag3EihU0KQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873289;
+	c=relaxed/simple; t=1797873312;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=dNL2TB05+poiP4wim3QjC1YdvorzboxZtJdQJ9fyXUI=;
-	b=YF9KlKveJ/LHPYZg4bKpH1SlByn69u5o5sGWzF65DwGIn5GkoVt48fB454K2h6IA+KAd
-	 qvra+8G99ZbHOGdLPQJvFef2/BKsasQQGoDKkwvEkufA21TtHoUueNo/O7ldZqqDoWR5H
-	 DY8zzovf55YKuapVVaiyh4N6dLWgWBuzpZm352xMrd24PG6hQo/nmWHyYzimpeI0t1MFM
-	 YgOjR4G51iEUpTKQ4U3uxRlxQ11a9Edb1P0RjWCMBf3mS4mDVssKMWtOyA/vjJ09lpFmg
-	 umMC+nNdIioeiaZnA+Ohdr1Z7SMozkk2L5ZUIjELWV0OzHxbB3rcTIV3AQVwAyBtXwA==
+	bh=I+tYE2pQleLhCaCG/Z/iD7amA7V+xncC0anBuMLqHbc=;
+	b=arbVBVD78kH3dR88vGPGvgWAF2GHHJlH/7zObd++58Pyj56LV854jp2tHK5m6ljDyeZ7
+	 B2bq9C7NZGi/J1xcACW6MqRGgMbShjGWqweLDfX6lqq5TiBmgqd4pGLim0lUen4W7bU81
+	 E9WCL0unEgJXEvZJHR8QWSYPH8vhXl6v4+CTuVDo4pOqGxxUTbrOvnN6/U+DnD28EEEv5
+	 nZi9Ts/HIHDwYD5t56imU4Zm7KkIDPW1gjvJzLQgg5ineFsC1YRTwi2t9X0UI9gcqHaCj
+	 QEp+t7ruqLCOjSlwZVEcpjzE4OYIME0puC1ql1pHXLfVnx3jeB5WcekYE1fP0GjRjFg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=T2wB3sAz;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=maBRnqpd;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 1E5BEF80607
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:14:47 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 1E5BEF80607
+	by alsa1.perex.cz (Postfix) with ESMTPS id 180C1F80610
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:15:10 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 180C1F80610
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=T2wB3sAz
+ header.s=k20260515 header.b=maBRnqpd
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 90A0E40129;
-	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E921F000E7;
-	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9A4EA62206;
+	Mon, 21 Dec 2026 17:15:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418011F000DD;
+	Mon, 21 Dec 2026 17:15:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873286;
-	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	s=k20260515; t=1797873309;
+	bh=bDeEOIHVe5UccgAp7FuQUugY4F2n6JD80NyAFu8WKUQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T2wB3sAzFWbTYCh/dsOeZaxBETBxXjTN9uXAad/8NgM04nb70OeOh/z+ofARgIim0
-	 UwL6G0ZctrTMMlw2iYN5a7vRYWavizlpGkBL0lwmjLEpXH/zhBVKp2vSH9GkQa7v2U
-	 nJfLVZd25m0o1gTlnQf1j5D6zdPG2al0YA8PUyWjyt7GA4tyrmg+3RILqvkXamf0sr
-	 qTr6AkfDHJmRqDOFeTkAyV7tkI2jJ0S0jwMcQDZRQoTZxd44virAuln6uc0/+snREB
-	 S2Sa7LWVN7kTjkSTSNjHnsxBelPKI1gVTSnyaakB1D34rWea5VQtf9oBYbK45yW/0D
-	 RIXCiDIarLUyw==
+	b=maBRnqpdubH9PkZhOniwQwFUldsrSn0jT5ziairEM2A0fAPphhR+1XDU3OFxzh8vW
+	 65djUMMQhl4qHYgiN3NwKL8Qk3QYmSBvaXI3bSVXcILNepCghKwEpoJj63ozxMlIgT
+	 1OW9W3tfOXhVMWvCSljZlBfMnCDzEcm6QP3kP4o6ig6nu1zjYUcxcJLSblLuo7d7Zf
+	 0ULw5ePmzd0d9bEy1Dq9I6WRlvO/hStqKtDxvNR9jW12uSRYHtwJwtVHvR2Gh8pn7k
+	 f1/PMRujJ7o3Mvtlv/Slish4+iYo8T1B7FKO44Zk2ORinw3D0DP33aTmSx3P+1whth
+	 wixr19CCGpCDw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Stefan Binding <sbinding@opensource.cirrus.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	shawnguo@kernel.org,
 	alsa-devel@alsa-project.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: imx-pcm-rpmsg: Flush pending work in
- hw_free
-Date: Mon, 21 Dec 2026 11:49:23 -0500
-Message-ID: <20261221171316.1184659-48-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Correct Boost values for
+ several laptops with overridden ACPI
+Date: Mon, 21 Dec 2026 11:49:36 -0500
+Message-ID: <20261221171316.1184659-61-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -115,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: KTSVGNQBOEKLHEH4Z6PAJKUIXLK46GZX
-X-Message-ID-Hash: KTSVGNQBOEKLHEH4Z6PAJKUIXLK46GZX
+Message-ID-Hash: QQ34PQHRTWKWAWS7EOO43QGYHMYPOIMM
+X-Message-ID-Hash: QQ34PQHRTWKWAWS7EOO43QGYHMYPOIMM
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -128,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/KTSVGNQBOEKLHEH4Z6PAJKUIXLK46GZX/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/QQ34PQHRTWKWAWS7EOO43QGYHMYPOIMM/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -136,353 +129,284 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Stefan Binding <sbinding@opensource.cirrus.com>
 
-[ Upstream commit bbe41586cdfa9aeb95d24b5682ce3a0f528e9648 ]
+[ Upstream commit 2aa774d278af74143e979ceaafe2f5dad9aba06f ]
 
-imx_rpmsg_terminate_all() queues the TERMINATE message to the workqueue
-and returns, while the DAI hw_free() synchronously gates the audio
-clock. The two can then run concurrently, and this concurrent access to
-the shared audio clock path can cause a stop failure or even hang the
-system.
+Four laptops have incorrect Peak Boost values:
+- 103C8CDD
+- 103C8CDE
+- 103C8E60
+- 103C8F07
 
-Flush the workqueue in a new component hw_free(), which runs before the
-DAI hw_free(), so TERMINATE is fully handled before the clock is gated.
-CLOSE stays the last message.
+Update the values to the correct settings.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-concurrent-v1-1-c1fb8c33f4db@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Stefan Binding <sbinding@opensource.cirrus.com>
+Link: https://patch.msgid.link/20261118120932.61495-1-sbinding@opensource.cirrus.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bbe41586cdfa` to the checked-out Linux v7.3.6 tree with one
-adjustment: add the component `.hw_free` flush and retain the existing
-flush in `.close`.** The first flush orders an already-queued TERMINATE
-before the DAI releases the audio master clock. The second covers work
-queued between hardware free and close. Both the upstream patch and this
-11-line adjustment compiled for arm64. Hardware behavior was not tested.
-
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC, imx-pcm-rpmsg.** The verb is “Flush.” The intent is to
-finish pending RPMsg stop work before releasing the stream’s clock. |
-| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Shengjiu Wang
-<shengjiu.wang@gmail.com>` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>` · `Link:` [original
-submission](https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com). These are all five trailers.
-There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
-Cc. |
-| 1.3 | The author describes an asynchronous TERMINATE overlapping
-synchronous clock gating. The reported possible symptoms are a failed
-stream stop and a system hang. The message gives no affected version,
-board, trace, reproduction, or failure frequency. |
-| 1.4 | This is an explicit synchronization fix. “Flush” changes which
-operation must finish before another can start. |
-
-## Phase 2 — Diff analysis
-
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/soc/fsl/imx-pcm-rpmsg.c`, **+11/−3**. The patch
-adds `imx_rpmsg_pcm_hw_free()`, changes `imx_rpmsg_pcm_close()`, and
-updates the `imx_rpmsg_soc_component` callback table. |
-| 2.2 | Hunk 1 adds a hardware-free callback that retrieves
-`rpmsg_info`, flushes `rpmsg_wq`, and returns zero. Hunk 2 removes the
-flush immediately before TX_CLOSE or RX_CLOSE. Hunk 3 registers the new
-callback. The affected path is PCM teardown. |
-| 2.3 | **Ordering race.** STOP queues TX_TERMINATE or RX_TERMINATE and
-returns. The worker sends the command and waits for a reply or an error.
-In the local tree, the DAI can call `clk_disable_unprepare()` before
-that worker finishes. ASoC invokes component hardware free before DAI
-hardware free, so the new flush closes this window for queued TERMINATE
-work. [Driver stop path](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:421) · [ASoC callback order](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:1153) · [DAI clock release](/home/sasha/linux-
-cve/sound/soc/fsl/fsl_rpmsg.c:86) |
-| 2.4 | The new callback is small and uses a sleepable teardown path.
-Removing the close-time flush weakens a separate ordering guarantee. A
-flush covers work queued by the time it starts. The low-power audio
-timer can enqueue a notification later. Retaining the close flush
-preserves the existing wait for work already queued when close begins.
-[Workqueue semantics](/home/sasha/linux-cve/kernel/workqueue.c:4135) ·
-[Timer callback](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:200) · [Existing close path](/home/sasha/linux-
-cve/sound/soc/fsl/imx-pcm-rpmsg.c:275) |
-
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both the queued TERMINATE and the close-time
-flush to `3c00eceb2a539`, which introduced the PCM driver.
-`b73d9e6225e86` introduced the DAI clock release. Both first appear in
-the **v5.13** release cycle and are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes:` target to follow. Blame and release-tag
-ancestry independently establish the origin of both sides of the race. |
-| 3.3 | The recent local change `c14f7aa4b467a` fixes `.close` being
-skipped during open rollback. It leaves TERMINATE ordering untouched.
-Compared with the candidate’s parent, the local driver differs only by
-six lines of explanatory comment in `.open`. |
-| 3.4 | Chancel Liu is a recurring contributor to this subsystem. Local
-history includes i.MX RPMsg card changes `af0d8aa7fcd5c` and
-`68bb9a7f535f7`. Reviewer Shengjiu Wang is a listed Freescale SoC sound
-maintainer and authored both original driver commits. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:10605) |
-| 3.5 | The callback slot, ordered workqueue, flush API, and required
-ASoC callback ordering all exist locally. No prerequisite change was
-identified. |
-
-## Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the commit by patch ID. It found one revision,
-**v1**, submitted October 19, 2026. The five-message thread contains two
-human reviews, an automated review, and Mark Brown’s application notice.
-The automated review raised the timer issue and a separate concern about
-stop transitions that bypass `.hw_free`. No human NAK or stable
-nomination appeared in the thread. [Submission and
-thread](https://lore.kernel.org/linux-sound/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com/) · [Automated
-review](https://lore.kernel.org/linux-sound/sashiko-
-outbox-176736@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Shengjiu Wang, Xiubo Li, Frank Li,
-Liam Girdwood, and Mark Brown received the patch, along with the sound,
-PowerPC, i.MX, ARM, and kernel mailing lists. Frank Li and Shengjiu Wang
-each supplied a `Reviewed-by` reply. |
-| 4.3 | The `Link:` leads to the patch submission. The thread and
-archive searches yielded no separate incident report, hardware test
-result, or affected-user count. |
-| 4.4 | The submission is a standalone **1/1** patch. The nearby
-rollback fix is separate. No companion patch was identified in the
-series or the author search. |
-| 4.5 | The stable archive returned “No results found” for both the
-patch subject and the TERMINATE/clock query. This establishes the result
-of those searches only. |
-
-## Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 | The affected functions are the new `imx_rpmsg_pcm_hw_free()` and
-the existing `imx_rpmsg_pcm_close()`. The third hunk changes their
-component registration. |
-| 5.2 | `snd_soc_pcm_component_hw_free()` dispatches the new callback
-during hardware cleanup, including eligible rollback paths.
-`snd_soc_component_close()` dispatches the close callback. Both are
-reached through ASoC’s PCM operations. [Hardware-free
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:1155) · [Close
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:291) |
-| 5.3 | The new callback drains the device’s ordered queue, which serves
-playback and capture. The worker calls `imx_rpmsg_pcm_send_message()`.
-Command sends wait for a response with a timeout. The flush therefore
-guarantees completion of the host worker, including its error path. A
-timeout leaves successful remote termination unconfirmed.
-[Worker](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:628) ·
-[Send and reply handling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:53) |
-| 5.4 | An ordinary PCM release can reach the race.
-`snd_pcm_release_substream()` drops the stream, runs hardware free for a
-configured stream, then calls close. A running stream’s STOP reaches
-`imx_rpmsg_terminate_all()`. A prepared stream can also enter hardware
-free without receiving STOP. Low-power playback can arm its timer while
-prepared, so a later timer enqueue is a concrete reason to preserve the
-close barrier. [PCM release](/home/sasha/linux-
-cve/sound/core/pcm_native.c:2776) · [STOP condition](/home/sasha/linux-
-cve/sound/core/pcm_native.c:1568) · [Prepared-state hardware
-free](/home/sasha/linux-cve/sound/core/pcm_native.c:967) · [Driver timer
-scheduling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:552) |
-| 5.5 | The generic DMAengine PCM code provides a comparable
-`.sync_stop` mechanism for asynchronous termination. The i.MX RPMsg
-component has no such callback. Reconfiguration can invoke
-`snd_pcm_sync_stop()` without intervening `.hw_free`, which confirms the
-scope of the second review concern. That path is separate from the DAI
-hardware-free race under decision. [PCM
-reconfiguration](/home/sasha/linux-cve/sound/core/pcm_native.c:810) ·
-[DMAengine synchronization](/home/sasha/linux-
-cve/sound/core/pcm_dmaengine.c:333) |
-
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-This checkout has the queued TERMINATE, the close-only flush, and the
-DAI MCLK release. |
-| 6.2 | `git apply --check --verbose` accepted the exact upstream diff.
-Two hunks needed six-line offsets due to the comment difference. The
-exact patch and the version retaining the close flush both compiled for
-arm64 with the RPMsg audio drivers enabled. |
-| 6.3 | Local source and path-limited history show no equivalent
-ordering fix. The rollback correction in this tree does not drain the
-queue before clock release. |
-
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL**, by the requested classification. This is the
-NXP/Freescale i.MX RPMsg audio driver. Its failure can affect the whole
-machine despite the driver-specific exposure. |
-| 7.2 | The subsystem is actively maintained. The latest 20 local
-`sound/soc/fsl` commits include RPMsg rollback, DMA, runtime-PM, and
-clock fixes. The specific teardown ordering dates to the original
-drivers. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is platform- and configuration-specific. It concerns
-playback or capture using the i.MX RPMsg PCM component and an MCLK
-managed by the FSL RPMsg DAI. [Driver configuration](/home/sasha/linux-
-cve/sound/soc/fsl/Kconfig:355) · [Per-stream clock
-handling](/home/sasha/linux-cve/sound/soc/fsl/fsl_rpmsg.c:73) |
-| 8.2 | The trigger is normal stream teardown while TERMINATE remains
-outstanding. A process with permission to use the PCM device can reach
-it through ordinary audio operations. Failure depends on timing. Its
-frequency is unknown. |
-| 8.3 | **CRITICAL potential severity.** The author reports that the
-overlap can hang the system or cause stop failure. The host-side
-ordering defect is verified in source. No board-level hang was
-independently verified. |
-| 8.4 | **High benefit on affected hardware, low implementation risk
-with the close flush retained.** Hardware free can now wait for work
-from either stream, including a command timeout. The adjustment
-preserves the old close barrier at a cost of 11 added lines and no
-deletions. It does not establish that the timer itself is quiescent. |
-
-## Phase 9 — Stable decision
-
-**9.1 Record:** The strongest evidence for backporting is the verified
-ordering defect on ordinary stream teardown, the author’s stated hang
-consequence, two human reviews, clean application, and successful arm64
-compilation. The strongest evidence against a verbatim pick is the
-removal of a close-time wait that still has a reachable producer of new
-work. Hardware failure frequency, firmware behavior on timeout, and
-hardware validation remain unresolved.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **FAIL for the full upstream claim**
-| The TERMINATE ordering is verified and both forms compile. A timer can
-enqueue after the early flush, so the claim that CLOSE always stays last
-is too strong. No runtime test was documented or performed here. |
-| 2. Fixes a real user-facing bug | **PASS** | Ordinary teardown allows
-the host to release MCLK while the stop worker is outstanding. |
-| 3. Important issue | **PASS** | Failed audio stop and a possible
-system hang are the stated consequences of that ordering. |
-| 4. Small and contained | **PASS** | One driver file, +11/−3 upstream
-or +11/−0 with the existing close flush retained. |
-| 5. No new feature or API | **PASS** | Uses an existing component
-callback and workqueue API. |
-| 6. Applies to this tree | **PASS** | Dry application and arm64 object
-builds succeeded. |
-
-**9.3 Record:** No exception category applies. This qualifies on the
-technical merit of a runtime synchronization fix.
-
-**9.4 Record:** Take the callback addition and its registration. Keep
-the three lines in `.close` that the upstream diff deletes. This fixes
-the verified TERMINATE/MCLK race while preserving the protection v7.3.6
-already gives work queued before close.
+Backport `2aa774d278af` to the checked-out **v7.3.6** tree for
+`103C8CDD` and `103C8CDE`. Both boards have an active CS35L41 override
+that programs the wrong boost-converter peak current. The correction is
+4000 mA for each. The other two upstream board entries are absent from
+this driver table. The [two-row backport](/tmp/cs35l41-stable-
+review.zF1fhro8/cs35l41-7.3.6.patch) passes `git apply --check --index`
+against the checkout.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to
-`bbe41586cdfa9aeb95d24b5682ce3a0f528e9648`. Read its full message and
-trailers with `git log` and `git show`. |
-| 2 | Inspected all three hunks and `--numstat`. Read the local queue
-producer, sender, worker, timer, close handler, ASoC cleanup order, DAI
-clock operations, and `__flush_workqueue()` semantics. |
-| 3 | Ran targeted blame on both driver files. Inspected both
-originating commits and checked ancestry against the release boundary
-and `HEAD`. Reviewed path-limited driver history, author history,
-function-name searches, and the diff against the candidate parent. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read all five
-messages. Initial direct web requests failed, and some uncached `b4`
-requests returned HTTP 503. Successful cached-thread retries recovered
-the revisions and recipients. Public-inbox mailbox searches verified the
-broader subject, related-patch, and stable-list results. |
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace PCM release, STOP, hardware free, close, `.ack`, prepared-state
-writes, timer enqueue, worker execution, and RPMsg reply completion.
-Checked `timer_delete()` semantics and the generic DMAengine comparison.
-|
-| 6 | Checked `git describe HEAD`, the Makefile version, ancestry, local
-history, and clean patch application. Built the exact candidate’s PCM
-and DAI objects for arm64, then rebuilt the PCM object with the close
-flush retained. Disassembly confirmed the expected flush calls in each
-version. The tracked driver file was unchanged. |
-| 7 | Checked `MAINTAINERS`, FSL Kconfig and Makefile entries, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Checked PCM device entry points, stream states, MCLK ownership,
-shared queue use, and response timeout handling. **Unverified:**
-hardware reproduction, frequency, affected-user count, and runtime
-behavior of either build. No sound or RPMsg device was exposed in this
-environment. |
-| 9 | Compared the findings with the checkout’s [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). Independently counted both diff variants and confirmed
-that retaining the close flush changes the backport to +11/−0. |
+### Phase 1 — Commit message
+
+- **1.1 Record:** `git show` identified the subsystem as `ALSA: hda:
+  cs35l41` and the action as “Correct.” The stated intent is to correct
+  peak boost values on four laptops with overridden ACPI properties.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Stefan
+  Binding <sbinding@opensource.cirrus.com>`, the `Link` to the
+  submission, and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There
+  are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`,
+  or stable `Cc` trailers. [Original submission](https://patch.msgid.lin
+  k/20261118120932.61495-1-sbinding@opensource.cirrus.com)
+- **1.3 Record:** Binding identifies incorrect settings for four
+  specific board IDs. The message gives no audible symptom, hardware
+  measurement, crash, reproducer, or affected version.
+- **1.4 Record:** This is an explicit hardware configuration fix. The
+  diff changes the values the author identifies as incorrect.
+
+### Phase 2 — Diff analysis
+
+- **2.1 Record:** `git show --numstat` reports four insertions and four
+  deletions in `sound/hda/codecs/side-codecs/cs35l41_hda_property.c`.
+  All edits are in `cs35l41_config_table[]`. No function changes.
+- **2.2 Record:** The upstream diff makes the following changes. The
+  last row also loses a stray leading space.
+
+| ACPI subsystem ID | Upstream change | Verified override in v7.3.6 |
+|---|---:|---|
+| `103C8CDD` | 4100 → 4000 mA | Present at 4100 mA |
+| `103C8CDE` | 3900 → 4000 mA | Present at 3900 mA |
+| `103C8E60` | 4000 → 3500 mA | Absent |
+| `103C8F07` | 3900 → 4000 mA | Absent |
+
+- **2.3 Record:** The edited field is `boost_peak_milliamp`. Both old
+  local values pass the driver's range check, so probe can succeed while
+  programming a limit 100 mA too high on one board and 100 mA too low on
+  the other. [Field and local rows](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda_property.c:29) ·
+  [Register programming](/home/sasha/linux-
+  cve/sound/soc/codecs/cs35l41-lib.c:1060)
+- **2.4 Record:** The adapted diff changes only those two integer
+  literals. Both replacements are representable exactly in the
+  hardware's 50 mA steps. The board-specific electrical targets come
+  from Binding's submission. [CS35L41 binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/sound/cirrus,cs35l41.yaml:42)
+
+### Phase 3 — Git history
+
+- **3.1 Record:** `git blame` and `git show` trace both local values to
+  `33e5e648e631`. Release-tag inspection found them absent at v6.8 and
+  present at v6.9-rc1. `git merge-base --is-ancestor` confirms the
+  introducing commit is in local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. A path-limited
+  history search across the old and current filenames found no
+  intervening correction to either local value.
+- **3.3 Record:** The local file history includes the directory move
+  `6014e9021b28`, the separate HP Dragonfly boost-type fix
+  `6389dbd5c4a2`, and Lenovo quirks. Upstream, `e72cc359a603` introduced
+  the `103C8E60` override at 4500 mA and `85ef6509bfc1` introduced
+  `103C8F07` at 3900 mA. `e0f6c0c60adc` subsequently changed `103C8E60`
+  to 4000 mA and changed only indentation on the `103C8F07` row. All
+  three commits failed the ancestry test against local `HEAD`.
+- **3.4 Record:** The property file credits Binding as its author. Path-
+  limited author history confirms he added the original local entries
+  and contributed other CS35L41 board fixes. `get_maintainer.pl`
+  identifies Takashi Iwai and Jaroslav Kysela as sound maintainers.
+- **3.5 Record:** The two local corrections need no prerequisite. Each
+  replaces an existing upstream-identical row. The later commits account
+  for the two inapplicable edits.
+
+### Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig -c 2aa774d278af` matched the submission by
+  exact patch ID. `b4 dig -a` found one revision, v1. The thread
+  retrieved with `b4 dig -m` contains the patch and Iwai's reply
+  accepting it. There was no objection, revision request, or stable
+  nomination in that thread. [Patch](https://patch.msgid.link/2026111812
+  0932.61495-1-sbinding@opensource.cirrus.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-sound/87pkw2wb2v.wl-
+  tiwai@suse.de/)
+- **4.2 Record:** `b4 dig -w` lists Binding, Kysela, Iwai, `linux-
+  sound`, `linux-kernel`, and the Cirrus patches list. Iwai replied. The
+  thread records no independent hardware test.
+- **4.3 Record:** The commit's link leads to the patch submission. A
+  November lore search for CS35L41 and “Peak Boost” returned the
+  submission and its reply. A separate user report, affected-user count,
+  and playback symptom remain unverified.
+- **4.4 Record:** The submission is a single patch. An author-and-
+  subsystem archive search also found separate suspend/resume work. The
+  matching thread and diff establish no dependency on that series.
+- **4.5 Record:** Direct web retrieval failed, raw HTTP requests
+  encountered access errors, and a `lei` query timed out. A subsequent
+  successful archive search returned “No results found” on the stable
+  list for the patch subject and for a November search on the four IDs.
+  A control query on the same archive returned results.
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** No functions were edited. The changed table's reader
+  is `generic_dsd_config()`, identified by source search.
+- **5.2 Record:** `cs35l41_hda_read_acpi()` calls
+  `cs35l41_add_dsd_properties()`. Its model table maps `CSC3551` plus
+  either local subsystem ID to `generic_dsd_config()`. When the override
+  succeeds, the driver bypasses firmware `_DSD` parsing. [Model
+  matches](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda_property.c:512) · [ACPI
+  handling](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda.c:1938)
+- **5.3 Record:** For internal boost, `generic_dsd_config()` copies the
+  field into `hw_cfg->bst_ipk`. `cs35l41_hda_apply_properties()` calls
+  `cs35l41_init_boost()`, which passes it to `cs35l41_boost_config()`
+  for encoding and a masked write to `CS35L41_BSTCVRT_PEAK_CUR`.
+  [Configuration copy](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda_property.c:350) · [Boost
+  initialization](/home/sasha/linux-
+  cve/sound/soc/codecs/cs35l41-lib.c:1140)
+- **5.4 Record:** The I²C and SPI probe functions call the common HDA
+  probe. The local Realtek fixup for these two boards selects two I²C
+  amplifiers. The incorrect value is reached during normal device
+  initialization, without a userspace action. [Board
+  fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:3821) ·
+  [Probe applies properties](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:2052)
+- **5.5 Record:** Nearby HP entries already use 4000 mA with the same
+  inductor and capacitor values. This confirms the setting is supported.
+  The evidence for choosing it on these two IDs is the vendor author's
+  correction. [Nearby configurations](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda_property.c:78)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile agrees. `git grep` found both affected
+  local rows and both model matches. The other IDs do appear in the
+  Realtek codec table, but neither has a CS35L41 current override in
+  this checkout. [CS35L41 rows](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda_property.c:86) · [Realtek
+  board table](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:7837)
+- **6.2 Record:** `git apply --check` rejected the full upstream diff
+  because rows in its hunk are missing here. I generated a two-row diff
+  from the exact upstream replacements, checked it against the working
+  tree and index, and applied it to a temporary copy. The resulting file
+  matched the expected contents byte for byte. [Verified
+  backport](/tmp/cs35l41-stable-review.zF1fhro8/cs35l41-7.3.6.patch)
+- **6.3 Record:** Path-limited history searches and inspection of `HEAD`
+  found no equivalent current correction. The reviewed source file
+  matches `HEAD`.
+
+### Phase 7 — Subsystem and maintainers
+
+- **7.1 Record:** **Peripheral.** This is the ALSA HDA side-codec driver
+  for a Cirrus smart amplifier. The local Realtek table identifies
+  `103C8CDD` as HP Spectre and `103C8CDE` as HP OmniBook Ultra Flip
+  Laptop 14t. Those are the model names supported by this checkout.
+  [Local model names](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:7837)
+- **7.2 Record:** The last 20 path-limited side-codec commits show
+  active maintenance, including CS35L41 probe cleanup and TAS2781 fixes.
+  Blame establishes that the two current settings themselves are
+  longstanding.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The local impact is limited to the two matching board
+  IDs with the CS35L41 HDA driver enabled. The driver Kconfig and
+  Realtek fixups confirm the relevant I²C configuration.
+- **8.2 Record:** A successful amplifier probe on either matching board
+  selects the value deterministically. The value is a static board
+  property. No direct unprivileged control of it was identified in the
+  traced path.
+- **8.3 Record:** **Medium hardware-correctness issue.** I compiled the
+  local configuration table and boost-programming function with a mock
+  register map. The original code wrote `0x42` for `103C8CDD` and `0x3e`
+  for `103C8CDE`. With the backport, both wrote `0x40`, the encoding of
+  4000 mA. Physical measurements, audible effects, and hardware damage
+  are unverified.
+- **8.4 Record:** The benefit is a demonstrably corrected register
+  setting on two supported boards. Regression risk is low because the
+  patch changes two board-specific constants through an existing, tested
+  encoding path. The hardware test gap limits what can be claimed about
+  the listening experience.
+
+### Phase 9 — Synthesis and stable rules
+
+- **9.1 Record:** Evidence for backporting is the two live, incorrect
+  overrides, the original driver's author's correction, maintainer
+  acceptance, and the verified register writes. The upstream diff needs
+  a small adaptation. Physical validation and the user-visible severity
+  remain open.
+- **9.2 Record:** I checked the requested criteria against the local
+  stable rules, which explicitly include hardware quirks and allow
+  adjusted backports. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact upstream replacements.
+Before-and-after register test passed with mocked I/O. Physical hardware
+testing is unverified. |
+| Fixes a real bug | PASS | The normal probe path programs the two
+incorrect current limits. |
+| Important issue | PASS | A board-specific boost-converter current
+limit is a hardware operating parameter covered by the quirk rule. |
+| Small and contained | PASS | Two insertions and two deletions in one
+local data table. |
+| No new features or APIs | PASS | Only existing integer initializers
+change. |
+| Applies to the local tree | PASS | The supplied two-row backport
+passes the index and working-tree application checks. |
+
+- **9.3 Record:** The applicable exception is a hardware-specific
+  correction to an existing driver quirk.
+- **9.4 Record:** Carry the two 4000 mA replacements on v7.3.6. They
+  correct every affected override present in this checkout without
+  requiring the later board-support commits.
 
 **YES**
 
- sound/soc/fsl/imx-pcm-rpmsg.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
-index 30e75fee51757..54bc9e29fd88e 100644
---- a/sound/soc/fsl/imx-pcm-rpmsg.c
-+++ b/sound/soc/fsl/imx-pcm-rpmsg.c
-@@ -178,6 +178,16 @@ static int imx_rpmsg_pcm_hw_params(struct snd_soc_component *component,
- 	return 0;
- }
- 
-+static int imx_rpmsg_pcm_hw_free(struct snd_soc_component *component,
-+				 struct snd_pcm_substream *substream)
-+{
-+	struct rpmsg_info *info = dev_get_drvdata(component->dev);
-+
-+	flush_workqueue(info->rpmsg_wq);
-+
-+	return 0;
-+}
-+
- static snd_pcm_uframes_t imx_rpmsg_pcm_pointer(struct snd_soc_component *component,
- 					       struct snd_pcm_substream *substream)
- {
-@@ -279,9 +289,6 @@ static int imx_rpmsg_pcm_close(struct snd_soc_component *component,
- 	struct rpmsg_info *info = dev_get_drvdata(component->dev);
- 	struct rpmsg_msg *msg;
- 
--	/* Flush work in workqueue to make TX_CLOSE is the last message */
--	flush_workqueue(info->rpmsg_wq);
--
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
- 		msg = &info->msg[TX_CLOSE];
- 		msg->s_msg.header.cmd = TX_CLOSE;
-@@ -618,6 +625,7 @@ static const struct snd_soc_component_driver imx_rpmsg_soc_component = {
- 	.open		= imx_rpmsg_pcm_open,
- 	.close		= imx_rpmsg_pcm_close,
- 	.hw_params	= imx_rpmsg_pcm_hw_params,
-+	.hw_free	= imx_rpmsg_pcm_hw_free,
- 	.trigger	= imx_rpmsg_pcm_trigger,
- 	.pointer	= imx_rpmsg_pcm_pointer,
- 	.ack		= imx_rpmsg_pcm_ack,
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index 46744457b8550..2dabc8dc9a7e6 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -83,18 +83,18 @@ static const struct cs35l41_config cs35l41_config_table[] = {
+ 	{ "103C8C4F", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8C50", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8C51", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+-	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+-	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
++	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "103C8E11", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "103C8E12", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "103C8E13", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "103C8E3A", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "103C8E3B", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+-	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
++	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3500, 24 },
+ 	{ "103C8E61", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "103C8E62", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "103C8E75", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+- 	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
++	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "103C8F57", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4000, 24 },
+ 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
+ 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
 -- 
 2.53.0
 
