@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5966081B8B
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B54613F708
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=FRthXGez;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m849p/Kf
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Sd9C4P7V;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=excRpf2e
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 3621760425;
-	Mon, 21 Dec 2026 18:37:54 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 3621760425
+	by alsa0.perex.cz (Postfix) with ESMTPS id 914AB603EC;
+	Mon, 21 Dec 2026 18:38:09 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 914AB603EC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874684;
-	bh=4+JjQ7xV34J+KFxUoNtq7uB+AyK0xIC3cDKMtLob/5Q=;
+	s=default; t=1797874699;
+	bh=IGjUrrnCod/QmDTWAj1t2gH1toam/rSd9gbk3ge9Myc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=FRthXGezHnlvTD7kIKC86Ysg/Jh8MtRfmvUoKq4tRAyXz5adMTF6Se/BDfKw0oWnQ
-	 rhFVJdrUpeNwJ1OrldDhguxw5T7D76RM/X7EP55Va+gi3yJiiwXjmZZ6nZRVuLTlPS
-	 I8nmcI8xOGheAtO8FkSeEHb8phhdknmVotfBcEV8=
+	b=Sd9C4P7VIiJaWl93XQkP9apec4GIDUoecnpoP/f4kzHngCShVI6h79Ad7Ggk7DgIx
+	 8icIZ4dWQOdE7NFT60mQPnIUU9E8pSInX0e6sU4QfPe4OwAUHpOCYyJrcJ6OuDcwZh
+	 EoO7gsNvaqkFCf2Lab1Wt6yGtUCONndiaFLAa2SY=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 98D1EF8968D; Mon, 21 Dec 2026 18:31:07 +0100 (CET)
+	id 8C219F896D6; Mon, 21 Dec 2026 18:31:12 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 781EEF8968D;
-	Mon, 21 Dec 2026 18:31:07 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 68B37F896CE;
+	Mon, 21 Dec 2026 18:31:12 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BF2B9F89622; Mon, 21 Dec 2026 18:31:02 +0100 (CET)
+	id B373DF896B4; Mon, 21 Dec 2026 18:31:07 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,71 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874259;
-	b=Xjln7umK95N7M6vXqVPxkkuhHT6qzwt/uUZ8HRlBDsFHaZyRV+nsOEsvNqr1OJfFzAjB
-	 ZNB2nW7sUgZn4c82LjYNPSQyWLGyCp+Yshxa/SczopVlNvH+eCKg+hjDen+7+LiPgumuZ
-	 dK5Yvs8r7fGKL+SGnC07HZHLqTG6zPZrTO7pAIcUZfLQOO7LKPX5F0Ia2aZFRDQ/Z8q1Z
-	 7kxqV1k7+IwrzjGJbM4ct5mbHk/3oKgZ6CMuNrMRFF/y3B3pU++QDZcp29VVD8Kyn7Ion
-	 wKGznn742eMEQHQtMkKzd8W4G0EYScLALiiBP6sW4vTmVjatbMx6iBbWPFyDrGBC5PA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874263;
+	b=HQZZon93sjsUtxcSjk9CZFJhUlNIi9yty/HWdlIMv8/X31Wod0ngDRMvGNCBCfzKD5s5
+	 9NKl+9VE4+Uffbi34VIEyG0auxF43awh6eoWO4bRxcY1YbE4/LLkVjBakYeVfsQFEmPxP
+	 2QS6TaqlBR89wyKrj4KpqQgQlMnPLq8XQFIpnh7CpUwXlee5Byl2Obioh+81vpNwWdH/G
+	 SgcpztOX3VbzrCxAj4GvN74ypC6b2gSs9J+ODOFcocJNDdGlgWcsnMfpdnwJUHDT7x5+M
+	 0QJLNhEbj93t1+hE5v/DhRSQ5yBd61NAOY4aof3CPWPq5uPrby4+yhZO1e6mEOKuTRA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874259;
+	c=relaxed/simple; t=1797874263;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=4+JjQ7xV34J+KFxUoNtq7uB+AyK0xIC3cDKMtLob/5Q=;
-	b=X6mk01n+rtwVfDkpJ2McjVDvDVEgq684HJUbXNwuxe2Pn/WoSynuNT9msSFJNYEza8Vs
-	 k6PduhtubFfdzHGZc8JWTB0SCt5ytK77PS1jREFsLQjvJCdY0EWj35LzZ0Z8S8DJpsRx6
-	 1NLIiJs3THIaf1ZKAmJHZya3FOZ0kuL2nsIZU3PXzg9qiXk1+qWuEq51Q966svyaOuCn0
-	 FAQ3kTQXfb92oMO1saHznk4+j/zqGzVVSb1ic58OBZcJFz3NIQZ5W/R14vEDnO7LrpTte
-	 3U+9xXVY444e2hSUwo/AFBgeicqHyjXAkkfxzIikyjx8hmxMEDx/h0XHk49HSucbiKg==
+	bh=IGjUrrnCod/QmDTWAj1t2gH1toam/rSd9gbk3ge9Myc=;
+	b=UeMamSrR4DTS4Z898TRHNzyO0jsRDXpA/LFfyK9Up3ASbR537CT6LXhz0r/FvvLHPEhn
+	 owtNQBDpCQh2NMl0GuuRJvKWiMJRzG/sy5m6dFMsB03FdPg7ALyEk2tjKiXPUJr0kNLpl
+	 RQwU5xf1vSzi2Inb0jvKD7PNqbfGh9JvGz0rp19bmzNTv72BNYDMnozQXXRW1F1hlE8Sk
+	 e1WM2eRIgR5pFSwD5S2VW3qeXt95BT6DSfjdAN1NaZIsgK45TzKZv8WnDJ5M/c5/e0I2P
+	 8mPKjSxhEVyAkRFQsblWDkzC58aFxfEbyc9oGfNnajwoV2ylCRPWHzPOfXnJfevmELQ==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="m849p/Kf";
+ header.s=k20260515 header.b=excRpf2e;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 50CFAF8961E
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:30:58 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 50CFAF8961E
+	by alsa1.perex.cz (Postfix) with ESMTPS id 66998F8080C
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 66998F8080C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=m849p/Kf
+ header.s=k20260515 header.b=excRpf2e
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F3CAC404E2;
-	Mon, 21 Dec 2026 17:30:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02091F000E7;
-	Mon, 21 Dec 2026 17:30:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3C32F40BA9;
+	Mon, 21 Dec 2026 17:31:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E7D1F000DA;
+	Mon, 21 Dec 2026 17:30:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874256;
-	bh=NjgN76RULmCED9Wh13Ecd70f2vIZtt3zI9yd16607HY=;
+	s=k20260515; t=1797874261;
+	bh=oUsSPAyZfaelTRNBtr6Uz29vg61OMhdAEaKukCV70aM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m849p/Kf/9SdK65/W6qnGzADxy4Nj8vtKFdf66d3B5ZccGcm9tmYgh50+mJeSe+3J
-	 G+1gq0gAwvGIZDQkOXL3W00mrsRP0BzbtBrU+lwwiOcpXyN9IL/+1XDNfaYOjjJdjF
-	 WazIjEghwYkygOUe5UziDKLnd2+b5PTYOa9Y02SMH2jvtZXX7Cvrff5eFS9mAkcqWp
-	 e+jgl/mEU84Lowy1v4i5f9+FWgNu8YQ7e3ihNP88rpOjzfDAr2mbO/cfy5HOzvypn6
-	 SZp6YoJvc5zT3n5U+mCTKM/JiR/0jjT4oNhoSCGcbp3dfe4GMTeJUppFYAJb4tE1fM
-	 Eagw2zcsRBojA==
+	b=excRpf2eR7hi4IcPzrV6LfmDPDkVQs8hTtbGUnHpayyLdkKn3QH5TthW/2oNdz6Rz
+	 WFWCfXhlaS5dRI3ezZ7YhXG36KZ7LdzFkO3PV5819aPQ3+F2oP0pk+BCcfosFw2erz
+	 cJ+F5iFNTyKOazysXkBBcz/SYshl7ApcDwM86CcPkwtjwdOfVniX5iNA5elT5Yir2E
+	 DacfhzdFK7LBUsaThvzyQrTOcUOOXoMPGwiGQ//RKlj7HdDWBcTYd1Q1JTbEYwdhzR
+	 OIgvjoliND2qEjREIK5RlHjJr681KJxFhBx8BeC+GLJJnBjEeChsLAFn21HagnSqm2
+	 xqnfa6o1k2TDw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	james.schulman@cirrus.com,
+	david.rhodes@cirrus.com,
+	tanureal@opensource.cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
+	patches@opensource.cirrus.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: mixer: oss: Serialize initial slot
- construction
-Date: Mon, 21 Dec 2026 11:58:01 -0500
-Message-ID: <20261221171316.1184659-566-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: cs42l56: Fix beep input device leak on
+ card re-bind
+Date: Mon, 21 Dec 2026 11:58:03 -0500
+Message-ID: <20261221171316.1184659-568-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +114,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: TLVQAYCXHA2S5CUMXRUA7HPCMV3JBHMC
-X-Message-ID-Hash: TLVQAYCXHA2S5CUMXRUA7HPCMV3JBHMC
+Message-ID-Hash: ERWHH23EJUERZ25WCJBVZ5QBCGOWQY33
+X-Message-ID-Hash: ERWHH23EJUERZ25WCJBVZ5QBCGOWQY33
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +127,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/TLVQAYCXHA2S5CUMXRUA7HPCMV3JBHMC/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ERWHH23EJUERZ25WCJBVZ5QBCGOWQY33/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,312 +135,357 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 7f21312381fee99f58b383fa07374da3c614aec4 ]
+[ Upstream commit c5907dcc13ad09c577534ad4ecacce4ba482156e ]
 
-OSS mixer slot callbacks require an initialized private_data payload.
-However, snd_mixer_oss_notify_handler() publishes card->mixer_oss before
-snd_mixer_oss_build() constructs the default bindings, and
-snd_mixer_oss_build_input() stores get_volume before private_data.
+cs42l56 allocates its beep input device with devm_input_allocate_device()
+from the ASoC component probe, but the associated devres cleanup is tied
+to the underlying I2C device, while cs42l56_free_beep() on the component
+remove path only clears the cs42l56->beep pointer.
 
-With OSS mixer emulation enabled and a native control matching a default
-mapping, a volume read can arrive during initial binding construction.
-For example, the dummy card provides the Master Volume control before
-registration. The following ordering lets the read use the callback
-before its payload is attached:
+The input device is only leaked when the sound card is unregistered and
+re-registered while the I2C device stays bound. On that path the
+component probe runs again and allocates and registers a new input
+device every time, leaking the previous one and its sysfs/input node.
 
-    Card registration                    OSS volume read
-    -----------------                    ---------------
-    register the OSS mixer device
-    publish card->mixer_oss
-    store slot->get_volume
-                                         open the mixer device
-                                         lock reg_mutex
-                                         invoke slot->get_volume
-                                         load NULL private_data
-                                         read slot->present
-    store slot->private_data
+Allocate the beep device with input_allocate_device() and pair it with
+the component lifecycle: input_free_device() on registration failure and
+input_unregister_device() in cs42l56_free_beep().
 
-The read holds reg_mutex, but the initial builder does not acquire it.
-The controls_rwsem read lock protects native controls and does not
-serialize the builder with another reader. As a result,
-snd_mixer_oss_get_volume1() can dereference a NULL payload and Oops.
-
-Hold the existing reg_mutex throughout snd_mixer_oss_build(), as proc
-remapping already does for snd_mixer_oss_build_input(). A request can no
-longer invoke a callback between its installation and the payload store.
-This keeps the existing reg_mutex-before-controls_rwsem lock order.
-
-KASAN report as below:
-
-    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
-    KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-    CPU: 1 UID: 0 PID: 431 Comm: alsa-oss-trigge Tainted: G           O        7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Tainted: [O]=OOT_MODULE
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    RIP: 0010:snd_mixer_oss_get_volume1+0xd1/0x610 [snd_mixer_oss]
-    Code: 00 c7 03 64 00 00 00 e9 b8 01 00 00 e8 e8 82 44 c1 49 8d 75 04 48 b8 00 00 00 00 00 fc ff df 48 89 f2 48 89 34 24 48 c1 ea 03 <0f> b6 14 02 48 89 f0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 3f
-    RSP: 0018:ffff888104c67cc8 EFLAGS: 00010257
-    RAX: dffffc0000000000 RBX: ffff888104c67d80 RCX: ffffffffc0406cb8
-    RDX: 0000000000000000 RSI: 0000000000000004 RDI: ffffffff862d93a4
-    RBP: ffff888104c67d90 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff89406e57 R11: ffff888104c9d700 R12: ffff888113c48038
-    R13: 0000000000000000 R14: ffff888113c48000 R15: ffff888104646820
-    FS:  00007f7904d29780(0000) GS:ffff8881fd81d000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: 00007f7904e388e0 CR3: 000000010662c002 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Call Trace:
-     <TASK>
-     snd_mixer_oss_ioctl1+0x25d/0x16f0 [snd_mixer_oss]
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_snd_mixer_oss_get_volume1+0x10/0x10 [snd_mixer_oss]
-     ? __pfx_snd_mixer_oss_ioctl1+0x10/0x10 [snd_mixer_oss]
-     ? lock_release+0xc8/0x280
-     ? pmbd_site_is_armed+0xa1/0xd0
-     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_gate_site_armed+0x31/0x1c0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_probe_hit_cookie+0xee/0x1c0
-     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? selinux_file_ioctl+0xaa/0x280
-     snd_mixer_oss_ioctl+0x4a/0x80 [snd_mixer_oss]
-     ? __pfx_snd_mixer_oss_ioctl+0x10/0x10 [snd_mixer_oss]
-     __x64_sys_ioctl+0x163/0x1d0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    RIP: 0033:0x7f7904e3891b
-    Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
-    RSP: 002b:00007ffc72071e20 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-    RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007f7904e3891b
-    RDX: 00007ffc72071e84 RSI: 0000000080044d00 RDI: 0000000000000003
-    RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
-    R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc72072e12
-    R13: 00007ffc72072060 R14: 00007f7904f67000 R15: 000055cd1e601d50
-     </TASK>
-    Modules linked in: snd_dummy(O) snd_mixer_oss(O)
-    ---[ end trace 0000000000000000 ]---
-    RIP: 0010:snd_mixer_oss_get_volume1+0xd1/0x610 [snd_mixer_oss]
-    Code: 00 c7 03 64 00 00 00 e9 b8 01 00 00 e8 e8 82 44 c1 49 8d 75 04 48 b8 00 00 00 00 00 fc ff df 48 89 f2 48 89 34 24 48 c1 ea 03 <0f> b6 14 02 48 89 f0 83 e0 07 83 c0 03 38 d0 7c 08 84 d2 0f 85 3f
-    RSP: 0018:ffff888104c67cc8 EFLAGS: 00010257
-    RAX: dffffc0000000000 RBX: ffff888104c67d80 RCX: ffffffffc0406cb8
-    RDX: 0000000000000000 RSI: 0000000000000004 RDI: ffffffff862d93a4
-    RBP: ffff888104c67d90 R08: 0000000000000001 R09: 0000000000000001
-    R10: ffffffff89406e57 R11: ffff888104c9d700 R12: ffff888113c48038
-    R13: 0000000000000000 R14: ffff888113c48000 R15: ffff888104646820
-    FS:  00007f7904d29780(0000) GS:ffff8881fd81d000(0000) knlGS:0000000000000000
-    CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-    CR2: 00007f7904e388e0 CR3: 000000010662c002 CR4: 0000000000770ef0
-    PKRU: 55555554
-    Kernel panic - not syncing: Fatal exception
-    Kernel Offset: disabled
-    Rebooting in 1 seconds..
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Link: https://patch.msgid.link/pm-pmb-99c1214968ae9fa4d744-v2-df0befb9a699eb50dcec@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260913101531.2787654-7-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES for v7.3.6. The commit is a one-line lock addition that
-closes a NULL-pointer oops reachable from `/dev/mixer` while a card is
-being registered.
+Backport `c5907dcc13ad` to the checked-out **v7.3.6** tree, with one
+teardown adjustment. Each successful card re-bind leaves another
+registered CS42L56 beep input device behind while the I²C driver stays
+bound. The commit fixes that ownership error. On this tree,
+`input_unregister_device()` can itself invoke the codec’s event
+callback, so the final `cancel_work_sync()` belongs **after**
+unregister. The adjusted patch applies cleanly and the driver object
+compiles. [Adjusted v7.3.6
+backport](/tmp/cs42l56-review.re9Jw0Dv/cs42l56-v7.3.6.patch)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `ALSA: mixer: oss:`, verb "Serialize". It describes a
-  race fix, though the subject never says "fix".
-- **1.2 Tags:**
-  - Author's SoB: Cen Zhang.
-  - Maintainer's SoB: Takashi Iwai.
-  - `Link:` to the patch.msgid.link URL.
-  - `Assisted-by: LLM`.
-  - No Reported-by, Tested-by, Fixes or Cc: stable.
-  - A KASAN null-ptr-deref oops trace is included.
-- **1.3 Body:**
-  - `snd_mixer_oss_notify_handler()` registers the OSS mixer device and
-    publishes `card->mixer_oss` before `snd_mixer_oss_build()` fills the
-    slots.
-  - `snd_mixer_oss_build_input()` stores `rslot->get_volume` before
-    `rslot->private_data`.
-  - A concurrent `SOUND_MIXER_READ_*` ioctl takes `reg_mutex`, but the
-    builder does not. So `snd_mixer_oss_get_volume1()` can dereference a
-    NULL `private_data`, which gives a GPF/Oops and, in the posted
-    trace, a panic.
-- **1.4 Hidden fix?** No. This is an explicit race fix with a crash
-  trace.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: cs42l56`. Action `Fix`. The stated
+intent is to release the beep input device when the sound card unbinds.
+|
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
+https://patch.msgid.link/20260913101531.2787654-7-
+chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. These are the complete commit trailers. Charles
+Keepax’s review appears separately in the thread. |
+| 1.3 Body | Component probe registers an input device whose managed
+cleanup belongs to the underlying I²C device. Component removal drops
+the driver’s pointer. The next probe registers another device, leaving
+the old input device and its sysfs entry visible. The message specifies
+the lifecycle condition and gives no affected release, crash trace, or
+user count. |
+| 1.4 Hidden fix | The leak is explicit. The early return also fixes a
+separate error path. Previously, failed input registration cleared
+`beep` and then proceeded to create a writable attribute whose store
+callback uses that pointer. [Local driver](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l56.c:1056) |
 
-## Phase 2: Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Scope:** one file, +1 line: `guard(mutex)(&mixer->reg_mutex);`
-  in `snd_mixer_oss_build()`.
-- **2.2 Before/after:**
-  - Before: the slot table is built with no `reg_mutex`.
-  - After: the whole initial build runs under `reg_mutex`. Every reader
-    that calls the slot callbacks already takes that mutex: get/set
-    volume, devmask, stereodevs, recmask, get/set recsrc, and proc read.
-- **2.3 Category:** race leading to a NULL dereference. `get_volume1`
-  reads `slot->present` from `pslot->private_data` (mixer_oss.c:588-591)
-  without a NULL check.
-- **2.4 Quality:** obviously correct and minimal.
-  - Lock order stays `reg_mutex` → `controls_rwsem`. Both
-    `snd_mixer_oss_proc_write()` (mixer_oss.c:1177) and the ioctl volume
-    paths already use that order.
-  - The new outer edge is `mixer_oss_notify_mutex` → `reg_mutex`.
-    `reg_mutex` is never held where `mixer_oss_notify_mutex` is taken:
-    that mutex is only taken in sound/core/init.c at register,
-    disconnect, free and set_notify.
-  - Deadlock risk is negligible.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/cs42l56.c`, **7 insertions
+and 2 deletions**. Three hunks affect `cs42l56_init_beep()` and
+`cs42l56_free_beep()`. |
+| 2.2 Hunk behavior | **Allocation:** component probe takes explicit
+ownership with `input_allocate_device()`. **Registration failure:** it
+calls `input_free_device()`, clears the pointer, and returns before
+publishing `beep`. **Removal:** it unregisters a successfully registered
+device and clears the pointer. |
+| 2.3 Mechanism | This is a resource-lifetime mismatch. The local input
+core documents both sides of the fix. Failed registration requires
+`input_free_device()`. Successful registration pairs with
+`input_unregister_device()`, which disconnects handlers and drops the
+device reference. [Input core](/home/sasha/linux-
+cve/drivers/input/input.c:2363) |
+| 2.4 Quality and risk | The ownership change is surgical. The submitted
+removal hunk retains an ordering problem. Disconnecting an open evdev
+handler can close the input device. On last close, the input core can
+turn off active sound feedback through the codec callback, which queues
+`beep_work`. The submitted patch has already cancelled that work. The
+adjusted backport unregisters first and then drains work inside the
+`beep` guard. That guard also avoids cancelling uninitialized work if
+allocation failed before `INIT_WORK()`. [evdev
+cleanup](/home/sasha/linux-cve/drivers/input/evdev.c:1323) · [Input
+last-close path](/home/sasha/linux-cve/drivers/input/input.c:707) ·
+[Codec event callback](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l56.c:1031) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** the publish-then-build ordering (mixer_oss.c:1353-1354)
-  and the build loop date to `1da177e4c3f41` (2.6.12). The `reg_mutex`
-  reader locking came from 411cef6adfb38 ("Fix racy access to slots",
-  v5.16 cycle), which left the initial build unlocked.
-- **3.2 Fixes: target:** none. The race is effectively present since
-  411cef6adfb38 and the original code. Both are in this tree.
-- **3.3 Upstream history:** origin/master has `7f21312381fee` (this
-  commit), directly followed by `f0780cfa6acf7` ("Keep emulation modules
-  loaded until object teardown", same author). That sibling is already
-  in 7.3.6 as `5980084343643`.
-- **3.4 Author:** Cen Zhang has several recent ALSA OSS race fixes.
-  Takashi Iwai, the subsystem maintainer, applied it.
-- **3.5 Dependencies:** none. `guard()` is already used throughout this
-  file (2dc49651fca1e).
+| Step | Record: |
+|---|---|
+| 3.1 Origin | `272b5edd3b8f` introduced the driver with managed
+allocation and pointer-only cleanup. It is absent from `v3.15`, present
+in `v3.16-rc1` and `v3.16`, and an ancestor of local `HEAD`.
+`e48f7466f9d9` later converted the codec callbacks to component
+callbacks and preserved the mismatch. |
+| 3.2 Fixes target | The commit has no `Fixes:` trailer. Blame, the
+original driver source, and ancestry establish the origin independently.
+|
+| 3.3 Related history | Recent local changes `0271b41b4426` and
+`203436d2aeb7` change mixer controls. Neither changes beep ownership.
+The candidate is patch 6/6 of a codec cleanup series. |
+| 3.4 Author | Chancel Liu has multiple earlier ASoC contributions,
+including `de27e0cadcce` and `d091132889c1`. Mark Brown, the second
+signatory, is listed as an ASoC maintainer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 Prerequisites | The other five series patches touch other codec
+drivers. The input APIs and component callbacks needed by this patch
+exist locally. The source comparison, clean application, and object
+build establish that it can be backported independently. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list and reports
 
-- **4.1** `b4 dig -a` found a single revision, v1 on 2026-10-16. Takashi
-  replied "Applied to for-next branch now. Thanks." There were no
-  objections and no NAK.
-- **4.2** The patch was sent to linux-sound with 11 recipients,
-  maintainer included.
-- **4.3** No external bug report. The reproducer is the author's own,
-  run on a kernel tainted with out-of-tree instrumentation modules (the
-  `pmbd_*` frames in the trace).
-- **4.4** Standalone patch.
-- **4.5** A direct lore web search returned 403. I relied on b4 dig's
-  mbox instead.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+Its revision search found v1, patch 6/6. Charles Keepax replied with
+`Reviewed-by`, and Mark Brown acknowledged applying the series to his
+ASoC tree. The retrieved thread contained no objection, revision
+request, or stable nomination for this patch. [Original submission and
+thread](https://lore.kernel.org/linux-
+sound/20260913101531.2787654-7-chancel.liu@oss.nxp.com/T/) |
+| 4.2 Review coverage | `b4 dig -w` confirmed recipients included ASoC
+maintainers Liam Girdwood and Mark Brown, Cirrus maintainers David
+Rhodes and Richard Fitzgerald, Charles Keepax, and the Cirrus, `linux-
+sound`, and `linux-kernel` lists. Keepax supplied the explicit review of
+patch 6/6. |
+| 4.3 Report and testing | The cover letter reports verification on
+**WM8962** and identifies CS42L56 as having the same beep-device
+pattern. I found no CS42L56 hardware test, independent user report, or
+affected-user count in the thread. The notifier warning in the cover
+letter concerns other patches. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
+| 4.4 Series context | Patch 1 covers WM8962 notifier and beep
+lifetimes, patches 2–4 cover other codecs’ regulator notifiers, and
+patch 5 applies the parallel beep fix to CS42L52. Patch 6 shares no code
+dependency with them. |
+| 4.5 Stable history | Scoped stable-list searches returned no matching
+discussion. The retrieved sound-list thread gives no stable-specific
+endorsement or objection. |
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- **5.1** Modified function: `snd_mixer_oss_build()`.
-- **5.2** Caller: only `snd_mixer_oss_notify_handler(REGISTER)`. That is
-  reached from `snd_card_register()` (init.c:951) and from
-  `alsa_mixer_oss_init()` iterating existing cards.
-- **5.3** Callees: `snd_mixer_oss_build_input()` →
-  `snd_mixer_oss_build_test_all()`/`_test()`, both of which take
-  `controls_rwsem` read. That is the same chain proc_write already runs
-  under `reg_mutex`.
-- **5.4 Reachability:** `open("/dev/mixerN")` succeeds once
-  `card->mixer_oss` is set, then `ioctl(SOUND_MIXER_READ_VOLUME)` →
-  `snd_mixer_oss_get_volume()` → `pslot->get_volume()`. Any user with
-  access to the mixer device node can trigger it during card
-  registration, for example on USB audio hotplug or snd-mixer-oss module
-  load.
-- **5.5** Other paths that mutate slots (proc_write) already hold
-  `reg_mutex`. This was the last unlocked writer.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Only `cs42l56_init_beep()` and `cs42l56_free_beep()`
+change. |
+| 5.2 Callers | Their only direct callers are `cs42l56_probe()` and
+`cs42l56_remove()`, respectively. The codec registers these as ASoC
+component callbacks. [Callback table](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l56.c:1123) |
+| 5.3 Callees | Initialization allocates the input device, initializes
+work, registers the device, and creates the codec’s `beep` attribute.
+Removal deletes the attribute, drains work, and disables the hardware
+beep. The patch adds explicit input-device release on both the failed-
+registration and successful-registration paths. |
+| 5.4 Reachability | Card registration reaches `snd_soc_bind_card()`,
+link-component probe, and the codec probe callback. Card unregistration
+reaches `snd_soc_unbind_card()`, `soc_cleanup_card_resources()`, link-
+component removal, and the codec remove callback. The I²C probe
+separately registers the component against `&i2c_client->dev`. Card
+removal therefore runs the codec callback without requiring I²C detach.
+[ASoC card cleanup](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
+[I²C registration](/home/sasha/linux-
+cve/sound/soc/codecs/cs42l56.c:1326) |
+| 5.5 Siblings | Local `cs42l52.c` and `wm8962.c` also pair managed beep
+allocation with pointer-only component cleanup. Their separate upstream
+fixes are `115a5655bcbb` and `b9e5343ba72a`. |
 
-## Phase 6: This tree
+### Phase 6 — Local applicability
 
-- **6.1** The tree is v7.3.6. The buggy code is present unchanged:
-  mixer_oss.c:1231-1282 and 1353-1354.
-- **6.2** `git apply --check` succeeds with a −2 line offset only.
-- **6.3** No equivalent fix is present. The sibling f0780cfa6acf7 is
-  already applied and does not cover this race.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and affected code | `git describe HEAD` returned
+**`v7.3.6`**, at `1a0388846138`. The checked-out source contains both
+the managed allocation and pointer-only cleanup.
+[Allocation](/home/sasha/linux-cve/sound/soc/codecs/cs42l56.c:1079) ·
+[Removal](/home/sasha/linux-cve/sound/soc/codecs/cs42l56.c:1111) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+three upstream hunks with a one-line offset. The teardown adjustment is
+for correctness on this input core. The adjusted patch also passed `git
+apply --check`. Both forms compiled as driver objects against this
+checkout’s prepared v7.3.6 headers. |
+| 6.3 Equivalent fix | The local file history and the live function
+bodies show no equivalent cleanup. The driver differences from the
+candidate’s parent are confined to two unrelated mixer controls. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1** ALSA core OSS emulation. This is PERIPHERAL to IMPORTANT:
-  Debian builds it (`CONFIG_SND_MIXER_OSS=m` on this host), and legacy
-  apps and the module alias load it.
-- **7.2** The file is mature but has had active race hardening lately.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, hardware-specific ASoC codec driver.
+The change affects the CS42L56 beep input interface. |
+| 7.2 Activity | The local 20-commit codec history includes recent
+power-management, GPIO, channel-count, and mixer fixes. The beep
+ownership pattern itself dates to the original driver. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected:** systems with `CONFIG_SND_MIXER_OSS` that have
-  any card with a default-mapped control such as "Master" or "PCM",
-  which is nearly all of them.
-- **8.2 Trigger:** a narrow window during card registration. The
-  reproducer needed instrumentation to widen it. A local user with mixer
-  device access can attempt it, for example by racing a USB audio
-  hotplug.
-- **8.3 Severity:** NULL-dereference Oops, panic with panic_on_oops.
-  HIGH.
-- **8.4 Risk/benefit:** very low risk (one line, existing lock, existing
-  lock order) against a kernel crash prevented.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Systems using a CS42L56 codec with
+`CONFIG_SND_SOC_CS42L56`, which depends on I²C and input support. A
+successful evdev attachment also exposes an `eventN` node for each
+registered device. [Kconfig](/home/sasha/linux-
+cve/sound/soc/codecs/Kconfig:1027) · [evdev
+registration](/home/sasha/linux-cve/drivers/input/evdev.c:1341) |
+| 8.2 Trigger | A sound-card unbind and re-bind while the codec’s I²C
+driver remains bound. Each successful cycle adds one stale registration.
+The driver-core manual bind/unbind attributes are owner-write-only
+(`0200`). I found no evidence of an ordinary unprivileged re-bind path
+or a measured field frequency. [Driver core](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **MEDIUM** for the verified failure. Kernel input
+devices and user-visible entries accumulate across re-binds until the
+I²C owner releases its resources. The registration-failure path can also
+publish an unusable attribute. No CS42L56 crash or system-wide
+exhaustion was verified. |
+| 8.4 Benefit and risk | The benefit is concrete for affected systems:
+component removal releases each device it created. Regression risk is
+low with the adjusted ordering. The fix stays within two codec helpers,
+follows the input API’s ownership contract, and drains callbacks before
+teardown completes. Hardware validation on this codec remains
+outstanding. |
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-- **For:** a real NULL-dereference Oops with a KASAN trace; a one-line
-  fix using an existing lock and existing lock order; maintainer-
-  applied; applies cleanly; the companion fix is already in this tree.
-- **Against:** the race window is narrow and was hit only with
-  instrumentation. No field report.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (reproduced oops).
-  3. Important: PASS (kernel crash).
-  4. Small: PASS (+1 line).
-  5. No new features: PASS.
-  6. Applies to the local tree: PASS.
-- **Exception category:** none needed.
+**9.1 Record:** The evidence for backporting is the repeatable ownership
+imbalance visible in local code, the stale user-visible devices, the
+independent review, and the small standalone fix. The limiting evidence
+is the hardware-specific trigger and the lack of a CS42L56 hardware run.
+The material concern with the submitted diff is the teardown ordering.
+The linked backport addresses it.
 
-## Verification
+**9.2 Record:** Stable criteria for the recommended local backport,
+checked against the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6).
 
-- [Phase 1] Read the full message and tags. No Fixes or Reported-by.
-  KASAN trace present. Maintainer SoB from Takashi Iwai.
-- [Phase 2] Read `snd_mixer_oss_get_volume1()` (mixer_oss.c:584-608): it
-  dereferences `private_data` with no NULL check. Read
-  `snd_mixer_oss_build_input()`: `get_volume` is assigned before
-  `private_data`.
-- [Phase 2] Confirmed every slot reader takes `reg_mutex`
-  (mixer_oss.c:131-286). Confirmed proc_write calls `build_input` under
-  `reg_mutex` (mixer_oss.c:1177).
-- [Phase 3] `git blame`: the build ordering is from 1da177e4c3f41.
-  411cef6adfb38 added reader locking in the v5.16 cycle.
-- [Phase 3] `git log origin/master`: upstream commit is 7f21312381fee.
-  Its sibling f0780cfa6acf7 is in 7.3.6 as 5980084343643.
-- [Phase 4] `b4 dig -a`: single v1. Thread mbox shows Takashi "Applied
-  to for-next", with no objections.
-- [Phase 5] `grep` in init.c: `mixer_oss_notify_mutex` is only taken in
-  notify and set_notify. `snd_card_register()` calls notify without
-  holding `controls_rwsem` or any `reg_mutex`.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check`: clean, offset
-  −2.
-- [Phase 8] `/boot/config`: `CONFIG_SND_MIXER_OSS=m` on this Debian
-  host.
-- UNVERIFIED: whether the race can be hit on real hardware without
-  instrumentation. The lore web search returned 403, so I could not look
-  for other reports or stable discussion.
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS for the adjusted backport |
+Allocation and release follow the input contract. Unregister precedes
+the final work drain. The object build and mocked lifecycle tests
+passed. The only reported hardware test was on WM8962. |
+| 2. Real bug affecting users | PASS | Card teardown leaves a registered
+input device and its visible entry behind. |
+| 3. Important issue | PASS | Repeated re-bind causes cumulative kernel
+resource leakage and stale input interfaces. |
+| 4. Small and contained | PASS | Upstream is +7/−2. The adjusted
+backport is +8/−3 in the same two helpers. |
+| 5. No new feature or API | PASS | The patch corrects ownership of the
+existing beep interface. |
+| 6. Applies to this tree | PASS | Both forms passed application checks
+and compiled as v7.3.6 driver objects. |
+
+**9.3 Record:** No exception category applies. This qualifies as a
+resource-leak fix.
+
+**9.4 Record:** Include the ownership fix in this tree with input
+unregistration before the final work cancellation.
+
+### Verification
+
+- **Phase 1:** Checked the repository root, release, HEAD, and matching
+  project-memory location. No matching memory index existed. A path-
+  limited subject search located the exact upstream commit on
+  `origin/master`. `git show` confirmed its message, author, and three
+  trailers.
+- **Phase 2:** Read the three diff hunks, both complete codec helpers,
+  `beep_store()`, and the input core’s allocation, registration, and
+  release contracts. `git show --numstat` returned +7/−2.
+  `checkpatch.pl` returned success.
+- **Phase 3:** Ran bounded file blame, path-limited file and author
+  logs, a path-limited allocation-history search, and ancestry checks.
+  Read the original driver, the component conversion, the series merge
+  message, and both relevant `MAINTAINERS` entries.
+- **Phase 4:** Ran `b4 dig` by commit and then separately with `-a`,
+  `-w`, and `-m` after the tool rejected combining those options. Read
+  all 12 saved messages. Direct web fetches were unavailable, and direct
+  Atom requests returned HTTP 403. The b4 mailbox supplied the original
+  discussion. After an initial archive-client configuration error,
+  scoped archive queries returned the sound thread and no stable-list
+  match.
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace the ASoC callers, I²C ownership, sibling
+  codecs, evdev disconnect, input last-close feedback, and codec work
+  scheduling. Checked the documented guarantee of `cancel_work_sync()`.
+  [Workqueue contract](/home/sasha/linux-cve/kernel/workqueue.c:4586)
+- **Phase 6:** Compared the local driver with the candidate’s parent,
+  searched local history for equivalent fixes, and checked both patches
+  with `git apply --check`. Built both driver objects in temporary
+  directories. `nm` confirmed the submitted object references all four
+  expected input allocation, registration, and release symbols. The
+  tracked driver remained unchanged.
+- **Phases 7–8:** Checked codec history, Kconfig dependencies, input-
+  device publication, evdev attachment, and driver bind/unbind
+  permissions. These establish the affected population, the
+  administrative trigger, and the visible resource leak.
+- **Phase 9:** Ran the actual initialization and removal helper bodies
+  against mocked kernel APIs for both patch forms. Each passed 64
+  bind/remove cycles, registration failure, and sysfs-attribute creation
+  failure with balanced allocations and registrations. These tests cover
+  bookkeeping. Runtime behavior on CS42L56 hardware, including teardown
+  under concurrent input, remains **unverified**.
 
 **YES**
 
- sound/core/oss/mixer_oss.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/codecs/cs42l56.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/sound/core/oss/mixer_oss.c b/sound/core/oss/mixer_oss.c
-index c3f53eb64f92d..a51bc68473e63 100644
---- a/sound/core/oss/mixer_oss.c
-+++ b/sound/core/oss/mixer_oss.c
-@@ -1272,6 +1272,7 @@ static void snd_mixer_oss_build(struct snd_mixer_oss *mixer)
- 	};
- 	unsigned int idx;
- 	
-+	guard(mutex)(&mixer->reg_mutex);
- 	for (idx = 0; idx < ARRAY_SIZE(table); idx++)
- 		snd_mixer_oss_build_input(mixer, &table[idx], 0, 0);
- 	if (mixer->mask_recsrc) {
+diff --git a/sound/soc/codecs/cs42l56.c b/sound/soc/codecs/cs42l56.c
+index a259440db0f57..94c12c7599751 100644
+--- a/sound/soc/codecs/cs42l56.c
++++ b/sound/soc/codecs/cs42l56.c
+@@ -1076,7 +1076,7 @@ static void cs42l56_init_beep(struct snd_soc_component *component)
+ 	struct cs42l56_private *cs42l56 = snd_soc_component_get_drvdata(component);
+ 	int ret;
+ 
+-	cs42l56->beep = devm_input_allocate_device(component->dev);
++	cs42l56->beep = input_allocate_device();
+ 	if (!cs42l56->beep) {
+ 		dev_err(component->dev, "Failed to allocate beep device\n");
+ 		return;
+@@ -1097,8 +1097,10 @@ static void cs42l56_init_beep(struct snd_soc_component *component)
+ 
+ 	ret = input_register_device(cs42l56->beep);
+ 	if (ret != 0) {
++		input_free_device(cs42l56->beep);
+ 		cs42l56->beep = NULL;
+ 		dev_err(component->dev, "Failed to register beep device\n");
++		return;
+ 	}
+ 
+ 	ret = device_create_file(component->dev, &dev_attr_beep);
+@@ -1114,7 +1116,10 @@ static void cs42l56_free_beep(struct snd_soc_component *component)
+ 
+ 	device_remove_file(component->dev, &dev_attr_beep);
+ 	cancel_work_sync(&cs42l56->beep_work);
+-	cs42l56->beep = NULL;
++	if (cs42l56->beep) {
++		input_unregister_device(cs42l56->beep);
++		cs42l56->beep = NULL;
++	}
+ 
+ 	snd_soc_component_update_bits(component, CS42L56_BEEP_TONE_CFG,
+ 			    CS42L56_BEEP_EN_MASK, 0);
 -- 
 2.53.0
 
