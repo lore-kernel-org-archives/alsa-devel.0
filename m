@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58976076886
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:52:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989A9606BA43
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=R0UJ3VC+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ogz/rFxz
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=iFpqB3FH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwl1rgxW
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 4CC5C6064F;
-	Mon, 21 Dec 2026 18:52:17 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4CC5C6064F
+	by alsa0.perex.cz (Postfix) with ESMTPS id 8AD4A60665;
+	Mon, 21 Dec 2026 18:52:31 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 8AD4A60665
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875547;
-	bh=etYPrLliRXIeyT91jAi1nGGRHoOGUPoAAZsHKMlaIkg=;
+	s=default; t=1797875561;
+	bh=nB/XPLpKJcKqmUrUx6QjvV+7rjGSbTgM7I5uwHGBl5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=R0UJ3VC+6rsTxRONl4dp7qSauIYXmHh6qqpHuSoapqldeYj/CQJRKw7OoLdQtc6L/
-	 1scibSrtvfQYdYjMguUoWm2CfL4O/Yt3BdqMbxku4Fp9nKa46dsDVEQgf7W2rc349p
-	 AJFff45ZHaXFSlw5548z1LMLTiE8GQgZtBm8Te4M=
+	b=iFpqB3FHs39y4eLy1ahQwT08ykFT1Eyl+M5PEIreeJ4M9X00ZS5VK6dc5kLsOu6gs
+	 0uelilgMDB8JgmuqiHbsR5YHLlUGv2s51OB/t8mx2Va0IT4/R33q1QAyLVL92G9tHC
+	 dy6o8LRbb+b77q2c532tU0bb7LFp5g25db7wYlTg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 64EF1F89940; Mon, 21 Dec 2026 18:41:32 +0100 (CET)
+	id 9181BF89941; Mon, 21 Dec 2026 18:41:38 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 05F94F897C9;
-	Mon, 21 Dec 2026 18:41:32 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 727DFF8994A;
+	Mon, 21 Dec 2026 18:41:38 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D2F60F89925; Mon, 21 Dec 2026 18:41:26 +0100 (CET)
+	id 318F2F897C9; Mon, 21 Dec 2026 18:41:31 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,66 +38,71 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874884;
-	b=dRqChQf6zQUsP1DosssGz3hkHXH3UGOd67H6SNbzLGMh7iak6v9AW00H8ei/hBO07LCM
-	 3NSMwKI+gXYdZ7IyXaLhCtEJK365HsFAWUKtnPxewh2T1euVb7iHhREzu79OoWu5ZQjU5
-	 2CRdUbPdXkf7JgYHnjNwkCVUOW7roajH7+HCuuX8b/26xEVIv2pvWQlbqDu4pTG3OfcLO
-	 /FONnLGrt0KHvyfz5MFbZd4C2RFUzljtDL+yhbVv6fAUGAkBwUvWs0i8Tul1LEjBst3fJ
-	 51Efs4fHurIKRitqSCtfqt2nUQjfaRxhuT9+hxp1DRhzVSjfyb7Q7UzDCDXs/eWRINQ==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874889;
+	b=arXjtO9xpxTekbigK9O67IR3AmXkYqTcgtoihUL7WZtLhDhGQVfl8sci30/lxv7FfKrY
+	 FoGT3W9bplc+7yxZtE/1Cbhu3hrRkyxM/LZMXr/V4YpO6S/Hiq8aLp846FAii7RZnNqzb
+	 0RFGAW11rdozcVRluV97Sj2SSCoN4oEQWV8O1eQfE6PAVf3kjZ6v0yDIZpJEsTMp0X69/
+	 FRJKg0v3OjHvYdEU4HwZ+D30Ydp96VHVpOyCayDOs+iTpOrS/3N9cnHoMmzr11pu8V1xn
+	 SCE4FCYEcvH87OIifcOYGARZpvlvy9OSLR2pNSyWxjkvJ2pcSBYX0LNELlJvcilPqbQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874884;
+	c=relaxed/simple; t=1797874889;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=etYPrLliRXIeyT91jAi1nGGRHoOGUPoAAZsHKMlaIkg=;
-	b=YU0Epy+3MFaTXHCvjlj2wNWmQMEyInacDDzwqD2oblzr+maeLxh+566sq/vshgyHpOOy
-	 7HfsKKppv2ItkP1umog59X6BXNvmccg3toOX5hxcSCZr5yLNeKp/RQbWugSKENCxFXlIg
-	 m8kOh2Eh/SsufwlE/a4GD/0gD0J22fJb046eh8kEkhnAWMN40n53VLggCwdUDxwpmQ1bT
-	 /yYcxKSylRKZJShKhTrZXeyyo/Da3VY3zmXUOIBzIluB+UGi9oKXVig8VMXQJn90cyJNZ
-	 ugg1ONKuBI5c87PSzS4K9aLigXs77whdHf2PdgQTvUYgIuhiyvx23t/lK3FxZEbzFGg==
+	bh=nB/XPLpKJcKqmUrUx6QjvV+7rjGSbTgM7I5uwHGBl5M=;
+	b=a5tQzVSax9bVS5yJbLnc3AyA8GVhyI0LyKmUDBXekzXCeOI5AcSEw1MpJVSSRMO503ei
+	 n+OLe+ezMU1pelrTUXlfPpJV5Rd3Q60jJHugAEwWMuMonf49ZmOLCY9wY25Feuw/OGxAa
+	 3pBkkvmiSQdcp0oI2UOvA8u51HDt43bqigZCM5gzevHPC4hbDfPoz0qp8MItvc9jfR6oW
+	 ygB5H3y6zbiQNpcMSAvfbuRX7JwOoz/IRRtHDfaZ5+2bJB28UTVh5pKZMZ4FMAWtYiNJK
+	 kd8sjcw3FXNBJVo+SqSb1a8VSvqB70bh+rboywC2OLeHRKecqtgjQyEcFtk1xsps3PA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="Ogz/rFxz";
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=Cwl1rgxW;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 8AF79F897BE
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:41:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 8AF79F897BE
+	by alsa1.perex.cz (Postfix) with ESMTPS id C9EE9F897C9
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:41:27 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz C9EE9F897C9
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Ogz/rFxz
+ header.s=k20260515 header.b=Cwl1rgxW
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A1ECA62392;
-	Mon, 21 Dec 2026 17:41:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63E8E1F000E8;
-	Mon, 21 Dec 2026 17:41:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9399545346;
+	Mon, 21 Dec 2026 17:41:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9421F000D9;
+	Mon, 21 Dec 2026 17:41:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874882;
-	bh=Mgg1QxDQk52hCqD3xAG9+OIYWJNMD+4P6qgD6+Isjf4=;
+	s=k20260515; t=1797874886;
+	bh=p106KcpDHY99ve6DTmJyoezsPKltYocSte0nhiG50Z8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ogz/rFxzgk1zKxQp3lwNjodG2420dDs24mGyWBNBNtAj0CEIUJ7XDaMvZzoVfmwMz
-	 9yQBLvtyuz468K/54hNmLycpj+73FHUFVz22tyqWNIYfg083Mi6bCmavczYXVjXaC4
-	 TkgwqyXSYSTO2h6TiRYUscew0VohZIYbTVTNmLhwXAtycz+4wNtnVnHXUrycd2c7Zz
-	 a8bbBKbo7F2zReKUb/ZolzUPIcurs/STHXMEery4vhcWy2PqKHWtrnTwND+cNUOVIW
-	 l1Ce+avmzMfsiWhzqGiKt+XJ0TQSqfoA+5vdiyZQztgIFlYTwbov0cDtS+bq1tBe6X
-	 ek7FY4YNXMNxw==
+	b=Cwl1rgxW9PXr1epA7JCzJNuy8y34fCR2rkYujUpMoJBsEtS0WVb2koMdG9CuxRSFb
+	 t9hxTuaMWIoqxfDGF+jxV3dHjEM2nV6cEND5S4xajUSL2jJjmuHKB0vw8MmFIKYZWq
+	 +tNgxTC8FOpmvVw1EoBGd0OzElFbddjUcBjGQ9x08IV7vG5JgmS+85DxpPrQePYujr
+	 Q4TjtUpPU7DZU7LIbhyOk3Oqrvo3PDbRXX1NYHfKlyi46kvXgTeKg9Yte4P8tIQ2lB
+	 q1vA1tT3V4fhWEtbeaJ5J1PWFR2POmarehCXtXgyuo/aeFXltqdTX25EnlXMe2cUne
+	 Ti/Y3JH8JIClQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jurica Vukadin <jura@vukad.in>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Add mic volume quirk for
- Logitech Brio 100
-Date: Mon, 21 Dec 2026 12:03:51 -0500
-Message-ID: <20261221171316.1184659-916-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8188: Use
+ devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 12:03:53 -0500
+Message-ID: <20261221171316.1184659-918-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -106,9 +111,10 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: IRQET44QFFLBQOQG5AHZGMK5TT3KQWF3
-X-Message-ID-Hash: IRQET44QFFLBQOQG5AHZGMK5TT3KQWF3
+Message-ID-Hash: 3VJLHLCACOLJK2FI7H4ED4XQCNDZO2AK
+X-Message-ID-Hash: 3VJLHLCACOLJK2FI7H4ED4XQCNDZO2AK
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -120,7 +126,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/IRQET44QFFLBQOQG5AHZGMK5TT3KQWF3/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/3VJLHLCACOLJK2FI7H4ED4XQCNDZO2AK/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -128,177 +134,294 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Jurica Vukadin <jura@vukad.in>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit a46d9d8ed0e85e348075ab84bddd2388c28c5057 ]
+[ Upstream commit 3167f3ca6c77f51c4e9debc301fd59d1b88df276 ]
 
-Like several other Logitech webcams, Brio 100 reports a 6144 step
-volume resolution:
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-usb 5-3: new high-speed USB device number 4 using xhci_hcd
-usb 5-3: New USB device found, idVendor=046d, idProduct=094c, bcdDevice=99.14
-usb 5-3: New USB device strings: Mfr=0, Product=2, SerialNumber=1
-usb 5-3: Product: Brio 100
-usb 5-3: SerialNumber: 2349LZ51Y668
-usb 5-3: Warning! Unlikely big volume step count (=6144), linear volume or wrong cval->res?
-usb 5-3: [5] FU [Mic Capture Volume] ch = 1, val = 1536/7680/1
-
-Signed-off-by: Jurica Vukadin <jura@vukad.in>
-Link: https://patch.msgid.link/20261015201820.10278-1-jura@vukad.in
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-9-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This should go to 7.3.y. It adds two lines to an existing hardware quirk
-table for a Logitech webcam, using a flag that the tree already has and
-that eight sibling Logitech webcams already carry.
+Backport `3167f3ca6c77` to the checked-out **v7.3.6** tree. The MT8188
+audio driver acquires a reserved-memory assignment during probe and
+leaves it attached after unbind or a later probe failure. On Geralt,
+which assigns a coherent DMA pool to this driver, a subsequent probe of
+the same device can receive `-EBUSY` when it tries to attach the pool
+again. The one-line fix applies cleanly, and both the patched driver
+object and the existing helper compiled for arm64. Hardware runtime
+testing remains unverified.
 
-## Phase 1: Commit message forensics
-- **1.1** Subsystem is `ALSA: usb-audio`. The verb is "Add" and the
-  intent is to give the Brio 100 (046d:094c) the same mic-volume
-  resolution quirk as other Logitech webcams.
-- **1.2** Tags: author's Signed-off-by (Jurica Vukadin), Link to
-  patch.msgid.link/20261015201820.10278-1-jura@vukad.in, and Signed-off-
-  by from the maintainer, Takashi Iwai. There is no Reported-by, Tested-
-  by or Fixes tag.
-- **1.3** The bug: the device reports Mic Capture Volume as range
-  1536..7680 with a resolution of 1. That is 6144 steps, so probe prints
-  "Warning! Unlikely big volume step count (=6144)" and users get an
-  unusably fine mic volume control. The dmesg in the message comes from
-  real hardware.
-- **1.4** This is a hardware quirk in an exception category, not a
-  hidden fix.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** `sound/usb/quirks.c`, +2/-0. It adds one `DEVICE_FLG` entry to
-  `quirk_flags_table[]`. Single-file and surgical.
-- **2.2** Before: 046d:094c only matches the Logitech `VENDOR_FLG` entry
-  (`QUIRK_FLAG_CTL_MSG_DELAY_1M`). After: it matches the device entry,
-  which sets `CTL_MSG_DELAY_1M | MIC_RES_384`.
-- **2.3** Hardware workaround. `snd_usb_init_quirk_flags_table()`
-  returns on the first match, so a device entry hides the vendor entry.
-  The new entry therefore repeats `CTL_MSG_DELAY_1M` and loses nothing.
-  `volume_control_quirks()` in `mixer.c` then sets `cval->res = 384` for
-  the "Mic Capture Volume" control only.
-- **2.4** Obviously correct, and identical to the neighbouring entries
-  (C200, C500, C600, C210, C270, C310, C510, C525, Quickcam Fusion). It
-  cannot affect any other device.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: mediatek: mt8188:` · **Use** · Switch the audio
+front-end probe to managed reserved-memory initialization. |
+| 1.2 Tags | `Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>`
+· `Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>` · `Signed-off-by:
+Mark Brown <broonie@kernel.org>` · `Link:` [original submission](https:/
+/patch.msgid.link/20260902194712.2003414-9-
+mukesh.ojha@oss.qualcomm.com). The commit has no `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies missing cleanup on device removal.
+The message gives no affected version, crash trace, reproducer, or
+observed audio failure. |
+| 1.4 Hidden fix | The subject reads like an API conversion, but the
+original driver has no release operation. The replacement adds teardown
+behavior. |
 
-## Phase 3: Git history
-- **3.1** The quirk table and `QUIRK_FLAG_MIC_RES_384` exist in this
-  tree: `usbaudio.h:325`, `mixer.c:1097`. The flag is older than this
-  tree (exact version not checked), so this is pure device enablement.
-- **3.2** No Fixes tag.
-- **3.3** It is standalone. A sibling commit, 658109ba39303 "Add mic
-  resolution quirk for Logitech Webcam C200" (upstream 874323b68c93c,
-  Cc: stable), is already in 7.3.y and fixes the same 1536/7680/1
-  symptom.
-- **3.4** The author is an outside contributor; the commit went through
-  the ALSA maintainer.
-- **3.5** No dependencies. `git apply --check` of upstream a46d9d8ed0e85
-  succeeds on v7.3.6.
+### Phase 2 — Diff and fix quality
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds one revision only (v1, 2026-10-15). Takashi
-  replied "Applied to for-next branch. Thanks." There were no
-  objections.
-- **4.2** Sent to Takashi Iwai with linux-sound@vger.kernel.org on Cc.
-- **4.3** There is no separate bug report; the dmesg in the commit is
-  the reporter's own.
-- **4.4** Single patch, not part of a series.
-- **4.5** My `lei` query of the stable list was badly scoped and
-  returned unrelated x86 threads, so stable-list discussion is
-  unverified.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one function, one insertion and one deletion
+in [mt8188_afe_pcm_dev_probe()](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c:3207). |
+| 2.2 Before and after | The old call assigns DT memory region index
+zero. The new call assigns the same region and registers a devres
+release action on success. Both paths log an assignment error at debug
+level and continue probing. |
+| 2.3 Mechanism | Successful assignment allocates an
+`rmem_assigned_device` and links it into the OF global list. Release
+removes the entry, invokes the provider’s release callback, and frees
+the entry. For Geralt’s coherent pool, the callback clears
+`dev->dma_mem`. The physical carveout stays reserved. [OF assignment and
+release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
+[Coherent DMA provider](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
+|
+| 2.4 Quality and risk | The driver acquires the assignment before its
+other managed resources, so reverse-order teardown releases those
+resources first. The helper adds one small allocation that can fail with
+`-ENOMEM`. With reserved-memory support disabled, the debug errno
+changes from `-ENOSYS` to `-EOPNOTSUPP`. Neither error aborts this
+probe. |
 
-## Phase 5: Semantic analysis
-- `snd_usb_init_quirk_flags_table()` runs once per device at USB audio
-  probe. `volume_control_quirks()` runs when mixer controls are built,
-  and only changes the control named "Mic Capture Volume".
-- The trigger is plugging in a Brio 100, which any user can do. Eight
-  sibling Logitech entries with the same flags are visible in the table.
+### Phase 3 — Git history
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6. Without this entry the Brio 100 gets res=1
-  and 6144 steps here.
-- **6.2** The patch applies cleanly; only the line offset differs
-  (around line 2281 locally, 2509 upstream).
-- **6.3** 0x094c does not appear anywhere in `quirks.c` or `mixer.c`, so
-  the device is not covered another way.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `fd9965235099` added the unmanaged call for audio DMA. It
+is an ancestor of `v6.6-rc1` and local `HEAD`, and is absent from
+`v6.5`. Its first mainline release was v6.6. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow. I
+inspected the blame-identified commit directly. It introduced DT
+`memory-region` support without adding a matching release. |
+| 3.3 File history | `fd67a7a1a22c`, an earlier MT8188 removal fix,
+corrected **clock** teardown order. More recent runtime-resume and PCM
+startup changes also leave reserved-memory ownership untouched. |
+| 3.4 Author | Mukesh Ojha contributed the related MediaTek driver
+conversions and signed off the OF helper. The local `MAINTAINERS` entry
+lists Liam Girdwood and Mark Brown for ASoC. Brown committed this patch.
+|
+| 3.5 Prerequisites | `b71ace1a003e` introduced
+`devm_of_reserved_mem_device_init()` and is an ancestor of local `HEAD`.
+The declaration, GPL export, implementation, and disabled-config stub
+are present. No sibling driver conversion is required. |
 
-## Phase 7: Subsystem
-USB audio. The impact is peripheral but on popular consumer hardware,
-and the quirk table is updated often and is routinely backported.
+### Phase 4 — Mailing-list evidence
 
-## Phase 8: Impact and risk
-- **8.1** Only owners of the Logitech Brio 100.
-- **8.2** Every time the device is probed.
-- **8.3** No crash or data loss. The probe warning appears and the mic
-  gain control is nearly useless (6144 tiny steps). Severity is LOW to
-  MEDIUM, a usability problem with real hardware.
-- **8.4** Risk is near zero: a table entry that matches one VID:PID,
-  with flags already proven on eight siblings. The benefit is a correct
-  mic control for a current-model webcam.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4` identified the July v1 conversion,
+patch 36/42, and the September v2 ASoC submission, patch 8/12. The v2
+cover reports a rebase. The retrieved thread contains no direct
+objection to 8/12. Brown’s requested changes concerned patches 5 and 10.
+[v1 thread](https://lore-kernel.gnuweeb.org/openbmc/20260703193855.11061
+9-1-mukesh.ojha%40oss.qualcomm.com/T/) · [v2 thread](https://lore-
+kernel.gnuweeb.org/linux-
+sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/) |
+| 4.2 Review | `b4 dig -w` confirmed that the recipients included Brown,
+Girdwood, the MediaTek maintainers, `linux-sound`, and `linux-mediatek`.
+Although the commit credits Liviu Dudau, his archived review explicitly
+covers three DRM drivers. I could not verify a separate MT8188
+endorsement from him. [Dudau’s
+review](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-July/109417.html) |
+| 4.3 Bug report | The commit links to the patch submission. I found no
+separate MT8188 incident report, reproducer, affected-user count, or
+hardware test result. |
+| 4.4 Series | Brown’s upstream reply identifies 8/12 by commit
+`3167f3ca6c77`. The other patches convert separate drivers. [Maintainer
+reply](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/113608.html) |
+| 4.5 Stable discussion | Direct lore searches returned access errors.
+The stable archive mirror returned no match for MT8188 plus the helper
+name. A broader query found unrelated SCP memory-region changes. I found
+no stable-specific nomination or technical objection for this fix. |
 
-## Phase 9: Synthesis
-- **For:** a quirk for a real device with real dmesg evidence, two
-  lines, applies cleanly, uses existing infrastructure. The C200 quirk
-  for the same symptom was explicitly marked for stable and is already
-  in 7.3.y.
-- **Against:** no crash or corruption, and the maintainer put it in for-
-  next rather than for-linus.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS (dmesg from the reporter's hardware).
-  3. Important: PASS through the hardware-quirk exception.
-  4. Small: PASS (+2).
-  5. No new features or APIs: PASS.
-  6. Applies here: PASS.
-- **Exception category:** hardware quirk for a device whose driver
-  already exists.
+### Phase 5 — Call paths and reachability
 
-## Verification
-- [Phase 1] Read upstream a46d9d8ed0e85 in origin/master: tags as
-  listed; first contained in next-20261016.
-- [Phase 2] Confirmed `snd_usb_init_quirk_flags_table()` returns on the
-  first match and that `VENDOR_FLG(0x046d)` carries only
-  `CTL_MSG_DELAY_1M`, so the new entry keeps it.
-- [Phase 2] Confirmed `volume_control_quirks()` in `mixer.c` sets
-  `cval->res = 384` only for "Mic Capture Volume".
-- [Phase 3] `git log -- sound/usb/quirks.c`: sibling 658109ba39303 (C200
-  quirk, upstream Cc: stable) is in v7.3.6.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
-  succeeds.
-- [Phase 4] `b4 dig -a`: v1 only. Thread mbox: Takashi's "Applied to
-  for-next branch", no objections.
-- [Phase 6] `git describe HEAD` = v7.3.6; `QUIRK_FLAG_MIC_RES_384` is
-  defined and used; 0x094c is absent.
-- UNVERIFIED: stable-list discussion (`lei` query mis-scoped). Impact on
-  PipeWire/PulseAudio is taken from the commit message and similar
-  commits, not tested.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `mt8188_afe_pcm_dev_probe()` is the sole
+modified function. |
+| 5.2 Callers | The driver registers it as its platform `.probe`
+callback for `mediatek,mt8188-afe`. The driver core reaches it through
+`really_probe()` → `call_driver_probe()` → `platform_probe()`. [Driver
+registration](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c:3400) |
+| 5.3 Callees | The managed helper calls the existing OF initializer and
+registers the release with `devres_add()`. Probe failure and driver
+detach both reach `device_unbind_cleanup()` → `devres_release_all()`.
+[Managed helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:799)
+· [Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.4 Reachability | A successful assignment followed by a DMA-mask,
+allocation, reset, or other later probe failure reaches the affected
+unwind. Normal driver unbind also reaches it. An administrator can
+initiate detach and rebind through owner-writable sysfs attributes.
+[Bind and unbind handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
+|
+| 5.5 Sibling patterns | The local MT8192 driver already pairs
+successful initialization with a devres release action. The MT8188
+driver has no equivalent action or `.remove` callback. [MT8192
+cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8192/mt8192-afe-
+pcm.c:2192) |
 
-The lore download is still in `/tmp/brio100`: a safety check blocked my
-`rm -r` on it, so you can delete it yourself.
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local bug | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The unmanaged call is present at [line
+3216](/home/sasha/linux-cve/sound/soc/mediatek/mt8188/mt8188-afe-
+pcm.c:3216). |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
+a 14-line offset. An isolated arm64 build of the patched MT8188 object
+and the local OF object succeeded. `nm` confirmed the driver references
+the symbol defined by the OF object. No adjustment is needed. |
+| 6.3 Alternative fix | Path-limited history, the probe error paths,
+driver registration, and platform DMA cleanup showed no existing release
+of this assignment. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by affected population. This change
+is confined to the MediaTek MT8188 ASoC audio front end. |
+| 7.2 Activity | The latest 20 local MediaTek ASoC changes include
+active work on probe, runtime PM, and error handling. Blame dates this
+particular omission to 2023. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_SND_SOC_MT8188` with a
+successfully assigned reserved region. Geralt is a concrete in-tree
+example. Its DT enables the AFE and assigns a 1 MiB `shared-dma-pool`
+marked `no-map`. [Geralt pool](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:189) · [AFE
+assignment](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:210) |
+| 8.2 Trigger | The assignment must succeed, followed by unbind or a
+later probe failure. This is a lifecycle event outside the PCM playback
+path. The verified manual trigger requires owner write access. Field
+frequency and an unprivileged trigger are unverified. |
+| 8.3 Severity | **MEDIUM.** The OF bookkeeping entry survives teardown,
+and Geralt’s coherent pool stays attached to the device. On a subsequent
+probe of that device, `dma_assign_coherent_memory()` returns `-EBUSY`
+while `dev->dma_mem` is set. The AFE logs the error and continues. Audio
+loss, a crash, and exhaustion of the 1 MiB pool were not demonstrated.
+[Coherent assignment check](/home/sasha/linux-
+cve/kernel/dma/coherent.c:87) |
+| 8.4 Trade-off | **Moderate benefit for affected systems, low
+regression risk.** One call-site change restores cleanup on both exit
+paths, using an existing helper. The main added risk is the devres
+allocation during probe. |
+
+### Phase 9 — Stable rules and decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a confirmed ownership leak, a board that uses
+the affected path, a concrete rebind consequence, an existing
+prerequisite, clean application, and a successful arm64 object build.
+**Against:** limited trigger frequency in normal use and an extra
+allocation. **Unverified:** hardware behavior, field incidence, and a
+driver-specific independent test or review from Dudau. |
+| 9.2.1 Correct and tested | **PASS** on source inspection and the
+targeted arm64 compile test. Hardware unbind/rebind testing remains
+unverified. |
+| 9.2.2 Real bug | **PASS.** Successful assignment creates state that
+survives driver teardown. |
+| 9.2.3 Important issue | **PASS.** Persistent resource ownership can
+prevent clean DMA-pool reassignment on supported hardware. Severity is
+medium. |
+| 9.2.4 Small and contained | **PASS.** One replaced line in one driver.
+|
+| 9.2.5 No new feature or API | **PASS.** The patch consumes a helper
+already exported by this kernel. |
+| 9.2.6 Applies locally | **PASS.** Both the patch application check and
+targeted compilation succeeded. |
+| 9.3 Exception | None needed. This qualifies as a resource-lifetime
+fix. |
+| 9.4 Decision basis | The verified teardown defect and low integration
+risk justify backporting the standalone change to v7.3.6. |
+
+### Verification
+
+- **Phase 1** — Located the exact subject in path-limited upstream
+  history. `git show` confirmed the commit ID, body, authorship, and all
+  four trailers.
+- **Phase 2** — Checked the diff and `--numstat`. Read the full local
+  probe, OF assignment and release implementations, both configuration
+  branches in the header, and reverse-order devres release.
+- **Phase 3** — Ran line-limited blame on the driver and helper,
+  inspected `fd9965235099`, `fd67a7a1a22c`, and `b71ace1a003e`, checked
+  release ancestry with `merge-base --is-ancestor`, and searched file
+  and author histories with path limits.
+- **Phase 4** — Initial `b4 dig` requests returned HTTP 503. Subsequent
+  `-a`, `-w`, and `-m` lookups recovered revisions, recipients, and the
+  thread. Read the multipart replies, original review, and maintainer’s
+  response. Used the stable archive mirror after direct access failed.
+- **Phase 5** — Traced the platform callback, driver-core probe failure
+  and detach, devres release order, sysfs permissions, and sibling
+  cleanup using local source searches.
+- **Phase 6** — Checked `HEAD`, Makefile version, local history, and
+  patch applicability. The initial `/tmp` build setup exhausted
+  available inodes. The isolated retry succeeded with `CONFIG_ARM64=y`,
+  `CONFIG_OF_RESERVED_MEM=y`, `CONFIG_DMA_DECLARE_COHERENT=y`, and
+  `CONFIG_SND_SOC_MT8188=m`. Checked both objects with `aarch64-linux-
+  gnu-nm` and confirmed a clean tracked checkout.
+- **Phase 7** — Checked MediaTek Kconfig, the ASoC `MAINTAINERS` entry,
+  and the latest 20 path-limited subsystem commits.
+- **Phase 8** — Cross-checked the Geralt DT, AFE binding, coherent
+  provider assignment and release callbacks, and the driver’s handling
+  of assignment errors. The severity assessment uses only consequences
+  established by those paths.
+- **Phase 9** — Compared the results with the [local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:6). The decision does not rely on a reported outage or a
+  hardware test.
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/mediatek/mt8188/mt8188-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index 7f5e2cd9c1786..c7ab7284ae5dd 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2447,6 +2447,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_CTL_MSG_DELAY_1M),
- 	DEVICE_FLG(0x046d, 0x08ca, /* Logitech Quickcam Fusion */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
-+	DEVICE_FLG(0x046d, 0x094c, /* Logitech Brio 100 */
-+		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
- 	DEVICE_FLG(0x046d, 0x0991, /* Logitech QuickCam Pro */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_IGNORE_CTL_ERROR |
- 		   QUIRK_FLAG_MIC_RES_384),
+diff --git a/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c b/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
+index 4174ddbb94078..25cd83b938709 100644
+--- a/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
++++ b/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
+@@ -3213,7 +3213,7 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	struct regmap *infra_ao;
+ 	int i, irq_id, ret;
+ 
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret)
+ 		dev_dbg(dev, "failed to assign memory region: %d\n", ret);
+ 
 -- 
 2.53.0
 
