@@ -2,102 +2,108 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815DB60730C0
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAC86072A26
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=diF/Q+wp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KAhSKFoa
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=TDozUybx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+LZaGD/
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 89E9E60347;
-	Mon, 21 Dec 2026 18:24:00 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 89E9E60347
+	by alsa0.perex.cz (Postfix) with ESMTPS id 9E2136032F;
+	Mon, 21 Dec 2026 18:24:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9E2136032F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873850;
-	bh=Cfhj4sRwLUt3x9ljnHsqGQgj8m0+kEoObLOthXYPoIk=;
+	s=default; t=1797873871;
+	bh=yYJiPohLtlL+rtllrwCz6sBCjHcoIYczwHhJ5ghLIys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=diF/Q+wpXSGwswDtiKb0VwSX4z0TLWUMxXm3dBcbLx9sWu7TDILkaIa5n0FxKr0ce
-	 ApVP8+DIePT4KkI0VR6HT8XvKuawtBWyNQAvSVSV+W7XVvlURDedKEKFVAd5KAa2w2
-	 73CAqvkNfcCAUr7alU7IYIwj2YXaN3fiupYWsVgc=
+	b=TDozUybxjgeO1e9H9zhnxD8684snrCbyQhSw5i3B58q7AnRE3d4Yc4RyKEoN9MVN8
+	 Lpzw4cqkUyLXMN8ZzvOr2yL1GTWa9xd5y7EaviAutsLlNdRbgexgZA9jyUYtN49Fnl
+	 Y6SrZPd4hLx8YarDVS1cfaNuoXyQyONCaFuNhSeg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B0060F80C98; Mon, 21 Dec 2026 18:21:20 +0100 (CET)
+	id 5FCFCF806D8; Mon, 21 Dec 2026 18:21:34 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 7676FF80C98;
-	Mon, 21 Dec 2026 18:21:20 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 16540F806DD;
+	Mon, 21 Dec 2026 18:21:34 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 73BB5F80600; Mon, 21 Dec 2026 18:21:16 +0100 (CET)
+	id B2AECF80642; Mon, 21 Dec 2026 18:21:29 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873675;
-	b=VOwsUzXKaDDUh+RIMsOFKfrXTdy5kc7lu16EEGYH6eLmsLuzV2GvZcNHEMUhW/IZ1X8K
-	 d/MaWdtBD9TfAylbRCu+l4pxUt/iiMurbbnhhvqNrjvAi//N436FnqEDT2Z4jOadsNE1x
-	 sej4d1ExQpwqQMtGsY9nV267TiLpl8Z4nFdddljhKR53bHYdjyeIC3OdyCucGFLAk+l8i
-	 ST3AYAf/k8cmzrP+KYmprSeqXth2cRuUn7UIUHlcYMluViqoLoHa9VhkgTxA93eZobiJI
-	 Y8jQOjVKO+uQRq+zZfWrb3HeaQSAvAWWx9Ud+mPSXdG3sdmro51f1ExCCFxVPFE2ciQ==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873688;
+	b=Wj5HT10yw/qeuCwcfA/ixelzjhnNkZ1dy1reqdRMY4SZR9AX8J8CdNSwwWa4mXvRV/aj
+	 07TrXWKjlHPuOOQiyiMlNyEOWWHKhTeRqd604VZ+6oVa8KfbCCvSgaxXUi7n4XFh5E0QW
+	 jKoaDPkWYrGoql+Tz8MI95sV6LEphjkNrnex2l6iy7ErPKDBsLsg6SbwvPVal7OQt5Md+
+	 qdpj20hLa/loxkDllDwS+Wu3nP1j0OBvf/r37NC/J4NShJ+Llo+BgvsEsgTs6jhbOMvsa
+	 nClf6Mh6TrF2h9xYJdq+mMZeneQKVId9XHxPtcR0CIQybxFc+O3j5enM0q6dUpfagVw==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873675;
+	c=relaxed/simple; t=1797873688;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Cfhj4sRwLUt3x9ljnHsqGQgj8m0+kEoObLOthXYPoIk=;
-	b=o0DfxCifqIReUfEBVz9fNCc9eTdu7Ddd92s9SZfclGaaLwY6D7RfzkEfs+Drud4CK3eZ
-	 4gBHJAsrxefNoPR34tdR8wkFCvCS8CKvgzYPO77Nuam2PLyGYhOG/41LeMy0aPSFRzlly
-	 Sd6Z2E7GCvJBFQ4KSuaRWyZ106FAGwY65weo2lFy/5eO67WpgdfvnSWgNgSePKXLO7dqD
-	 e17d47wiEOp2svSRoOLiN2xNBP8Ek1B+vJA2B/vl1sZNvBNcbzsChbL/2zTHCVGSPUMZ/
-	 Wf2gaBv+zX2yFRtd19ddQny9naHbAtF/dB4DUG4z8UZaruynjJqBqCnrP9fowKkmGoQ==
+	bh=yYJiPohLtlL+rtllrwCz6sBCjHcoIYczwHhJ5ghLIys=;
+	b=sJcuP9zv8pnbI/0gyR8+RURUK8m99bb/VCpcpJ9xrVCffc+BuXYT4DoHQGqrlXkcPRtL
+	 RgK8iudWC7eHwAcQprx39BHkoS3JT4MxjxrHQzgu19IYMZyHuxGWOGYM/6BQr7pBblhj+
+	 ID2X6Bo/MZFdhKiwaVENeLJS5FXlHhLVx1hnJueXXYh9HHVSAFoixxxlVykAUaYq64O8b
+	 TL2m1lEDpgeAKydhE02s9pTk1LD409huRvf1HFHL/mMQ6Pc0/pf9D5ua8f/Ud9k5tzqst
+	 UoN9Hy/W1RxYZAgFV6UQzscJ+KWqzZzIqJxXEaYJL3ME4vZR3JZl9JDkTYWmlVaFusw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=KAhSKFoa;
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b="g+LZaGD/";
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 30423F8053D
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:21:14 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 30423F8053D
+	by alsa1.perex.cz (Postfix) with ESMTPS id B1D7AF8060D;
+	Mon, 21 Dec 2026 18:21:25 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B1D7AF8060D
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=KAhSKFoa
+ header.s=k20260515 header.b=g+LZaGD/
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1F40661F29;
-	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9271F000DB;
-	Mon, 21 Dec 2026 17:21:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 875D2416C3;
+	Mon, 21 Dec 2026 17:21:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0B4C1F000DC;
+	Mon, 21 Dec 2026 17:21:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873671;
-	bh=aeXJr/7slYsvoAil+gvghcS+oIM/ZAlMzPv90Vbe+kQ=;
+	s=k20260515; t=1797873684;
+	bh=4auASIgoXVEPkn3t28XlRCmyxpMGdA+o2eLWuSEFZwI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KAhSKFoaFwxKOpZFweVZGZ5DQC52POQRW61fwHcgCFhSGnmBC9sHzwaq3WGiL+jM+
-	 b44SgE5Pq7pTASTRjBX3MEOBG2tiRsTacK47FoczOpiNhOpVb1PQHQ0ZgjMolylCcn
-	 p5rr4+Jr/CoEBByL1Vc50UlRYrpJXIlb3ZZSUPnTGhBla6adst+ZqytuIXM2Ci48O/
-	 D0JEb+8cxj5NL+TZcrCCciEg3sTY4zirKpdNKmjRb4hIFOPdFrELjPF3OkzstS7z/r
-	 iimhelaM0X2k9gqb9jfPSIoSvaGgW/VL90M10Ih7wiwQyjJ43OyotbRLkDAIa63wyv
-	 /GW5nyqgeHScA==
+	b=g+LZaGD/Pe61Yn9l8Zb6TGBNRPiAlXdertf3Grc5sXTYr8ZU5lQ9+lDplVp42vInM
+	 MFCshVDJTFKjL6Rh844fu1f4DG1ia4K2Ev/QC0g9IIOwxwwVvk0hr+xgFassSQgYPQ
+	 7IEVMBeFAMEU5LWz8MriEblSUkM5TB9u7qgTtgLjw2NFaeUDAcZKkz3iI6UsKB/i2z
+	 ryUWtRpqK3DvHolvF0uyksQA6rMgqb2pRUtjQGZr8iJm4SRD7sdHDYgonSFcAeT7h2
+	 XKCDvvoBQgIQ6cw8NOgFfCC8+87IECgZFbDC5Dvv9f/WAfKtDH5qj9PM1Ad2eaaY4v
+	 dvtU46s7VEsAA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lianqin Hu <hulianqin@vivo.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	sound-open-firmware@alsa-project.org,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add iface reset and delay quirk
- for rongyuan GS20
-Date: Mon, 21 Dec 2026 11:52:53 -0500
-Message-ID: <20261221171316.1184659-258-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: Intel: Make sure that link and host
+ DMA is coupled after use
+Date: Mon, 21 Dec 2026 11:52:59 -0500
+Message-ID: <20261221171316.1184659-264-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +114,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: UQURUCPGVUPE7P6LQTFU5CYWTRUYW57G
-X-Message-ID-Hash: UQURUCPGVUPE7P6LQTFU5CYWTRUYW57G
+Message-ID-Hash: XBQRC2Q3I232ZMY57GG3P7FUMHUOGDZI
+X-Message-ID-Hash: XBQRC2Q3I232ZMY57GG3P7FUMHUOGDZI
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +127,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/UQURUCPGVUPE7P6LQTFU5CYWTRUYW57G/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/XBQRC2Q3I232ZMY57GG3P7FUMHUOGDZI/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,224 +135,374 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Lianqin Hu <hulianqin@vivo.com>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 8af4d760f61fefa60d9e397d596f09a7d2c96be4 ]
+[ Upstream commit 0688699b3612ebd44118a033ab3101f087d7a832 ]
 
-Setting up the interface when suspended/resuming fails on this card.
-Adding a reset and delay quirk will eliminate this problem.
+Couple the Host and Link DMA when the stream is put.
+When the hda_dsp_stream_hw_free() is called the Link DMA might be still
+locked and we would leave the DMAs decoupled.
+hda_dsp_stream_hw_free() is not called for code loader use or in case of
+probes or trace use for example.
 
-usb 1-1: New USB device found, idVendor=1237, idProduct=17b8
-usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
-usb 1-1: Product: GS20
-usb 1-1: Manufacturer: rongyuan
-usb 1-1: SerialNumber: 20250228
-
-Signed-off-by: Lianqin Hu <hulianqin@vivo.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/TYUPR06MB62171DFA33D7E17FD3F73D24D29F2@TYUPR06MB6217.apcprd06.prod.outlook.com
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Link: https://patch.msgid.link/20261009052942.17346-1-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a two-line USB audio quirk entry for an existing driver. It
-applies cleanly to v7.3.6 and should be backported.
+Backport `0688699b3612` to **v7.3.6** using the author’s first posted
+revision. It applies cleanly and has exactly the same added and removed
+lines as the upstream commit. The fix addresses a reported audio
+failure: after using SOF in DSP mode, switching to DSP-less mode or
+legacy HDA could require a reboot. The author observed this after
+firmware loading alone, without playing audio. [Author’s failure report]
+(https://github.com/thesofproject/linux/pull/5525#issuecomment-
+3271245077) · [Firmware-loader case](https://github.com/thesofproject/li
+nux/pull/5525#discussion_r2334131395)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** the subsystem is `ALSA: usb-audio`. The verb is
-  "Add", which is the usual wording for a quirk entry. It adds an
-  interface reset and delay quirk for the rongyuan GS20 (USB 1237:17b8).
-  Record: hardware quirk.
-- **1.2 Tags:** Signed-off-by Lianqin Hu (vivo) and Signed-off-by
-  Takashi Iwai (ALSA maintainer). There is a Link: to patch.msgid.link.
-  There are no Fixes:, Reported-by:, Tested-by: or Cc: stable tags,
-  which is expected.
-- **1.3 Body:** setting up the interface fails on this card across
-  suspend/resume, and the quirk is said to fix it. The commit includes
-  the device's enumeration log (Mfr "rongyuan", Product "GS20").
-- **1.4 Hidden fix?** Not hidden. It is a plain device-specific
-  workaround for broken hardware behaviour.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: SOF: Intel:`. The action is “Make sure.” The
+intent is to restore host/link DMA coupling when a stream is released. |
+| 1.2 Tags | `Signed-off-by: Peter Ujfalusi
+<peter.ujfalusi@linux.intel.com>` · `Reviewed-by: Bard Liao <yung-
+chuan.liao@linux.intel.com>` · `Link: https://patch.msgid.link/202610090
+52942.17346-1-peter.ujfalusi@linux.intel.com` · `Signed-off-by: Mark
+Brown <broonie@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author identifies two gaps. PCM hardware cleanup can
+run while the link is still owned. Firmware loading, probes and tracing
+can release streams without calling PCM hardware cleanup at all. The
+message gives no affected version, crash trace or user-visible symptom.
+The SOF project discussion supplies the mode-switch failure. |
+| 1.4 Hidden fix | This is a hardware-state correctness fix. Software
+can mark the host stream free while its hardware channel remains
+decoupled. |
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Inventory:** `sound/usb/quirks.c`, +2/-0, one new entry in the
-  `quirk_flags_table[]` data table. No code changes.
-- **2.2 Flow change:**
-  - Before: the device 1237:17b8 matched no quirk and got default
-    handling.
-  - After: `chip->quirk_flags` gets `QUIRK_FLAG_FORCE_IFACE_RESET |
-    QUIRK_FLAG_IFACE_DELAY` for this device only.
-- **2.3 Mechanism:** this is a hardware workaround. In the local tree:
-  - `IFACE_DELAY` adds `msleep(50)` after `usb_set_interface`
-    (`sound/usb/endpoint.c:947`, `sound/usb/clock.c:659`).
-  - `FORCE_IFACE_RESET` sets `need_prepare` and `iface_ref->need_setup`
-    when an output endpoint stops (`sound/usb/endpoint.c:1711`), so the
-    interface is set up again on restart.
-- **2.4 Quality:** obviously correct. It is gated on one VID:PID, so
-  nothing changes for any other device. The same flag pair is already
-  used by about 20 other entries in this file, for example the HUAWEI
-  USB-C HEADSET entry right next to it. Regression risk is close to
-  zero.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/sof/intel/hda-stream.c`, **19
+insertions and 2 deletions**. Only `_hda_dsp_stream_put()` changes. |
+| 2.2 Before and after | The old loop marked the matching host stream
+closed and continued scanning other streams for DMI L1 compatibility.
+The patch makes the iteration variables loop-local and saves the actual
+match. After the scan, while still holding `bus->reg_lock`, it clears
+that stream’s `PPCTL` bit for an unpaired DSP-mode release if the link
+is free. Saving the match matters because the loop can finish on a
+different stream. |
+| 2.3 Mechanism | Clearing `BIT(hstream.index)` in
+`SOF_HDA_REG_PP_PPCTL` couples that host/link channel. A locked link
+still needs independent operation. If the link is released last, the HDA
+core already checks whether the host is closed and performs the
+coupling. [Local host release](/home/sasha/linux-
+cve/sound/soc/sof/intel/hda-stream.c:292) · [Local link
+release](/home/sasha/linux-cve/sound/hda/core/ext/stream.c:395) |
+| 2.4 Quality | The update uses the same register, mask and lock order
+as local PCM hardware cleanup. The masked helper skips the write when
+the bit is already clear. The guards cover DSP-less mode, paired
+release, a missing match and an owned link. The change adds no
+interface. [Existing PCM cleanup](/home/sasha/linux-
+cve/sound/soc/sof/intel/hda-stream.c:757) · [Masked register
+helper](/home/sasha/linux-cve/sound/soc/sof/ops.c:46) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** not applicable, since no existing lines change. Both
-  flags and the table already exist in this tree
-  (`sound/usb/usbaudio.h:313` and `:322`).
-- **3.2 Fixes: tag:** none. This is a quirk addition, not a regression
-  fix.
-- **3.3 File history:** the surrounding commits in mainline are
-  independent device quirk additions. The patch is standalone and was
-  not part of a series.
-- **3.4 Author:** Lianqin Hu has a steady record of identical "iface
-  reset and delay" quirk patches in mainline:
-  - 9575766a682f5 (HUAWEI)
-  - b5e24d6377f90 (Generic USB Headphone)
-  - 8c63f59dcf474 (JKY Q2A)
-  - later ones for RYDZ devices, among others
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `a1d1e266b445` introduced setup that decoupled DMA and a
+host put that only cleared `opened`. It first appeared in the v5.2
+development cycle. `93146bc22f61`, present by v5.3-rc1, added
+conditional coupling at PCM `hw_free`. Both are ancestors of this
+checkout. This dates the release-path omission. The first release with
+the reported mode-switch symptom is unverified. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I followed
+blame to the two commits above and inspected their diffs. |
+| 3.3 Related changes | `89e1d632bb29` introduced the local paired
+get/put helpers. `8834ae896bfe` added shared DMA preparation and
+cleanup. Both paths are present here. `2271de29a097` later added a
+compressed-stream position reset to the upstream context. |
+| 3.4 Author | `MAINTAINERS` lists both Peter Ujfalusi and reviewer Bard
+Liao as SOF maintainers, and Mark Brown as an ASoC maintainer. Peter’s
+local history includes `34d466aaa0d5` on link DMA allocation and
+`dc15652b92a8` on HDA stream state. [SOF maintainers](/home/sasha/linux-
+cve/MAINTAINERS:25691) |
+| 3.5 Dependencies | The candidate is standalone. Neither the position
+reset nor the later compressed-stream ops supply anything the fix uses.
+The author’s v1 diff and the local build independently confirm this. |
 
-  All of these went through Takashi Iwai.
-- **3.5 Dependencies:** none. The flags and table format are already in
-  v7.3.6.
+### Phase 4 — Mailing list and external evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the upstream patch ID
+to v2. It found v1 on October 8 and v2 on October 9, 2026. Mark Brown
+requested a rebase because v1 did not apply to his tree. Peter
+identified `2271de29a097` as the context change. The retrieved threads
+contain no technical NAK or stable nomination. [v1
+thread](https://lore.kernel.org/linux-
+sound/20261008090045.15008-1-peter.ujfalusi@linux.intel.com/T/) · [v2
+thread](https://lore.kernel.org/linux-
+sound/20261009052942.17346-1-peter.ujfalusi@linux.intel.com/T/) |
+| 4.2 Review | `b4 dig -w` identified Peter Ujfalusi, Liam Girdwood,
+Mark Brown, Kai Vehmanen, Bard Liao, Pierre-Louis Bossart and `linux-
+sound`. In the SOF review, Bard caught the need to retain the matched
+stream after the loop. The posted patch contains that correction.
+[Bard’s review](https://github.com/thesofproject/linux/pull/5525#discuss
+ion_r2303630828) |
+| 4.3 Bug report | The author explicitly reported that switching from
+DSP mode to DSP-less or legacy HDA failed until reboot because channels
+remained decoupled. He described mode switching as an infrequent
+developer use case. I verified one first-hand report. The number of
+additional affected users is unknown. [Failure report](https://github.co
+m/thesofproject/linux/pull/5525#issuecomment-3271245077) · [Frequency as
+sessment](https://github.com/thesofproject/linux/pull/5525#discussion_r2
+381345939) |
+| 4.4 Series and concerns | This was a single patch. Reviewers also
+questioned multi-link amplifier aggregation. The author subsequently
+checked the link-last release case and identified the host side as the
+missing operation. Local HDA core code corroborates that release
+ordering. Physical multi-link validation remains unverified. [Review
+follow-up](https://github.com/thesofproject/linux/pull/5525#discussion_r
+2472853391) |
+| 4.5 Stable discussion | I found no stable-specific technical objection
+or nomination in the retrieved material. Direct stable-archive requests
+and the list-filtered search returned access or server errors, so the
+wider archive result is **unverified**. |
 
-- **4.1 Discussion:** `b4 dig` found the single v1 posting from
-  2026-10-12. Takashi Iwai replied "Applied to for-next branch. Thanks."
-  There were no objections and no other revisions.
-- **4.2 Recipients:** Jaroslav Kysela, Takashi Iwai, linux-sound and
-  LKML, so the right maintainers saw it.
-- **4.3 Bug report:** the only report is the reporter's own description.
-  There are no external links.
-- **4.4 Series:** none. It is a single patch.
-- **4.5 Stable discussion:** a lore subject search for "rongyuan GS20"
-  matched only the 7.4-rc1 sound pull request and a reply to it. There
-  was no stable discussion.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `_hda_dsp_stream_put()` is the only modified
+function. |
+| 5.2 Callers | Its direct callers are `hda_dsp_stream_put()` and
+`hda_dsp_stream_pair_put()`. The ordinary wrapper serves PCM close,
+probe shutdown, trace release and initialization-error cleanup, plus
+shared data-stream preparation errors and cleanup. The paired wrapper
+serves paired data streams, including SoundWire BPT. |
+| 5.3 Callees | The new operation calls `snd_sof_dsp_update_bits()`,
+which takes `sdev->hw_lock` and performs a masked register update. The
+paired path calls `snd_hdac_ext_stream_release()` after dropping
+`bus->reg_lock`. |
+| 5.4 Reachability | ALSA file release reaches the SOF PCM close
+callback and then host put. DPCM runs front-end hardware cleanup before
+back-end hardware cleanup. Thus the front end can see the link locked,
+and link release can still see the host open. Final host put is where
+both conditions become clear. Separately, `hda_cl_cleanup()` explicitly
+passes `pair=false` to data-stream cleanup, establishing the firmware-
+only path. [DPCM ordering](/home/sasha/linux-cve/sound/soc/soc-
+pcm.c:2176) · [PCM close](/home/sasha/linux-cve/sound/soc/sof/intel/hda-
+pcm.c:345) · [Loader cleanup](/home/sasha/linux-
+cve/sound/soc/sof/intel/hda-loader.c:218) |
+| 5.5 Sibling behavior | Generic HDA host release already couples an
+unused link, and generic link release couples a closed host. Local SOF
+probe and trace teardown call host put directly. Both therefore benefit
+from correcting the common release function. [HDA host
+release](/home/sasha/linux-cve/sound/hda/core/ext/stream.c:386) · [Probe
+shutdown](/home/sasha/linux-cve/sound/soc/sof/intel/hda-probes.c:49) ·
+[Trace release](/home/sasha/linux-cve/sound/soc/sof/intel/hda-
+trace.c:73) |
 
-- **5.1 Functions:** none are modified. Only table data changes.
-- **5.2–5.4 Reach:** the flags are used in the endpoint set-interface
-  and stop paths, which run during PCM prepare and stream restart. That
-  includes resume, which is when this device fails. The path is
-  reachable by any user playing audio on the device.
-- **5.5 Similar patterns:** about 20 entries in the local `quirks.c`
-  already use the same `FORCE_IFACE_RESET | IFACE_DELAY` pair.
+### Phase 6 — Local applicability
 
-## Phase 6: Local tree
+| Step | Record: |
+|---|---|
+| 6.1 Tree and defect | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Its Makefile independently reports 7.3.6. Its unpaired
+host release clears `opened` and exits without updating the channel’s
+`PPCTL` bit. |
+| 6.2 Backport difficulty | **Context-only adjustment.** `git apply
+--check` on the committed diff failed at the absent `s->curr_pos = 0`
+context line. The author’s v1 passed the same check, applied with zero
+fuzz to a copy of the local source, and built as `hda-stream.o` with
+`CONFIG_SND_SOC_SOF_HDA_COMMON=y`. I compared every added and removed
+line between revisions. They are identical. [Applicable v1 patch](https:
+//patch.msgid.link/20261008090045.15008-1-
+peter.ujfalusi@linux.intel.com) |
+| 6.3 Other fixes | Local PCM `hw_free` covers only an idle link at that
+earlier callback. The separate controller-stop fix `83b15cf6a611` stops
+command and position-buffer DMA at teardown. It does not clear the per-
+stream coupling bit. Local source and file history show the host-release
+gap remains. |
 
-- **6.1 Code present:** the tree is v7.3.6, and the infrastructure is
-  present. There is no existing 1237:17b8 entry (grep found none). The
-  upstream commit 8af4d760f61fe landed for 7.4-rc1 (`next-20261012`) and
-  is not an ancestor of HEAD.
-- **6.2 Apply:** `git apply --check` succeeds, at offset -246 lines with
-  no fuzz. The context lines (Audioengine D1, HUAWEI, Jieli) are
-  identical to the local tree.
-- **6.3 Related fixes:** none are present for this device.
+### Phase 7 — Subsystem
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, platform-specific. This is Intel SOF
+HDA stream management. The local Makefile builds the affected file into
+the SOF Intel HDA common driver. |
+| 7.2 Activity | The last 20 local Intel SOF commits include recent
+fixes to controller teardown, SoundWire BPT shutdown and link DMA
+allocation. The missing host-release operation predates those changes. |
 
-- **7.1:** USB audio is a common driver; its impact here is limited to
-  people who own this device.
-- **7.2:** the quirk table is very active, with frequent quirk additions
-  that routinely go to stable.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of Intel SOF HDA hardware running in DSP mode
+can reach the affected release path. The documented symptom affects the
+narrower group switching that hardware to DSP-less or legacy HDA without
+rebooting. |
+| 8.2 Trigger | Firmware loading alone was sufficient in the author’s
+report. A user with PCM-device access can also reach host release by
+closing a stream. The reported driver-mode switch is a separate
+administrative operation. I found no evidence of an unprivileged system-
+wide failure. |
+| 8.3 Severity | **MEDIUM.** The reported audio-mode transition fails
+and recovery requires a reboot. The evidence establishes a functional
+hardware failure. It does not establish a panic, memory corruption or
+security impact. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The use
+case is infrequent, but the failure and recovery cost are concrete. The
+fix changes one channel bit at final release, under the existing lock,
+after checking both stream identity and link ownership. |
 
-- **8.1 Who is affected:** only owners of the rongyuan GS20.
-- **8.2 Trigger:** suspend and resume, or restarting a stream, with the
-  device attached. This is common for that hardware.
-- **8.3 Failure mode:** interface setup fails, so audio stops working
-  after resume. Severity is MEDIUM: a functional hardware failure, not a
-  crash.
-- **8.4 Risk and benefit:**
-  - Benefit is moderate: it makes a real device work across suspend.
-  - Risk is negligible: two data lines that only match this VID:PID.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** first-hand failure report, reachable firmware
+and PCM paths, confirmed missing register transition, maintainer review,
+equivalent clean backport, successful object build and focused tests.
+**Against:** infrequent trigger and a hardware-register change on a
+shared release path. **Unresolved:** end-to-end testing on affected
+Intel hardware, physical amplifier aggregation and complete stable-list
+history. |
+| 9.2 Stable rules | See the six checks below. |
+| 9.3 Exception | No special exception is needed. This corrects an
+existing driver’s teardown behavior. |
+| 9.4 Decision basis | The local defect explains the reported failure,
+and the tested v1 backport restores the required state without bringing
+in the compressed-audio changes. |
 
-**9.1 Evidence.**
-- For backporting:
-  - It is a hardware quirk exception.
-  - It is two lines and data-only.
-  - The flags already exist in this tree.
-  - It applies cleanly.
-  - The maintainer applied it.
-  - The author has many identical quirk patches already in mainline.
-- Against backporting: no independent Tested-by, and it went to for-next
-  rather than for-linus.
-- Unresolved: none of significance.
+| Stable criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS.** The ownership checks match
+the generic HDA release rule. The patched object compiled, and the
+register-mock tests exercised the release conditions. Hardware
+validation remains unverified. |
+| 2. Real bug affecting users | **PASS.** The author reported an actual
+failed mode switch, including after firmware loading alone. |
+| 3. Important issue | **PASS.** A supported audio-mode transition can
+require a machine reboot. The affected population is limited. |
+| 4. Small and contained | **PASS.** One function, one file, +19/−2. |
+| 5. No new feature or API | **PASS.** The change restores the existing
+channel mode on release. |
+| 6. Applicable to this checkout | **PASS.** The equivalent v1 applies
+with zero fuzz and compiles on v7.3.6. |
 
-**9.2 Stable rules checklist.**
-1. Obviously correct: PASS. Same pattern as about 20 existing entries;
-   the author tested on the device.
-2. Real bug: PASS. Interface setup fails on suspend/resume.
-3. Important: PASS under the quirk exception, because the device's audio
-   is broken.
-4. Small: PASS, +2 lines.
-5. No new features or APIs: PASS. Only existing flags are used.
-6. Applies to the local tree: PASS. Clean apply, offset only.
+### Verification
 
-**9.3 Exception category:** hardware quirk for an existing driver (USB
-audio quirk table).
-
-**9.4 Decision:** backport. It is a device-specific workaround of
-exactly the kind stable takes routinely, it has essentially no
-regression risk, and it applies to v7.3.6 without changes.
-
-## Verification
-
-- [Phase 1] Parsed tags: two SoBs (author, then maintainer Takashi Iwai)
-  and a Link:. No Reported-by, Tested-by or Fixes.
-- [Phase 2] Diff: one table entry, `DEVICE_FLG(0x1237, 0x17b8, ...)`,
-  with `FORCE_IFACE_RESET | IFACE_DELAY`.
-- [Phase 2] Flag consumers in the local tree: `sound/usb/endpoint.c:947`
-  (`msleep(50)` after set_interface), `sound/usb/clock.c:659`, and
-  `sound/usb/endpoint.c:1711` (forces re-setup on stop).
-- [Phase 3] Upstream commit is 8af4d760f61fe (`git describe --contains`
-  gives next-20261012~98^2~1). `git merge-base --is-ancestor` confirms
-  it is not in HEAD.
-- [Phase 3] Author history: 15 `sound/usb` commits by Lianqin Hu in
-  mainline, mostly the same quirk type.
-- [Phase 3] Sibling quirks (9575766a682f5, b5e24d6377f90, 8c63f59dcf474,
-  19eadf550ba51) are ancestors of HEAD, so they were in mainline before
-  v7.3.
-- [Phase 4] `b4 dig -c`: found the single v1 at the patch.msgid.link URL
-  above.
-- [Phase 4] `b4 dig -a`: only v1 exists.
-- [Phase 4] `b4 dig -w`: Kysela, Iwai, linux-sound and LKML were on Cc.
-- [Phase 4] Thread mbox: Takashi Iwai replied "Applied to for-next
-  branch". No objections.
-- [Phase 4] `lei` lore search: only hits are the 7.4-rc1 sound pull
-  request and a reply to it. No stable discussion.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] grep: no 0x1237/17b8/rongyuan entry in `sound/usb/quirks.c`.
-- [Phase 6] `git apply --check`: succeeds, hunk at offset -246.
-- [Phase 6] Both flags are defined at `sound/usb/usbaudio.h:313` and
-  `:322`, and about 20 table entries already use them.
-- UNVERIFIED: how the device behaves without the quirk, beyond the
-  author's description. No independent tester or bug report was found.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`
+and the Makefile. Located the candidate with path-limited history on
+`origin/master` and read its full message and trailers with `git show`.
+The local `master` ref predates the candidate. |
+| 2 | Inspected the parent and result blobs, diff and `--numstat`.
+Confirmed the single changed function, match lifetime, lock scope,
+register mask and guard conditions. |
+| 3 | Ran line-limited `git blame`, path-limited file and author
+histories, `git show` on the relevant commits, and `git merge-base --is-
+ancestor` against release boundaries and local `HEAD`. Read the SOF and
+ASoC `MAINTAINERS` entries. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and retrieved both three-message
+threads with `b4 mbox`. Read SOF PR #5525, its reviews, comments and
+patch through the GitHub API. The PR head exposed no CI check runs or
+commit statuses. Direct lore access returned 403/503 errors, the stable
+mirror presented a bot challenge, and the list-filtered b4 search
+returned server errors. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg` and source
+inspection to trace PCM, loader, probes, trace, paired SoundWire,
+extended HDA release, MMIO and locking. Verified the front-end/back-end
+callback order and the link-last ownership check. |
+| 6 | Checked both patch revisions against the local file, compared
+their changed lines, applied v1 in isolation and built the patched
+object with an SOF-enabled configuration. The initial sandbox and
+temporary-patch attempts encountered exhausted `/tmp` inodes. The
+successful checks used isolated workspace scratch space. The checkout’s
+source was left untouched. |
+| 7 | Checked Intel SOF Kconfig, Makefile, maintainer entries and the
+last 20 path-limited subsystem commits for driver scope and activity. |
+| 8 | Compiled the actual local release function before and after
+applying v1 and exercised **36 mocked cases per version**. The old
+function left a set bit set on unpaired release. The patched function
+cleared only the matching idle channel. The cases covered DSP-less mode,
+link ownership, paired delegation, absent or closed streams, other
+stream indices and an already-clear bit. This host did not provide the
+affected Intel SOF hardware for an end-to-end test. |
+| 9 | Checked the evidence against the checkout’s stable rules,
+including its provision for an equivalent upstream fix and a backport
+with adjusted context. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7) |
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/sof/intel/hda-stream.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c9657a4a9fd9e..b16d510463cba 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2584,6 +2584,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
- 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
- 		   QUIRK_FLAG_GET_SAMPLE_RATE),
-+	DEVICE_FLG(0x1237, 0x17b8, /* rongyuan GS20 */
-+		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x12d1, 0x3a07, /* HUAWEI USB-C HEADSET */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE | QUIRK_FLAG_MIXER_CAPTURE_MIN_MUTE |
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+diff --git a/sound/soc/sof/intel/hda-stream.c b/sound/soc/sof/intel/hda-stream.c
+index c95230487a1b1..759719cf8ab04 100644
+--- a/sound/soc/sof/intel/hda-stream.c
++++ b/sound/soc/sof/intel/hda-stream.c
+@@ -293,9 +293,8 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+ {
+ 	const struct sof_intel_dsp_desc *chip_info =  get_chip_info(sdev->pdata);
+ 	struct sof_intel_hda_dev *hda = sdev->pdata->hw_pdata;
++	struct hdac_ext_stream *hext_stream_match = NULL;
+ 	struct hdac_bus *bus = sof_to_bus(sdev);
+-	struct sof_intel_hda_stream *hda_stream;
+-	struct hdac_ext_stream *hext_stream;
+ 	struct hdac_ext_stream *link_stream;
+ 	struct hdac_stream *s;
+ 	bool dmi_l1_enable = true;
+@@ -308,6 +307,9 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+ 	 * that are DMI L1 incompatible.
+ 	 */
+ 	list_for_each_entry(s, &bus->stream_list, list) {
++		struct sof_intel_hda_stream *hda_stream;
++		struct hdac_ext_stream *hext_stream;
++
+ 		hext_stream = stream_to_hdac_ext_stream(s);
+ 		hda_stream = container_of(hext_stream, struct sof_intel_hda_stream, hext_stream);
+ 
+@@ -315,6 +317,7 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+ 			continue;
+ 
+ 		if (s->direction == direction && s->stream_tag == stream_tag) {
++			hext_stream_match = hext_stream;
+ 			s->opened = false;
+ 			found = true;
+ 			if (pair)
+@@ -324,6 +327,20 @@ static int _hda_dsp_stream_put(struct snd_sof_dev *sdev, int direction, int stre
+ 		}
+ 	}
+ 
++	if (!sdev->dspless_mode_selected && !pair && hext_stream_match) {
++		/*
++		 * Couple host and link DMA if link DMA is unused
++		 * In case of channel pair the snd_hdac_ext_stream_release() will
++		 * take care of coupling te HDA channel.
++		 */
++		if (!hext_stream_match->link_locked) {
++			u32 mask = BIT(hext_stream_match->hstream.index);
++
++			snd_sof_dsp_update_bits(sdev, HDA_DSP_PP_BAR,
++						SOF_HDA_REG_PP_PPCTL, mask, 0);
++		}
++	}
++
+ 	spin_unlock_irq(&bus->reg_lock);
+ 
+ 	/* Enable DMI L1 if permitted */
 -- 
 2.53.0
 
