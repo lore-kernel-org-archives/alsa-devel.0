@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6052A6077781
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214F260777BE
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ZxMaQSlw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpnNAwIe
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=umOhvPfg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+BLXEnN
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 9EFD86027F;
-	Mon, 21 Dec 2026 18:19:20 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9EFD86027F
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2EC1960277;
+	Mon, 21 Dec 2026 18:19:40 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2EC1960277
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873570;
-	bh=dvJ505591AiYMeMK0Sb4086bqfYAu2HoeyKl91T4HDQ=;
+	s=default; t=1797873590;
+	bh=W77p06eLq/DFO3yIfEJEnCB858p4uAarFN+V1QjgdxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=ZxMaQSlw3gkuZDtPAF0pbP27j8FR8Ke7q0Bp9NXX4SelDT20FAE0jEa2a6ozGdzoE
-	 +A7NfxTstgKW4Ub6Uul8F1unUEPMh+/jIDJQGGzYHEG1vSqLmuCGQfNGknrOMfUkw/
-	 zW1CwI8pgwU5/jWO+zMvTCj+YxNez6BJzr0OgHAU=
+	b=umOhvPfgeKBhAvSOQyalVEPo55Od57e2SIH41JBDXDMUPJZMFudVuk5ZsmiTt5Wnk
+	 8RXfI3zanU9lTGkL+d6bpIIGaB98ebtzpM+DNDMG3bPr3Q1dlEvtqF9QT75B7ipXxq
+	 wc7+U2hyS5Y8L8/fslhjptAVS0uluE/4uNfwawYI=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 95EEBF80794; Mon, 21 Dec 2026 18:17:44 +0100 (CET)
+	id C361AF8080B; Mon, 21 Dec 2026 18:17:48 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 6390CF80771;
-	Mon, 21 Dec 2026 18:17:44 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 4C71DF80815;
+	Mon, 21 Dec 2026 18:17:48 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 30BCDF8076C; Mon, 21 Dec 2026 18:17:38 +0100 (CET)
+	id 20A20F80612; Mon, 21 Dec 2026 18:17:42 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,70 +38,73 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873451;
-	b=ZaFUXptABBZyIM5r2ChJGKIpAV0qjZzkISER61/74UvQQ2GH17Jr9teGnQDpl9UE7m/2
-	 D2xlKRCYv15wEEFVhpShXTjok5qVx3E+6pKMsRduF0fRyAb8erj5GBheX+czQiDGMefrb
-	 xbSjHoCrxpxkmPFn4Va5KF4FpHOV1BA37lkIyPNz9/ZGw0GDuF+U6RU7F2sGqwloZDnQr
-	 4KMHC3d2/anI2JZyOZseI6f3hfPHoWaQApqn4zPAgiqsMAteiyvAA5eZ9O+a5AJAHHUYY
-	 BdqtQuMbFq1HCXe/2bMI2uWPwjGJJx4enwUpZyfaliZSEbaJ/PswYqxKO4wggKdiseA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873460;
+	b=icNAU5XWpIklm96c1iZ2fQhW6PElzmKskRMuW/4eLjTNgd4QxsOLuXn4w4AHut+2iJhp
+	 JJcZJJUe3PvlthSNEpW1N+ZfFPn5y+v+MijeJ2agYDhzDdY8qmFOwZCsynjUWRvkd0Plo
+	 55vjKR2p5oueq9wOZLHrlBdp9h/vpbRZTZFPYo4kKMQveWUKeuJBQONB8bCu5snjYOBlV
+	 n9UC9uH8N3Y/Qr1DWsKAHdCvDMAY57t0NFIohoLc26J713DpmnwNc3IcKxF4GR5QZUrFr
+	 i1L5DhjwiIbLK/nrAgRPUfppUiPwi11627GnT8O29HBx//ymGFU1+zib9WfKISdA64g==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873451;
+	c=relaxed/simple; t=1797873460;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=dvJ505591AiYMeMK0Sb4086bqfYAu2HoeyKl91T4HDQ=;
-	b=qIhXT2/vvxZRkLie6REvPFIFZpU6FOY0ToXVeHMA2WvE4cLfcBPaNREwe0nXX5PHph3B
-	 wdv/u1Gc/dqlCQwv2U8PV+jWrLUhLeUJG0dTWhXwHS7cX4OyTIGWPqZKJYNH8JaHcwZmw
-	 1mVg8Qi6GviABcll/S/5KnG2Uks6wMkFBfsnjwCGcSGqIyOZvxNw0IYN9ifiE5Kkm3GUB
-	 rk93Cy0GQCQGaJyvqQ+2qSRsMNSsJaYiq+Ihvg5H7rwaAcVokqP6Vj1fVEC6X9BCHcnHJ
-	 9GfwdlIR+DFI3HnkcTGnR6q2yIJEksK2ktYzj00MgFqrasLxRwVw4cboZH+44KinU2w==
+	bh=W77p06eLq/DFO3yIfEJEnCB858p4uAarFN+V1QjgdxE=;
+	b=Mi6CgGRFo4jAnIFwyIG4yqabIM0/Fljp8RA0OKbTUEo7jdgFGjYabfjJoXM55qXJez2A
+	 EbcJdTKZ8yJfehb6IOK4eMm6X1q9yLWVIG7MXfkOB32yLOoCYlgbDfXcMeCuhOmYrfuvG
+	 UZlMWtjQDr2qhn2GLmMZHacQPl8w8sI92F/htjG+iP9N+A6KvPIbZ95hZAfqzUPZhHCRz
+	 R8kE2IkP9wdfjLsjteKAInTMAE4QnKTi1oSDk+hLU4jgf58I5GnMEPSDOsPQZqUpZkMt8
+	 yJtNm6fAu2sD5LmrMlNO1hXNpCnvfW3s8JJtmdL++o5UT+NpGMYAB9qzim3Nai2wR6A==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=XpnNAwIe;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=f+BLXEnN;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 4E12EF80632
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:17:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 4E12EF80632
+	by alsa1.perex.cz (Postfix) with ESMTPS id 12973F8060C
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:17:39 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 12973F8060C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=XpnNAwIe
+ header.s=k20260515 header.b=f+BLXEnN
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CF79E4456A;
-	Mon, 21 Dec 2026 17:17:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543301F000D9;
-	Mon, 21 Dec 2026 17:17:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id DBE6B6224F;
+	Mon, 21 Dec 2026 17:17:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FAAF1F000DA;
+	Mon, 21 Dec 2026 17:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873448;
-	bh=jAVXRSRjYU68u0rDnAvw3ON0UKfE2cLGL0MiQSII4FE=;
+	s=k20260515; t=1797873457;
+	bh=AGLpUZwIkShfuxEW3UE+RYEKYn7OsGZgFfRTVQRSAH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XpnNAwIeu0X9KlpKv7dkKvpZzOorhovLdYz3ldYCDXuNnU+XoUF1oiucRpkCzkXWJ
-	 2BOgD1Aj6IKlUR//6sCLZEgzmUnPNjeqBk1/RUdxLeRWoSxFH8JaMOcEBwtcih/NnM
-	 3UfxyIB/hwaaCiro4f3iK7HaEggAmQ5K+FUjfiF1G8jyxseUQICJWRax/wD4UdrkoI
-	 Lm+Uy3FJNjTyFJzAoAXiOqpzzGeP2jt93OsO/wdXkRqc5TQJk6OUqSk9HSkV57Af6i
-	 Xd1r3D7BsKcX2/EbBGb5Urh//xKYLlasY4PtxDRC74ihQa1HF7rmdFAhmUeOFVYPHo
-	 6v1z8l/qcBKUw==
+	b=f+BLXEnN/QZRf5gcLVmL5omDNgCNhiWRyMnG6B8nQWpuVw+ppIHOcrYAcuXU4gFwU
+	 aHjsuBQrBbmroJga3g11UP6dAnzE7ibJUesvrgyz1TlrzBcISr5M43Q2Tgsyc8aKPj
+	 fPFgWla3+YEe64XoVxLZ561cILJvypEipaHBabiaqgX88/BtaJ2N2WQA/OaoHYVW5i
+	 cwZkWCHYPX8jbORuwbwk7bIpKyTRlLeyA1WcT6EXhuIgN6oBzDpa1p7aeN5TkoWbvf
+	 0s1ozYKBnea9uW5Xq0hywZ8yv3tZa8+wqmH/Hka72R69cTD8WdLMBqDXtNka0lRkqG
+	 NNqPpbXnxUyrg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: bui duc phuc <phucduc.bui@gmail.com>,
+Cc: JJ Gault <jgault87@gmail.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
+	cezary.rojewski@intel.com,
+	pierre-louis.bossart@linux.intel.com,
+	liam.r.girdwood@linux.intel.com,
+	peter.ujfalusi@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	kai.vehmanen@linux.intel.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: mediatek: mt8173: Fix clock error
- handling
-Date: Mon, 21 Dec 2026 11:50:49 -0500
-Message-ID: <20261221171316.1184659-134-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: Intel: soc-acpi-intel-arl-match: Add RT713
+ + dual RT1320 support
+Date: Mon, 21 Dec 2026 11:50:54 -0500
+Message-ID: <20261221171316.1184659-139-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -112,8 +115,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: 4XCTFMZWMY4KR7LN4TH4WOXPYOW4J427
-X-Message-ID-Hash: 4XCTFMZWMY4KR7LN4TH4WOXPYOW4J427
+Message-ID-Hash: 7RBEPJRJESMD6FC6RNZWUTMP76W4ZCMQ
+X-Message-ID-Hash: 7RBEPJRJESMD6FC6RNZWUTMP76W4ZCMQ
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -125,7 +128,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/4XCTFMZWMY4KR7LN4TH4WOXPYOW4J427/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/7RBEPJRJESMD6FC6RNZWUTMP76W4ZCMQ/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -133,360 +136,312 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: JJ Gault <jgault87@gmail.com>
 
-[ Upstream commit 7635a23cd6e7417a981c398cc5196dfac4afec6c ]
+[ Upstream commit 51dc835b59caca983ed27065233be4b81cd8ac14 ]
 
-The error handling paths in mt8173_afe_runtime_resume() use incorrect
-labels, specifically err_i2s1_m and err_i2s2_m.
-When clk_prepare_enable() fails, the code jumps to a label that calls
-clk_disable_unprepare() on the clock that failed to enable. Instead,
-it should call clk_disable_unprepare() on the clock that was successfully
-enabled before the failure.
+Add a SoundWire machine-driver match entry for boards with an RT713
+(SDCA "VB" jack/dmic variant) on link 0 and two RT1320 speaker amps
+sharing link 2 (distinguished by unique_id 0/1, left/right).
 
-Fix the labels and clk_disable_unprepare() calls to ensure the error
-cleanup is handled correctly.
+This exact codec pairing is already supported on Panther Lake
+(ptl_sdw_rt713_vb_l2_rt1320_l13) and Lunar Lake
+(lnl_sdw_rt713_vb_l2_rt1320_l13); Arrow Lake was missing the
+corresponding entry, so affected boards fell back to the generic
+skl_hda_dsp_generic driver and only exposed HDMI outputs.
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Link: https://patch.msgid.link/20260818104344.37824-1-phucduc.bui@gmail.com
+Confirmed on an MSI Raider 16 Max HX B2WI (MS-2651): the kernel now
+correctly identifies the hardware and no longer falls back to the
+generic HDA driver.
+
+No dedicated topology has been built for this link0/link2 layout yet,
+so sof_tplg_filename is set to a placeholder ("sof-arl-dummy.tplg")
+rather than pointing at an existing but unrelated topology, per review
+feedback.
+
+Signed-off-by: JJ Gault <jgault87@gmail.com>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Link: https://patch.msgid.link/20261002011532.3468261-3-yung-chuan.liao@linux.intel.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The clock-cleanup change belongs in this tree. Linux 7.3.6 still has the
-bad `mt8173_afe_runtime_resume()` labels, and the patch corrects them
-without depending on the rest of its series.
+I recommend backporting this commit to 7.3.6 (**YES**). It adds one ACPI
+match-table entry for an existing driver, so it falls under the device-
+ID/quirk exception. Without it, the MSI Raider 16 Max HX B2WI has no
+speakers, headphone jack or mic on this tree. Every symbol and helper
+the entry uses already exists here, and the patch applies cleanly on its
+own.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1.** Record: [ASoC: mediatek: mt8173] [Fix] [runtime-resume
-clock error labels unwind the wrong clocks]. The lore copy is `[PATCH
-1/3]`; patches 2/3 and 3/3 are separate logging edits.
-
-**Step 1.2.** Record: Tags present are `Signed-off-by: bui duc phuc
-<phucduc.bui@gmail.com>`, `Link:
-https://patch.msgid.link/20260818104344.37824-1-phucduc.bui@gmail.com`,
-and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There is no
-`Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or
-`Cc: stable`. That absence is expected for this review and is not a
-reason to reject the patch.
-
-**Step 1.3.** Record: On `clk_prepare_enable()` failure for
-`MT8173_CLK_I2S1_M` or `MT8173_CLK_I2S2_M`, resume jumps to a label that
-disables the clock that just failed, and it never disables
-`MT8173_CLK_BCK1`, which did enable. No stack trace, reproducer, or
-version range is given. The author describes the label mismatch; the
-failure mode is wrong cleanup after a failed enable.
-
-**Step 1.4.** Record: This is an explicit bug fix, not a disguised
-cleanup. The other two patches in the series (`dev_err_probe()`,
-dropping probe `dev_err()`s) are logging-only and are not part of this
-commit.
+- **1.1 Subject.** Record: subsystem is `ASoC: Intel: soc-acpi-intel-
+  arl-match`; the verb is "Add"; it adds a SoundWire machine match for
+  RT713 (VB) on link 0 plus two RT1320 amps on link 2 for Arrow Lake.
+- **1.2 Tags.** Record: SoB from JJ Gault (author), Bard Liao (Intel
+  SoundWire/SOF developer) and Mark Brown (ASoC maintainer); `Link:` to
+  patch.msgid.link `20261002011532.3468261-3`. There are no Reported-by,
+  Tested-by, Fixes or Cc: stable tags.
+- **1.3 Body.** Record: ARL boards with this codec pairing fall back to
+  `skl_hda_dsp_generic` and expose only HDMI outputs. The same pairing
+  is already supported on PTL and LNL. The author confirmed the fix on
+  an MSI Raider 16 Max HX B2WI (MS-2651). The topology name is a "dummy"
+  placeholder, per review feedback.
+- **1.4 Hidden fix?** Record: yes, in effect. It is phrased as "add
+  support", but it is the same kind of change as a device-ID or quirk
+  addition: audio is missing on a shipping laptop.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: One file, `sound/soc/mediatek/mt8173/mt8173-afe-
-pcm.c`, about 4 lines changed inside `mt8173_afe_runtime_resume()`.
-Single-function, surgical.
-
-**Step 2.2.** Record: Enable order is infra, top bus, top aud, BCK0,
-BCK1, I2S1_M, I2S2_M.
-
-- Before: I2S1_M failure goes to `err_i2s1_m`, which disables I2S1_M
-  (not enabled) and then falls through and disables I2S2_M (never
-  attempted). BCK1 stays enabled. I2S2_M failure goes to `err_i2s2_m`,
-  which disables I2S2_M (not enabled) and skips both I2S1_M and BCK1.
-  Earlier failures (through BCK1) already unwind correctly and are
-  unchanged.
-- After: I2S1_M failure goes to `err_bck1` and disables BCK1, then BCK0
-  and the clocks enabled before it. I2S2_M failure goes to `err_i2s1_m`
-  and disables I2S1_M, then BCK1, then the rest. The success path is
-  untouched.
-
-**Step 2.3.** Record: Error-path resource bug. `clk_disable_unprepare()`
-runs on clocks whose `clk_prepare_enable()` failed, and clocks that did
-enable (always BCK1; also I2S1_M if I2S2_M fails) are left enabled. In
-`drivers/clk/clk.c`, `clk_core_disable()` and `clk_core_unprepare()`
-`WARN` and return when the count is already 0, so the bad disable does
-not drive the count negative. It does emit `already disabled` / `already
-unprepared`. The leaked enables are not repaired by runtime PM:
-`snd_soc_pcm_component_pm_runtime_get()` uses `pm_runtime_put_noidle()`
-on failure, so `runtime_suspend` is not called to drop those counts. A
-later successful resume/suspend pair only drops each count by one, so
-BCK1 (and I2S1_M in the I2S2 failure case) can stay on.
-
-**Step 2.4.** Record: The fix matches the enable order and is obviously
-correct. It does not change the success path, add locking, or change an
-API. Regression risk is low. Suspend still disables BCK0 before BCK1;
-that order predates this patch and is outside the hunk.
+- **2.1 Inventory.** Record: one file, about 70 lines added, nothing
+  removed. It adds data only: the `jack_dmic_endpoints[]`,
+  `rt713_vb_0_adr[]`, `rt1320_2_lr_adr[]` and
+  `arl_rt713_vb_l0_rt1320_l2[]` tables and one `snd_soc_acpi_mach`
+  entry. No functions change.
+- **2.2 Before and after.** Record: before, SOF's machine select finds
+  no match and the board falls back to HDA generic (HDMI only). After,
+  the board matches the `sof_sdw` entry, but only if a device in the
+  RT712-VB family is present (`machine_check`).
+- **2.3 Category.** Record: (h) hardware enablement through a match-
+  table entry.
+- **2.4 Quality.** Record: it mirrors the existing LNL
+  `lnl_sdw_rt713_vb_l2_rt1320_l13` and PTL entries. Two things limit
+  mis-matching on other boards:
+  - Matching needs all four conditions: link 0 and link 2 present, RT713
+    at 0x713 on link 0, RT1320 with uid 0 and uid 1 on link 2, and the
+    VB `machine_check`.
+  - The new entry sits before `arl_rt722_l0_rt1320_l2`, but RT722 boards
+    cannot match it because their part ID differs.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame` attributes the bad gotos to
-`33d919bd51ad12` ("ASoC: mediatek: Change the order of MCLK clock
-configuration", PC Liao, 2016-05-26). That commit is an ancestor of
-`HEAD`. The file later moved in `6b1e19d91d0bf3` (2016-06-17). The bug
-has been in this lineage since the 4.8 era.
-
-**Step 3.2.** Record: No `Fixes:` tag. The introducing commit was read
-directly. Its resume hunk added `err_i2s1_m` / `err_i2s2_m` in the wrong
-order and never added a BCK1 unwind label.
-
-**Step 3.3.** Record: Recent history of this file is unrelated (debugfs
-prefix, local `dev` pointer, buffer preallocation, `RUNTIME_PM_OPS`).
-`git log --grep` on this path found no earlier fix for these labels. Not
-a multi-patch dependency. Lore shows a 3-patch series, but patches 2 and
-3 only change probe logging and are not required for this hunk.
-
-**Step 3.4.** Record: Author is bui duc phuc, not the MediaTek ASoC
-maintainer. The same author has a run of mt8195/mt8196 clock error-
-handling fixes already applied in this tree. Mark Brown, the ASoC
-maintainer, committed this patch upstream.
-
-**Step 3.5.** Record: No prerequisite commit. The local blob of
-`mt8173-afe-pcm.c` is `69cadc91c97f`, the same index as the submitted
-patch, so it applies as written. `mt8173_afe_runtime_resume()`, the
-clock enums, and `clk_prepare_enable()` / `clk_disable_unprepare()` are
-all present.
+- **3.1 Blame.** Record: not applicable, nothing is modified. The file
+  has existed since ARL support was added and has had many similar entry
+  additions (`f193fb888d1da`, `242200c297030`, `25b905940832c`).
+- **3.2 Fixes: tag.** Record: none, so there is no target to follow.
+- **3.3 Related commits.** Record: this is patch 2/2. Patch 1/2 ("add
+  rt712 on link 0 config", `d25ac9e30cab5`) is an independent entry. The
+  upstream commit is `51dc835b59cac`, found in linux-next/master.
+- **3.4 Author.** Record: an external contributor, submitted through
+  Bard Liao (Intel) and applied by Mark Brown.
+- **3.5 Dependencies.** Record: every symbol the patch uses exists in
+  this tree:
+  - `spk_l_endpoint`, `spk_r_endpoint`, `sof_sdw_get_tplg_files`
+  - `snd_soc_acpi_intel_sdca_is_device_rt712_vb`
+  - the SDCA VB quirk, which covers part ID 0x713
+  - `sof_sdw` codec info for rt713
+  - SOF "dummy" topology handling, from `99c159279c6df` (already here)
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: Thread is https://lore.kernel.org/linux-
-sound/20260818104344.37824-1-phucduc.bui@gmail.com/ (msgid
-`20260818104344.37824-1-phucduc.bui@gmail.com`). One revision only. No
-NAK and no review discussion. Mark Brown applied the series on 30 Aug
-2026 to `broonie/sound.git for-7.4` (`7635a23cd6e7` for this patch). No
-`Cc: stable` in the thread.
+- **4.1 Thread.** Record: `b4 dig -a` finds a single revision (v1,
+  2026-10-02). Mark Brown's b4-ty reply says it was applied to
+  `broonie/sound for-7.4`. The thread has no objections.
+- **4.2 Reviewers.** Record: the patch went through the Intel SoundWire
+  developer (Bard Liao) and the ASoC maintainer (Mark Brown).
+- **4.3 Bug report.** Record: no separate report; the hardware
+  confirmation is in the commit message. The author has no posts on
+  lore, so the earlier review the message mentions is unverified.
+- **4.4 Series.** Record: 2/2 does not depend on 1/2.
+- **4.5 Stable list.** Record: `lei` finds no prior discussion of this
+  patch on the stable list.
 
-**Step 4.2.** Record: To Mark Brown and Matthias Brugger. Cc Liam
-Girdwood, AngeloGioacchino Del Regno, Jaroslav Kysela, Takashi Iwai,
-`linux-sound`, `linux-arm-kernel`, `linux-mediatek`, `linux-kernel`. The
-ASoC maintainer applied it. No separate `Reviewed-by` from the MediaTek
-maintainer appears in the thread.
+## Phase 5: Code semantics
 
-**Step 4.3.** Record: No bug-report `Link:` or `Reported-by:`. This was
-found by inspection, not by a user report or syzbot.
+- **5.1–5.3 Functions and callees.** Record: no functions change. The
+  table is `alt_machines` for both `arl_desc` and `arl_s_desc`
+  (`sound/soc/sof/intel/pci-mtl.c:64,94`) and is walked in
+  `sound/soc/sof/intel/hda.c:1348-1380`.
+- **5.4 Reachability.** Record: the table is read at boot during SOF
+  probe on ARL. ARL uses `mtl_chip_info` with `SOF_INTEL_ACE_1_0`. The
+  generic SoundWire machine fallback only runs on `ACE_2_0` and later
+  (`hda.c:1400-1401`), so on ARL this table entry is the only way the
+  board gets SoundWire audio.
+- **5.5 Similar patterns.** Record: the same pairing already exists for
+  LNL (`soc-acpi-intel-lnl-match.c:654,803`) and PTL (`ptl-
+  match.c:346,469`).
 
-**Step 4.4.** Record: Patch 2/3 replaces `dev_err()` with
-`dev_err_probe()` on `devm_clk_get()` failure. Patch 3/3 drops redundant
-probe `dev_err()`s. Neither is needed for the resume fix, and neither is
-stable material on its own.
+## Phase 6: Local tree
 
-**Step 4.5.** Record: The patch thread has no stable discussion. A
-stable-list subject search did not turn up this patch.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: Only `mt8173_afe_runtime_resume()` is modified.
-
-**Step 5.2.** Record: Callers in this tree:
-
-- `RUNTIME_PM_OPS` on the `mt8173-afe-pcm` platform driver, so runtime
-  resume of that device.
-- Direct call from `mt8173_afe_pcm_dev_probe()` only when runtime PM is
-  not enabled.
-- `afe->runtime_resume`, invoked from `mtk_afe_resume()` during
-  component system resume. Both the PCM and HDMI components set `.resume
-  = mtk_afe_resume`. `mtk_afe_resume()` calls it only when the device is
-  not runtime-suspended and `afe->suspended` is set, and it ignores the
-  return value. That ignored return is a separate issue and is not what
-  this patch changes.
-
-**Step 5.3.** Record: The function calls `clk_prepare_enable()`,
-`clk_disable_unprepare()`, and `regmap_update_bits()`. The regmap writes
-sit after the last clock enable and are not touched.
-
-**Step 5.4.** Record: Reachable from userspace. Opening a PCM calls
-`__soc_pcm_open()` → `snd_soc_pcm_component_pm_runtime_get()` →
-`pm_runtime_get_sync()` on the component device, which runs this resume
-callback. The bad cleanup runs only if `clk_prepare_enable()` fails for
-I2S1_M or I2S2_M. Those clocks are topckgen muxes (`i2s1_m_ck_sel`,
-`i2s2_m_ck_sel`); BCK1 is `apll2_div0`. Enable failure there is uncommon
-(parent enable or clock-controller runtime PM failure), not the normal
-playback path. Anyone who can open the sound device can reach the resume
-call; hitting the bug still requires that enable to fail.
-
-**Step 5.5.** Record: The same wrong-label pattern is local to this
-function. I2S3 clocks are enabled on the HDMI DAI path via
-`mt8173_afe_dais_enable_clks()`, not in this resume sequence. No second
-copy of this bug in the file.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`, tagged 2026-11-23). The buggy function
-is at `sound/soc/mediatek/mt8173/mt8173-afe-pcm.c` lines 998–1022, still
-using `goto err_i2s1_m` / `goto err_i2s2_m` and still missing a BCK1
-disable on those paths. The bug dates from 2016 and is in this tree. The
-fix was applied upstream to the 7.4 branch and is not in 7.3.6.
-
-**Step 6.2.** Record: Clean apply. The file blob prefix is
-`69cadc91c97f`, matching the patch index. The surrounding resume code
-matches the pre-image line for line.
-
-**Step 6.3.** Record: No other commit in this file fixes these labels.
-`git log --grep='clock error' -- sound/soc/mediatek/mt8173/` is empty.
+- **6.1 Code present?** Record: yes, the tree is v7.3.6 and the file and
+  all prerequisites exist.
+- **6.2 Apply.** Record: `git apply --check` succeeds; hunk 4 lands with
+  a -9 line offset because the absent 1/2 and SN624x entries shift it.
+- **6.3 Already fixed?** Record: no; this entry is not in the tree.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: ASoC platform driver for MediaTek MT8173 audio,
-`CONFIG_SND_SOC_MT8173`, which depends on `ARCH_MEDIATEK`. Criticality
-is peripheral: one SoC’s audio frontend, used on MT8173 boards (the DT
-node is `mediatek,mt8173-afe-pcm`).
-
-**Step 7.2.** Record: The driver is old and lightly touched. The last
-substantive clock change in this function was 2016. Recent commits are
-small mechanical updates. The bug is long-standing, not a regression
-from a recent refactor.
+- **7.1–7.2** Record: ASoC Intel SOF match tables, a peripheral area
+  that is actively developed and regularly gains board entries.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Platform-specific and config-specific. Only MT8173
-systems with this AFE driver built in or loaded.
-
-**Step 8.2.** Record: Trigger is `clk_prepare_enable()` failing for
-`i2s1_m` or `i2s2_m` during runtime resume (PCM open) or during the
-system-resume path that calls `mtk_afe_resume()`. That failure is rare.
-An unprivileged user who can open the PCM can invoke resume; they cannot
-force the clock enable to fail by themselves.
-
-**Step 8.3.** Record: On that failure, the clock core emits `WARN`
-(`already disabled` / `already unprepared`), and BCK1 (and I2S1_M if
-I2S2_M failed) stays prepared and enabled. Runtime PM does not run the
-suspend callback to balance it, so a later successful cycle leaves the
-extra enable in place. That is a persistent audio-clock leak and a
-kernel warning, not an oops, hang, data corruption, or privilege
-escalation. Severity is medium.
-
-**Step 8.4.** Record: Benefit is real but limited to a rare error path
-on one old audio driver: it stops the warning and the stuck clock. Risk
-is very low: four lines, success path unchanged, no new API, patch
-applies cleanly. Benefit outweighs risk.
+- **8.1–8.3 Who is affected and how badly.** Record: owners of this ARL
+  laptop. Built-in speakers, headphone jack and mic do not work; only
+  HDMI audio does. Severity is medium-high for those users, since it is
+  a functional hardware failure rather than a crash.
+- **8.4 Risk.** Record: very low. It is data only, and the strict match
+  conditions keep it off other boards.
+  - One edge case: if the installed sof-firmware is so old that it has
+    no function topologies at all, the "dummy" name gives "Function
+    topology is required, please upgrade sof-firmware". That is the same
+    behaviour as mainline, and the SOF code for it is already in this
+    tree.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: the labels are wrong and have been wrong since 2016;
-the local file still has them; failure produces a clock-core `WARN` plus
-an enable leak that PM will not undo; the fix is tiny and correct; the
-ASoC maintainer applied it; it does not need patches 2/3.
+- **Evidence for:** it fixes non-working internal audio on real hardware
+  and is confirmed on the device; it is an exception-category table
+  entry; the infrastructure is present; it applies cleanly; the
+  maintainer applied it.
+- **Evidence against:** it is not a crash fix; it relies on users having
+  a reasonably current sof-firmware; it was queued for 7.4 rather than
+  the fixes branch.
+- **Stable rules checklist:**
+  1. Obviously correct and tested: PASS (mirrors LNL/PTL, confirmed on
+     hardware).
+  2. Fixes a real bug: PASS (audio missing on a shipping laptop).
+  3. Important: PASS, as a hardware-enablement exception.
+  4. Small and contained: PASS (about 70 lines of data, one file).
+  5. No new features or APIs: PASS (table entry only).
+  6. Applies to this tree: PASS.
+- **Exception category:** hardware match/quirk entry for an existing
+  driver.
 
-Against: no user or syzbot report in the thread; the trigger is an
-uncommon `clk_prepare_enable()` failure; impact is a warning and a stuck
-clock, not a crash or corruption; the driver is MT8173-only.
+## Verification
 
-Unresolved: no separate test report beyond the maintainer applying the
-patch. No evidence in the thread that this failure has been seen on
-hardware.
-
-**Step 9.2.** Stable-rules checklist from `Documentation/process/stable-
-kernel-rules.rst`:
-
-1. Obviously correct and tested? **PASS** on correctness by inspection.
-   **FAIL** on an independent `Tested-by`; Mark Brown applied the v1
-   patch as written.
-2. Fixes a real bug that affects users? **PASS**. The cleanup is wrong
-   whenever those enables fail, and that path is reachable from PCM open
-   and from system resume.
-3. Important issue? **PASS** as an "oh, that's not good" issue: `WARN`
-   plus a clock enable that stays on. Not an oops, hang, or corruption.
-4. Small and contained? **PASS**. One function, four lines.
-5. No new features or APIs? **PASS**.
-6. Applies to this tree? **PASS**. Blob `69cadc91c97f` matches, and the
-   pre-image is present.
-
-**Step 9.3.** Record: Not a device ID, quirk, DT update, build fix, or
-documentation fix. It qualifies as a normal bug fix.
-
-**Step 9.4.** Backport this commit to 7.3.6. Do not pull patches 2/3
-with it; they only change probe log text.
-
-`mt8173_afe_runtime_resume()` enables BCK1 and then the two I2S master
-clocks, but its error labels were written backwards in 2016. If `i2s1_m`
-or `i2s2_m` fails to enable, the driver disables a clock that never
-turned on (`WARN` in `clk_core_disable()` / `clk_core_unprepare()`) and
-leaves BCK1 running. Runtime PM then drops the usage count with
-`pm_runtime_put_noidle()`, so nothing disables that clock later. The
-replacement labels unwind only the clocks that actually enabled. The
-change is confined to that error path, matches the file in this checkout
-exactly, and does not depend on the logging patches that followed it.
-
-Verification:
-- [Phase 1] Parsed the supplied message and the lore copy: subject is a
-  fix; only SOB and Link tags; no Fixes/Reported-by/stable tag.
-- [Phase 2] Read `mt8173_afe_runtime_resume()` at lines 973–1032 and
-  compared it to the diff. Confirmed wrong gotos and the missing BCK1
-  disable.
-- [Phase 2] Read `clk_core_disable()` (`drivers/clk/clk.c` around line
-  1258) and `clk_core_unprepare()` (around line 1116): count of 0 warns
-  and returns.
-- [Phase 2] Read `snd_soc_pcm_component_pm_runtime_get()`: failure uses
-  `pm_runtime_put_noidle()`, so suspend is not invoked.
-- [Phase 3] `git blame -L 960,1060` and `git show 33d919bd51ad12`: bad
-  labels added 2016-05-26. `git merge-base --is-ancestor 33d919bd51ad12
-  HEAD` succeeded.
-- [Phase 3] `git log --oneline -30 --
-  sound/soc/mediatek/mt8173/mt8173-afe-pcm.c` and a path-limited grep:
-  no prior fix for these labels.
-- [Phase 4] Fetched the lore mbox for
-  `20260818104344.37824-1-phucduc.bui@gmail.com`. Single revision; Mark
-  Brown applied 1/3–3/3 to `for-7.4`; patches 2 and 3 are logging only;
-  no NAK and no stable nomination.
-- [Phase 4] Stable-list subject search did not contain this patch. No
-  user bug report was linked.
-- [Phase 5] Callers: `RUNTIME_PM_OPS` and probe in `mt8173-afe-pcm.c`;
-  `mtk_afe_resume()` in `mtk-afe-fe-dai.c`; component `.resume` hooks at
-  lines 677 and 686. PCM open path confirmed in `sound/soc/soc-pcm.c`
-  `__soc_pcm_open()`.
-- [Phase 5] DT and clk driver: `i2s1_m` / `i2s2_m` / `bck1` in
-  `mt8173.dtsi`; mux/div in `clk-mt8173-topckgen.c`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Blob prefix of the file is
-  `69cadc91c97f`, matching the patch. Buggy gotos still present. Fix is
-  not in this tree.
-- [Phase 7] `SND_SOC_MT8173` depends on `ARCH_MEDIATEK`
-  (`sound/soc/mediatek/Kconfig`).
-- [Phase 8] Failure mode verified as clock-core `WARN` plus a leaked
-  enable, not a crash. Trigger is a failed `clk_prepare_enable()` on an
-  uncommon error path.
-- UNVERIFIED: No hardware test report and no user report that this
-  enable has actually failed in the field. That did not decide the
-  verdict; the wrong cleanup is visible in the code and the warning
-  behavior is in `clk.c`.
+- [Phase 1] Read the commit message from `git show 51dc835b59cac`. No
+  Reported-by, Tested-by, Fixes or Cc: stable tags.
+- [Phase 3] `git describe HEAD` gives v7.3.6. Listed the file's history;
+  `3f17f5a1e2b2b` (function topology by default) is in the tree.
+- [Phase 3] Grepped the file: `spk_l_endpoint`, `spk_r_endpoint`,
+  `rt1320_2_single_adr` and the `rt712_vb` `machine_check` all exist.
+- [Phase 3] Located the upstream commit on linux-next/master, together
+  with sibling `d25ac9e30cab5`.
+- [Phase 4] `b4 dig -a`: one revision. Mbox reviewed: cover letter plus
+  Mark Brown's "Applied … for-7.4"; no objections.
+- [Phase 4] `lei` searches for the author's address and on the stable
+  list both returned 0 matches.
+- [Phase 5] `sdca_device.c:65-68`: the RT712_VB quirk accepts part ID
+  0x713. `soc_sdw_utils.c:385` has the rt713 codec info.
+- [Phase 5] `hda.c:1348-1401` (machine select): every listed device must
+  be present, and the generic fallback is limited to `ACE_2_0` and
+  later. `pci-mtl.c` and `mtl.c` show ARL is `ACE_1_0`.
+- [Phase 5] `topology.c:2528-2560` and `fw-file-profile.c:72` handle
+  "dummy" topology names; `99c159279c6df` is an ancestor of HEAD.
+- [Phase 6] `git apply --check` of the upstream diff succeeds (offset -9
+  on hunk 4).
+- UNVERIFIED: the earlier review feedback the commit message refers to,
+  and which sof-firmware version ships the needed function topologies
+  for this exact layout.
 
 **YES**
 
- sound/soc/mediatek/mt8173/mt8173-afe-pcm.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../intel/common/soc-acpi-intel-arl-match.c   | 68 +++++++++++++++++++
+ 1 file changed, 68 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-index 69cadc91c97fe..b4c6ef6f0845a 100644
---- a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-@@ -997,10 +997,10 @@ static int mt8173_afe_runtime_resume(struct device *dev)
- 		goto err_bck0;
- 	ret = clk_prepare_enable(afe_priv->clocks[MT8173_CLK_I2S1_M]);
- 	if (ret)
--		goto err_i2s1_m;
-+		goto err_bck1;
- 	ret = clk_prepare_enable(afe_priv->clocks[MT8173_CLK_I2S2_M]);
- 	if (ret)
--		goto err_i2s2_m;
-+		goto err_i2s1_m;
+diff --git a/sound/soc/intel/common/soc-acpi-intel-arl-match.c b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
+index 5a088005b2219..7cb5100cef7f3 100644
+--- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
++++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
+@@ -70,6 +70,23 @@ static const struct snd_soc_acpi_endpoint jack_amp_g1_dmic_endpoints[] = {
+ 	},
+ };
  
- 	/* enable AFE clk */
- 	regmap_update_bits(afe->regmap, AUDIO_TOP_CON0, AUD_TCON0_PDN_AFE, 0);
-@@ -1018,8 +1018,8 @@ static int mt8173_afe_runtime_resume(struct device *dev)
++static const struct snd_soc_acpi_endpoint jack_dmic_endpoints[] = {
++	/* Jack Endpoint */
++	{
++		.num = 0,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++	/* DMIC Endpoint */
++	{
++		.num = 1,
++		.aggregated = 0,
++		.group_position = 0,
++		.group_id = 0,
++	},
++};
++
+ static const struct snd_soc_acpi_adr_device cs35l56_2_lr_adr[] = {
+ 	{
+ 		.adr = 0x00023001FA355601ull,
+@@ -301,6 +318,35 @@ static const struct snd_soc_acpi_adr_device rt1320_2_single_adr[] = {
+ 	}
+ };
  
- err_i2s1_m:
- 	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_I2S1_M]);
--err_i2s2_m:
--	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_I2S2_M]);
-+err_bck1:
-+	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_BCK1]);
- err_bck0:
- 	clk_disable_unprepare(afe_priv->clocks[MT8173_CLK_BCK0]);
- err_top_aud:
++/*
++ * MSI Raider 16 Max HX B2WI (MS-2651): RT713 (jack/dmic, "VB" SDCA variant)
++ * on link 0, two RT1320 speaker amps sharing link 2 (unique_id 0 = left,
++ * unique_id 1 = right).
++ */
++static const struct snd_soc_acpi_adr_device rt713_vb_0_adr[] = {
++	{
++		.adr = 0x000030025D071301ull,
++		.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
++		.endpoints = jack_dmic_endpoints,
++		.name_prefix = "rt713"
++	}
++};
++
++static const struct snd_soc_acpi_adr_device rt1320_2_lr_adr[] = {
++	{
++		.adr = 0x000230025D132001ull,
++		.num_endpoints = 1,
++		.endpoints = &spk_l_endpoint,
++		.name_prefix = "rt1320-1"
++	},
++	{
++		.adr = 0x000231025D132001ull,
++		.num_endpoints = 1,
++		.endpoints = &spk_r_endpoint,
++		.name_prefix = "rt1320-2"
++	}
++};
++
+ static const struct snd_soc_acpi_link_adr arl_n_mrd_es9356_link1[] = {
+ 	{
+ 		.mask = BIT(1),
+@@ -454,6 +500,20 @@ static const struct snd_soc_acpi_link_adr arl_rt711_l0_rt1316_l3[] = {
+ 	{}
+ };
+ 
++static const struct snd_soc_acpi_link_adr arl_rt713_vb_l0_rt1320_l2[] = {
++	{
++		.mask = BIT(0),
++		.num_adr = ARRAY_SIZE(rt713_vb_0_adr),
++		.adr_d = rt713_vb_0_adr,
++	},
++	{
++		.mask = BIT(2),
++		.num_adr = ARRAY_SIZE(rt1320_2_lr_adr),
++		.adr_d = rt1320_2_lr_adr,
++	},
++	{}
++};
++
+ static const struct snd_soc_acpi_link_adr arl_rt722_l0_rt1320_l2[] = {
+ 	{
+ 		.mask = BIT(0),
+@@ -569,6 +629,14 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_arl_sdw_machines[] = {
+ 		.sof_tplg_filename = "sof-arl-cs42l43-l0-cs35l56-l2.tplg",
+ 		.get_function_tplg_files = sof_sdw_get_tplg_files,
+ 	},
++	{
++		.link_mask = BIT(0) | BIT(2),
++		.links = arl_rt713_vb_l0_rt1320_l2,
++		.drv_name = "sof_sdw",
++		.machine_check = snd_soc_acpi_intel_sdca_is_device_rt712_vb,
++		.sof_tplg_filename = "sof-arl-dummy.tplg",
++		.get_function_tplg_files = sof_sdw_get_tplg_files,
++	},
+ 	{
+ 		.link_mask = BIT(0) | BIT(2),
+ 		.links = arl_rt722_l0_rt1320_l2,
 -- 
 2.53.0
 
