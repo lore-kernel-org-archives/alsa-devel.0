@@ -2,107 +2,103 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E4F6073502
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6C860894D4
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=tqGaMBOI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzL/s+Kq
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Gc3/sqPA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrZDVncs
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 096A4602BA;
-	Mon, 21 Dec 2026 18:17:58 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 096A4602BA
+	by alsa0.perex.cz (Postfix) with ESMTPS id B36D5602CA;
+	Mon, 21 Dec 2026 18:18:12 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B36D5602CA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797873488;
-	bh=WlIKvN4xNbziJ1I2ibCP3V3JFadb91ng2Pnu8iYpEK4=;
+	s=default; t=1797873502;
+	bh=yVjwl06a9Zq+Qk51QFTRK/KmZJNNyCFciZxKiIuXbjY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=tqGaMBOIExHPNdwO2jBKPO1H9rCtw6GCSCk4XtYb5s5IMgoFznIYuwKj/ViztL5QE
-	 CWcKd10Fj+oFZ0D0dvSVCH2ATiI9raN7Ucz+Q+6388uUQ9fMUnjctM4GtJp15FxJ68
-	 wJay07GOokQg4sNXveoO84HyQLsJ+8ZD2Mahfvc4=
+	b=Gc3/sqPADwWUOH7tvhBNyxBvdIa2hfgADpO3yWqBH+lUIPDQ69d9mRn57Lxqz/sb/
+	 3YEKxvOW+HisYEuR5lG4kcZDoESknGPsKj+pVPVUA3YwRH7Kmob6NmF4QYAmta+frP
+	 Sm8hMfSD7VSLamjxDYr84xbZkYUlpzJO4sbx3KA8=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 37813F8067A; Mon, 21 Dec 2026 18:16:55 +0100 (CET)
+	id 5D58CF806EF; Mon, 21 Dec 2026 18:17:06 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id D9ECFF806CA;
-	Mon, 21 Dec 2026 18:16:54 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 14575F806E9;
+	Mon, 21 Dec 2026 18:17:06 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F08DDF8067E; Mon, 21 Dec 2026 18:16:48 +0100 (CET)
+	id F10D5F8064F; Mon, 21 Dec 2026 18:16:59 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873407;
-	b=fV/CbE/2hjgY/xm5nVaRntHw22CzgT0Juyeg1dp1007pPxb9kQhh/nPjSzmaXXWjhRKV
-	 WQHgDW48q2+BlKDEca65BGaAyAXG+ZA5loVUQPdyQ5jroVpeSBOQwblMcfKAlEHrnX/kr
-	 XMfhuyC9G9JQcB7l/RMIkxSNdq6C/T5Kb16JBvcR13B3CPlDdfIaKNojYFAxwxKfGdIQc
-	 ZED/Xa4Gds+V8JoOQipc2yWT4rTuu2AbZ/wVuArYGGOA+MDkuMeNueZuWICymEKrkY3UZ
-	 LXfBmSzAMVNSbDbrTtAFHLZqFTct3hrkGXzI4GCIF0W6aV+/ybPL0Fmwq+OjTqxyy7w==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873416;
+	b=b7mTdvULQUPrvJQ+IJD+mQ/8L9Dbf1/CosQJp7ZslH6KnmHl1xPwEqXQrpiicpLST22V
+	 bMg2qv0ySN1UiRcXbQt7gz4BI9yxzetQogZOUy8EwoHbDz5MwP7vUy29eSk7nwfTc8Qzf
+	 1ONbdIb/IIBVwvSzs5aBVDF2eb3ToJB1qLvg1j5OnfZlYMG9HV6Ycz9Pc96jA2cCkRhzY
+	 DCkR3PjoVrePJrLkpuqgVUlOBmiJUvNEqAJKHngOsRziTX0phHc4VDgXWNZ0IqiLY8BzN
+	 ehQk0X8y7nq7JzMmuR6K9DuIJU0s1bCn6VAypr9YqwIzFmzjq5dwvX2hf1F5g4nli5Q==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873407;
+	c=relaxed/simple; t=1797873416;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=WlIKvN4xNbziJ1I2ibCP3V3JFadb91ng2Pnu8iYpEK4=;
-	b=osfS0NZ8HwjPFAaugrMp7CxOEpwK4kCZbnAs1yKZuv+i2ievqqmvoPpuJ18uJr4iuJQ7
-	 I7YznaMYwd+wmItl/+BVscae0R/uXbinzUKwLpaTcU6vh05SH+KKlYoxpDx+tyzwW5l93
-	 w+JTsje9CzQlkM5r/rqlWLREv6YYBgKLGDmWPqkRJ7u+GAIIGxQnl2eZDQMHIE1dAcrjR
-	 boXmzNboZz7UE0foohou2kfe70qDvCM9JSImulxKw74tzQ2q5pwgmvOq+/57/UBhi76nj
-	 FpIYLCvQw3ld2MAa5UqykAFDI5QNG1reAb0i4AbHeuCT6yh+0rEOscGAXAUM2Szh2gg==
+	bh=yVjwl06a9Zq+Qk51QFTRK/KmZJNNyCFciZxKiIuXbjY=;
+	b=pDbQ3OzIruu/Wko9J9l37wF+Fx5+n6GJXipH4mDyrJSMx3IIpJRIk8fDORzc0k/VlIfT
+	 5G7zW4ALauvB6tCP2mxgRNOBiGcFURHhH0A1IND7SBUPLmlGyWhJl0Hlr9ixrL6z5BeoM
+	 bYELNFLTkYJed/OA+ZQ9J055+BpbTXX/OCBMxYYRcpwzVTHOYL+DE4Ipgah/aSON0kLLU
+	 V54jJMdOUNprRgpwHvdzoqmATm9gmAJn6taKiRLEe3nxzvQHAxfN/6GUy60fWOreziMMe
+	 1Vaq+5K3iVj3SFn4ELoCALoW35ZMn7aHtNIelckrCvvNWH5UO/RmSIZjuGxF02cz4zg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="NzL/s+Kq";
-	arc=none smtp.remote-ip=172.105.4.254
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ header.s=k20260515 header.b=RrZDVncs;
+	arc=none smtp.remote-ip=172.234.252.31
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 33641F8067B
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:16:46 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 33641F8067B
+	by alsa1.perex.cz (Postfix) with ESMTPS id A52FFF806C7
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:16:54 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A52FFF806C7
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=NzL/s+Kq
+ header.s=k20260515 header.b=RrZDVncs
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1B42B62230;
-	Mon, 21 Dec 2026 17:16:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411A91F008B5;
-	Mon, 21 Dec 2026 17:16:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E4FE640DF4;
+	Mon, 21 Dec 2026 17:16:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FAE71F008B4;
+	Mon, 21 Dec 2026 17:16:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873403;
-	bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=;
+	s=k20260515; t=1797873412;
+	bh=MEfduFthg6Cnq3tWIVeJAPj4kK5XJ0v6QB6GO0iLiCY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NzL/s+KqNaEE0e5t/KAlYQFq6u41kTg6YyadBAnFYvj3kAMF/ABTSSzXw9EPcs2rs
-	 p/MtyiSSLZbGQZbYv/wk0cqzQIXNQHaC3g3q5oFjemy7M+9aN8gxPxB2vc5A5Nc3M+
-	 v0SqDXmhdB3zJD/nxgFyWOUxcmLSqww0O6kzih679t2jdLG3FIPPW6wmeT5MxP+WV4
-	 8kMfeaOPRZ0mTpv6jPX52FVTJEQRkVC5uwHogSzCAkytEHrRM3bobdKizfH7CVmjUb
-	 SzPcQbuJcjRKdMmuSthXvSJ0sVYXtfWZ7sFs3nFaFVPxSoMwSjoiv2r+++ba+4nQbI
-	 KFbHaTczjPmFA==
+	b=RrZDVncs2W2O92FsBmzltYUws45Z+OAoA+ftpA1rxeuOi6wNUyzqh1KpGMgxu1oF6
+	 5VgcCnDbKHYHAhjbWozkUdGBDkqJeC+FscUBD72nPuNavSexbEFif0m9hknMfb15TK
+	 PYi1sd/+0ZfoVAtODIYHUkYZnj2s74OXXiajdgr6Uvjc47Nzl0aXXBZD2WL/ZVZn2z
+	 AKSLIBXaksNiaxGD8EOs5aHduS28GBkgC0Q4u2hfZMaXW5D4Odq2kZ71YXZAHsvlzX
+	 xXQMrTxV+uhlS6/ddX+Qkegz4h/O+W5debDk0Dwrp7qlQek5LpLojhwps9tjOn52wQ
+	 36EDAoZtF7Wqw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
+Cc: Baojun Xu <baojun.xu@ti.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
-	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8195: Use
- devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 11:50:26 -0500
-Message-ID: <20261221171316.1184659-111-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: amd: acp: Add support for more
+ projects on ACP7.0
+Date: Mon, 21 Dec 2026 11:50:30 -0500
+Message-ID: <20261221171316.1184659-115-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -113,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: T534BA3XADGFKA77PMHKYMFLXUKYAXQT
-X-Message-ID-Hash: T534BA3XADGFKA77PMHKYMFLXUKYAXQT
+Message-ID-Hash: WLRDXZDAV5D2FGPQYWBYD55ONXKHW3SH
+X-Message-ID-Hash: WLRDXZDAV5D2FGPQYWBYD55ONXKHW3SH
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -126,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/T534BA3XADGFKA77PMHKYMFLXUKYAXQT/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/WLRDXZDAV5D2FGPQYWBYD55ONXKHW3SH/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -134,316 +130,356 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Baojun Xu <baojun.xu@ti.com>
 
-[ Upstream commit 4169b6a5cdd350a6ad47525ec117eb887234b5f5 ]
+[ Upstream commit a08578200344eb4b700d273b3b316f44bb8fcde1 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+Add ACPI match table entries to support additional projects using the
+TAS2783 codec on the ACP7.0 platform.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Baojun Xu <baojun.xu@ti.com>
+Link: https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `4169b6a5cdd3` to the checked-out Linux v7.3.6 tree.**
-On MT8195 Cherry boards, unbinding the audio front end, or failing probe
-after its DMA pool has been assigned, leaves `dev->dma_mem` set. The
-next probe of the same device returns `-EBUSY` before the driver can
-register the audio component. The one-line fix applies cleanly, and its
-managed helper is already present in v7.3.6. [MT8195
-probe](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
-pcm.c:3066) · [Cherry board configuration](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:282) · [DMA
-assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
+Backport `a08578200344` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). It adds five HP board IDs to an existing audio-driver
+quirk. The tree already has the SoundWire machine tables and TAS2783
+codec driver, the patch applies cleanly, and the patched source
+compiles. Before-and-after tests confirmed the intended driver-selection
+change for all five IDs. End-to-end playback on those five models
+remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ASoC: mediatek: mt8195`. The action verb is
-  *Use*. The claimed intent is to release the device’s reserved-memory
-  assignment on removal by using managed initialization.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of the
-  review is addressed in phase 4. [Commit’s Link trailer](https://patch.
-  msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com)
-- **1.3 Record:** The author identifies a missing release on removal.
-  The message gives no affected version, user report, stack trace, or
-  observed symptom. The failed-reprobe consequence comes from the local
-  code.
-- **1.4 Record:** This is a resource-lifetime fix under a helper-
-  conversion subject. The original probe acquires an assignment that
-  neither its error exits nor its remove callback release.
+- **1.1 Record:** Subsystem `ASoC: amd: acp`. Action `Add`. The claimed
+  intent is to support additional ACP7.0 systems using TAS2783 speaker
+  amplifiers.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Baojun Xu
+  <baojun.xu@ti.com>`, `Link:
+  https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com`, and
+  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
+  reporter, tester, reviewer, fixes, or stable trailers. [Original submi
+  ssion](https://patch.msgid.link/20261103131755.1558-1-
+  baojun.xu@ti.com)
+- **1.3 Record:** The body identifies the codec and platform. It gives
+  no kernel version, board-specific BIOS flag, playback symptom,
+  reproduction procedure, or test result. Its description of “ACPI match
+  table entries” is imprecise. The diff adds DMI entries that override
+  an ACPI-derived decision.
+- **1.4 Record:** This is a hardware workaround under an enablement
+  subject. A matching board bypasses a firmware flag that can prevent
+  the SoundWire-capable PCI driver from probing.
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `sound/soc/mediatek/mt8195/mt8195-afe-
-  pcm.c`, changes by `+1/−1`. The only modified function is
-  `mt8195_afe_pcm_dev_probe()`.
-- **2.2 Record:** The single hunk changes
-  `of_reserved_mem_device_init(dev)` to
-  `devm_of_reserved_mem_device_init(dev)`. Both use `memory-region`
-  index zero. The managed helper allocates a cleanup record, performs
-  the assignment, and registers the record on success. The probe keeps
-  its existing error check. [Managed helper](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** Successful attachment to an active region allocates an
-  `rmem_assigned_device` and puts it on the OF assignment list. Release
-  removes the entry, invokes the backend’s release callback, and frees
-  the entry. For the coherent pool used on Cherry, the callback clears
-  `dev->dma_mem`. The physical carveout remains reserved for reuse. [OF
-  assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
-  [OF release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778) ·
-  [Coherent-pool release](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:358)
-- **2.4 Record:** The cleanup covers both unbind and later probe
-  failure. Devres releases resources in reverse registration order, so
-  the pool stays attached while subsequently registered audio resources
-  unwind. The additional allocation can return `-ENOMEM` before
-  assignment. With `CONFIG_OF_RESERVED_MEM` disabled, the stub’s error
-  changes from `-ENOSYS` to `-EOPNOTSUPP`. Both errors terminate probe.
-  [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540) · [Configuration
-  stubs](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:58)
+- **2.1 Record:** One file, one hunk, **35 additions and zero
+  deletions**. Only `acp70_acpi_flag_override_table[]` changes. No
+  function body changes. [Local override table](/home/sasha/linux-
+  cve/sound/soc/amd/acp-config.c:26)
+- **2.2 Record:** On ACP revision `0x70` or later, the five boards
+  previously fell through to `snd_amd_acp_acpi_find_config()`. After the
+  patch, HP board vendor plus one of the following board names returns
+  configuration flag `0` before the ACPI lookup. This is a probe-time
+  decision. [Local selector](/home/sasha/linux-cve/sound/soc/amd/acp-
+  config.c:263)
+
+  | HP project | DMI board name |
+  |---|---|
+  | Cashmere-A | `8EF5` |
+  | Sundae | `8F6D` |
+  | SundaeWhip UMA | `8FA4` |
+  | SundaeWhip DSC | `8FA5` |
+  | Kata-A | `9056` |
+
+- **2.3 Record:** The mechanism is driver selection. The ACPI helper
+  reads `acp-audio-config-flag` and defaults to
+  `FLAG_AMD_LEGACY_ONLY_DMIC` when the property cannot be read.
+  `snd_acp63_probe()` returns `-ENODEV` for a nonzero flag. Returning
+  zero lets that driver proceed to its hardware checks and SoundWire
+  discovery. [ACPI lookup](/home/sasha/linux-cve/sound/soc/amd/acp-
+  config.c:263) · [PCI probe](/home/sasha/linux-
+  cve/sound/soc/amd/ps/pci-ps.c:574)
+- **2.4 Record:** The entries follow the adjacent HP quirks and
+  introduce no callback, allocation, locking, or API. Regression risk is
+  low. Both vendor and board name must match, but `DMI_MATCH` uses
+  substring comparison, so the strings do not guarantee exact model
+  identity. [DMI matcher](/home/sasha/linux-
+  cve/drivers/firmware/dmi_scan.c:847)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies Trevor Wu’s `4d408ea0282c`, *ASoC:
-  mediatek: mt8195: support reserved memory assignment*. Its diff added
-  initialization without teardown. Ancestry checks place it after v5.16,
-  in v5.17-rc1 and v5.17, and in the checked-out HEAD.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  blame-identified commit and the subsequent history of this file.
-  `863da1c17616` changed probe error reporting. Later remove-path fixes
-  addressed clock or runtime-PM cleanup.
-- **3.3 Record:** Recent local changes include IRQ lookup error
-  propagation (`ab550348af9d`) and runtime-resume error handling
-  (`7f031d2077ff`). Neither supplies the missing release. The candidate
-  was posted in a series and works independently of the sibling driver
-  conversions.
-- **3.4 Record:** Mukesh Ojha authored the corresponding MT8186 and
-  MT8188 conversions, among others. The path-limited author search
-  establishes that contribution. `MAINTAINERS` identifies Liam Girdwood
-  and Mark Brown for ASoC. [ASoC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** The prerequisite is `b71ace1a003e`, which introduced
-  the managed OF helper. It is an ancestor of HEAD. The local header
-  declares it, the core exports it, and the patched driver object
-  references that symbol.
+- **3.1 Record:** Blame attributes the ACPI flag path to `8527ecc6cf25`,
+  first released in v6.8, and the DMI override to `d0426510a9e1`, first
+  released in v7.0. Both are ancestors of local `HEAD`. The evidence
+  identifies when the mechanism appeared. It does not date the first
+  affected HP firmware.
+- **3.2 Record:** No `Fixes:` target exists to follow. The identifiable
+  omission in this checkout is the five board matches.
+- **3.3 Record:** The same table already covers HP boards `8EA1` and
+  `8EA2` through `8393e0bf593b` and `4d6642d64cd0`. The latter records a
+  controlled hardware comparison on `8EA2`: without the override there
+  was no internal speaker PCM, and with it the TAS2783 amplifiers
+  enumerated and the playback PCM appeared. This verifies the mechanism
+  on a related HP model. [HP hardware test](https://patch.msgid.link/202
+  60825224640.13662-1-hskmahde@gmail.com)
+- **3.4 Record:** Baojun Xu is a listed TI audio maintainer and authored
+  `dedf4ccbcbd2`, which added ACP7.x SoundWire machine data for TAS2783.
+  Vijendar Mukunda is the listed AMD ASoC maintainer. [TI
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:26997) · [AMD
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1047)
+- **3.5 Record:** The override, Baojun’s machine data, and
+  `28114992dd2f`, which added another TAS2783 machine configuration and
+  codec selection, are all in local `HEAD`. The entire ACP70 SoundWire
+  machine-table file is byte-identical here and in the candidate’s
+  upstream parent. I found no missing kernel prerequisite for this
+  patch. [Local machine table](/home/sasha/linux-
+  cve/sound/soc/amd/acp/amd-acp70-acpi-match.c:795)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list and hardware evidence
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. It found v1
-  patch **37/42** and v2 patch **9/12**. The v2 cover letter records a
-  rebase and carried review credit. Mark Brown’s v1 feedback concerned
-  splitting the cross-subsystem submission. The saved 16-message v2
-  thread contains no objection or stable nomination specific to patch 9.
-  V2 was the latest matching revision found. [V1 patch](https://patch.ms
-  gid.link/20260705194019.2565498-5-mukesh.ojha@oss.qualcomm.com) · [V2
-  patch](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-September/112572.html) · [V2 cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, MediaTek
-  maintainers Matthias Brugger and AngeloGioacchino Del Regno, and the
-  sound and MediaTek lists were included. Brown committed the patch. **I
-  did not count Dudau’s trailer as independent MT8195 review evidence.**
-  His archived review explicitly covers the HDLCD, Komeda, and Mali-DP
-  display drivers. [Dudau’s
-  review](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109417.html)
-- **4.3 Record:** The commit links to the patch submission. I found no
-  MT8195 hardware failure report, affected-user count, or hardware test
-  result. Two targeted lore bug-report queries returned HTTP 404.
-- **4.4 Record:** V2 contains 12 conversions. The MT8195 AFE patch uses
-  the existing core helper and changes one driver. The separately posted
-  MT8195 SOF patch is for a different driver. [Series cover
-  letter](https://lore.kernel.org/linux-
-  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
-- **4.5 Record:** I found no stable-specific nomination, objection, or
-  rationale for this fix. Direct archive access was incomplete. A
-  broader stable-inbox query returned 379 messages, with no matching
-  MT8195 audio fix in the filtered results. This search result carries
-  no weight in the verdict.
+- **4.1 Record:** `b4 dig` matched v2 by patch ID and found two
+  revisions. V1 proposed 296 additions and one deletion across two
+  files. Automated review questioned link IDs, ASUS matching, and
+  machine-table ordering. Andy Shevchenko flagged a stray blank-line
+  removal. V2 dropped all topology edits and ASUS entries. Its automated
+  review flagged the inaccurate commit description. Mark Brown applied
+  v2 upstream. I found no v2 NAK or reviewer request for stable in the
+  retrieved thread. [V1 discussion](https://lore.kernel.org/all/20261103
+  034415.1495-1-baojun.xu@ti.com/T/) · [V2 discussion](https://lore.kern
+  el.org/all/20261103131755.1558-1-baojun.xu@ti.com/T/)
+- **4.2 Record:** `b4 dig -w` showed Mark Brown, Takashi Iwai, Andy
+  Shevchenko, AMD, HP and TI recipients, and the `linux-sound`, `alsa-
+  devel`, and `linux-kernel` lists. Brown’s reply confirms maintainer
+  acceptance. The retrieved thread contains no independent hardware-test
+  acknowledgment. [Maintainer reply](https://lore.kernel.org/all/1793727
+  13592.2270148.14622565162095930987.b4-ty@b4/)
+- **4.3 Record:** The commit link leads to the patch submission.
+  Searches found no independent failure report for these five boards.
+  The `linux-firmware` manifest does corroborate TAS2783 firmware under
+  four IDs, with link 0 and amplifier IDs `9`, `A`, `C`, and `D`
+  matching the local topology. I found no `9056` entry. The driver
+  constructs firmware names from the **PCI subsystem device ID**, so the
+  missing DMI-numbered filename alone does not establish a Kata-A
+  firmware failure. [Firmware manifest
+  examined](https://gitlab.com/kernel-firmware/linux-
+  firmware/-/blob/3c804b10fbda6f0f103cc9007cd7c6a6e5be4c0e/WHENCE) ·
+  [Firmware-name construction](/home/sasha/linux-
+  cve/sound/soc/codecs/tas2783-sdw.c:1190)
+- **4.4 Record:** The maintainer identified v2 as `[1/1]`. The revision
+  and author searches found no later submission or companion kernel
+  patch for these five entries. [V2 thread](https://lore.kernel.org/all/
+  20261103131755.1558-1-baojun.xu@ti.com/T/)
+- **4.5 Record:** Stable-list searches by exact subject and by board IDs
+  plus TAS2783/ACP7.0 returned no candidate-specific discussion. A
+  broader search found the related HP OmniBook quirk. I found no stated
+  stable objection.
 
-### Phase 5 — Call paths and reachability
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The sole modified function is
-  `mt8195_afe_pcm_dev_probe()`. The corresponding local remove callback
-  conditionally suspends the AFE and returns. [Remove
-  callback](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
-  pcm.c:3225)
-- **5.2 Record:** The driver registers the function as its platform
-  `.probe` callback for `mediatek,mt8195-audio`. The driver core reaches
-  it through `really_probe()` → `call_driver_probe()` →
-  `platform_probe()`. This is a binding operation, outside the PCM
-  streaming and IRQ paths. [Driver registration](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3242) · [Platform
-  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-- **5.3 Record:** DMA-mask setup, allocations, clock acquisition, IRQ
-  setup, and component registration follow reserved-memory assignment.
-  Errors at these stages can unwind probe. Both failed probe and unbind
-  reach `device_unbind_cleanup()`, which runs `devres_release_all()`.
-  [Probe body](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3066) · [Core
-  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.4 Record:** On Cherry, the enabled AFE references `afe_mem`, a
-  non-reusable `shared-dma-pool` with `no-map`. Its coherent backend
-  rejects a second assignment to the same device while `dev->dma_mem` is
-  set. Administrative sysfs unbind and bind can reach that path. [Pool
-  description](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:182) · [DMA
-  backend](/home/sasha/linux-cve/kernel/dma/coherent.c:338) · [Sysfs
-  handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
-- **5.5 Record:** The local MT8192 driver pairs its unmanaged
-  initialization with `devm_add_action_or_reset()` and a reserved-memory
-  release callback. This provides an in-tree example of the same
-  lifetime requirement. [MT8192 probe](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
+- **5.1 Record:** No functions are added or modified.
+  `snd_amd_acp_find_config()` is the sole reader of the changed table.
+- **5.2 Record:** The selector has 12 direct callers, all PCI probe
+  functions. Six are in AMD’s ACP, ACP7x, PS, Renoir, Vangogh, and YC
+  drivers. Six are in the SOF drivers for ACP63, ACP70, ACP7x, Renoir,
+  Rembrandt, and Vangogh. For this case, the PS probe accepts zero, the
+  generic ACP probe requires a legacy flag, and the ACP70 SOF probe
+  requires a SOF flag. [PS probe](/home/sasha/linux-
+  cve/sound/soc/amd/ps/pci-ps.c:585) · [Generic ACP
+  probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:113) · [ACP70
+  SOF probe](/home/sasha/linux-cve/sound/soc/sof/amd/pci-acp70.c:86)
+- **5.3 Record:** `dmi_check_system()` evaluates the table. On a miss,
+  `snd_amd_acp_acpi_find_config()` calls `acpi_dev_get_property()`.
+  After a successful probe, `acp63_sdw_machine_select()` checks
+  discovered peripherals against the existing machine descriptions.
+  [Machine selection](/home/sasha/linux-cve/sound/soc/amd/ps/pci-
+  ps.c:309)
+- **5.4 Record:** PCI probe → configuration check → SoundWire discovery
+  → machine selection and registration → ALSA card registration.
+  Hardware enumeration triggers the changed code. Users encounter the
+  result through the available audio devices. [Discovery and
+  registration](/home/sasha/linux-cve/sound/soc/amd/ps/pci-ps.c:647) ·
+  [ALSA card registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
+  sdw-legacy-mach.c:573)
+- **5.5 Record:** The neighboring `8EA1` and `8EA2` entries use the same
+  HP vendor/board-name pairing and the same zero-return path. [Existing
+  HP entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:87)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The unmanaged call is present at line 3066, and the
-  driver file matches HEAD.
-- **6.2 Record:** `git apply --check --verbose` succeeded with a 50-line
-  offset and no edits. In a temporary export of HEAD, I applied the
-  exact upstream diff and cross-built the ARM64 AFE composite object,
-  the OF reserved-memory object, and the coherent DMA object.
-- **6.3 Record:** Driver inspection, platform cleanup inspection, and
-  path-limited history found no equivalent release in this tree. The
-  prerequisite helper is present, but the local MT8195 driver still
-  calls the unmanaged initializer.
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  consistent with the Makefile. All five IDs are absent from the local
+  AMD ASoC code. The selector, SoundWire probe, machine table, and
+  TAS2783 driver are present.
+- **6.2 Record:** `git apply --check --verbose` accepted the upstream
+  diff without adjustment. I applied it to a temporary copy of the local
+  source and compiled `acp-config.o` successfully against the checkout’s
+  prepared x86-64 kernel headers.
+- **6.3 Record:** File history, board-name searches, and the before-
+  patch selector test found no equivalent override. The candidate itself
+  is not an ancestor of `HEAD`.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. This is the
-  MediaTek MT8195 ASoC audio front end, selected by
-  `CONFIG_SND_SOC_MT8195`. [Driver Kconfig](/home/sasha/linux-
-  cve/sound/soc/mediatek/Kconfig:316)
-- **7.2 Record:** The last 20 local commits under `sound/soc/mediatek`
-  show active maintenance, including MT8195 clock, IRQ, startup, and
-  probe-error fixes. Blame separately establishes the age of this
-  particular omission.
+- **7.1 Record:** **PERIPHERAL** in scope. The change affects AMD ASoC
+  platform-audio selection on matching machines. The local legacy
+  SoundWire machine configuration selects the TAS2783 driver when its
+  SDCA and EFI conditions are satisfied. [Machine
+  Kconfig](/home/sasha/linux-cve/sound/soc/amd/acp/Kconfig:168)
+- **7.2 Record:** The subsystem is active. The latest 20 local AMD ASoC
+  changes include SoundWire fixes, board quirks, and TAS2783 Kconfig
+  dependency corrections `68ad2892b7f0` and `febeaa22ec3d`.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is platform- and configuration-specific. The
-  in-tree Acer Tomato and HP Dojo descriptions include the affected
-  Cherry configuration.
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind or a later probe failure, then another probe of the same
-  device. The sysfs bind controls are mode `0200`. I verified an
-  administrative path. Field frequency and an unprivileged trigger
+- **8.1 Record:** The affected population is users of matching HP boards
+  with the relevant ACP and SoundWire audio configuration.
+- **8.2 Record:** The decision runs at PCI probe. A nonzero firmware
+  flag, or an unreadable property that defaults to the legacy DMIC-only
+  flag, makes the override consequential. A firmware flag already equal
+  to zero yields the same selection result. Ordinary playback does not
+  invoke the selector.
+- **8.3 Record:** **MEDIUM severity** for hardware functionality. The
+  verified failure mechanism can leave the internal speakers without a
+  playback PCM. The related `8EA2` hardware test demonstrated that
+  outcome. The exact pre-patch symptoms on the five candidate boards
   remain unverified.
-- **8.3 Record:** **HIGH functional impact on an affected device:** the
-  second assignment returns `-EBUSY`, the AFE probe exits, and audio
-  component registration cannot complete. The OF assignment entry also
-  remains allocated. I found no evidence of a kernel crash, data
-  corruption, or security impact.
-- **8.4 Record:** The benefit is restoring audio-driver recovery after a
-  failed probe or rebind. Regression risk is low. The patch changes one
-  initialization call, uses an existing helper, and leaves the streaming
-  path untouched. The additional allocation and disabled-config errno
-  difference are the identified costs.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** Restoring eligibility for SoundWire probing can restore a
+  missing audio function. The main residual risks are an unintended DMI
+  substring match and a board whose actual firmware or topology differs
+  from the author’s description.
 
-### Phase 9 — Decision
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The evidence for backporting is the verified stale
-  assignment, the resulting `-EBUSY` on a board configuration present in
-  this tree, the available prerequisite, clean application, and
-  successful targeted tests. The limits are lack of an on-board run,
-  unknown field incidence, and unverified driver-specific independent
-  review.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7).
+- **9.1 Record:** Evidence for inclusion is the narrow hardware quirk,
+  existing local dependencies, clean application, successful
+  compilation, before-and-after selector tests, and measured precedent
+  on related HP hardware. Evidence limiting confidence is the absence of
+  per-board BIOS readings and playback tests, especially for `9056`.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local rules explicitly admit hardware quirks and device ID additions.
+  [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Release ordering checked,
-patched ARM64 objects built, isolated assignment and managed-release
-test passed. Hardware testing remains unverified. |
-| Fixes a real bug affecting users | PASS | A stale pool attachment
-prevents the AFE from rebinding on the identified board configuration. |
-| Important issue | PASS | The affected device loses audio-driver
-availability on reprobe. |
-| Small and contained | PASS | One function, one file, `+1/−1`. |
-| No new feature or API | PASS | Calls a helper already declared and
-exported by v7.3.6. |
-| Applies to this tree | PASS | Exact diff applied and compiled without
-adjustment. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Compiled the patched source
+  and tested the selector on all five IDs with simulated inputs.
+  Hardware playback coverage remains unverified. |
+  | Fixes a real user problem or adds a device ID | PASS | Adds five
+  named board IDs to an existing driver-selection workaround. |
+  | Important issue | PASS | A blocked SoundWire probe can remove
+  internal speaker playback. Hardware quirks expressly qualify. |
+  | Small and contained | PASS | One static table, 35 added lines, one
+  file. |
+  | No new feature or API | PASS | Reuses the existing driver, topology,
+  and override behavior. |
+  | Applies to this tree | PASS | Exact upstream diff passed the
+  applicability check and the patched file compiled. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver resource-cleanup and recovery fix.
-- **9.4 Record:** Backport the upstream change as written to v7.3.6.
+- **9.3 Record:** The applicable exception is a **board-specific
+  hardware quirk in an existing driver**.
+- **9.4 Record:** The five entries are suitable for v7.3.6 as submitted.
+  The recommendation rests on the verified driver-selection change and
+  local hardware support. Successful playback on every listed board
+  remains an open hardware-validation question.
 
 ### Verification
 
-| Phase | Verification actions and results |
+| Phase | Actions and results |
 |---|---|
-| 1 | Located the exact commit by a file-limited subject search. `git
-show` confirmed the author, committer, body, four trailers, and blob
-IDs. |
-| 2 | Read the full patch, local probe and remove functions, both header
-configurations, OF bookkeeping, and devres implementation. Confirmed the
-one-line scope, allocation failure behavior, and cleanup order. |
-| 3 | Ran line-limited blame, inspected the introducing and helper
-commits, checked release and HEAD ancestry, and searched path-limited
-file, author, and helper history. Confirmed introduction in v5.17 and
-helper availability in HEAD. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
-saved thread, cover letters, and review replies. Direct web and mailbox
-requests encountered 403/503 responses. `b4` recovered the submission
-and thread. The narrow stable query returned 404, and the broader
-archive search yielded no relevant discussion. |
-| 5 | Traced platform dispatch, driver-core unwind, sysfs permissions,
-OF attachment and release, coherent and CMA backend selection, Cherry
-board references, and sibling-driver cleanup. Confirmed the `-EBUSY`
-return and its propagation before audio registration. |
-| 6 | Checked the release tag, Makefile, worktree-to-HEAD match, patch
-application, ARM64 configuration, object architecture, and helper
-reference/definition with `nm`. The first scratch build lacked an
-internal scheduler include dependency. After exporting the missing HEAD
-headers, all targeted objects built successfully. The checkout’s driver
-file remained unchanged. |
-| 7 | Read the driver Kconfig and Makefile, ASoC and MediaTek
-`MAINTAINERS` entries, and the last 20 path-limited subsystem commits. |
-| 8 | Ran an isolated AArch64 userspace test under QEMU using the tree’s
-coherent assignment/release functions and managed-wrapper code, with
-mocked OF lookup and devres plumbing. It confirmed `-EBUSY` on duplicate
-assignment and successful reuse across two managed release cycles. An
-actual MT8195 bind/unbind run and real-world incidence remain
-**unverified**. |
-| 9 | Compared the verified failure, prerequisite, patch scope, build,
-and test results with the local stable rules. The decision rests on the
-local code and verified recovery behavior. |
+| 1 | Resolved the subject on `origin/master`. `git show` confirmed SHA,
+author, committer, message, and all three trailers. |
+| 2 | Compared the supplied blob IDs and upstream diff. Both showed the
+same five entries and `+35/−0`. Read the local selector, DMI macros, and
+matcher to verify revision gating, substring semantics, and fallback
+behavior. |
+| 3 | Ran line-limited `git blame`, path-limited file and author
+histories, a selector-name history search, and `git merge-base --is-
+ancestor` checks. Read the original selector, override, TAS2783 support,
+and adjacent HP commits. Compared the machine-table blob IDs and checked
+maintainer roles. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both revision
+mailboxes. Direct web access failed, and `b4` rejected combining `-w`
+with `-m`. Separate calls recovered the recipients and full thread.
+Repeated the archive searches through `lei` by subject, author, board
+ID, and codec. Checked the TI firmware submissions and the pinned
+firmware manifest. |
+| 5 | Semcode was unavailable. `git grep` identified the sole table
+reader and 12 probe callers. Read the relevant probe guards, SoundWire
+discovery, peripheral matching, platform-device registration, and ALSA
+card registration. |
+| 6 | Checked the version tag, Makefile, target ancestry, local board
+IDs, scoped history, and patch applicability. Built the patched
+translation unit in a temporary directory. The tracked target file
+remained unchanged. |
+| 7 | Read AMD and TI maintainer entries, AMD and codec
+Kconfig/Makefiles, and the latest 20 local AMD ASoC commits. |
+| 8 | Compiled and ran the local DMI matcher and ACP selector with
+simulated PCI, DMI, and ACPI inputs. **32 cases passed before and 32
+after**. They covered all five IDs, nonzero and zero flags, an absent
+property, mismatched vendors, an older revision, an existing quirk, and
+an unrelated HP board. Compared the result with the published `8EA2`
+hardware test. |
+| 9 | Read the checkout’s stable rules and confirmed upstream ancestry.
+**Unverified:** actual BIOS flag, installed firmware, runtime topology,
+playback result, and affected-user count for each of the five boards. |
 
 **YES**
 
- sound/soc/mediatek/mt8195/mt8195-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/amd/acp-config.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
-index 8e38c50a8bd44..5bbac0e6ccf87 100644
---- a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
-@@ -3063,7 +3063,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
- 	struct reset_control *rstc;
- 	int i, irq_id, ret;
- 
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "failed to assign memory region\n");
- 
+diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
+index f190d3cdc81e3..b89e3e6172f2c 100644
+--- a/sound/soc/amd/acp-config.c
++++ b/sound/soc/amd/acp-config.c
+@@ -98,6 +98,41 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "8EA2"),
+ 		},
+ 	},
++	{
++		/* HP Cashmere-A */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8EF5"),
++		},
++	},
++	{
++		/* HP Sundae */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8F6D"),
++		},
++	},
++	{
++		/* HP SundaeWhip UMA */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8FA4"),
++		},
++	},
++	{
++		/* HP SundaeWhip DSC */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8FA5"),
++		},
++	},
++	{
++		/* HP Kata-A */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "9056"),
++		},
++	},
+ 	{
+ 		/* Dell 14S DS14265 */
+ 		.matches = {
 -- 
 2.53.0
 
