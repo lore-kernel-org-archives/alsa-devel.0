@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B54613F708
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDD66081BB9
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Sd9C4P7V;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=excRpf2e
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=FqdK2hle;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 914AB603EC;
-	Mon, 21 Dec 2026 18:38:09 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 914AB603EC
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2E9C4602DD;
+	Mon, 21 Dec 2026 18:38:28 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2E9C4602DD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874699;
-	bh=IGjUrrnCod/QmDTWAj1t2gH1toam/rSd9gbk3ge9Myc=;
+	s=default; t=1797874718;
+	bh=bjzaQMGrNfW1g0lMJY/cR+hcZYTvZ9YlM2M1m4DLyOc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=Sd9C4P7VIiJaWl93XQkP9apec4GIDUoecnpoP/f4kzHngCShVI6h79Ad7Ggk7DgIx
-	 8icIZ4dWQOdE7NFT60mQPnIUU9E8pSInX0e6sU4QfPe4OwAUHpOCYyJrcJ6OuDcwZh
-	 EoO7gsNvaqkFCf2Lab1Wt6yGtUCONndiaFLAa2SY=
+	b=FqdK2hledmZcro+cAjNHGdXQjlqEgZ5JttN3xMKI+vtEbFUyoOdPFUAmHBnOqUyLL
+	 DZUolQCSstKKsKFvB6JDI32kxZ/V9nTMIH5tDg+MHXREXmcTHOhensb75EtB5n3nsL
+	 uTk1KHfgDbbHeRBoQhhepOpPKEONWgV1GHra8XPE=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 8C219F896D6; Mon, 21 Dec 2026 18:31:12 +0100 (CET)
+	id 68F1DF8970A; Mon, 21 Dec 2026 18:31:35 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 68B37F896CE;
-	Mon, 21 Dec 2026 18:31:12 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 1D047F8970A;
+	Mon, 21 Dec 2026 18:31:35 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B373DF896B4; Mon, 21 Dec 2026 18:31:07 +0100 (CET)
+	id C0B42F80709; Mon, 21 Dec 2026 18:31:29 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,72 +38,71 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874263;
-	b=HQZZon93sjsUtxcSjk9CZFJhUlNIi9yty/HWdlIMv8/X31Wod0ngDRMvGNCBCfzKD5s5
-	 9NKl+9VE4+Uffbi34VIEyG0auxF43awh6eoWO4bRxcY1YbE4/LLkVjBakYeVfsQFEmPxP
-	 2QS6TaqlBR89wyKrj4KpqQgQlMnPLq8XQFIpnh7CpUwXlee5Byl2Obioh+81vpNwWdH/G
-	 SgcpztOX3VbzrCxAj4GvN74ypC6b2gSs9J+ODOFcocJNDdGlgWcsnMfpdnwJUHDT7x5+M
-	 0QJLNhEbj93t1+hE5v/DhRSQ5yBd61NAOY4aof3CPWPq5uPrby4+yhZO1e6mEOKuTRA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874284;
+	b=Q2KW9MG9GDjOgE7RaBhPq0b0isY14duVQzm5xB/V2CEhRjAceUiFUpzGxKgHPo/7Vc1U
+	 3Yf+Mozz9kW4xp1IrcLjYeaGyixSQ4vRv70ZpbNC4XrX+lF6h4nk3YyvaYbQn8GkVE86z
+	 Dm6ClmN30MvmhgmgdZWalOCwVF/1yfYSvP9vXW8pM0G7tYPmyOhmEfcOsPPnwcLWmQutk
+	 E/A6DzJc0Lun3eT8wYXh+yNqywAMKq3ZMfXWA6u41Mz92/7lYNzgvltO6J+H7V30zuF7A
+	 n5Rw+ydcAYT4UQNIA3bGz7iMUvuDmIyhxXqeKx9lWLIph04mm/nB7GvPWyMndjUL1uQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874263;
+	c=relaxed/simple; t=1797874284;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=IGjUrrnCod/QmDTWAj1t2gH1toam/rSd9gbk3ge9Myc=;
-	b=UeMamSrR4DTS4Z898TRHNzyO0jsRDXpA/LFfyK9Up3ASbR537CT6LXhz0r/FvvLHPEhn
-	 owtNQBDpCQh2NMl0GuuRJvKWiMJRzG/sy5m6dFMsB03FdPg7ALyEk2tjKiXPUJr0kNLpl
-	 RQwU5xf1vSzi2Inb0jvKD7PNqbfGh9JvGz0rp19bmzNTv72BNYDMnozQXXRW1F1hlE8Sk
-	 e1WM2eRIgR5pFSwD5S2VW3qeXt95BT6DSfjdAN1NaZIsgK45TzKZv8WnDJ5M/c5/e0I2P
-	 8mPKjSxhEVyAkRFQsblWDkzC58aFxfEbyc9oGfNnajwoV2ylCRPWHzPOfXnJfevmELQ==
+	bh=bjzaQMGrNfW1g0lMJY/cR+hcZYTvZ9YlM2M1m4DLyOc=;
+	b=pEqQuQp5SKe5/yHQYU657HM/1yrzpZOEPn31Tv5XvFH58IPCUb3MHc4EPdeNtkDsTHdg
+	 mic+byO3MX8dj2GAFnI7nHSsW0FRT7XV4kHtwn6b0RnQAr5FWSumaTJxlkBHcR82VCG7j
+	 Ek4ncmOg9Fjl28y7Lk+kqkiglW8B3/ivAqEg2ftThqNzf8JvF9gpuh9mZqBvzGvXShY0m
+	 urtmkg1CmvfP2OAMWHD9vjhMCgBRgoBj9R/I9rlKfNoqyoP0BLuTY+HccPrBn/mu6CSck
+	 E0E/Nhbivf4ZDUulDRC1OBNM9cnYO4lDZWZwCiXW8+4VmrIu7aDQIvlVLVCYQKkGWSg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=excRpf2e;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=OuoACjTU;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 66998F8080C
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 66998F8080C
+	by alsa1.perex.cz (Postfix) with ESMTPS id 571CAF896DB
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:31:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 571CAF896DB
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=excRpf2e
+ header.s=k20260515 header.b=OuoACjTU
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3C32F40BA9;
-	Mon, 21 Dec 2026 17:31:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E7D1F000DA;
-	Mon, 21 Dec 2026 17:30:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2D1DD61CCF;
+	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678A21F000E4;
+	Mon, 21 Dec 2026 17:31:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874261;
-	bh=oUsSPAyZfaelTRNBtr6Uz29vg61OMhdAEaKukCV70aM=;
+	s=k20260515; t=1797874281;
+	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=excRpf2eR7hi4IcPzrV6LfmDPDkVQs8hTtbGUnHpayyLdkKn3QH5TthW/2oNdz6Rz
-	 WFWCfXhlaS5dRI3ezZ7YhXG36KZ7LdzFkO3PV5819aPQ3+F2oP0pk+BCcfosFw2erz
-	 cJ+F5iFNTyKOazysXkBBcz/SYshl7ApcDwM86CcPkwtjwdOfVniX5iNA5elT5Yir2E
-	 DacfhzdFK7LBUsaThvzyQrTOcUOOXoMPGwiGQ//RKlj7HdDWBcTYd1Q1JTbEYwdhzR
-	 OIgvjoliND2qEjREIK5RlHjJr681KJxFhBx8BeC+GLJJnBjEeChsLAFn21HagnSqm2
-	 xqnfa6o1k2TDw==
+	b=OuoACjTUZykn5Jmj9eil87U/NKF6G8EBbvJ3YyltM/RHSbZ9TJxbRDg2OUgetvMIW
+	 IHPt34Jtl7twthUmTmSlkxn6k4sgqt9cJS8vyNfMjgUj1OMtUjles00WfIHL1ddYKF
+	 sgtUKXM89v0Kjtci7oqdSGQIZWv/jlXkK3HErqeB63tUkaiRkTY62OH56LrDiZ57i0
+	 DGq7iot0zT8uLwPZpuaU4anpgRtCt8BJloh4bo+ddD6RRBXfbexHG77LAL8FkLXcpG
+	 UoGoGEWf/92ABBxHFi1VI5BPi2/Fjk2XO8RXsZdkch327ruV/ivtsbSadka2NGzlcm
+	 FSqvPKhbOTpDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	james.schulman@cirrus.com,
-	david.rhodes@cirrus.com,
-	tanureal@opensource.cirrus.com,
-	rf@opensource.cirrus.com,
 	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
+	matthias.bgg@gmail.com,
 	alsa-devel@alsa-project.org,
-	patches@opensource.cirrus.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: cs42l56: Fix beep input device leak on
- card re-bind
-Date: Mon, 21 Dec 2026 11:58:03 -0500
-Message-ID: <20261221171316.1184659-568-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8186: Use
+ devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:58:13 -0500
+Message-ID: <20261221171316.1184659-578-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -114,8 +113,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: ERWHH23EJUERZ25WCJBVZ5QBCGOWQY33
-X-Message-ID-Hash: ERWHH23EJUERZ25WCJBVZ5QBCGOWQY33
+Message-ID-Hash: AELQOKBEVSRF3LZCSX7MI7TRXCG6BVPM
+X-Message-ID-Hash: AELQOKBEVSRF3LZCSX7MI7TRXCG6BVPM
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -127,7 +126,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ERWHH23EJUERZ25WCJBVZ5QBCGOWQY33/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/AELQOKBEVSRF3LZCSX7MI7TRXCG6BVPM/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -135,357 +134,325 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit c5907dcc13ad09c577534ad4ecacce4ba482156e ]
+[ Upstream commit 55be77e8a5fb677cb972c04598040590cf00edf4 ]
 
-cs42l56 allocates its beep input device with devm_input_allocate_device()
-from the ASoC component probe, but the associated devres cleanup is tied
-to the underlying I2C device, while cs42l56_free_beep() on the component
-remove path only clears the cs42l56->beep pointer.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-The input device is only leaked when the sound card is unregistered and
-re-registered while the I2C device stays bound. On that path the
-component probe runs again and allocates and registers a new input
-device every time, leaking the previous one and its sysfs/input node.
-
-Allocate the beep device with input_allocate_device() and pair it with
-the component lifecycle: input_free_device() on registration failure and
-input_unregister_device() in cs42l56_free_beep().
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-7-chancel.liu@oss.nxp.com
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-8-mukesh.ojha@oss.qualcomm.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c5907dcc13ad` to the checked-out **v7.3.6** tree, with one
-teardown adjustment. Each successful card re-bind leaves another
-registered CS42L56 beep input device behind while the I²C driver stays
-bound. The commit fixes that ownership error. On this tree,
-`input_unregister_device()` can itself invoke the codec’s event
-callback, so the final `cancel_work_sync()` belongs **after**
-unregister. The adjusted patch applies cleanly and the driver object
-compiles. [Adjusted v7.3.6
-backport](/tmp/cs42l56-review.re9Jw0Dv/cs42l56-v7.3.6.patch)
+**Backport `55be77e8a5fb` to the checked-out v7.3.6 tree.** The MT8186
+audio driver leaves its reserved DMA pool attached after unbind or a
+later probe failure. On a Corsola board, a second probe of the same
+device then gets `-EBUSY` when it tries to attach the pool and switches
+to buffer preallocation. The one-line fix applies cleanly, its helper is
+present locally, and the patched arm64 driver builds. I verified the
+rebind behavior from source and the compiled board device tree. An on-
+hardware bind/unbind test remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: cs42l56`. Action `Fix`. The stated
-intent is to release the beep input device when the sound card unbinds.
-|
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
-https://patch.msgid.link/20260913101531.2787654-7-
-chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete commit trailers. Charles
-Keepax’s review appears separately in the thread. |
-| 1.3 Body | Component probe registers an input device whose managed
-cleanup belongs to the underlying I²C device. Component removal drops
-the driver’s pointer. The next probe registers another device, leaving
-the old input device and its sysfs entry visible. The message specifies
-the lifecycle condition and gives no affected release, crash trace, or
-user count. |
-| 1.4 Hidden fix | The leak is explicit. The early return also fixes a
-separate error path. Previously, failed input registration cleared
-`beep` and then proceeded to create a writable attribute whose store
-callback uses that pointer. [Local driver](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l56.c:1056) |
+- **1.1 Record:** Subsystem `ASoC: mediatek: mt8186`. Action verb `Use`.
+  The stated intent is to release the reserved-memory assignment when
+  the audio device is removed.
+- **1.2 Record:** The four trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
+  .2003414-8-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. Phase 4 qualifies the
+  scope of the review tag.
+- **1.3 Record:** The author identifies a missing release on device
+  removal. The message gives no affected version, user report, crash
+  trace, or reproducer. The additional failed-probe and rebind
+  consequences below come from the local code.
+- **1.4 Record:** The subject reads like a helper conversion, but the
+  old driver acquires a resource without arranging its release. This is
+  a lifetime bug.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff and mechanism
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/cs42l56.c`, **7 insertions
-and 2 deletions**. Three hunks affect `cs42l56_init_beep()` and
-`cs42l56_free_beep()`. |
-| 2.2 Hunk behavior | **Allocation:** component probe takes explicit
-ownership with `input_allocate_device()`. **Registration failure:** it
-calls `input_free_device()`, clears the pointer, and returns before
-publishing `beep`. **Removal:** it unregisters a successfully registered
-device and clears the pointer. |
-| 2.3 Mechanism | This is a resource-lifetime mismatch. The local input
-core documents both sides of the fix. Failed registration requires
-`input_free_device()`. Successful registration pairs with
-`input_unregister_device()`, which disconnects handlers and drops the
-device reference. [Input core](/home/sasha/linux-
-cve/drivers/input/input.c:2363) |
-| 2.4 Quality and risk | The ownership change is surgical. The submitted
-removal hunk retains an ordering problem. Disconnecting an open evdev
-handler can close the input device. On last close, the input core can
-turn off active sound feedback through the codec callback, which queues
-`beep_work`. The submitted patch has already cancelled that work. The
-adjusted backport unregisters first and then drains work inside the
-`beep` guard. That guard also avoids cancelling uninitialized work if
-allocation failed before `INIT_WORK()`. [evdev
-cleanup](/home/sasha/linux-cve/drivers/input/evdev.c:1323) · [Input
-last-close path](/home/sasha/linux-cve/drivers/input/input.c:707) ·
-[Codec event callback](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l56.c:1031) |
+- **2.1 Record:** One file, one hunk, `+1/−1`. The only function changed
+  is `mt8186_afe_pcm_dev_probe()`. [MT8186 probe](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
+- **2.2 Record:** Before the change, probe assigns the first `memory-
+  region` with `of_reserved_mem_device_init()`. Afterward, the managed
+  helper assigns the same region and registers a release callback on
+  success. If initialization returns an error, the driver still sets
+  `preallocate_buffers`. [Helper implementation](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** Successful assignment allocates a `struct
+  rmem_assigned_device` and links it into the OF assignment list.
+  Release removes the entry, calls the pool’s device-release callback,
+  and frees the entry. For the Corsola coherent pool, that callback
+  clears `dev->dma_mem`. The leak is the per-device assignment and its
+  bookkeeping. The physical pool stays reserved by design. [OF
+  assignment and release](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:704) · [Coherent-pool
+  callbacks](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
+- **2.4 Record:** The cleanup order is correct. The driver registers the
+  ASoC component after attaching the pool, and devres releases in
+  reverse order, so component teardown precedes pool detachment. The
+  helper adds one small devres allocation. If it fails, the existing
+  fallback handles the error. I found no competing MT8186 release that
+  could cause double cleanup. [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540) · [ASoC component
+  cleanup](/home/sasha/linux-cve/sound/soc/soc-devres.c:12)
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | `272b5edd3b8f` introduced the driver with managed
-allocation and pointer-only cleanup. It is absent from `v3.15`, present
-in `v3.16-rc1` and `v3.16`, and an ancestor of local `HEAD`.
-`e48f7466f9d9` later converted the codec callbacks to component
-callbacks and preserved the mismatch. |
-| 3.2 Fixes target | The commit has no `Fixes:` trailer. Blame, the
-original driver source, and ancestry establish the origin independently.
-|
-| 3.3 Related history | Recent local changes `0271b41b4426` and
-`203436d2aeb7` change mixer controls. Neither changes beep ownership.
-The candidate is patch 6/6 of a codec cleanup series. |
-| 3.4 Author | Chancel Liu has multiple earlier ASoC contributions,
-including `de27e0cadcce` and `d091132889c1`. Mark Brown, the second
-signatory, is listed as an ASoC maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Prerequisites | The other five series patches touch other codec
-drivers. The input APIs and component callbacks needed by this patch
-exist locally. The source comparison, clean application, and object
-build establish that it can be backported independently. |
+- **3.1 Record:** Blame identifies `ec4a10ca4a68`, “ASoC: mediatek: use
+  reserved memory or enable buffer pre-allocation,” as the introduction
+  of the unpaired call. Ancestry checks place it in the v6.17
+  development cycle and confirm it is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
+  `ec4a10ca4a68` directly. It added both the assignment and the
+  fallback. The audio playback failures described in that older commit
+  concerned MT8173 and MT8183 under memory pressure, so they do not
+  establish a playback failure for this MT8186 bug.
+- **3.3 Record:** Only `b5e0fc69e42b` and `6f3658d6ee73` subsequently
+  changed this file in local history. They changed control access and
+  PCM callback naming, respectively. The older remove-path fix
+  `a93d2afd3f77` addressed clock teardown. None supplies the missing
+  pool release.
+- **3.4 Record:** Mukesh Ojha authored parallel MediaTek AFE
+  conversions, including MT8173, MT8183, MT8188, and MT8195. The local
+  ASoC maintainer entry names Liam Girdwood and Mark Brown. Brown signed
+  this commit as committer. [ASoC maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The one prerequisite is `b71ace1a003e`, which
+  introduced and exported `devm_of_reserved_mem_device_init()`. It is an
+  ancestor of local `HEAD`. The caller, declaration, implementation, and
+  disabled-configuration stub are present. No sibling conversion is
+  required. [Local header](/home/sasha/linux-
+  cve/include/linux/of_reserved_mem.h:43) · [Exported
+  implementation](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:837)
 
-### Phase 4 — Mailing list and reports
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-Its revision search found v1, patch 6/6. Charles Keepax replied with
-`Reviewed-by`, and Mark Brown acknowledged applying the series to his
-ASoC tree. The retrieved thread contained no objection, revision
-request, or stable nomination for this patch. [Original submission and
-thread](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-7-chancel.liu@oss.nxp.com/T/) |
-| 4.2 Review coverage | `b4 dig -w` confirmed recipients included ASoC
-maintainers Liam Girdwood and Mark Brown, Cirrus maintainers David
-Rhodes and Richard Fitzgerald, Charles Keepax, and the Cirrus, `linux-
-sound`, and `linux-kernel` lists. Keepax supplied the explicit review of
-patch 6/6. |
-| 4.3 Report and testing | The cover letter reports verification on
-**WM8962** and identifies CS42L56 as having the same beep-device
-pattern. I found no CS42L56 hardware test, independent user report, or
-affected-user count in the thread. The notifier warning in the cover
-letter concerns other patches. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series context | Patch 1 covers WM8962 notifier and beep
-lifetimes, patches 2–4 cover other codecs’ regulator notifiers, and
-patch 5 applies the parallel beep fix to CS42L52. Patch 6 shares no code
-dependency with them. |
-| 4.5 Stable history | Scoped stable-list searches returned no matching
-discussion. The retrieved sound-list thread gives no stable-specific
-endorsement or objection. |
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It appeared as
+  35/42 in July and v2 7/12 in September. The one-line MT8186 change is
+  the same in both postings. The v2 cover letter describes a rebase and
+  carried review credit. V2 was the latest revision found. The retrieved
+  thread contains no objection or stable nomination specific to 7/12.
+  [July posting](https://marc.info/?l=openbmc&m=178329459904456&w=4) ·
+  [September posting](https://patch.msgid.link/20260902194712.2003414-8-
+  mukesh.ojha@oss.qualcomm.com)
+- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, the
+  MediaTek maintainers, `linux-sound`, and `linux-mediatek` were
+  included. **Dudau’s public review explicitly named the HDLCD, Komeda,
+  and Mali-DP display drivers.** The committed trailer is genuine, but I
+  could not verify a personal MT8186 review from him. Brown’s maintainer
+  response expressly lists patch 7/12. [Dudau’s
+  review](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-July/109417.html) · [Brown’s
+  response](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-September/113608.html)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  MediaTek archive search found series discussion and no separate MT8186
+  incident report. User count, field frequency, and reporter-assessed
+  severity are unverified.
+- **4.4 Record:** The v2 series contains twelve driver conversions.
+  Patch 10/12 touches the separate MT8186 SOF driver. Brown’s request to
+  update an error message concerned that patch. Patch 7/12 can stand
+  alone. [Series thread](https://lore-kernel.gnuweeb.org/linux-
+  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
+- **4.5 Record:** Direct lore requests returned HTTP 403 or 503. The
+  stable-list mirror returned no results for the exact subject or for
+  MT8186 with the helper name. I found no stable-specific technical
+  objection or nomination and give that search result no weight in the
+  verdict.
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Only `cs42l56_init_beep()` and `cs42l56_free_beep()`
-change. |
-| 5.2 Callers | Their only direct callers are `cs42l56_probe()` and
-`cs42l56_remove()`, respectively. The codec registers these as ASoC
-component callbacks. [Callback table](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l56.c:1123) |
-| 5.3 Callees | Initialization allocates the input device, initializes
-work, registers the device, and creates the codec’s `beep` attribute.
-Removal deletes the attribute, drains work, and disables the hardware
-beep. The patch adds explicit input-device release on both the failed-
-registration and successful-registration paths. |
-| 5.4 Reachability | Card registration reaches `snd_soc_bind_card()`,
-link-component probe, and the codec probe callback. Card unregistration
-reaches `snd_soc_unbind_card()`, `soc_cleanup_card_resources()`, link-
-component removal, and the codec remove callback. The I²C probe
-separately registers the component against `&i2c_client->dev`. Card
-removal therefore runs the codec callback without requiring I²C detach.
-[ASoC card cleanup](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
-[I²C registration](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l56.c:1326) |
-| 5.5 Siblings | Local `cs42l52.c` and `wm8962.c` also pair managed beep
-allocation with pointer-only component cleanup. Their separate upstream
-fixes are `115a5655bcbb` and `b9e5343ba72a`. |
+- **5.1 Record:** `mt8186_afe_pcm_dev_probe()` is the sole modified
+  function. The patch adds no function.
+- **5.2 Record:** The only local reference to the function outside its
+  definition is the platform driver’s `.probe` initializer. Platform
+  matching recognizes `mediatek,mt8186-sound`, and `platform_probe()`
+  invokes the callback during binding. [Driver
+  registration](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2982) · [Platform
+  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** After assigning the pool, probe can still fail during
+  register mapping, clock setup, IRQ setup, or component registration.
+  Driver core calls `device_unbind_cleanup()` after a failed probe and
+  during normal detach. Both paths therefore execute the new devres
+  callback. [Probe error paths](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2845) · [Driver-core
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** Automatic platform binding reaches the probe.
+  Userspace can also request driver bind and unbind through owner-write-
+  only sysfs attributes, mode `0200`. The affected function is a device-
+  lifecycle callback. I found no direct unprivileged PCM operation that
+  invokes it. [Bind and unbind handlers](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local MT8183 and MT8192 drivers already pair the same
+  assignment with an explicit devres cleanup action. Commits
+  `bee65e00c092` and `965e17ae6751` fixed those drivers and both
+  identify `ec4a10ca4a68` as the origin. They provide a direct
+  comparison for the intended MT8186 lifetime. [MT8183
+  cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8183/mt8183-afe-
+  pcm.c:798) · [MT8192 cleanup](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Tree and affected code | `git describe HEAD` returned
-**`v7.3.6`**, at `1a0388846138`. The checked-out source contains both
-the managed allocation and pointer-only cleanup.
-[Allocation](/home/sasha/linux-cve/sound/soc/codecs/cs42l56.c:1079) ·
-[Removal](/home/sasha/linux-cve/sound/soc/codecs/cs42l56.c:1111) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-three upstream hunks with a one-line offset. The teardown adjustment is
-for correctness on this input core. The adjusted patch also passed `git
-apply --check`. Both forms compiled as driver objects against this
-checkout’s prepared v7.3.6 headers. |
-| 6.3 Equivalent fix | The local file history and the live function
-bodies show no equivalent cleanup. The driver differences from the
-candidate’s parent are confined to two unrelated mixer controls. |
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, at
+  `1a0388846138`. The local driver calls the unmanaged initializer at
+  line 2839 and has no reserved-memory release action or `.remove`
+  callback. [Local call site](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
+- **6.2 Record:** The entire driver file at local `HEAD` has the same
+  Git blob as the candidate’s parent, `44a521c3a610`. `git apply
+  --check` passed without adjustments. In a disposable checkout of this
+  exact `HEAD`, the patched arm64 AFE object and OF helper object
+  compiled, and the complete AFE relocatable object linked.
+- **6.3 Record:** Path-limited history and a search of the MT8186 driver
+  found no equivalent local fix. The sibling cleanups operate on their
+  own devices.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, hardware-specific ASoC codec driver.
-The change affects the CS42L56 beep input interface. |
-| 7.2 Activity | The local 20-commit codec history includes recent
-power-management, GPIO, channel-count, and mixer fixes. The beep
-ownership pattern itself dates to the original driver. |
+- **7.1 Record:** **PERIPHERAL** in the requested classification. The
+  change is confined to the MediaTek MT8186 ASoC audio front end.
+  `CONFIG_SND_SOC_MT8186` controls the driver.
+  [Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:187)
+- **7.2 Record:** The last 20 local MediaTek ASoC commits show active
+  work on probe, clock, IRQ, and runtime-PM error handling. The MT8186
+  file’s own history establishes the age of this particular bug.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Systems using a CS42L56 codec with
-`CONFIG_SND_SOC_CS42L56`, which depends on I²C and input support. A
-successful evdev attachment also exposes an `eventN` node for each
-registered device. [Kconfig](/home/sasha/linux-
-cve/sound/soc/codecs/Kconfig:1027) · [evdev
-registration](/home/sasha/linux-cve/drivers/input/evdev.c:1341) |
-| 8.2 Trigger | A sound-card unbind and re-bind while the codec’s I²C
-driver remains bound. Each successful cycle adds one stale registration.
-The driver-core manual bind/unbind attributes are owner-write-only
-(`0200`). I found no evidence of an ordinary unprivileged re-bind path
-or a measured field frequency. [Driver core](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **MEDIUM** for the verified failure. Kernel input
-devices and user-visible entries accumulate across re-binds until the
-I²C owner releases its resources. The registration-failure path can also
-publish an unusable attribute. No CS42L56 crash or system-wide
-exhaustion was verified. |
-| 8.4 Benefit and risk | The benefit is concrete for affected systems:
-component removal releases each device it created. Regression risk is
-low with the adjusted ordering. The fix stays within two codec helpers,
-follows the input API’s ownership contract, and drains callbacks before
-teardown completes. Hardware validation on this codec remains
-outstanding. |
+- **8.1 Record:** The affected population is MT8186 systems whose audio
+  front end successfully attaches a reserved-memory pool. I built the
+  Google Starmie SKU0 device tree and checked the compiled phandles. Its
+  enabled audio controller points to the 1 MiB `shared-dma-pool`
+  declared by Corsola. [Board pool](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:169) · [AFE
+  connection](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:324)
+- **8.2 Record:** The trigger is a successful pool assignment followed
+  by unbind or a later probe failure. On rebind of the same device,
+  `dma_assign_coherent_memory()` sees the surviving `dev->dma_mem` and
+  returns `-EBUSY`. The driver then enables preallocation, and
+  `mtk_afe_pcm_new()` requests the maximum buffer size up front. This
+  follows directly from the code and requires no timing race. [DMA
+  assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87) ·
+  [PCM preallocation](/home/sasha/linux-
+  cve/sound/soc/mediatek/common/mtk-afe-platform-driver.c:136)
+- **8.3 Record:** **MEDIUM.** The confirmed consequences are a retained
+  assignment record, stale device attachment, and incorrect buffer
+  policy on reprobe. A crash, security impact, or loss of playback on
+  MT8186 remains unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  restores correct behavior for both teardown paths on a board
+  configuration present in this tree. It changes one call, uses the
+  existing release order, and preserves the driver’s fallback. The
+  additional devres allocation is the identifiable cost.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is the repeatable ownership
-imbalance visible in local code, the stale user-visible devices, the
-independent review, and the small standalone fix. The limiting evidence
-is the hardware-specific trigger and the lack of a CS42L56 hardware run.
-The material concern with the submitted diff is the teardown ordering.
-The linked backport addresses it.
+- **9.1 Record:** Evidence for backporting is the demonstrated lifetime
+  mismatch, concrete reprobe consequence, matching sibling fixes,
+  existing prerequisite, clean application, and successful arm64 build.
+  The limitations are platform-specific impact, unknown field frequency,
+  and lack of a hardware runtime test. None changes the verified
+  ownership error.
+- **9.2 Record:** Applying the requested checklist to this checkout
+  gives the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-**9.2 Record:** Stable criteria for the recommended local backport,
-checked against the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6).
-
-| Criterion | Result | Evidence |
+| Criterion | Result | Basis |
 |---|---|---|
-| 1. Obviously correct and tested | PASS for the adjusted backport |
-Allocation and release follow the input contract. Unregister precedes
-the final work drain. The object build and mocked lifecycle tests
-passed. The only reported hardware test was on WM8962. |
-| 2. Real bug affecting users | PASS | Card teardown leaves a registered
-input device and its visible entry behind. |
-| 3. Important issue | PASS | Repeated re-bind causes cumulative kernel
-resource leakage and stale input interfaces. |
-| 4. Small and contained | PASS | Upstream is +7/−2. The adjusted
-backport is +8/−3 in the same two helpers. |
-| 5. No new feature or API | PASS | The patch corrects ownership of the
-existing beep interface. |
-| 6. Applies to this tree | PASS | Both forms passed application checks
-and compiled as v7.3.6 driver objects. |
+| 1. Obviously correct and tested | PASS | Acquisition and release match
+on both teardown paths. Patched arm64 code build-tested. Hardware
+runtime testing is unverified. |
+| 2. Fixes a real bug affecting users | PASS | A shipping-board device-
+tree configuration reaches the unpaired assignment and the incorrect
+reprobe fallback. |
+| 3. Important issue | PASS | Persistent driver state survives teardown
+and changes the next probe’s DMA-buffer policy. Severity is medium. |
+| 4. Small and contained | PASS | One call replacement, `+1/−1`, in one
+driver. |
+| 5. No new feature or API | PASS | Uses an existing exported helper. |
+| 6. Applies to the local tree | PASS | Identical preimage, successful
+apply check, and successful patched build. |
 
-**9.3 Record:** No exception category applies. This qualifies as a
-resource-leak fix.
-
-**9.4 Record:** Include the ownership fix in this tree with input
-unregistration before the final work cancellation.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-lifetime fix.
+- **9.4 Record:** Recommend backporting this commit by itself to the
+  checked-out tree.
 
 ### Verification
 
-- **Phase 1:** Checked the repository root, release, HEAD, and matching
-  project-memory location. No matching memory index existed. A path-
-  limited subject search located the exact upstream commit on
-  `origin/master`. `git show` confirmed its message, author, and three
-  trailers.
-- **Phase 2:** Read the three diff hunks, both complete codec helpers,
-  `beep_store()`, and the input core’s allocation, registration, and
-  release contracts. `git show --numstat` returned +7/−2.
-  `checkpatch.pl` returned success.
-- **Phase 3:** Ran bounded file blame, path-limited file and author
-  logs, a path-limited allocation-history search, and ancestry checks.
-  Read the original driver, the component conversion, the series merge
-  message, and both relevant `MAINTAINERS` entries.
-- **Phase 4:** Ran `b4 dig` by commit and then separately with `-a`,
-  `-w`, and `-m` after the tool rejected combining those options. Read
-  all 12 saved messages. Direct web fetches were unavailable, and direct
-  Atom requests returned HTTP 403. The b4 mailbox supplied the original
-  discussion. After an initial archive-client configuration error,
-  scoped archive queries returned the sound thread and no stable-list
-  match.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace the ASoC callers, I²C ownership, sibling
-  codecs, evdev disconnect, input last-close feedback, and codec work
-  scheduling. Checked the documented guarantee of `cancel_work_sync()`.
-  [Workqueue contract](/home/sasha/linux-cve/kernel/workqueue.c:4586)
-- **Phase 6:** Compared the local driver with the candidate’s parent,
-  searched local history for equivalent fixes, and checked both patches
-  with `git apply --check`. Built both driver objects in temporary
-  directories. `nm` confirmed the submitted object references all four
-  expected input allocation, registration, and release symbols. The
-  tracked driver remained unchanged.
-- **Phases 7–8:** Checked codec history, Kconfig dependencies, input-
-  device publication, evdev attachment, and driver bind/unbind
-  permissions. These establish the affected population, the
-  administrative trigger, and the visible resource leak.
-- **Phase 9:** Ran the actual initialization and removal helper bodies
-  against mocked kernel APIs for both patch forms. Each passed 64
-  bind/remove cycles, registration failure, and sysfs-attribute creation
-  failure with balanced allocations and registrations. These tests cover
-  bookkeeping. Runtime behavior on CS42L56 hardware, including teardown
-  under concurrent input, remains **unverified**.
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Located the exact upstream subject by path-limited `git log`. `git
+show --format=fuller` confirmed the hash, author, committer, body, and
+four trailers. |
+| 2 | `git show --numstat --patch` confirmed the single replacement.
+Read the full probe, OF initializer and release routine, coherent-pool
+callbacks, ASoC component release, and reverse-order devres walk. |
+| 3 | Scoped `git blame`, `git show`, file and author logs, symbol
+history, and `git merge-base --is-ancestor` identified the introduction
+and prerequisite. The introducing commit is outside v6.16, present in
+v6.17-rc1 and v6.17, and ancestral to local `HEAD`. Checked
+`MAINTAINERS` and the intervening file changes. |
+| 4 | Ran `b4 dig` by hash, `-a`, `-w`, and `-m`. The revision lookup
+initially hit HTTP 503 and succeeded on retry. Read the saved v2 thread,
+July review, and archive searches. Direct lore access was intermittent.
+The stable mirror returned no exact match. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+verified the platform callback, probe failures, driver-core cleanup,
+sysfs permissions, PCM policy, and sibling cleanup actions. |
+| 6 | `git describe`, Makefile version fields, and `git rev-parse`
+verified v7.3.6 and the matching file blobs. `git apply --check` passed.
+Cross-compiled with `CONFIG_SND_SOC_MT8186=m` and
+`CONFIG_OF_RESERVED_MEM=y`. `nm` confirmed the driver references the
+symbol defined by the OF object. Temporary-space and sparse-checkout
+build issues were resolved before the successful builds. The reviewed
+checkout’s driver file still matches `HEAD`. |
+| 7 | Read the driver Kconfig and Makefile, ASoC maintainer entry, and
+the last 20 path-limited subsystem commits. |
+| 8 | Built and decompiled the Starmie SKU0 DTB. The enabled audio
+controller’s `memory-region` phandle matched the coherent pool. Traced
+attachment, `-EBUSY`, preallocation, and release in local source.
+**Unverified:** hardware bind/unbind execution, field frequency,
+affected-user count, and playback failure. |
+| 9 | Read the checkout’s stable rules, confirmed the commit is in
+upstream history, and assessed the six criteria using the local code and
+build results. |
 
 **YES**
 
- sound/soc/codecs/cs42l56.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/cs42l56.c b/sound/soc/codecs/cs42l56.c
-index a259440db0f57..94c12c7599751 100644
---- a/sound/soc/codecs/cs42l56.c
-+++ b/sound/soc/codecs/cs42l56.c
-@@ -1076,7 +1076,7 @@ static void cs42l56_init_beep(struct snd_soc_component *component)
- 	struct cs42l56_private *cs42l56 = snd_soc_component_get_drvdata(component);
- 	int ret;
+diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
+index 44a521c3a6104..60576f885acdb 100644
+--- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
++++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
+@@ -2836,7 +2836,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	afe_priv = afe->platform_priv;
+ 	afe->dev = &pdev->dev;
  
--	cs42l56->beep = devm_input_allocate_device(component->dev);
-+	cs42l56->beep = input_allocate_device();
- 	if (!cs42l56->beep) {
- 		dev_err(component->dev, "Failed to allocate beep device\n");
- 		return;
-@@ -1097,8 +1097,10 @@ static void cs42l56_init_beep(struct snd_soc_component *component)
- 
- 	ret = input_register_device(cs42l56->beep);
- 	if (ret != 0) {
-+		input_free_device(cs42l56->beep);
- 		cs42l56->beep = NULL;
- 		dev_err(component->dev, "Failed to register beep device\n");
-+		return;
- 	}
- 
- 	ret = device_create_file(component->dev, &dev_attr_beep);
-@@ -1114,7 +1116,10 @@ static void cs42l56_free_beep(struct snd_soc_component *component)
- 
- 	device_remove_file(component->dev, &dev_attr_beep);
- 	cancel_work_sync(&cs42l56->beep_work);
--	cs42l56->beep = NULL;
-+	if (cs42l56->beep) {
-+		input_unregister_device(cs42l56->beep);
-+		cs42l56->beep = NULL;
-+	}
- 
- 	snd_soc_component_update_bits(component, CS42L56_BEEP_TONE_CFG,
- 			    CS42L56_BEEP_EN_MASK, 0);
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret) {
+ 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
+ 		afe->preallocate_buffers = true;
 -- 
 2.53.0
 
