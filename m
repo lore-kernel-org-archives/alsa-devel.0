@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8AE6077209
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:53:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B73606CB82
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Xtm91mPf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceCCdsdg
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Re6BYIcn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyxB/xLr
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 2FAF260565;
-	Mon, 21 Dec 2026 18:53:08 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2FAF260565
+	by alsa0.perex.cz (Postfix) with ESMTPS id 4B127606A1;
+	Mon, 21 Dec 2026 18:53:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 4B127606A1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875598;
-	bh=anGS5opU0iNeD34vLAcvSXKCabC7iBfqYSbyleknyKg=;
+	s=default; t=1797875613;
+	bh=/XrYykV+D4qjnlBcjVlxsEjWino0IPYTGXYaTf+yiuk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=Xtm91mPfl2BSwZKJj+eBBy+w67UU2tiiIMvPswE0Zh+Upbgqx26unRvLN68PFyjXd
-	 TAtR+tVxEqlDOTyZkE9HyTgrI36reBDWxpJqqa6tJU+8giB/WzAjOgwPJuo/XbaMfq
-	 XWHLSWw0bRAKZ8T/mnj9bNI1zjIAsbGjIq04blKY=
+	b=Re6BYIcnBF7iSjlZgWHZBLI7RthsmfKk+BvRlBHfPwYICEFesyVyVn2aYpWLbFNLi
+	 06Ryr4do0veadXako7lP9yeS8YE57xeztXzS0pMljuSH9vBi0iKRtK2kCwGCRlseqk
+	 n+Qskt1OdMJaAh/BdSrmqQTN05dx/2LUcaFC1WYo=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7F848F8997F; Mon, 21 Dec 2026 18:42:02 +0100 (CET)
+	id 9C22DF8998C; Mon, 21 Dec 2026 18:42:12 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2E98AF89977;
-	Mon, 21 Dec 2026 18:42:02 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 76180F80C57;
+	Mon, 21 Dec 2026 18:42:12 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id E74F6F80845; Mon, 21 Dec 2026 18:41:55 +0100 (CET)
+	id B32FBF80841; Mon, 21 Dec 2026 18:42:07 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,65 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874914;
-	b=mO3iEq/juqoKIo8e9+bBARQuQzw7AAd4YkY45EDJEK9B0VtrZ0m8KtZET3nEK758gs1J
-	 Ys5XnrLzsZW3c4FVTWFhBaCvRbwwMIZ0ehqAujGx201ce4Yqmp5AwB9JO+szCliey9lyO
-	 7IHAaECdkVINYoupO5nS4gU5OSCPnB8CWk2DOGuPQbzagMsJfqo6y/uR+YhGa4qkKbHfu
-	 5yC+Azc4iv05BxuKSWr3IY933yPPeOCnc0fVf4t6FbNvDZeFxV1FHgd+rn2ox53psfcnv
-	 wxc9EbPEoWvPVBF621PF+0MZzod47kBPidQw5m+caV6+4pZAp5TV56YlP9znhj8iQJA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874923;
+	b=LuEszZuiOoPlFdoIqIWUoPTyurhjQSdnsapiGBRu1S9rJ2r1mBQ02N1YOr4zAw+LcI5+
+	 pseZFW0rQx8Fycc9TXSWB1wZAl4HXjxwRzih69udDZMANIXiik4yNo7DhTANe7ak8J1d7
+	 8QYCgDSekG4LHK573szBQNQUJ3M6aHCsBt4ZjpWg8aXm5T3pp2bZuwFNmRdmbvNtBfhHR
+	 FEWrbR5EJKuSt+tvOGyV9ElbQ/lqL08iA9q30SZP+c4MA6HTXZdDxZgi9Xg6G6sbRhIvD
+	 llC2Y1PuI01iWInllPl9EQVHiU1VbZlZqNFdJZHfA1up5Sp7bIoKURA9P8p9ZkeS8sg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874914;
+	c=relaxed/simple; t=1797874923;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=anGS5opU0iNeD34vLAcvSXKCabC7iBfqYSbyleknyKg=;
-	b=S0aJVnC1zMRb7i/ySGscmbdmiKe/Qo7ihfFgDQI312p2fyRPgvjx9EekACfMCExutPTw
-	 U1mU0DvRMtGrYr9n87gYhLNg114okriLWABcjPHyzZO0+5cQ9+CPJnluRylayQMfwAvxb
-	 LyVTYwicLvY0lmBzZtMprwpMd3l9KmysY+eG0p6Dn+icTVcnvcEKDJ5M8P+pQC7vkCBsZ
-	 3xfQcMt7NMs31mIwygSjyL/Vs42kD2Yu7yDVq8kg0Y1HZGa/4a31kxPpravINvi8aqXxm
-	 xCseNUkWWDf16fqHgyT0DAjHPHo0h9TKSrY9yc7y/b0nahjMwY6eeAXZLcVPnue7SzA==
+	bh=/XrYykV+D4qjnlBcjVlxsEjWino0IPYTGXYaTf+yiuk=;
+	b=DNr7gPQKCXQhjjJnywpSrH20C+GYuKghKgNXzw4+WTSco7yDTJnkNy0iVoft6QlNHZXT
+	 POdv7qggvcv6DkaRGXPhqiA6zNONPr3Nk6FO1AtXqSJPrBMZO4zHeIK6P0tIK3kyhEzlu
+	 AFmmVInLhLXJZ2JoOLFhJns963Z7wNarXCDv/z/qldSMpiWnnlRp8bVluwb+/soy6xwdO
+	 LCmih9EzdPTQPhUhLUPpP0kEwG4KDzzc56Lm8CUhsa8W6bHv4NIAtB4z5jm4cVfq+VW93
+	 F96R8Zzsh74TfLEQCoAV4tfGEHJG/mkczmWX5AT8X+EnIpdtomK/svPhXDs5/ltNLrg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ceCCdsdg;
+ header.s=k20260515 header.b="gyxB/xLr";
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 31254F806CB
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:41:53 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 31254F806CB
+	by alsa1.perex.cz (Postfix) with ESMTPS id 749E7F8068C
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:42:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 749E7F8068C
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ceCCdsdg
+ header.s=k20260515 header.b=gyxB/xLr
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 047B3457EF;
-	Mon, 21 Dec 2026 17:41:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA2051F000E7;
-	Mon, 21 Dec 2026 17:41:50 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3EF57404B7;
+	Mon, 21 Dec 2026 17:42:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1798B1F000D9;
+	Mon, 21 Dec 2026 17:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874911;
-	bh=z1Ep2qsnDswAN1ht3mUnKPHGrIotrttZ7v0lmNXtkhk=;
+	s=k20260515; t=1797874921;
+	bh=AabJ1Sl5vagCZvXTe2tlTKv2OURxJM4ZAE52vi6aeqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ceCCdsdgNTJXDBNissLHqUIw/LoLcKj18XJ8lLI+N4L1Ez35pjWTs0ZpXegmyzRGe
-	 NNTWQBRp/gMUO6CmxW9nss4iszuxuchlMeuiT1Cq7dh5lzvlIHuC6IlL0IJjXWi+Mk
-	 2vemm+1JNCrtN7V33TrvNudEYe0/ukcssQSRFKPDkxyMjWfs/yu1VwFTbgiBk/uALi
-	 gOuZSC5i2egmnzFVNKiL+5MKpgL31cyPzIjuBnRmVvm5a48sfYebf4gcuKHftZnuMG
-	 cL/L2FfV0a9zufX+PMJLwRvCVTeY1fWKuzSijbsS8oQOjNrz1o84j1ikSFD2inFclN
-	 RCanun8PswnRg==
+	b=gyxB/xLrQQ1Un3AF/Fug/z+ZRapQgq6KpGUyvspb4xeMhZRwYf0trgeNbgP4sIrlY
+	 hxfg4eGrYMJrMsvPU36dkCbX21stHEea3ryLF79tJ9s6VoWHJvq5U59kVPEsTf90TE
+	 qJPo3J8owxp1SmTQGGxxJFgSsJjLt0yLHpOj+VDkGUSJ+j02POH4U+BA3vFFiiEZEN
+	 VgOI4bcPStaXqHqX4YsedWLT2IDGvEj2uWr5BroglawuNxuAHlZ9+I1wL91Kx7tJ+k
+	 Fp4hbW0PrtmglIycIjqxf5a2XSRRPqdYBRChXS2KF2YqR5Y+dWUQRKtffdsPuSzxkE
+	 mlhXwn2bNkfmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: ahmad baghereslami <ahmad.b1995@gmail.com>,
+Cc: Sophiel Zhou <sophiel@zzy040330.moe>,
 	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/conexant: Add mute LED quirk for HP
- ZBook 17 G3
-Date: Mon, 21 Dec 2026 12:04:08 -0500
-Message-ID: <20261221171316.1184659-933-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Enable native DSD for iBasso
+ Macaron
+Date: Mon, 21 Dec 2026 12:04:14 -0500
+Message-ID: <20261221171316.1184659-939-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -108,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: PE7PGYT655YGZ5CYPVRDJXFFYW44D3QC
-X-Message-ID-Hash: PE7PGYT655YGZ5CYPVRDJXFFYW44D3QC
+Message-ID-Hash: RXZZKWVWFSQOI3HBUUBT3Q4VZZPNMXPU
+X-Message-ID-Hash: RXZZKWVWFSQOI3HBUUBT3Q4VZZPNMXPU
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/PE7PGYT655YGZ5CYPVRDJXFFYW44D3QC/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/RXZZKWVWFSQOI3HBUUBT3Q4VZZPNMXPU/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,300 +129,292 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: ahmad baghereslami <ahmad.b1995@gmail.com>
+From: Sophiel Zhou <sophiel@zzy040330.moe>
 
-[ Upstream commit 84f01b7c17d32ead07cffe83992014e681130f8e ]
+[ Upstream commit 326e2cc4a65886d22f9de49a8e484db3d5cf1d29 ]
 
-The HP ZBook 17 G3 (PCI SSID 103c:80d6, codec CX20724 with SSID
-103c:80f8) has its speaker-mute LED on codec GPIO0 and its mic-mute LED
-on GPIO1, both active high, like the HP ZBook 15u G3 that already uses
-CXT_FIXUP_MUTE_LED_GPIO. HP's Windows driver agrees: chdrt.inf sets
-EnableGPIO0MuteSignal for this model, and MicTray's MasterMute section
-for SUBSYS_103C80D6/103C80F8 sets PlaybackGPIO = 0 and CaptureGPIO = 1.
+The iBasso Macaron (USB ID 262a:1a0b) exposes a UAC2 RAW_DATA
+playback altsetting (altset 4, bmFormats 0x80000000, 32-bit
+subslot), but ALSA reports it as SPECIAL without the DSD_RAW
+quirk, preventing native DSD playback.
 
-Use CXT_FIXUP_MUTE_LED_GPIO for it.
+Add the device to the quirk flags table with QUIRK_FLAG_DSD_RAW.
+This makes the altsetting available as DSD_U32_BE.
 
-Tested on an HP ZBook 17 G3 with Ubuntu's 7.0.0 kernel: with each GPIO
-held high and low, GPIO0 switches only the speaker-mute LED and GPIO1
-only the mic-mute LED; GPIO2-6 switch neither. With this quirk applied,
-hda::mute and hda::micmute follow the speaker and mic mute, and sound
-and the microphone keep working.
+Tested with quirk_flags=262a:1a0b:dsd_raw and with the quirk
+enabled through the device table entry. DSD256 playback works.
 
-Finding the LEDs (the GPIO tests and reading HP's driver) and writing
-this patch were done with the help of an AI coding assistant (Claude);
-I checked the LEDs on the machine.
-
-Signed-off-by: ahmad baghereslami <ahmad.b1995@gmail.com>
-Link: https://patch.msgid.link/20261030045626.1608040-1-ahmad.b1995@gmail.com
+Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>
+Link: https://patch.msgid.link/20261124090051.37375-1-sophiel@zzy040330.moe
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport commit `84f01b7c17d3` to the checked-out **v7.3.6** tree. Its
-Conexant driver already implements the tested speaker- and microphone-
-mute LED wiring. It lacks the entry that selects that wiring for the HP
-ZBook 17 G3. A three-way merge adds exactly one line, and the resulting
-codec source compiled against the local kernel headers.
+**Backport `326e2cc4a658` to the checked-out Linux `v7.3.6` tree.** Its
+USB-audio driver reports the iBasso Macaron’s raw playback setting as
+`SPECIAL`, so applications cannot select native DSD. The patch enables
+an existing format quirk for exactly `262a:1a0b`. The author verified
+DSD256 playback on the device, and the backported source compiled
+locally.
+
+There is one application detail. The committed diff fails a plain `git
+apply --check` because a neighboring Fosi Audio entry is absent from
+`v7.3.6`. A three-way application succeeds cleanly and produces a byte-
+for-byte match with the author’s original submission, which applies
+directly. The Fosi patch is unnecessary.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ALSA: hda/conexant`. Action `Add`. The
-  patch selects an existing mute LED quirk for one HP laptop.
-- **1.2 Record:** The complete trailers are `Signed-off-by: ahmad
-  baghereslami <ahmad.b1995@gmail.com>`, `Link: https://patch.msgid.link
-  /20261030045626.1608040-1-ahmad.b1995@gmail.com`, and `Signed-off-by:
-  Takashi Iwai <tiwai@suse.de>`. The author reports testing in the body.
-  There are no separate `Tested-by`, `Reported-by`, `Reviewed-by`,
-  `Acked-by`, `Fixes`, or `Cc` trailers.
-- **1.3 Record:** The author tested an HP ZBook 17 G3 on Ubuntu’s 7.0.0
-  kernel. Holding each GPIO high and low identified GPIO0 as the
-  speaker-mute LED and GPIO1 as the mic-mute LED, both active high.
-  GPIO2–6 operated neither indicator. With the quirk, both LEDs followed
-  mute state, and playback and microphone operation still worked. The
-  author also reports corroborating the wiring against HP’s Windows
-  driver and discloses AI assistance and personal hardware verification.
-  [Original submission](https://lore.kernel.org/linux-
-  sound/20261030045626.1608040-1-ahmad.b1995@gmail.com/)
-- **1.4 Record:** The word “Add” describes a table insertion. The user-
-  visible fix is automatic mute indication on existing hardware.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Enable`. The intent
+is to expose native DSD playback on the iBasso Macaron. |
+| 1.2 Tags | `Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>`, the
+`Link:` to the original patch, and `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>` are the complete trailers. The hardware test is
+described in the body. [Original patch](https://patch.msgid.link/2026112
+4090051.37375-1-sophiel@zzy040330.moe) |
+| 1.3 Body | The author reports that playback alternate setting 4
+advertises UAC2 `bmFormats=0x80000000` with a 32-bit subslot. ALSA
+exposes it as `SPECIAL` by default. The author verified DSD256 playback
+both with `quirk_flags=262a:1a0b:dsd_raw` and with the table entry. The
+message gives no affected kernel version. [Upstream commit](https://linu
+x.googlesource.com/linux/kernel/git/tiwai/sound/%2B/326e2cc4a65886d22f9d
+e49a8e484db3d5cf1d29) |
+| 1.4 Hidden fix | “Enable” describes a hardware compatibility fix. The
+DAC already accepts the stream, and the driver already supports the
+format. The missing device match prevents applications from selecting
+it. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `sound/hda/codecs/conexant.c`, **+1/−0**.
-  The only change is a row in `cxt5066_fixups[]`. No function changes.
-- **2.2 Record:** Before the change, automatic lookup finds no entry for
-  either the reported PCI subsystem ID `103c:80d6` or codec subsystem ID
-  `103c:80f8`. Afterward, the PCI ID selects `CXT_FIXUP_MUTE_LED_GPIO`
-  during normal codec probe. [Local quirk table](/home/sasha/linux-
-  cve/sound/hda/codecs/conexant.c:1110) · [SSID
-  lookup](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:962)
-- **2.3 Record:** This is a missing hardware quirk. The existing
-  callback passes masks `0x01` and `0x02` to `cxt_setup_mute_led()`,
-  which sets non-inverted polarity. Those values match the physical
-  test. [GPIO setup](/home/sasha/linux-
-  cve/sound/hda/codecs/conexant.c:770)
-- **2.4 Record:** Regression risk is very low. The new row uses an exact
-  subsystem ID, and the same table already selects the same callback for
-  the HP ZBook 15u G3. The patch changes no shared callback, audio
-  routing, or API. [Quirk macro](/home/sasha/linux-
-  cve/include/sound/core.h:433) · [Existing ZBook
-  entry](/home/sasha/linux-cve/sound/hda/codecs/conexant.c:1119)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `sound/usb/quirks.c`, **2 insertions, 0
+deletions**. It adds one initializer to `quirk_flags_table[]`. No
+function changes. |
+| 2.2 Before and after | During normal probe, the table lookup
+previously found no Macaron entry. With the new entry, it sets
+`QUIRK_FLAG_DSD_RAW`. When the parser examines the raw alternate
+setting, it exposes `DSD_U32_BE` in place of `SPECIAL`. |
+| 2.3 Mechanism | The driver requires both the device quirk and the
+alternate setting’s `fp->dsd_raw` marker. The Macaron’s descriptor
+supplies the latter. The patch supplies the former. [UAC2
+parser](/home/sasha/linux-cve/sound/usb/format.c:60) · [DSD format
+selection](/home/sasha/linux-cve/sound/usb/quirks.c:2113) |
+| 2.4 Quality | The entry matches one vendor/product pair. The raw-
+setting check limits its effect within that device. The patch changes no
+transfer code, locking, allocation, or public interface. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `6ffc0898b29a` added CX20724 support, first present in
-  v4.1. `5cd5b1bdfb01` added the GPIO LED fixup and the ZBook 15u G3
-  entry, first present in v4.12. The 17 G3 entry is absent from that
-  historical table as well. Blame identifies the origin of the reusable
-  code. It cannot date the first affected 17 G3 installation.
-- **3.2 Record:** There is no `Fixes:` target to follow. Both historical
-  implementation commits are ancestors of local `HEAD`.
-- **3.3 Record:** Recent local precedents include `191fe151eb85` for the
-  HP ProBook 440 G5 and `1585cf83e98d` for the HP ZBook Studio G4. Both
-  use the same fixup. The candidate is standalone.
-- **3.4 Record:** The scoped author search through the candidate found
-  only this HDA commit under the author’s email. `MAINTAINERS` lists
-  signatory Takashi Iwai and Jaroslav Kysela as sound maintainers.
-  [SOUND entry](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **3.5 Record:** All code dependencies exist locally. The candidate’s
-  upstream context includes an Acer Aspire Go 16 row from
-  `dbfd3fb74ce4`. The HP entry has no dependency on that Acer quirk, as
-  the merge and compile checks confirm.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `3a572d94bcff` introduced the raw-capable alternate-
+setting marker in the v4.18 development cycle. `68e851ee4cfd` moved
+generic raw DSD detection into quirk flags in the v5.15 cycle. Both are
+ancestors of local HEAD. Blame identifies the mechanism’s history. It
+cannot date when the missing Macaron entry first affected a user. |
+| 3.2 Fixes target | No `Fixes:` trailer identifies a regression-
+introducing commit. |
+| 3.3 Related changes | Local history includes equivalent DSD quirks for
+the ddHiFi TC44C (`c84bd6c810d1`), Cambridge Audio streamers
+(`4e1462e7cd6a`), and HiBy FC4 (`d24b03248ac6`). The upstream Fosi
+change (`e3abb0377619`) adds a separate product ID. |
+| 3.4 Author | The author-filtered `sound/usb/` history through the
+candidate returned only this commit for Sophiel Zhou. `MAINTAINERS`
+lists signatory Takashi Iwai as a sound maintainer. [SOUND
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The table macro, flag, UAC2 parser, and
+`DSD_U32_BE` format all exist locally. The Fosi entry affects patch
+context only. The isolated application and compilation confirmed the
+Macaron change stands alone. |
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched v2 by patch ID. It found v1 on
-  October 29 and v2 on October 30, 2026. V1 proposed a speaker-only
-  fixup. The author explained that the GPIO pulses in the first test
-  were too brief to see the mic LED. The sustained-level test corrected
-  that finding and reduced the patch from 13 added lines to one. Iwai
-  accepted v2. The retrieved thread contains no objection or stable
-  nomination. [Revision notes](https://lore.kernel.org/linux-
-  sound/20261030045626.1608040-1-ahmad.b1995@gmail.com/) · [Maintainer
-  reply](https://lore.kernel.org/linux-sound/87jymxrgqs.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** `b4 dig -w` identified both sound maintainers, `linux-
-  sound`, and `linux-kernel` among the recipients. Iwai’s reply confirms
-  his involvement. [Submission headers and
-  thread](https://lore.kernel.org/linux-
-  sound/20261030045626.1608040-1-ahmad.b1995@gmail.com/)
-- **4.3 Record:** The submission documents one person’s physical test on
-  one affected laptop. The archive search found no separate report of
-  this LED fault. The number of affected users is unknown.
-- **4.4 Record:** V1 and v2 are revisions of one patch. There is no
-  companion patch to backport. [First
-  revision](https://lore.kernel.org/linux-
-  sound/20261029174446.1412118-1-ahmad.b1995@gmail.com/) · [Second
-  revision](https://lore.kernel.org/linux-
-  sound/20261030045626.1608040-1-ahmad.b1995@gmail.com/)
-- **4.5 Record:** Searches of the stable archive by model name and the
-  combined archive by stable list ID and subsystem ID found no stable-
-  specific discussion of this quirk.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` found one standalone v1 dated
+November 24, 2026. The retrieved thread contains the submission and
+Iwai’s acceptance. It contains no objection, revision request, or stable
+nomination. [Submission](https://patch.msgid.link/20261124090051.37375-
+1-sophiel@zzy040330.moe) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87zeuy9z40.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | Zhou sent the patch to `linux-sound@vger.kernel.org`
+and copied Jaroslav Kysela, Takashi Iwai, and herself. Both listed sound
+maintainers received it. Iwai replied and signed the commit. |
+| 4.3 Bug report | The submission itself documents the failure and the
+two successful hardware tests. The search found no separate reporter.
+The number of affected users is unknown. |
+| 4.4 Series | The original mail and `b4 dig -a` show a single patch.
+Its two added lines match the committed change. |
+| 4.5 Stable discussion | Stable-archive searches by device name and USB
+ID returned no matches. A control query against the same archive
+returned the `Linux 7.3.6` thread. The verdict rests on the code and
+hardware evidence. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is added or modified. The relevant
-  existing functions are `cx_probe()`, `cxt_fixup_mute_led_gpio()`,
-  `cxt_setup_mute_led()`, and the two GPIO brightness callbacks.
-- **5.2 Record:** The HDA binding code calls the Conexant driver’s
-  `cx_probe()`. CX20724 takes the default branch that searches
-  `cxt5066_fixups[]`. `cx_probe()` then applies the selected pre-probe
-  fixup. [HDA binding](/home/sasha/linux-
-  cve/sound/hda/common/bind.c:124) · [Conexant probe](/home/sasha/linux-
-  cve/sound/hda/codecs/conexant.c:1275)
-- **5.3 Record:** `cxt_setup_mute_led()` registers the speaker and
-  microphone LED callbacks. `cx_init()` initializes the combined GPIO
-  mask. Each brightness callback passes its own mask to
-  `cxt_update_gpio_led()`, which updates the codec GPIO data when the
-  state changes. [GPIO initialization](/home/sasha/linux-
-  cve/sound/hda/codecs/conexant.c:152) · [Brightness
-  callbacks](/home/sasha/linux-cve/sound/hda/codecs/conexant.c:728)
-- **5.4 Record:** The path is reachable through ordinary mixer use. A
-  successful ALSA control write that changes a mute value sends a
-  notification. The control LED layer updates the corresponding trigger,
-  and the HDA LED class device supplies the GPIO callback. [Control
-  write](/home/sasha/linux-cve/sound/core/control.c:1394) · [LED
-  notification](/home/sasha/linux-cve/sound/core/control_led.c:216) ·
-  [HDA LED registration](/home/sasha/linux-
-  cve/sound/hda/codecs/generic.c:3917)
-- **5.5 Record:** Model names alone would be insufficient here. The
-  ZBook 15u G3 uses GPIO0/1, while the separate ZBook Studio G5 fixup
-  uses masks `0x10`/`0x20`. The author’s test distinguishes the two and
-  supports the selected entry. [Fixups side by side](/home/sasha/linux-
-  cve/sound/hda/codecs/conexant.c:797)
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The relevant consumers are
+`snd_usb_init_quirk_flags_table()` and
+`snd_usb_interface_dsd_format_quirks()`. |
+| 5.2 Callers | `usb_audio_probe()` creates the card through
+`snd_usb_audio_create()`, which calls `snd_usb_init_quirk_flags()` to
+load the table. During stream enumeration, `parse_audio_format_i_type()`
+calls the DSD helper. [Probe and initialization](/home/sasha/linux-
+cve/sound/usb/card.c:792) · [Format parser](/home/sasha/linux-
+cve/sound/usb/format.c:158) |
+| 5.3 Callees and effects | The lookup ORs the matched flags into
+`chip->quirk_flags`. For this device, the DSD helper returns
+`SNDRV_PCM_FMTBIT_DSD_U32_BE` when `fp->dsd_raw` is set. The parser uses
+that result as the alternate setting’s format mask. [Table
+lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739) |
+| 5.4 Userspace reachability | The UAC2 stream parser reads `bmFormats`
+and registers the resulting stream format. On PCM open,
+`setup_hw_info()` exposes the substream’s format mask. A playback
+application with PCM-device access can then request the format through
+`SNDRV_PCM_IOCTL_HW_PARAMS`. [Descriptor parsing](/home/sasha/linux-
+cve/sound/usb/stream.c:782) · [PCM format exposure](/home/sasha/linux-
+cve/sound/usb/pcm.c:1119) · [PCM ioctl](/home/sasha/linux-
+cve/sound/core/pcm_native.c:3444) |
+| 5.5 Similar patterns | The adjacent ddHiFi TC44C uses the same flag
+under the same vendor ID, `262a`, with a different product ID, `9302`.
+[Local table](/home/sasha/linux-cve/sound/usb/quirks.c:2530) |
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. This checkout contains the codec,
-  quirk table, LED implementation, and neighboring HP entries. It lacks
-  the target match. [Kernel version](/home/sasha/linux-cve/Makefile:2) ·
-  [Local table](/home/sasha/linux-cve/sound/hda/codecs/conexant.c:1110)
-- **6.2 Record:** The default `git apply --check` failed because the
-  unrelated Acer row is missing from the hunk context. A two-context-
-  line diff passed. A three-way file merge against `HEAD` completed
-  without conflict and produced exactly the intended HP row. The merged
-  `conexant.o` compiled in isolation against the local headers with
-  generic HDA LEDs enabled.
-- **6.3 Record:** Searches of the current HDA source and both historical
-  Conexant file paths found no equivalent entry for `80d6`, `80f8`, or
-  the 17 G3. The existing `mute-led-gpio` model override confirms that
-  the implementation is available locally. [Existing model
-  override](/home/sasha/linux-cve/sound/hda/codecs/conexant.c:1187)
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | HEAD is exactly `v7.3.6`, commit `1a0388846138e`.
+The stock driver contains the `SPECIAL` fallback and the DSD quirk path.
+A search of `sound/usb/` found neither a Macaron match nor a vendor-wide
+`262a` match. |
+| 6.2 Backport difficulty | Context-only difference. Plain application
+of the committed hunk fails. `git apply --cached --3way` against the
+exact HEAD file succeeds, as does direct application of the mailed v1.
+Both produce identical source with exactly two added lines. The
+resulting `quirks.o` compiled against the local kernel headers. |
+| 6.3 Equivalent fixes | The local device table, DSD helper, and path-
+limited history search found no equivalent Macaron fix. A user can set
+the existing module parameter manually, as the author did in the first
+test. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** for this change. It affects board-
-  specific LED handling in the ALSA Conexant HDA codec driver.
-- **7.2 Record:** The subsystem is actively maintained. The last 20
-  local HDA history entries include codec quirks, mute LED fixes, and
-  driver lifecycle fixes. The Conexant file history includes comparable
-  one-model additions.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL for this change.** The affected code is
+in ALSA’s USB-audio driver, and the new match is specific to one DAC. |
+| 7.2 Activity | The latest 20 local `sound/usb/` commits show active
+maintenance, including changes to stream quirks, mixer parsing, and
+device controls. The file history includes comparable native-DSD
+entries. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of the matching HP
-  laptop with the Conexant HDA driver enabled. Its Kconfig entry selects
-  generic HDA LED support. [Conexant Kconfig](/home/sasha/linux-
-  cve/sound/hda/codecs/Kconfig:38)
-- **8.2 Record:** Automatic selection happens at probe. The symptom is
-  observable when a user changes speaker or microphone mute state. An
-  unprivileged user with write access to the relevant mixer control can
-  exercise it. There is no timing requirement in the quirk match.
-- **8.3 Record:** **LOW severity.** The two physical indicators fail to
-  track mute state through the expected codec GPIOs. The evidence
-  establishes an indication fault, with no reported loss of playback or
-  microphone function.
-- **8.4 Record:** The benefit is concrete for the affected model. The
-  risk is very low because the backport changes one exact-match row and
-  reuses hardware-tested logic already present in this tree.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Macaron users on kernels built with
+`CONFIG_SND_USB_AUDIO=y` or `m`. The workspace’s current `.config`
+disables this driver. The source-tree decision covers builds that enable
+it. [Driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13) |
+| 8.2 Trigger | Connect the DAC with the default quirks and attempt
+native DSD playback. The wrong format follows from descriptor parsing at
+probe and is visible to a playback user with ordinary PCM-device access.
+No race or fault injection is involved. |
+| 8.3 Severity | **MEDIUM**, a functional loss for this device. The user
+cannot select its native DSD playback format. The reported successful
+DSD256 test demonstrates the practical impact of correcting it. |
+| 8.4 Trade-off | **High benefit for affected users, very low regression
+risk.** The entry removes the need for a manual override. Exact device
+matching and the per-setting raw-data check constrain the behavior
+change. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes the sustained GPIO
-  test, confirmation of both indicators and continued audio operation,
-  maintainer acceptance, exact ID matching, and the successful local
-  merge and compile. The limitations are one reported test machine, no
-  runtime test on v7.3.6, and minor patch-context drift. I did not
-  independently inspect HP’s Windows package.
-- **9.2 Record:** The following results apply to this checkout. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The existing masks and
-  polarity match the author’s hardware measurements. |
-  | Fixes a real user-visible bug | PASS | Both mute indicators followed
-  their respective controls in the patched hardware test. |
-  | Qualifying stable issue | PASS | The rules explicitly include
-  hardware quirks. The observed severity is low. |
-  | Small and contained | PASS | One table row, +1/−0. |
-  | No new feature or API | PASS | Reuses the existing fixup and LED
-  interfaces. |
-  | Applies to the local tree | PASS | Clean three-way result and
-  successful compilation of the merged codec object. |
-
-- **9.3 Record:** The applicable exception is a **hardware quirk for an
-  existing driver**.
-- **9.4 Record:** The tested board-specific correction merits
-  backporting to v7.3.6. No prerequisite commit or semantic adjustment
-  is needed.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | The local failure path, author’s hardware tests,
+maintainer acceptance, equivalent device entries, and compiled backport
+support inclusion. The only application issue is neighboring context,
+resolved and verified. Independent playback on local hardware and the
+first affected release remain unverified. |
+| 9.2 Stable rules | **1. Correct and tested — PASS**: code trace,
+author’s two hardware tests, local object build. **2. Real user bug —
+PASS**: native DSD is unavailable by default. **3. Important issue —
+PASS**: loss of a working hardware mode fits the explicit hardware-quirk
+criterion. **4. Small and contained — PASS**: two added lines in one
+table. **5. No new feature or API — PASS**: reuses an existing flag and
+PCM format. **6. Applies locally — PASS**: verified three-way
+application and directly applicable mailed patch. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exception | Exact device-ID addition enabling an existing hardware
+quirk. |
+| 9.4 Decision | Include the two-line Macaron entry in this tree. |
 
 ### Verification
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master`. Read the commit
-body, authorship, trailers, and linked submission. |
-| 2 | Inspected `git show --numstat --patch`, the complete local quirk
-table, the match macro, and the GPIO setup. Confirmed one insertion and
-the two active-high masks. |
-| 3 | Ran line-limited blame, path-limited file and author histories,
-commit inspection, and release-tag ancestry checks. Verified the codec
-and helper origins, sibling entries, and local ancestry. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revisions and
-Iwai’s reply from the thread mailbox. The browser and direct archive GET
-searches failed. Lore’s mailbox search succeeded for the sound,
-combined, and stable archives. A separate known-model query confirmed
-the stable search endpoint worked. |
-| 5 | Traced the probe, SSID lookup, fixup dispatch, GPIO
-initialization, control-write notification, LED trigger, and brightness
-callback in local source. Compared sibling GPIO mappings. |
-| 6 | Checked `git describe HEAD`, the Makefile, source IDs, historical
-paths, and ancestry. Tested normal apply, reduced-context apply, and a
-three-way merge. Compiled the merged object in a temporary directory and
-confirmed the tracked driver still matched `HEAD`. The local `.config`
-disables this codec, so the compile was an isolated object check. |
-| 7 | Read the SOUND `MAINTAINERS` entry and the latest path-limited HDA
-and Conexant histories. |
-| 8 | Checked Kconfig selection, mixer write-access checks, trigger
-dispatch, exact subsystem matching, and the author’s physical
-observations. |
-| 9 | Compared the verified change with the local stable rules.
-**Unverified:** runtime on v7.3.6 hardware, the Windows package
-contents, and the total affected population. The verdict relies on the
-local code and the documented physical test. |
+- **Phase 1.** Used path-limited subject history to locate the commit,
+  read its full message and trailers with `git show`, and confirmed its
+  ancestry in `origin/master`. The local `Makefile` and exact release
+  tag independently identify the target as `v7.3.6`.
+- **Phase 2.** Checked the patch, `--stat`, and `--numstat`. Read the
+  UAC2 raw-data definition, format parser, DSD helper, device-match
+  macro, and table lookup to verify the before-and-after behavior.
+- **Phase 3.** Ran bounded `git blame` on the parser, DSD gate, and
+  surrounding table entries. Checked release ancestry with `git merge-
+  base --is-ancestor`. Inspected the file history, author history, Fosi
+  diff, comparable quirks, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` and its `-a`, `-w`, and `-m` modes. The
+  initial patch-ID lookup returned a server error. Author/subject
+  matching recovered the thread, and I read both messages. Direct
+  archive web requests failed, including an HTTP 403 on the stable
+  search. Searches through `liblore` recovered the sound-list results
+  and returned no device-specific stable match. The stable control query
+  succeeded.
+- **Phase 5.** Traced local definitions and call sites from USB probe
+  through UAC2 parsing, stream registration, PCM open, and hardware-
+  parameter selection. Confirmed the existing `DSD_U32_BE` userspace
+  format definition and sibling device entries.
+- **Phase 6.** Searched local code and history by product name and ID.
+  Tested the committed diff with ordinary and extended context, tested
+  three-way application in an isolated index, and applied the mailed
+  patch to a temporary copy. Compared the results byte-for-byte. Built
+  the patched `quirks.o` and verified its symbols. The inspected
+  checkout files had no diff against HEAD.
+- **Phases 7–8.** Inspected the latest 20 subsystem commits, Kconfig,
+  the driver Makefile, `.config`, PCM format checks, and attached USB
+  IDs. No Macaron was attached. Playback verification comes from the
+  author’s report.
+- **Phase 9.** Compared the verified scope, test evidence, user impact,
+  and application results with the checked-out stable rules. Neither the
+  unknown first affected release nor the unknown user count is needed to
+  establish applicability to `v7.3.6`.
 
 **YES**
 
- sound/hda/codecs/conexant.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
-index a141c94eee13b..88651a36dd337 100644
---- a/sound/hda/codecs/conexant.c
-+++ b/sound/hda/codecs/conexant.c
-@@ -1193,6 +1193,7 @@ static const struct hda_quirk cxt5066_fixups[] = {
- 	SND_PCI_QUIRK(0x1025, 0x1937, "Acer Aspire Go 16", CXT_FIXUP_ACER_ASPIRE_GO_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8079, "HP EliteBook 840 G3", CXT_FIXUP_HP_DOCK),
- 	SND_PCI_QUIRK(0x103c, 0x807C, "HP EliteBook 820 G3", CXT_FIXUP_HP_DOCK),
-+	SND_PCI_QUIRK(0x103c, 0x80d6, "HP ZBook 17 G3", CXT_FIXUP_MUTE_LED_GPIO),
- 	SND_PCI_QUIRK(0x103c, 0x80FD, "HP ProBook 640 G2", CXT_FIXUP_HP_DOCK),
- 	SND_PCI_QUIRK(0x103c, 0x8115, "HP Z1 Gen3", CXT_FIXUP_HP_GATE_MIC),
- 	SND_PCI_QUIRK(0x103c, 0x814f, "HP ZBook 15u G3", CXT_FIXUP_MUTE_LED_GPIO),
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 55842484c706e..735e114962676 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2722,6 +2722,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x262a, 0x9302, /* ddHiFi TC44C */
+ 		   QUIRK_FLAG_DSD_RAW),
++	DEVICE_FLG(0x262a, 0x1a0b, /* iBasso Macaron */
++		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x2772, 0x0502, /* Musical Fidelity M6s DAC */
+ 		   0), /* for avoiding QUIRK_FLAG_DSD_RAW with vendor match */
+ 	DEVICE_FLG(0x2912, 0x30c8, /* Audioengine D1 */
 -- 
 2.53.0
 
