@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7849360C855D
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4A660C9C68
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=X/bq0CB1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=MtukLodT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6WZkR/w
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 7897A60511;
-	Mon, 21 Dec 2026 18:43:42 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 7897A60511
+	by alsa0.perex.cz (Postfix) with ESMTPS id A95E76046A;
+	Mon, 21 Dec 2026 18:43:59 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A95E76046A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875032;
-	bh=OT5jtKMsDTnUEJLHtJn1HEpHTUqtm1en7f3j/OHt64g=;
+	s=default; t=1797875049;
+	bh=5/lEKROG3A+gKrlvCYqp7b3gykPTtv1EMaIRV8UlYi4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=X/bq0CB1LJ/Fu1QwZJGG7Ygi061PFDrV1loh9Ax8CTyWot8KKibjFwbubuUrdr0aG
-	 uxQW6cWGcBccuCY1/yoMYZo53R/t2RaJvNZqy8otYBE11kbmS6WEFNTiFKMMMDJleh
-	 nXLamsup+qVb+uT6ulnMkPISl7Q1AZD8igW6amg8=
+	b=MtukLodTPMYvW1pKlVd7JsI8/wAmG4wr6CWvegRe3I0VHWrTaLYn/rExUUK68+Ct2
+	 poLq8n+akd4Uy7106aZhHiw7s5aQVsf3bpb9fpictltGUHXxZgwFczZ5TSINgCu5Iz
+	 OvTP8sacmycR9TnBzNh8H4cK102scgUo3akX2n9w=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 5F8DDF899CA; Mon, 21 Dec 2026 18:34:58 +0100 (CET)
+	id 40A79F899DC; Mon, 21 Dec 2026 18:35:06 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 16B4CF899C8;
-	Mon, 21 Dec 2026 18:34:58 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id BA636F899DF;
+	Mon, 21 Dec 2026 18:35:06 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 88030F8063D; Mon, 21 Dec 2026 18:34:52 +0100 (CET)
+	id 2233FF80631; Mon, 21 Dec 2026 18:35:01 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,69 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874488;
-	b=kedsa+1lPQnuVfQVv61sqdnGhfyhu1eFsYg/fGHmiEDxw+skvlZ3QDtkDMIQzRwUPlbU
-	 pPKuTqK0F1QEdfR7rZ+gts9sEKrvsoY447QOI4jbmi252Yjt1EpSU8Fkf5SE8S6jOR8Rh
-	 WpIc6ZEMyLO5bOsk6GvMwnjMgu8z0EH5FC8xpEzfZIMAEuwGQ59xNRG7RfhPGVQt4FENL
-	 twYPrK2yFqohmrqPp0zX8/6OYMDF6/5SSpAanEHrLyWM3aY84iUCvXPTAACgp55Jyz4Lm
-	 Qj7Mto1CGCgVRBYu1iZGJUAI584Q3Cm5w124zHShRzR7XHFJEfGfch6gEN/10SIiq0w==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874499;
+	b=O/fIptiZQzEzFslHHYoR4GaBIJI5QJlcC+oKB2jOi/WG7RJNfHMlOynqHCp6CrJLfQAa
+	 K35mPvX9RACzRUMn9gzfR8noCjQhWV2hV3BCXDTxXPTG6RyR/MxZrMZR+ws57ebt9XvWG
+	 QS5M+wVLEDa94dz89w0c+GYVLDUdOkbfmbM/kU2KgMLFAxewo9exIWfgZWZxM9mCgMlVN
+	 z1ruKSlbB9uUhnjwtjlQeAEnXJAlPolGK2b9YMi+ohjpwtilD9ULmJrQr4AFWw+WaWx3k
+	 4MmHM0f3RCvt3wsCWDkZmOk7CFujXTghYI9BI/tIZqcsDX+7qFKGRP8fGU/05cr1mow==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874488;
+	c=relaxed/simple; t=1797874499;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=OT5jtKMsDTnUEJLHtJn1HEpHTUqtm1en7f3j/OHt64g=;
-	b=G9SqN7ekfJcpQtbqoR2wHtWvXGpLO07Q+PpT5W26tIqHJj4VRZJbGEs29jK3mfs4qehE
-	 DFEBj+MQx1Boi4VYz+l90t3V6qNh4umvOa5DH/mKDrfqWG+wNOV18I6y7qcQU9kWI9L93
-	 vA72mApggrTj5n0V5hRyA3bp0t8b8JvHkZ3NMpXze2LvcZZze/gX3ryOjYlkCUeodgMFE
-	 YDMbgsBn0n+7x1aL5js9+89cfidFQd6d5EcuG8pkkYMrE4UeapeZ04L8YBniJ5O+PxKfT
-	 EolNQcKxiJB9bZvqLV/DOYy2GMT7A1tg4qwogQbi/4QSbgIjcRdMWVPBrauBR53uiEA==
+	bh=5/lEKROG3A+gKrlvCYqp7b3gykPTtv1EMaIRV8UlYi4=;
+	b=o1oMLuPk2M3mJ/dK8ulryavA05F+z/qM8W45blUvsjxdmK9y3AQHq0Aah88nqA0r/Frv
+	 Ql5MJ13/PqI9rCrSpWYYtNmDCSRLngdS9L2JMm2LDWLYNXfduffOnOC5RviRrHotfqdv/
+	 zaeCY99fgERtwGYfByHRK2Y5cXbsIgrDq/9JV6wm0oz25lZ2xcLLLe7QzmQoRIkK0rFEf
+	 n/m8cSK6xMGMB7bS75UtG/nJ2szSTMmzgfHsITRTfyY9A9lKtaKx9ii0mcmbwZ4l7eb67
+	 YTLlA9I9pDppHPNeJc399+wOsonZCSojpqvh1kZ8lsWNa+1X45FRQtMKXrOzUK2I0Og==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=cJJendfF;
+ header.s=k20260515 header.b="U6WZkR/w";
 	arc=none smtp.remote-ip=172.105.4.254
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id B3931F8985A
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:46 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz B3931F8985A
+	by alsa1.perex.cz (Postfix) with ESMTPS id 13655F80C6E
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:34:58 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 13655F80C6E
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=cJJendfF
+ header.s=k20260515 header.b=U6WZkR/w
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7DC68624FA;
-	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76491F000DD;
-	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1D9FC62510;
+	Mon, 21 Dec 2026 17:34:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4A211F000DD;
+	Mon, 21 Dec 2026 17:34:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874485;
-	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
+	s=k20260515; t=1797874496;
+	bh=rfK3kyihjFnTNY890MImydN9ZqON9bzSGyV1Vzu40Os=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cJJendfFMwx/kH3ZUKEZB5JMftghnqN5fslzce5cknc9UHnGyTzd8B5p7bTY5YB/b
-	 ir1s/+Z8dwJWZnpdRntlbykiOU9ngVMr8I98k0fAHW8DfRD4otEK7Lwhj0+Mi5T60E
-	 XB2ioamq3S6a+Nl3BsYtEE0TykUftSH3NFLwx1dgCudqROatgFfZaPgETkVdEsENoM
-	 JSQjTjEGk6BSGchtEe3r1YqlN/vczfKEhJFkHDNfYS3vL94SUiXzaOuwl5zvh7sX3H
-	 Z4wRTfzF4iYnhYJ6MWNkNKUHzBTDSX9kdjjr6824TtY3/WI7mRNdP/59x+c8bXa4UB
-	 4bYRkfc3CAqRQ==
+	b=U6WZkR/w5/XIJ7HZzQQx8OBQx4HH/tk1TUd91Z21uCn1kgacQeUHGsdSpAHRUjeDq
+	 0gCqO1G1/FgbEkaGppUycC1hCPBitm4mifCazf8QB8Y2n3xnmdh4VGIGd+HXF1aWu+
+	 mpAB5zK3ZtAHzkuwP9YKDDpNmpmYEOaDO2Gi5PjHCw19q0zrI54nBiLaQCmjaf1iVH
+	 sAuVNUDrdj1D9Xin4FWExwfZqXunO5v3rSkO18uotQ98GDBb5TnGSlnXiODuT4YAMH
+	 DQM3QPETG05BwB1BdAkpIHJea03lPqvXhLFmnUth1+lxZLqDlYjYCgDO5degH7u0C1
+	 yM2X8kwH6UI1w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fabio Estevam <festevam@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	shengjiu.wang@gmail.com,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
-	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: fsl_utils: Tolerate fractional PLL
- rate residue
-Date: Mon, 21 Dec 2026 12:00:08 -0500
-Message-ID: <20261221171316.1184659-693-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable bass speakers on HONOR
+ MagicBook Pro 16 2024
+Date: Mon, 21 Dec 2026 12:00:16 -0500
+Message-ID: <20261221171316.1184659-701-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,10 +106,9 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: YX37PRRR4AGNRHVKGPQYY2VCWSULIJK7
-X-Message-ID-Hash: YX37PRRR4AGNRHVKGPQYY2VCWSULIJK7
+Message-ID-Hash: 7J3UX3O6UUE7ONNBTPFAE4IOI3VRNRPZ
+X-Message-ID-Hash: 7J3UX3O6UUE7ONNBTPFAE4IOI3VRNRPZ
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -125,7 +120,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/YX37PRRR4AGNRHVKGPQYY2VCWSULIJK7/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/7J3UX3O6UUE7ONNBTPFAE4IOI3VRNRPZ/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -133,266 +128,290 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Fabio Estevam <festevam@gmail.com>
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-[ Upstream commit cc3fc99f1bce93c3ae3771ef98cb91a566da857e ]
+[ Upstream commit 1e3e378d63be4e5887f5753c00562dcbcebf00aa ]
 
-fsl_asoc_constrain_rates() admits a sample rate only when an audio PLL
-divides it exactly. On i.MX8M Plus, fractional audio PLLs may read a few
-hertz off their nominal rate after clk_set_rate(). For example,
-audio_pll1 can read 393215997 Hz after restoring 393216000 Hz.
+The HONOR MagicBook Pro 16 2024 (DRA-XX, board M1020, ALC256, SSID
+1ee7:204e) has two tweeters and four woofers. The BIOS only configures
+the tweeter pin 0x1b; the woofer pin 0x14 is left at 0x411111f0, so the
+woofers stay silent.
 
-This residue can make the helper exclude a valid sample-rate family,
-causing a 48 kHz stream to fail or be resampled after PLL trimming.
-Accept remainders within 100 Hz of either end of the divisor range.
-The other rate family differs by tens of kilohertz, so the tolerance
-does not make the families overlap.
+Pin 0x14 can only be connected to DAC 0x02, while the parser puts the
+tweeters on DAC 0x03, which turns the second speaker pair into channels
+3/4 that a stereo stream never reaches (and SOF on Meteor Lake only
+exposes a 2-channel HDA analog PCM). Configure 0x14 as an internal
+speaker and restrict 0x1b to DAC 0x02, so both speaker pairs play the
+stereo stream with a shared volume control, as on Windows.
 
-Observed on a custom i.MX8MP-based board: after 44.1 kHz playback and
-PLL trimming, subsequent 48 kHz playback was silently resampled.
+Tested on DRA-XX with SOF (sof-hda-generic-2ch.tplg): woofers and
+tweeters play together, headphone auto-mute and the DMICs keep
+working.
 
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
-Link: https://patch.msgid.link/20261019224724.236388-1-festevam@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+Link: https://patch.msgid.link/20260927210455.13938-1-mfthesun@vivaldi.net
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ASoC: fsl_utils: Tolerate fractional PLL rate residue
-(upstream cc3fc99f1bce9)
+# Should "ALSA: hda/realtek: Enable bass speakers on HONOR MagicBook Pro
+16 2024" go to 7.3.y?
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem `ASoC: fsl_utils`. The verb is "Tolerate", which
-  here means it corrects an over-strict check. The commit stops the
-  helper from rejecting valid sample-rate families when an audio PLL
-  reads a few Hz off its nominal rate.
-- **1.2** Tags: only the author's SoB (Fabio Estevam), `Link:
-  patch.msgid.link/20261019224724.236388-1-festevam@gmail.com`, and Mark
-  Brown's SoB. There is no Reported-by, Tested-by, Reviewed-by, Fixes:
-  or Cc: stable.
-- **1.3** The bug: `fsl_asoc_constrain_rates()` only admits a rate when
-  a PLL rate divides it exactly. i.MX8MP fractional PLLs can read
-  slightly off after `clk_set_rate()`, for example 393215997 instead of
-  393216000. When that happens the whole 48 kHz family is dropped from
-  the hw constraint. The commit reports this was observed on a custom
-  i.MX8MP board: after 44.1 kHz playback and PLL trimming, 48 kHz
-  playback was silently resampled, and the message says the stream could
-  also fail.
-- **1.4** This is an explicit functional bug fix. It is not a feature.
+**Recommendation: YES for this tree (v7.3.6), taken together with its
+upstream follow-up 5cc1749b5f154.** This is a hardware quirk: a new SSID
+entry for one laptop (1ee7:204e) that makes its second speaker pair
+work. Only that machine is affected, the commit was tested on real
+hardware, and all four hunks apply here with minor enum-context fuzz.
 
-### Phase 2: Diff analysis
-- **2.1** One file, `sound/soc/fsl/fsl_utils.c`, +22/-3. It adds the
-  `FSL_RATE_CONSTR_TOL_HZ` define and changes only
-  `fsl_asoc_constrain_rates()`. Surgical.
-- **2.2** Before, a rate was accepted only if `do_div(clk_rate[j], rate)
-  == 0`. After, it is accepted if the remainder is ≤100 or ≥rate−100.
-  The rest of the logic is unchanged: zero-rate clocks are skipped, and
-  an empty result still falls back to the original list.
-- **2.3** Logic/correctness fix: exact-match arithmetic was applied to
-  clocks whose readback is quantized.
-- **2.4** The fix is obviously correct. `rate` is at least 8000, so
-  `rate - 100` cannot underflow, and the u32 remainder from `do_div` is
-  handled correctly. I simulated every rate in the SAI, MICFIL and XCVR
-  lists against 393216000/393215997, 361267200/361267197,
-  24.576M/22.5792M and 49.152M/45.1584M. The tolerance accepts exactly
-  the same set as an exact match, and the two families never mix. The
-  worst cross-family remainder for the PLLs is 3200 Hz or more.
-  Regression risk is very low.
+## Phase 1: Commit message
+- **1.1 Subject.** `ALSA: hda/realtek:`, verb "Enable". It turns on the
+  second speaker pair on the HONOR DRA-XX (ALC256), which the BIOS
+  leaves unconfigured.
+  Record: [ALSA hda/realtek] [Enable] [quirk that turns on the silent
+  woofer/tweeter pair]
+- **1.2 Tags.**
+  - Assisted-by: LLM
+  - SoB by the author (Denis Yakovlev) and the maintainer (Takashi Iwai)
+  - Link: to patch.msgid
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable.
+  Record: author plus maintainer SoB only; no tags of note.
+- **1.3 Body.** The BIOS leaves pin 0x14 at 0x411111f0 (unconnected), so
+  one speaker pair is silent. The commit sets 0x14 to an internal
+  speaker and restricts 0x1b to DAC 0x02. It was tested on DRA-XX with
+  SOF.
+  Record: [silent speaker pair on a specific laptop] [symptom: missing
+  audio from 2 of 6 speakers] [no version info] [BIOS pin
+  misconfiguration]
+- **1.4 Hidden fix?** Not hidden. It is a plain hardware quirk.
+  Record: hardware-quirk category.
 
-### Phase 3: Git history
-- **3.1** git blame: every line of the loop comes from 820bcaeb1ff57
-  "ASoC: fsl_utils: Add function to constrain rates" (Nov 2024, v6.14
-  cycle). SAI and XCVR started using it through 4edc98598be43 and
-  b622b677d255b; MICFIL was switched to it by daf7a173fc7c4.
-- **3.2** There is no Fixes: tag. Logically the bug dates back to
-  820bcaeb1ff57, which is in this tree.
-- **3.3** The file has had no churn since. The blob in v7.3.6
-  (`7651c64bc8373`) is identical to the upstream parent, so there are no
-  prerequisites. It is a standalone single patch.
-- **3.4** The author, Fabio Estevam, is a long-time i.MX contributor.
-  The patch was applied by Mark Brown, the ASoC maintainer.
-- **3.5** There are no dependencies.
+## Phase 2: Diff
+- **2.1 Inventory.** One file, +27 lines:
+  - a new `alc256_fixup_honor_dra_xx_share_dac()`
+  - two enum entries
+  - two fixup table entries
+  - one `SND_PCI_QUIRK` line
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig`: only v1 exists, and the applied version is that v1.
-  The thread has two messages: the patch and Mark's "Applied to
-  for-7.4". It then reached Linus through `asoc-fix-v7.4-merge-window`,
-  a fixes pull. There were no objections and no review comments.
-- **4.2** Recipients were Mark Brown, Shengjiu Wang (fsl ASoC reviewer)
-  and linux-sound.
-- **4.3** There is no external bug report beyond the author's own
-  observation.
-- **4.4** Not part of a series.
-- **4.5** A lei search found no stable-list discussion. 7.3.7, 6.18.66
-  and 6.12.120 do not carry it.
+  Record: single-file, surgical, data-only plus a 5-line fixup function.
+- **2.2 Code flow.** Before, SSID 1ee7:204e matched no quirk and the
+  BIOS pin config was used as-is. After, pin 0x14 becomes 0x90170111
+  and, at PRE_PROBE, the connection list of 0x1b is overridden to DAC
+  0x02.
+- **2.3 Category.** (h) hardware workaround: a pin-config table entry
+  plus an SSID quirk entry.
+- **2.4 Quality.**
+  - The same pattern exists right next to it
+    (`alc285_fixup_speaker2_to_dac1`, `alc294_fixup_bass_speaker_15`).
+  - Regression risk is limited to this one SSID.
+  - The later upstream follow-up 5cc1749b5f154 found the 0x1b DAC
+    override unnecessary ("the override changes nothing", routing
+    identical). It also says the speaker roles in the comment were
+    swapped. So part of this commit is superfluous, but the follow-up
+    does not describe it as harmful.
 
-### Phase 5: Semantic analysis
-- **5.1–5.2** The one modified function, `fsl_asoc_constrain_rates()`,
-  has three callers. All of them call it at probe:
-  - `fsl_sai.c:1608`, with pll8k/pll11k
-  - `fsl_micfil.c:1548`, with pll8k/pll11k/clkext3
-  - `fsl_xcvr.c:1657`, spdif_only parts
-- **5.3** The result feeds `snd_pcm_hw_constraint_list()` at stream
-  startup (`fsl_sai.c:999`, `fsl_micfil.c:714`). Whatever rate list is
-  computed at probe is what userspace can open.
-- **5.4** The bug is reached whenever one of these drivers probes while
-  a PLL reads a non-exact rate. That can happen through a module load or
-  a deferred probe after audio clock activity.
-  - I checked `clk-pll14xx.c` in this tree.
-    `imx_pll14xx_calc_settings()` takes a "kdiv-only" path when the
-    target is within range of the current m/p/s. That path produces
-    quantized rates; for example, m=262, p=2, s=3 gives 393215995.
-  - The full search happens to land on exact readings: 393216000 with
-    m=655, p=5, s=3, and 361267200 with m=497, p=33, s=0.
-  - So whether the bug shows up depends on prior PLL state.
-- **5.5** No other driver repeats this exact-division pattern; the
-  helper is the single shared implementation.
+## Phase 3: Git history
+- **3.1 Blame.** The neighbouring sibling quirk for HONOR MRB-XXX M1020
+  (d9448dca42354) has been in the tree since v7.1-rc1. The code this
+  commit hooks into already exists here.
+- **3.2 Fixes: tag.** None to follow. Two later upstream commits carry
+  `Fixes: 1e3e378d63be`, both in v7.4-rc1:
+  - af53cdc10cdea "Enable headset mic on HONOR MagicBook Pro 16 2024"
+  - 5cc1749b5f154 "Drop unneeded DAC override for HONOR MagicBook Pro 16
+    2024"
+- **3.3 File history.** 7.3.y is actively taking comparable realtek
+  quirks, for example 33aae36d6e6f6 "Enable bass speakers on Alienware
+  m17 R3" and 99ccb7bc18e87 "Fix speakers on ASUS ExpertBook PM3606CHA".
+  This commit is standalone.
+- **3.4 Author.** An end user and the hardware owner, who also wrote
+  both follow-ups. The patch was applied by the subsystem maintainer.
+- **3.5 Dependencies.** None. `snd_hda_override_conn_list()` exists in
+  `include/sound/hda_codec.h:372`.
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The helper and all three callers are
-  present, so the buggy code exists here.
-- **6.2** The patch passes `git apply --check` cleanly, and the base
-  blob is identical to upstream.
-- **6.3** No other fix for this problem is present.
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found a single revision (v1) at
+  https://patch.msgid.link/20260927210455.13938-1-mfthesun@vivaldi.net.
+  Takashi replied "Applied to for-next branch now." There was no other
+  review, no objections and no stable nomination.
+  - The note below the cut says it was tested on the DRA-XX "applied to
+    the Ubuntu 7.0.0-34 kernel sources". That is an older base than 7.3,
+    so it is good evidence it works on older code.
+- **4.2 Reviewers.** Only Takashi, the maintainer, who applied it.
+- **4.3 Bug report.** There is no separate report; the author is the
+  affected user.
+- **4.4 Related patches.** The two follow-ups were each applied by
+  Takashi with no further discussion. Under the follow-up's cut: "Not
+  tested with the legacy HDA driver."
+- **4.5 Stable list.** A lei search found no HONOR or DRA_XX specific
+  threads on stable@.
 
-### Phase 7: Subsystem
-- **7.1** ASoC driver for NXP i.MX8M/i.MX9 SoC audio. It is a peripheral
-  subsystem, but widely deployed in embedded and industrial boards.
-- **7.2** Active subsystem with steady fixes.
+## Phase 5: Semantics
+- **5.1** New function `alc256_fixup_honor_dra_xx_share_dac()`.
+- **5.2** Called only through the fixup chain at codec probe, and only
+  when the PCI SSID is 1ee7:204e.
+- **5.3** It calls only `snd_hda_override_conn_list()`.
+- **5.4** Reached at driver probe on that one laptop model. It is not
+  reachable on any other hardware.
+- **5.5** The same DAC-override pattern is used in sibling fixups in
+  this file.
 
-### Phase 8: Impact and risk
-- **8.1** Affected users: i.MX8MM, 8MN, 8MP and i.MX9x boards using SAI,
-  MICFIL or XCVR.
-- **8.2** Trigger: a PLL reads non-exact at probe time because of
-  earlier rate changes or bootloader PLL settings that steer the kdiv-
-  only path. It is not triggerable by unprivileged users in a security
-  sense.
-- **8.3** Failure mode: a whole sample-rate family is silently removed.
-  `hw:` opens at 48 kHz fail, or the plug layer resamples, which
-  degrades audio. Severity is MEDIUM: a functional audio regression with
-  no crash.
-- **8.4**
-  - Benefit: moderate. Correct rate exposure restores native 48k-family
-    playback and capture.
-  - Risk: very low. The change is 22 lines in one function, the
-    tolerance only widens acceptance by ≤100 Hz, and I verified that
-    rate families cannot overlap.
+## Phase 6: This tree
+- **6.1** The tree is v7.3.6. `alc269.c` has the HONOR MRB quirk and the
+  ALC256 infrastructure, and no existing entry for 0x204e.
+- **6.2** A plain `git apply --check` fails on the enum hunk. The 7.3
+  tree has an extra entry `ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED`
+  next to the context line. With `-C1` all four hunks apply at the right
+  spots. This is trivial context fuzz.
+- **6.3** No related fix is present. 5cc1749b5f154 and af53cdc10cdea are
+  absent here; both depend on this commit and both carry a Fixes: tag
+  pointing at it.
 
-### Phase 9: Synthesis
-- **For:**
-  - It fixes a real, observed bug that is visible to users.
-  - It is tiny, self-contained and applies cleanly.
-  - It went upstream through a fixes pull from the ASoC maintainer.
-  - The buggy helper has been present since v6.14 and is in this tree.
-  - There is no API or behavior change beyond correct rate admission.
-- **Against:**
-  - It is not a crash, security or corruption issue.
-  - The trigger depends on PLL state at probe time.
-  - There is a single reporter on a custom board.
-- **Stable rules:**
-  1. Correct: PASS, verified by reading the code and by arithmetic
-     simulation.
-  2. Real bug: PASS, observed by the author.
-  3. Important: PASS in its borderline form; audio streams fail or are
-     silently resampled.
-  4. Small: PASS, +22/-3 in one function.
-  5. No new feature or API: PASS.
-  6. Applies: PASS, clean.
-- **Exception category:** this is close to a hardware workaround, since
-  it tolerates fractional-PLL quantization.
+## Phase 7: Subsystem
+Sound / HDA realtek. The subsystem is IMPORTANT, but this change is
+device-specific. The file is very active, with steady quirk additions in
+7.3.y.
 
-### Verification
-- [Phase 1] Read the commit message and the patch mail in the thread
-  mbox. No below-fold notes; tags as listed above.
-- [Phase 2] Read the diff and the in-tree function at
-  `fsl_utils.c:168-199`. A Python simulation of the rate lists against
-  nominal and off-by-3 Hz PLL rates shows the tolerance never admits the
-  other family.
-- [Phase 3] `git describe HEAD` gives v7.3.6. git blame attributes the
-  loop to 820bcaeb1ff57, and `git describe --contains` places that in
-  the v6.14 cycle. The file blob equals
-  `cc3fc99f1bce9~1:sound/soc/fsl/fsl_utils.c`. Callers were adopted via
-  4edc98598be43, b622b677d255b and daf7a173fc7c4.
-- [Phase 4] `b4 dig -a` shows only v1. `b4 dig -w` shows broonie,
-  shengjiu.wang and linux-sound as recipients. The mbox shows only
-  Mark's "Applied" reply. `git log v7.3..origin/master` shows the commit
-  landed with the asoc-fix-v7.4-merge-window merge. The lei search found
-  no stable discussion and no stable release containing the fix.
-- [Phase 5] git grep found the three callers, all in probe paths, and
-  the constraint use at stream startup. Read `clk-pll14xx.c:110-238`:
-  the kdiv-only path and floor division in `pll14xx_calc_rate()` explain
-  the non-exact readback.
-- [Phase 6] `git apply --check` of the upstream patch on this tree
-  succeeds.
-- UNVERIFIED: I did not trace the exact upstream clock path by which
-  "PLL trimming" happens at runtime on i.MX8MP. The author's scenario
-  may involve board-specific or userspace-driven PLL rate changes. In
-  mainline, as in this tree, the helper only runs at probe, so in-tree
-  exposure needs a probe after the PLL was moved, or a bootloader-
-  dependent kdiv-only setting at boot.
-- UNVERIFIED: whether specific shipping boards hit this at boot.
+## Phase 8: Impact and risk
+- **8.1 Who is affected:** owners of the HONOR MagicBook Pro 16 2024
+  only.
+- **8.2 Trigger:** every boot on that laptop.
+- **8.3 Severity:** MEDIUM. Two of the six speakers are silent. Nothing
+  crashes, but this is the kind of hardware enablement quirks exist for.
+- **8.4 Benefit vs risk:** moderate benefit, near-zero risk (SSID-gated,
+  data-only).
 
-Conclusion: a small, clearly correct fix for a real audio bug in code
-this tree carries. It applies cleanly, and the regression risk is
-negligible.
+## Phase 9: Synthesis
+**For backporting:**
+- It is a hardware quirk, a category stable routinely takes.
+- It is SSID-gated, with zero effect on other machines.
+- It was tested on real hardware with a 7.0-based kernel.
+- It was applied by the maintainer, and similar quirks are in 7.3.y
+  already.
+
+**Against:**
+- The DAC-override half was later declared unneeded upstream
+  (5cc1749b5f154).
+- Takashi applied it via for-next rather than for-linus.
+
+**Unresolved:** whether the override affects suspend/resume. The follow-
+up only says that "without it they also keep working after
+suspend/resume".
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS (hardware test, standard pattern).
+2. Real bug: PASS (silent speakers).
+3. Important issue: PASS for the quirk exception (hardware enablement),
+   not a crash.
+4. Small and contained: PASS (+27 lines, one file).
+5. No new features or APIs: PASS (quirk table entry).
+6. Applies to this tree: PASS with trivial context fuzz.
+
+**Exception category:** hardware quirk / workaround.
+
+**Decision:** YES. It should travel with 5cc1749b5f154, which removes
+the needless override and corrects the pin comment. af53cdc10cdea
+(headset mic) is an optional extra. Both carry Fixes: tags pointing at
+this commit and both sit in the same v7.4-rc1 window.
+
+## Verification
+- [Phase 1] Read the full upstream commit 1e3e378d63be: no Fixes:,
+  Reported-by: or Tested-by: tags; Assisted-by: LLM.
+- [Phase 2] Diff: +27 lines in `sound/hda/codecs/realtek/alc269.c`; one
+  fixup func, two enums, two fixup entries, one SSID line.
+- [Phase 3] `git describe` and Makefile: the local tree is v7.3.6.
+- [Phase 3] `git merge-base --is-ancestor`: 1e3e378d63be, af53cdc10cdea
+  and 5cc1749b5f154 are all in v7.4-rc1 and none is in this tree.
+- [Phase 3] `git show 5cc1749b5f154`: it drops the DAC override as a no-
+  op and fixes the comment, with `Fixes: 1e3e378d63be`.
+- [Phase 3] `git show af53cdc10cdea`: it adds headset mic pin 0x19 and
+  headset mode, with `Fixes: 1e3e378d63be`.
+- [Phase 3] d9448dca42354 (sibling HONOR MRB quirk) dates from v7.1-rc1
+  and is present here.
+- [Phase 3] `git log -- alc269.c`: comparable quirks (33aae36d6e6f6,
+  99ccb7bc18e87) are in this tree.
+- [Phase 4] `b4 dig -a`: single v1 revision.
+- [Phase 4] lei fetch of all three threads: the only replies are
+  Takashi's "Applied to for-next".
+- [Phase 4] Below-the-cut note: tested on Ubuntu 7.0.0-34 sources on
+  DRA-XX hardware.
+- [Phase 4] lei search of stable@: no HONOR or DRA_XX threads.
+- [Phase 5] `snd_hda_override_conn_list` declared at
+  `include/sound/hda_codec.h:372`.
+- [Phase 6] `grep 0x204e`: no existing quirk in this tree.
+- [Phase 6] `git apply --check`: the enum hunk fails at default context;
+  with `-C1` all four hunks apply.
+- UNVERIFIED: whether the 0x1b DAC override causes any suspend/resume
+  difference. The follow-up's wording is ambiguous, which is one more
+  reason to ship 5cc1749b5f154 alongside it.
+- UNVERIFIED: behaviour with the legacy HDA driver as opposed to SOF;
+  neither patch was tested that way.
 
 **YES**
 
- sound/soc/fsl/fsl_utils.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/sound/soc/fsl/fsl_utils.c b/sound/soc/fsl/fsl_utils.c
-index 7651c64bc8373..74c6ebc0e3d9f 100644
---- a/sound/soc/fsl/fsl_utils.c
-+++ b/sound/soc/fsl/fsl_utils.c
-@@ -153,6 +153,9 @@ void fsl_asoc_reparent_pll_clocks(struct device *dev, struct clk *clk,
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index e3e6f1ec3cd15..a0e0405d713d3 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -2771,6 +2771,17 @@ static void alc294_fixup_bass_speaker_15(struct hda_codec *codec,
+ 	}
  }
- EXPORT_SYMBOL(fsl_asoc_reparent_pll_clocks);
  
-+/* Fractional audio PLLs may sit a few Hz off nominal */
-+#define FSL_RATE_CONSTR_TOL_HZ	100
++/* route Speaker (0x1b) to DAC 0x02, the only DAC reachable from Bass Speaker (0x14) */
++static void alc256_fixup_honor_dra_xx_share_dac(struct hda_codec *codec,
++						const struct hda_fixup *fix, int action)
++{
++	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
++		static const hda_nid_t conn[] = { 0x02 };
 +
- /**
-  * fsl_asoc_constrain_rates - constrain rates according to clocks
-  *
-@@ -172,6 +175,7 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
- {
- 	int i, j, k = 0;
- 	u64 clk_rate[3];
-+	u32 rate, rem;
- 
- 	*target_constr = *original_constr;
- 	if (pll8k_clk || pll11k_clk || ext_clk) {
-@@ -181,10 +185,25 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
- 			clk_rate[0] = clk_get_rate(pll8k_clk);
- 			clk_rate[1] = clk_get_rate(pll11k_clk);
- 			clk_rate[2] = clk_get_rate(ext_clk);
-+			rate = original_constr->list[i];
- 			for (j = 0; j < 3; j++) {
--				if (clk_rate[j] != 0 &&
--				    do_div(clk_rate[j], original_constr->list[i]) == 0) {
--					target_rates[k++] = original_constr->list[i];
-+				if (clk_rate[j] == 0)
-+					continue;
-+				rem = do_div(clk_rate[j], rate);
-+				/*
-+				 * The audio PLLs are fractional and cannot
-+				 * always reproduce their nominal rate: after
-+				 * any clk_set_rate() they may sit a few Hz
-+				 * off (observed on i.MX8M Plus: audio_pll1
-+				 * reads 393215997 after restoring 393216000),
-+				 * which must not disqualify the entire rate
-+				 * family. Accept near-integer ratios; the
-+				 * other family misses by tens of kHz, so a
-+				 * small tolerance cannot mix families.
-+				 */
-+				if (rem <= FSL_RATE_CONSTR_TOL_HZ ||
-+				    rem >= rate - FSL_RATE_CONSTR_TOL_HZ) {
-+					target_rates[k++] = rate;
- 					target_constr->count++;
- 					break;
- 				}
++		snd_hda_override_conn_list(codec, 0x1b, ARRAY_SIZE(conn), conn);
++	}
++}
++
+ /* Hook to update amp GPIO4 for automute */
+ static void alc280_hp_gpio4_automute_hook(struct hda_codec *codec,
+ 					  struct hda_jack_callback *jack)
+@@ -4482,6 +4493,8 @@ enum {
+ 	ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED,
+ 	ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED,
+ 	ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO,
++	ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS,
++	ALC256_FIXUP_HONOR_DRA_XX_SHARE_DAC,
+ 	ALC245_FIXUP_HP_ENVY_X360_15_FH0XXX,
+ 	ALC287_FIXUP_ACER_MICMUTE_LED,
+ 	ALC274_FIXUP_HP_89E9_GPIO,
+@@ -7266,6 +7279,19 @@ static const struct hda_fixup alc269_fixups[] = {
+ 			{ }
+ 		}
+ 	},
++	[ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{ 0x14, 0x90170111 }, /* bass speakers */
++			{ }
++		},
++		.chained = true,
++		.chain_id = ALC256_FIXUP_HONOR_DRA_XX_SHARE_DAC
++	},
++	[ALC256_FIXUP_HONOR_DRA_XX_SHARE_DAC] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc256_fixup_honor_dra_xx_share_dac,
++	},
+ 	[ALC245_FIXUP_HP_ENVY_X360_15_FH0XXX] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cs35l41_fixup_i2c_two,
+@@ -8596,6 +8622,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1e50, 0x7007, "Positivo DN50E", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+ 	SND_PCI_QUIRK(0x1e50, 0x7036, "Acer Gadget E10 ETBook", ALC233_FIXUP_WUJIE_SPEAKERS),
+ 	SND_PCI_QUIRK(0x1e50, 0x7038, "Positivo DN140", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
++	SND_PCI_QUIRK(0x1ee7, 0x204e, "HONOR DRA-XX M1020", ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS),
+ 	SND_PCI_QUIRK(0x1ee7, 0x2078, "HONOR BRB-X M1010", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1ee7, 0x2081, "HONOR MRB-XXX M1020", ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO),
+ 	SND_PCI_QUIRK(0x1f4c, 0xb020, "Minisforum AI X1 Pro",
 -- 
 2.53.0
 
