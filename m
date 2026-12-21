@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4AA3606A33D
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F5E606A33D
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 18:03:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=Jg/WzGdf;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oz3vGPD1
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=JuSAFEEu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsnOIHgg
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 62C2760725;
-	Mon, 21 Dec 2026 19:02:37 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 62C2760725
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2F3266065C;
+	Mon, 21 Dec 2026 19:02:51 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2F3266065C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797876167;
-	bh=DhikPOeZIos/3EqXY963nIta7YpEHlaURPXjaKV3W1Y=;
+	s=default; t=1797876181;
+	bh=WGOzi0AN3CBarDQk47tSSD2rmneDtPlZKIns/1SIV+o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=Jg/WzGdf2WzUDIXwrBMZOhIoUbsc/bGZyhwdb3g0HVT6SRJ7EA8v6HB9bEq0WCTbF
-	 QMNAhPRo3zkGqIZSCLRSPrKY6BF3qHxKUAnm5qgV04o2mGvlqV06xhUABq/+KSpm0z
-	 oV7NDzWbC010lG5UGyJTxkBB2HrWZ6xHBE014B44=
+	b=JuSAFEEu+neiKoH2Pz74XAtFr3vgV3hvtg6bezVU1a0/J97o2NLPf2I700vJzFYta
+	 ongNyupgaCK2rCNPDhh5P1BY0O3la6EzhB7yvStMz5WeAOrv918mPxM6UEh1NqeYfa
+	 mhvr/CQu7h9O0pIfHjYWvND2b8QUKTHc+Ta3xPHQ=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 0F73BF89A99; Mon, 21 Dec 2026 18:48:30 +0100 (CET)
+	id D4D99F89AA8; Mon, 21 Dec 2026 18:48:49 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id D31CCF89A94;
-	Mon, 21 Dec 2026 18:48:30 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 7F8B2F89AA8;
+	Mon, 21 Dec 2026 18:48:49 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D5AD7F898E3; Mon, 21 Dec 2026 18:48:25 +0100 (CET)
+	id 9B304F805FD; Mon, 21 Dec 2026 18:48:42 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,79 +39,79 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875304;
-	b=nzj+56TdcVLb1qHdWswmRosbKp93MQgBkPutojTCLegeEAL+gOXX5ju218O9LLwy9lK4
-	 J7bmmtPMoYdQMohee06fsfNRhCnRWFiyqckMCwv2usZ6EeluB/ZV89vmWT2vd1mjWi8n7
-	 E/EUz2XhWebt1VupVAs0EIbKwSOBczfUXv6ZeYV72MAZ2gmw186qxu7yW203XJd1Otsu7
-	 Qjnb+PxF22go/nvJZ1vS/sUrc380AIGPnjmXhA6PjEK1dlELx+I3tUHsus4UNwq9WBqj7
-	 46G5l9n65nmcQJzYCmTO4oLIPhKRzPtJXIB3pJBx61sM8dp02rFfSs2YfBzz2FzeSJg==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797875321;
+	b=Pq92k9mhbZrrK9s0gNRyHAp8+kIjVV5+wCsp/y7MI95VlKIYHAa8tibWC6p7V2c2g9Fn
+	 bzz6wluGB3kI/6Huomm0ifmxdfeFw74LdbhcFnVDV3kKCwL39yF3gLi2kv6Ni9UHXlH+P
+	 fJO5clpUhRaZWaQKA4UAD91xKbqNjpSYZrnDpuXn/dijs3fsvgclPoTtRxQBqns45lVO+
+	 X6RupexR/vELw/wm7V31B0vte9RpuXUme8Ul3gKknGE8bOjHDvp3+Dj4e5wp6qXSsQ9B/
+	 eMGG/KZnFC959brnQEFJr2taxAIbI25y6VsKM4G7EV1vI6kNHZXHBcpGyDibAmuD16Q==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797875304;
+	c=relaxed/simple; t=1797875321;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DhikPOeZIos/3EqXY963nIta7YpEHlaURPXjaKV3W1Y=;
-	b=PI6e9Mp1onJpiqdmwcFv+AvneAFevL8K4DnuKFqSLe20svnfLnLsMVgfZfmYKdT4rfcG
-	 RG/XKPis/tLmxftiG58ccjT4f6F0TeSSWWvKMp9zxQAvg2z+msxfUcm1QOKvPAfTexy53
-	 d1vukRqN+VLOuLH68yMKMgMlOSxF1w6nJYduo+XMexCNCFNENkBEmc5RX56IwjVdevpaS
-	 5HY2cNtJT8wdobMVyRAKWCAen1A5HQkRB0HuMeSJdTaQFlrq/f/ccXeTI7oEJ09lcYaWp
-	 6E/Ixpl+i5bipTEGRLym8wdvKagZ85dw9n1EIooVVgm6Y+3VWbLaXtdXwS54z1tmhQg==
+	bh=WGOzi0AN3CBarDQk47tSSD2rmneDtPlZKIns/1SIV+o=;
+	b=lrmgayUTgtT13U05nrPTRctOxZOx69raaI55TL5gcz2JbU3EKseW3OmvWOrdSmkx/k05
+	 KpoZ0B9KLhmKsjHSmEIceW0nInkpfm9B5oSAh5CiYQHbJQUtWs06feK88gQ54eZA+tvLr
+	 CXRrCXUcnc66dId+ewugSR2nem0zGqY+THDdbAvJbpiZBxNEukcUUe9wV+km2YY/SQwQ7
+	 1oh6nMgTSVPKZPth+Ivc7kwR/xK0+AVRlvkg6/0wPv4j/jZjhXtU8gWrAxcnCndXvjweQ
+	 QV5CUpB658N2VPIHBEhYi3A94+QEDNQFXVyONbwIIDlILLRNSaqgGLKlrz+vEWrMlMg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=oz3vGPD1;
+ header.s=k20260515 header.b=GsnOIHgg;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 11150F89615
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:48:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 11150F89615
+	by alsa1.perex.cz (Postfix) with ESMTPS id A090BF805FD
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:48:39 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A090BF805FD
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=oz3vGPD1
+ header.s=k20260515 header.b=GsnOIHgg
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 844DE440AA;
-	Mon, 21 Dec 2026 17:48:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A451F000D9;
-	Mon, 21 Dec 2026 17:48:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7ADB4446DE;
+	Mon, 21 Dec 2026 17:48:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313F51F000DE;
+	Mon, 21 Dec 2026 17:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875301;
-	bh=XTSJSeI/vi790PzYwWfzun6jSLr+dxbQ3s2BFMNbxUU=;
+	s=k20260515; t=1797875318;
+	bh=O6Uw6nLgADUv/d8+t9UnAoj+AKFRzKpp8FYyzmsFbfg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oz3vGPD1cB6LJIWdoRlo3imiMbBwmhQ5FhGfTUqzy4U47nXKkDQXyZN8qhE3qMckQ
-	 nQ78xF0TB/OwCmXAE5nrSpY47Eh7LDSycM59WdlVlUjc98KQPw8T6q03cNzDWllt/F
-	 8OI1q5sQ/tMjn5An5BC5lG4e5wf7+e0sWC9zq49L2Tf0/NCRyV4XMSHb3yfbRp/0PN
-	 3yXWIAih/R70tAO2KoFas6PKDhvkdktfg7s7rmmKagm473XGMTm01CHhaAHwIePDDF
-	 u+JOXeJzabCFPwMFh4wDqbfrYe3y+UOUx4aUVDVkH1srdHGgb3zhVUSs3k7ApZ431N
-	 GNPioUB7wxaFQ==
+	b=GsnOIHggjgPUcaZ/s/P66QqGrwkLZCSVoJP6t9LZznYXLHdnEspA9xGwhHcvD9+xY
+	 Uml3QoahEV3oaVZ9HHoNAIBMDD6q+lgqCjubo+YBuAhvpIxfpB7yW+9EKpAwpKh5uJ
+	 v3J93zTue9z804dUoL6z7pXyI7fxVKcaM/ls0e42y3VHfGPjHxjYALLpEDBLgeN/lu
+	 HfmqE8oWADATim8i2krRbZ7ZYnW9DQO+p3bHedol9LOkhXAP5mEb9+PUx4DZzlztO8
+	 GUdVTMXKt6h1AUyrZDNGnMW3qz1GKLo7PQdF3CWIuRNrNmwNbgEHa5G1/x3blL9Buc
+	 kBM9mEKJf4YBg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Alen=20Ti=C5=A1ljar?= <alen.tisljar@gmail.com>,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	oder_chiou@realtek.com,
 	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: amd: yc: Add DMI quirk for HP 255R G10
- (board 8D22)
-Date: Mon, 21 Dec 2026 12:07:39 -0500
-Message-ID: <20261221171316.1184659-1144-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5677-spi: Free the DSP
+ context on component remove
+Date: Mon, 21 Dec 2026 12:07:49 -0500
+Message-ID: <20261221171316.1184659-1154-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: X623FRPKIMIHRQUJRIOHOTUCJTMEA7QA
-X-Message-ID-Hash: X623FRPKIMIHRQUJRIOHOTUCJTMEA7QA
+Message-ID-Hash: ZFYLG7VYNFJBRN3NLY55XCKTV3MA4BDD
+X-Message-ID-Hash: ZFYLG7VYNFJBRN3NLY55XCKTV3MA4BDD
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +123,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/X623FRPKIMIHRQUJRIOHOTUCJTMEA7QA/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/ZFYLG7VYNFJBRN3NLY55XCKTV3MA4BDD/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,319 +131,361 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Alen Tišljar <alen.tisljar@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit b4378764a58960a016a42506992eac86d4d4eaf9 ]
+[ Upstream commit 57d1e55c7b5a66a8642e3c944d46e3d3bafb28c8 ]
 
-The HP 255R 15.6 inch G10 Notebook PC (board 8D22, Ryzen 7 7735U)
-has an internal DMIC connected to the ACP6x. Without a quirk entry
-the acp6x machine driver doesn't register a card and the internal
-microphone doesn't work.
+component->dev is the underlying SPI bus device, whose devres lifetime
+follows the physical devices probe/remove rather than the ASoC cards
+bind/unbind. The rt5677_dsp context allocated in the component probe with
+devm_kzalloc(component->dev, ...) therefore leaks on every card
+bind/unbind cycle, and the delayed work initialised there is never
+cancelled on unbind.
 
-Add a DMI entry for the board to enable it.
+Allocate the context with kzalloc() and add a component .remove callback
+that cancels the copy work, destroys the mutex and frees the context.
 
-Signed-off-by: Alen Tišljar <alen.tisljar@gmail.com>
-Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-Link: https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
+The exported rt5677_spi_hotword_detected(), called from the rt5677 codec
+interrupt path, fetches the context via dev_get_drvdata(&g_spi->dev) and
+dereferences it. Freeing the context on remove would let that callback
+run concurrently and touch freed memory. Add a dsp_lock that serializes
+the fetch/use in rt5677_spi_hotword_detected() against clearing the
+drvdata in the remove callback, so once remove has cleared the pointer
+the callback either observes NULL and bails out or has already finished.
+
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-19-chancel.liu@oss.nxp.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The HP 255R G10 board 8D22 quirk belongs in this 7.3.6 tree. It is a
-seven-line DMI match in the existing Yellow Carp machine driver, and
-without it that laptop’s internal microphone never comes up.
+Backport `57d1e55c7b5a` to the checked-out **v7.3.6** tree. Each
+successful RT5677 component probe allocates a DSP context that survives
+card unbind until the SPI driver detaches. The patch frees that context
+at the matching component removal and closes the hotword callback’s
+opportunity to queue work during teardown. It applies unchanged and
+builds. The main limitation is that neither the author nor this review
+verified it on RT5677 hardware.
 
-## Phase 1: Commit message forensics
+### Phase 1. Commit message
 
-**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the HP 255R
-G10, board 8D22, gets an ACP6x DMIC card].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: codecs: rt5677-spi`. Action `Free`. The
+stated intent is to release the DSP context when ASoC removes the
+component. |
+| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`,
+`Signed-off-by: Mark Brown <broonie@kernel.org>`, and one `Link:` to the
+[v2 submission](https://patch.msgid.link/20260923061305.4041197-19-
+chancel.liu@oss.nxp.com). These are the complete trailers. |
+| 1.3 Body | The author identifies two different lifetimes. Card bind
+allocates the context, but SPI device teardown releases its devres. Card
+unbind also lacks a driver callback that drains the context’s delayed
+work. The body gives no affected version, crash trace, or RT5677 field
+report. |
+| 1.4 Hidden fix | This is an explicit resource-leak fix. The
+synchronization also addresses a hazard that freeing the context would
+otherwise introduce. The message does not establish an existing crash on
+ordinary card unbind. |
 
-**Step 1.2:** Record:
-- Author Signed-off-by: Alen Tišljar \<alen.tisljar@gmail.com\>
-- Reviewed-by: Vijendar Mukunda \<Vijendar.Mukunda@amd.com\> (AMD ACP
-  machine-driver author)
-- Link:
-  https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
-- Signed-off-by: Mark Brown \<broonie@kernel.org\>
-- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag.
-  Absence of Fixes:/Cc: stable is expected for this review.
+### Phase 2. Diff
 
-**Step 1.3:** Record: On the HP 255R 15.6 inch G10 (board 8D22, Ryzen 7
-7735U) the internal digital mic is wired to ACP6x. With no matching
-quirk, `acp6x_probe()` leaves the card unset and returns `-ENODEV`, so
-the internal microphone does not work. The change adds a board-name
-match that points at the existing `acp6x_card`. No kernel version range
-is named in the message.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/rt5677-spi.c`, with **19
+additions and 2 deletions**. Two functions change, one remove function
+is added, and the component driver gains its `.remove` entry. |
+| 2.2 Hunk behavior | **1.** Adds a dedicated `dsp_lock`. **2.** Probe
+switches from SPI-device-managed allocation to `kzalloc_obj()`,
+preserving zero initialization and `-ENOMEM`. **3.** The new remove
+callback clears drvdata under `dsp_lock`, releases that lock,
+synchronously cancels work, destroys `dma_lock`, and frees the context.
+**4.** The hotword callback holds `dsp_lock` from before its drvdata
+lookup through its final work enqueue. |
+| 2.3 Mechanism | The allocation now has a matching release. If a
+hotword callback obtained the old context, its enqueue finishes before
+remove can clear the pointer. If remove clears it first, the callback
+takes the existing NULL return. This makes synchronous cancellation
+effective against both previously queued work and the worker’s own
+requeue. |
+| 2.4 Quality | The lock covers the enqueue itself. Protecting only the
+pointer lookup would leave a gap. Remove waits for work **after
+releasing** `dsp_lock` and without holding the worker’s `dma_lock`. The
+codec invokes the callback from sleepable contexts. I found no new
+reverse lock acquisition in the changed paths. |
 
-**Step 1.4:** Record: This is a hardware quirk, not a disguised cleanup.
-The subject’s “Add” is the usual wording for a DMI enablement entry.
+### Phase 3. Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `a0e0d135427c`, “ASoC: rt5677: Add a PCM device for
+streaming hotword via SPI,” introduced the managed allocation, work
+initialization, and hotword enqueue in 2019. It is an ancestor of local
+`HEAD`, absent from `v5.4`, and present by `v5.5-rc1`. |
+| 3.2 Fixes trailer | None to follow. Blame and the introducing diff
+independently identify the origin. |
+| 3.3 File history | `f8a60435703b` added the allocation-failure check.
+`9558ad215509` made component registration managed. `be03bd5c4c34`
+converted existing mutex operations to guards. The local file retains
+the original allocation lifetime through all three changes. |
+| 3.4 Author | Chancel Liu has prior codec work in this checkout,
+including `3ca507bf9961` on WM8962. The submission history shows related
+lifetime fixes for several codecs. Mark Brown, the committer and second
+signatory, is a listed ASoC maintainer. |
+| 3.5 Prerequisites | The allocation helper, mutex guards, workqueue
+API, and component remove hook all exist locally. No companion patch is
+needed to apply or compile this change. |
 
-**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
-element in `yc_acp_quirk_table[]`. Single-file, surgical.
+### Phase 4. Mailing-list evidence
 
-**Step 2.2:** Record: Before, the table jumps from HP board `8A22` to HP
-board `8A3E`. After, a new entry between them matches `DMI_BOARD_VENDOR`
-`"HP"` and `DMI_BOARD_NAME` `"8D22"` and sets `.driver_data =
-&acp6x_card`. The affected path is platform probe of `acp_yc_mach`, when
-`dmi_first_match()` walks the table.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched **v2 18/21** by patch
+ID. The archived v1 cleared drvdata and freed the context without
+serializing the hotword callback. The v2 cover credits Sashiko with
+identifying that risk. The committed patch matches v2, the latest
+revision found. No outstanding objection to 18/21 appeared in the
+retrieved thread. [v1 patch](https://lore.kernel.org/linux-
+sound/20260921104640.1941554-19-chancel.liu@oss.nxp.com/) · [v2 cover
+and changelog](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.2 Review | Original recipients included ASoC maintainers Mark Brown
+and Liam Girdwood, Realtek’s Oder Chiou, and the `linux-sound` and
+`linux-kernel` lists. Brown acknowledged applying the series upstream.
+The RT5677 patch carries no individual `Reviewed-by` or `Tested-by`
+endorsement. [Maintainer reply](https://lore.kernel.org/linux-
+sound/179016644123.322763.10859857651424691180.b4-ty@b4/) |
+| 4.3 Bug report | The author explicitly says the series came from code
+inspection after confirming the lifetime pattern on **WM8962**. The
+author lacked hardware to test the individual fixes. I found no
+RT5677-specific reproduction, affected-user count, or measured memory
+growth. [Author’s testing statement](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.4 Series | The 21 patches address separate codec resources. Patch 21
+handles the similar RT5514 SPI context. Patch 18 changes only RT5677 and
+builds independently. [Series index](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.5 Stable discussion | Stable-archive searches using the subject and
+the probe/hotword terms returned no matches. I found no stable-specific
+nomination or technical objection in the retrieved material. |
 
-**Step 2.3:** Record: [Hardware quirk] The machine driver only registers
-the DMIC card when ACPI says the mic is connected or a DMI entry
-matches. Board 8D22 matches neither the existing HP board-name rows nor
-the older product-name row (that row requires board vendor `"Hewlett-
-Packard"`). `dmi_matches()` requires every slot to match, and it uses
-`strstr`. `"HP"` and `"Hewlett-Packard"` do not contain each other, so
-the September product-name entry does not cover a board whose vendor
-string is `"HP"`. The new row uses the same vendor string as the other
-HP board entries already in this file (20 of them on the v7.3.6 tag).
+### Phase 5. Code semantics
 
-**Step 2.4:** Record: The fix is the same pattern as the surrounding
-entries, reviewed by the driver author and applied by the ASoC
-maintainer. It does not change other boards. A machine that already got
-`acp6x_card` from ACPI is assigned the same pointer again. Regression
-risk is limited to systems whose board vendor contains `"HP"` and whose
-board name contains `"8D22"`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Modified `rt5677_spi_pcm_probe()` and
+`rt5677_spi_hotword_detected()`. Added `rt5677_spi_pcm_remove()`. |
+| 5.2 Callers | ASoC dispatches the component `.probe` and `.remove`
+during card setup and cleanup. The direct caller of the exported hotword
+function is `rt5677_check_hotword()`, reached from `rt5677_irq()`. That
+handler runs as a threaded IRQ and is also called by resume work. |
+| 5.3 Callees | Probe initializes the context, mutex, and delayed work
+before storing drvdata. The hotword callback reads the same SPI drvdata,
+sets `new_hotword` under `dma_lock`, then queues the work. Remove clears
+that pointer and drains the work before freeing its containing object. |
+| 5.4 Reachability | The Broadwell RT5677 machine driver registers a
+card with a wake-on-voice link to the SPI component. Machine-driver
+unbind can unregister that card while the SPI device stays bound. ASoC
+calls `snd_card_disconnect_sync()` before component removal, waiting for
+open ALSA files to close. Its generic delayed-work flush handles
+`rtd->delayed_work`, a different object from the driver’s `copy_work`. |
+| 5.5 Similar patterns | Local RT5514 SPI code also allocates a DSP
+context with `devm_kzalloc(component->dev, ...)` and initializes private
+delayed work. Its separate series patch corroborates the pattern. |
 
-## Phase 3: Git history
+### Phase 6. Local applicability
 
-**Step 3.1:** Record: The insertion site is the HP board-name block.
-Neighbor `8A22` comes from `205efd4619b860` (2023-03-17, Ge-org
-Brohammer) and `8A3E` from `d1cf5d30b43f1a` (2023-09-02, Shubh). The
-Yellow Carp machine driver itself is `fa991481b8b22` (2021-10-18). That
-history is in this tree. `8D22` is absent from tag v7.3.6.
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned **`v7.3.6`**, at
+`1a0388846138`. Its driver still allocates at component probe and has no
+component `.remove`. [Local probe and callback table](/home/sasha/linux-
+cve/sound/soc/codecs/rt5677-spi.c:379) |
+| 6.2 Backport difficulty | **Clean apply.** The local driver blob
+matches the upstream preimage `ebc527115ea5`. `git apply --check`
+passed. Applying the patch to an isolated copy produced the expected
+`0b2166082437` postimage, and Kbuild compiled `rt5677-spi.o` with
+`CONFIG_SND_SOC_RT5677_SPI=y`. |
+| 6.3 Equivalent fixes | No equivalent component cleanup was present.
+PCM `.close` already cancels work for a closing stream, but it cannot
+release a context allocated at card bind, including a bind where no
+stream ever opens. [Local PCM close](/home/sasha/linux-
+cve/sound/soc/codecs/rt5677-spi.c:112) |
 
-**Step 3.2:** Record: No Fixes: tag. Nothing to follow. The missing
-behavior is “no table entry,” not a single buggy commit.
+### Phase 7. Subsystem
 
-**Step 3.3:** Record: The file is a long series of one-entry DMI quirks.
-Relevant prior entry already in v7.3.6: `00aef6b609bf2` (“ASoC: amd: yc:
-Add DMI entry for HP 255R G10 laptop”), which matches vendor `"Hewlett-
-Packard"` plus product name `"HP 255R 15.6 inch G10 Notebook PC"`. This
-patch is a separate match key, not a second copy of that row. `8D22`
-appears once. Standalone: not “patch X/Y”.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. Its runtime scope is
+the Realtek RT5677 SPI audio component. |
+| 7.2 Activity | The latest 20 local `sound/soc/codecs` commits include
+power-down, unbind, clock, and control fixes. Blame establishes that
+this particular allocation predates that recent activity. |
 
-**Step 3.4:** Record: Alen Tišljar has this one commit under
-`sound/soc/amd/yc/`. Vijendar Mukunda wrote the driver (`fa991481b8b22`,
-`a80d7edadfa16`) and gave Reviewed-by. Mark Brown applied it.
+### Phase 8. Impact and risk
 
-**Step 3.5:** Record: The hunk only needs `yc_acp_quirk_table`,
-`acp6x_card`, and `DMI_MATCH`, all present on v7.3.6. It does not depend
-on `c1418abd81f5a` (“Fall back to DMI quirk table when _WOV returns 0”),
-which is not in the v7.3.6 tag. On v7.3.6, `_WOV` read failure still
-reaches the table; `_WOV == 0` still returns `-ENODEV` before the table.
-The new row is effective on the same path the existing HP board-name
-quirks already use. If this laptop’s BIOS returns `_WOV = 0`, the mic
-stays off until that fallback is also present. The ACPI value for this
-board was not in the patch mail, so that specific path is unverified.
-The entry itself still applies and is correct for the path this tree
-already implements.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Hardware- and configuration-specific. The local
+Broadwell RT5677 machine configuration selects `SND_SOC_RT5677_SPI` and
+uses the affected component. |
+| 8.2 Trigger | A successful component probe followed by card unbind
+while the SPI driver remains attached leaves one context retained.
+Rebinding repeats the allocation. Ordinary PCM open/close does not drive
+that cycle. The verified manual driver bind/unbind interfaces have mode
+`0200`. No unprivileged rebind path or field frequency was established.
+|
+| 8.3 Severity | **MEDIUM.** Retained kernel memory grows with
+successful bind/unbind cycles, and component teardown lacks a guarantee
+that private work has drained. The evidence does not establish an RT5677
+panic, OOM, or security incident. |
+| 8.4 Balance | **Moderate benefit, low regression risk.** The fix
+reclaims a repeatable leak and establishes a teardown guarantee for the
+affected hardware. The added lock is private to the driver and covers
+the hotword path and pointer withdrawal. Hardware timing remains the
+principal validation gap. |
 
-## Phase 4: Mailing list
+### Phase 9. Synthesis
 
-**Step 4.1:** Record: `b4 dig` found a single revision, v1,
-https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
-(2026-11-24). Vijendar Mukunda replied Reviewed-by on 2026-11-25 with no
-changes requested. Mark Brown applied it on 2026-11-26 to
-`broonie/sound.git for-7.4` as `b4378764a589`. No NAK. No reviewer added
-Cc: stable. The applied diff matches v1.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For backport:** confirmed local lifetime mismatch, a
+self-requeueing worker, correct ordering against its external producer,
+exact source match, successful build, and a passing callback smoke test.
+**Against:** narrow hardware population and a trigger tied to card
+lifecycle. **Unresolved:** physical RT5677 behavior, field frequency,
+and a concurrent in-kernel stress test. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS** at source,
+build, and mocked callback level. Hardware validation remains open. **2.
+Real bug — PASS** because each completed cycle retains a context. **3.
+Important issue — PASS** for the repeatable kernel-resource leak and
+missing work teardown. **4. Small and contained — PASS**, one driver,
++19/−2. **5. No new feature or API — PASS. 6. Applies locally — PASS**,
+exact preimage and successful compilation. |
+| 9.3 Exceptions | None needed. This is an ordinary driver resource-
+lifetime fix. |
+| 9.4 Decision | The verified leak and teardown ordering justify taking
+the upstream patch unchanged for this checkout. |
 
-**Step 4.2:** Record: Original recipients included Vijendar Mukunda,
-Mark Brown, Mario Limonciello, Venkata Prasad Potturu, Liam Girdwood,
-Jaroslav Kysela, Takashi Iwai, linux-sound, and alsa-devel.
+### Verification
 
-**Step 4.3:** Record: No separate bugzilla or syzbot report. The report
-is the author’s description of a dead internal mic on this laptop.
-v7.3.6 was tagged 2026-11-23, the day before the patch was sent, so it
-missed that release.
-
-**Step 4.4:** Record: One-patch series. No companion patches required
-for the table entry.
-
-**Step 4.5:** Record: lore.kernel.org/stable search returned HTTP 403.
-No stable-list discussion was retrieved.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: Modified function is the data table
-`yc_acp_quirk_table`. The consumer is `acp6x_probe()`.
-
-**Step 5.2:** Record: `acp6x_probe` is bound with
-`module_platform_driver` to platform device name `acp_yc_mach`.
-`snd_acp6x_probe()` in `sound/soc/amd/yc/pci-acp6x.c` registers that
-device when the ACP pin config is the PDM/DMIC case (the `default` arm,
-after the non-PDM modes). PCI ID is `ACP_DEVICE_ID` `0x15E2` (“Yellow
-Carp device check”). This runs at driver probe, not from a syscall hot
-path. Config is `SND_SOC_AMD_YC_MACH`, which depends on
-`SND_SOC_AMD_ACP6x && ACPI` and `X86 && PCI`.
-
-**Step 5.3:** Record: On a match, probe stores `&acp6x_card`, then
-`devm_snd_soc_register_card()`. With no match and no ACPI DMIC flag, it
-returns `-ENODEV` and registers nothing. That is the failure the commit
-describes.
-
-**Step 5.4:** Record: Reachable on boot for Yellow Carp machines in PDM
-mode when the machine driver is built. The author’s report that the
-acp6x machine driver is what fails to register the card means this
-driver is already binding on that laptop.
-
-**Step 5.5:** Record: The file is a list of the same two-field DMI
-pattern. No second `8D22` entry exists. The older 255R product-name row
-stays as a different vendor match.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile
-`7.3.6`, branch `autosel`. Tag v7.3.6 does not contain `8D22`. It does
-contain `sound/soc/amd/yc/acp6x-mach.c`, `acp6x_card`, and the HP `8A22`
-/ `8A3E` pair the hunk sits between. The driver has been in this lineage
-since 2021.
-
-**Step 6.2:** Record: Clean apply. On v7.3.6 the `8A22` block is
-immediately followed by the `8A3E` block, which is the patch context. No
-rework needed.
-
-**Step 6.3:** Record: No earlier `8D22` fix. The product-name 255R entry
-is already in v7.3.6 and matches a different board-vendor string, so it
-does not replace this row.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: [sound/soc/amd/yc, ASoC AMD Yellow Carp]
-[PERIPHERAL: one x86 laptop family, but a shipping HP notebook and a
-driver distros build as a module].
-
-**Step 7.2:** Record: The quirk table is actively extended (many DMI-
-only commits on this file). The match mechanism itself has been stable
-for years.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and DMI-specific. Users of the HP
-255R G10 board 8D22 with `CONFIG_SND_SOC_AMD_YC_MACH`.
-
-**Step 8.2:** Record: Trigger is driver probe on that board. Every boot
-on that hardware. Not an unprivileged-user attack surface.
-
-**Step 8.3:** Record: Internal microphone does not exist to userspace
-(`-ENODEV`, no card). Severity is a real device failure, not a crash or
-data corruption. This is the hardware-quirk class stable already carries
-for this driver.
-
-**Step 8.4:** Record: Benefit is high for owners of this laptop (mic
-works). Risk is very low: 7 lines, existing card object, one board id,
-same pattern as the HP rows already in v7.3.6. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real missing onboard mic; tiny obvious patch; AMD
-driver author reviewed it; ASoC maintainer applied it; identical
-precedent already in this tree; context matches v7.3.6; the older 255R
-product-name row does not match vendor `"HP"`.
-
-Against: not a crash or security bug; only one laptop board; if that
-BIOS returns `_WOV = 0`, v7.3.6 ignores the DMI table until the separate
-fallback commit is present. That fallback is not in the v7.3.6 tag. The
-new row does not need it to compile, and it works on the `_WOV` failure
-path this tree already has.
-
-Unresolved: no `dmidecode` in the thread, so the exact vendor string and
-`_WOV` value are the author’s report rather than an attached dump.
-Stable-list search could not be fetched (HTTP 403).
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Same structure as neighboring
-   entries; Reviewed-by from the driver author; applied by Mark Brown
-   with no revisions.
-2. Fixes a real bug that affects users? PASS. Internal mic does not work
-   on this laptop without a matching quirk.
-3. Important issue? PASS as a hardware quirk: the onboard mic is dead.
-   Not a panic or corruption bug.
-4. Small and contained? PASS. +7 lines, one file, one table row.
-5. No new features or APIs? PASS. No new ABI, module parameter, or card
-   type. Reuses `acp6x_card`.
-6. Can apply to the local tree? PASS. v7.3.6 has the surrounding `8A22`
-   / `8A3E` context and `acp6x_card`, and does not already have `8D22`.
-
-**Step 9.3:** Record: Hardware quirk / DMI workaround for an existing
-driver. This is an explicit stable exception.
-
-**Step 9.4:** Backport it. v7.3.6 already has the Yellow Carp DMIC
-driver and the HP board-name quirk table; this laptop’s board id is
-simply missing, and the older product-name row matches a different
-vendor string. The change is seven lines and only affects board 8D22.
-
-Verification:
-- [Phase 1] Parsed subject and tags from `git log -1 --format=fuller
-  be09340a9fc09`: Reviewed-by Vijendar Mukunda, Link to msgid
-  `20261124182329.20428-1`, Mark Brown Signed-off-by. No Fixes:,
-  Reported-by:, or Cc: stable.
-- [Phase 2] `git show be09340a9fc09`: +7 in `yc_acp_quirk_table`, vendor
-  `"HP"`, board `"8D22"`, `.driver_data = &acp6x_card`.
-- [Phase 2] Read `acp6x_probe()` in the tree and at tag v7.3.6: no DMI
-  match and no ACPI DMIC flag returns `-ENODEV`. v7.3.6 returns
-  `-ENODEV` immediately when `_WOV` evaluates to 0; read failure still
-  reaches `dmi_first_match()`.
-- [Phase 2] Read `dmi_matches()` in `drivers/firmware/dmi_scan.c`: every
-  slot must match; non-exact slots use `strstr`. `"HP"` is not a
-  substring of `"Hewlett-Packard"`.
-- [Phase 3] `git blame -L 756,775 sound/soc/amd/yc/acp6x-mach.c`:
-  neighbors from 2023; `8D22` lines from `be09340a9fc09`.
-- [Phase 3] `git log --follow --diff-filter=A`: driver added in
-  `fa991481b8b22` (2021-10-18). `git merge-base --is-ancestor
-  fa991481b8b22 v7.3.6` succeeded.
-- [Phase 3] `git show 00aef6b609bf2`: prior 255R entry uses vendor
-  `"Hewlett-Packard"` and a product name. `git merge-base --is-ancestor
-  00aef6b609bf2 v7.3.6` succeeded. `git grep 8D22 v7.3.6` found nothing.
-- [Phase 3] `git merge-base --is-ancestor c1418abd81f5a v7.3.6` failed.
-  That `_WOV == 0` fallback is not in the 7.3.6 tag. Quirk hunk does not
-  touch `acp6x_probe()`.
-- [Phase 4] `b4 dig -c be09340a9fc09`, `-w`, and `-a`: one revision;
-  lore URL above; maintainer and alsa lists were on the mail. Mbox
-  `/tmp/hp8d22.mbox`: Reviewed-by with no edits; Mark Brown applied it
-  to for-7.4.
-- [Phase 4] WebFetch of lore.kernel.org/stable returned HTTP 403.
-  UNVERIFIED: stable-list discussion.
-- [Phase 5] `pci-acp6x.c` registers platform device `acp_yc_mach` from
-  `snd_acp6x_probe()` for PDM pin configs. PCI id `0x15E2` in `acp6x.h`.
-  Kconfig `SND_SOC_AMD_YC_MACH` depends on ACP6x, ACPI, X86, PCI.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`. Tag date 2026-11-23. v7.3.6
-  source shows `8A22` immediately followed by `8A3E`. `acp6x_card` is at
-  line 40 of that tag’s file.
-- [Phase 6] `git grep 255R v7.3.6` shows only the Hewlett-Packard
-  product-name row.
-- [Phase 8] Failure mode verified in probe: missing match returns
-  `-ENODEV` and does not call `devm_snd_soc_register_card()`.
-  UNVERIFIED: this unit’s raw DMI strings and `_WOV` return value (not
-  attached to the mail).
+- **Phase 1.** Read the full upstream commit with `git log` and `git
+  show`, checking its subject, body, author, committer, and all
+  trailers.
+- **Phase 2.** Inspected `git show --numstat --patch` and the complete
+  local probe, PCM close, worker, and hotword functions. Checked the
+  self-requeue contract against [workqueue
+  cancellation](/home/sasha/linux-cve/kernel/workqueue.c:4586).
+- **Phase 3.** Ran range-limited `git blame`, read the introducing diff,
+  and checked ancestry with `git merge-base --is-ancestor`. Examined
+  path-limited file, author, and function history and the [ASoC
+  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25662).
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Read the v1 and v2
+  archive mailboxes, including the 28-message v2 thread. Some web
+  requests returned access errors and some `b4` searches returned HTTP
+  503. Direct mailbox downloads recovered both revisions. The successful
+  public-inbox subject search returned v1 and v2, and both targeted
+  stable searches returned “No results found.” The older WM8962 report
+  could not be fetched separately, so its testing evidence is attributed
+  to the v2 author.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace [IRQ and resume
+  handling](/home/sasha/linux-cve/sound/soc/codecs/rt5677.c:5297), [card
+  cleanup](/home/sasha/linux-cve/sound/soc/soc-core.c:1944), [ALSA file
+  draining](/home/sasha/linux-cve/sound/core/init.c:590), [drvdata
+  accessors](/home/sasha/linux-cve/include/sound/soc-component.h:362),
+  and the [RT5514 sibling](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5514-spi.c:255).
+- **Phase 6.** Confirmed the tag and Makefile version, compared blob
+  IDs, checked patch applicability, and searched local history for an
+  equivalent fix. Initial isolated-build attempts lacked host-tool and
+  scheduler inputs. After restoring those inputs from `HEAD`, Kbuild
+  succeeded and `nm` confirmed the new remove function in the object.
+  The working driver file stayed unchanged.
+- **Phase 7.** Read the latest 20 path-limited codec commits, the [codec
+  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1898),
+  and the [Broadwell machine-driver selection](/home/sasha/linux-
+  cve/sound/soc/intel/boards/Kconfig:81).
+- **Phase 8.** Cross-checked [SPI component
+  registration](/home/sasha/linux-
+  cve/sound/soc/codecs/rt5677-spi.c:597), the [machine driver’s DSP
+  link](/home/sasha/linux-cve/sound/soc/intel/boards/bdw-rt5677.c:315),
+  [driver unbind permissions](/home/sasha/linux-
+  cve/drivers/base/bus.c:235), and [device-resource
+  release](/home/sasha/linux-cve/drivers/base/dd.c:594). No RT5677
+  device was available locally.
+- **Phase 9.** Read the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7). A host test
+  executed the three patched callback bodies with mocked allocation,
+  locking, drvdata, and workqueue services. It passed allocation failure
+  and 64 bind/remove cycles, including 32 bound hotword notifications,
+  64 post-remove notifications, and zero live contexts at completion.
+  This was a sequential lifecycle test. Hardware IRQ timing and
+  concurrent kernel execution remain unverified.
 
 **YES**
 
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ sound/soc/codecs/rt5677-spi.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 2fc16cc62cb8a..5325ecd0515db 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -745,6 +745,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "8A22"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8D22"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
+diff --git a/sound/soc/codecs/rt5677-spi.c b/sound/soc/codecs/rt5677-spi.c
+index ebc527115ea50..0b2166082437d 100644
+--- a/sound/soc/codecs/rt5677-spi.c
++++ b/sound/soc/codecs/rt5677-spi.c
+@@ -58,6 +58,8 @@
+ 
+ static struct spi_device *g_spi;
+ static DEFINE_MUTEX(spi_mutex);
++/* Serializes access to the DSP context against the exported hotword callback */
++static DEFINE_MUTEX(dsp_lock);
+ 
+ struct rt5677_dsp {
+ 	struct device *dev;
+@@ -380,8 +382,7 @@ static int rt5677_spi_pcm_probe(struct snd_soc_component *component)
+ {
+ 	struct rt5677_dsp *rt5677_dsp;
+ 
+-	rt5677_dsp = devm_kzalloc(component->dev, sizeof(*rt5677_dsp),
+-			GFP_KERNEL);
++	rt5677_dsp = kzalloc_obj(*rt5677_dsp);
+ 	if (!rt5677_dsp)
+ 		return -ENOMEM;
+ 	rt5677_dsp->dev = &g_spi->dev;
+@@ -392,9 +393,23 @@ static int rt5677_spi_pcm_probe(struct snd_soc_component *component)
+ 	return 0;
+ }
+ 
++static void rt5677_spi_pcm_remove(struct snd_soc_component *component)
++{
++	struct rt5677_dsp *rt5677_dsp =
++			snd_soc_component_get_drvdata(component);
++
++	scoped_guard(mutex, &dsp_lock)
++		snd_soc_component_set_drvdata(component, NULL);
++
++	cancel_delayed_work_sync(&rt5677_dsp->copy_work);
++	mutex_destroy(&rt5677_dsp->dma_lock);
++	kfree(rt5677_dsp);
++}
++
+ static const struct snd_soc_component_driver rt5677_spi_dai_component = {
+ 	.name			= DRV_NAME,
+ 	.probe			= rt5677_spi_pcm_probe,
++	.remove			= rt5677_spi_pcm_remove,
+ 	.open			= rt5677_spi_pcm_open,
+ 	.close			= rt5677_spi_pcm_close,
+ 	.hw_params		= rt5677_spi_hw_params,
+@@ -579,6 +594,8 @@ void rt5677_spi_hotword_detected(void)
+ 	if (!g_spi)
+ 		return;
+ 
++	guard(mutex)(&dsp_lock);
++
+ 	rt5677_dsp = dev_get_drvdata(&g_spi->dev);
+ 	if (!rt5677_dsp) {
+ 		dev_err(&g_spi->dev, "Can't get rt5677_dsp\n");
 -- 
 2.53.0
 
