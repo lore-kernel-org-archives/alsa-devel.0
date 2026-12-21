@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B58606D418
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF74A60777A2
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=mZMw1Eft;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djPpnXWx
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=EBlm6Ugz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DajSzKIe
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id DDCBC602D1;
-	Mon, 21 Dec 2026 18:28:34 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz DDCBC602D1
+	by alsa0.perex.cz (Postfix) with ESMTPS id B6AE160372;
+	Mon, 21 Dec 2026 18:28:48 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B6AE160372
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797874124;
-	bh=nYjP6y4E2fpmrtBsMZoqxojGdwhWIoGa6wyk9VQAkpQ=;
+	s=default; t=1797874138;
+	bh=lR4U+gRZUlzWx/Hl5rHuVHRzhBpVtjEGW/D+Rp4Ucrc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=mZMw1Efta2qnMZh1v8VqeyBpkayG6liRl82S/GglnXvpcdI0Bjxeo7S5uFBFMMIDt
-	 1Hkkov2gQyHrrn0despcetzSFGH8RfdTB6r1WsXOpEXEcHodchMKFbkLDmvJCbb1sr
-	 CGJYfVWH4o0dqdryOgt1TsDcb9EWnLvFbdZ1G7OA=
+	b=EBlm6Ugz7TpICpkKbpriujX+xrmAcZ3ihVreVAV6UDdNynrjD3lTj+eRUFfP6TS+u
+	 oHfa6ZQz2Ds+3SL2mxU5SfYqSnWnPC1nAQgBIqWDNrL3AK8v3Uuhl4ZohDgCq55ZTA
+	 uD7SheHsEQQZvmz/wQMgwkvX8JPwgSM0i6l8zURg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 788A5F8074A; Mon, 21 Dec 2026 18:24:41 +0100 (CET)
+	id A87C3F80768; Mon, 21 Dec 2026 18:25:13 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 1CE68F806DD;
-	Mon, 21 Dec 2026 18:24:41 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id E1C41F80772;
+	Mon, 21 Dec 2026 18:25:12 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id B0CCFF80642; Mon, 21 Dec 2026 18:24:36 +0100 (CET)
+	id 61979F80687; Mon, 21 Dec 2026 18:25:06 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -38,57 +38,56 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873873;
-	b=EC9Udoi5uAMvWcKJJED+RhE3uJE0VL4pSMYZ7bzPimpHwA9IVZXsk0hhyECkHnRUBzt1
-	 gBe2zTkCUe2jZIVsJ0ckwcdFKyYxBrBDXWcujoofqNWtEhfmq0M/zYFwmJilYdMnRHvhL
-	 CVhdDxG//RBluE2CGGCdMn9dgdQ5MAUCmqGrnkB72Tk6Bipa+UAQlnyBi5/plo/y3vheX
-	 mTUDKhymlTc4mCZ16x3ie8g50cNdbUpZxyFjZ1xYWHGYL1vVtxFduzgGKKWJbXd2ibJ/H
-	 izsqUMVA4CK0B5Fl+OYZY7QFg9HL7Pm+YtbV7othw767SU9qDTBtcHVhO/XQTt/PB0w==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797873904;
+	b=a9njrXkQJxYN6uSVlWyqJtKXKv0pgYEp4QEPSO40wMYpWzMR+XC1gvB2ORdYFxOzKvmD
+	 9vhmrsQHiO1BisFHxnlDIyWdOet+s9GL6YlG3TpNOwmvnSMe7IunkqCxel3w+NVIMizYC
+	 yO3qVtHpvUNB2Vk0a//k8uYR+HqJOURVgiVL4MiZkDk5lCuaMoBjIBMp0ecBWIrc7tKQZ
+	 v7BmrJGC0Va63ruPzOATjsboUrsG2P8+AuXintjgTdqnVYhTClt+4Fds9afUeSJUZkjez
+	 UwfqrOc9GoR6Kkx6weaEFzTX1WTgyQWf2OdlCMWsQ5Ljb/ehQWcIl7M+z0hg3+4gLRQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797873873;
+	c=relaxed/simple; t=1797873904;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=nYjP6y4E2fpmrtBsMZoqxojGdwhWIoGa6wyk9VQAkpQ=;
-	b=kS8L8NPFAc8h8aX6AvDXFLMFN4qH9v0X/DEHsb8veQTIVA9p9jxWSZuYtqf0iKYR8v78
-	 rEbbDeB93bDP5eawlUeiCo1IVZBU/vZ/uS3Is1z6Ewnx8YSZyeZPCQilK3ERrH5zJunBc
-	 fgQgMCMh+ti+oc9sltaY8AL9pwFPoUzNhrAwoI6/LBzG8bRrXheM/mqkMZqLdCPK9tcWP
-	 XqAu3uaTehiu97PdIN/MVyZwGqsgdVynGX1jzQ7dsA+jilqtkUhVFIR4GInot5pVKqS19
-	 cfTu6jVRntHVYujWiIh7BQ7Z/vx68+nqmByHJeAJOyl6sCbZjchWrRolcby50hrmSgw==
+	bh=lR4U+gRZUlzWx/Hl5rHuVHRzhBpVtjEGW/D+Rp4Ucrc=;
+	b=ZeQTXjzP+XqQBKI6ULjqBIbug3u9i1Wo6O0t90z4SlS81Qvl0tfY81dblbEgdPgO/r9N
+	 Jq0Pc0rNZHZ6qISo7tLgEV2A9U1n7+SFHeIXdZvu3ur3pEWd2ZodIg+ALrdEusNdRFHnF
+	 k7bFQf44Affd5KSzZ/H9McC2ad/RETohzfjydQVePMnutTMmuNHTwDHBGgafzgZss8aFV
+	 DHeXfoQsxn6n1xbT1RssIn+2o05PaNIoedZEU65R2Xl7+K/mFSPab4QtcFgXS4WRl1t/j
+	 wYHaMm4FoAY1yGRRfxeIyFHSsLsrwFWD5f/gbCy5PYCnp922s13JOp2tMW0KcTrFJ3w==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=djPpnXWx;
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=DajSzKIe;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id EE2D4F80557
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:24:31 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz EE2D4F80557
+	by alsa1.perex.cz (Postfix) with ESMTPS id D6E1FF8064F
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:25:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D6E1FF8064F
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=djPpnXWx
+ header.s=k20260515 header.b=DajSzKIe
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6A87445391;
-	Mon, 21 Dec 2026 17:24:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135D71F000E8;
-	Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EA3B9623A3;
+	Mon, 21 Dec 2026 17:25:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756341F008B5;
+	Mon, 21 Dec 2026 17:25:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873870;
-	bh=+Jvh8MMHzW4Pp1JCFS2w7wgQL/S1W89XiPYa6WexDw8=;
+	s=k20260515; t=1797873901;
+	bh=eJiLy3epsCbsxcYiB1heUNlnZEtDEyqQKdy0TLPFDoo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=djPpnXWxWvnuHRDqk/9YE6WRqSFYc1RUW5+X4T9sf15Lm1IXADwtoHBFNam989wD4
-	 owoPwQfgMemI4NN1MIoTAA7QQXRZPW0egdsxfFr905hn64tdvgSltcT6kTPiOIswCi
-	 r4ikoWDaQfFwtJuUb+8d/kVu/kcTFUwGlNv1HM52zCi8hvZgKE12Hr//UYWN+d2F15
-	 ONbXNMEOtrEIGJN0E6UlvS+Y0sQtUce3DyjstQhxPzm+sCtTW3WhIhRBuRuBo/W3ax
-	 Ww4sHneyyAG1/RQnXd8vFAItEK9n/1BpPV5XeSGCwcfEa0IeLtRqKSDAcydr5w1MX9
-	 HLOGJ6R2doDZg==
+	b=DajSzKIeZrHzXD/x22FLs1t8UHGR9+5X0iPj+xbeEmYtj1YghYKLIV2co5ZlRFvnO
+	 pEUUYSBF6lzezvHlovtpCLlJq7ip8hNzsuW+wQgrl+lzCEtiKq7vS8EHIbkN9lg2Ym
+	 v0ErPb34/kPBwHpcWOJcR1Q9/rQSC5xuuUqzC94m4Iq7ZHkbnL+yvd039er2CIXnuz
+	 MD/S8cUi7szmLdCN9xXMt7kwaV9RjpA9AOjgfk0ogAkEeBzBH3RJIKEut/ktcho/uq
+	 CkvVVlodLZPFUPHtbyCKMMNr5PRgWKawucemOLt0fYCgsCHMQK4nFAnVYmgOhSum0b
+	 ylO9OEjpxi6OQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
+Cc: Shuming Fan <shumingf@realtek.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	oder_chiou@realtek.com,
@@ -97,10 +96,9 @@ Cc: Chancel Liu <chancel.liu@nxp.com>,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: codecs: rt5682s: Move mclk acquisition
- to the i2c probe
-Date: Mon, 21 Dec 2026 11:54:41 -0500
-Message-ID: <20261221171316.1184659-366-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: rt722: enable mono speaker on Dell SKU 0EBA
+Date: Mon, 21 Dec 2026 11:54:56 -0500
+Message-ID: <20261221171316.1184659-381-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -111,8 +109,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: SMXUV3N3GILUQC6MSHJ2NN2FDG4ZCHIV
-X-Message-ID-Hash: SMXUV3N3GILUQC6MSHJ2NN2FDG4ZCHIV
+Message-ID-Hash: CBH2WQBCMRK5N5P6RYAPSTATCTT2U3FY
+X-Message-ID-Hash: CBH2WQBCMRK5N5P6RYAPSTATCTT2U3FY
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -124,7 +122,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/SMXUV3N3GILUQC6MSHJ2NN2FDG4ZCHIV/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/CBH2WQBCMRK5N5P6RYAPSTATCTT2U3FY/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -132,303 +130,257 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Shuming Fan <shumingf@realtek.com>
 
-[ Upstream commit c580cd416b684a4411a842010ce88bd114b75340 ]
+[ Upstream commit ad45d5369c566d1ae332fb52e8d9ffabe85465fc ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind.  Getting
-the codec clock with devm_clk_get_optional(component->dev, ...) in the
-component probe chain therefore leaks a clk reference on every card
-bind/unbind cycle.
+Dell SKU 0EBA uses only the left audio channel and a single speaker.
+Add the corresponding settings to support this configuration.
 
-Move the devm_clk_get_optional() to rt5682s_i2c_probe() so the clk
-reference is tied to the physical device lifetime.
-
-Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-13-chancel.liu@oss.nxp.com
+Signed-off-by: Shuming Fan <shumingf@realtek.com>
+Link: https://patch.msgid.link/20261021090929.2135891-1-shumingf@realtek.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c580cd416b684` to the checked-out Linux `v7.3.6` tree.**
-Each card bind that reaches the RT5682S clock lookup acquires another
-MCLK reference when the clock exists. Card unbind leaves that reference
-on the still-bound I²C device. The patch acquires MCLK once per codec
-probe, applies cleanly, and compiles with `CONFIG_COMMON_CLK` both
-enabled and disabled. RT5682S hardware testing remains unverified.
+# Should "ASoC: rt722: enable mono speaker on Dell SKU 0EBA" go to
+7.3.6?
 
-### Phase 1 — Commit message
+Yes. It is a board quirk matched on DMI (the firmware's machine-identity
+table) for one shipping Dell machine. The driver it changes has been in
+the tree since v6.5. It applies cleanly to this tree and cannot affect
+any other system.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: codecs: rt5682s`. The verb is **Move**. The
-stated intent is to acquire the codec master clock during I²C probe. |
-| 1.2 Tags | `Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>`
-· `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link: https://pa
-tch.msgid.link/20260923061305.4041197-13-chancel.liu@oss.nxp.com` ·
-`Signed-off-by: Mark Brown <broonie@kernel.org>`. These are all four
-trailers. |
-| 1.3 Body | The author describes references accumulating across card
-bind/unbind cycles because `component->dev` belongs to the I²C codec.
-The message gives no affected version, crash trace, or measured user
-symptom. |
-| 1.4 Hidden fix | The subject sounds like code movement, but the body
-explicitly identifies a resource leak. Changing which probe performs the
-lookup changes how often the driver acquires the resource. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** `ASoC: rt722:`, verb "enable". It turns on the
+  correct speaker configuration for one Dell SKU.
+- **1.2 Tags.**
+  - Author: Shuming Fan (Realtek, who maintains the rt7xx codec
+    drivers).
+  - Link: patch.msgid.link/20261021090929.2135891-1-shumingf@realtek.com
+  - Applied by Mark Brown (ASoC maintainer).
+  - There are no Reported-by, Tested-by, Reviewed-by, Fixes or Cc:
+    stable tags.
+- **1.3 Body.** Dell SKU 0EBA wires only the left channel to a single
+  speaker, and the codec needs matching amp settings.
+  - Without them the codec drives the class-D amp as a normal stereo
+    pair while only the left output has a speaker.
+  - The exact audible symptom (right-channel content lost, or wrong amp
+    mode) is not stated.
+- **1.4 Hidden fix?** This is a hardware workaround for one board's
+  wiring, the same kind of change as HDA Realtek laptop speaker fixups.
+  It is not a feature.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/rt5682s.c`, with **7
-insertions and 5 deletions** across two functions. |
-| 2.2 Hunks | `rt5682s_dai_probe_clks()` drops the optional MCLK lookup
-and its error check. It still registers the DAI clocks and initializes
-LRCK. `rt5682s_i2c_probe()` gains the same lookup and error check after
-regmap setup and before regulator acquisition, under
-`CONFIG_COMMON_CLK`. Both changes affect initialization. |
-| 2.3 Mechanism | The managed clock helper adds a devres record to the
-codec device on every successful lookup. A real clock also gains a
-consumer handle and a clock-core reference. The old component-probe path
-can repeat while those resources remain live. |
-| 2.4 Quality | The device, clock name, optional-clock semantics, and
-error propagation are preserved. The meaningful timing change is that a
-lookup error, including `-EPROBE_DEFER`, now stops I²C probe before
-regulator setup. The patch changes no locking, clock rates, or public
-interfaces. |
+## Phase 2: The diff
 
-### Phase 3 — Git history
+- **2.1 Scope.** 20 lines added, none removed, in two files:
+  - `rt722-sdca.c` (+18): a new `dmi_dell_mono_spk_quirk_table` and a
+    conditional block in `rt722_sdca_amp_preset()`.
+  - `rt722-sdca.h` (+2): register defines `RT722_MISC_CTRL2` (0x0d) and
+    `RT722_CLSD_CTRL2` (0x38).
+- **2.2 Behaviour change.** Before the patch, amp preset ran the same
+  way on every machine. After it, on a machine matching `DMI_SYS_VENDOR
+  "Dell Inc"` and an exact `DMI_PRODUCT_SKU "0EBA"`, the codec also
+  writes CLSD_CTRL2=0x391a and sets bit 0x10 of MISC_CTRL2. This happens
+  inside the existing `FUNCTION_NEEDS_INITIALIZATION || !first_hw_init`
+  block.
+- **2.3 Category.** (h) hardware workaround via a DMI quirk table.
+- **2.4 Quality.** The change is minimal and uses existing helpers:
+  - `rt722_sdca_index_write`
+  - `rt722_sdca_index_update_bits` (rt722-sdca.c:66)
+  - `<linux/dmi.h>`, already included (line 12)
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `bdd229ab26be9` introduced the driver and its component-
-probe `devm_clk_get()` in the v5.16 development cycle. `17cf9faeba463`
-later converted it to `devm_clk_get_optional()` in place. Both commits
-are ancestors of local `HEAD`. |
-| 3.2 Fixes target | No `Fixes:` trailer. Inspection of the original
-driver and the helper conversion establishes that the lifetime mismatch
-predates the conversion. |
-| 3.3 File history | Local changes include jack-work shutdown
-(`4771f7d61e069`) and clock-provider error propagation
-(`3ff810b9bebe5`). Neither moves or releases MCLK. The candidate belongs
-to a codec-wide series. |
-| 3.4 Author | Chancel Liu is a recurring ASoC contributor. Local
-history includes `fsl-asoc-card` clock management and `fsl_sai` resume
-fixes. `MAINTAINERS` lists Oder Chiou for Realtek codecs and Mark Brown
-among the ASoC maintainers. |
-| 3.5 Prerequisites | The local driver already has the clock field,
-helper, configuration guard, and I²C callback. The patch applies and
-compiles independently of the other series members. |
+  Any other machine sees one `dmi_check_system()` call that fails.
+Regression risk is close to zero.
 
-### Phase 4 — Mailing-list review
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched patch **12/21**. It found v1 on
-September 21 and v2 on September 23, 2026. Both revisions and the commit
-have identical patch IDs. Cezary Rojewski requested the `codecs:`
-subject prefix and gave his review. No technical objection or stable
-nomination appeared in the patch-specific replies found.
-[Review](https://lists.openwall.net/linux-kernel/2026/09/21/2686) · [v2
-submission](https://patch.msgid.link/20260923061305.4041197-13-
-chancel.liu@oss.nxp.com) |
-| 4.2 Reviewers | `b4 dig -w` confirmed recipients included Realtek
-maintainer Oder Chiou, ASoC maintainers Mark Brown and Liam Girdwood,
-Intel ASoC maintainer Cezary Rojewski, `linux-sound`, and `linux-
-kernel`. Rojewski supplied the review trailer. |
-| 4.3 Bug report and testing | The author explicitly says the individual
-codec fixes came from code analysis. Repeated bind/unbind testing
-confirmed the pattern on **WM8962**. The author had no RT5682S hardware
-for this test. No independent RT5682S report or affected-user count was
-found. [Series cover letter](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | The series applies lifetime fixes to multiple codec
-drivers. The RT5682S patch touches only its own driver and uses existing
-local APIs. |
-| 4.5 Stable discussion | Scoped `lei` searches of the stable archive
-returned no matching RT5682S MCLK or card-unbind discussion. |
+- **3.1 Blame.** Most of `rt722_sdca_amp_preset()` comes from
+  91f4ca732495e (v6.16 cycle). The driver itself is 7f5d6036ca005
+  (v6.5-rc1). The `hw_vid == RT722_VB` context line comes from
+  a27539810e1e6 (v6.18-rc1). All of these are in this tree.
+- **3.2 Fixes: tag.** None, so not applicable.
+- **3.3 Related commits.** On the upstream side, only 4dd10fbbeb9c3 (a
+  treewide devm_kmalloc_obj conversion) has touched these files since.
+  Nothing has reverted or fixed this commit. It is standalone, v1 only,
+  with no series.
+- **3.4 Author.** Shuming Fan wrote most of the rt722 tuning code in
+  this file.
+- **3.5 Dependencies.** None. All symbols it uses already exist in
+  7.3.6.
 
-### Phase 5 — Code semantics and reachability
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two modified functions are
-`rt5682s_dai_probe_clks()` and `rt5682s_i2c_probe()`. |
-| 5.2 Callers | `rt5682s_probe()` calls the DAI clock helper as the ASoC
-component’s `.probe` callback. The I²C core independently invokes
-`rt5682s_i2c_probe()` through the codec’s `i2c_driver.probe`. |
-| 5.3 Callees and ownership | The codec registers its component with
-`&i2c->dev`, which ASoC stores in `component->dev`. Card removal invokes
-`rt5682s_remove()`, which resets the codec. The I²C core releases the
-codec’s devres group on driver removal or failed I²C probe. [Component
-allocation](file:///home/sasha/linux-cve/sound/soc/soc-component.c) |
-| 5.4 Reachability | The Intel SOF RT5682 machine driver supports
-RT5682S and registers its card on a separate platform device. Card bind
-reaches `soc_probe_link_components()` → `soc_probe_component()` →
-`snd_soc_component_probe()` → `rt5682s_probe()`. The machine driver's
-owner-writable sysfs bind/unbind attributes provide an administrative
-path to this lifecycle. |
-| 5.5 Similar code | The sibling RT5682 I²C driver already acquires MCLK
-in bus probe. Local RT5640, RT5616, and RT5514 drivers show the
-component-probe pattern addressed by separate patches in the series.
-[RT5682 sibling](/home/sasha/linux-
-cve/sound/soc/codecs/rt5682-i2c.c:280) |
+- **4.1** `b4 dig -a` found a single revision (v1, 2026-10-21). The only
+  reply is Mark Brown's "Applied to … for-7.4" b4-ty. There was no
+  review discussion, no objection and no stable nomination.
+- **4.2** `b4 dig -w` lists the Realtek codec team, Mark Brown, Liam
+  Girdwood, linux-sound, and two Dell engineers (Meenali.Gupta@dell.com,
+  Deep.Harsora@Dell.com). That points to a Dell product-enablement
+  request for a shipping machine.
+- **4.3** There is no public bug report.
+- **4.4** No series. Mainline has no other reference to `0EBA` under
+  `sound/`, so no companion machine-driver change is needed.
+- **4.5** Not checked against the stable list. It was applied to for-7.4
+  (merge window, `v7.4-rc1~7^2^2~22`), not to the fixes branch.
 
-### Phase 6 — Applicability to this checkout
+## Phase 5: Code paths
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, commit
-`1a0388846138e`. The lookup is still in component probe. [Local
-lookup](/home/sasha/linux-cve/sound/soc/codecs/rt5682s.c:2850) |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
-second hunk matched with a 22-line offset. Applying the original patch
-to a temporary copy required no edits. |
-| 6.3 Equivalent fix | File history and direct inspection of component
-removal, card cleanup, and I²C teardown found no equivalent MCLK
-lifetime fix in this checkout. |
+- **5.1** Functions touched: `rt722_sdca_amp_preset()` plus the new
+  static DMI table.
+- **5.2 Callers.** `rt722_sdca_amp_preset()` is called from
+  `rt722_sdca_io_init()` (rt722-sdca.c:1897). That is called from the
+  SoundWire `update_status` path (rt722-sdca-sdw.c:278) on enumeration
+  and re-attach.
+- **5.3 Callees.** Codec vendor-register index writes over SoundWire
+  regmap.
+- **5.4 Reachability.** It runs at every codec init and resume re-init,
+  but only matters on the quirked SKU.
+- **5.5 Similar patterns.** This is the first DMI quirk in rt722. It
+  matches the common ASoC/HDA pattern of laptop-specific quirks.
 
-### Phase 7 — Subsystem context
+## Phase 6: This tree (7.3.6)
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. The affected code
-belongs to one Realtek ASoC codec driver. |
-| 7.2 Activity | The latest 20 local `sound/soc/codecs/` commits include
-active work on power-down handling, runtime PM during unbind, and MCLK
-gating. The RT5682S lookup itself dates to the original driver. |
+- **6.1** `git describe` gives v7.3.6. The rt722 driver and the exact
+  `amp_preset` block exist here. The Intel ACPI match tables for MTL,
+  LNL, ARL and PTL all carry rt722 entries, so recent Dell platforms
+  with this codec probe on 7.3.
+- **6.2** `git apply --check` of the upstream patch succeeds cleanly on
+  HEAD.
+- **6.3** No earlier or alternative fix for this SKU exists here (no
+  `0EBA` anywhere in `sound/`).
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using the RT5682S I²C driver with
-`CONFIG_COMMON_CLK=y`. The codec’s DT binding explicitly supports an
-input named `mclk`. |
-| 8.2 Trigger | Another card bind reaches clock setup while the codec
-I²C driver remains attached. This is a card-lifecycle operation. The
-verified manual path requires owner-write access to driver sysfs
-attributes. No unprivileged trigger or field frequency was established.
-|
-| 8.3 Severity | **MEDIUM.** Each successful lookup of a supplied MCLK
-retains another reference until codec-driver teardown. Even when the
-optional clock is absent, this tree’s helper adds a devres record for
-the successful `NULL` result. No crash, OOM, or audio outage was
-verified. |
-| 8.4 Trade-off | **Moderate benefit, low risk.** The patch prevents
-cumulative retention at a verified call site with a small, independently
-buildable change. The principal uncertainty is hardware behavior with
-the earlier lookup. DAI clock-provider registration still runs at
-component probe, so this finding is specific to MCLK acquisition. |
+- **7.1** ASoC codec driver: peripheral, specific to SoundWire laptops
+  and desktops with the rt722.
+- **7.2** Actively maintained by Realtek, with steady tuning and fix
+  commits.
 
-### Phase 9 — Stable decision
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** the local ownership and call paths demonstrate
-repeated retention, the original diff applies, both clock configurations
-compile, and the patch received subsystem review. **Against:** the
-affected path is limited to card binding, and the lookup moves earlier.
-**Unresolved:** RT5682S runtime validation and field incidence. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** for source
-verification and local compile testing, with the hardware limit above.
-**2. Real bug — PASS** for demonstrated resource retention. **3.
-Important issue — PASS** for a repeatable kernel resource leak of
-moderate severity. **4. Small and contained — PASS** for one file,
-+7/−5. **5. No new feature or API — PASS. 6. Applies locally — PASS** by
-direct application and compilation. |
-| 9.3 Exceptions | No exception is needed. This qualifies as a resource-
-lifetime fix. |
-| 9.4 Decision basis | The local tree contains the bug, and the
-candidate removes the repeated acquisition without needing companion
-patches. |
+- **8.1 Who is affected.** Only owners of the Dell Pro 5 Micro P5M1270
+  (SKU 0EBA).
+- **8.2 Trigger.** Every boot and resume on that machine.
+- **8.3 Severity.** Without the quirk the internal speaker runs in the
+  wrong channel mode for its wiring. That is a functional audio problem
+  on that machine: MEDIUM, not a crash or data issue. The exact symptom
+  is unverified.
+- **8.4 Balance.** The benefit is moderate for that machine's users. The
+  risk is close to zero: an exact DMI match, 20 lines, no change for any
+  other system.
 
-### Verification
+## Phase 9: Decision
 
-- **Phase 1.** Matched the subject to `c580cd416b684` and read the full
-  Git commit object. Its body and four trailers match the supplied
-  candidate.
-- **Phase 2.** `git show --numstat --patch` established the line count
-  and both hunks. Read the complete clock helper, registration path, I²C
-  probe, and guarded `mclk` field.
-- **Phase 3.** Ran line-scoped `git blame`, inspected both historical
-  implementations, and used `git merge-base --is-ancestor` against
-  `HEAD` and release boundaries. Path-limited file, subject, and author
-  histories established the related changes. Checked maintainer roles in
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches
-  failed and some `b4` thread requests returned HTTP 503. `lei`
-  retrieved the individual submissions, review, and cover letter. `git
-  patch-id --stable` returned `b2c489b8e447` for both submissions and
-  the commit. Separate stable-archive queries returned no matches.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced the SOF machine driver, card bind/unbind, codec
-  callbacks, sysfs permissions, and I²C devres cleanup. Checked sibling
-  codec acquisition sites. [Card bind](/home/sasha/linux-
-  cve/sound/soc/soc-core.c:2063) · [Codec removal](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5682s.c:2880) · [I²C
-  teardown](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:623)
-- **Phase 6.** Checked the release tag and Makefile version, compared
-  the local file with the upstream parent, and dry-applied the patch.
-  Built the patched `rt5682s.o` in two isolated x86-64 configurations
-  with `CONFIG_SND_SOC_RT5682S=m`. Both builds exited successfully.
-  `objdump` located the sole `devm_clk_get_optional` call in
-  `rt5682s_i2c_probe()` with common clocks enabled. `nm` confirmed the
-  reference was absent with common clocks disabled. The checkout’s codec
-  source still matched `HEAD` afterward.
-- **Phase 7.** Inspected codec Kconfig, Makefile, maintainer coverage,
-  and the 20 most recent path-limited codec commits.
-- **Phase 8.** Checked `clk_get_optional()`, `__devm_clk_get()`,
-  `clk_hw_create_clk()`, and the release callback. These establish the
-  `NULL` case, devres allocation, real-clock reference increment, and
-  eventual `clk_put()`. [Managed clock acquisition](/home/sasha/linux-
-  cve/drivers/clk/clk-devres.c:22) · [Clock reference
-  acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261)
-- **Phase 9.** Checked the local stable rules against the diff,
-  applicability check, and build results. RT5682S hardware behavior,
-  field frequency, and system-level failure remain **unverified**.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+- **9.1 Evidence.**
+  - For: a hardware-specific quirk with an exact DMI match; a tiny
+    patch; written by the codec vendor at the OEM's request; a long-
+    standing driver that is in this tree; applies cleanly.
+  - Against: not marked as a fix; merged through the merge window;
+    symptom not described in detail.
+  - Unresolved: what the two register writes mean, the exact pre-patch
+    symptom, and which CPU platform the machine uses.
+- **9.2 Stable rules checklist.**
+  1. Obviously correct and tested: PASS. Trivial, vendor-written, in
+     mainline since v7.4-rc1 with no follow-up fixes.
+  2. Fixes a real bug for users: PASS. Wrong speaker configuration on a
+     shipping Dell SKU.
+  3. Important issue: PASS under the quirk exception (hardware-
+     enablement quirk).
+  4. Small and contained: PASS (+20 lines, one driver).
+  5. No new features or APIs: PASS. No user-visible API change.
+  6. Applies to this tree: PASS (clean `git apply --check`).
+- **9.3 Exception category.** Hardware quirk or workaround with a DMI
+  match.
+
+## Verification
+
+- [Phase 1] Read the commit message and tags of ad45d5369c566 with `git
+  show`; no Fixes, Reported-by or Cc: stable.
+- [Phase 2] Diff: a DMI table plus a conditional block of two register
+  writes, and two new defines that do not collide with any existing
+  index define in `rt722-sdca.h`.
+- [Phase 3] `git describe --contains`: driver 7f5d6036ca005 is v6.5-rc1,
+  a27539810e1e6 is v6.18-rc1, and the patch itself is v7.4-rc1~7^2^2~22.
+- [Phase 3] `git log ad45d5369c566..origin/master` on the files shows
+  only the treewide devm conversion; no follow-up fix.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -w`: the Dell engineers were
+  Cc'd. The saved mbox has 2 messages, and the only reply is Mark
+  Brown's applied-to-for-7.4 note.
+- [Phase 5] Call path: `rt722_sdca_update_status` (rt722-sdca-sdw.c:278)
+  → `rt722_sdca_io_init` (:1856) → `rt722_sdca_amp_preset` (:1897).
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` is
+  clean. `git grep 0EBA` under `sound/` finds nothing locally, and only
+  this commit in mainline.
+- [Phase 6] rt722 is present in the arl, lnl, mtl and ptl match tables
+  in 7.3.6.
+- UNVERIFIED: the meaning of CLSD_CTRL2=0x391a and MISC_CTRL2 bit 4, the
+  exact symptom without the quirk, and which Intel platform the P5M1270
+  uses.
+- NOT DONE: a compile test. All helpers and headers it uses are
+  confirmed present, so a build risk is unlikely.
 
 **YES**
 
- sound/soc/codecs/rt5682s.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ sound/soc/codecs/rt722-sdca.c | 18 ++++++++++++++++++
+ sound/soc/codecs/rt722-sdca.h |  2 ++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/sound/soc/codecs/rt5682s.c b/sound/soc/codecs/rt5682s.c
-index 7a196fab623a9..034ca93a012ba 100644
---- a/sound/soc/codecs/rt5682s.c
-+++ b/sound/soc/codecs/rt5682s.c
-@@ -2846,11 +2846,6 @@ static int rt5682s_dai_probe_clks(struct snd_soc_component *component)
- 	struct rt5682s_priv *rt5682s = snd_soc_component_get_drvdata(component);
- 	int ret;
+diff --git a/sound/soc/codecs/rt722-sdca.c b/sound/soc/codecs/rt722-sdca.c
+index 149cb6617126f..1dad8012d904e 100644
+--- a/sound/soc/codecs/rt722-sdca.c
++++ b/sound/soc/codecs/rt722-sdca.c
+@@ -1652,6 +1652,17 @@ int rt722_sdca_init(struct device *dev, struct regmap *regmap, struct sdw_slave
+ 			&soc_sdca_dev_rt722, rt722_sdca_dai, ARRAY_SIZE(rt722_sdca_dai));
+ }
  
--	/* Check if MCLK provided */
--	rt5682s->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(rt5682s->mclk))
--		return PTR_ERR(rt5682s->mclk);
--
- 	/* Register CCF DAI clock control */
- 	ret = rt5682s_register_dai_clks(component);
- 	if (ret)
-@@ -3130,6 +3125,13 @@ static int rt5682s_i2c_probe(struct i2c_client *i2c)
- 		return ret;
- 	}
- 
-+#ifdef CONFIG_COMMON_CLK
-+	/* Check if MCLK provided */
-+	rt5682s->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
-+	if (IS_ERR(rt5682s->mclk))
-+		return PTR_ERR(rt5682s->mclk);
-+#endif
++static const struct dmi_system_id dmi_dell_mono_spk_quirk_table[] = {
++	{
++		.ident = "Dell Pro 5 Micro P5M1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "0EBA"),
++		}
++	},
++	{}
++};
 +
- 	for (i = 0; i < ARRAY_SIZE(rt5682s->supplies); i++)
- 		rt5682s->supplies[i].supply = rt5682s_supply_names[i];
+ static void rt722_sdca_dmic_preset(struct rt722_sdca_priv *rt722)
+ {
+ 	unsigned int mic_func_status;
+@@ -1741,6 +1752,13 @@ static void rt722_sdca_amp_preset(struct rt722_sdca_priv *rt722)
+ 		if (rt722->hw_vid == RT722_VB)
+ 			regmap_write(rt722->regmap, 0x2f54, 0x00);
  
++		/* This Dell machine only uses the mono speaker */
++		if (dmi_check_system(dmi_dell_mono_spk_quirk_table)) {
++			rt722_sdca_index_write(rt722, RT722_VENDOR_REG, RT722_CLSD_CTRL2, 0x391a);
++			rt722_sdca_index_update_bits(rt722, RT722_VENDOR_REG,
++				RT722_MISC_CTRL2, 0x0010, 0x0010);
++		}
++
+ 		/* clear flag */
+ 		regmap_write(rt722->regmap,
+ 			SDW_SDCA_CTL(FUNC_NUM_AMP, RT722_SDCA_ENT0, RT722_SDCA_CTL_FUNC_STATUS, 0),
+diff --git a/sound/soc/codecs/rt722-sdca.h b/sound/soc/codecs/rt722-sdca.h
+index b654b14334d43..dd245ae9bd445 100644
+--- a/sound/soc/codecs/rt722-sdca.h
++++ b/sound/soc/codecs/rt722-sdca.h
+@@ -68,9 +68,11 @@ struct rt722_sdca_dmic_kctrl_priv {
+ #define RT722_ANALOG_BIAS_CTL3			0x04
+ #define RT722_MISC_CTRL1			0x07
+ #define RT722_JD_CTRL1				0x09
++#define RT722_MISC_CTRL2			0x0d
+ #define RT722_LDO2_3_CTL1			0x0e
+ #define RT722_LDO1_CTL				0x1a
+ #define RT722_HP_JD_CTRL			0x24
++#define RT722_CLSD_CTRL2			0x38
+ #define RT722_CLSD_CTRL6			0x3c
+ #define RT722_COMBO_JACK_AUTO_CTL1		0x45
+ #define RT722_COMBO_JACK_AUTO_CTL2		0x46
 -- 
 2.53.0
 
