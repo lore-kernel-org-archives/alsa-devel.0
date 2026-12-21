@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61778606BA6C
-	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4EE61AC682
+	for <alsa-devel@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=P1H3egeF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7V++/+n
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=AapskNkq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXw7LjDq
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id D0497605E1;
-	Mon, 21 Dec 2026 18:49:43 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz D0497605E1
+	by alsa0.perex.cz (Postfix) with ESMTPS id 177A6605FB;
+	Mon, 21 Dec 2026 18:50:18 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 177A6605FB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797875393;
-	bh=K2g1PwndK7qiPgK2muwxEiRjv0AGpcjd6tDj18RSsz8=;
+	s=default; t=1797875428;
+	bh=YhZypEzd3iy4QoOw78eTcmYOj8aosKk6cGCOgGTa53Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=P1H3egeFDnz2mbezhsccvRICjXW8ckkDAcZaFHm6ZoTgOUogefB9mFCLvat9Cvqf3
-	 U6f8KzV8fF0SpFq5OGzz539rWTCSuQFlPQ3c3U0yqSmPp3nNIJkDihS//q8QFwAekQ
-	 ZDEzx+OS94cmThmsOinH4TJOkiieALeZzxaYxLRU=
+	b=AapskNkq3MrdChjcTXJIfs+n68M8le2fnCmlc6VCXn16uhdqQ3EI6P6lQY9t0cvV+
+	 FdPLUMbD9kA6V40V4hpdd0H8Lzb/7+FhdOFpRImwUSbwkXKyl10hyEndpv9obaznVD
+	 jAGjx6dkpdcXESTP6kdrd/WHcoflpY6XHFcwEOhg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 90739F89AF7; Mon, 21 Dec 2026 18:38:29 +0100 (CET)
+	id 1E155F89737; Mon, 21 Dec 2026 18:39:35 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 2BF24F89AE4;
-	Mon, 21 Dec 2026 18:38:29 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 67160F8973B;
+	Mon, 21 Dec 2026 18:39:35 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 3C374F89ADB; Mon, 21 Dec 2026 18:38:24 +0100 (CET)
+	id 594C2F8971A; Mon, 21 Dec 2026 18:39:29 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -39,67 +39,65 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874699;
-	b=dbU4wtxb8hmWUA4C4sYIJwsNRWaMGx8RFzV56FeeKcGLoKmh369RnpDBKMbdgmIY+qE2
-	 dkBfKcjqcOCEHknKmLNzVmv7JxQTBttE29sQJIqp+HVqeElxuoKamsAm314Jk0u6QAmLe
-	 sPW+8AkWJaHEeRl9mlMgRctR+ot+WAgv28cITZlltCzp0wKqD8agHqd9k0wxIZ++gFred
-	 MLCeXMsl/1ynV+uItYkiAHd5yXawhVmb7JQmD3rGTgcW5yToUWC8Q+EK7rGdB/LwhEepi
-	 5zmWPOgR2LuVVcCIGfhDTZ3ip1wfSGrsCWwqZc+7PRkvXF8VEtTMZ7foaao+hnw9r8w==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797874767;
+	b=Y3dN3BfZ0fXWMQuJpQVxQpRRSLXazcBBGSS9GDq2F0ZhoFGOz2mxz+lwEx+wPk1uCMKz
+	 w0zsJ+WmqSHQ+j+NlzH8PmKvFo50Tv0bv2pobYYBCb1AgiWqabeT8oqRl39fJtIUyIP3h
+	 K0C2OxUqZ+oX8r1Ivd98/oAdTLEkjLzhMbSaqNWrlQnnuxGOyeGN0BJmuuZnDttC1ni3d
+	 SZSG72GaCl16dp8UoRDXMCs6yIvrv7J4KrUcKbuLNkK10o+x1WvsrOCKGUP2C+D2qk6ht
+	 j26KhO1zuKKF3/QHRoxwfMmgwfEWQSHovoqI/h9pFraycWhbAScTzE+lT2rf0vpXlHA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797874699;
+	c=relaxed/simple; t=1797874767;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=K2g1PwndK7qiPgK2muwxEiRjv0AGpcjd6tDj18RSsz8=;
-	b=Oh3bMKdj1eYqGTQpANHqPSg2Dj9UCSEHA2SBaa1jDsk/cw1C/14YEXolkeKtj5Fo4zs/
-	 1h9y7IJ42ZOid6Wxa1LTAjSsEM0o+7V4GPs4Etxrs8nrrUHyg6y6ihaJ5klZ3tGcXwnsc
-	 55kH6xYUA2xHKekYBYKzADTKp/pfuFXz5Z1aGsr1SqKogjI/8t86jpTxzhP5NU7GSM5VX
-	 ikwezYqr/7B83BaLE1x8DOo696AjPsHqnaITGHahO9P5KlPajhv83du3wL+bNNqA6s11E
-	 7gt627yy3eCGDWU9zbUjBQWO885XDCsY/rHoh+yEVEILgzpF1J1S7OjehKnvee8Zxow==
+	bh=YhZypEzd3iy4QoOw78eTcmYOj8aosKk6cGCOgGTa53Y=;
+	b=SxpwaYMABCJbKAAE9tUhD0U/QmyDrY8p1YgWgdqPQn+ETCfP/0StcB200UzScHI09e06
+	 Q5McrCt1Rl0m/7sCAw2T3ksT485iwVuEccENIL0R7fUKhVAOrNOX1vLSb+3FgddTprryh
+	 HHLIjT6uUfRWvknahyhJgEvnEfKCds93TT0ynrAiz85V+izCmqxfimrJ4pcG4XhESghkY
+	 ZGvobajWQLyXHVNfBhyc4an5WNP+dLZK6udgYqWYpl6jP3GLy0rnYPoI8TCK/tRvUdMJp
+	 JXw62+AYCmDJzZxxjGCo5po+qiHk2+n8vdJQbze6ImZgMNfpZhKLacCfmGKoQQUhl+g==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="R7V++/+n";
+ header.s=k20260515 header.b=bXw7LjDq;
 	arc=none smtp.remote-ip=172.234.252.31
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 809C8F896C7
-	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:38:18 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 809C8F896C7
+	by alsa1.perex.cz (Postfix) with ESMTPS id 6F7F1F806F5
+	for <alsa-devel@alsa-project.org>; Mon, 21 Dec 2026 18:39:26 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 6F7F1F806F5
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=R7V++/+n
+ header.s=k20260515 header.b=bXw7LjDq
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3C062456A0;
-	Mon, 21 Dec 2026 17:38:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50AC1F000DE;
-	Mon, 21 Dec 2026 17:38:15 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DF4A24571E;
+	Mon, 21 Dec 2026 17:39:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9DA1F000DA;
+	Mon, 21 Dec 2026 17:39:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874697;
-	bh=qQZFKRy46HOamuuoNCku7TVF/gssjzg0NeYn1fIJBy0=;
+	s=k20260515; t=1797874764;
+	bh=K2czS6yIRodvoaDaYit/Fa/pB0OIFgH2kqEdv/p6ovc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R7V++/+n6x2BaaQk6VeK8noST6KhYbUx8/mtg8pKZ8YwPvptVQnHHPeS8sywj3R2M
-	 Onj4+Fe5/3kweE6L3GuedzgaPWAyaQE0VWXLaeD80204NG/OhUdrXgc6U1DPXDH6N1
-	 +8tcqQLe8A5FSR5VHVkLllAf6EqNuPjII/2bzQ9Fy+rYldrI02jfv7j8Y7FXt9i0//
-	 Dj9eOJ/0t+rjmMXt6xMjg+laygYoGMpet9RN9IrQptcACrVm6hwEaAa4DCbrdIEyz1
-	 M+wUcQbaqWgWRE/Qfkfnh827pMYEP4LXrBg733kn+JJRSrp8PIYXasi2KALaumhIzM
-	 x7Cyxa0MCpomA==
+	b=bXw7LjDqfMIeeFrz2gadiQzO3HlyRUTqY91Tuis3CnPK+zXkXyH4vyi7S38c3cZav
+	 xmx23SwjjPSbm3wI70XFdOGATDc2Lt+c6+ygao4xpGSgWA1YxyLQ8NRBktxiVZUqwI
+	 1l+kQmz3SscyZyiCXtzDzp77Zz5EsGxKS7k2J4T0RBcxADgLAGfHg0A1sS4F4d3f/k
+	 5ENA0gmxJM1MdrlDOzk0ZuAjIusOa32lj+h+hhs2Sg253V2JNGxliYdzclChm4YinM
+	 zVBocZniUBVwxWUrE1OGznU1W0t/J8Ycns+Trfy2z1UpSKcF2JDGRDNprTPjJtordJ
+	 htRZor8iQm1oQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Hanh Kieu <hhkieu@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	peter.ujfalusi@gmail.com,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: twl4030: Acquire board params
- and hs_extmute GPIO in the platform probe
-Date: Mon, 21 Dec 2026 12:02:06 -0500
-Message-ID: <20261221171316.1184659-811-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: usb-audio: add Pioneer DJ DDJ-SZ
+ support
+Date: Mon, 21 Dec 2026 12:02:43 -0500
+Message-ID: <20261221171316.1184659-848-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -110,8 +108,8 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID-Hash: HVBZACCNQDJLBPUKZ2OG24KZJ3Y7P3AJ
-X-Message-ID-Hash: HVBZACCNQDJLBPUKZ2OG24KZJ3Y7P3AJ
+Message-ID-Hash: 6KCC3IS4ZBIFQU73ZUEYEHKSU4PBFALV
+X-Message-ID-Hash: 6KCC3IS4ZBIFQU73ZUEYEHKSU4PBFALV
 X-MailFrom: sashal@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -123,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/HVBZACCNQDJLBPUKZ2OG24KZJ3Y7P3AJ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6KCC3IS4ZBIFQU73ZUEYEHKSU4PBFALV/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -131,474 +129,465 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Hanh Kieu <hhkieu@gmail.com>
 
-[ Upstream commit 99fff20db8ded3003e4d525d8db34f731316ea92 ]
+[ Upstream commit eccc0dc233c83a5048136cdefe1fd1dd3a3c0600 ]
 
-The component .probe/.remove callbacks fire on ASoC card bind/unbind, but
-component->dev is the underlying platform device whose devres is only
-released on physical device removal. Resources allocated with
-devm_*(component->dev, ...) in the component probe are therefore never
-freed on card unbind, leaking one copy per bind/unbind cycle and leaking
-the hs_extmute GPIO descriptor (which can also fail to be re-acquired on
-re-bind).
+The Pioneer DJ DDJ-SZ exposes its audio interface as USB vendor-specific
+class (0xFF) rather than USB Audio Class, so it needs a quirks-table
+entry like its sibling Pioneer devices (DJM-750, DJM-850, DJM-900NXS2,
+DJM-450, DJM-V10) already have.
 
-The board parameters and the hs_extmute GPIO are pure hardware/device
-level resources: they only depend on the physical device and the DT, not
-on the ASoC component. Acquire them (together with the driver context)
-in twl4030_codec_probe() using devm on the platform device, and hand the
-context to the component through drvdata. Their devres lifetime then
-correctly follows the device rather than the card bind/unbind, so no
-explicit component .remove is needed. The component probe keeps only the
-codec register initialisation that genuinely needs the component.
+The device presents 10 channels of S24_3LE audio in both directions,
+fixed at 44.1kHz, on interface 0 altsetting 1: playback on endpoint
+0x01, capture on endpoint 0x82. The unit contains its own analog mixer,
+and each playback channel pair feeds one of its physical channel strips:
+0/1, 2/3, 4/5 and 6/7 feed strips 1-4 respectively, and 8/9 feed the
+booth output. The master output is produced in analog by that mixer and
+is not carried over USB at all. On the capture side, channels 8/9 are
+the mic input; capture channels 0-7 are not yet mapped to specific
+physical inputs.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-5-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Implicit feedback needs no quirk flag here: is_pioneer_implicit_fb() in
+implicit.c already covers vendor 0x08e4 with a vendor-spec class
+interface and two endpoints, and the driver duly reports endpoint 0x82
+as the playback sync endpoint.
+
+Activation reuses the existing pioneer_djm_set_format_quirk() used by
+the DJM-750/850/900NXS2/450/V10 (SET_INTERFACE to altsetting 1, then a
+UAC-shaped SET_CUR sample-rate control transfer) with this device's own
+captured wIndex (0x0082). Unlike those devices, the DDJ-SZ additionally
+needs a vendor "arm" sequence before its capture path produces real
+audio -- without it, capture opens and runs with no USB/ALSA errors
+but delivers silence (a hard zero on every channel) rather than any
+error, so this is easy to miss. The arm sequence is six vendor control
+transfers (bmRequestType=0x40, bRequest=3, varying wValue/wIndex, each
+followed by a bmRequestType=0xc0, bRequest=0 status read), replicated
+byte-for-byte from a USB capture of the official Windows driver.
+
+All of the above -- endpoint numbers, format, channel mapping, and the
+arm sequence bytes -- were determined by capturing and decoding real USB
+traffic from the Windows driver (USBPcap + Wireshark) during
+enumeration, playback, and mic recording, then verifying the format
+hypothesis against actual de-interleaved payload data rather than
+packet-size arithmetic alone. Both playback and capture have been
+verified working with real audio, not just clean enumeration.
+
+Signed-off-by: Hanh Kieu <hhkieu@gmail.com>
+Link: https://patch.msgid.link/20260903231641.18536-1-hhkieu@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `99fff20db8de` to the checked-out Linux v7.3.6 tree.** Each
-TWL4030 component probe allocates fresh private state and, when a DT
-`codec` node exists, fresh board parameters. Card unbind releases
-neither allocation while the codec platform driver stays bound. That
-establishes the leak even on boards without an external mute GPIO. Where
-the first bind acquires an exclusive mute GPIO, a second request can
-also prevent the sound card from registering again.
-
-The upstream patch applies without edits. I built the patched driver for
-ARM OMAP and ran seven focused tests with mocked hardware interfaces.
-Physical TWL4030 rebind remains unverified.
+**Backport `eccc0dc233c8` to the checked-out Linux 7.3.6 tree.** The
+existing USB-audio driver has the Pioneer format and feedback helpers
+the DDJ-SZ needs, but lacks the device match, PCM formats, and capture
+initialization for USB ID `08e4:0191`. The author verified playback and
+microphone capture on the hardware. All three hunks apply cleanly, and
+the patched driver compiled locally. The principal argument against
+inclusion is size: 107 added lines exceed the documented stable limit.
+The exact device match, hardware test, and absence of changes to shared
+behavior justify the hardware-quirk exception in this case.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: codecs: twl4030`. Verb `Acquire`. The
-stated intent is to acquire board parameters and the headset mute GPIO
-during platform probe. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
-https://patch.msgid.link/20260923061305.4041197-5-
-chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete trailers. There is no
-reporter, tester, reviewer, acknowledgment, `Fixes:`, or stable trailer.
-|
-| 1.3 Body | The author identifies two symptoms across card rebinds:
-retained allocations and possible failure to reacquire the GPIO. The
-root cause is the difference between card and platform-driver lifetimes.
-The message gives no affected version, crash trace, or hardware
-reproduction. |
-| 1.4 Hidden fix | The subject describes moving resource acquisition.
-The body and the local code establish a resource leak with standalone
-value as a fix. |
+- **1.1 Record:** Subsystem `ALSA: usb-audio`. Action `add`. The stated
+  intent is to make the Pioneer DJ DDJ-SZ work with the existing driver.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Hanh Kieu
+  <hhkieu@gmail.com>`, `Link:
+  https://patch.msgid.link/20260903231641.18536-1-hhkieu@gmail.com`, and
+  `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+  trailers. The hardware test is described in the body. [Original submis
+  sion](https://lore.kernel.org/all/20260903231641.18536-1-
+  hhkieu@gmail.com/)
+- **1.3 Record:** The author describes two distinct observations. The
+  vendor-specific audio interface needs an explicit driver entry. Once
+  its PCM streams are described, capture can run successfully while
+  returning zeros on every channel unless the device receives its vendor
+  initialization sequence. The author derived the sequence from a
+  Windows-driver USB trace and verified real playback and microphone
+  samples. The message identifies neither an affected kernel version nor
+  a regression commit.
+- **1.4 Record:** The subject accurately describes hardware enablement.
+  Its less obvious corrective element is the capture sequence. A device
+  entry and format descriptors alone would leave recording silently
+  broken.
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/twl4030.c`, with 42
-insertions and 21 deletions. Four existing functions change and one
-static helper is added. |
-| 2.2 Hunk behavior | **1.** `twl4030_get_board_params()` takes a device
-and distinguishes an absent DT node from allocation failure (`-ENOMEM`).
-**2.** New `twl4030_get_hw_params()` parses the board data, checks the
-error, and requests the optional GPIO. **3.** The GPIO6 fallback logs
-against the platform device. **4.** The helper stores the board
-parameters, and `twl4030_init_chip()` reads them from private state.
-**5.** The old assignment during register initialization disappears.
-**6.** `twl4030_soc_probe()` reuses platform drvdata and runs chip
-initialization. **7.** `twl4030_codec_probe()` allocates the private
-state, reads the clock, acquires hardware resources, and publishes
-drvdata before registering the component. |
-| 2.3 Mechanism | The old component probe adds devres entries to the
-codec platform device every time it runs. The patch acquires them once
-per platform probe. GPIO errors, including deferral, propagate before
-component registration. |
-| 2.4 Quality and risk | The MFD parent initializes the clock and
-publishes its drvdata before creating the codec child, so the earlier
-clock read is valid. Register-cache initialization and offset
-cancellation still run at card bind. The material behavior changes are
-earlier GPIO6 mux programming and private state persisting across card
-binds. The component drvdata reassignment is redundant but harmless.
-[MFD probe ordering](/home/sasha/linux-
-cve/drivers/mfd/twl4030-audio.c:244) · [ASoC drvdata
-accessors](/home/sasha/linux-cve/include/sound/soc-component.h:362) |
+| 2.1 | `sound/usb/quirks-table.h` gains 47 lines. `sound/usb/quirks.c`
+gains 60. Three hunks, 107 additions, zero deletions. The patch adds
+`ddj_sz_arm_quirk()` and extends `snd_usb_set_format_quirk()`. |
+| 2.2 | **Table hunk:** adds an exact vendor/product and interface-class
+match, with ten channels of packed `S24_3LE` at 44.1 kHz in each
+direction on interface 0, altsetting 1. Playback uses `0x01`, capture
+`0x82`. **Helper hunk:** adds six vendor writes, each followed by a
+status read. **Dispatch hunk:** on DDJ-SZ format setup, runs the new
+helper before the existing Pioneer sample-rate helper with `wIndex =
+0x0082`. |
+| 2.3 | Hardware initialization quirk. The table supplies the missing
+stream descriptions. The control sequence addresses the observed all-
+zero capture. Both operate on normal probe or PCM setup paths. |
+| 2.4 | The code follows the captured transaction order and confines the
+new dispatch to one USB ID. Its limitation is error handling. A negative
+transfer result stops the sequence and logs the failed step, but format
+setup continues. Short reads and returned status bytes are unchecked.
+The author reports successful operation with repeated arming. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `f2b1ce4949d6` converted private state to devm and removed
-its explicit free. `2d6d649a2e0f` added the devm-allocated DT data. Both
-first appeared in v3.7. `178c169a30b0`, first in v6.16, introduced the
-managed GPIO descriptor and removed the component callback that freed
-the previous GPIO. All three are ancestors of local `HEAD`. |
-| 3.2 `Fixes:` target | No such trailer. I inspected the introducing
-changes identified by blame and verified their ancestry directly. |
-| 3.3 Related history | `c68e7f5ba4fa` converted the driver to the
-component API. `7adadfb06b98` reworked board parameters when legacy boot
-support was dropped. The later upstream `80ffb82a72d8` removes the
-redundant drvdata assignment and folds the probe wrapper into chip
-initialization. It is optional cleanup. |
-| 3.4 Author | Chancel Liu has prior local ASoC contributions, including
-`d091132889c1` for FSL SAI resume and `9f86aea99256` for i.MX card
-shutdown. `MAINTAINERS` lists Liam Girdwood and Mark Brown for ASoC.
-Brown signed off on this change. |
-| 3.5 Dependencies | The candidate uses helpers already available in
-v7.3.6. The upstream DT property-type correction and DAI format changes
-account for differences in the surrounding file. Neither is needed to
-apply or compile this fix. |
+- **3.1 Record:** Blame dates the shared Pioneer format helper to
+  `3b85f5fc75d5`, first present in v5.12, and the Pioneer feedback
+  predicate to `fd9db1058c6c`, first present in v5.13. Both are
+  ancestors of local `HEAD`. The neighboring DJM-750MK2 table entry
+  traces to `6d2778816036`. These date the infrastructure. There is no
+  identified release that broke previously working DDJ-SZ audio.
+- **3.2 Record:** No `Fixes` target to follow. A path-limited history
+  search also found no earlier addition or removal of the DDJ-SZ ID in
+  either changed file on this tree.
+- **3.3 Record:** The recent local file history contains MicroBook II,
+  Behringer, and PreSonus fixes, among others. Earlier Pioneer changes
+  cover sibling devices and sample-rate setup. No DDJ-SZ prerequisite
+  series appeared in that history.
+- **3.4 Record:** The author search under `sound/usb` found this one
+  commit on `origin/master` and none on local `HEAD`. `MAINTAINERS`
+  lists Jaroslav Kysela and Takashi Iwai for sound. Iwai signed the
+  commit and answered the technical review question. [Sound
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** The format helper, corrected control-transfer
+  direction, feedback predicate, and quirk-table macros are all present
+  locally. The patch uses their existing interfaces. No prerequisite
+  backport was identified.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
-It found v1 on September 21 and v2 on September 23, 2026. The commit
-matches v2, the latest revision found. The cover letter attributes the
-series-wide subject-prefix change to Cezary Rojewski. I found no
-TWL4030-specific objection or stable nomination in the retrieved thread.
-[Original patch](https://lists.openwall.net/linux-
-kernel/2026/09/21/1370) · [v2 patch](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-5-chancel.liu@oss.nxp.com/) |
-| 4.2 Review | `b4 dig -w` confirmed that both ASoC maintainers,
-Jaroslav Kysela, Takashi Iwai, Charles Keepax, Oder Chiou, Cezary
-Rojewski, `linux-sound`, and `linux-kernel` were included. Brown’s
-series reply identifies this exact commit. There is no individual
-`Reviewed-by:` for TWL4030. [Maintainer reply](https://lkml.rescloud.iu.
-edu/hypermail/linux/kernel/2609.2/21297.html) |
-| 4.3 Bug report | Liu explicitly says the TWL4030 finding came from
-code analysis. The hardware used to confirm the broader lifetime pattern
-was WM8962. No TWL4030 field report, hardware test, or affected-user
-count was verified. [Series cover
-letter](https://lkml.iu.edu/2609.2/19237.html) · [Earlier hardware
-report](https://lists.openwall.net/linux-kernel/2026/09/13/380) |
-| 4.4 Series | This is patch 4 of 21. The preceding patches address
-CPCAP, DA7218, and TLV320AIC32x4. The TWL4030 change calls no helper
-introduced by them and passed the standalone build. |
-| 4.5 Stable discussion | The direct stable archive search returned HTTP
-403, including on retry. A separate indexed search found no stable-
-specific discussion. The complete stable-list history is unverified and
-carries no weight in the verdict. |
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID.
+  `-a` identified a single v1, and the saved thread contained nine
+  messages. Geraldo Nascimento questioned whether implicit feedback was
+  being selected correctly. Kieu checked the hardware descriptors and
+  dispatch path. Iwai confirmed that accepting an asynchronous secondary
+  input endpoint with `DATA` usage is intentional. The thread contains
+  no NAK or stable nomination. [Author’s descriptor check](https://lore.
+  kernel.org/all/20260904182023.4486-1-hhkieu@gmail.com/) ·
+  [Maintainer’s explanation](https://lore.kernel.org/all/87mrtsqmli.wl-
+  tiwai@suse.de/)
+- **4.2 Record:** `b4 dig -w` identified Kysela, Iwai, `linux-sound`,
+  and `linux-kernel` among the original recipients. Iwai participated
+  directly. [Review thread](https://lore.kernel.org/all/20260903231641.1
+  8536-1-hhkieu@gmail.com/)
+- **4.3 Record:** The `Link` leads to the hardware owner’s submission.
+  The archive search found the discussion and the sound pull request,
+  with no separate bug report or independent hardware tester identified.
+  The verified impact is loss of recording on the tested unit. The
+  number of affected owners is unknown.
+- **4.4 Record:** The submission is a standalone patch. The later dated
+  message from the author is a reply reporting descriptor checks. No
+  newer patch revision or companion fix surfaced.
+- **4.5 Record:** The stable-list archive queries found no matching
+  discussion of the DDJ-SZ or its USB ID. That search result carries no
+  weight against inclusion.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `twl4030_get_board_params`, `twl4030_get_hw_params`
-(new), `twl4030_init_chip`, `twl4030_soc_probe`, and
-`twl4030_codec_probe`. |
-| 5.2 Callers | The platform driver invokes `twl4030_codec_probe()`.
-After the patch, that calls `twl4030_get_hw_params()`, which calls
-`twl4030_get_board_params()`. ASoC separately invokes
-`twl4030_soc_probe()` through the component driver’s `.probe`, which
-calls `twl4030_init_chip()`. |
-| 5.3 Callees | The platform side uses managed allocation, DT node
-lookup and put, optional GPIO acquisition, and component registration.
-The card side initializes the register cache and programs the codec. In
-gpiolib, an already-requested exclusive line returns `-EBUSY`. The
-optional getter converts only `-ENOENT` to `NULL`, so it propagates
-`-EBUSY`. [GPIO request](/home/sasha/linux-
-cve/drivers/gpio/gpiolib.c:2595) · [Optional getter](/home/sasha/linux-
-cve/drivers/gpio/gpiolib-devres.c:181) |
-| 5.4 Reachability | The OMAP machine driver registers the card.
-`snd_soc_bind_card()` probes link components and propagates a codec
-probe failure. On unbind, ASoC shuts down DAPM and removes the component
-from the card. Codec-device devres is released when the **codec platform
-driver** detaches. The machine driver can therefore rebind while the
-codec allocations remain live. [Machine driver](/home/sasha/linux-
-cve/sound/soc/ti/omap-twl4030.c:261) · [Card
-teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [Driver
-detach](/home/sasha/linux-cve/drivers/base/dd.c:594) |
-| 5.5 Similar patterns | The local TWL6040 component probe also
-allocates private state with `devm_kzalloc(component->dev, ...)`. Its
-implementation is independent of this patch. [TWL6040
-probe](/home/sasha/linux-cve/sound/soc/codecs/twl6040.c:1096) |
+- **5.1 Record:** The changed functions are `ddj_sz_arm_quirk()` and
+  `snd_usb_set_format_quirk()`. The other change is a static USB device-
+  table entry.
+- **5.2 Record:** The sole local call to `snd_usb_set_format_quirk()` is
+  in `snd_usb_pcm_prepare()`, when data-endpoint preparation returns a
+  positive result. Both playback and capture register that prepare
+  callback. The added helper has one caller, the DDJ-SZ switch case.
+  [PCM prepare call](/home/sasha/linux-cve/sound/usb/pcm.c:695)
+- **5.3 Record:** The new helper uses `snd_usb_ctl_msg()` for control
+  transfers on endpoint zero. The existing Pioneer helper selects
+  interface 0, altsetting 1, then sends the three-byte sample rate.
+  During probe, the fixed-format code registers the streams and resolves
+  playback feedback from the secondary input endpoint. The local
+  predicate accepts the reported asynchronous `DATA` descriptor.
+  [Pioneer format helper](/home/sasha/linux-cve/sound/usb/quirks.c:1801)
+  · [Feedback predicate](/home/sasha/linux-cve/sound/usb/implicit.c:206)
+- **5.4 Record:** USB probe dispatches the composite quirk to the fixed-
+  endpoint handler for each stream. A process with access to the PCM
+  device can then reach the new sequence through
+  `SNDRV_PCM_IOCTL_PREPARE`, the ALSA prepare callback, and endpoint
+  preparation. No administrator privilege check appears in this prepare
+  path. [USB probe](/home/sasha/linux-cve/sound/usb/card.c:1058) · [PCM
+  ioctl](/home/sasha/linux-cve/sound/core/pcm_native.c:3460)
+- **5.5 Record:** Local DJM-750 and DJM-850 entries use the same fixed-
+  format mechanism. The DJM-450, DJM-900NXS2, and DJM-V10 already use
+  the same Pioneer rate helper with `0x0082`. The additional arming
+  sequence is specific to the DDJ-SZ. [Sibling dispatch
+  cases](/home/sasha/linux-cve/sound/usb/quirks.c:1904)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, commit
-`1a0388846138`. The checkout contains the per-bind private allocation,
-DT allocation, and managed GPIO request. [Private
-allocation](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:2155) ·
-[Board allocation](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:226)
-· [GPIO request](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:251) |
-| 6.2 Backport difficulty | Clean application. `git apply --check
---verbose` accepted all seven hunks with line offsets only. I applied
-the original diff to a temporary copy of the local source and built
-`sound/soc/codecs/twl4030.o` with Clang for ARM `omap2plus_defconfig`,
-with `CONFIG_SND_SOC_TWL4030=m`. |
-| 6.3 Equivalent fixes | The local file history and current probe and
-teardown code show no equivalent lifetime fix. Reversing the patch on
-the compiled test source reproduced the `HEAD` file byte for byte. |
+- **6.1 Record:** `HEAD` is `1a0388846138`, tagged `v7.3.6`, on the
+  `stable/linux-7.3.y` tip. The Makefile reports `7.3.6`. Its USB-audio
+  table has no DDJ-SZ entry. The generic match requires Audio
+  Class/AudioControl, which does not match the reported vendor-specific
+  interface. The support gap exists in this checkout. [Local USB match
+  table](/home/sasha/linux-cve/sound/usb/card.c:1326)
+- **6.2 Record:** `git apply --check --verbose` passed all three hunks
+  with line offsets only. I applied the patch to a temporary copy of
+  this tree’s USB-audio sources. Both changed translation units
+  compiled, and Kbuild linked `snd-usb-audio.o`. The checkout’s
+  `.config` disables USB audio, so I explicitly selected the module
+  target for this compile check. No source adjustment was needed.
+- **6.3 Record:** Local source and path-limited history searches found
+  no equivalent ID entry, capture sequence, or DDJ-SZ fix. The shared
+  feedback rule supplies only one part of the required behavior.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** The change affects one ASoC codec
-driver. A probe failure can still cost users of that codec their sound
-card. |
-| 7.2 Activity | The local `sound/soc/codecs/` history contains recent
-GPIO, power-management, and clock fixes. The latest change to
-`twl4030.c` itself before local `HEAD` was `00246ae603ef`, a DAPM API
-conversion. |
+- **7.1 Record:** ALSA USB audio is an important driver subsystem. This
+  change has peripheral scope because the new operations are gated by
+  one model’s USB ID.
+- **7.2 Record:** The latest 20 local commits under `sound/usb` show
+  active maintenance, including device quirks, mixer fixes, and PCM
+  fixes. The specific Pioneer helpers reused here date to 2021.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of cards backed by `CONFIG_SND_SOC_TWL4030`.
-The local OMAP3 Beagle DT provides a concrete example with a `codec`
-node and no mute GPIO. Its board-data allocation alone is sufficient for
-the leak. [Beagle DT](/home/sasha/linux-
-cve/arch/arm/boot/dts/ti/omap/omap3-beagle.dts:271) |
-| 8.2 Trigger | A card binds again while the codec platform driver
-remains attached. The verified manual bind/unbind sysfs attributes have
-mode `0200`. No ordinary playback or unprivileged trigger was
-established. Field frequency is unknown. [Driver bind
-attributes](/home/sasha/linux-cve/drivers/base/bus.c:251) |
-| 8.3 Severity | **MEDIUM overall.** Repeated binds retain kernel memory
-until codec-driver detach. On a configuration that successfully acquires
-an exclusive GPIO, the next bind can fail and leave the card
-unavailable. The LogicPD DT declares `ti,hs_extmute_gpio`, but that
-declaration alone does not establish successful descriptor lookup on
-that board. The memory finding stands independently. [LogicPD
-DT](/home/sasha/linux-cve/arch/arm/boot/dts/ti/omap/logicpd-som-
-lv.dtsi:91) |
-| 8.4 Trade-off | **Favorable.** The benefit is repeatable resource
-ownership and reliable rebind where the GPIO is acquired. Regression
-risk is low but nonzero because GPIO setup moves earlier and private
-state survives rebind. Normal stream shutdown clears stream bookkeeping,
-and card teardown disconnects streams and shuts down DAPM. Full hardware
-behavior remains untested. [Codec shutdown](/home/sasha/linux-
-cve/sound/soc/codecs/twl4030.c:1670) · [ALSA
-disconnect](/home/sasha/linux-cve/sound/core/init.c:590) |
+- **8.1 Record:** The affected population is DDJ-SZ owners using a
+  kernel with `CONFIG_SND_USB_AUDIO` built in or loaded as a module.
+  [Driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13)
+- **8.2 Record:** The trigger is ordinary device use: connect the unit
+  and prepare a playback or capture stream. The author observed silent
+  capture when the streams were configured without arming. No race or
+  exceptional system condition is needed.
+- **8.3 Record:** **High functional impact for the affected owner.** The
+  stock tree lacks PCM support for this interface, and incomplete
+  initialization makes an apparently successful recording contain only
+  zeros. The evidence establishes a device-function failure. No kernel
+  crash or security impact was reported.
+- **8.4 Record:** **High benefit to affected users, low regression risk
+  to other hardware.** The material risks are confined to this model:
+  twelve synchronous control transfers during format setup and possible
+  continued silence after a transfer error. Real-audio testing and clean
+  local compilation favor inclusion.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The strongest evidence for backporting is the verified
-per-bind allocation with no corresponding card-unbind release. The
-conditional GPIO failure increases the user impact. The clean standalone
-ARM build and focused probe tests support the implementation. The
-limitations are the absence of a physical TWL4030 rebind test, the
-earlier mux programming, and the longer-lived runtime state. Hardware-
-specific GPIO behavior and field incidence remain unresolved.
-
-**9.2 Record:**
+- **9.1 Record:** Evidence for inclusion is the verified device match,
+  demonstrated capture failure, real-audio test, maintainer confirmation
+  of feedback behavior, existing prerequisites, clean application, and
+  successful compilation. Evidence against is the patch size and limited
+  handling of transfer failures. Independent hardware testing, the
+  purpose of every status read, and the physical mapping of capture
+  channels 0–7 remain unverified.
+- **9.2 Record:**
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Ownership matches
-acquisition frequency. The patched OMAP object built, and seven mocked
-probe cases passed. Test coverage is limited to the build and probe
-logic. |
-| Fixes a real user-affecting bug | **PASS** | A second component probe
-allocates again while the earlier devres entries remain on the same
-platform device. |
-| Important issue | **PASS** | Retained kernel resources and a
-conditional failure to bring the sound card back after rebind. |
-| Small and contained | **PASS** | One driver, 63 changed lines. The
-standard three-line-context diff has 126 hunk-body lines, above the
-local rules document’s 100-line wording. With one context line it has
-92. |
-| No new features or APIs | **PASS** | One file-local helper and changes
-to existing probe responsibilities. |
-| Applies to this tree | **PASS** | All seven hunks applied without
-edits, and the resulting source compiled for the relevant ARM
-configuration. |
+| Obviously correct and tested | PASS | Hardware-derived sequence,
+author-tested playback and microphone capture, maintainer-confirmed
+feedback behavior, local compile check. |
+| Fixes a real user problem | PASS | The vendor-specific interface lacks
+PCM support, and omitting the arming sequence produces silent
+recordings. |
+| Important issue | PASS | Loss of audio functionality on the affected
+hardware qualifies as a hardware quirk under the local rules. |
+| Small and contained | FAIL | Scope is confined to one model, but the
+diff has 107 additions and 125 lines including standard context. The
+documented limit is 100 with context. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| No new feature or API | PASS | Adds device support within the existing
+driver and ALSA PCM API under the hardware-quirk exception. |
+| Applies to the local tree | PASS | All hunks apply cleanly, and the
+patched driver object builds. |
 
-**9.3 Record:** No exception category is needed. This is a resource-
-lifetime fix in an existing driver.
-
-**9.4 Record:** Backport the candidate as written to v7.3.6. The
-verified allocation leak, local applicability, and limited scope justify
-it independently of any mailing-list nomination or board-specific GPIO
-failure.
+- **9.3 Record:** The applicable exception is a hardware-specific
+  workaround in an existing driver. A USB ID alone would be insufficient
+  because the unit also needs fixed PCM descriptors and capture
+  initialization.
+- **9.4 Record:** The tested restoration of playback and capture for one
+  precisely matched device outweighs the size objection for Linux 7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject in path-limited history and read `git show
-99fff20db8de`. Confirmed the message and all three trailers. |
-| 2 | Inspected all seven upstream hunks, counted changes and context,
-compared the preimage with local `HEAD`, and checked the MFD clock setup
-and component drvdata accessors. |
-| 3 | Ran targeted blame, inspected the introducing and follow-up
-commits, checked release boundaries with `merge-base --is-ancestor`, and
-searched path-limited file and author histories. Confirmed the release
-origins and independence of the later cleanup. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved thread,
-cover letter, maintainer reply, and archived submissions. Some lore
-requests returned 503, but the matched thread was retrieved. The direct
-stable search remained unavailable after retry. |
-| 5 | Traced registration, component probe, card teardown, device
-detach, GPIO exclusivity, and the sibling codec through local source.
-Confirmed the separate lifetimes and conditional `-EBUSY` propagation. |
-| 6 | Checked `git describe`, the Makefile, ancestry, file history, and
-a dry application. Built the patched ARM object in a temporary
-directory. Confirmed its source by reversing the diff and comparing
-against `HEAD`. The tracked checkout remained clean. |
-| 7 | Checked `MAINTAINERS`, codec Kconfig and Makefile, and the last 20
-local codec-subsystem commits. |
-| 8 | Checked machine-driver registration, board DTs, sysfs modes, and
-stream teardown. In a userspace harness using the patched probe bodies
-and mocked interfaces, two component probes reused one allocation set
-with an external GPIO, GPIO6 fallback, mute disabled, and no codec node.
-Private allocation failure, board allocation failure, and GPIO deferral
-each stopped registration with the expected error. |
-| 9 | Compared the findings with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7). Physical TWL4030 testing, field frequency, and exhaustive
-stable-list coverage remain unverified. |
+| 1 | Checked repository root, Makefile, exact tag, and `HEAD`. Located
+the original commit with a path-limited subject search and read its full
+body and trailers. |
+| 2 | Compared `git show --numstat` with the three diff hunks. Counted
+107 additions and 18 context lines in the standard diff. `git diff
+--check` passed. |
+| 3 | Ran line-limited blame on the adjacent table entries, format
+helper, dispatch, and feedback predicate. Used `git merge-base --is-
+ancestor` for prerequisites and release boundaries. Reviewed path-
+limited file, author, function, and device history and checked
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read all nine
+archived messages. Direct web access failed, including HTTP 403 from the
+archive HTML endpoint. The mbox interface supplied the thread and
+device-search results. An initial archive-client initialization error
+and a separate HTTP 503 were recovered through the configured client and
+an mbox query. Stable-specific searches returned no match. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace USB matching, composite dispatch, fixed stream creation, feedback
+selection, PCM ioctl and callback dispatch, endpoint preparation,
+control transfers, and sibling device cases. |
+| 6 | Checked exact-model and equivalent-fix history at `HEAD`. Dry-ran
+the original patch, applied it to temporary sources, compiled `card.o`
+and `quirks.o`, and linked `snd-usb-audio.o`. Verified the linked object
+contains the DDJ-SZ diagnostic. The checkout’s USB-audio sources
+remained clean. |
+| 7 | Read sound maintainership, USB-audio Kconfig and Kbuild entries,
+and the latest 20 commits under `sound/usb`. |
+| 8 | Cross-checked the hardware owner’s observations against the local
+call path and transfer-error handling. No DDJ-SZ was attached locally,
+so runtime audio behavior is verified by the author’s report only. |
+| 9 | Compared the measured diff and test evidence against the checked-
+out stable rules, including both the numerical size limit and explicit
+recognition of hardware quirks. |
 
 **YES**
 
- sound/soc/codecs/twl4030.c | 63 +++++++++++++++++++++++++-------------
- 1 file changed, 42 insertions(+), 21 deletions(-)
+ sound/usb/quirks-table.h | 47 +++++++++++++++++++++++++++++++
+ sound/usb/quirks.c       | 60 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 107 insertions(+)
 
-diff --git a/sound/soc/codecs/twl4030.c b/sound/soc/codecs/twl4030.c
-index 9476cdfd4dde9..8c8be7f5112f7 100644
---- a/sound/soc/codecs/twl4030.c
-+++ b/sound/soc/codecs/twl4030.c
-@@ -215,21 +215,21 @@ twl4030_get_board_param_values(struct twl4030_board_params *board_params,
- }
- 
- static struct twl4030_board_params*
--twl4030_get_board_params(struct snd_soc_component *component)
-+twl4030_get_board_params(struct device *dev)
- {
- 	struct twl4030_board_params *board_params = NULL;
- 	struct device_node *twl4030_codec_node = NULL;
- 
--	twl4030_codec_node = of_get_child_by_name(component->dev->parent->of_node,
-+	twl4030_codec_node = of_get_child_by_name(dev->parent->of_node,
- 						  "codec");
- 
- 	if (twl4030_codec_node) {
--		board_params = devm_kzalloc(component->dev,
-+		board_params = devm_kzalloc(dev,
- 					    sizeof(struct twl4030_board_params),
- 					    GFP_KERNEL);
- 		if (!board_params) {
- 			of_node_put(twl4030_codec_node);
--			return NULL;
-+			return ERR_PTR(-ENOMEM);
- 		}
- 		twl4030_get_board_param_values(board_params, twl4030_codec_node);
- 		of_node_put(twl4030_codec_node);
-@@ -238,21 +238,22 @@ twl4030_get_board_params(struct snd_soc_component *component)
- 	return board_params;
- }
- 
--static int twl4030_init_chip(struct snd_soc_component *component)
-+static int twl4030_get_hw_params(struct device *dev,
-+				 struct twl4030_priv *twl4030)
- {
- 	struct twl4030_board_params *board_params;
--	struct twl4030_priv *twl4030 = snd_soc_component_get_drvdata(component);
--	u8 reg, byte;
--	int i = 0;
- 
--	board_params = twl4030_get_board_params(component);
-+	board_params = twl4030_get_board_params(dev);
-+	if (IS_ERR(board_params))
-+		return PTR_ERR(board_params);
- 
- 	if (board_params && board_params->hs_extmute) {
--		board_params->hs_extmute_gpio = devm_gpiod_get_optional(component->dev,
-+		board_params->hs_extmute_gpio = devm_gpiod_get_optional(dev,
- 									"ti,hs_extmute",
- 									GPIOD_OUT_LOW);
- 		if (IS_ERR(board_params->hs_extmute_gpio))
--			return dev_err_probe(component->dev, PTR_ERR(board_params->hs_extmute_gpio),
-+			return dev_err_probe(dev,
-+					     PTR_ERR(board_params->hs_extmute_gpio),
- 					     "Failed to get hs_extmute GPIO\n");
- 
- 		if (board_params->hs_extmute_gpio) {
-@@ -260,7 +261,7 @@ static int twl4030_init_chip(struct snd_soc_component *component)
- 		} else {
- 			u8 pin_mux;
- 
--			dev_info(component->dev, "use TWL4030 GPIO6\n");
-+			dev_info(dev, "use TWL4030 GPIO6\n");
- 
- 			/* Set TWL4030 GPIO6 as EXTMUTE signal */
- 			twl_i2c_read_u8(TWL4030_MODULE_INTBR, &pin_mux,
-@@ -272,6 +273,18 @@ static int twl4030_init_chip(struct snd_soc_component *component)
+diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
+index 07c9e6098f805..6fa49f87ff39d 100644
+--- a/sound/usb/quirks-table.h
++++ b/sound/usb/quirks-table.h
+@@ -3541,6 +3541,53 @@ YAMAHA_DEVICE(0x7010, "UB99"),
  		}
  	}
+ },
++{
++	/*
++	 * Pioneer DJ DDJ-SZ
++	 * 10 channels playback & 10 channels capture @ 44.1kHz S24LE
++	 */
++	USB_DEVICE_VENDOR_SPEC(0x08e4, 0x0191),
++	QUIRK_DRIVER_INFO {
++		QUIRK_DATA_COMPOSITE {
++			{
++				QUIRK_DATA_AUDIOFORMAT(0) {
++					.formats = SNDRV_PCM_FMTBIT_S24_3LE,
++					.channels = 10,
++					.iface = 0,
++					.altsetting = 1,
++					.altset_idx = 1,
++					.endpoint = 0x01,
++					.ep_attr = USB_ENDPOINT_XFER_ISOC|
++						   USB_ENDPOINT_SYNC_ASYNC,
++					.rates = SNDRV_PCM_RATE_44100,
++					.rate_min = 44100,
++					.rate_max = 44100,
++					.nr_rates = 1,
++					.rate_table = (unsigned int[]) { 44100 }
++				}
++			},
++			{
++				QUIRK_DATA_AUDIOFORMAT(0) {
++					.formats = SNDRV_PCM_FMTBIT_S24_3LE,
++					.channels = 10,
++					.iface = 0,
++					.altsetting = 1,
++					.altset_idx = 1,
++					.endpoint = 0x82,
++					.ep_idx = 1,
++					.ep_attr = USB_ENDPOINT_XFER_ISOC|
++						   USB_ENDPOINT_SYNC_ASYNC,
++					.rates = SNDRV_PCM_RATE_44100,
++					.rate_min = 44100,
++					.rate_max = 44100,
++					.nr_rates = 1,
++					.rate_table = (unsigned int[]) { 44100 }
++				}
++			},
++			QUIRK_COMPOSITE_END
++		}
++	}
++},
+ {
+ 	/*
+ 	 * Pioneer DJ DJM-750MK2
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 0bfcc9a8b0800..7efb642609b99 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -1799,6 +1799,62 @@ static void set_format_emu_quirk(struct snd_usb_substream *subs,
+ 	subs->pkt_offset_adj = (emu_samplerate_id >= EMU_QUIRK_SR_176400HZ) ? 4 : 0;
+ }
  
-+	twl4030->board_params = board_params;
++/*
++ * The DDJ-SZ needs a vendor "arm" sequence before its capture path
++ * produces real audio; without it capture runs with no USB or ALSA error
++ * but delivers a hard zero on every channel. The sequence is replicated
++ * byte-for-byte from a USB capture of the Windows driver: each write is
++ * followed by a status read whose content is a fixed value regardless of
++ * what was written, but the read is replicated too, since it is unclear
++ * whether the device requires it to process the preceding write.
++ *
++ * This runs from snd_usb_set_format_quirk(), i.e. on every format setup
++ * rather than once per device. Re-arming is harmless in practice and
++ * keeps the device armed if it is reset behind our back.
++ */
++static void ddj_sz_arm_quirk(struct usb_device *dev)
++{
++	static const struct {
++		u16 value;
++		u16 index;
++		u8 read_len;
++	} cmds[] = {
++		{ 0x0100, 0x8002, 6 },
++		{ 0x0200, 0x8002, 6 },
++		{ 0x0303, 0x8002, 6 },
++		{ 0x0403, 0x8002, 6 },
++		{ 0x050a, 0x8002, 6 },
++		{ 0x0000, 0x8003, 2 },
++	};
++	u8 buf[6];
++	unsigned int i;
++	int err;
 +
-+	return 0;
++	for (i = 0; i < ARRAY_SIZE(cmds); i++) {
++		err = snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0), 3,
++				      USB_DIR_OUT | USB_TYPE_VENDOR |
++				      USB_RECIP_DEVICE,
++				      cmds[i].value, cmds[i].index, NULL, 0);
++		if (err < 0)
++			goto err_out;
++
++		err = snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0), 0,
++				      USB_DIR_IN | USB_TYPE_VENDOR |
++				      USB_RECIP_DEVICE,
++				      0x0000, cmds[i].index, buf,
++				      cmds[i].read_len);
++		if (err < 0)
++			goto err_out;
++	}
++
++	return;
++
++err_out:
++	dev_warn(&dev->dev,
++		 "DDJ-SZ: arm sequence step %u failed (%d), capture may be silent\n",
++		 i, err);
 +}
 +
-+static int twl4030_init_chip(struct snd_soc_component *component)
-+{
-+	struct twl4030_priv *twl4030 = snd_soc_component_get_drvdata(component);
-+	struct twl4030_board_params *board_params = twl4030->board_params;
-+	u8 reg, byte;
-+	int i = 0;
-+
- 	/* Initialize the local ctl register cache */
- 	tw4030_init_ctl_cache(twl4030);
- 
-@@ -291,8 +304,6 @@ static int twl4030_init_chip(struct snd_soc_component *component)
- 	if (!board_params)
- 		return 0;
- 
--	twl4030->board_params = board_params;
--
- 	reg = twl4030_read(component, TWL4030_REG_HS_POPN_SET);
- 	reg &= ~TWL4030_RAMP_DELAY;
- 	reg |= (board_params->ramp_delay_value << 2);
-@@ -2154,15 +2165,9 @@ static struct snd_soc_dai_driver twl4030_dai[] = {
- 
- static int twl4030_soc_probe(struct snd_soc_component *component)
+ static int pioneer_djm_set_format_quirk(struct snd_usb_substream *subs,
+ 					u16 windex)
  {
--	struct twl4030_priv *twl4030;
-+	struct twl4030_priv *twl4030 = dev_get_drvdata(component->dev);
- 
--	twl4030 = devm_kzalloc(component->dev, sizeof(struct twl4030_priv),
--			       GFP_KERNEL);
--	if (!twl4030)
--		return -ENOMEM;
- 	snd_soc_component_set_drvdata(component, twl4030);
--	/* Set the defaults, and power up the codec */
--	twl4030->sysclk = twl4030_audio_get_mclk() / 1000;
- 
- 	return twl4030_init_chip(component);
- }
-@@ -2184,6 +2189,22 @@ static const struct snd_soc_component_driver soc_component_dev_twl4030 = {
- 
- static int twl4030_codec_probe(struct platform_device *pdev)
- {
-+	struct twl4030_priv *twl4030;
-+	int ret;
-+
-+	twl4030 = devm_kzalloc(&pdev->dev, sizeof(*twl4030), GFP_KERNEL);
-+	if (!twl4030)
-+		return -ENOMEM;
-+
-+	/* Set the defaults, and power up the codec */
-+	twl4030->sysclk = twl4030_audio_get_mclk() / 1000;
-+
-+	ret = twl4030_get_hw_params(&pdev->dev, twl4030);
-+	if (ret)
-+		return ret;
-+
-+	platform_set_drvdata(pdev, twl4030);
-+
- 	return devm_snd_soc_register_component(&pdev->dev,
- 				      &soc_component_dev_twl4030,
- 				      twl4030_dai, ARRAY_SIZE(twl4030_dai));
+@@ -1980,6 +2036,10 @@ void snd_usb_set_format_quirk(struct snd_usb_substream *subs,
+ 	case USB_ID(0x08e4, 0x0163): /* Pioneer DJM-850 */
+ 		pioneer_djm_set_format_quirk(subs, 0x0086);
+ 		break;
++	case USB_ID(0x08e4, 0x0191): /* Pioneer DDJ-SZ */
++		ddj_sz_arm_quirk(subs->dev);
++		pioneer_djm_set_format_quirk(subs, 0x0082);
++		break;
+ 	case USB_ID(0x0dba, 0x5000):
+ 		mbox3_set_format_quirk(subs, fmt); /* Digidesign Mbox 3 */
+ 		break;
 -- 
 2.53.0
 
