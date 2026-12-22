@@ -2,78 +2,136 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0AA606A6AD
-	for <alsa-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:49:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6AD606A68F
+	for <alsa-devel@archiver.kernel.org>; Tue, 22 Dec 2026 14:29:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=IjWn6Rs+
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=PToLXjWD;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=co4J4Beg
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 2CCD7601FC;
-	Tue, 22 Dec 2026 12:49:39 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2CCD7601FC
+	by alsa0.perex.cz (Postfix) with ESMTPS id A215C601FF;
+	Tue, 22 Dec 2026 15:28:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz A215C601FF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797940189;
-	bh=Ng9z1X8fFtRlR/JcHlMSFIjh5xi1GOXMWLmaf7ExsLI=;
-	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
-	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
-	 From;
-	b=IjWn6Rs+abOtStkBy1kBmsIRKShDEp7PSg9yk0OmixaW0x5rRBp5ITLsR8QRCM0yM
-	 pArA/G0fOKstBVvVp18diF3hHDqgqLTTDsFYa2vmrU20qUSgCGddQKcb90VxA0cWZm
-	 CgRgcjZrOxX1+Lmzj62USR81T0IwU0HLcLxz5G3M=
+	s=default; t=1797949747;
+	bh=q8A6mAZRrTTMDcmZXVBZ+9xe3j3e4yXDmHeD6F2z5ic=;
+	h=Subject:From:To:Date:List-Id:List-Archive:List-Help:List-Owner:
+	 List-Post:List-Subscribe:List-Unsubscribe:From;
+	b=PToLXjWDotLIgJophEbG+mKEOvH9eq/Q53ip14j+WJdvILDLAAo3MEML4B/nAZ6N9
+	 mDYPrj+Zwb0WRnbPbF9hxthCdS4sbmiPArOBWDmutGd8mRD012MQ9gEbLYnoF2J0Ld
+	 SRWEoqd8CiKwPnOwMRNQVSRnUmXHimhrGgr+9Wwg=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BB917F8061A; Tue, 22 Dec 2026 12:49:15 +0100 (CET)
+	id C863CF8061C; Tue, 22 Dec 2026 15:28:32 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 78576F8061A;
-	Tue, 22 Dec 2026 12:49:15 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 73ED1F8061B;
+	Tue, 22 Dec 2026 15:28:32 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C8B65F804B4; Tue, 22 Dec 2026 12:49:09 +0100 (CET)
+	id C330CF804B4; Tue, 22 Dec 2026 15:28:26 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797940145;
-	b=H/WOHd7NCwFy4L35wsSVjwZiHe2asBaljMZ98TSUn4XbOBYhkAmp/H7GrqRI+7lfFxeO
-	 WNvMzdN9fGRc5xyP0ZP8MmqyDVrei/3SL8E+Fc6lIWSznH58VnL5W0jzUT1rcfxhyX4kr
-	 3ze+uVu5VZQlkiwN+lJQwGXA5ZXDit5w5ACqijHZFis+JEUqNIGDAlbWxoBNgG1Y+TJZb
-	 yaA+rbruYRBRxG0Tds94B+zGAZZ3I1CeIbV/F7aXxg74oljO9PWXTreRWyQOQf2zvLJ86
-	 JLoM+NeyV12sCwEVEhFU9xunxMZOxe9jA7x0iynySiTNLZTxYFNb5iifOM44uDYbKVg==
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=209.85.216.48
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797949704;
+	b=btxrvi85S7ImVnUTIxkHTV0pjfATatSxGKdYViwwRlRBRRxAK9lSW9BRtjlRmVw7jdjz
+	 rMhEXr5qpb3S/+xMhLOY99xXvgC52h4hD+MlBwufo0uLl045277F6kYYIr+AMbvGhfuTl
+	 /M/ttbRwlwq3JPXZpbioZ8epVhoHxp5Z+v1o9IYsoOqGbXiIp23/VAB3AwUN7X/cNurz3
+	 IzIfez9GHU+9B+VUllyrNdrUCwjj3wV4flw2o4SJynTgSr+HbPABfW6ThoppYMZF/LjQA
+	 jqd4KWyiihgqoluYG3gR+WqvmkggTbjUhm+gHsDwegS762zUwLdtW30EiYk5laAM5IQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797940145;
-	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=Ng9z1X8fFtRlR/JcHlMSFIjh5xi1GOXMWLmaf7ExsLI=;
-	b=OfoamFYAOLv5+yQffQZTbHdy5+83NJ0efJcDiUnFgRJQ55wcHe2HRo43wflOxuipcON5
-	 FJ5nLf5BdpZ4yAqSad3FVC5NMsz6pNJuY18YRLQOiDtWNmirACG4R1YSr7FipDYfEbh7S
-	 pz+DCek5EicupWQtjlm83J1JY3WMPv3QT89gBwc+d33QWNjmb/SjgLIPDcsbHm7l9PJXz
-	 YSSWisO6m9FHdpH8vhRtQyvLF63jce1f01AD4giAxx2R4KMwdr8XSyPp9ASgZjqi+flAW
-	 ZkVhz8I0DeEz0F4df4oeI1pEUYpkVUrWrUeFMmAXa37iHx50l/BcjBkD8po/fHtnkKw==
+	c=relaxed/simple; t=1797949704;
+	h=DKIM-Signature:Message-ID:Subject:From:To:Date:MIME-Version;
+	bh=q8A6mAZRrTTMDcmZXVBZ+9xe3j3e4yXDmHeD6F2z5ic=;
+	b=ru8Y7FsYJj5wbWML3/TasGpZgtYoDHjE45LjPTBuBJlGDS7F8qUm3e5XcfAY7+B3aajB
+	 t83F1HI2R9Lr6iaB5UyQ5pACckhOiDcGvjybMWqDEQ91mlihO3rwtfoOBYUaOxxpmTpCg
+	 3wM914zQvS/1rcWj0kUrpqI0ryE859A+jWIencsPeGQHDPWSe7/ig7qbOAr0yDGMBFyUt
+	 pDs8EkH6/t9e//lwzBcBm0tdQC+TvYtNVOWKl9A/XShFMMpOaXYhBay6Q6kdaGcBR5wdb
+	 Jb8BfbTs1g7uvkx1dgvNZ35xTmoNpC0A4vAfEa4nkIoj989oxU6H+Y5xDvvVmAgegZw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	arc=none smtp.remote-ip=45.14.194.44
-Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
- [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 76189F8001D
-	for <alsa-devel@alsa-project.org>; Tue, 22 Dec 2026 12:49:04 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 76189F8001D
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=co4J4Beg;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com
+ [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256)
+	(No client certificate requested)
+	by alsa1.perex.cz (Postfix) with ESMTPS id 5B10BF80149
+	for <alsa-devel@alsa-project.org>; Tue, 22 Dec 2026 15:28:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5B10BF80149
+Authentication-Results: alsa1.perex.cz;
+	dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=co4J4Beg
+Received: by mail-pj1-f48.google.com with SMTP id
+ 98e67ed59e1d1-3bb88bc379dso352426a91.3
+        for <alsa-devel@alsa-project.org>;
+ Tue, 22 Dec 2026 06:28:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797949701; x=1798554501;
+ darn=alsa-project.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type:date
+         :to:from:subject:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=llwO65/ZRQko3oW8oVu9fwZPzuX/bqZkq7z8cHTztNE=;
+        b=co4J4BeghZcEkD1f9HW48GmmuAC0q8cz0ly46H+w0EwXcm11DUKimjjKSuykvfMAvX
+         0Hy4pzCZ1Bk+H9fB3eE+edrQxP4poSRxNQJN8W/L9+ykV9jtg60UueCghkbfdbNSg/tI
+         QeMgByVSeWm+nwgMSBTB3IV4HVXw1KV4HZ1yOmnRDHwigS1X72n7fjketg1EysxoEBaG
+         cxI/iGK1UabHnW1n3Pp+UHoLffCEk5GUzOETs6aP2YXCsye0rv24mjpMWs7eCpleyv8A
+         1Azn0UoH04sOMvKGNCQDyFKoEbJy7fQc5IicY66boQCmzSarbvifgjnlfWH22xkTkQPf
+         L5qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797949701; x=1798554501;
+        h=mime-version:user-agent:content-transfer-encoding:content-type:date
+         :to:from:subject:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=llwO65/ZRQko3oW8oVu9fwZPzuX/bqZkq7z8cHTztNE=;
+        b=DjMgUhwU8tuVXyW0qV1F8mA0BCAPkQfP2rcQIAmj3drQjH01RQ/uBuP84i2/zFsWFB
+         ae+N3L90nbm0RbcS46/ehV3aJuMs9ZxZseDBDWSWi1qcrYEM6t0srJ3Xf/IZM/adj+2P
+         aLDLobkPnQBQ+9K4FgUVoxW8AB6tHXTwL9Vy9IKDLHedPXpBW6N4U3rqc+QlCsx+trMu
+         Y5/6XRw1EsUR30/F0ub56w7nHDhMX11KShkNf+6DYINgLwkJKUFRHEEA9HfXRCu5P/JA
+         m5DtEOUsEHYrXPCtR0HT2Ydo25cVJaCJ8gvO76ZVNftoyXixVsfyDw+ImrwSAzi9mM3V
+         db1g==
+X-Gm-Message-State: AB4q+uGRxB36jNgt+Xa8/hGBwB75zgw7fvwzopNw6tVS2zBLTeORGFXS
+	krRa3yamKkbazvnYU/MNRMnvCLNLtOdygRVU+nFiboMs7YP3AkP+DiynVAkuOw==
+X-Gm-Gg: AZFdTZcYYbIQS/aMAus0joyeyO62BwcrNQ024jKZf+s3BcVD7YE+Xo16lCzxV8irvT4
+	S8cLBSy7PD6aTqsXaAX6sTbmBxDvvzrk5iYcw9fR8eWCwLV2x0qOEin4ds2ambZTRPd82eUbL8P
+	AEGDTYEprvcRMyF24/yjbGqQej97Uw5YcGHs9uwFH2FW9fqIoT3zebKm4r1U+2oRbmzEYisj1Hm
+	fHkLd3Ox+4wxN7iw48CWg6UjQXCBVHm0AGbb8H5pSTGt/nhL/htqR8R/ZQuYSZ86MUusA3DFyhy
+	O8Dc6YsSO9G/L2FXY+M87ppNUl+SslU8xsoXE/Jcn1JDeVg3WJ4qnv2ZxghTVAH2uHIJYnqEmzh
+	MDH9yDsZgOi0LlFpGrjyZFri4kHqUFkLB+P6SShoVz5ldAFArsPeKf5Uv3igyP/jr/vgst8dm8j
+	3R3b/SSLS4t5SnGipvCsTyuamGNI49EPNPZRQkDvaUDrZpr018Mu1hmvAQyqQi04LwUR9urh6km
+	hxgYeUd3Rjiv7ZXRA/3CvaW7TzOg5asKY5uj7Pmmapd11kP18qHIeRvm6D2TIFvChSU8GccM96P
+	m+zAQfwlXiABOR1N2Gay2Ww+95eNjf2QHnKLNqLJh64LIONGvdthe5l5BFtjmQM=
+X-Received: by 2002:a17:90b:540d:b0:3b9:8904:e355 with SMTP id
+ 98e67ed59e1d1-3bbbb422ad6mr1874272a91.26.1797949700742;
+        Tue, 22 Dec 2026 06:28:20 -0800 (PST)
+Received: from [192.168.2.30] ([175.181.186.240])
+        by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bb815599a7sm11113114a91.5.2026.12.22.06.28.19
+        for <alsa-devel@alsa-project.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 06:28:20 -0800 (PST)
+Message-ID: <e3b3e3ab765f0055ae4cd09163970ab7912e8574.camel@gmail.com>
+Subject: [BUG] alsa-utils 1.2.16: speaker-test sine generator outputs
+ inaccurate frequency (3551.91 Hz instead of 3520 Hz)
+From: debugging <happy.debugging@gmail.com>
+To: alsa-devel@alsa-project.org
+Date: Tue, 22 Dec 2026 22:28:18 +0800
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-From: GitHub issues - opened <github@alsa-project.org>
-To: alsa-devel@alsa-project.org
-Message-Id: <18f39108fb090300-webhooks-bot@alsa-project.org>
-In-Reply-To: <18f39108fadc8200-webhooks-bot@alsa-project.org>
-References: <18f39108fadc8200-webhooks-bot@alsa-project.org>
-Subject: MSI Raider B2WH-408 Dummy Output with NVIDIA G205 snd_hda_intel and
- Intel Corporation 800 Series sof-audio-pci-intel-mtl
-Date: Tue, 22 Dec 2026 12:49:09 +0100 (CET)
-Message-ID-Hash: Z3XMGBE3LIUPZANF3NNOUHFVTGFIRMQA
-X-Message-ID-Hash: Z3XMGBE3LIUPZANF3NNOUHFVTGFIRMQA
-X-MailFrom: github@alsa-project.org
+Message-ID-Hash: UH3UNUTW5MWLQRHB6SQRK4774V67FXMC
+X-Message-ID-Hash: UH3UNUTW5MWLQRHB6SQRK4774V67FXMC
+X-MailFrom: happy.debugging@gmail.com
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -84,7 +142,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/Z3XMGBE3LIUPZANF3NNOUHFVTGFIRMQA/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/UH3UNUTW5MWLQRHB6SQRK4774V67FXMC/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -92,98 +150,72 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-YWxzYS1wcm9qZWN0L2Fsc2EtdWNtLWNvbmYgaXNzdWUgIzk3MCB3YXMgb3BlbmVkIGZyb20gY2hy
-aXN0b3M4NToKCkhlbGxvLAoKSSB0cnkgdG8gZml4IER1bW15IE91dHB1dCBvbiBteSBNU0kgUmFp
-ZGVyIEIyV0gtNDA4IGxhcHRvcCB3aXRoIHRoaXMgdHV0b3JpYWwKaHR0cHM6Ly9pbWJ1enUud29y
-ZHByZXNzLmNvbS8yMDI1LzA4LzA3L2ZpeGluZy1kdW1teS1vdXRwdXQtYXVkaW8taXNzdWUtaW4t
-ZmVkb3JhLwoKSSBzdGlsbCBkbyBub3QgZWFyIGFueSBzb3VuZCBhbmQgcmVxdWVzdCBzdXBwb3J0
-LgoKSGVyZWFmdGVyIHRoZSByZXN1bHRzIG9mIHRoZSBmb2xsb3dpbmcgY29tbWFuZHMgOgphKSBs
-c3BjaSAtbm5rIHwgZ3JlcCAtQTMgQXVkaW8KYikgY2F0IC9wcm9jL2Fzb3VuZC9jYXJkcwpjKSBh
-cGxheSAtbApkKSBkbWVzZyB8IGdyZXAgLWkgZHNwCmUpIFVNQzIgcmVwb3NpdG9yeQoKKipsc3Bj
-aSAtbm5rIHwgZ3JlcCAtQTMgQXVkaW8qKgowMTowMC4xIEF1ZGlvIGRldmljZSBbMDQwM106IE5W
-SURJQSBDb3Jwb3JhdGlvbiBHQjIwNSBIaWdoIERlZmluaXRpb24gQXVkaW8gQ29udHJvbGxlciBb
-MTBkZToyZjgwXSAocmV2IGExKQoJU3Vic3lzdGVtOiBOVklESUEgQ29ycG9yYXRpb24gRGV2aWNl
-IFsxMGRlOjAwMDBdCglLZXJuZWwgZHJpdmVyIGluIHVzZTogc25kX2hkYV9pbnRlbAoJS2VybmVs
-IG1vZHVsZXM6IHNuZF9oZGFfaW50ZWwKLS0KODA6MWYuMyBNdWx0aW1lZGlhIGF1ZGlvIGNvbnRy
-b2xsZXIgWzA0MDFdOiBJbnRlbCBDb3Jwb3JhdGlvbiA4MDAgU2VyaWVzIENoaXBzZXQgRmFtaWx5
-IEF1ZGlvIENvbnRleHQgRW5naW5lIChBQ0UpIFs4MDg2OjdmNTBdIChyZXYgMTApCglTdWJzeXN0
-ZW06IE1pY3JvLVN0YXIgSW50ZXJuYXRpb25hbCBDby4sIEx0ZC4gW01TSV0gRGV2aWNlIFsxNDYy
-OjE0ZmJdCglLZXJuZWwgZHJpdmVyIGluIHVzZTogc29mLWF1ZGlvLXBjaS1pbnRlbC1tdGwKCUtl
-cm5lbCBtb2R1bGVzOiBzbmRfc29mX3BjaV9pbnRlbF9tdGwsIHNuZF9oZGFfaW50ZWwKCioqY2F0
-IC9wcm9jL2Fzb3VuZC9jYXJkcyoqCiAwIFtOVmlkaWEgICAgICAgICBdOiBIREEtSW50ZWwgLSBI
-REEgTlZpZGlhCiAgICAgICAgICAgICAgICAgICAgICBIREEgTlZpZGlhIGF0IDB4ODQwODAwMDAg
-aXJxIDE3CiAxIFtzb2ZoZGFkc3AgICAgICBdOiBzb2YtaGRhLWRzcCAtIHNvZi1oZGEtZHNwCiAg
-ICAgICAgICAgICAgICAgICAgICBNaWNyb19TdGFySW50ZXJuYXRpb25hbENvLkx0ZC4tUmFpZGVy
-MTZNYXhIWEIyV0gtUkVWMS4wLU1TXzI2NTEKKiphcGxheSAtbCoqCioqKiogTGlzdGUgZGVzIHDD
-qXJpcGjDqXJpcXVlcyBtYXTDqXJpZWxzIFBMQVlCQUNLICoqKioKY2FydGUgMCA6IE5WaWRpYSBb
-SERBIE5WaWRpYV0sIHDDqXJpcGjDqXJpcXVlIDMgOiBIRE1JIDAgW0hETUkgMF0KICBTb3VzLXDD
-qXJpcGjDqXJpcXVlcyA6IDEvMQogIFNvdXMtcMOpcmlwaMOpcmlxdWUgIzAgOiBzdWJkZXZpY2Ug
-IzAKY2FydGUgMCA6IE5WaWRpYSBbSERBIE5WaWRpYV0sIHDDqXJpcGjDqXJpcXVlIDcgOiBIRE1J
-IDEgW0hETUkgMV0KICBTb3VzLXDDqXJpcGjDqXJpcXVlcyA6IDEvMQogIFNvdXMtcMOpcmlwaMOp
-cmlxdWUgIzAgOiBzdWJkZXZpY2UgIzAKY2FydGUgMCA6IE5WaWRpYSBbSERBIE5WaWRpYV0sIHDD
-qXJpcGjDqXJpcXVlIDggOiBIRE1JIDIgW0hETUkgMl0KICBTb3VzLXDDqXJpcGjDqXJpcXVlcyA6
-IDEvMQogIFNvdXMtcMOpcmlwaMOpcmlxdWUgIzAgOiBzdWJkZXZpY2UgIzAKY2FydGUgMCA6IE5W
-aWRpYSBbSERBIE5WaWRpYV0sIHDDqXJpcGjDqXJpcXVlIDkgOiBIRE1JIDMgW0hETUkgM10KICBT
-b3VzLXDDqXJpcGjDqXJpcXVlcyA6IDEvMQogIFNvdXMtcMOpcmlwaMOpcmlxdWUgIzAgOiBzdWJk
-ZXZpY2UgIzAKY2FydGUgMSA6IHNvZmhkYWRzcCBbc29mLWhkYS1kc3BdLCBww6lyaXBow6lyaXF1
-ZSAzIDogSERNSTEgKCopIFtIRE1JIDFdCiAgU291cy1ww6lyaXBow6lyaXF1ZXMgOiAxLzEKICBT
-b3VzLXDDqXJpcGjDqXJpcXVlICMwIDogc3ViZGV2aWNlICMwCmNhcnRlIDEgOiBzb2ZoZGFkc3Ag
-W3NvZi1oZGEtZHNwXSwgcMOpcmlwaMOpcmlxdWUgNCA6IEhETUkyICgqKSBbSERNSSAyXQogIFNv
-dXMtcMOpcmlwaMOpcmlxdWVzIDogMS8xCiAgU291cy1ww6lyaXBow6lyaXF1ZSAjMCA6IHN1YmRl
-dmljZSAjMApjYXJ0ZSAxIDogc29maGRhZHNwIFtzb2YtaGRhLWRzcF0sIHDDqXJpcGjDqXJpcXVl
-IDUgOiBIRE1JMyAoKikgW0hETUkgM10KICBTb3VzLXDDqXJpcGjDqXJpcXVlcyA6IDEvMQogIFNv
-dXMtcMOpcmlwaMOpcmlxdWUgIzAgOiBzdWJkZXZpY2UgIzAKCioqZG1lc2cgfCBncmVwIC1pIGRz
-cCoqClsgICAgNC4zNzAyNzFdIHNvZi1hdWRpby1wY2ktaW50ZWwtbXRsIDAwMDA6ODA6MWYuMzog
-RFNQIGRldGVjdGVkIHdpdGggUENJIGNsYXNzL3N1YmNsYXNzL3Byb2ctaWYgMHgwNDAxMDAKWyAg
-ICA0LjQwNDY1MV0gc29mLWF1ZGlvLXBjaS1pbnRlbC1tdGwgMDAwMDo4MDoxZi4zOiB1c2luZyBI
-REEgbWFjaGluZSBkcml2ZXIgc2tsX2hkYV9kc3BfZ2VuZXJpYyBub3cKWyAgICA0LjQ2NzE5MV0g
-c29mLWF1ZGlvLXBjaS1pbnRlbC1tdGwgMDAwMDo4MDoxZi4zOiBMb2FkZWQgZmlybXdhcmUgbGli
-cmFyeTogQURTUEZXLCB2ZXJzaW9uOiAyLjE1LjAuMQpbICAgIDQuODI2NTUyXSBza2xfaGRhX2Rz
-cF9nZW5lcmljIHNrbF9oZGFfZHNwX2dlbmVyaWM6IEFTb0M6IFBhcmVudCBjYXJkIG5vdCB5ZXQg
-YXZhaWxhYmxlLCB3aWRnZXQgY2FyZCBiaW5kaW5nIGRlZmVycmVkClsgICAgNC44MzU0NTZdIHNr
-bF9oZGFfZHNwX2dlbmVyaWMgc2tsX2hkYV9kc3BfZ2VuZXJpYzogaGRhX2RzcF9oZG1pX2J1aWxk
-X2NvbnRyb2xzOiBubyBQQ00gaW4gdG9wb2xvZ3kgZm9yIEhETUkgY29udmVydGVyIDMKWyAgICA0
-Ljg1MTU2M10gaW5wdXQ6IHNvZi1oZGEtZHNwIEhETUkvRFAscGNtPTMgYXMgL2RldmljZXMvcGNp
-MDAwMDo4MC8wMDAwOjgwOjFmLjMvc2tsX2hkYV9kc3BfZ2VuZXJpYy9zb3VuZC9jYXJkMS9pbnB1
-dDI1ClsgICAgNC44NTE3NjddIGlucHV0OiBzb2YtaGRhLWRzcCBIRE1JL0RQLHBjbT00IGFzIC9k
-ZXZpY2VzL3BjaTAwMDA6ODAvMDAwMDo4MDoxZi4zL3NrbF9oZGFfZHNwX2dlbmVyaWMvc291bmQv
-Y2FyZDEvaW5wdXQyNgpbICAgIDQuODUxNzg4XSBpbnB1dDogc29mLWhkYS1kc3AgSERNSS9EUCxw
-Y209NSBhcyAvZGV2aWNlcy9wY2kwMDAwOjgwLzAwMDA6ODA6MWYuMy9za2xfaGRhX2RzcF9nZW5l
-cmljL3NvdW5kL2NhcmQxL2lucHV0MjcKCgoqKmxsIC91c3Ivc2hhcmUvYWxzYS91Y20yLyoqCnRv
-dGFsIDE2Ci4uLgpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgMjUwIDIxIGTDqWMuICAxOTozOCBI
-REEKZHJ3eHIteHIteC4gMSByb290IHJvb3QgIDQ4NCAyOCBvY3QuICAyMToyOCBJbnRlbAouLi4K
-CioqbGwgL3Vzci9zaGFyZS9hbHNhL3VjbTIvSERBKioKdG90YWwgNTIKZHJ3eHIteHIteC4gMSBy
-b290IHJvb3QgICAgNDggMjggb2N0LiAgMjE6MjggRHVhbENvZGVjcwotcnctci0tci0tLiAxIHJv
-b3Qgcm9vdCAgMTM1NCAxMiBqdWluICAgMjAyNiBIREEuY29uZgotcnctci0tci0tLiAxIHJvb3Qg
-cm9vdCAgIDczMCAxMiBqdWluICAgMjAyNiBIZG1pLmNvbmYKLXJ3LXItLXItLS4gMSByb290IHJv
-b3QgICAyMDMgMTIganVpbiAgIDIwMjYgSGlGaS1hY3AuY29uZgotcnctci0tci0tLiAxIHJvb3Qg
-cm9vdCAgNDYzMyAyMSBkw6ljLiAgMTk6MzggSGlGaS1hbmFsb2cuY29uZgotcnctci0tci0tLiAx
-IHJvb3Qgcm9vdCAgIDUzNyAxMiBqdWluICAgMjAyNiBIaUZpLmNvbmYKLXJ3LXItLXItLS4gMSBy
-b290IHJvb3QgMTA0ODIgMTIganVpbiAgIDIwMjYgSGlGaS1taWMuY29uZgotcnctci0tci0tLiAx
-IHJvb3Qgcm9vdCAgIDk0MyAxMiBqdWluICAgMjAyNiBIaUZpLXNway5jb25mCi1ydy1yLS1yLS0u
-IDEgcm9vdCByb290ICAgOTE2IDEyIGp1aW4gICAyMDI2IGluaXQuY29uZgoKKipsbCAvdXNyL3No
-YXJlL2Fsc2EvdWNtMi9JbnRlbCoqCnRvdGFsIDAKZHJ3eHIteHIteC4gMSByb290IHJvb3QgMjE2
-IDI4IG9jdC4gIDIxOjI4IGF2cwpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgNDggMjggb2N0LiAg
-MjE6MjggYmR3LXJ0NTY3Nwpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgNTggMjggb2N0LiAgMjE6
-MjggYnJvYWR3ZWxsLXJ0Mjg2CmRyd3hyLXhyLXguIDEgcm9vdCByb290ICA3MiAyOCBvY3QuICAy
-MToyOCBicm94dG9uLXJ0Mjk4CmRyd3hyLXhyLXguIDEgcm9vdCByb290ICA1NiAyOCBvY3QuICAy
-MToyOCBieXRjaHQtY3gyMDcyeApkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAxMzAgMjggb2N0LiAg
-MjE6MjggYnl0Y2h0LWVzODMxNgpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAxMjggMjggb2N0LiAg
-MjE6MjggYnl0Y3ItcnQ1NjQwCmRyd3hyLXhyLXguIDEgcm9vdCByb290IDEyOCAyOCBvY3QuICAy
-MToyOCBieXRjci1ydDU2NTEKZHJ3eHIteHIteC4gMSByb290IHJvb3QgIDUyIDI4IG9jdC4gIDIx
-OjI4IGJ5dGNyLXdtNTEwMgpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgNTYgMjggb2N0LiAgMjE6
-MjggY2h0LWJzdy1ydDU2NzIKZHJ3eHIteHIteC4gMSByb290IHJvb3QgIDUwIDI4IG9jdC4gIDIx
-OjI4IGNodG1heDk4MDkwCmRyd3hyLXhyLXguIDEgcm9vdCByb290ICA0OCAyOCBvY3QuICAyMToy
-OCBjaHRuYXU4ODI0CmRyd3hyLXhyLXguIDEgcm9vdCByb290ICA0NiAyOCBvY3QuICAyMToyOCBj
-aHRydDU2NDUKZHJ3eHIteHIteC4gMSByb290IHJvb3QgIDQ2IDI4IG9jdC4gIDIxOjI4IGNodHJ0
-NTY1MApkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgODIgMjggb2N0LiAgMjE6MjggaGRhLWRzcApk
-cnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgODYgMjggb2N0LiAgMjE6Mjgga2JscnQ1NjYwCmRyd3hy
-LXhyLXguIDEgcm9vdCByb290ICA5NCAyOCBvY3QuICAyMToyOCBza3lsYWtlLXJ0Mjg2CmRyd3hy
-LXhyLXguIDEgcm9vdCByb290ICAzNCAyOCBvY3QuICAyMToyOCBTT0YKZHJ3eHIteHIteC4gMSBy
-b290IHJvb3QgIDc0IDI4IG9jdC4gIDIxOjI4IHNvZi1laGwtcnQ1NjYwCmRyd3hyLXhyLXguIDEg
-cm9vdCByb290ICA3MCAyOCBvY3QuICAyMToyOCBzb2YtZXNzeDgzMzYKZHJ3eHIteHIteC4gMSBy
-b290IHJvb3QgIDc4IDI4IG9jdC4gIDIxOjI4IHNvZi1nbGtkYTcyMTltYXgKZHJ3eHIteHIteC4g
-MSByb290IHJvb3QgMTU0IDIxIGTDqWMuICAxOTo0MCBzb2YtaGRhLWRzcAoKSXNzdWUgVVJMICAg
-ICA6IGh0dHBzOi8vZ2l0aHViLmNvbS9hbHNhLXByb2plY3QvYWxzYS11Y20tY29uZi9pc3N1ZXMv
-OTcwClJlcG9zaXRvcnkgVVJMOiBodHRwczovL2dpdGh1Yi5jb20vYWxzYS1wcm9qZWN0L2Fsc2Et
-dWNtLWNvbmYK
+Hello,
+
+In alsa-utils 1.2.16, speaker-test -t sine outputs an inaccurate
+frequency when captured directly to a raw file via ALSA's file PCM
+plugin (bypassing DAC hardware and audio servers).
+
+Environment:
+
+ * Package: alsa-utils 1.2.16
+ * alsa-info.sh output:=20
+
+Steps to reproduce:
+
+   1. Capture a 3520 Hz mono S16_LE sine wave at 48000 Hz to a raw
+      file:speaker-test -D "file:'/tmp/st_3520.raw',raw" -c 1 -r 48000
+      -F S16_LE -t sine -f 3520 -l 1
+   2. Measure upward zero-crossing intervals across the captured
+      samples:od -An -v -t d2 -w2 /tmp/st_3520.raw | awk '
+      NR > 1 && prev <=3D 0 && $1 > 0 {
+      if (last !=3D "") {
+      d =3D NR - last
+      hist[d]++
+      sum +=3D d
+      n++
+      }
+      last =3D NR
+      }
+      { prev =3D $1 }
+      END {
+      for (k in hist) printf "spacing %d samples: %d times\n", k,
+      hist[k]
+      if (n > 0) printf "mean freq: %.4f Hz\n", 48000.0 / (sum / n)
+      }'
+
+Expected result:
+
+Mean frequency of 3520.0000 Hz (48000 / 3520 =3D 13.6364 samples/cycle).
+A custom sine generator tested on the same system is accurate to within
+0.01 Hz.
+
+Actual result:
+
+spacing 13 samples: 5180 times
+spacing 14 samples: 5475 times
+mean freq: 3551.9133 Hz
+
+That is +31.9133 Hz sharp (mean spacing of 13.5138 samples/cycle across
+10,655 cycles).
+
+Using custom ALSA C tone generation code with S16_LE, the frequency is
+off by 0.01 Hz (scope) 3519.99Hz
+
+After research it seems a change to the formula was introduced around
+speaker-test 1.2.12
+
+Measured FS is 48000.34 Hz and the BCLK values also confirm that the
+I2S clocks are correct.
+=20
+Why 11.025 kHz and 22.05 kHz go silent
+=20
+At higher frequencies (i.e 4KHz @ 11025 s/s) there is no sound at all
+while for example at 2KHZ there is.
+
+In both failing cases (3520 Hz at 11025 and 7040 Hz at 22050), a =3D
+2.006. When a is above 2, the oscillator becomes unstable: the output
+grows within a few samples, overflows, and becomes NaN, which plays as
+silence.=C2=A0
+
+Thanks
