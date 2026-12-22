@@ -2,113 +2,78 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D36606A686
-	for <alsa-devel@archiver.kernel.org>; Tue, 22 Dec 2026 07:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0AA606A6AD
+	for <alsa-devel@archiver.kernel.org>; Tue, 22 Dec 2026 11:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=JsMSIzvL;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Iz7kJbu4
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=IjWn6Rs+
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B012B601FE;
-	Tue, 22 Dec 2026 08:48:29 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B012B601FE
+	by alsa0.perex.cz (Postfix) with ESMTPS id 2CCD7601FC;
+	Tue, 22 Dec 2026 12:49:39 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 2CCD7601FC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1797925719;
-	bh=aQWOf34OWvAqHEaOkmd/pskK83/ElW5Y4Mgn8RHAy10=;
-	h=From:To:CC:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
-	 List-Post:List-Subscribe:List-Unsubscribe:From;
-	b=JsMSIzvLWdND+ClRZ/90YOaCCTP3bgXFmYk6VtdL5RQFT9OCdSFWp6Xq2dNG35v6A
-	 sPe3S+jdZRYVI6TChB7Cdy3ybgMNuwG4B/sUOpJDkAxn+WxXWEItUkZrMRYdkBP+5/
-	 BQmdZcwjbUefcg7zD06rbL8TPAgwxb+iZS18CikI=
+	s=default; t=1797940189;
+	bh=Ng9z1X8fFtRlR/JcHlMSFIjh5xi1GOXMWLmaf7ExsLI=;
+	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
+	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
+	 From;
+	b=IjWn6Rs+abOtStkBy1kBmsIRKShDEp7PSg9yk0OmixaW0x5rRBp5ITLsR8QRCM0yM
+	 pArA/G0fOKstBVvVp18diF3hHDqgqLTTDsFYa2vmrU20qUSgCGddQKcb90VxA0cWZm
+	 CgRgcjZrOxX1+Lmzj62USR81T0IwU0HLcLxz5G3M=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 44415F80616; Tue, 22 Dec 2026 08:48:04 +0100 (CET)
+	id BB917F8061A; Tue, 22 Dec 2026 12:49:15 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id DE27AF80616;
-	Tue, 22 Dec 2026 08:48:03 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 78576F8061A;
+	Tue, 22 Dec 2026 12:49:15 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 35EE7F804B4; Tue, 22 Dec 2026 08:47:58 +0100 (CET)
+	id C8B65F804B4; Tue, 22 Dec 2026 12:49:09 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797925676;
-	b=DrmExP0sIgcsjs5KsnhVgFXgU9NvEQq1cwEW9s+rBt5dpz4R2RtIU8ZlWcYfdIh8Kvau
-	 T62Z8TV7YpbsVZciAc0sS38cIDvUcv1xCsflclClLvP03H9uGaaOah3S0c5bwVcFmS0v5
-	 r4B2bcc0qQQKUY+cgFT0+RVoNdkSm/ZSZeYdLrTpM4aiw3R30MM/DPnfePciF8EKhTean
-	 VrIKFrsPbSDFn3tRg+jovmIwIbDBbsx9SOfjqLYOOhjAU6yuK8bguDyQy3OTynBdzFLAm
-	 nHOXLTfHxl2zC13x1k6Tc2cIQNr5Y3YDORuxxot6ObjKWejjR6cq8DbpoASHzNuyPsQ==
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1797940145;
+	b=H/WOHd7NCwFy4L35wsSVjwZiHe2asBaljMZ98TSUn4XbOBYhkAmp/H7GrqRI+7lfFxeO
+	 WNvMzdN9fGRc5xyP0ZP8MmqyDVrei/3SL8E+Fc6lIWSznH58VnL5W0jzUT1rcfxhyX4kr
+	 3ze+uVu5VZQlkiwN+lJQwGXA5ZXDit5w5ACqijHZFis+JEUqNIGDAlbWxoBNgG1Y+TJZb
+	 yaA+rbruYRBRxG0Tds94B+zGAZZ3I1CeIbV/F7aXxg74oljO9PWXTreRWyQOQf2zvLJ86
+	 JLoM+NeyV12sCwEVEhFU9xunxMZOxe9jA7x0iynySiTNLZTxYFNb5iifOM44uDYbKVg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1797925676;
-	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=aQWOf34OWvAqHEaOkmd/pskK83/ElW5Y4Mgn8RHAy10=;
-	b=r5ywRmK8gVrpBthLG5p5goUPK2EnI6bVDb2qFTi1Kj4m9z4DMTWwYuagAkkz3x5ZDlLo
-	 2+1M6jfWDmfPrn46eRrIBISgS5cPYo2nB4NllPXjiAm44vMt9h00z5n0BDUFtKIbZr/Rl
-	 qaw7hTNRah4vshLbyRo6oNMeIA7Im9LiN8Bj9ncRfAJY1kKSKsnWTxlh2rOPschjkLRuW
-	 AI7iVgg0H9jKW7nNh2M/G34IpbjpFGu+OO8YajKoVoBxYapf5XXXSd/COFSgi94+tCqq3
-	 EXidWeINFmMoiLKdAg2CKKfqrFttsKnsuwKDiQFSvwJ8xwAwB25Pqq5sNX8N6qJgCGA==
+	c=relaxed/simple; t=1797940145;
+	h=MIME-Version:From:To:Message-Id:Subject;
+	bh=Ng9z1X8fFtRlR/JcHlMSFIjh5xi1GOXMWLmaf7ExsLI=;
+	b=OfoamFYAOLv5+yQffQZTbHdy5+83NJ0efJcDiUnFgRJQ55wcHe2HRo43wflOxuipcON5
+	 FJ5nLf5BdpZ4yAqSad3FVC5NMsz6pNJuY18YRLQOiDtWNmirACG4R1YSr7FipDYfEbh7S
+	 pz+DCek5EicupWQtjlm83J1JY3WMPv3QT89gBwc+d33QWNjmb/SjgLIPDcsbHm7l9PJXz
+	 YSSWisO6m9FHdpH8vhRtQyvLF63jce1f01AD4giAxx2R4KMwdr8XSyPp9ASgZjqi+flAW
+	 ZkVhz8I0DeEz0F4df4oeI1pEUYpkVUrWrUeFMmAXa37iHx50l/BcjBkD8po/fHtnkKw==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256
- header.s=dkim header.b=Iz7kJbu4;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
- SHA256)
-	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 7280AF80149
-	for <alsa-devel@alsa-project.org>; Tue, 22 Dec 2026 08:47:54 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 7280AF80149
-Authentication-Results: alsa1.perex.cz;
-	dkim=pass (2048-bit key,
- unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256
- header.s=dkim header.b=Iz7kJbu4
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BM7lld071513826,
- This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797925667; bh=LUCrU+ueWQRechWjbSqQJ4EuEKufP+a6ZAmIDWzkK8w=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=Iz7kJbu4B8SoXwwd7RDTQO/BFTXV7sW6YKxVdlSrW+RZ7+EgfO8iSmpxon7hVxJ/J
-	 OcOLFfDWDCvAlvaXxauBHe5JjjII2TCcoMgUf4RzYWFqKefSvWDSOj7ZWHN1IdBeGs
-	 scTRPbkqkeSgo8vKy7nZ+AZCDnpEM2u/fNcXRKj2Y/8YEeasGYd4imWwozpD7wljn+
-	 cBOuYv5rhTW6dn2/pLQOam0WqCk/zXeDYCBcqQ49BvXlKomrE3D6u8k+1bIV5blhlS
-	 6TkbH7RAWzl41tByKpHq8F4fxk63IkcLi6XKwGlkDMcKWZfhKELL/SWwQXnIk+DfUd
-	 nAVTJUnnkg9rQ==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BM7lld071513826
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 15:47:47 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 15:47:46 +0800
-Received: from sw-server.localdomain (172.24.54.4) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server id
- 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 15:47:46 +0800
-From: <jack.yu@realtek.com>
-To: <broonie@kernel.org>, <lgirdwood@gmail.com>
-CC: <alsa-devel@alsa-project.org>, <lars@metafoo.de>, <flove@realtek.com>,
-	<oder_chiou@realtek.com>, <shumingf@realtek.com>, <derek.fang@realtek.com>,
-	<Weiyi.Hsieh@mediatek.com>, <Trevor.Wu@mediatek.com>, Jack Yu
-	<jack.yu@realtek.com>
-Subject: [PATCH] ASoC: rt766-sdca: wait for the peripheral before setting up
-  the SDCA IRQ
-Date: Tue, 22 Dec 2026 15:47:40 +0800
-Message-ID: <20261222074740.1453974-1-jack.yu@realtek.com>
-X-Mailer: git-send-email 2.56.1
+	arc=none smtp.remote-ip=45.14.194.44
+Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
+ [45.14.194.44])
+	by alsa1.perex.cz (Postfix) with ESMTP id 76189F8001D
+	for <alsa-devel@alsa-project.org>; Tue, 22 Dec 2026 12:49:04 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 76189F8001D
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-Message-ID-Hash: FW6HAKP4UXRBDGQV7ECVBPRH77GXG4N2
-X-Message-ID-Hash: FW6HAKP4UXRBDGQV7ECVBPRH77GXG4N2
-X-MailFrom: jack.yu@realtek.com
+Content-Transfer-Encoding: base64
+From: GitHub issues - opened <github@alsa-project.org>
+To: alsa-devel@alsa-project.org
+Message-Id: <18f39108fb090300-webhooks-bot@alsa-project.org>
+In-Reply-To: <18f39108fadc8200-webhooks-bot@alsa-project.org>
+References: <18f39108fadc8200-webhooks-bot@alsa-project.org>
+Subject: MSI Raider B2WH-408 Dummy Output with NVIDIA G205 snd_hda_intel and
+ Intel Corporation 800 Series sof-audio-pci-intel-mtl
+Date: Tue, 22 Dec 2026 12:49:09 +0100 (CET)
+Message-ID-Hash: Z3XMGBE3LIUPZANF3NNOUHFVTGFIRMQA
+X-Message-ID-Hash: Z3XMGBE3LIUPZANF3NNOUHFVTGFIRMQA
+X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -119,7 +84,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/FW6HAKP4UXRBDGQV7ECVBPRH77GXG4N2/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/Z3XMGBE3LIUPZANF3NNOUHFVTGFIRMQA/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -127,48 +92,98 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-From: Jack Yu <jack.yu@realtek.com>
-
-On a MediaTek N1X platform with RT766 and RT1320C,
-the sound card intermittently fails to probe when it is
-bound before RT766 has attached.
-
-Root cause:
-The card can be bound before the peripheral attaches, when the regmap is
-still cache-only, and devm_sdca_irq_allocate() in rt766_sdca_probe()
-then gets -EBUSY reading the volatile SDW_SCP_SDCA_INTMASK1 (0x5c).
-Since -EBUSY is not -EPROBE_DEFER, the whole card fails and is never
-retried.
-
-Modification:
-rt766_sdca_probe() now calls sdw_slave_wait_for_init() with
-a 5 s timeout before setting up the IRQ chip, and fails with
--ETIMEDOUT if the peripheral never initializes. If the peripheral has
-already attached, the wait returns immediately and behaviour is
-unchanged.
-
-Signed-off-by: Jack Yu <jack.yu@realtek.com>
----
- sound/soc/codecs/rt766-sdca.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/sound/soc/codecs/rt766-sdca.c b/sound/soc/codecs/rt766-sdca.c
-index 843f7590ef21..1ab9f079386d 100644
---- a/sound/soc/codecs/rt766-sdca.c
-+++ b/sound/soc/codecs/rt766-sdca.c
-@@ -870,6 +870,12 @@ static int rt766_sdca_probe(struct snd_soc_component *component)
- 
- 	rt766->component = component;
- 
-+	ret = sdw_slave_wait_for_init(rt766->slave, 5000);
-+	if (ret) {
-+		dev_err(dev, "%s: peripheral not initialized: %d\n", __func__, ret);
-+		return ret;
-+	}
-+
- 	ret = pm_runtime_resume(component->dev);
- 	if (ret < 0 && ret != -EACCES)
- 		return ret;
--- 
-2.56.1
-
+YWxzYS1wcm9qZWN0L2Fsc2EtdWNtLWNvbmYgaXNzdWUgIzk3MCB3YXMgb3BlbmVkIGZyb20gY2hy
+aXN0b3M4NToKCkhlbGxvLAoKSSB0cnkgdG8gZml4IER1bW15IE91dHB1dCBvbiBteSBNU0kgUmFp
+ZGVyIEIyV0gtNDA4IGxhcHRvcCB3aXRoIHRoaXMgdHV0b3JpYWwKaHR0cHM6Ly9pbWJ1enUud29y
+ZHByZXNzLmNvbS8yMDI1LzA4LzA3L2ZpeGluZy1kdW1teS1vdXRwdXQtYXVkaW8taXNzdWUtaW4t
+ZmVkb3JhLwoKSSBzdGlsbCBkbyBub3QgZWFyIGFueSBzb3VuZCBhbmQgcmVxdWVzdCBzdXBwb3J0
+LgoKSGVyZWFmdGVyIHRoZSByZXN1bHRzIG9mIHRoZSBmb2xsb3dpbmcgY29tbWFuZHMgOgphKSBs
+c3BjaSAtbm5rIHwgZ3JlcCAtQTMgQXVkaW8KYikgY2F0IC9wcm9jL2Fzb3VuZC9jYXJkcwpjKSBh
+cGxheSAtbApkKSBkbWVzZyB8IGdyZXAgLWkgZHNwCmUpIFVNQzIgcmVwb3NpdG9yeQoKKipsc3Bj
+aSAtbm5rIHwgZ3JlcCAtQTMgQXVkaW8qKgowMTowMC4xIEF1ZGlvIGRldmljZSBbMDQwM106IE5W
+SURJQSBDb3Jwb3JhdGlvbiBHQjIwNSBIaWdoIERlZmluaXRpb24gQXVkaW8gQ29udHJvbGxlciBb
+MTBkZToyZjgwXSAocmV2IGExKQoJU3Vic3lzdGVtOiBOVklESUEgQ29ycG9yYXRpb24gRGV2aWNl
+IFsxMGRlOjAwMDBdCglLZXJuZWwgZHJpdmVyIGluIHVzZTogc25kX2hkYV9pbnRlbAoJS2VybmVs
+IG1vZHVsZXM6IHNuZF9oZGFfaW50ZWwKLS0KODA6MWYuMyBNdWx0aW1lZGlhIGF1ZGlvIGNvbnRy
+b2xsZXIgWzA0MDFdOiBJbnRlbCBDb3Jwb3JhdGlvbiA4MDAgU2VyaWVzIENoaXBzZXQgRmFtaWx5
+IEF1ZGlvIENvbnRleHQgRW5naW5lIChBQ0UpIFs4MDg2OjdmNTBdIChyZXYgMTApCglTdWJzeXN0
+ZW06IE1pY3JvLVN0YXIgSW50ZXJuYXRpb25hbCBDby4sIEx0ZC4gW01TSV0gRGV2aWNlIFsxNDYy
+OjE0ZmJdCglLZXJuZWwgZHJpdmVyIGluIHVzZTogc29mLWF1ZGlvLXBjaS1pbnRlbC1tdGwKCUtl
+cm5lbCBtb2R1bGVzOiBzbmRfc29mX3BjaV9pbnRlbF9tdGwsIHNuZF9oZGFfaW50ZWwKCioqY2F0
+IC9wcm9jL2Fzb3VuZC9jYXJkcyoqCiAwIFtOVmlkaWEgICAgICAgICBdOiBIREEtSW50ZWwgLSBI
+REEgTlZpZGlhCiAgICAgICAgICAgICAgICAgICAgICBIREEgTlZpZGlhIGF0IDB4ODQwODAwMDAg
+aXJxIDE3CiAxIFtzb2ZoZGFkc3AgICAgICBdOiBzb2YtaGRhLWRzcCAtIHNvZi1oZGEtZHNwCiAg
+ICAgICAgICAgICAgICAgICAgICBNaWNyb19TdGFySW50ZXJuYXRpb25hbENvLkx0ZC4tUmFpZGVy
+MTZNYXhIWEIyV0gtUkVWMS4wLU1TXzI2NTEKKiphcGxheSAtbCoqCioqKiogTGlzdGUgZGVzIHDD
+qXJpcGjDqXJpcXVlcyBtYXTDqXJpZWxzIFBMQVlCQUNLICoqKioKY2FydGUgMCA6IE5WaWRpYSBb
+SERBIE5WaWRpYV0sIHDDqXJpcGjDqXJpcXVlIDMgOiBIRE1JIDAgW0hETUkgMF0KICBTb3VzLXDD
+qXJpcGjDqXJpcXVlcyA6IDEvMQogIFNvdXMtcMOpcmlwaMOpcmlxdWUgIzAgOiBzdWJkZXZpY2Ug
+IzAKY2FydGUgMCA6IE5WaWRpYSBbSERBIE5WaWRpYV0sIHDDqXJpcGjDqXJpcXVlIDcgOiBIRE1J
+IDEgW0hETUkgMV0KICBTb3VzLXDDqXJpcGjDqXJpcXVlcyA6IDEvMQogIFNvdXMtcMOpcmlwaMOp
+cmlxdWUgIzAgOiBzdWJkZXZpY2UgIzAKY2FydGUgMCA6IE5WaWRpYSBbSERBIE5WaWRpYV0sIHDD
+qXJpcGjDqXJpcXVlIDggOiBIRE1JIDIgW0hETUkgMl0KICBTb3VzLXDDqXJpcGjDqXJpcXVlcyA6
+IDEvMQogIFNvdXMtcMOpcmlwaMOpcmlxdWUgIzAgOiBzdWJkZXZpY2UgIzAKY2FydGUgMCA6IE5W
+aWRpYSBbSERBIE5WaWRpYV0sIHDDqXJpcGjDqXJpcXVlIDkgOiBIRE1JIDMgW0hETUkgM10KICBT
+b3VzLXDDqXJpcGjDqXJpcXVlcyA6IDEvMQogIFNvdXMtcMOpcmlwaMOpcmlxdWUgIzAgOiBzdWJk
+ZXZpY2UgIzAKY2FydGUgMSA6IHNvZmhkYWRzcCBbc29mLWhkYS1kc3BdLCBww6lyaXBow6lyaXF1
+ZSAzIDogSERNSTEgKCopIFtIRE1JIDFdCiAgU291cy1ww6lyaXBow6lyaXF1ZXMgOiAxLzEKICBT
+b3VzLXDDqXJpcGjDqXJpcXVlICMwIDogc3ViZGV2aWNlICMwCmNhcnRlIDEgOiBzb2ZoZGFkc3Ag
+W3NvZi1oZGEtZHNwXSwgcMOpcmlwaMOpcmlxdWUgNCA6IEhETUkyICgqKSBbSERNSSAyXQogIFNv
+dXMtcMOpcmlwaMOpcmlxdWVzIDogMS8xCiAgU291cy1ww6lyaXBow6lyaXF1ZSAjMCA6IHN1YmRl
+dmljZSAjMApjYXJ0ZSAxIDogc29maGRhZHNwIFtzb2YtaGRhLWRzcF0sIHDDqXJpcGjDqXJpcXVl
+IDUgOiBIRE1JMyAoKikgW0hETUkgM10KICBTb3VzLXDDqXJpcGjDqXJpcXVlcyA6IDEvMQogIFNv
+dXMtcMOpcmlwaMOpcmlxdWUgIzAgOiBzdWJkZXZpY2UgIzAKCioqZG1lc2cgfCBncmVwIC1pIGRz
+cCoqClsgICAgNC4zNzAyNzFdIHNvZi1hdWRpby1wY2ktaW50ZWwtbXRsIDAwMDA6ODA6MWYuMzog
+RFNQIGRldGVjdGVkIHdpdGggUENJIGNsYXNzL3N1YmNsYXNzL3Byb2ctaWYgMHgwNDAxMDAKWyAg
+ICA0LjQwNDY1MV0gc29mLWF1ZGlvLXBjaS1pbnRlbC1tdGwgMDAwMDo4MDoxZi4zOiB1c2luZyBI
+REEgbWFjaGluZSBkcml2ZXIgc2tsX2hkYV9kc3BfZ2VuZXJpYyBub3cKWyAgICA0LjQ2NzE5MV0g
+c29mLWF1ZGlvLXBjaS1pbnRlbC1tdGwgMDAwMDo4MDoxZi4zOiBMb2FkZWQgZmlybXdhcmUgbGli
+cmFyeTogQURTUEZXLCB2ZXJzaW9uOiAyLjE1LjAuMQpbICAgIDQuODI2NTUyXSBza2xfaGRhX2Rz
+cF9nZW5lcmljIHNrbF9oZGFfZHNwX2dlbmVyaWM6IEFTb0M6IFBhcmVudCBjYXJkIG5vdCB5ZXQg
+YXZhaWxhYmxlLCB3aWRnZXQgY2FyZCBiaW5kaW5nIGRlZmVycmVkClsgICAgNC44MzU0NTZdIHNr
+bF9oZGFfZHNwX2dlbmVyaWMgc2tsX2hkYV9kc3BfZ2VuZXJpYzogaGRhX2RzcF9oZG1pX2J1aWxk
+X2NvbnRyb2xzOiBubyBQQ00gaW4gdG9wb2xvZ3kgZm9yIEhETUkgY29udmVydGVyIDMKWyAgICA0
+Ljg1MTU2M10gaW5wdXQ6IHNvZi1oZGEtZHNwIEhETUkvRFAscGNtPTMgYXMgL2RldmljZXMvcGNp
+MDAwMDo4MC8wMDAwOjgwOjFmLjMvc2tsX2hkYV9kc3BfZ2VuZXJpYy9zb3VuZC9jYXJkMS9pbnB1
+dDI1ClsgICAgNC44NTE3NjddIGlucHV0OiBzb2YtaGRhLWRzcCBIRE1JL0RQLHBjbT00IGFzIC9k
+ZXZpY2VzL3BjaTAwMDA6ODAvMDAwMDo4MDoxZi4zL3NrbF9oZGFfZHNwX2dlbmVyaWMvc291bmQv
+Y2FyZDEvaW5wdXQyNgpbICAgIDQuODUxNzg4XSBpbnB1dDogc29mLWhkYS1kc3AgSERNSS9EUCxw
+Y209NSBhcyAvZGV2aWNlcy9wY2kwMDAwOjgwLzAwMDA6ODA6MWYuMy9za2xfaGRhX2RzcF9nZW5l
+cmljL3NvdW5kL2NhcmQxL2lucHV0MjcKCgoqKmxsIC91c3Ivc2hhcmUvYWxzYS91Y20yLyoqCnRv
+dGFsIDE2Ci4uLgpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgMjUwIDIxIGTDqWMuICAxOTozOCBI
+REEKZHJ3eHIteHIteC4gMSByb290IHJvb3QgIDQ4NCAyOCBvY3QuICAyMToyOCBJbnRlbAouLi4K
+CioqbGwgL3Vzci9zaGFyZS9hbHNhL3VjbTIvSERBKioKdG90YWwgNTIKZHJ3eHIteHIteC4gMSBy
+b290IHJvb3QgICAgNDggMjggb2N0LiAgMjE6MjggRHVhbENvZGVjcwotcnctci0tci0tLiAxIHJv
+b3Qgcm9vdCAgMTM1NCAxMiBqdWluICAgMjAyNiBIREEuY29uZgotcnctci0tci0tLiAxIHJvb3Qg
+cm9vdCAgIDczMCAxMiBqdWluICAgMjAyNiBIZG1pLmNvbmYKLXJ3LXItLXItLS4gMSByb290IHJv
+b3QgICAyMDMgMTIganVpbiAgIDIwMjYgSGlGaS1hY3AuY29uZgotcnctci0tci0tLiAxIHJvb3Qg
+cm9vdCAgNDYzMyAyMSBkw6ljLiAgMTk6MzggSGlGaS1hbmFsb2cuY29uZgotcnctci0tci0tLiAx
+IHJvb3Qgcm9vdCAgIDUzNyAxMiBqdWluICAgMjAyNiBIaUZpLmNvbmYKLXJ3LXItLXItLS4gMSBy
+b290IHJvb3QgMTA0ODIgMTIganVpbiAgIDIwMjYgSGlGaS1taWMuY29uZgotcnctci0tci0tLiAx
+IHJvb3Qgcm9vdCAgIDk0MyAxMiBqdWluICAgMjAyNiBIaUZpLXNway5jb25mCi1ydy1yLS1yLS0u
+IDEgcm9vdCByb290ICAgOTE2IDEyIGp1aW4gICAyMDI2IGluaXQuY29uZgoKKipsbCAvdXNyL3No
+YXJlL2Fsc2EvdWNtMi9JbnRlbCoqCnRvdGFsIDAKZHJ3eHIteHIteC4gMSByb290IHJvb3QgMjE2
+IDI4IG9jdC4gIDIxOjI4IGF2cwpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgNDggMjggb2N0LiAg
+MjE6MjggYmR3LXJ0NTY3Nwpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgNTggMjggb2N0LiAgMjE6
+MjggYnJvYWR3ZWxsLXJ0Mjg2CmRyd3hyLXhyLXguIDEgcm9vdCByb290ICA3MiAyOCBvY3QuICAy
+MToyOCBicm94dG9uLXJ0Mjk4CmRyd3hyLXhyLXguIDEgcm9vdCByb290ICA1NiAyOCBvY3QuICAy
+MToyOCBieXRjaHQtY3gyMDcyeApkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAxMzAgMjggb2N0LiAg
+MjE6MjggYnl0Y2h0LWVzODMxNgpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAxMjggMjggb2N0LiAg
+MjE6MjggYnl0Y3ItcnQ1NjQwCmRyd3hyLXhyLXguIDEgcm9vdCByb290IDEyOCAyOCBvY3QuICAy
+MToyOCBieXRjci1ydDU2NTEKZHJ3eHIteHIteC4gMSByb290IHJvb3QgIDUyIDI4IG9jdC4gIDIx
+OjI4IGJ5dGNyLXdtNTEwMgpkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgNTYgMjggb2N0LiAgMjE6
+MjggY2h0LWJzdy1ydDU2NzIKZHJ3eHIteHIteC4gMSByb290IHJvb3QgIDUwIDI4IG9jdC4gIDIx
+OjI4IGNodG1heDk4MDkwCmRyd3hyLXhyLXguIDEgcm9vdCByb290ICA0OCAyOCBvY3QuICAyMToy
+OCBjaHRuYXU4ODI0CmRyd3hyLXhyLXguIDEgcm9vdCByb290ICA0NiAyOCBvY3QuICAyMToyOCBj
+aHRydDU2NDUKZHJ3eHIteHIteC4gMSByb290IHJvb3QgIDQ2IDI4IG9jdC4gIDIxOjI4IGNodHJ0
+NTY1MApkcnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgODIgMjggb2N0LiAgMjE6MjggaGRhLWRzcApk
+cnd4ci14ci14LiAxIHJvb3Qgcm9vdCAgODYgMjggb2N0LiAgMjE6Mjgga2JscnQ1NjYwCmRyd3hy
+LXhyLXguIDEgcm9vdCByb290ICA5NCAyOCBvY3QuICAyMToyOCBza3lsYWtlLXJ0Mjg2CmRyd3hy
+LXhyLXguIDEgcm9vdCByb290ICAzNCAyOCBvY3QuICAyMToyOCBTT0YKZHJ3eHIteHIteC4gMSBy
+b290IHJvb3QgIDc0IDI4IG9jdC4gIDIxOjI4IHNvZi1laGwtcnQ1NjYwCmRyd3hyLXhyLXguIDEg
+cm9vdCByb290ICA3MCAyOCBvY3QuICAyMToyOCBzb2YtZXNzeDgzMzYKZHJ3eHIteHIteC4gMSBy
+b290IHJvb3QgIDc4IDI4IG9jdC4gIDIxOjI4IHNvZi1nbGtkYTcyMTltYXgKZHJ3eHIteHIteC4g
+MSByb290IHJvb3QgMTU0IDIxIGTDqWMuICAxOTo0MCBzb2YtaGRhLWRzcAoKSXNzdWUgVVJMICAg
+ICA6IGh0dHBzOi8vZ2l0aHViLmNvbS9hbHNhLXByb2plY3QvYWxzYS11Y20tY29uZi9pc3N1ZXMv
+OTcwClJlcG9zaXRvcnkgVVJMOiBodHRwczovL2dpdGh1Yi5jb20vYWxzYS1wcm9qZWN0L2Fsc2Et
+dWNtLWNvbmYK
