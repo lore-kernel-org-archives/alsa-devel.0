@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF5E606A31A
-	for <alsa-devel@archiver.kernel.org>; Wed, 23 Dec 2026 19:56:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28071606A31A
+	for <alsa-devel@archiver.kernel.org>; Wed, 23 Dec 2026 20:06:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=PEQx7qGR
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=HF6lmpR6
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 89986601FE;
-	Wed, 23 Dec 2026 20:55:54 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 89986601FE
+	by alsa0.perex.cz (Postfix) with ESMTPS id 65B11601F4;
+	Wed, 23 Dec 2026 21:06:02 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 65B11601F4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1798055764;
-	bh=mpb/XCbXg9pe1Z/yVMzHISncZZfaL+QOrX3qRFDdakk=;
+	s=default; t=1798056372;
+	bh=WDEw5QT1bg8X6DKW/0zCkiN1V9ZFPmPRsqJ4UG+NehA=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=PEQx7qGR/0iPkZ1ezgMcVJz+g7+uPzVeFdVXloinjRdhnxpDCvJYTuHtpNkbDPMQp
-	 tbhVI4RWwxnL++WBIqaGMdIP04nf6LBWlM7JW5wHEd8WQDw3SZWT47AcS4TAWuTjIx
-	 TFoeskbshx1x3doDoSnMbb8Uj2R+CvedLflchaX8=
+	b=HF6lmpR6DgceiDxwphQUlMvZX9lySCWEGpj+l2W/YnLlnW87yount5DBNDYN/fQm7
+	 MD0h5V2jl5Jl0A+GWxbrtGcgz0tgNVrV/F8aN6TAnj+ZG5M35HspbtrXScNg9HN6wi
+	 OldG+16tpCBCrKyr5FjmLy5rnlU0SbNo/oPdY9PA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 7D72AF80624; Wed, 23 Dec 2026 20:55:28 +0100 (CET)
+	id A8D42F80600; Wed, 23 Dec 2026 21:05:38 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 28EAEF80620;
-	Wed, 23 Dec 2026 20:55:28 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 43354F805EF;
+	Wed, 23 Dec 2026 21:05:38 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id F212DF80549; Wed, 23 Dec 2026 20:55:23 +0100 (CET)
+	id DE2CEF801F5; Wed, 23 Dec 2026 21:05:32 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,42 +37,42 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798055723;
-	b=ZepJ33ZcrPrAgXLOF8kxsYtEuJSCYSRJFUMLhLccvC+3myVuGGGDTGcvf62QDZjvlPSK
-	 9SKcrfrOQ2qwaF2K3RLnu2XmCx1pJujr3mzEmB5FPRB0CPPCP3C7jYAzTgdYKSK3hqOuR
-	 +VnN9lAshguTbjp7hQFpenypcWxd4nkIt8MmTbpT9PfCpSVyGiF/3pU521kCAHijrmFTb
-	 nI5CgDpqy1LDIxF4xlfjaDMkIrEHMRW1PqpYu6QAKrpZs+uz76FUOjlkl7EmfiQmKap3m
-	 yctH08F+htrw1O9XFjwJFoLY0gX6tp0cCAhkG+IrDBaN1pN2UD2Qa/eDPhgG/R2hDeA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798056332;
+	b=QFbPdRcXTn+swZMHWI6w3p3hLZ2dZnDNoyDRQPDoXinhG9Ct4SAefPV9LRnyeFmQNpE8
+	 AStWum4HGyHa0gi5JkyLlK5jc3xkuDaIsI9TYcQD5YjdpaBDQmr8y8dmYY5sN0V0KAxgo
+	 2UPfXNIvGeg5rP0SxJfK74GD8RfVfwDc6UoNyzJVkKsKcu6a6eFQElPE3A+DQDjSfGmjd
+	 l62pJYsfi0znlAQn+rdrAduSfgdZd3Yh410FFGmIVR0P6FqYSSzLoZCdw+PLtuohO1c8c
+	 f1WsH+/orzNlIzKtzJA9Cd0vjymrI0arFjQSs82/B8/MuXpdlngEkh/eNQgI3m2G1LA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1798055723;
+	c=relaxed/simple; t=1798056332;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=mpb/XCbXg9pe1Z/yVMzHISncZZfaL+QOrX3qRFDdakk=;
-	b=QyRnKn7r8/QHAjw8o/yabuvmvSYxSsAZnBjTvZ06V2A/6gLXWUQOjuAOdPYUyAf+r7Gy
-	 /sObx3+PMury0SCo7rG+nlRLVVXyQVUSFwV2LGo1X5f8QdztIeA8+eTGdJPjTiciXt3Kn
-	 loLwx5QwQtZwcuWsBRJLiCUeL+kMkk8Ii7ZewlEfT7gDPljieE5qzJcXmZUqynzndGzie
-	 I27Zabdn/2umO/iNz5eAdoJ3hUlmesdzley4b7SdD3x+v0Ab5vbgTWo7O/AMrJmPYH0sU
-	 anRbv5Ql2JY6Js0ou4OElNWF1E6TNYK4eZejyAFzsIdV1mm4WKieX5B6YlZhETzNPgg==
+	bh=WDEw5QT1bg8X6DKW/0zCkiN1V9ZFPmPRsqJ4UG+NehA=;
+	b=NV0zcl2QhTwWlGaBv4LvGZFmrO4oyyl49DsjlROhjtATaYU/llEsfS7+WSJTVANKZ3DC
+	 YXo42JEcU7Ousq1fOVgNp7MvW+HZPu29k+MYZb7edA3NR78Oz2XvIGuhH12d6iWEqK47k
+	 /+ILFez/ST7LcqorH5oq6VBV6ZN7lszVvZZ+SbyA8w/JJ0Ae5/jlhlfQ6ouv/m2VP01Zx
+	 FapB6k8XYlW6FIVDXGXhnJzyTD4rE2TfeEn84n5ZNuhOUpYE3+pBbZ8yVyFzk9G3OBg0/
+	 7uB2E5rAAuF9R0XKxXj+z6tpikV860q9VZTNQOU7XGnP4j195/m1mFrxoFqCG7qcUig==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 6135AF801F5
-	for <alsa-devel@alsa-project.org>; Wed, 23 Dec 2026 20:55:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 6135AF801F5
+	by alsa1.perex.cz (Postfix) with ESMTP id 3F084F8012B
+	for <alsa-devel@alsa-project.org>; Wed, 23 Dec 2026 21:05:30 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 3F084F8012B
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-From: GitHub pull_request - edited <github@alsa-project.org>
+From: GitHub pull_request - opened <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18f3fa270f626e00-webhooks-bot@alsa-project.org>
-In-Reply-To: <alsa-project/alsa-lib/pr/554@alsa-project.org>
-References: <alsa-project/alsa-lib/pr/554@alsa-project.org>
-Subject: conf: USB-Audio: Add Framework Audio Expansion Card to the IEC958
- blacklist
-Date: Wed, 23 Dec 2026 20:55:23 +0100 (CET)
-Message-ID-Hash: 24KN54K6BELG42QZ3YT6MRQZ37U5QKJX
-X-Message-ID-Hash: 24KN54K6BELG42QZ3YT6MRQZ37U5QKJX
+Message-Id: <18f3fab4c8e5fc00-webhooks-bot@alsa-project.org>
+In-Reply-To: <alsa-project/alsa-lib/pr/555@alsa-project.org>
+References: <alsa-project/alsa-lib/pr/555@alsa-project.org>
+Subject: pcm_meter: give the s16 scope a level for float, 3-byte packed,
+ 20 bit and IEC958 streams
+Date: Wed, 23 Dec 2026 21:05:32 +0100 (CET)
+Message-ID-Hash: B4RBJENO7YEMCV7FRDQXGBPZBE3XZU25
+X-Message-ID-Hash: B4RBJENO7YEMCV7FRDQXGBPZBE3XZU25
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -84,7 +84,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/24KN54K6BELG42QZ3YT6MRQZ37U5QKJX/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/B4RBJENO7YEMCV7FRDQXGBPZBE3XZU25/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -92,19 +92,22 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-lib pull request #554 was edited from LOLCATATONIA:
+alsa-project/alsa-lib pull request #555 was opened from Gjuju:
 
-The Framework Audio Expansion Card (32ac:0010) has a 3.5mm jack and no
-S/PDIF | IEC958 connector; its only output terminal is of type
-Headphones (0x0302). PipeWire offers "Digital Stereo (IEC958)" and
-"Digital Surround 5.1 (IEC958/AC3)" profiles for it, which open the
-same PCM device as the analog output. Add it to the blacklist to
-prevent it being opened.
+The s16 scope still reads silence on every format snd_pcm_linear_convert() cannot handle.
 
-Tested with PipeWire's spa-acp-tool: with this entry the two profiles
-are no longer listed. The iec958 and a52 PCMs fail to open on the card
-and front still opens.
+Since MPD 0.25 decodes AAC to float, a meter behind a plug that accepts float (plughw) now gets FLOAT_LE and its scopes stay at zero; the 3-byte packed formats (S24_3LE, common on USB DACs) have the same problem.
 
-Request URL   : https://github.com/alsa-project/alsa-lib/pull/554
-Patch URL     : https://github.com/alsa-project/alsa-lib/pull/554.patch
+Three commits, one per family:
+- float / float64 (LE/BE): converted directly, +-1.0 full scale, clipped, NaN read as silence
+- 3-byte packed and 20 bit: routed through S32 with snd_pcm_linear_getput(), as the linear plugin does
+- IEC958 subframes: decoded the way pcm_iec958.c does
+
+Only the compressed formats (MPEG, GSM, G.723) and SPECIAL still read silence.
+
+Tested with a meter over a null slave, 1 kHz sine at half scale: every format above reads 16383/16384, the same as S16_LE/S32_LE.
+Also validated end to end with MPD 0.25.2 on x86-64: Peppy meter needles move on an AAC station.
+
+Request URL   : https://github.com/alsa-project/alsa-lib/pull/555
+Patch URL     : https://github.com/alsa-project/alsa-lib/pull/555.patch
 Repository URL: https://github.com/alsa-project/alsa-lib
