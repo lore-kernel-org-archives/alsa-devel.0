@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433F3606A31A
-	for <alsa-devel@archiver.kernel.org>; Sun, 27 Dec 2026 10:30:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33294606A31A
+	for <alsa-devel@archiver.kernel.org>; Sun, 27 Dec 2026 14:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=MhsNSnO9
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=eO9WHcpT
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 714AB60200;
-	Sun, 27 Dec 2026 11:30:22 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 714AB60200
+	by alsa0.perex.cz (Postfix) with ESMTPS id 40275601F7;
+	Sun, 27 Dec 2026 15:07:31 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 40275601F7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1798367432;
-	bh=j2bIazCQgkxF5meeJqC2OspHA27RKqs52i91Zr1WL3k=;
+	s=default; t=1798380461;
+	bh=qLnNUmiTW1fe+kzIhErrk60cs4+IGFFWoOITB+1nTc4=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=MhsNSnO92SAbNCMeVJmaXEZmtHtxtjptkx5kgT4oBdTET04AYSx0j+m6AivFcpYe2
-	 1UMtKfO2dO5lCLhFZvS7j4HWRbOXytNFXrnxsiI64u6l5JBCBf1ch9Jublo8mScgCi
-	 K5UbfIKq3FnvRwu8Pae1xlrqTnIZY3xt2TNcko28=
+	b=eO9WHcpT6JBhHv4OCn43RRPH5XVR2a8DDk7yWhQuUSDUjy9FmqbQiYOnL1x4SCPVr
+	 4yJowi9su5UekKwa31vRULyksHcyRNhoXQQW++Aw1o/SMys9xOM1JJnCqfOmX76mX7
+	 +C4VdaIO1eMwpGhz3yk1Fjj1OT+7wVLHPvKev0kQ=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 33538F80600; Sun, 27 Dec 2026 11:29:57 +0100 (CET)
+	id 04C10F805FA; Sun, 27 Dec 2026 15:07:06 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id E0A65F80602;
-	Sun, 27 Dec 2026 11:29:56 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id A8EEFF80603;
+	Sun, 27 Dec 2026 15:07:06 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id E5369F802DB; Sun, 27 Dec 2026 11:29:50 +0100 (CET)
+	id AF367F802DB; Sun, 27 Dec 2026 15:07:00 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,41 +37,41 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798367390;
-	b=FFUzk385n2BkQoY/vCHXt59rx5rdnfT5O2uHoDGuBElFN78fFf8rRDpoOBxwFQvbZ5H1
-	 9drnnrWEhbvi+heXneDb6zcT2ZoKpp3zRhXqBPsE5j+2o+qFM98JUQqW/4BsXcDadTMDL
-	 EvbEeWNsvfPwtH9/z5fd9RRpAEUKVbilD5erIPr2HQhOdJh+ed7JMSIBWeNLeVsXKs+iS
-	 zjW9ccMAofL9RCXgkJIB2T6R9ZH0o4BgkIDiBmqS5ixrHgZk5FSDvBjFOgJZZDmbpE9MO
-	 S28KCSOE/SNYE1XwYFyG0PjVNUeXggYJ/ABzBEacmo90NGQvdeOX7QCU+deoWPIPwyg==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798380419;
+	b=dxGfFKP/quE2RR6kKAbCynYPQL4+5/oM5T9lIAMJnWCgYqlFjSi/zczM2567ewiKJC3C
+	 JCeVSLhkMXiFqxAY6iahxksH+tUCVChhsu02UPveA08LNFWMZdSs9e19ys/pVP9VQqLco
+	 VcgQ41PecLd0BdK+IAchOMJLwgBGvw1nkMIX+Ct/TMSjuiVTsDZ5lV1JdZK/Rcs9zWZiC
+	 rcuEYKR/60B3udHO+yZAPlHKa0uoRGtHyTqzYxqV4gvVYrTsdmf9wPV5hRINYBTG3vJFi
+	 vxv02rew0O6krtX0rNP2hTRTiQib/6M5U3nWV3Jmvij5SOwya8prJkHwgD/bitAqb8g==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1798367390;
+	c=relaxed/simple; t=1798380419;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=j2bIazCQgkxF5meeJqC2OspHA27RKqs52i91Zr1WL3k=;
-	b=hz1eXl7EdYJvL8p6fst1B7fzxBDn4ibQBWQijUdqgD5Vmi2mn430cKdVpyxWjdH8zFOd
-	 Z1wY/brz5HR6Ys/90TgqRby1ytfY55CWNJMfG/od2t5kiYxOfYuRJDI1Mr9NCQ/DI6K3S
-	 aGgYSKZa1WvwKAlxrMB0VengjU1DrPrWhoOeB3MTTkEMdWgx6B1/xAJLFKLBiyi+BHk5x
-	 SoU1hE9fFefeiPXlNX9NVQVn1ZEoS/usY8G/7QCgG1jMoLMJ4LdyEcXeWqhKtu26U+NRR
-	 qjY93pGZGxr1g3R/TXBIUUG0vMLHW/3GltpRQBKFV7jOJmaT5B9xtTsSA4VCdPbXgfA==
+	bh=qLnNUmiTW1fe+kzIhErrk60cs4+IGFFWoOITB+1nTc4=;
+	b=nLItYHvhvQdnigh6oVGxKeCwRuqMb8lPy2VU+tgrCy/D49OJw+mw0jI4eJVMd8q6FnYI
+	 Jn0/vs0ZcAofRbRNNdocN5QGDQOecCwcnzxABTaSx9XL5Ec8qxjB2bMvMBkJHP0KKAz+G
+	 KFic0zaPEd/X0FSjfSsN36eRPS4vAS4GQDBWW96nX9/aHyZCgWeAgiDXDRIbgXQrq6I67
+	 Zm5IE96iqA9x7Uut29AezVRf0SbUyw2Ya+HiiTVcZWUlU5/abWGeyzIPFEaDYcu/KJZ+W
+	 EvhmnX/GhAK/KDVxE14wLwTYpHi9OKZ+Xc2j8VC132FUY5w/iAi/r740OjDFpY0rXBA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 02A40F8025E
-	for <alsa-devel@alsa-project.org>; Sun, 27 Dec 2026 11:29:48 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 02A40F8025E
+	by alsa1.perex.cz (Postfix) with ESMTP id D74BBF80020
+	for <alsa-devel@alsa-project.org>; Sun, 27 Dec 2026 15:06:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D74BBF80020
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 From: GitHub pull_request - opened <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18f5159c947df000-webhooks-bot@alsa-project.org>
-In-Reply-To: <alsa-project/alsa-lib/pr/556@alsa-project.org>
-References: <alsa-project/alsa-lib/pr/556@alsa-project.org>
-Subject: pcm_meter: wake the scope thread when a pause is released
-Date: Sun, 27 Dec 2026 11:29:50 +0100 (CET)
-Message-ID-Hash: VVIRVO4JFF6WFQ36BD6EZR3ROISIXSBY
-X-Message-ID-Hash: VVIRVO4JFF6WFQ36BD6EZR3ROISIXSBY
+Message-Id: <18f5217621b82000-webhooks-bot@alsa-project.org>
+In-Reply-To: <alsa-project/alsa-ucm-conf/pr/978@alsa-project.org>
+References: <alsa-project/alsa-ucm-conf/pr/978@alsa-project.org>
+Subject: ucm2: Qualcomm: x1e80100: Add Lenovo IdeaPad Slim 3 15Q8X10
+Date: Sun, 27 Dec 2026 15:07:00 +0100 (CET)
+Message-ID-Hash: O7AADEY37FXC4WIASUL2WLBTU2Z3KMXV
+X-Message-ID-Hash: O7AADEY37FXC4WIASUL2WLBTU2Z3KMXV
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -83,7 +83,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/VVIRVO4JFF6WFQ36BD6EZR3ROISIXSBY/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/O7AADEY37FXC4WIASUL2WLBTU2Z3KMXV/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -91,20 +91,20 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-lib pull request #556 was opened from Gjuju:
+alsa-project/alsa-ucm-conf pull request #978 was opened from jglathe:
 
-The scope thread waits on `running_cond` whenever the slave is not running, and only `snd_pcm_meter_start()` signals it.
-Releasing a pause also brings the slave back to RUNNING, but goes through `snd_pcm_generic_pause()`, which does not signal: the audio plays on and the scopes stay frozen until the next start.
+Add UCM for the Lenovo IdeaPad Slim 3 15Q8X10 (X1P42100/X1-26-100):
+- 2x WSA884x speakers (MultiMedia2, hw:X,1)
+- WCD938x headphones (MultiMedia1, hw:X,0) and headset mic (MultiMedia3, hw:X,2)
+- 2x internal DMICs (MultiMedia4, hw:X,3)
+- DP0 / USB-C alt mode (MultiMedia5, hw:X,4) and DP2 / HDMI via PS185HDM (MultiMedia7, hw:X,6) on dedicated streams
 
-This gives the meter its own pause callback, which signals on release under the same mutex as start.
+Requires topology X1E80100-LENOVO-Ideapad-3-tplg.bin.
 
-Tested on x86-64 with 1.2.14 plus this change and a USB DAC: play, pause, release, then count the scope updates over 4 seconds.
-0 before, 199 after.
-Also tested on aarch64 with a real player.
-On master it is only compile-tested.
+The IdeaPad Slim 5 regex also matched this machine (case-insensitive match on the '5' in 15Q8X10), narrow it.
 
-Independent of #555.
+Based on the work of Matheus Polkorny (alsa-ucm-conf PR #879).
 
-Request URL   : https://github.com/alsa-project/alsa-lib/pull/556
-Patch URL     : https://github.com/alsa-project/alsa-lib/pull/556.patch
-Repository URL: https://github.com/alsa-project/alsa-lib
+Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/978
+Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/978.patch
+Repository URL: https://github.com/alsa-project/alsa-ucm-conf
