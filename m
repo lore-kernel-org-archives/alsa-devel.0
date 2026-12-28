@@ -2,34 +2,34 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6664B606A683
-	for <alsa-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67194606A31F
+	for <alsa-devel@archiver.kernel.org>; Mon, 28 Dec 2026 14:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=W8uD2lwh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF/jzug2
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=oBEWzt+f;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IVUWSt6P
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id C3322601F9;
-	Mon, 28 Dec 2026 15:51:08 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C3322601F9
+	by alsa0.perex.cz (Postfix) with ESMTPS id 527D0601FC;
+	Mon, 28 Dec 2026 15:53:13 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 527D0601FC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1798469478;
-	bh=oV2Pi3qWrjQxEjgxi/Gik/vzuBouaix6h68XkoEHnsk=;
+	s=default; t=1798469603;
+	bh=QQPSNNx6jR4Izbx8mrKKRW0u7IYgs2Ttf762Q3VKllY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=W8uD2lwhRVDHinKxkP9BHOgQoGytBBMQjipil6D38PG+DaP4bK0+ZVu4QyS94O/8K
-	 gfuK8abth8LpwEmDIBQwbkv9PGRt78IINnqnD4BADjJ2V8VjdwDyVsc95qlRRoEOhO
-	 icKskiHq5YKVdgLoU2MuY35OaC3WCPFhTntilMfQ=
+	b=oBEWzt+foxwyJz5GH7BTB/abRCfkOCKMhfX65MNERQSlxf5aIRVLhQqXy1RsQUlyg
+	 /gW8vtwxZ/A9XPhHKcHypeECG9pkIRQqoQ40+QM0ODcrjfGCx9MQMBUk7LRbIQ0v47
+	 gwP/zFaOc+js7UNVDuE+uSMWN7XKC8DZYR4eXXCU=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 65877F80602; Mon, 28 Dec 2026 15:50:44 +0100 (CET)
+	id 679DBF805FB; Mon, 28 Dec 2026 15:52:48 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 06552F805FB;
-	Mon, 28 Dec 2026 15:50:44 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 4C724F805FE;
+	Mon, 28 Dec 2026 15:52:48 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 96AE9F80538; Mon, 28 Dec 2026 15:50:39 +0100 (CET)
+	id E8362F80538; Mon, 28 Dec 2026 15:52:42 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,56 +37,56 @@ X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798469439;
-	b=L1H9uvIy8eH29Ag5AOSFQcEB8MkPbdoAisfony644UJNNMOV+Pm3509depUCxD79snmq
-	 8LZn1TmhrJriTUIBV9z/8AxR2m1wiGhO7babtHjuDJY2y2jmKc/MaZuYnKJBkM8BpKMiA
-	 yTGi6YDkvU6jGvZLyUKObZmQPRF29FYqxbACEU9SIhVcYYBUmTU/OmgWJZJ4RiV2X/VAh
-	 uBk1zrnj7C0h+FORSPSSk30fXAknXXKo1/RuYsNOpnkjKNWjd5WkQHXUU/GTHCcC1UY9c
-	 NQ+0pQCxCdMa1P4RK9bOQjJpiAO34wVWwONwgxG3o2H5gf78/UGWzj1lT1h1XQnaTiA==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798469562;
+	b=jwIcYQF4VbwWrNA/8LzrQm1HK+cqQ8eQubsHLdBRRco3knvmveE16zKvUAgRmJtYksN6
+	 1NVgVFHeqWnz9VwshS9USCJD07DGDTjX5Osyn27f/raw9oPunBvPatk0UKj/b4KXfYnYR
+	 VNTq2p6xq//hfwhMrFhyzd1S0AOAM00VJZtdkxA8Fz5Ux9RNt/IHgotyeLkiu4WKX2yCm
+	 OgHwuChI7S2iEHLPQlPZz9k2CYh0daDe05wWVHtvgxXnoO9gfnx8PrUZY7+aR0I981I4t
+	 uaV1SykDBSW+NJpdgg1raBHW0h92QlBvGcJsA30Ag6m8nSQ7iOXnzm589Fe8tQg0m1g==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1798469439;
+	c=relaxed/simple; t=1798469562;
 	h=DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version;
-	bh=oV2Pi3qWrjQxEjgxi/Gik/vzuBouaix6h68XkoEHnsk=;
-	b=j/gxwx9tShNe2slAlizYoAZLY9mu/uppLbOPR29FmAbZuwkbqhl1ChgpeEL9x0+/m/Vw
-	 xjjOsv/iF8nknufPYeJ8ELZtjY3iPWnQpAQ5cVOBjQ1aJwrIEpbmOC0qw6VQ5wUoW8RBb
-	 qBKSea6zfNR/stm848nOC2anET04ajKnc/+k4NTVjOzZS/6mvW0crXgn6ZMg81dG4KQlE
-	 xEtRp+7UhoP4sPKr4c3y0ixpB22tn2qIEbRgcrDzovFOlTS0CHGyayPy0T1XcYdSne5ds
-	 5VKe4ohUuQGmJkv/vAwR3x3Q9prkYtLezX71mgthoFXIAiUl+3EN1SMVsR1LdTG9LqA==
+	bh=QQPSNNx6jR4Izbx8mrKKRW0u7IYgs2Ttf762Q3VKllY=;
+	b=h9ogiBqGo3OupCPgVa+QjohWyqFaDwA+nI+wGvG/11vxvkSFxTMx1yAHt5QhUT8ZQH7Y
+	 O3lKpHCjNOmEnhVdMhsikQdeRmI9o6y4vFJbrXePlc1JPed8C9IPpvV/kNEhfXWlDs6wF
+	 VhyGfc3zHoQsQjqBX0qPsvFMmExpg53kk7tX9fAjwC0Y1oIQKCnGoTgIm2dW5RXX0uuZ/
+	 o8u2A1ewJckFVF43fkZS6v7tRnH15Fzpa09UN7RZjUYN7DuCw5vHVlmXmJ/FvFzBS+qgW
+	 NAZmpTuqzafENSBkbnS7jPE8Iba3wz7t7GYXBVLmt1PzAlUszaSLtuD4hzPseIXBTKg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b="hF/jzug2";
-	arc=none smtp.remote-ip=172.234.252.31
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ header.s=k20260515 header.b=IVUWSt6P;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id DFC45F80169
-	for <alsa-devel@alsa-project.org>; Mon, 28 Dec 2026 15:50:37 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz DFC45F80169
+	by alsa1.perex.cz (Postfix) with ESMTPS id 5FFADF80169
+	for <alsa-devel@alsa-project.org>; Mon, 28 Dec 2026 15:52:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 5FFADF80169
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=hF/jzug2
+ header.s=k20260515 header.b=IVUWSt6P
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5D60743F5E;
-	Mon, 28 Dec 2026 14:50:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE981F000D9;
-	Mon, 28 Dec 2026 14:50:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A9A0360574;
+	Mon, 28 Dec 2026 14:52:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6E91F000D9;
+	Mon, 28 Dec 2026 14:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469434;
-	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
+	s=k20260515; t=1798469558;
+	bh=QQPSNNx6jR4Izbx8mrKKRW0u7IYgs2Ttf762Q3VKllY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hF/jzug2iZbMF+UUZrC25N/9a63Xx6HNG8gXmxCIRMYlacoZTFIN2UvQJLqlxi9Pw
-	 8n5jtoMojMX6wr+pUPmp02H2pL/tu4jWIEmzmmFx8IKAKyWWVISD3CIscgH7D9AjCT
-	 sVKsTklaZ+Ng2GgAqWuuBGIbA4lyfWm+sC/wKUYMyl4slqUrmLTEhFQiSJ/0hYi3XF
-	 tlsEZ8JVqrHvxa1a51p3etCYRoO0LUur4v5amrlozCwLTi830+7T3MymPhI4jLbipt
-	 YCYXf+MTF5LSkTkKw44Jvi1k4a9EtPRtULz5Wri3aF912aWblumnpD2qfjWwrMCwG4
-	 7fAgirHBMyo0Q==
+	b=IVUWSt6PddBd6mgFe5aydGmyle29py38SNYTk5fD6bXe+q1yaJLe1GCgydgCvIfTs
+	 Li47MmiC61fkUiSWi9gkJKsAVLeBP2M0VpA6NUcAhd+fy5aibIWpUs4mXIFZEpj7C8
+	 USKQ+24yShaVYeD0vpX6E2HfYJ4A7DkyxaZAc/5HZQd+VCIBbC892KYpV5C/1c7w5u
+	 r9PFtDKCRc23mUNPTObItLpnG3pvwIk3Cf5vSdD0JUhWdvi77MRPl4R1ZMM0aQUCjt
+	 foF25ml23ZjNp40WwzJeyZofyrSZ6g8ISx5WLxXhB5XXabBAGT1vXRw/0XbmqPqUsC
+	 Tum6Trahh/RjA==
 Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 30204427A8E0; Mon, 28 Dec 2026 14:50:28 +0000 (GMT)
-Date: Mon, 28 Dec 2026 14:50:28 +0000
+	id 644634293FF6; Mon, 28 Dec 2026 14:52:34 +0000 (GMT)
+Date: Mon, 28 Dec 2026 14:52:34 +0000
 From: Mark Brown <broonie@kernel.org>
 To: River Zhou <riverzhou2000@163.com>
 Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
@@ -98,18 +98,18 @@ Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
 	linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
 	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH 0/17] ASoC: qcom and codec fixes for SM8250/Y700
-Message-ID: <61ec3b3d-5c74-4920-b5f9-986c9b6ab77f@sirena.org.uk>
-References: <03-audio-cover-20261228@163.com>
+Subject: Re: [PATCH 0/4] ASoC: qcom and codec fixes for SM8250/Y700
+Message-ID: <c2402c69-b31b-4c07-ba7c-af0bc60f1956@sirena.org.uk>
+References: <river-03-audio-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="A6agx2hINB3C9F8x"
+	protocol="application/pgp-signature"; boundary="4jZu5NfLCSJNtdwF"
 Content-Disposition: inline
-In-Reply-To: <03-audio-cover-20261228@163.com>
+In-Reply-To: <river-03-audio-cover-20261228@163.com>
 X-Cookie: Phasers locked on target, Captain.
-Message-ID-Hash: CUSUHF4BSHVEPPRP25CORXPA2XPHFICA
-X-Message-ID-Hash: CUSUHF4BSHVEPPRP25CORXPA2XPHFICA
+Message-ID-Hash: JXGFGXMQKBVRKY4YQLORXRGER3MB43L4
+X-Message-ID-Hash: JXGFGXMQKBVRKY4YQLORXRGER3MB43L4
 X-MailFrom: broonie@kernel.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -121,7 +121,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/CUSUHF4BSHVEPPRP25CORXPA2XPHFICA/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/JXGFGXMQKBVRKY4YQLORXRGER3MB43L4/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -130,27 +130,25 @@ List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
 
---A6agx2hINB3C9F8x
+--4jZu5NfLCSJNtdwF
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Mon, Dec 28, 2026 at 02:29:38PM +0800, River Zhou wrote:
-> This series contains ASoC: qcom and codec fixes for SM8250/Y700 for the Lenovo Legion Y700 Gen1
-> (TB-9707F, SM8250-AC).  It is a focused subset of the Y700 out-of-tree
-> work rebased onto Linux 7.3.11; each patch is intended to be reviewed
-> independently by the subsystem maintainers.
+On Mon, Dec 28, 2026 at 08:49:11PM +0800, River Zhou wrote:
+> This is a corrected series containing only patches authored by River Zhou.
+> The earlier mixed-author series was withdrawn.
 
 This doesn't apply against current code, please check and resend.
 
---A6agx2hINB3C9F8x
+--4jZu5NfLCSJNtdwF
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ3MwAKCRAv73Ows9A4
-iWe0AQCFeEBQrVtN0TykIIxnpJQiSY9Ighsmd5tcqXABFHyeWgEAtHRV+6Z+XFch
-0MxU+i3Ieo97F6gI5E0o0ZwJLsYNhgA=
-=jV53
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ3sgAKCRAv73Ows9A4
+iQKQAQDWsUqCFR6uKcUchoBisjhWnes6siSTL+0UQC0ewKeUzwEA/CEPLGXSmB2b
+Ak5rRSg5hwFGi2s7JF5N9PW8kjGEzQM=
+=6q6A
 -----END PGP SIGNATURE-----
 
---A6agx2hINB3C9F8x--
+--4jZu5NfLCSJNtdwF--
