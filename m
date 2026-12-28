@@ -2,78 +2,108 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F040D606A31F
-	for <alsa-devel@archiver.kernel.org>; Mon, 28 Dec 2026 06:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF353606A686
+	for <alsa-devel@archiver.kernel.org>; Mon, 28 Dec 2026 12:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=K6H26dvW
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=S6HUlmdo;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JtfgYlGj
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 3941E601F9;
-	Mon, 28 Dec 2026 07:46:31 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 3941E601F9
+	by alsa0.perex.cz (Postfix) with ESMTPS id 96DF560175;
+	Mon, 28 Dec 2026 13:58:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 96DF560175
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1798440401;
-	bh=0OVBx5jzuI378LSyf7wruw4Yu5NyYUvxgjO6ZssUcII=;
-	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
-	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
-	 From;
-	b=K6H26dvWDuUcHd9Hq27KBgAEEaX5ZRP/neb6JQ/j9eTnR0UmogLjg8JXnEDABhngD
-	 9Ii5pzLg+ELPczMjibjUpkuDXK4Oe1XHttlnLiJkNX65oXY9yhusgDaACggCYCueL5
-	 XB8Tjt+FVN66MWCAMPF1ZgJjZL3P3fRVu0aIOPw0=
+	s=default; t=1798462747;
+	bh=l/S4LocfI56IohDCEJ3Xrr48L2IrejHBSG4GQ46sfw0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
+	 List-Unsubscribe:From;
+	b=S6HUlmdo17/sFl8nXqtuoP+ZR4gcoLgcskEVhf1PgBMIhzQ0Jn0oCvitdG/6GWuYF
+	 c0/WpYZP6Thayb6gpUljGgGriQdGVjYdrKxkh03boXMwmDxCi07odJ1G9MCCT5uq3o
+	 Kn6Va4YndUSJ3j/svNqGthGaddPur5Qeod3oybao=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D924AF80600; Mon, 28 Dec 2026 07:46:06 +0100 (CET)
+	id B0C3EF805FC; Mon, 28 Dec 2026 13:58:34 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 94B4CF80603;
-	Mon, 28 Dec 2026 07:46:06 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 63FA2F80600;
+	Mon, 28 Dec 2026 13:58:34 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id DAD71F80538; Mon, 28 Dec 2026 07:46:00 +0100 (CET)
+	id E5570F80538; Mon, 28 Dec 2026 13:58:28 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798440360;
-	b=IHjWpI/8deLG/j7LRZ6ID2GIhHog0NXq4lTz8/nbnol+QRLiNuLysCfN0wGxBeMHy+O0
-	 fM0Xg1eeBLUCT6+IUGisgEaGCxovbHiM1p8OOiNgX3gALU16Ia5BkQcW4PMPWUN2HwNdo
-	 9JwEfbBdMp0HhuJEaMwxZuoCEoCFzAl8eAVHCuEPhWCt6mT6rgdecYWaswknMWLqNEiJg
-	 L2kHocS65sJOCB0l0z7cYMeQQ3HPRcojw1HRcf9NGK5TyExwbEyddBDlApcHcb1/wRGxS
-	 ZhFiYVcThrVj4weLrjLGyeHtiiM3ezOSi2LjMVdcNYZWay8xhKePbZSXee43s5aJGLw==
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798462705;
+	b=nk0zjAjpWYuBVXo/2GO1Q2VL+Vfu2O50snKpCLrfYtoN3XiP8kdZNOREPurC7xk/dt6X
+	 C/aoXKfOsS7VWR7jZjW4dmy5nlhZe4W8UHPTsFss4NLjxZwEh/cecbIUoY1HqGzQHmVjS
+	 vWG9divdBOJQOV8hJkqRswt5jNiqHg3w8XnMIQsFsWtdpT2L5RClE5uTYirjzqKEMHF/f
+	 GiI8iNXpzrL4gBmHXCj+sAnI2f4XLmBvfozB0XynnX1qpy++qTC02+Atyl1m3VbRX5H4N
+	 pyFjNLlBpldNmKwuQvTVz8UtOhv4kA7nGXPFTitd8to1DgEwt9wC03sbxmsZw9dv0bg==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1798440360;
-	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=0OVBx5jzuI378LSyf7wruw4Yu5NyYUvxgjO6ZssUcII=;
-	b=lIO02RcdEa6pA6l3sQqLJaExYFY9IM5LdEabFmqnYVGrbh1I1pJVr7WEp3XkDiu0atgB
-	 qEJ+MtH6br0V9RFJbpmnR8QVz2ez56Ka6YntpRQUu6GIX6ZqplYR/dQRz/YhnwnWM+uw4
-	 Qr3fHeQQ7CLCXaD8CEOyKOh5X3f2HkRf50ZX1YjVkZfcfJz2SEgJBBYHCXPN85Qv1O0oo
-	 E5QAdgO2b7nWirQWNj2zHUzp3LJUtkfnpMs6DJNTt+daMFaY75oyiS+W1V6eDNXf+jzqU
-	 zS6wdGMODvmxXsZ8cpzQ1nD2ZYb5v4r3Pqeg5UjApPrOCqyr7rQxHF8IP7zwdTyGLbw==
+	c=relaxed/simple; t=1798462705;
+	h=DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version;
+	bh=l/S4LocfI56IohDCEJ3Xrr48L2IrejHBSG4GQ46sfw0=;
+	b=LAmWRRYgKAkWlonCTD2cUoflo7n3dOuqG2RiPhB1RkA97e/Dzf3U9kCBLPRXQTk/Yk9h
+	 voG0OD6WvhyM1JtNcu1K34ch/UlrUzYfjWELWIUI6tGwDQUxVXkuKALGtrTAslFpihVdW
+	 03mnriSU8MBSOE6J0Zcq7ESesaINi/XR3Y7mTt2j6E/H+YDmXbd/lMdAy2cYXMb9p3XIY
+	 nIX5ID2thUOsuC3TddCYFh8KXbLrquOPdL03A/bqzCFfkuXOcepPv8vIdX11PapMc3xLJ
+	 ay8Wc+0JIrsSWHrci7f8u5OV837Vqh0TM8yBXN6MBDw3rpmWMjOnbAb+rNd74PjApAg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
-	arc=none smtp.remote-ip=45.14.194.44
-Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
- [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 33ADBF80169
-	for <alsa-devel@alsa-project.org>; Mon, 28 Dec 2026 07:45:57 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 33ADBF80169
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org
+ header.a=rsa-sha256 header.s=korg header.b=JtfgYlGj;
+	arc=none smtp.remote-ip=172.105.4.254
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256)
+	(No client certificate requested)
+	by alsa1.perex.cz (Postfix) with ESMTPS id D3A4FF8025E
+	for <alsa-devel@alsa-project.org>; Mon, 28 Dec 2026 13:58:23 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz D3A4FF8025E
+Authentication-Results: alsa1.perex.cz;
+	dkim=pass (1024-bit key,
+ unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org
+ header.a=rsa-sha256 header.s=korg header.b=JtfgYlGj
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 63EE961239;
+	Mon, 28 Dec 2026 12:58:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73EDB1F000D9;
+	Mon, 28 Dec 2026 12:58:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798462701;
+	bh=t8EOT/7LI++18yIQXXXZ0gYfO16tsiT4DlK0pIWCYNU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JtfgYlGjZz1cY00iDTatxSi/dhhsF+8lg1pa2AtP6dO6anKYBMmtW96IQCT6aKYnt
+	 fodwlh939IJwlm21YH+jaymMSWqhsG9XITphdhODYAlxPEhDWTZ7q9G6D8dr/40sEF
+	 7HGVQX7GXW/trpb0ZdXLWowI7K1rbF62KNNaSWqM=
+Date: Mon, 28 Dec 2026 13:58:54 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: River Zhou <riverzhou2000@163.com>
+Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev, srini@kernel.org,
+	david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+	lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz,
+	tiwai@suse.com, i@seaslug.moe, j@metarealtyinc.ca,
+	arpith99@gmail.com, hverkuil+cisco@kernel.org,
+	sakari.ailus@linux.intel.com, linux-arm-msm@vger.kernel.org,
+	alsa-devel@alsa-project.org, linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 0/4] ASoC: qcom and codec fixes for SM8250/Y700
+Message-ID: <2026122843-sandbox-preaching-c14b@gregkh>
+References: <river-03-audio-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-From: GitHub issues - opened <github@alsa-project.org>
-To: alsa-devel@alsa-project.org
-Message-Id: <18f557f9ee660a00-webhooks-bot@alsa-project.org>
-In-Reply-To: <18f557f9ee44de00-webhooks-bot@alsa-project.org>
-References: <18f557f9ee44de00-webhooks-bot@alsa-project.org>
-Subject: HiFi profile leaves 'rt1318-1 DAC Switch' off on ThinkPad X1 Carbon
- Gen 13 (LNL, rt713-l0-rt1318-l1), speakers silent
-Date: Mon, 28 Dec 2026 07:46:00 +0100 (CET)
-Message-ID-Hash: DQVXWPOWFRFJTVTVNKAFEZORHVPMLLN2
-X-Message-ID-Hash: DQVXWPOWFRFJTVTVNKAFEZORHVPMLLN2
-X-MailFrom: github@alsa-project.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <river-03-audio-cover-20261228@163.com>
+Message-ID-Hash: CN3FC6HHMUE65YQ3SFU3SLJZSQQMIFRX
+X-Message-ID-Hash: CN3FC6HHMUE65YQ3SFU3SLJZSQQMIFRX
+X-MailFrom: gregkh@linuxfoundation.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation;
@@ -84,7 +114,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/DQVXWPOWFRFJTVTVNKAFEZORHVPMLLN2/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/CN3FC6HHMUE65YQ3SFU3SLJZSQQMIFRX/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -92,36 +122,15 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-ucm-conf issue #980 was opened from ntropia2:
+On Mon, Dec 28, 2026 at 08:49:11PM +0800, River Zhou wrote:
+> This is a corrected series containing only patches authored by River Zhou.
+> The earlier mixed-author series was withdrawn.
+> 
+> ASoC: qcom and codec fixes for SM8250/Y700
+> 
+> Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+> with Linux 7.3.11 and the corresponding board support.
+> ---
+> 
 
-[alsa_bug_evidence.txt](https://github.com/user-attachments/files/36912856/alsa_bug_evidence.txt)
-
-As far as I can tell, this is not a desktop or shell issue, I reproduced it with the compositor's shell killed; not the SOF topology, since the control exists and works when set by hand.
-
-Disclosure: I've asked an LLM to advise on how to report the bug because this is way above my expertise.
-
-* Machine: Lenovo ThinkPad X1 Carbon Gen 13, 21NSCTO1WW, Lunar Lake
-* Card longname: LENOVO-21NSCTO1WW-ThinkPadX1CarbonGen13
-* Topology: sof-lnl-rt713-l0-rt1318-l1-2ch.tplg
-* Versions: alsa-ucm-conf 1.2.16.1, SOF firmware 2.15.0.1, PipeWire 1.4.2, WirePlumber 0.5.8, kernel 7.1.8, Debian 13
-* What happens: selecting the HiFi profile sets Speaker Switch on but leaves rt1318-1 DAC Switch (the rt1318 amplifier) off, so the internal speakers are silent. Setting it manually restores sound. It reverts on every profile change.
-* What should happen: the HiFi Speaker use case should enable the rt1318 DAC switch.
-* $ ( amixer -c0 cset numid=52 on,on
-pactl set-card-profile alsa_card.pci-0000_00_1f.3-platform-sof_sdw off
-pactl set-card-profile alsa_card.pci-0000_00_1f.3-platform-sof_sdw HiFi
-amixer -c0 cget numid=52
-amixer -c0 cget numid=11) > alsa_bug_evidence.txt
-
-[OUTPUT]
-    numid=52,iface=MIXER,name='rt1318-1 DAC Switch'
-      ; type=BOOLEAN,access=rw------,values=2
-      : values=on,on
-    numid=52,iface=MIXER,name='rt1318-1 DAC Switch'
-      ; type=BOOLEAN,access=rw------,values=2
-      : values=on,on
-    numid=11,iface=MIXER,name='Speaker Switch'
-      ; type=BOOLEAN,access=rw------,values=1
-      : values=on
-
-Issue URL     : https://github.com/alsa-project/alsa-ucm-conf/issues/980
-Repository URL: https://github.com/alsa-project/alsa-ucm-conf
+You obviously did not even run checkpatch.pl on this series :(
