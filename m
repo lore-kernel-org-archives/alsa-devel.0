@@ -2,85 +2,85 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A27606A6A8
-	for <alsa-devel@archiver.kernel.org>; Wed, 30 Dec 2026 16:33:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77473606A687
+	for <alsa-devel@archiver.kernel.org>; Wed, 30 Dec 2026 16:34:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=D+lihZZP;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A6iQcvxy
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=f7s8f48K;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K3FnlZK8
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id 6C5B16022E;
-	Wed, 30 Dec 2026 17:33:36 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 6C5B16022E
+	by alsa0.perex.cz (Postfix) with ESMTPS id E09F56023A;
+	Wed, 30 Dec 2026 17:33:57 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz E09F56023A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1798648421;
-	bh=EZoYu91lVGeHToOjb9wQsw7Drq0y05Z3nngxeihAo+M=;
+	s=default; t=1798648442;
+	bh=x+cfkk602hCOYMOhn6wTE7bw4A0TiTmp0t/Yfk8nnws=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
 	 List-Unsubscribe:From;
-	b=D+lihZZP6G974mG0SclIKYGegQp2DP0oL1gFOBrVSlRyaBe8EHHWlJ8XjmoVGbZId
-	 i0NuA8Vy9vZwq71qtJ145pb6QIztjNHPYOOm/b6Mqpdi5nLq2v6zidEx47aO4877jJ
-	 QOXM6lWSLLsMNHs3mfR7Ahufi2i+IfzDdbrnpqR4=
+	b=f7s8f48KSPqdr2M/5YyTCQDBThl0EQlvNDb++a07IevPHCl7tfJMfGAAkH5tsXK3g
+	 unTCWw9coeK+Btv6pHuj7NK/6xPb2PRO6lHV/H74YFU+qOAEouhI8S4XrIsO7W5LgR
+	 UQ8/eU1VTEv9lb7jaGKwvQeWgDsIsFvFYvFdwOB0=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id C4BBFF806F8; Wed, 30 Dec 2026 17:31:53 +0100 (CET)
+	id 27A3EF8073C; Wed, 30 Dec 2026 17:31:55 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 68EC8F806EF;
-	Wed, 30 Dec 2026 17:31:53 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 9EDE8F80736;
+	Wed, 30 Dec 2026 17:31:55 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 4B495F8051F; Mon, 28 Dec 2026 07:29:54 +0100 (CET)
+	id DF4A6F805C2; Mon, 28 Dec 2026 07:29:55 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=117.135.210.4
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798439393;
-	b=k3No9EB7pFMxjg/Vr95MT66H/yfF2XPb6TfcqHiVcJRUYuQZMS9yTa6R/fhsuVAN5q8a
-	 FQHyBzI/vjw/S7u1CVARh7XUtpQa2lFUYnGdaYCcBCyD1js5OxUc+So084AG8afwsrnRD
-	 +JHLJ72h3i0lXYmC7ES0oEeZLy7+noMHbadq9W+Eo1J5serVrGKzTyu6ZY8r404xItTbC
-	 VrnIzA1DaqOJisQ9cZQDpHiQgjmRbiJ0+fvuYmi5litFdEIDOFX2NmafJeBHcJvnQ990/
-	 OgbwhAGeeFMxFHySTKHuuErwAD5rghMPZTGC7TPy2FqojbMy0fCamWWbaCjGpRpYmvw==
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=117.135.210.3
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798439395;
+	b=dNWmw8UwITxvaDNMs5Xx9Iyou6L7jzgI75zq/ZaGsQkAn8nRExTDGwa2j5pgvzqFKYXF
+	 PwjhCzB4gmlkiaMg3IuL02lKbGpkt+VCqTxGtOZ1MrsvZxjHg9WitoxTI6I5Up/gKxKxH
+	 1brk2jROmBTnUGuhBJ62KPOXUPIl2alNXqNLDe5cFt/K3w2pf+lMHMMj/LqDh/M7tz4jM
+	 EBKBtyqYVjVAfcX3MU2FMc0R3h7CLdGoA6gHXUIPHg04yRfUlKkQZ37QyYJpqDaCLbw80
+	 dw7nCLURanCSD3NhAJsY0uRxXBaGgEWGyY5KEQSZoQHXPVM4KuZjOAGPKqZMsOGEnHA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1798439393;
+	c=relaxed/simple; t=1798439395;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=EZoYu91lVGeHToOjb9wQsw7Drq0y05Z3nngxeihAo+M=;
-	b=a+SfBQT+0MtptUM1o2hbt4T3U4w5JsLKi8Jf+0K1jcHVBSPcEqGwxJKBMNpH8s4HBpzf
-	 1ufVmm6gNA1H6w7jMNC42qmQxuNdjlmMVFx1PYJRra+EedamG15ik4HwZBcOFX4ciH6HJ
-	 L1OZ3HbgeskDb13MDsGYIF+8bFQv6EnW1046/VL9zA+umJhlrgCLdE1eVOAdPbLoRdpSC
-	 fxeIdBxs6J9hfI7nDRLdx9oc8wGD0ctRjKJj0ccxWoBufAt1rvw2XItbUtBLtN4QOmSP6
-	 lHBfqDcWC6/vcJ0N8hQhIPmTSNOuFBOYsscbD1r3Q8hokSvy3T+H5dnZdP8DcSaCrcg==
+	bh=x+cfkk602hCOYMOhn6wTE7bw4A0TiTmp0t/Yfk8nnws=;
+	b=DyKegoA/K7VTRZaBY3IYyfZrRcaYW0eD+XMBRHZZ/BaFUwbXLALpxurig2jAF5kMHbnZ
+	 Nb6auql1QJ6Eh5BBVqKCJau02HEyAqSy6Ece0OwCOT4E9sGYzPgIJ/GN7WtaT9SWq5kaO
+	 mlnAifEqgTz+KPwPPROzcodjpqpnj8XyBMroXR85K1vczXtaE4/HaWs6pq0T/JhNzYxAm
+	 58u3ku1cFc2e1n1PHd72hug2EmpKx7jQgTT2+qVN/DAcfLOkg5eLlGRCmoeMPyP3bXrzf
+	 L/rwdxWrfUs8HXtOBIQxwJN/XDNwXuM1yGKC/8M319H/C4HZTF0LXpVdd1SbMHuFILA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256
- header.s=s110527 header.b=A6iQcvxy;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+ header.s=s110527 header.b=K3FnlZK8;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id EC723F80169
-	for <alsa-devel@alsa-project.org>; Mon, 28 Dec 2026 07:29:51 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz EC723F80169
+	by alsa1.perex.cz (Postfix) with ESMTPS id A336DF80169
+	for <alsa-devel@alsa-project.org>; Mon, 28 Dec 2026 07:29:53 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz A336DF80169
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (1024-bit key,
  unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256
- header.s=s110527 header.b=A6iQcvxy
+ header.s=s110527 header.b=K3FnlZK8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uv
-	pP4msrJ2JV+u/cvbEXanVATpP8VU8WOw9UMXqQ5fs=; b=A6iQcvxy5VZq6TYxIQ
-	dEbmwvL0wowrH9X1eMJy9w9zAtPRdVlTJ5FmXKzkCGrY9F6BFnJFiUpnwWautJbQ
-	yFDgnkzc7IG6Zc828PB+bU9eAzvNz0dQq07opHlqnw+DypavwGwrXg0av/HaDib5
-	UIATAPHb1XP+whsBrpPNLC064=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=o/
+	oqfvZ70l1MHXm9F/3XDAqfclVfPsY8JwwtsXy/axo=; b=K3FnlZK8eJkeJEi4Yl
+	+yg93ST5+KOBdjWKfLno7uTcElkv13C9lWfz5DmX23EeIujtFmque6zR/fuO4zvM
+	jTKI/2mbjqGRsUolno4GHDzMMDWQ7DJhZWVzcKrtaRlLhjJuUNo9rHxe/7RZC3MU
+	tMVtQVhCeS98XBloj9THLYqVc=
 Received: from localhost.localdomain (unknown [])
 	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id
- _____wDnp3_bATJrdiDzSA--.60748S2;
-	Mon, 28 Dec 2026 14:29:48 +0800 (CST)
+ _____wD3X8vdATJrSCLzSA--.32873S2;
+	Mon, 28 Dec 2026 14:29:50 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com,
@@ -103,36 +103,36 @@ Cc: yung-chuan.liao@linux.intel.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 3/17] ASoC: qcom: q6adm: mark endpoint_id_2 unused in device
- open
-Date: Mon, 28 Dec 2026 14:29:44 +0800
-Message-ID: <20261228062944.1800-1-riverzhou2000@163.com>
+Subject: [PATCH 4/17] ASoC: qcom: q6routing: handle S24_3LE in
+ routing_hw_params()
+Date: Mon, 28 Dec 2026 14:29:46 +0800
+Message-ID: <20261228062946.1814-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <03-audio-cover-20261228@163.com>
 References: <03-audio-cover-20261228@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDnp3_bATJrdiDzSA--.60748S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KFy5Cr13WF4rZw1kGF18uFg_yoW8ZF1rp3
-	98GrWqgryUXFy5CF18Kwn8CFy0kw4qyFW3JFyqv3y2kF15JrySvFy2qr4SvrWUGFWkGayF
-	qrZFqayYqry5K37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jpxRhUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Bze4msyAdwhTQAA3k
+X-CM-TRANSID: _____wD3X8vdATJrSCLzSA--.32873S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WryfKF48Cry8GFWfCrWDCFg_yoW8GFy7pw
+	s2krsrury3ZFyxAFyUAw1rWryfZ3s7JFyDWr1UZ3ykJ3W5uF95WF9rtF10v3y5tryrK3yx
+	Xry7Xw4FkrZ8Ga7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSFALUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7B7e4msyAd4hjQAA3k
 X-MailFrom: riverzhou2000@163.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: 6ZLYR3N5WSQPD4JAYJA2BFPFMNAPPJ7E
-X-Message-ID-Hash: 6ZLYR3N5WSQPD4JAYJA2BFPFMNAPPJ7E
+Message-ID-Hash: KBPDEFNQHFJJ7YH4YRED2M4BPUMQGWEW
+X-Message-ID-Hash: KBPDEFNQHFJJ7YH4YRED2M4BPUMQGWEW
 X-Mailman-Approved-At: Wed, 30 Dec 2026 16:31:34 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6ZLYR3N5WSQPD4JAYJA2BFPFMNAPPJ7E/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/KBPDEFNQHFJJ7YH4YRED2M4BPUMQGWEW/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -142,49 +142,38 @@ List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
 From: Jiekai He <i@seaslug.moe>
 
-ADM_CMD_DEVICE_OPEN_V5 describes up to two AFE endpoints. A legacy
-device session uses only endpoint_id_1; the second endpoint is unused
-and has to be marked as such. The ADM interface defines a dedicated
-value for this, ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE (0xFFFF),
-documented as "endpoint_id_2 is to be ignored" [1]. Zero is not a valid
-endpoint id.
+routing_hw_params() only handles SNDRV_PCM_FORMAT_S16_LE and
+SNDRV_PCM_FORMAT_S24_LE, silently falling through default: for
+SNDRV_PCM_FORMAT_S24_3LE.
 
-q6adm_device_open() allocates the request with kzalloc() and never
-assigns endpoint_id_2, so the field is sent as 0. The DSP tolerates it
-for some configurations, but rejects the device open for high-rate
-codec-DMA COPPs with "DSP returned error[1]" / "DSP returned error[2]",
-leaving 96 kHz and 192 kHz playback failing after the AFE port itself
-has been configured successfully.
+When a backend inherits S24_3LE from the frontend on a cold boot
+(for example 24-bit playback over RX_CODEC_DMA_RX_0 on SM8250 /
+Lenovo TB-9707F), session->bits_per_sample stays 0 from kzalloc.
+q6routing_stream_open() passes bit_width = 0 to q6adm_open()
+(ADM_CMD_DEVICE_OPEN_V5, 0x10326), which the ADSP rejects with
+"DSP returned error[1]" and q6asm_dai_prepare fails with -EINVAL.
 
-Set endpoint_id_2 to this value.
+Handle SNDRV_PCM_FORMAT_S24_3LE alongside SNDRV_PCM_FORMAT_S24_LE
+by setting session->bits_per_sample = 24.
 
-[1] https://github.com/LineageOS/android_kernel_samsung_sm8250/blob/lineage-24.0/techpack/audio/include/dsp/apr_audio-v2.h
-
+Fixes: e3a33673e845 ("ASoC: qdsp6: q6routing: Add q6routing driver")
 Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- sound/soc/qcom/qdsp6/q6adm.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/qcom/qdsp6/q6routing.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/qcom/qdsp6/q6adm.c b/sound/soc/qcom/qdsp6/q6adm.c
-index db0ae71f2..7b1dd689d 100644
---- a/sound/soc/qcom/qdsp6/q6adm.c
-+++ b/sound/soc/qcom/qdsp6/q6adm.c
-@@ -29,6 +29,7 @@
- #define TIMEOUT_MS 1000
- #define RESET_COPP_ID 99
- #define INVALID_COPP_ID 0xFF
-+#define ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE	0xFFFF
- /* Definition for a legacy device session. */
- #define ADM_LEGACY_DEVICE_SESSION	0
- #define ADM_MATRIX_ID_AUDIO_RX		0
-@@ -349,6 +350,7 @@ static int q6adm_device_open(struct q6adm *adm, struct q6copp *copp,
- 	open->flags = ADM_LEGACY_DEVICE_SESSION;
- 	open->mode_of_operation = path;
- 	open->endpoint_id_1 = afe_port;
-+	open->endpoint_id_2 = ADM_CMD_COPP_OPEN_END_POINT_ID_2_IGNORE;
- 	open->topology_id = topology;
- 	open->dev_num_channel = channel_mode & 0x00FF;
- 	open->bit_width = bit_width;
+diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
+index d076c99f1..854cd1aca 100644
+--- a/sound/soc/qcom/qdsp6/q6routing.c
++++ b/sound/soc/qcom/qdsp6/q6routing.c
+@@ -1157,6 +1157,7 @@ static int routing_hw_params(struct snd_soc_component *component,
+ 			session->bits_per_sample = 16;
+ 		break;
+ 	case SNDRV_PCM_FORMAT_S24_LE:
++	case SNDRV_PCM_FORMAT_S24_3LE:
+ 			session->bits_per_sample = 24;
+ 		break;
+ 	default:
 -- 
 2.43.0
 
