@@ -2,126 +2,119 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79992606A31F
-	for <alsa-devel@archiver.kernel.org>; Wed, 30 Dec 2026 16:42:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FF1606A31F
+	for <alsa-devel@archiver.kernel.org>; Wed, 30 Dec 2026 16:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=ObyFnF/u;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AeSzCaCc
+	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=K/EU+SoX;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CTaaTX8a
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id CF3F560237;
-	Wed, 30 Dec 2026 17:42:23 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz CF3F560237
+	by alsa0.perex.cz (Postfix) with ESMTPS id 9849F60236;
+	Wed, 30 Dec 2026 17:42:39 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 9849F60236
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1798648948;
-	bh=uGd5BpuPSTjHepFoTt5jhRAAS0+q4ZHc0tGb8kiNR0M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Archive:List-Help:List-Owner:List-Post:List-Subscribe:
-	 List-Unsubscribe:From;
-	b=ObyFnF/uc7T+D0rZgKf+rfxDXGFEfrN3pidIV6dHSuEp5p58so/rL1MODtPJI/hNi
-	 kG6zi/d9irLdymogxRpnlkh3i78QpPPBVbjRInLyFUH5YflZ+5B/Lpq4W7Pma7HV8N
-	 DqNKJnQWY0T1oNNjRjG3w5ufkrYUO0D8Hj/RDjAE=
+	s=default; t=1798648964;
+	bh=zuTrojXiEC5VGLAIpTHtsmk8s9d9RqVA+4fjNGb191s=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Archive:List-Help:List-Owner:
+	 List-Post:List-Subscribe:List-Unsubscribe:From;
+	b=K/EU+SoXBRsVTp3fMVhw0ynEAztVP3iwAJMu8MFirmGRicMaELviW57fnrrnwp4sX
+	 raE5e9jtS56IcBIVZg9lwUDLKfYunJImDzk41c6yR6yUjs2n/JeP5eIY8i4RTZbuok
+	 fzKdA4ySir6CIc95jO1fYoKRvA/Gn1MtG21eScTA=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id CB656F89945; Wed, 30 Dec 2026 17:33:23 +0100 (CET)
+	id E67CAF89959; Wed, 30 Dec 2026 17:33:26 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id 39D76F8993C;
-	Wed, 30 Dec 2026 17:33:23 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 81BD1F89955;
+	Wed, 30 Dec 2026 17:33:26 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D8FD7F80571; Wed, 30 Dec 2026 10:11:31 +0100 (CET)
+	id 346B3F80588; Wed, 30 Dec 2026 10:12:33 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	UNPARSEABLE_RELAY autolearn=unavailable autolearn_force=no
-	version=4.0.1
-Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=220.197.31.5
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798621891;
-	b=AeotDEi8sriBfRiVLJlTuM62pf4AJA22KkdLXF4A+/V8U+O+T0RulYHuhOggKJvN+/Mr
-	 r6Ef1Z4ua6xaLsmti6J8nlO5uRkKpb3JUPKo8NHZWVfeMGYGeo1dm3vQ5K3VnvmnM554u
-	 ez/MVKhgCB2aq1Z1oVjzTxsPvp2WpWU1udtZR4ASUw+iWp6jaX08RDczWnwa9Va4YWtCz
-	 uJyJQYu6diLHY5WCsujk5FgnrRKrNHUEA7AKHtiMmFGHG/iIdBjB907gdC8b205i6+98N
-	 UcMiOAgOSMVpzOQTIwlaPeNqoabXKQifRPL7eOxtkRY2ILVb7hAG7h7xfYA0msaC21Q==
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY autolearn=no
+	autolearn_force=no version=4.0.1
+Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798621952;
+	b=bBl40AqKiSCMMnFmT0l7OvZBnZjjZszmaFaKWIqasHf9kJQ1KPjUtQBJlnRjuZ2j1iNf
+	 CJ6hs/ep6rogsHys4ec0xm+NtS22S4O3H3RzhligrhFk9l+f9J/hEqnOTcFXBT8sDR97O
+	 CgkL3j9mM6Wvwt+Vb1BF+gKIJZRd/kFbNiI5AE92TUatA6YWHVgKdgIqxM6u4Oh4/CQEc
+	 tD41/Ul4S8s4cCLf+1VZFwdTN37ZGO3Ghgh4+1230C2/t1Q1YvPKTrqQFpEB+7/4PJz8I
+	 7HYqItG+sO1s3HrYltOYY7/CurfgHp4ZUn3eRzFF7PkzKBz+LLHkzN3D3yA0VNKvGVA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1798621891;
+	c=relaxed/simple; t=1798621952;
 	h=DKIM-Signature:From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=uGd5BpuPSTjHepFoTt5jhRAAS0+q4ZHc0tGb8kiNR0M=;
-	b=fKOR7sH2T76/8GDeSafZA7iirgup57CNYC++ZpHa6c35/S9q1uYyEb9pmH1FCHo8uL3a
-	 ITaxcY5PQD/QNrDdiNZP9ZOVItVFP7IY4I2ivKPJ4mneUk3/4ENTTbM0x0MtD4A3Ge9Tw
-	 tn0GLAjvkzTjeW/DBi9jajOekFUfhVaaKbn69+xNyKzUZhiJi5cJ23L8NJbZDdMCnhu+N
-	 gONK8mkYFlKzxy7uzeLhscOuU1xbJJUToHes4rX09tgc0s5feTk3W0qvXk7Ciwz9SuV74
-	 DMEFhd9/2nK9jx7Z0LBRNgyhCb2reOw6adVEi60QdlOYy8JgJq/7XJ4WIpioBsWo2fw==
+	bh=zuTrojXiEC5VGLAIpTHtsmk8s9d9RqVA+4fjNGb191s=;
+	b=M5Eabqllt+heyzvxmgO/LJZmbVU3cKtkcmQ0xAqC48wdZvKO+X8dV+E7hDTJxl2bRMU6
+	 zOpmSyJkiEvdk0OgBGW1JYWP37dyGEpv3z9U3+psBU6APqJwixlCYzvQrPpsjjXyITMZb
+	 aXSj4Lkfy3ghNF8YJMV5cDLRO/xkfTyFwRkGEOM8vHo9MlfgCijGq1c80ecwB/l4Jlcop
+	 8bMajYoQ/pcCaUmdsRXJYpXVIkmbILMZMMxsi0+DM1Oq8BzwuQ4Bzq+grhKWZ943DvXPT
+	 Kr01BjWCnF8puKRXUayDXeKGOecrFqc3gUoB4zCHm+zorIo2XHW+3SX3GVqiekHE0Zg==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256
- header.s=s110527 header.b=AeSzCaCc;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+ header.s=s110527 header.b=CTaaTX8a;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest
  SHA256)
 	(No client certificate requested)
-	by alsa1.perex.cz (Postfix) with ESMTPS id 57B64F80510
-	for <alsa-devel@alsa-project.org>; Wed, 30 Dec 2026 10:11:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 57B64F80510
+	by alsa1.perex.cz (Postfix) with ESMTPS id 9DB0EF80510
+	for <alsa-devel@alsa-project.org>; Wed, 30 Dec 2026 10:12:30 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 9DB0EF80510
 Authentication-Results: alsa1.perex.cz;
 	dkim=pass (1024-bit key,
  unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256
- header.s=s110527 header.b=AeSzCaCc
+ header.s=s110527 header.b=CTaaTX8a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=LebSF/MjJmm0KJilqvs8QsvFIJfPuLd6n7NmafdGtP8=;
-	b=AeSzCaCcZQHnz3KAOrbJwfkX1MsmzlpJHtP8FHxeR3haO/O9aaQF4CEFrVq/Vv
-	OWbJarnbTsd5X02Tp5oBkvdZQQ0D1gA7UulrIm5fOxfM/ZICYtf1Mvod/I8Zy3ym
-	A9Zb3xV6yXEdIFDhra/fEEqO87XcIY7j3CbX49BAfsXKs=
+	MIME-Version; bh=+eAZKUyPbEJ0SWoCaAVTH3agj0C6LZSvye+NitYOigk=;
+	b=CTaaTX8aTgLCY2EvKmr6VnIbtTAcTcXdX3HfO5DFxILNNrEpQa/A+Nrxz/ZKdH
+	mDoLs86yGUx2R1FTDrbcbdx1YC/r7CjCz+cnkuSrV80OKRbYnu7Ht3jimjTX+50F
+	TBJ709K32OPXUuA3UPBKXCu2CD6FOBG7eGvRtDN4ga5ME=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id
- _____wD3fx27yjRrNiuFSg--.50623S3;
-	Wed, 30 Dec 2026 17:11:25 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAX6nL6yjRrJ7pjOw--.50323S2;
+	Wed, 30 Dec 2026 17:12:27 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: broonie@kernel.org
-Cc: david.rhodes@cirrus.com, rf@opensource.cirrus.com, lgirdwood@gmail.com,
- perex@perex.cz, tiwai@suse.com, patches@opensource.cirrus.com,
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, rriveram@opensource.cirrus.com,
- yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
- srini@kernel.org, i@seaslug.moe, j@metarealtyinc.ca,
- gregkh@linuxfoundation.org, arpith99@gmail.com, hverkuil+cisco@kernel.org,
- sakari.ailus@linux.intel.com
-Subject: 
- [PATCH v4 1/1] ASoC: cs35l45: fix DSP boot sequence after firmware download
-Date: Wed, 30 Dec 2026 17:11:24 +0800
-Message-ID: <179862188434.18100.6672584968352823226@163.com>
-In-Reply-To: <179862188331.18100.14129856246413087224@163.com>
-References: <179862188331.18100.14129856246413087224@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
+ arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+ linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v7 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 17:12:26 +0800
+Message-ID: <179862194654.9920.5140754385607753267@163.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wD3fx27yjRrNiuFSg--.50623S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGrykGr45GrWrZw13tF1UWrg_yoWrtFWfpF
-	sxZayDKrn3Xw13AF1rtr4kW3WSvryIvF4rGr12yw1kJrnrtr18JF10yF1UKFn7WrW0kFya
-	9F47W3yfGryYqrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jS6wZUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7B3JzWs0yr2ByQAA3V
+X-CM-TRANSID: PygvCgAX6nL6yjRrJ7pjOw--.50323S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrZr4fKr45Xw18Kr45XF4Utwb_yoWfAFc_Wr
+	9rGF1Yk3yUtrZxJa1xJr13XrySkw48CrW7Ww1kWFsrXryUtF4kWwnrZayvyr1kXa9YyrZ8
+	Kwn5WasYv3W29jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0b4S5UUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xvY3Gs0yvuJKAAA37
 X-MailFrom: riverzhou2000@163.com
 X-Mailman-Rule-Hits: nonmember-moderation
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
  header-match-alsa-devel.alsa-project.org-1; emergency; member-moderation
-Message-ID-Hash: Q7Z6RCY7IMIROHSH7P4HW2QG3IXI5OS6
-X-Message-ID-Hash: Q7Z6RCY7IMIROHSH7P4HW2QG3IXI5OS6
+Message-ID-Hash: 6SKB2HRTQVQCWJRACYF6QVZY2TYJTUR4
+X-Message-ID-Hash: 6SKB2HRTQVQCWJRACYF6QVZY2TYJTUR4
 X-Mailman-Approved-At: Wed, 30 Dec 2026 16:32:17 +0000
 X-Mailman-Version: 3.3.10
 Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/Q7Z6RCY7IMIROHSH7P4HW2QG3IXI5OS6/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/6SKB2HRTQVQCWJRACYF6QVZY2TYJTUR4/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -129,120 +122,22 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-The protection DSP firmware is downloaded asynchronously by wm_adsp.
-PRE_PMU only queues the download work, and POST_PMU can run before the
-download has completed. It also starts the core without resetting it and
-without setting PM_REMAP. On the Lenovo Legion Y700 (SM8250), with two
-CS35L45 amplifiers, this leaves the DSP running from ROM: the first
-playback after boot fails with "Failed to set mailbox cmd 2 (status 1)"
-and the POST_PMU event fails with -42 (both amplifiers).
+This is v7 of the qcom-only audio series. v6 was sent and then sashiko-bot
+noted that the commit message described 12 kHz and 24 kHz as existing
+rates and omitted 88.2 kHz. Because the hardware capture table previously
+used SNDRV_PCM_RATE_8000_48000, the intersection with the DAI mask masked
+out 12/24 kHz; v6 therefore newly exposes 12 kHz, 24 kHz, 88.2 kHz and
+96 kHz. v7 updates only the commit message to state this accurately; the
+code is unchanged from v6.
 
-Move the boot sequence into a wm_adsp pre_run callback. wm_adsp_run()
-already flushes the download work, and cs_dsp_run() only calls pre_run
-when cs_dsp.booted is set, under pwr_lock. The callback sets MEM_RDY,
-asserts CORE_SOFT_RESET and sets PM_REMAP in CCM_CORE_CONTROL, returning
-any regmap error before cs_dsp starts the core. The vendor driver uses
-this sequence for the same firmware.
+The 4096-byte period cap remains documented as a separate pre-existing
+limit. The patch applies to current linux-next and passes checkpatch
+--strict. The Y700 96 kHz stereo S16_LE capture test (384044-byte WAV,
+rc=0) and the compile-test of the equivalent mask in the Y700 7.3.11 tree
+are unchanged; runtime validation of this exact upstream mask is pending
+a reboot.
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support: both CS35L45 amplifiers load
-their protection firmware and playback works. Only the Y700 was tested;
-other CS35L45 boards were not available for regression testing.
-
-Fixes: 74b14e2850a3 ("ASoC: cs35l45: DSP Support")
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+River Zhou (1):
+  ASoC: qcom: q6asm: allow 96 kHz capture
 ---
- sound/soc/codecs/cs35l45-tables.c |  2 ++
- sound/soc/codecs/cs35l45.c        | 23 ++++++++++++++++++++---
- sound/soc/codecs/cs35l45.h        |  1 +
- 3 files changed, 23 insertions(+), 3 deletions(-)
-
-diff --git a/sound/soc/codecs/cs35l45-tables.c b/sound/soc/codecs/cs35l45-tab=
-les.c
-index 6a42b52..e8a2473 100644
---- a/sound/soc/codecs/cs35l45-tables.c
-+++ b/sound/soc/codecs/cs35l45-tables.c
-@@ -248,6 +248,7 @@ static bool cs35l45_readable_reg(struct device *dev, unsi=
-gned int reg)
- 	case CS35L45_DSP1_SCRATCH2:
- 	case CS35L45_DSP1_SCRATCH3:
- 	case CS35L45_DSP1_SCRATCH4:
-+	case CS35L45_DSP1_CORE_SOFT_RESET:
- 	case CS35L45_DSP1_CCM_CORE_CONTROL:
- 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
- 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
-@@ -285,6 +286,7 @@ static bool cs35l45_volatile_reg(struct device *dev, unsi=
-gned int reg)
- 	case CS35L45_DSP1_SCRATCH2:
- 	case CS35L45_DSP1_SCRATCH3:
- 	case CS35L45_DSP1_SCRATCH4:
-+	case CS35L45_DSP1_CORE_SOFT_RESET:
- 	case CS35L45_DSP1_CCM_CORE_CONTROL:
- 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
- 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
-diff --git a/sound/soc/codecs/cs35l45.c b/sound/soc/codecs/cs35l45.c
-index 95763e1..3bec69a 100644
---- a/sound/soc/codecs/cs35l45.c
-+++ b/sound/soc/codecs/cs35l45.c
-@@ -113,6 +113,25 @@ static int cs35l45_global_en_ev(struct snd_soc_dapm_widg=
-et *w,
- 	return 0;
- }
-=20
-+static int cs35l45_dsp_pre_run(struct wm_adsp *dsp)
-+{
-+	struct cs35l45_private *cs35l45 =3D
-+		container_of(dsp, struct cs35l45_private, dsp);
-+	int ret;
-+
-+	ret =3D regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
-+			      CS35L45_MEM_RDY_MASK);
-+	if (ret)
-+		return ret;
-+
-+	ret =3D regmap_write(cs35l45->regmap, CS35L45_DSP1_CORE_SOFT_RESET, 1);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_write(cs35l45->regmap, CS35L45_DSP1_CCM_CORE_CONTROL,
-+			    CS35L45_CCM_PM_REMAP_MASK);
-+}
-+
- static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_widget *w,
- 				  struct snd_kcontrol *kcontrol, int event)
- {
-@@ -130,9 +149,6 @@ static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_wid=
-get *w,
- 		if (cs35l45->dsp.cs_dsp.running)
- 			return 0;
-=20
--		regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
--				   CS35L45_MEM_RDY_MASK);
--
- 		return wm_adsp_event(w, kcontrol, event);
- 	case SND_SOC_DAPM_PRE_PMD:
- 		if (cs35l45->dsp.preloaded)
-@@ -2237,6 +2253,7 @@ static int cs35l45_dsp_init(struct cs35l45_private *cs3=
-5l45)
- 	dsp->cs_dsp.mem =3D cs35l45_dsp1_regions;
- 	dsp->cs_dsp.num_mems =3D ARRAY_SIZE(cs35l45_dsp1_regions);
- 	dsp->cs_dsp.lock_regions =3D 0xFFFFFFFF;
-+	dsp->pre_run =3D cs35l45_dsp_pre_run;
-=20
- 	ret =3D wm_halo_init(dsp);
-=20
-diff --git a/sound/soc/codecs/cs35l45.h b/sound/soc/codecs/cs35l45.h
-index 52e87ad..2d3c1b5 100644
---- a/sound/soc/codecs/cs35l45.h
-+++ b/sound/soc/codecs/cs35l45.h
-@@ -169,6 +169,7 @@
- #define CS35L45_DSP1_SCRATCH2			0x02B805C8
- #define CS35L45_DSP1_SCRATCH3			0x02B805D0
- #define CS35L45_DSP1_SCRATCH4			0x02B805D8
-+#define CS35L45_DSP1_CORE_SOFT_RESET		0x02B80010
- #define CS35L45_DSP1_CCM_CORE_CONTROL		0x02BC1000
- #define CS35L45_DSP1_YMEM_PACK_0		0x02C00000
- #define CS35L45_DSP1_YMEM_PACK_1532		0x02C017F0
---=20
-2.43.0
 
