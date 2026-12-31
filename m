@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9226606A31F
-	for <alsa-devel@archiver.kernel.org>; Thu, 31 Dec 2026 21:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC5D606A31F
+	for <alsa-devel@archiver.kernel.org>; Thu, 31 Dec 2026 23:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=vPrhMet4
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=cKcUwOs9
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id C522B6020A;
-	Thu, 31 Dec 2026 22:46:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz C522B6020A
+	by alsa0.perex.cz (Postfix) with ESMTPS id BD28F60209;
+	Fri,  1 Jan 2027 00:30:52 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz BD28F60209
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1798753586;
-	bh=wuS7HgirlN4HDQokLRlhGqT/C1/XFsmPSHoFpP+4sPI=;
+	s=default; t=1798759857;
+	bh=PhEI7DP7kTcitThydDPpx3yp9hbiaBPieme5AEfD094=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=vPrhMet4/WKZbeMr0S6+xlogKkbHGZCRMn0+E3R1HimQoJKts3EGsqLwsY3+oDiLh
-	 1A2m3/fxgvtFJzebe0Z823KcSinsWuXi960CqDz6XoTmZRiatpxBO7ZwXUOidq/ss2
-	 CcqtgB8OC8UcRYSOGJhxVwUIVNqtWhD7pu+okKgA=
+	b=cKcUwOs9kGppUXYMeDA9QqABfCPG8ipiG8RirBpbejazLy4AbB/9PI9IqHaK2riWy
+	 7JuIbzfVgiuH8EVS78WST6SSbefRDlexNR7U54KZyOc7RAeH8DmSaTfQBHDbZuGZ3e
+	 UIrkNqx0EgJFG6KI/PL1d7mb4+z74T8FVtgxWYKw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 0EC2BF80606; Thu, 31 Dec 2026 22:45:57 +0100 (CET)
+	id 985A2F80607; Fri,  1 Jan 2027 00:30:29 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id C5D3DF80608;
-	Thu, 31 Dec 2026 22:45:57 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id 70BD8F80609;
+	Fri,  1 Jan 2027 00:30:29 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id BDF6DF8053D; Thu, 31 Dec 2026 22:45:53 +0100 (CET)
+	id D7779F804B4; Fri,  1 Jan 2027 00:30:23 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,42 +37,42 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798753553;
-	b=HVeB22fnxnHuRlb/krHrrlffLgtXT1mbndI5qEFV7f8Y1/d6vSeQeDu4Ht5Kj3eAvmdy
-	 rrCio6+EkDHFEnvxfajyO/6gEe1zUU5gnEyZ6Ikp+smv2IdKjftrTy9TOD9C/c9sJt7TP
-	 fyda8yQvGrh+o0ZvER2mVCmjt0sCDY4QztZ05jQnbKGL2Oa1pHLpe9WIj1beyTdOtOaSE
-	 JkMB0zx1oHg8VTMuZEIv/yy0QE5/k4861CV4ZhPyTSqExDMCurkRdgII8sIGrOK2MZM4v
-	 g1m6EOzK5EcyxJlQaCdVZ5uQHqfYK43Hx4BdaD3ZDna0aWMTAvR7N/qXcy9RK02JX8w==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798759823;
+	b=r3RMzl82KYK/uxdvlXCIo7eHIY5tVNHQ3/pN0TSAcAlyzeUjWMG6XC9IHUDkONwe9L2V
+	 grYk26+Qe77wCkonYgQ+303YZxPDycoLo/KFkFOclfN72q5lX13UjuI/XwNEdr8rqp5Q+
+	 M0X8GKUHgQLNj0eR18fh18mGDWuWjJZnmHbTvyhvHzhJmB0dCYDP62aN5FBiW/ZTnL2H6
+	 N88Hn31MqGUA6zIjXB7S/qAX0NvNycYdAKP7V8w1h8trXh/gbxJrNg344VfRI3y3UGuGx
+	 ov5vWzdp4mew7tJx3ljlMaadIn59/1wKRukSZsUVZ0f3bw2O7kdnFNFlhsPuIvtDOrQ==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1798753553;
+	c=relaxed/simple; t=1798759823;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=wuS7HgirlN4HDQokLRlhGqT/C1/XFsmPSHoFpP+4sPI=;
-	b=hQXAxpwDizUG5oUsWS3caAf8SIOIktVqfHb9+KWEY4Q6jju6EXplrRf40+uPvYgusEEA
-	 Cyd1Bnhkp5bd61s0bFVt5S5oEVCWBcUXLNj7/RdFDnsKi3DscNGnW8I8BYbbkOm730KFd
-	 99+bH6/9APXKbdDXmFKWYTs+SIEtK+oPFA4RqCV9tsgYGwGeQOHIDdG++lji9zm146Ogr
-	 I8KX6e/251gm34PmrOJRCD1yoWf+AJewprfwcajygFXifbrS1F6Jy/yu7BK2nJCldux+M
-	 T6HEVGlcoP9UKYfRgQ8uImXbDTaxVuogVzCClyGlBsr2ulCbFTNVCwiAAAdjeotDZNg==
+	bh=PhEI7DP7kTcitThydDPpx3yp9hbiaBPieme5AEfD094=;
+	b=jNAdTakGoEAPMLGjVhYiw0FKO1TAjPn5zH/JQ7X4hXNOyeVrWN6JpZU0Ej9XUbDuNH3Z
+	 7DldIUs5zVhsyd2y8ay68e0ZUkHfcPEeYMBFgtE47flvV02SnZ9Y78FeO1RMNyxIiCRik
+	 ndzDwvctAcybOfC3vfU3RlHo07sAjTVbea0NxMvmhL4fwTFk5rXdOy68rfof08FmIJb+k
+	 9vxEXq0L5LQ820mdBkOebgi4TiAsg1V3lOiemETcDn5xDdfFbALgd5JRbVN53VIeflu7x
+	 SPhYnIfXZOZ9/gUzrmGPl9nac9z6JuageXANXQfwQ7+DPbJaxijUyTDec1DydPSSSig==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 05C58F804D6
-	for <alsa-devel@alsa-project.org>; Thu, 31 Dec 2026 22:45:51 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 05C58F804D6
+	by alsa1.perex.cz (Postfix) with ESMTP id 141FAF80149
+	for <alsa-devel@alsa-project.org>; Fri,  1 Jan 2027 00:30:21 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 141FAF80149
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 From: GitHub pull_request - edited <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18f674d30ef4b000-webhooks-bot@alsa-project.org>
+Message-Id: <18f67a8701f7bd00-webhooks-bot@alsa-project.org>
 In-Reply-To: <alsa-project/alsa-ucm-conf/pr/986@alsa-project.org>
 References: <alsa-project/alsa-ucm-conf/pr/986@alsa-project.org>
 Subject: ucm2: USB-Audio: Add ASUS ROG Strix X670E-I Gaming WiFi (ROG Strix
  Hive) profile
-Date: Thu, 31 Dec 2026 22:45:53 +0100 (CET)
-Message-ID-Hash: SDRID5SUTBCXF6G3FDPWXVZFAJVTP5DZ
-X-Message-ID-Hash: SDRID5SUTBCXF6G3FDPWXVZFAJVTP5DZ
+Date: Fri,  1 Jan 2027 00:30:23 +0100 (CET)
+Message-ID-Hash: A2ZHCN7VLTHJYONMLMQKQPSIPEVYQYPC
+X-Message-ID-Hash: A2ZHCN7VLTHJYONMLMQKQPSIPEVYQYPC
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -84,7 +84,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/SDRID5SUTBCXF6G3FDPWXVZFAJVTP5DZ/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/A2ZHCN7VLTHJYONMLMQKQPSIPEVYQYPC/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -114,7 +114,7 @@ Previously, `0b05:1a7a` was matched by `Realtek/ALC4080` instead of using a dedi
 - Confirmed PipeWire/Vivaldi stream output at 0 dB with no hardware attenuation on the optical path.
 
 ### Hardware & State Capture (`alsa-info`)
-[alsa-info-rog-strix-x670e-i-hive.txt](https://github.com/user-attachments/files/37065235/alsa-info-rog-strix-x670e-i-hive.txt)
+[alsa-info-rog-strix-x670e-i-hive.txt](https://github.com/user-attachments/files/37066649/alsa-info-rog-strix-x670e-i-hive.txt)
 
 Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/986
 Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/986.patch
