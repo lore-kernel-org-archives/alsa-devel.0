@@ -2,33 +2,33 @@ Received: from alsa0.perex.cz (alsa0.perex.cz [77.48.224.243])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B0E606A31F
-	for <alsa-devel@archiver.kernel.org>; Sat,  2 Jan 2027 07:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4009F606A31F
+	for <alsa-devel@archiver.kernel.org>; Sat,  2 Jan 2027 07:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=qw6uRyaY
+	dkim=pass (1024-bit key, unprotected) header.d=alsa-project.org header.i=@alsa-project.org header.a=rsa-sha256 header.s=default header.b=LSnWnFIW
 Received: from alsa1.perex.cz (alsa1.perex.cz [45.14.194.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by alsa0.perex.cz (Postfix) with ESMTPS id B937C60212;
-	Sat,  2 Jan 2027 08:22:34 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz B937C60212
+	by alsa0.perex.cz (Postfix) with ESMTPS id 1C4C96020F;
+	Sat,  2 Jan 2027 08:37:15 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa0.perex.cz 1C4C96020F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=alsa-project.org;
-	s=default; t=1798874559;
-	bh=+AlifB44wK/9RsC3qJjyhomNzOK2bGk4rwzib3rEdvo=;
+	s=default; t=1798875440;
+	bh=o8+1Rdwq8UA/Ix/arQfQwJQ9b7ukTaJ28WlpYmQIf4Q=;
 	h=From:To:In-Reply-To:References:Subject:Date:List-Id:List-Archive:
 	 List-Help:List-Owner:List-Post:List-Subscribe:List-Unsubscribe:
 	 From;
-	b=qw6uRyaYP2MzZvPTn2mHwoRAHOUL/2WzIVSyjFzFn/coIt5a612p3Y8sO5ZlonK1g
-	 7/bDzSQUmOJHUKeGMJWeiTKvNCRRpZAr/2nUXkDcoJiN5MufK4xXUqWiAxyVrm0kh8
-	 2cOYmo/OkQUCeEaxGf8mF/slk5iqRIsVKw4GnVAU=
+	b=LSnWnFIW2Z7xJWKHnAnrgVaKfMiCYDYZl5gYUlROAlBPc9rN+aXnWDEVqn+u7bSt/
+	 MjinwdjCa/Mu46+L9TnP+CeGF5EPcYNr3fs30APCsLWHtg+1E0N4E5ncQmAGyvHE41
+	 1X1odiu0rEkOtRrFtzvHGmhMOyDKwFrUpg+42Txw=
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id D2CDFF80602; Sat,  2 Jan 2027 08:22:09 +0100 (CET)
+	id 36B09F80605; Sat,  2 Jan 2027 08:36:50 +0100 (CET)
 Received: from mailman-core.alsa-project.org (mailman-core.alsa-project.org [10.254.200.10])
-	by alsa1.perex.cz (Postfix) with ESMTP id B2AEEF805FC;
-	Sat,  2 Jan 2027 08:22:09 +0100 (CET)
+	by alsa1.perex.cz (Postfix) with ESMTP id E9245F805F7;
+	Sat,  2 Jan 2027 08:36:49 +0100 (CET)
 Received: by alsa1.perex.cz (Postfix, from userid 50401)
-	id 0B93BF8026D; Sat,  2 Jan 2027 08:22:04 +0100 (CET)
+	id EB53CF8026D; Sat,  2 Jan 2027 08:36:44 +0100 (CET)
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Spam-Level: 
@@ -37,42 +37,41 @@ X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 Authentication-Results: alsa1.perex.cz; arc=none smtp.remote-ip=45.14.194.44
-ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798874523;
-	b=Ttz/Mvb2lHuKp549ySeTnH82Ma/z3XYenZkPKNhzx1OE7qe5RpSgyxLazBDaIAMH57H1
-	 Feu2zNNJ6l9uOiVYmHXTwp/7nzCbWrdWrphkElW1xwsAh0ftEv5uF0PdQmrW8x/NnVXtq
-	 JCecgfuDR/IOCU/6CUrWPNwKRWd4yvg/j7eAXa0+Ir6bstYiW30ZIQWWZKhxgmsoh95/F
-	 XHQGw7yY1QZ2Z/HRVq04Me7c1XTUHaYGQzH+kJCgaFKw9rB/NcLSCSddmjOBl26GS2WqI
-	 vs0aqBy1HoUFSXIPiYHSpCD6jAoQqlJHwA3bGS3tCwkq7O5nnaURcUIkqIE6kKRbRoA==
+ARC-Seal: i=1; d=alsa-project.org; s=arc; a=rsa-sha256; cv=none; t=1798875404;
+	b=NEvSQP84g7ix80MlpQduQGKFDc3qjVtjYnD8NWcJK51ShQOFkrPYxosrr1fv0YCY/6Oa
+	 ZnZpwKFA1wV4RI20kuvRw2EsehD1fDdaR5O7lM2mSlRMTulvq/zasi00AEux9fp2AE7xR
+	 8+fMsCBRc3tIV0IubAomaqhVw46H2IKtVyDYjsk4JoUDFOdh0w20ngTw6Dn7+Nxfw0Bda
+	 +v8C+lEK8WJk8iyWf/Ij0oPguMBKSMsQKTtM02lshnj8j8C7+blXU5fOEySDkVd24fBFy
+	 JPTgsyY2hFkmUxlZqClCDrIXdhx/9saunV7xW95XcRpn9d6LZ6UOVv/AqYFi6MldZFA==
 ARC-Message-Signature: i=1; d=alsa-project.org; s=arc; a=rsa-sha256;
-	c=relaxed/simple; t=1798874523;
+	c=relaxed/simple; t=1798875404;
 	h=MIME-Version:From:To:Message-Id:Subject;
-	bh=+AlifB44wK/9RsC3qJjyhomNzOK2bGk4rwzib3rEdvo=;
-	b=emxXgFKxSxoOl2nOKW4l1G/u2IQz4AVgjBpilpG/3Na9cXYez7g506VzkZCujN1yCkuV
-	 VR/ZiB3DzohnZRpULUAzr0Z69OGsUPdt/MAp9rItOOq/PcoTIKjdsXscUraic6laziaQr
-	 +jdzpOdUFQswITMOIKvC4pIin5wcVuoqthzxe86VLZRUSC0I4OrLtn7e0NumqdtWxs14m
-	 VMK+qwJbBzvQW8g1y6/tF1yeyxrHTJYzdZT0+m+8v66AnsPVFhKSNY7gOjTGCUwoHQQvG
-	 euxqEm/l8QzXVdckbMw5KPe9e0nZTVp4X2gUYFC1x8IfO4ux9tyJi34BSsjzyUS3mOw==
+	bh=o8+1Rdwq8UA/Ix/arQfQwJQ9b7ukTaJ28WlpYmQIf4Q=;
+	b=PnEMDMThiPHmw3voaIjlDQYNfLHZUBdFUbcUq46jlR8j9omDA8YoqLE12KPYLGnNXNkA
+	 X+30qhmMYj6WLwz0ogOoHpwwH5LtR0RaPHxBJX/Duuu0TknQYziSOcyN471lJYUA3qjcv
+	 +oiLW/Lj4eWWnwsV6IuEnYvexMymtHljHY9qVJNXlaHzU/QCJkOM48hSoWfMAg8QuG+He
+	 +3Y7rSOkKN3c6UtW5RRGkF6azaQKueNdU8IkZln9r5nfffD7ShLPpoBD4uwPAqZHjnND/
+	 QGH5Da/nsbxVkHzEouaLu/snJ65JDOj43h3Xxbaf8m5qOFDeDnPEpQXPzIcm30TfiHA==
 ARC-Authentication-Results: i=1; alsa1.perex.cz;
 	arc=none smtp.remote-ip=45.14.194.44
 Received: from webhooks-bot.alsa-project.org (vmi2259423.contaboserver.net
  [45.14.194.44])
-	by alsa1.perex.cz (Postfix) with ESMTP id 74CD7F80072
-	for <alsa-devel@alsa-project.org>; Sat,  2 Jan 2027 08:22:02 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 74CD7F80072
+	by alsa1.perex.cz (Postfix) with ESMTP id 3EB0AF801F5
+	for <alsa-devel@alsa-project.org>; Sat,  2 Jan 2027 08:36:42 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 alsa1.perex.cz 3EB0AF801F5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-From: GitHub issues - edited <github@alsa-project.org>
+From: GitHub pull_request - opened <github@alsa-project.org>
 To: alsa-devel@alsa-project.org
-Message-Id: <18f6e2d8c789e500-webhooks-bot@alsa-project.org>
-In-Reply-To: <18f6e2d8c7827200-webhooks-bot@alsa-project.org>
-References: <18f6e2d8c7827200-webhooks-bot@alsa-project.org>
-Subject: [Security] topology: heap overflow write when a link has more than 8
- hw_configs
-Date: Sat,  2 Jan 2027 08:22:04 +0100 (CET)
-Message-ID-Hash: TYVDEZ6Z5GAXDVM5HAJ76AB2IKRARFAB
-X-Message-ID-Hash: TYVDEZ6Z5GAXDVM5HAJ76AB2IKRARFAB
+Message-Id: <18f6e3a5dffe6900-webhooks-bot@alsa-project.org>
+In-Reply-To: <alsa-project/alsa-ucm-conf/pr/987@alsa-project.org>
+References: <alsa-project/alsa-ucm-conf/pr/987@alsa-project.org>
+Subject: ucm2: USB-Audio: Add Razer Kraken V4 profile (1532:056b, 1532:056c)
+Date: Sat,  2 Jan 2027 08:36:44 +0100 (CET)
+Message-ID-Hash: OSG2VWBG26RM7NPWEIVRWNU3EIBVQU5Y
+X-Message-ID-Hash: OSG2VWBG26RM7NPWEIVRWNU3EIBVQU5Y
 X-MailFrom: github@alsa-project.org
 X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; loop;
  banned-address; header-match-alsa-devel.alsa-project.org-0;
@@ -84,7 +83,7 @@ Precedence: list
 List-Id: "Alsa-devel mailing list for ALSA developers -
  http://www.alsa-project.org" <alsa-devel.alsa-project.org>
 Archived-At: 
- <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/TYVDEZ6Z5GAXDVM5HAJ76AB2IKRARFAB/>
+ <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/message/OSG2VWBG26RM7NPWEIVRWNU3EIBVQU5Y/>
 List-Archive: 
  <https://mailman.alsa-project.org/hyperkitty/list/alsa-devel@alsa-project.org/>
 List-Help: <mailto:alsa-devel-request@alsa-project.org?subject=help>
@@ -92,68 +91,34 @@ List-Owner: <mailto:alsa-devel-owner@alsa-project.org>
 List-Post: <mailto:alsa-devel@alsa-project.org>
 List-Subscribe: <mailto:alsa-devel-join@alsa-project.org>
 
-alsa-project/alsa-lib issue #558 was edited from OwenSanzas:
+alsa-project/alsa-ucm-conf pull request #987 was opened from sheno4:
 
-# topology: heap overflow write with more than 8 hw_configs in a link
+Add UCM2 profile for the Razer Kraken V4 headset covering both wired USB mode (`1532:056b`, "Razer Kraken V4 USB") and 2.4GHz wireless dongle mode (`1532:056c`, "Razer Kraken V4").
 
-## Summary
+Both PIDs expose identical UAC1 interfaces:
+- `hw:${CardId},0`: stereo Chat playback (`PCM`, index 0) + mono 48 kHz microphone capture (`Mic`)
+- `hw:${CardId},1`: stereo Game playback (`PCM`, index 1)
 
-A release build of `alsatplg` ends with SIGSEGV on the input below. Heap write of 120 bytes per additional entry, with content from the file.
+With the generic ACP profile, PipeWire only exposes a single playback output. This profile exposes separate `Headphones` (Game, priority 200) and `Headset` (Chat + mono microphone, priority 100) devices bound to their respective hardware mixer elements.
 
-Tested with alsa-lib git 8b5f6c1a6c36 and alsa-utils git b61ec9e8a25b, x86_64, clang.
+Tested on both `1532:056b` and `1532:056c` with PipeWire 1.6.12 (`alsaucm`, `ucm-validator2`, and live playback/capture with independent hardware volume/mute verification).
 
-## Root cause
+<details>
+<summary>amixer controls (identical on 1532:056b and 1532:056c)</summary>
 
-`src/topology/pcm.c:268 build_link()`
-
-`build_link()` copies each referenced `SectionHWConfig` to `link->hw_config[num_hw_configs]`. The array has `SND_SOC_TPLG_HW_CONFIG_MAX` (8) entries, and the index is never checked.
-
-## Steps to reproduce
-
-```sh
-git clone https://github.com/alsa-project/alsa-lib
-git clone https://github.com/alsa-project/alsa-utils
-cd alsa-lib && autoreconf -fi && ./configure --enable-static --disable-shared CC=clang \
-  CFLAGS="-g -O1 -fsanitize=address -fno-omit-frame-pointer" LDFLAGS=-fsanitize=address && make -j8; cd ..
-printf '#define SND_UTIL_VERSION_STR "git"\n#define ALSA_TOPOLOGY_PLUGIN_DIR "."\n' > aconfig.h
-clang -g -fsanitize=address -I. -Ialsa-utils/include -Ialsa-lib/include alsa-utils/topology/*.c alsa-lib/src/topology/.libs/libatopology.a \
-  -Wl,--whole-archive alsa-lib/src/.libs/libasound.a -Wl,--no-whole-archive -lm -ldl -lpthread -lrt -o alsatplg
-python3 - > poc.conf <<'EOF'
-for i in range(40):
-    print('SectionHWConfig."h%d" { id "%d" format "I2S" bclk "codec_consumer" fsync "codec_consumer" }' % (i, i))
-print('SectionBE."be" { index "0" id "0" stream_name "s" hw_configs [ %s ] }' % ' '.join('"h%d"' % i for i in range(40)))
-EOF
-./alsatplg -c poc.conf -o out.tplg
+```text
+numid=3,iface=MIXER,name='PCM Playback Switch'
+numid=8,iface=MIXER,name='PCM Playback Switch',index=1
+numid=4,iface=MIXER,name='PCM Playback Volume'
+numid=9,iface=MIXER,name='PCM Playback Volume',index=1
+numid=5,iface=MIXER,name='Mic Capture Switch'
+numid=6,iface=MIXER,name='Mic Capture Volume'
+numid=2,iface=PCM,name='Capture Channel Map'
+numid=1,iface=PCM,name='Playback Channel Map'
+numid=7,iface=PCM,name='Playback Channel Map',device=1
 ```
+</details>
 
-```
-AddressSanitizer: heap-buffer-overflow
-WRITE of size 120
-    __asan_memcpy  (interceptor)
-    build_link  src/topology/pcm.c:268
-    tplg_build_links  src/topology/pcm.c:314
-    tplg_build_integ  src/topology/parser.c:199
-    tplg_build  src/topology/parser.c:234
-    snd_tplg_build_bin  src/topology/parser.c:337
-    compile  alsa-utils/topology/topology.c:347
-    main  alsa-utils/topology/topology.c:540
-    _start  (interceptor)
-```
-
-Without AddressSanitizer: an unmodified release build of `alsatplg` ends with SIGSEGV, 3 of 3 runs.
-
-## Impact
-
-- Type: heap-buffer-overflow (CWE-787)
-- `alsatplg` and every program that builds a crafted topology file with `snd_tplg_build_file()`, `snd_tplg_build()` or `snd_tplg_build_bin()` corrupt the heap.
-
-## Suggested fix
-
-Check `num_hw_configs` against `SND_SOC_TPLG_HW_CONFIG_MAX` before the copy.
-
-Could you please let me know whether a CVE has been or will be requested?
-
-Reported by Ze Sheng (Team FuzzingBrain / Aisle Research).
-
-Issue URL     : https://github.com/alsa-project/alsa-lib/issues/558
-Repository URL: https://github.com/alsa-project/alsa-lib
+Request URL   : https://github.com/alsa-project/alsa-ucm-conf/pull/987
+Patch URL     : https://github.com/alsa-project/alsa-ucm-conf/pull/987.patch
+Repository URL: https://github.com/alsa-project/alsa-ucm-conf
